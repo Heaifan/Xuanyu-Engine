@@ -20,6 +20,7 @@ public sealed partial class EditorWindow : Window
     private ViewportBox? _nativeViewport;
     private ViewportSharedHost? _sharedViewport;
 
+
     public EditorWindow(Workbench wb, VkContext? vk = null)
     {
         _wb = wb;
@@ -28,6 +29,7 @@ public sealed partial class EditorWindow : Window
         MinWidth = 1100; MinHeight = 600;
         Background = EditorTheme.WindowBg;
         _topBar = new TopBar(_wb, this, CreateWorldCube, CreateWorldUnit);
+        _topBar.SetToolsContent(_xyv.Toolbar);
         _leftPanel = new LeftWorkspacePanel(_wb.Scene, CreateWorldCube, CreateWorldLogicEntity, CreateWorldUnit);
         _leftPanel.BindTerrain(_wb);
         _inspector = new RightPreviewInspector(_wb.Scene,
@@ -55,6 +57,7 @@ public sealed partial class EditorWindow : Window
         _statusBar.Refresh(_wb);
         bool isWorld = info.Id == PageId.World;
         bool isTerrain = info.Id == PageId.Terrain;
+        SetToolsLayout(info.Id == PageId.Tools);
         var (leftDetail, rightDetail) = WorkspaceDetails(info);
         _leftPanel.SetPage(info, leftDetail);
         _leftPanel.IsEnabled = !_wb.IsSimulating || (!isWorld && !isTerrain);
@@ -82,9 +85,8 @@ public sealed partial class EditorWindow : Window
             $"模拟时间：{_wb.Simulation.ElapsedSeconds:0.00} s\n" +
             $"运行态实体：{_wb.Simulation.RunningWorld?.Entities.Count ?? 0}"),
         PageId.Tools => (
-            $"运行平台：{(OperatingSystem.IsWindows() ? "Windows" : "Linux")}\n" +
-            $".NET：{Environment.Version}\n\n引擎配置工具尚未开放。",
-            $"{_wb.ViewportNote}\n\n详细性能与诊断工具尚未开放。"),
+            "XYV · 玄域矢量编辑器\n\n当前支持 SVG 文档与基本图元编辑。",
+            "使用中央画布及图层面板进行编辑。\n\n导出新 SVG 后可在世界页面绑定。"),
         _ => (info.LeftDetail, info.RightDetail)
     };
 }

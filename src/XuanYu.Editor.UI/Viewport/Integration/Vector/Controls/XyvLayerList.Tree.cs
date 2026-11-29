@@ -1,0 +1,85 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.Xyv;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XyvLayerList
+{
+    private void Rebuild()
+    {
+        _rows.Children.Clear(); _items.Clear();
+        var doc=_document!; var tree=doc.Tree;
+        var children=tree.ToLookup(x=>x.Parent);
+        void AddChildren(int parent,bool[] continuation)
+        {
+            var siblings=children[parent].ToArray();
+            for(int i=0;i<siblings.Length;i++)
+            {
+                var item=siblings[i]; bool last=i==siblings.Length-1;
+                var label=item.Label==item.Kind?LayerLabel(item.Kind):item.Label;
+                var node=new LeftTreeNode(label,item.Kind=="g"?"Nodes/folder":"Types/image") { IsExpanded=!_collapsed.Contains(item.Id) };
+                if(children.Contains(item.Index)) node.Children.Add(new LeftTreeNode("","Nodes/file"));
+                var thumbnail=doc.Visual is XyvNativeScene scene && scene.ThumbnailBounds(item.Index) is not null
+                    ? new XyvThumbnail(scene,item.Index) { Width=18,Height=18,IsHitTestVisible=false } : null;
+                var row=new LeftTreeRow(node,item.Depth,continuation,last,thumbnail) { Focusable=true };
+                row.Opacity=item.Visible?1:.5;
+                row.ExpandRequested+=()=>
+                {
+                    if(!_collapsed.Add(item.Id)) _collapsed.Remove(item.Id);
+                    Rebuild();
+                    if(SelectedIndex>=0 && !_items.ContainsKey(SelectedIndex)) Select(item.Index);
+                };
+                row.AddHandler(InputElement.PointerPressedEvent,(_,e)=>
+                {
+                    var b=e.GetCurrentPoint(row).Properties;
+                    if(b.IsRightButtonPressed && !_selected.Contains(item.Index)) Select(item.Index);
+                    if(b.IsLeftButtonPressed && e.KeyModifiers.HasFlag(KeyModifiers.Control))
+                    { ToggleSelection(item.Index); row.Focus(); e.Handled=true; }
+                },RoutingStrategies.Tunnel);
+                row.Click+=(_,_)=> { Select(item.Index); FocusSelection(); };
+                row.ContextMenu=CreateMenu(item.Index);
+                _items.Add(item.Index,row); _rows.Children.Add(row);
+                if(node.IsExpanded) AddChildren(item.Index,[..continuation,!last]);
+            }
+        }
+        AddChildren(-1,[]); PaintSelection();
+    }
+    private void OnLayerKeyDown(object? sender, KeyEventArgs e)
+    {
+        if(e.Source is TextBox || e.Source is Control c && c.GetVisualAncestors().OfType<TextBox>().Any()) return;
+        if(_items.Count>0 && e.Key is Key.Up or Key.Down)
+        {
+            int[] rows=_items.Keys.ToArray();
+            int i=Math.Clamp(Array.IndexOf(rows,SelectedIndex)+(e.Key==Key.Up?-1:1),0,rows.Length-1);
+            Select(rows[i]); _items[rows[i]].Focus(); e.Handled=true; return;
+        }
+        if(SelectedIndex>=0 && e.KeyModifiers==KeyModifiers.None)
+        {
+            if(e.Key==Key.F2) { RenameRequested?.Invoke(); e.Handled=true; return; }
+            if(e.Key==Key.Delete) { DeleteRequested?.Invoke(); e.Handled=true; return; }
+        }
+    }
+    private ContextMenu CreateMenu(int index)
+    {
+        var menu=LeftMenuStyle.Create();
+        void Add(string name,Action action)
+        {
+            var item=LeftMenuStyle.Item(name,"");
+            item.Click+=(_,_)=> { if(!_selected.Contains(index)) Select(index); action(); };
+            menu.Items.Add(item);
+        }
+        Add("重命名",()=>RenameRequested?.Invoke()); Add("显示/隐藏",()=>VisibilityRequested?.Invoke());
+        Add("升一层",()=>MoveRequested?.Invoke(1)); Add("降一层",()=>MoveRequested?.Invoke(-1));
+        Add("组合",()=>GroupRequested?.Invoke()); Add("拆组",()=>UngroupRequested?.Invoke());
+        Add("删除",()=>DeleteRequested?.Invoke()); return menu;
+    }
+    private static string LayerLabel(string kind)=>kind switch
+    {
+        "rect"=>"矩形","circle"=>"圆形","ellipse"=>"椭圆","line"=>"直线","path"=>"路径",
+        "polygon"=>"多边形","polyline"=>"折线","g"=>"编组","use"=>"引用","text"=>"文字",_=>kind
+    };
+}

@@ -8,6 +8,8 @@ namespace XuanYu.Editor.UI;
 
 public sealed partial class LogPanel
 {
+    internal bool IsFolded => _folded;
+
     private Control BuildLayout()
     {
         var root = new Grid { RowDefinitions = new("26,*") };
@@ -71,9 +73,12 @@ public sealed partial class LogPanel
         return root;
     }
 
-    private void ToggleFold()
+    private void ToggleFold() => SetFolded(!_folded);
+
+    internal void SetFolded(bool folded)
     {
-        _folded = !_folded;
+        if (_folded == folded) return;
+        _folded = folded;
         _fold.Content = _folded ? "展开" : "收起";
         _body.IsVisible = !_folded;
         FoldChanged?.Invoke(_folded);

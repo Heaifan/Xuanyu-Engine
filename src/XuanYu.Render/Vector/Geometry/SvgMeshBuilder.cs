@@ -5,6 +5,7 @@ namespace XuanYu.Render;
 internal sealed partial class SvgMeshBuilder(Vector2 center, float extent)
 {
     private readonly List<float> _vertices = [];
+    public int VertexCount => _vertices.Count / 7;
     public Matrix3x2 Transform { get; set; } = Matrix3x2.Identity;
     public float Opacity { get; set; } = 1;
 
@@ -12,13 +13,21 @@ internal sealed partial class SvgMeshBuilder(Vector2 center, float extent)
         ? new RenderMesh(id, _vertices.ToArray())
         : throw new InvalidDataException("SVG 没有可绘制的图元。");
 
+    public SvgGradient? Gradient { get; set; }
+
     private void Triangle(Vector2 a, Vector2 b, Vector2 c, Vector3 color)
+    {
+        if (Gradient is { } gradient) { Shade(a, b, c, gradient, 0); return; }
+        SolidTriangle(a, b, c, color, Opacity);
+    }
+
+    private void SolidTriangle(Vector2 a, Vector2 b, Vector2 c, Vector3 color, float opacity)
     {
         Add(a); Add(b); Add(c);
         void Add(Vector2 p)
         {
             var v = (Vector2.Transform(p, Transform)-center)/extent;
-            _vertices.AddRange([v.X,v.Y,0,color.X,color.Y,color.Z,Opacity]);
+            _vertices.AddRange([v.X,v.Y,0,color.X,color.Y,color.Z,opacity]);
         }
     }
 

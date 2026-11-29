@@ -22,7 +22,7 @@ internal sealed partial class RightNumberField : Grid
     private bool _editing;
 
     public RightNumberField(string axis, float initial,
-        float step, Action<float> changed, Action<bool>? scrub = null)
+        float step, Action<float> changed, Action<bool>? scrub = null, bool wide = false)
     {
         _value = initial;
         _step = step;
@@ -30,13 +30,13 @@ internal sealed partial class RightNumberField : Grid
         _scrub = scrub;
         Height = 25;
         Margin = new Thickness(8, 0);
-        ColumnDefinitions = new ColumnDefinitions("22,*,90");
+        ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : "22,*,90");
         var label = new TextBlock
         {
             Text = axis, FontSize = 11,
             Foreground = EditorTheme.TextSub,
             VerticalAlignment = VerticalAlignment.Center,
-            HorizontalAlignment = HorizontalAlignment.Center
+            HorizontalAlignment = wide ? HorizontalAlignment.Left : HorizontalAlignment.Center
         };
         _display = new TextBlock
         {
@@ -58,7 +58,7 @@ internal sealed partial class RightNumberField : Grid
         };
         _surface = new Border
         {
-            Height = 22, Background = EditorTheme.PanelHeaderBg,
+            Height = wide ? 25 : 22, Background = EditorTheme.PanelHeaderBg,
             BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(3),
@@ -75,7 +75,7 @@ internal sealed partial class RightNumberField : Grid
             }
         });
         ToolTip.SetTip(_surface, "单击编辑；水平拖动调整数值");
-        Grid.SetColumn(_surface, 2);
+        Grid.SetColumn(_surface, wide ? 1 : 2);
         Children.Add(label);
         Children.Add(_surface);
         WireInput();

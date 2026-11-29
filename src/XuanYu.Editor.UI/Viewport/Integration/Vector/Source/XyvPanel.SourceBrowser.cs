@@ -1,0 +1,79 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
+using Avalonia.Threading;
+using XuanYu.Editor.Xyv;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XyvPanel
+{
+    private readonly ContentControl _sourceHost = new();
+    private readonly Button _sourceEditToggle = new() { Content="高亮浏览" };
+    private readonly StackPanel _codeRows = new();
+    private readonly ScrollViewer _codeScroll = new() { HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,
+        VerticalScrollBarVisibility=ScrollBarVisibility.Auto, Background=Brushes.White };
+    private IReadOnlyDictionary<Guid,int> _sourceLines = new Dictionary<Guid,int>();
+    private string? _shownSource;
+    private int _highlightLine=-1;
+    private bool _editingSource=true;
+    private const double CodeLineHeight=15;
+
+    private void ToggleSourceEdit()
+    {
+        if(_editingSource) { PrepareEdit(); SyncSource(); }
+        _editingSource=!_editingSource;
+        _sourceEditToggle.Content=_editingSource?"高亮浏览":"编辑源码";
+        _sourceHost.Content=_editingSource?_source:_codeScroll;
+        if(_editingSource) _source.Focus();
+        else RefreshSourceBrowser();
+        NavigateSource(_layers.SelectedIndex);
+    }
+    private void RefreshSourceBrowser()
+    {
+        if(!_sourceOpen || _editingSource || _shownSource==_committedSource) return;
+        _shownSource=_committedSource; _sourceLines=XyvSourceIndex.Lines(_committedSource,_document.Tree);
+        _codeRows.Children.Clear(); _highlightLine=-1;
+        var lines=_committedSource.Replace("\r\n","\n").Split('\n');
+        for(int i=0;i<lines.Length;i++) _codeRows.Children.Add(XyvCodeLine.Create(i+1,lines[i],CodeLineHeight));
+        _codeScroll.Content=_codeRows;
+    }
+    private void NavigateSource(int index)
+    {
+        if(!_sourceOpen || _animationMode || _committingSource || _source.IsFocused) return;
+        if(index<0) { HighlightSource(-1); return; }
+        var id=_layers.SelectedId;
+        if(id==Guid.Empty) return;
+        if(_editingSource)
+        {
+            if(SourceDirty) return;
+            try
+            {
+                if(!XyvSourceIndex.Lines(_source.Text??"",_document.Tree).TryGetValue(id,out int line)) return;
+                var text=_source.Text??""; int start=0;
+                for(int i=1;i<line;i++) start=text.IndexOf('\n',start)+1;
+                int end=text.IndexOf('\n',start); if(end<0) end=text.Length;
+                _source.CaretIndex=start; _source.SelectionStart=start; _source.SelectionEnd=end;
+            }
+            catch(System.Xml.XmlException) { }
+            return;
+        }
+        if(_sourceLines.TryGetValue(id,out int target)) HighlightSource(target-1);
+    }
+    private void HighlightSource(int index)
+    {
+        if(_highlightLine>=0 && _highlightLine<_codeRows.Children.Count)
+            ((Border)_codeRows.Children[_highlightLine]).Background=Brushes.Transparent;
+        _highlightLine=index;
+        if(index<0 || index>=_codeRows.Children.Count) return;
+        _sourcePosition.Text=$"行 {index+1} · 图层定位 · SVG";
+        var row=(Border)_codeRows.Children[index]; row.Background=EditorTheme.AccentSoft;
+        Dispatcher.UIThread.Post(()=>
+        {
+            if(_highlightLine!=index || !_sourceOpen || _editingSource) return;
+            double y=Math.Max(0,row.Bounds.Y-_codeScroll.Viewport.Height/3);
+            _codeScroll.Offset=new Vector(0,Math.Min(y,Math.Max(0,_codeScroll.Extent.Height-_codeScroll.Viewport.Height)));
+        },DispatcherPriority.Loaded);
+    }
+}

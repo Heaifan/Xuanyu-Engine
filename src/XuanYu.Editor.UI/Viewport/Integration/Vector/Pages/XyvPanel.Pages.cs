@@ -1,0 +1,82 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using XuanYu.Editor.Xyv;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XyvPanel
+{
+    private static XyvDocument NewDocument() => new(XyvNativeScene.Compile);
+    private readonly Grid _pageBar = new() { ColumnDefinitions = new("*,Auto") };
+    private readonly StackPanel _pageTabs = new() { Orientation=Orientation.Horizontal, Spacing=2 };
+    private readonly Button _removePage = new() { Content="−" };
+
+    private Control BuildPageTabs()
+    {
+        Place(_pageBar,new ScrollViewer { Content=_pageTabs,
+            HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility=ScrollBarVisibility.Disabled },0);
+        var actions=new StackPanel { Orientation=Orientation.Horizontal, Spacing=2 };
+        Add(actions,"+",AddBlankPage); Add(actions,"重命名",RenamePage);
+        StyleButton(_removePage); _removePage.Click+=(_,_)=>Run(ConfirmRemovePage);
+        actions.Children.Add(_removePage); Place(_pageBar,actions,0,1);
+        return new Border { Background=EditorTheme.PanelHeaderBg, Child=_pageBar,
+            BorderBrush=EditorTheme.Border, BorderThickness=new Thickness(0,1,0,0) };
+    }
+    private void RefreshPageTabs()
+    {
+        _pageTabs.Children.Clear();
+        foreach(var page in _pages.Items)
+        {
+            var tab=new Button { Content=page.Name }; StyleButton(tab);
+            TopToolRow.Paint(tab,ReferenceEquals(page,_pages.Current));
+            tab.Click+=(_,_)=>Run(()=>SwitchPage(page)); _pageTabs.Children.Add(tab);
+        }
+        _removePage.IsEnabled=_pages.Items.Count>1;
+    }
+    private void SavePageSelection()
+    {
+        PrepareEdit();
+        _pages.Current.SelectedId=_layers.SelectedId;
+    }
+    private void ActivatePage()
+    {
+        _canvas.SetTool(XyvTool.Select);
+        Refresh(_document.IndexOf(_pages.Current.SelectedId)); RefreshPageTabs();
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => _canvas.FitAll(),
+            Avalonia.Threading.DispatcherPriority.Loaded);
+    }
+    private void SwitchPage(XyvPage page)
+    {
+        if(ReferenceEquals(page,_pages.Current)) return;
+        SavePageSelection(); _pages.Select(page); ActivatePage();
+    }
+    private void OpenPage(XyvDocument document,string name)
+    { SavePageSelection(); _pages.Add(document,name); ActivatePage(); }
+    private void AddBlankPage()
+    { SavePageSelection(); _pages.Add(NewDocument()); ActivatePage(); }
+    private void RenamePage()
+    {
+        var page=_pages.Current; var input=new TextBox { Text=page.Name, MinWidth=160 };
+        var save=new Button { Content="确认" }; StyleButton(save);
+        var flyout=new Flyout { Content=new StackPanel { Spacing=4, Children={input,save} } };
+        save.Click+=(_,_)=>Run(()=>
+        {
+            _pages.Rename(input.Text??""); flyout.Hide(); RefreshPageTabs();
+        });
+        flyout.ShowAt(_pageBar); input.Focus(); input.SelectAll();
+    }
+    private void ConfirmRemovePage()
+    {
+        var button=new Button { Content="确认删除本页" }; StyleButton(button);
+        var flyout=new Flyout { Content=new StackPanel { Spacing=4,
+            Children={Hint($"删除「{_pages.Current.Name}」？本页内容及撤销历史将移除。"),button} } };
+        button.Click+=(_,_)=>Run(()=>
+        {
+            PrepareEdit(); flyout.Hide(); _pages.RemoveCurrent(); ActivatePage();
+        });
+        flyout.ShowAt(_removePage);
+    }
+}

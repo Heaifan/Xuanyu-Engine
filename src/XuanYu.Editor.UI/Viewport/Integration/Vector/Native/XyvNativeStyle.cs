@@ -1,0 +1,36 @@
+using System.Xml.Linq;
+using XuanYu.Render;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed class XyvNativeStyle
+{
+    private static readonly string[] Inherited = ("fill stroke stroke-width fill-rule clip-rule fill-opacity stroke-opacity " +
+        "stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset stroke-miterlimit font-family font-size font-weight text-anchor letter-spacing").Split(' ');
+    private static readonly string[] Local = ["opacity", "clip-path", "filter"];
+    private readonly Dictionary<string,string> _values = new(StringComparer.Ordinal);
+    public XyvNativeStyle(XElement e, XyvNativeStyle? parent, string geometry)
+    {
+        if (parent is not null)
+            foreach (string key in Inherited)
+                if (parent._values.TryGetValue(key,out string? value)) _values[key]=value;
+        var allowed = ("id transform transform-origin style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display " + geometry).Split(' ',StringSplitOptions.RemoveEmptyEntries);
+        foreach (var a in e.Attributes())
+        {
+            if (a.IsNamespaceDeclaration) continue;
+            if (a.Name.NamespaceName.Length == 0 && IsStyle(a.Name.LocalName)) _values[a.Name.LocalName]=a.Value;
+            else if (a.Name.NamespaceName.Length != 0 || !allowed.Contains(a.Name.LocalName))
+                throw new InvalidDataException($"暂不支持 SVG 属性：{e.Name.LocalName}/{a.Name}。");
+        }
+        foreach (string part in ((string?)e.Attribute("style") ?? "").Split(';',StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var pair = part.Split(':',2,StringSplitOptions.TrimEntries);
+            if (pair.Length!=2 || !IsStyle(pair[0])) throw new InvalidDataException($"暂不支持 SVG style：{part}。");
+            _values[pair[0]]=pair[1];
+        }
+    }
+    private static bool IsStyle(string key) => Inherited.Contains(key) || Local.Contains(key);
+    public string Get(string name,string fallback) => _values.GetValueOrDefault(name,fallback);
+    public double Number(string name,double fallback) => _values.TryGetValue(name,out string? value) ? SvgMeshReader.ReadNumber(value) : fallback;
+    public double Alpha(string name) => Math.Clamp(Number(name,1),0,1);
+}

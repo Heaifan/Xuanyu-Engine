@@ -8,7 +8,6 @@ using XuanYu.Editor.UI.Top.Persistence;
 using XuanYu.Editor.UI.Top.Simulation;
 
 namespace XuanYu.Editor.UI;
-
 internal sealed partial class TopToolRow : Border
 {
     private readonly Workbench _wb;
@@ -20,7 +19,6 @@ internal sealed partial class TopToolRow : Border
         VerticalAlignment = VerticalAlignment.Center,
         Margin = new Thickness(8, 0, 0, 0)
     };
-
     public TopToolRow(Workbench wb, SceneFileCommands scene, SimulationMenu simulation,
         Action createCube, Action? createUnit = null)
     {
@@ -46,7 +44,6 @@ internal sealed partial class TopToolRow : Border
         row.Children.Add(_context);
         Child = row;
     }
-
     public void Refresh()
     {
         _project.IsVisible = _wb.CurrentId == PageId.Project;
@@ -59,31 +56,34 @@ internal sealed partial class TopToolRow : Border
         _context.Text = _wb.CurrentId == PageId.Terrain && !_wb.CanEditLocalTerrain
             ? "地形预览 · 不可雕刻" : _wb.Current.Title;
     }
-
+    internal void SetToolsContent(Control content) { _tools.Children.Clear(); _tools.Children.Add(content); }
     private static StackPanel MakePanel() => new()
     {
         Orientation = Orientation.Horizontal, Spacing = 4,
         VerticalAlignment = VerticalAlignment.Center
     };
-
     private static Button Add(StackPanel panel, string label, Action? action = null)
     {
-        var button = new Button { Content = label, FontSize = 12, Height = 28,
-            Padding = new Thickness(8, 3), Focusable = false,
-            BorderThickness = new Thickness(0) };
+        var button = new Button { Content = label };
+        StyleButton(button);
         if (action is not null) button.Click += (_, _) => action();
-        button.Resources["ButtonBackgroundDisabled"] = Brushes.Transparent;
-        button.Resources["ButtonBorderBrushDisabled"] = Brushes.Transparent;
-        button.Resources["ButtonForegroundDisabled"] = EditorTheme.TextMuted;
-        Paint(button, false);
         panel.Children.Add(button);
         return button;
     }
 
+    internal static void StyleButton(Button button)
+    {
+        button.FontSize = 12; button.Height = 28; button.Padding = new Thickness(8, 3);
+        button.Focusable = false; button.BorderThickness = new Thickness(0);
+        button.Resources["ButtonBackgroundDisabled"] = Brushes.Transparent;
+        button.Resources["ButtonBorderBrushDisabled"] = Brushes.Transparent;
+        button.Resources["ButtonForegroundDisabled"] = EditorTheme.TextMuted;
+        Paint(button, false);
+    }
+
     private static void AddUnavailable(StackPanel panel, params string[] labels)
     {
-        foreach (string label in labels)
-            Add(panel, label).IsEnabled = false;
+        foreach (string label in labels) Add(panel, label).IsEnabled = false;
     }
 
     private static void Divide(StackPanel panel) => panel.Children.Add(new Border
@@ -92,7 +92,7 @@ internal sealed partial class TopToolRow : Border
         VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0)
     });
 
-    private static void Paint(Button button, bool active)
+    internal static void Paint(Button button, bool active)
     {
         button.Background = active ? EditorTheme.AccentSoft : EditorTheme.TabIdle;
         button.Foreground = active ? EditorTheme.Accent : EditorTheme.TextSub;

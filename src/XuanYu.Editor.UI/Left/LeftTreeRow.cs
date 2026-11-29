@@ -16,7 +16,7 @@ internal sealed partial class LeftTreeRow : Button
     public event Action? ExpandRequested;
 
     public LeftTreeRow(LeftTreeNode node, int depth,
-        bool[] continuations, bool isLast)
+        bool[] continuations, bool isLast, Control? thumbnail = null)
     {
         _node = node;
         Height = 28;
@@ -50,8 +50,9 @@ internal sealed partial class LeftTreeRow : Button
         columns.Children.Add(expander);
         _icon = LeftSvgIcon.Create(node.Icon);
         _normalIconStroke = _icon.Stroke!;
-        Grid.SetColumn(_icon, 2);
-        columns.Children.Add(_icon);
+        Control visual = thumbnail ?? _icon;
+        Grid.SetColumn(visual, 2);
+        columns.Children.Add(visual);
         Grid.SetColumn(_title, 3);
         columns.Children.Add(_title);
         Content = columns;

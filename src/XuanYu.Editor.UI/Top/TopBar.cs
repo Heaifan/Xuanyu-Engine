@@ -49,6 +49,8 @@ public sealed class TopBar : Border
         Refresh();
     }
 
+    internal void SetToolsContent(Control content) => _tools.SetToolsContent(content);
+
     public void Refresh()
     {
         _pages.Refresh();

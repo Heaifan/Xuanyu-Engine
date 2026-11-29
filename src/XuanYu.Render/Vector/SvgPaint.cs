@@ -4,28 +4,48 @@ using System.Xml.Linq;
 
 namespace XuanYu.Render;
 
-internal readonly record struct SvgPaint(Vector3? Fill, Vector3? Stroke, float StrokeWidth, bool EvenOdd, float FillOpacity)
+internal readonly record struct SvgPaint(string Fill, string Stroke, float StrokeWidth,
+    bool EvenOdd, float FillOpacity, float StrokeOpacity, float Opacity)
 {
-    public static SvgPaint Default => new(Vector3.Zero, null, 1, false, 1);
-    private const string StyleNames = "id fill stroke stroke-width fill-rule transform fill-opacity";
+    public static SvgPaint Default => new("black", "none", 1, false, 1, 1, 1);
+    private const string PaintNames = "fill stroke stroke-width fill-rule fill-opacity stroke-opacity opacity";
+    private const string StyleNames = "id transform style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display " + PaintNames;
 
-    public SvgPaint Apply(XElement e) => new(
-        e.Attribute("fill") is { } f ? Color(f.Value) : Fill,
-        e.Attribute("stroke") is { } s ? Color(s.Value) : Stroke,
-        e.Attribute("stroke-width") is { } w ? SvgNumbers.NonNegative(w.Value) : StrokeWidth,
-        e.Attribute("fill-rule") is { } r ? r.Value switch
-        { "evenodd" => true, "nonzero" => false, _ => throw new InvalidDataException("无效 fill-rule。") } : EvenOdd, e.Attribute("fill-opacity") is { } alpha ? Math.Clamp(SvgNumbers.Value(alpha.Value),0,1) : FillOpacity);
+    public SvgPaint Apply(XElement e)
+    {
+        var style = ReadStyle((string?)e.Attribute("style"));
+        string? Get(string name) => style.TryGetValue(name, out var value) ? value : (string?)e.Attribute(name);
+        float Alpha(string name, float fallback) => Get(name) is { } value
+            ? Math.Clamp(SvgNumbers.Value(value), 0, 1) : fallback;
+        return new(Get("fill") ?? Fill, Get("stroke") ?? Stroke,
+            Get("stroke-width") is { } w ? SvgNumbers.NonNegative(w) : StrokeWidth,
+            Get("fill-rule") is { } r ? r switch
+            { "evenodd" => true, "nonzero" => false, _ => throw new InvalidDataException("无效 fill-rule。") } : EvenOdd,
+            Alpha("fill-opacity", FillOpacity), Alpha("stroke-opacity", StrokeOpacity), Alpha("opacity", 1));
+    }
+
+    private static Dictionary<string, string> ReadStyle(string? value)
+    {
+        Dictionary<string, string> result = new(StringComparer.Ordinal);
+        foreach (var item in (value ?? "").Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            var pair = item.Split(':', 2, StringSplitOptions.TrimEntries);
+            if (pair.Length != 2 || !PaintNames.Split(' ').Contains(pair[0]) || pair[1].Length == 0)
+                throw new InvalidDataException($"暂不支持 SVG style：{item}。");
+            result[pair[0]] = pair[1];
+        }
+        return result;
+    }
 
     public static void CheckAttributes(XElement e, string geometry)
     {
         var allowed = (StyleNames + " " + geometry).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         foreach (var a in e.Attributes())
-            if (!a.IsNamespaceDeclaration && (a.Name.Namespace != XNamespace.None ||
-                !allowed.Contains(a.Name.LocalName)))
+            if (!a.IsNamespaceDeclaration && (a.Name.Namespace != XNamespace.None || !allowed.Contains(a.Name.LocalName)))
                 throw new InvalidDataException($"暂不支持 SVG 属性：{e.Name.LocalName}/{a.Name}。");
     }
 
-    private static Vector3? Color(string text)
+    public static Vector3? Color(string text)
     {
         text = text.Trim().ToLowerInvariant();
         if (text == "none") return null;

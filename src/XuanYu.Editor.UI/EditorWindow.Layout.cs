@@ -39,6 +39,7 @@ public sealed partial class EditorWindow
         workspace.Children.Add(rightSplit);
         workspace.Children.Add(bottomSplit);
         BindBottomFold(bottom, workspace, bottomSplit);
+        AttachTools(workspace, bottom, bottomSplit, viewport, leftSplit, rightSplit);
         return workspace;
     }
 
