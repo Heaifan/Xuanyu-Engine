@@ -19,6 +19,7 @@ public sealed class test_G07ViewportEnvironment
         {
             using (var stream = File.Create(path)) stream.SetLength(NasademTile.ByteLength);
             var wb = new Workbench(use3D: true);
+            var localMesh = wb.Scene.Objects[0].Mesh;
             wb.ImportTerrain(path);
             var source = wb.G07PreviewSource!;
             using var cpu = await source.LoadG07DatasetAsync(path, 512);
@@ -28,8 +29,31 @@ public sealed class test_G07ViewportEnvironment
             var anchor = new EnuFrame(source.G07Origin);
             Assert.True(Pick(23.5, 120.5));
             Assert.False(Pick(23.5, 119.99));
-            wb.SetSkyEnabled(true);
+
+            wb.SetSkyEnabled(false);
+            wb.SetWorldGridEnabled(false);
             wb.SetTerrainGridEnabled(false);
+            var camera = source.Camera;
+            var target = camera.Target;
+            var eye = camera.PositionEcef;
+            foreach (PageId page in Enum.GetValues<PageId>())
+            {
+                wb.SwitchTo(page);
+                Assert.Same(camera, wb.GeoTerrainCamera);
+                Assert.Null(wb.ActiveCamera);
+                Assert.Equal(target, camera.Target);
+                Assert.Equal(eye, camera.PositionEcef);
+                Assert.DoesNotContain(wb.G07EnvironmentDraws(source, cpu, 800, 600),
+                    draw => ReferenceEquals(draw.Mesh, localMesh));
+            }
+            wb.SwitchTo(PageId.Project);
+            var yaw = camera.YawRadians;
+            wb.NavigateGeoTerrain(20f, 0f, 0f, false, 600);
+            Assert.NotEqual(yaw, camera.YawRadians);
+            wb.SwitchTo(PageId.Terrain);
+            Assert.Same(camera, wb.GeoTerrainCamera);
+
+            wb.SetSkyEnabled(true);
             var sky = Assert.Single(wb.G07EnvironmentDraws(source, cpu, 800, 600));
             Assert.Equal("editor/sky-gradient", sky.Mesh.AssetId);
             wb.SetSkyEnabled(false);
@@ -41,14 +65,16 @@ public sealed class test_G07ViewportEnvironment
             Assert.Contains(Enumerable.Range(0, vertices.Length / 7), i =>
             {
                 int j = i * 7;
-                var p = Wgs84.ToGeo(anchor.ToEcef(new EnuPosition(vertices[j], vertices[j+1], vertices[j+2])));
+                var p = Wgs84.ToGeo(anchor.ToEcef(
+                    new EnuPosition(vertices[j], vertices[j + 1], vertices[j + 2])));
                 return p.LongitudeDegrees < 120 || p.LongitudeDegrees > 121 ||
                     p.LatitudeDegrees < 23 || p.LatitudeDegrees > 24;
             });
             Assert.DoesNotContain(Enumerable.Range(0, vertices.Length / 7), i =>
             {
                 int j = i * 7;
-                var p = Wgs84.ToGeo(anchor.ToEcef(new EnuPosition(vertices[j], vertices[j+1], vertices[j+2])));
+                var p = Wgs84.ToGeo(anchor.ToEcef(
+                    new EnuPosition(vertices[j], vertices[j + 1], vertices[j + 2])));
                 return p.LongitudeDegrees > 120.05 && p.LongitudeDegrees < 120.95 &&
                     p.LatitudeDegrees > 23.05 && p.LatitudeDegrees < 23.95;
             });

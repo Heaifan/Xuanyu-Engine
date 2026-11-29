@@ -48,24 +48,27 @@ internal sealed partial class XyvPanel
     {
         bool dirty = SourceDirty;
         _sourceToggle.Content = dirty ? "SVG 源码 *" : "SVG 源码";
-        _applySource.IsEnabled = !_animationMode;
-        _discardSource.IsEnabled = dirty && !_animationMode;
-        _undo.IsEnabled = !_animationMode && (dirty || _document.CanUndo);
-        _redo.IsEnabled = !_animationMode && !dirty && _document.CanRedo;
+        _applySource.IsEnabled = true;
+        _discardSource.IsEnabled = dirty;
+        _undo.IsEnabled = dirty || _document.CanUndo;
+        _redo.IsEnabled = !dirty && _document.CanRedo;
         HistoryChanged?.Invoke();
         _sourceFeedback.Foreground = _sourceError is null ? EditorTheme.TextSub : Brushes.IndianRed;
         _sourceFeedback.Text = !dirty ? "已保存到当前页面（未写入磁盘）。" : _sourceError is { } error
             ? $"SVG 无效：{error} · 保留上次有效画面；放弃修改后可继续编辑。" : "正在解析 SVG，稍后自动保存…";
+        var animations = _document.Animations;
+        string animationStatus = animations.Count == 0 ? "" :
+            $" · SMIL {animations.Count} 项 · 目标未解析 {animations.Count(a => !a.HasTarget)} 项";
         _status.Text = dirty ? $"XYV · {_sourceFeedback.Text}"
-            : $"XYV · 图层 {_document.Layers.Count} · Avalonia 矢量绘制";
+            : _animationMode ? $"XYV · 动画编辑{animationStatus}" : $"XYV · 图层 {_document.Layers.Count} · Avalonia 矢量绘制{animationStatus}" + (animations.Count == 0 ? "" : " · 静态基准预览，尚未播放");
     }
 
     private void ApplySource() => Run(() =>
     {
-        PrepareEdit();
+        PrepareSourceEdit();
         int caret=_source.CaretIndex;
         if(_committedSource!=_document.FormattedSource) { SyncSource(); _source.CaretIndex=Math.Min(caret,(_source.Text??"").Length); }
-        _canvas.FitAll();
+        if (!_animationMode) _canvas.FitAll();
         _sourceFeedback.Text = "已保存到当前页面（未写入磁盘）。";
     });
 

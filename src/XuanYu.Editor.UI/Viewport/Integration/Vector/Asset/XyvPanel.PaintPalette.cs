@@ -12,7 +12,7 @@ internal sealed partial class XyvPanel
     {
         var doc=_document;
         bool selected=index>=0 && index<doc.Layers.Count;
-        _fill.IsEnabled=_stroke.IsEnabled=_lineWidth.IsEnabled=selected;
+        _lineWidth.IsReadOnly=!selected;
         _fill.Content=PaintSwatch(selected?doc.PaintValue(index,"fill"):"—");
         _stroke.Content=PaintSwatch(selected?doc.PaintValue(index,"stroke"):"—");
         _lineWidth.Text=selected?doc.PaintValue(index,"stroke-width"):"";

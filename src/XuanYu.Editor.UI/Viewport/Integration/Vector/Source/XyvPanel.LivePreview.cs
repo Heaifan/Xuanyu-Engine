@@ -19,7 +19,7 @@ internal sealed partial class XyvPanel
         _source.TextChanged += (_, _) =>
         {
             UpdateSourcePosition(); _sourceTimer.Stop(); _sourceError=null;
-            if(SourceDirty) _sourceTimer.Start();
+            if(SourceDirty) { if (_animationMode) PauseAnimation(); _sourceTimer.Start(); }
             UpdateSourceState();
         };
         _source.AddHandler(KeyDownEvent, (_,e)=>
@@ -32,7 +32,7 @@ internal sealed partial class XyvPanel
     private void RefreshSourcePreview()
     {
         _sourceTimer.Stop();
-        if(!SourceDirty || _animationMode) return;
+        if(!SourceDirty) return;
         string text=_source.Text??"";
         XyvDocument preview;
         try
@@ -45,18 +45,24 @@ internal sealed partial class XyvPanel
         var selected=_layers.SelectedId;
         bool fit=!_document.HasDrawable || _document.ViewBox!=preview.ViewBox;
         _sourceError=null; _committedSource=text;
-        if(_document.ApplyPreview(preview))
+        bool changed = _document.ApplyPreview(preview);
+        if(changed)
         {
             _committingSource=true;
             try { ShowDocument(_document,_document.IndexOf(selected)); if(fit) _canvas.FitAll(); }
             finally { _committingSource=false; }
         }
         UpdateSourceState(); RefreshSourceBrowser();
+        if (changed && _animationMode) EnterAnimation(false);
     }
 
     private void PrepareEdit()
     {
         if(_animationMode) throw new InvalidOperationException("请先切换至矢量编辑模式。");
+        PrepareSourceEdit();
+    }
+    private void PrepareSourceEdit()
+    {
         if(!SourceDirty) return;
         RefreshSourcePreview();
         if(SourceDirty) throw new InvalidOperationException("请先修复或放弃无效的 SVG 源码草稿。");
@@ -64,6 +70,7 @@ internal sealed partial class XyvPanel
 
     private void DiscardSource()
     {
-        Refresh(-1); _status.Text="XYV · 已放弃无效或未提交源码";
+        Refresh(-1); if (_animationMode) EnterAnimation(false);
+        _status.Text="XYV · 已放弃无效或未提交源码";
     }
 }

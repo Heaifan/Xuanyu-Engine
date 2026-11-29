@@ -9,7 +9,8 @@ public sealed partial class XyvDocument
     private static readonly XNamespace Ns = "http://www.w3.org/2000/svg";
     private readonly Stack<State> _undo = new(), _redo = new();
     private State _state = new(new XElement(Ns + "svg", new XAttribute("xmlns", Ns.NamespaceName), new XAttribute("viewBox", "0 0 100 100")), null, new(0, 0, 100, 100), []);
-    private sealed record State(XElement Root, RenderMesh? Mesh, SvgViewBox ViewBox, IReadOnlyList<SvgLayerRange> Ranges, IXyvVisual? Visual = null);
+    private sealed record State(XElement Root, RenderMesh? Mesh, SvgViewBox ViewBox, IReadOnlyList<SvgLayerRange> Ranges,
+        IXyvVisual? Visual = null, IReadOnlyList<XyvAnimationInfo>? Animations = null);
 
     public RenderMesh? Mesh => _state.Mesh;
     public SvgViewBox ViewBox => _state.ViewBox;
@@ -17,6 +18,7 @@ public sealed partial class XyvDocument
     public bool CanUndo => _undo.Count > 0;
     public bool CanRedo => _redo.Count > 0;
     public IReadOnlyList<string> Layers => Nodes(_state.Root).Select(e => e.Name.LocalName).ToArray();
+    public IReadOnlyList<XyvAnimationInfo> Animations => _state.Animations ?? Array.Empty<XyvAnimationInfo>();
 
     public void Open(Stream source)
     {
@@ -75,17 +77,18 @@ public sealed partial class XyvDocument
 
     private State Compile(XElement root, bool allowEmpty = false)
     {
+        if (_compileVisual is not null) EnsureLayerIds(root);
+        var animations = XyvSvgAnimationReader.Read(root);
+        var frame = animations.Count == 0 ? root : XyvSvgAnimationReader.BaseFrame(root);
         if (_compileVisual is { } compile)
         {
-            EnsureLayerIds(root);
-            var visual = compile(root);
+            var visual = compile(frame);
             if (!visual.HasDrawable && !allowEmpty && !EditableNodes(root).Any()) throw new InvalidDataException("SVG 没有可绘制的图元。");
-            return new(root, null, visual.ViewBox, [], visual);
+            return new(root, null, visual.ViewBox, [], visual, animations);
         }
         List<SvgLayerRange> ranges = [];
-        var mesh = SvgMeshReader.ReadDocument("xyv/preview", root, out var viewBox, ranges);
+        var mesh = SvgMeshReader.ReadDocument("xyv/preview", frame, out var viewBox, ranges);
         if (mesh is null && !allowEmpty) throw new InvalidDataException("SVG 没有可绘制的图元。");
-        return new(root, mesh, viewBox, ranges);
+        return new(root, mesh, viewBox, ranges, Animations: animations);
     }
-
 }

@@ -42,7 +42,7 @@ internal sealed partial class XyvPanel
         _sourceToggle.Click += (_, _) => { _sourceOpen = !_sourceOpen; UpdateSourceView(); if(_sourceOpen && _editingSource) _source.Focus(); };
         ToolTip.SetTip(_sourceToggle, "展开或收起源码栏");
         Place(row, _sourceToggle, 0, 1);
-        Add(_viewCommands, "适合画布", _canvas.FitAll);
+        Add(_viewCommands, "适合画布", () => { if (_animationMode) _canvas.FitAnimationPage(); else _canvas.FitAll(); });
         StyleButton(_zoom); _zoom.Click += (_, _) => _canvas.ResetZoom();
         _zoom.MinWidth = 64;
         ToolTip.SetTip(_zoom, "当前缩放 · 单击恢复 100%"); _viewCommands.Children.Add(_zoom);
@@ -80,8 +80,8 @@ internal sealed partial class XyvPanel
 
     private void UpdateSourceView()
     {
-        bool show = !_animationMode && _sourceOpen;
-        _sourceToggle.IsVisible = !_animationMode;
+        bool show = _sourceOpen;
+        _sourceToggle.IsVisible = true;
         if (_sourceArea.IsVisible != show)
         {
             _sourceWorkspace.ColumnDefinitions[0].MinWidth = show ? 180 : 0;

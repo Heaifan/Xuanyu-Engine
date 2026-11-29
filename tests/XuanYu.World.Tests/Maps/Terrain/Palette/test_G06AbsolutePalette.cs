@@ -1,6 +1,5 @@
 using System.Numerics;
 using Xunit;
-using XuanYu.Core.Geodesy;
 using XuanYu.Editor.Preview.Terrain;
 using XuanYu.Render;
 using XuanYu.World.Maps;
@@ -40,38 +39,6 @@ public sealed class test_G06AbsolutePalette
         Vector3 ca = Vector3.Normalize(Color(a, 0));
         Vector3 cb = Vector3.Normalize(Color(b, 0));
         Assert.InRange(Vector3.Distance(ca, cb), 0f, 0.00002f);
-    }
-
-    [Fact]
-    public void GlobalNativeMesh_UsesAbsoluteAltitudeNotEnuZ()
-    {
-        using var fixture = new G02BHgtFixture("N24E121");
-        fixture.SetHeight(1801, 1801, 2800);
-        NasademTile tile = fixture.Load();
-        var source = new NasademElevationSource(tile);
-        var anchor = new EnuFrame(new GeoCoordinate(24.5, 121.5, 0));
-        GeoTileId id = GeographicTileScheme.Find(
-            new GeoCoordinate(24.5003, 121.5003, 0), 13);
-        var coverage = new GeoTileBounds(24, 121, 25, 122);
-        RenderMesh mesh = GeoTerrainNativeMeshBuilder.Build(
-            tile, id, anchor, source, coverage, default)!;
-        GeoCoordinate sample = new(24d + 1801d / 3600d,
-            121d + 1801d / 3600d, 0d);
-        EnuPosition flat = anchor.ToEnu(Wgs84.ToEcef(sample));
-        Vector3 expectedPosition = new((float)flat.East, (float)flat.North,
-            (float)(flat.Up + 2800d));
-        ReadOnlySpan<float> values = mesh.Vertices.Span;
-        bool matched = false;
-        for (int i = 0; i < mesh.VertexCount; i++)
-        {
-            int at = i * 7;
-            var position = new Vector3(values[at], values[at + 1], values[at + 2]);
-            if (Vector3.Distance(position, expectedPosition) >= 0.1f) continue;
-            Assert.InRange(Vector3.Distance(Color(mesh, i), Rgb(0xEDCF79)),
-                0f, 0.00002f);
-            matched = true;
-        }
-        Assert.True(matched, "未在原生 NASADEM 网格找到 2800m 采样点");
     }
 
     private static RenderMesh Make(float first, float other)

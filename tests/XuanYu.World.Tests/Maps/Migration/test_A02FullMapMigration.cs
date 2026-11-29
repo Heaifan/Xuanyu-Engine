@@ -7,19 +7,19 @@ namespace XuanYu.World.Tests.Maps.Migration;
 public sealed class test_A02FullMapMigration
 {
     [Fact]
-    public void MapTypes_ShouldBelongToMapAssembly()
+    public void MapContractsBelongToMapAssemblyOnly()
     {
         var map = typeof(GeoTileId).Assembly;
         Assert.Equal("XuanYu.Map", map.GetName().Name);
-        Assert.Same(map, typeof(MapDocument).Assembly);
-        Assert.Same(map, typeof(NasademTile).Assembly);
-        Assert.Same(map, typeof(NasademElevationSource).Assembly);
-        Assert.Same(map, typeof(GeoTerrainViewSession).Assembly);
-    }
-
-    [Fact]
-    public void WorldAssembly_ShouldNotOwnMapTypes()
-    {
+        Type[] contracts =
+        [
+            typeof(MapDocument), typeof(TerrainHeightField),
+            typeof(TerrainWaterMask), typeof(MapGeoReference),
+            typeof(NasademTile), typeof(NasademElevationSource),
+            typeof(GeoTerrainViewSession)
+        ];
+        foreach (Type contract in contracts)
+            Assert.Same(map, contract.Assembly);
         var world = typeof(WorldAssemblyMarker).Assembly;
         Assert.Null(world.GetType("XuanYu.World.Maps.MapDocument"));
         Assert.Null(world.GetType("XuanYu.World.Maps.GeoTileId"));

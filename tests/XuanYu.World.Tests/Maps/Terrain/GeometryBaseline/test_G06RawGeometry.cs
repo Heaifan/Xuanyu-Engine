@@ -8,6 +8,15 @@ using XuanYu.World.Maps;
 
 namespace XuanYu.World.Tests.Maps;
 
+public sealed class G06GeometryFactAttribute : FactAttribute
+{
+    public G06GeometryFactAttribute()
+    {
+        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("XYE_G06_R04_HGT")))
+            Skip = "需要显式指定真实 HGT：XYE_G06_R04_HGT";
+    }
+}
+
 public sealed class test_G06RawGeometry(ITestOutputHelper output)
 {
     [G06GeometryFact]

@@ -1,5 +1,6 @@
 using Xunit;
 using XuanYu.Editor.Pages;
+using XuanYu.Editor.TerrainEditing;
 
 namespace XuanYu.World.Tests;
 
@@ -16,8 +17,11 @@ public sealed class test_E5UX01TerrainToolGroup
         wb.SelectTerrainToolGroup(TerrainToolGroup.Generation);
         Assert.True(wb.IsTerrainMountainTool);
         Assert.Equal(TerrainToolGroup.Generation, wb.ActiveTerrainToolGroup);
+        wb.SetTerrainMountainHeight(30f);
+        wb.SetTerrainBrush(new TerrainBrushSettings(8f, 0.5f, 0.5f));
         wb.SelectTerrainToolGroup(TerrainToolGroup.Evolution);
         Assert.True(wb.IsTerrainThermalTool);
+        Assert.False(wb.IsTerrainMountainTool);
         wb.SelectTerrainRainTool();
         Assert.Equal(TerrainToolGroup.Evolution, wb.ActiveTerrainToolGroup);
         wb.SelectTerrainToolGroup(TerrainToolGroup.Evolution);
@@ -27,6 +31,9 @@ public sealed class test_E5UX01TerrainToolGroup
         Assert.False(wb.IsTerrainRainTool);
         wb.SelectTerrainSmoothTool();
         Assert.Equal(TerrainToolGroup.Sculpt, wb.ActiveTerrainToolGroup);
+        Assert.False(wb.IsTerrainMountainTool);
+        Assert.Equal(30f, wb.TerrainMountainHeight);
+        Assert.Equal(0.5f, wb.TerrainBrush.Strength);
         Assert.Equal(before, field.Samples.ToArray());
         Assert.False(wb.CanUndoTerrain);
     }

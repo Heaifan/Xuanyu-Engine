@@ -22,7 +22,7 @@ internal sealed partial class XyvPanel
 
     private void ToggleSourceEdit()
     {
-        if(_editingSource) { PrepareEdit(); SyncSource(); }
+        if(_editingSource) { PrepareSourceEdit(); SyncSource(); }
         _editingSource=!_editingSource;
         _sourceEditToggle.Content=_editingSource?"高亮浏览":"编辑源码";
         _sourceHost.Content=_editingSource?_source:_codeScroll;
@@ -41,7 +41,7 @@ internal sealed partial class XyvPanel
     }
     private void NavigateSource(int index)
     {
-        if(!_sourceOpen || _animationMode || _committingSource || _source.IsFocused) return;
+        if(!_sourceOpen || _committingSource || _source.IsFocused) return;
         if(index<0) { HighlightSource(-1); return; }
         var id=_layers.SelectedId;
         if(id==Guid.Empty) return;
@@ -67,7 +67,7 @@ internal sealed partial class XyvPanel
             ((Border)_codeRows.Children[_highlightLine]).Background=Brushes.Transparent;
         _highlightLine=index;
         if(index<0 || index>=_codeRows.Children.Count) return;
-        _sourcePosition.Text=$"行 {index+1} · 图层定位 · SVG";
+        _sourcePosition.Text=$"行 {index+1} · 源码定位 · SVG";
         var row=(Border)_codeRows.Children[index]; row.Background=EditorTheme.AccentSoft;
         Dispatcher.UIThread.Post(()=>
         {
