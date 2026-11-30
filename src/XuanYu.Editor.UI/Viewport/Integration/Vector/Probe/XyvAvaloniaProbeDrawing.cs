@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI;
 internal static class XyvAvaloniaProbeDrawing
 {
     public const int Width=240, Height=120;
-    public static readonly string[] Names=["线性渐变","径向渐变","整体透明度","独立透明度","路径裁剪","平铺纹理","模糊效果","曲线及描边","文字及复用变换"];
+    public static readonly string[] Names=["线性渐变","径向渐变","整体透明度","独立透明度","路径裁剪","平铺纹理","模糊效果","曲线及描边","文字及复用变换","可见性继承","模糊与原图合成"];
     private static readonly string[] Samples=[
         """<g><linearGradient id="p" x2="0%" y2="100%"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><rect x="10" y="10" width="220" height="100" fill="url(#p)"/></g>""",
         """<defs><radialGradient id="p"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient></defs><ellipse cx="120" cy="60" rx="100" ry="50" fill="url(#p)"/>""",
@@ -17,7 +17,8 @@ internal static class XyvAvaloniaProbeDrawing
         """<defs><pattern id="p" x="10" y="10" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="white"/><rect width="8" height="8"/><rect x="8" y="8" width="8" height="8"/></pattern></defs><rect x="10" y="10" width="220" height="100" fill="url(#p)"/>""",
         """<defs><filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect x="80" y="35" width="80" height="50" filter="url(#f)"/>""",
         """<path d="M 442 103 C 452 98 466 98 471 102 L 470 160 C 462 164 450 162 442 155 Z" fill="#4682b4" stroke="#000080" stroke-width="3" transform="translate(-420 -80)"/><path d="M75 90 L100 25 L145 90 L210 25" fill="none" stroke="#000080" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 4"/>""",
-        """<defs><path id="p" d="M0 0 L48 0 L24 40 Z" fill="#4682b4" stroke="#000080" stroke-width="2"/></defs><text x="30" y="38" font-family="Arial" font-size="28">316 · XYV</text><use href="#p" x="40" y="60"/><use href="#p" x="140" y="60"/>"""
+        """<defs><path id="p" d="M0 0 L48 0 L24 40 Z" fill="#4682b4" stroke="#000080" stroke-width="2"/></defs><text x="30" y="38" font-family="Arial" font-size="28">316 · XYV</text><use href="#p" x="40" y="60"/><use href="#p" x="140" y="60"/>""",
+        XyvStaticCompatibilityProbe.VisibilitySample,XyvStaticCompatibilityProbe.GlowSample
     ];
     public static void Draw(DrawingContext c,int sample) => ((XyvNativeScene)Document(sample).Visual!).Draw(c,Matrix.Identity);
     private static XyvDocument Document(int sample)
@@ -30,6 +31,7 @@ internal static class XyvAvaloniaProbeDrawing
     {
         VerifyInlineResources();
         XyvCdProbe.Verify();
+        XyvStaticCompatibilityProbe.Verify();
         var doc=Document(8); string original=doc.Svg;
         if (doc.Layers.Count!=3 || doc.PickLayer(new(64,75))!=1 || doc.PickLayer(new(164,75))!=2)
             throw new InvalidOperationException("SVG 本地 use 及拾取失败。");

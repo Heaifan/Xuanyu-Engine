@@ -42,6 +42,7 @@ internal sealed partial class XyvPanel
         _sourceToggle.Click += (_, _) => { _sourceOpen = !_sourceOpen; UpdateSourceView(); if(_sourceOpen && _editingSource) _source.Focus(); };
         ToolTip.SetTip(_sourceToggle, "展开或收起源码栏");
         Place(row, _sourceToggle, 0, 1);
+        Add(_viewCommands, "尺寸", OpenCanvasSize);
         Add(_viewCommands, "适合画布", () => { if (_animationMode) _canvas.FitAnimationPage(); else _canvas.FitAll(); });
         StyleButton(_zoom); _zoom.Click += (_, _) => _canvas.ResetZoom();
         _zoom.MinWidth = 64;

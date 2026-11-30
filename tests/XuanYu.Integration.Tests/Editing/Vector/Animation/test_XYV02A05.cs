@@ -10,7 +10,7 @@ public sealed class test_XYV02A05
     [Fact]
     public void ChannelsUseActualKeyTimesAndSourceOrder()
     {
-        var doc = XyvDocument.ParsePreview(Svg("<animateMotion dur='2s' path='M0 0 L10 10'/><animate attributeName='opacity' values='1;0;1' keyTimes='0;0.25;1' begin='1s' dur='4s' repeatCount='2'/><set attributeName='opacity' to='0.5' dur='1s'/>"));
+        var doc = XyvDocument.ParsePreview(Svg("<animateMotion dur='2s' path='M0 0 A5 5 0 0 1 10 10'/><animate attributeName='opacity' values='1;0;1' keyTimes='0;0.25;1' begin='1s' dur='4s' repeatCount='2'/><set attributeName='opacity' to='0.5' dur='1s'/>"));
         var playback = doc.CreatePlayback();
         Assert.Single(playback.Diagnostics); Assert.Equal(2, playback.Channels.Count);
         var track = playback.Channels[0]; Assert.Equal(1, track.SourceIndex);
@@ -24,7 +24,7 @@ public sealed class test_XYV02A05
     [Fact]
     public void SourceEditAndHistoryRebuildTimelineWithoutMutatingOriginalPlayback()
     {
-        string first = Svg("<animate attributeName='opacity' values='1;0;1' dur='2s'/>");
+        string first = Svg("<animate attributeName='opacity' values='0;1;0' dur='2s'/>");
         var doc = XyvDocument.ParsePreview(first); var initial = doc.CreatePlayback();
         doc.ApplySource(first.Replace("2s", "4s"));
         Assert.Equal(new double[] { 0, 2, 4 }, doc.CreatePlayback().Channels.Single().KeySeconds.ToArray());

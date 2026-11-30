@@ -31,7 +31,7 @@ internal sealed partial class XyvCanvas
         if(handle is { IsAnchor:true }) _activeHandle=handle;
         else
         {
-            int hit=_selected>=0 && FindSegment(doc,_selected,p) is not null?_selected:doc.PickLayer(DocumentAt(p));
+            int hit=_selected>=0 && FindSegment(doc,_selected,p) is not null?_selected:PickPreviewLayer(doc, DocumentAt(p));
             if(hit<0) return false;
             if(_selected<0 || !IsWithin(doc,hit,_selected) || _tool==XyvTool.Nodes && doc.Tree[_selected].Kind!="path")
             { SetSelection(hit); SelectionChanged?.Invoke(hit); }

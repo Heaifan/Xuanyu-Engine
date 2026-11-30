@@ -28,7 +28,8 @@ internal sealed partial class XyvPanel
         _sourceHost.Content=_editingSource?_source:_codeScroll;
         if(_editingSource) _source.Focus();
         else RefreshSourceBrowser();
-        NavigateSource(_layers.SelectedIndex);
+        if (_animationMode && _animationTracks.SelectedChannel is { } channel) NavigateAnimationSource(channel.SourceIndex);
+        else NavigateSource(_layers.SelectedIndex);
     }
     private void RefreshSourceBrowser()
     {
@@ -36,7 +37,14 @@ internal sealed partial class XyvPanel
         _shownSource=_committedSource; _sourceLines=XyvSourceIndex.Lines(_committedSource,_document.Tree);
         _codeRows.Children.Clear(); _highlightLine=-1;
         var lines=_committedSource.Replace("\r\n","\n").Split('\n');
-        for(int i=0;i<lines.Length;i++) _codeRows.Children.Add(XyvCodeLine.Create(i+1,lines[i],CodeLineHeight));
+        for(int i=0;i<lines.Length;i++)
+        {
+            int line = i + 1;
+            var row = XyvCodeLine.Create(line, lines[i], CodeLineHeight);
+            row.PointerPressed += (_, e) =>
+            { if (e.GetCurrentPoint(row).Properties.IsLeftButtonPressed) Run(() => PickSourceLine(line)); };
+            _codeRows.Children.Add(row);
+        }
         _codeScroll.Content=_codeRows;
     }
     private void NavigateSource(int index)

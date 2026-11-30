@@ -36,7 +36,7 @@ internal sealed partial class XyvPanel
             string path = LocalPath(file);
             if (!string.Equals(Path.GetExtension(path), ".svg", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("请选择 .svg 扩展名。");
-            PrepareEdit();
+            PrepareSourceEdit();
             if (!_document.HasDrawable) throw new InvalidOperationException("空画布不能导出。");
             using var target = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
             _document.Export(target);

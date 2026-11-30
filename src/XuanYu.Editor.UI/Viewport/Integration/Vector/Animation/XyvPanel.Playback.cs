@@ -14,31 +14,33 @@ internal sealed partial class XyvPanel
     private void EnterAnimation(bool reset = true)
     {
         PauseAnimation(); _playback = _document.CreatePlayback();
-        _animationTracks.Bind(_playback);
+        _animationTracks.Bind(_playback, _document, reset);
+        BindCurveChannels(_playback);
         ShowAnimationChannel(null);
         ClearKeyInspector();
-        _animationIssues.ItemsSource = _playback.Diagnostics;
-        _animationSummary.Text = $"可求值 {_playback.TrackCount}/{_document.Animations.Count} · 未支持 {_playback.Diagnostics.Count} 项";
+        UpdateAnimationProblems();
         if (reset) _animationLoop.IsChecked = _playback.HasIndefinite;
         SeekAnimation(reset ? 0 : Math.Min(_animationPosition, _playback.Duration));
+        SyncChannelsFromLayers();
         if (reset) Dispatcher.UIThread.Post(() => { if (_animationMode) _canvas.FitAnimationPage(); }, DispatcherPriority.Loaded);
     }
-
     private void ExitAnimation()
     {
-        PauseAnimation(); _playback = null;
+        PauseAnimation(); _playback = null; _problemButton.IsVisible = false;
+        BindCurveChannels(null); _canvas.SetLayerFocus([]);
         _canvas.SetDocument(_document.ViewBox, _document.Visual as XyvNativeScene, false);
     }
-
     private void StartAnimation()
     {
         if (SourceDirty || _playback is not { TrackCount: > 0 } playback || _animationTimer.IsEnabled) return;
         if (_animationPosition >= playback.Duration && !SeekAnimation(0)) return;
-        _animationClock.Restart(); _animationTimer.Start();
+        _animationClock.Restart(); _animationTimer.Start(); UpdateAnimationProperties();
     }
-
-    private void PauseAnimation() { _animationTimer.Stop(); _animationClock.Reset(); }
-
+    private void PauseAnimation()
+    {
+        _animationTimer.Stop(); _animationClock.Reset();
+        if (_playback is not null) UpdateAnimationProperties();
+    }
     private void AdvanceAnimation()
     {
         if (!_animationMode || _playback is not { } playback) { PauseAnimation(); return; }
@@ -52,7 +54,6 @@ internal sealed partial class XyvPanel
         }
         SeekAnimation(next);
     }
-
     private bool SeekAnimation(double seconds)
     {
         if (_playback is not { } playback) return false;
@@ -60,11 +61,13 @@ internal sealed partial class XyvPanel
         try
         {
             if (playback.TrackCount > 0)
-                _canvas.SetDocument(_document.ViewBox, (XyvNativeScene)playback.EvaluateVisual(seconds), false);
+                _canvas.SetDocument(_document.ViewBox, (XyvNativeScene)playback.EvaluateVisual(seconds), false, animationFrame: true);
             _animationPosition = seconds;
             _animationTracks.SetPosition(seconds);
-            _animationTime.Text = $"{seconds:0.000} / {playback.Duration:0.000} s";
-            if (!SourceDirty) _status.Text = $"XYV · 动画预览 · {seconds:0.000}s · 可求值 {playback.TrackCount} · 未支持 {playback.Diagnostics.Count}";
+            _curveView.SetPosition(seconds);
+            UpdateAnimationProperties();
+            _animationTime.Content = FormattableString.Invariant($"{seconds:0.000} / {playback.Duration:0.000} s");
+            if (!SourceDirty) _status.Text = $"XYV · 动画预览 · {seconds:0.000}s · 可求值 {playback.TrackCount}/{_document.Animations.Count}";
             return true;
         }
         catch (Exception error)

@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using XuanYu.Editor.UI.Left;
@@ -30,6 +32,10 @@ internal sealed partial class XyvLayerList : ScrollViewer
     public XyvLayerList()
     {
         Background=EditorTheme.PanelBg; Content=_rows; Focusable=true;
+        HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled;
+        VerticalScrollBarVisibility=ScrollBarVisibility.Auto;
+        _rows.Margin=new Thickness(0,0,16,0);
+        WireDragGestures();
         AddHandler(KeyDownEvent, OnLayerKeyDown, RoutingStrategies.Tunnel, handledEventsToo:true);
     }
     public void SetLayers(XyvDocument document,int selected)
@@ -51,7 +57,7 @@ internal sealed partial class XyvLayerList : ScrollViewer
         if(index>=0 && index<(_document?.Layers.Count??0))
         { _selected.Clear(); _selected.Add(index); SelectedIndex=index; if(!_items.ContainsKey(index)) { Reveal(index); Rebuild(); } }
         else { _selected.Clear(); SelectedIndex=-1; }
-        PaintSelection(); SelectionChanged?.Invoke(SelectedIndex);
+        PaintSelection(); SelectionChanged?.Invoke(SelectedIndex); ScrollToSelection();
     }
     private void ToggleSelection(int index)
     {

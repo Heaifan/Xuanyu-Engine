@@ -29,14 +29,14 @@ internal sealed partial class XyvCanvas
         {
             var source=GetEditSource?.Invoke(); if(source is null) return true;
             if(_tool==XyvTool.Pen) { BeginPen(source,p,e.Pointer); return true; }
-            if(_selected<0) { SelectionChanged?.Invoke(source.PickLayer(DocumentAt(p))); return true; }
+            if(_selected<0) { SelectionChanged?.Invoke(PickPreviewLayer(source, DocumentAt(p))); return true; }
             if(_tool==XyvTool.Pivot)
             {
                 var draft=source.CreateEditPreview(); draft.SetPivot(_selected,Snap(DocumentAt(p)));
                 EditCommitted?.Invoke(draft,_selected); SetTool(XyvTool.Select); return true;
             }
             var handle=HitPathHandle(source,p);
-            if(handle is null) { SelectionChanged?.Invoke(source.PickLayer(DocumentAt(p))); _activeHandle=null; return true; }
+            if(handle is null) { SelectionChanged?.Invoke(PickPreviewLayer(source, DocumentAt(p))); _activeHandle=null; return true; }
             _activeHandle=handle; _nodeStart=p; _pathSource=source; _pathPointer=e.Pointer; _pathPointer.Capture(this);
         }
         catch(Exception ex) { EditError?.Invoke(ex.Message); }

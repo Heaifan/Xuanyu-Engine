@@ -11,6 +11,11 @@ internal sealed partial class XyvCanvas
     private static readonly IPen Major = new Pen(EditorTheme.Border, 1);
     private static readonly Typeface RulerFont = new(new FontFamily("Microsoft YaHei UI"));
 
+    private int[] _focusLayers = [];
+    private double _focusOutside = .25;
+    public void SetLayerFocus(int[] indices, double outside = .25)
+    { _focusLayers = indices; _focusOutside = outside; InvalidateVisual(); }
+
     public override void Render(DrawingContext context)
     {
         base.Render(context);
@@ -20,20 +25,27 @@ internal sealed partial class XyvCanvas
         var min = _camera.ToDocument(new(0, 0));
         var max = _camera.ToDocument(new(plot.Width, plot.Height));
         var page = new Rect(Project(_box.X, _box.Y), Project((double)_box.X + _box.Width, (double)_box.Y + _box.Height));
+        var extent = WorkspaceBounds;
+        var workspace = new Rect(Project(extent.Left, extent.Top), Project(extent.Right, extent.Bottom));
         double major = _camera.MajorGridStep;
         using (context.PushClip(plot))
         {
             context.FillRectangle(OutsidePage, plot);
-            context.DrawRectangle(EditorTheme.PanelBg, Major, page);
+            context.DrawRectangle(EditorTheme.PanelBg, Major, workspace);
             if (ShowGrid)
             {
-                using var pageClip = context.PushClip(page);
+                using var pageClip = context.PushClip(workspace);
                 DrawGrid(context, plot, min.X, max.X, major, true);
                 DrawGrid(context, plot, min.Y, max.Y, major, false);
             }
+            context.DrawRectangle(null, Major, page);
             var origin = Project(0, 0);
-            (_gestureDrawing ?? _drawing)?.Draw(context, new Matrix(_camera.Scale, 0, 0, _camera.Scale, origin.X, origin.Y));
+            var matrix = new Matrix(_camera.Scale, 0, 0, _camera.Scale, origin.X, origin.Y);
+            var scene = _gestureDrawing ?? _drawing;
+            if (_focusLayers.Length > 0) scene?.DrawLayerFocus(context, matrix, _focusLayers, _focusOutside);
+            else scene?.Draw(context, matrix);
             DrawSelection(context);
+            DrawBoxSelection(context);
             if ((_gestureDrawing ?? _drawing) is not { HasDrawable: true }) Label(context, "空画布 · 从左侧添加图元", new Point(plot.Left + 8, plot.Top + 5));
         }
         using (context.PushClip(new Rect(Ruler, 0, plot.Width, 24)))

@@ -10,7 +10,7 @@ internal sealed partial class XyvCanvas
     {
         base.OnPointerWheelChanged(e);
         var p = e.GetPosition(this);
-        if (!Plot.Contains(p) || e.Delta.Y == 0 || _gestureSource is not null || _pathPointer is not null || _penPoints.Count>0) return;
+        if (!Plot.Contains(p) || e.Delta.Y == 0 || _gestureSource is not null || _boxPointer is not null || _pathPointer is not null || _penPoints.Count>0) return;
         Focus();
         _camera.ZoomAt(new(p.X - Ruler, p.Y - 24), Math.Pow(1.2, e.Delta.Y));
         Publish(); e.Handled = true;
@@ -30,7 +30,7 @@ internal sealed partial class XyvCanvas
             else if (buttons.IsRightButtonPressed) CancelGesture();
             e.Handled = true; return;
         }
-        if (_gestureSource is not null || _panPointer is not null || _pathPointer is not null) return;
+        if (_gestureSource is not null || _panPointer is not null || _pathPointer is not null || _boxPointer is not null) return;
         if (_editingEnabled && _tool == XyvTool.Pen && buttons.IsRightButtonPressed)
         { CancelGesture(); e.Handled=true; return; }
         if (_editingEnabled && buttons.IsRightButtonPressed)
@@ -43,8 +43,10 @@ internal sealed partial class XyvCanvas
         {
             _last = p; _panPointer = e.Pointer; e.Pointer.Capture(this); e.Handled = true;
         }
-        else if (_editingEnabled && buttons.IsLeftButtonPressed)
+        else if (buttons.IsLeftButtonPressed)
         {
+            if (BeginBoxSelection(p, e)) { e.Handled = true; return; }
+            if (!_editingEnabled) return;
             if (SpecialPress(p,e)) { e.Handled=true; return; }
             var handle = _tool == XyvTool.Select ? HitHandle(p) : XyvHandle.None;
             var tool = handle == XyvHandle.Rotate ? XyvTool.Rotate : handle != XyvHandle.None ? XyvTool.Scale : _tool;
@@ -58,6 +60,7 @@ internal sealed partial class XyvCanvas
         base.OnPointerMoved(e);
         var p = e.GetPosition(this);
         _mouse = p; _hasMouse = true;
+        if (MoveBoxSelection(p, e.Pointer)) { e.Handled = true; return; }
         if (SpecialMove(p,e.Pointer)) { e.Handled=true; return; }
         if (_modal || _editPointer == e.Pointer) { UpdateGesture(p, e.KeyModifiers); e.Handled = true; return; }
         if (_panPointer != e.Pointer) return;
@@ -68,6 +71,7 @@ internal sealed partial class XyvCanvas
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && FinishBoxSelection(e.GetPosition(this), e.Pointer)) { e.Handled = true; return; }
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && SpecialRelease(e.GetPosition(this),e.Pointer)) { e.Handled=true; return; }
         if (_editPointer == e.Pointer && !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         { FinishGesture(e.GetPosition(this), e.KeyModifiers); e.Handled = true; return; }
@@ -79,6 +83,7 @@ internal sealed partial class XyvCanvas
     {
         base.OnKeyDown(e);
         if (e.KeyModifiers != KeyModifiers.None) return;
+        if (_boxPointer is not null) { if (e.Key == Key.Escape) CancelBoxSelection(); e.Handled = true; return; }
         if (SpecialKey(e.Key)) { e.Handled=true; return; }
         if (e.Key == Key.Escape) { CancelGesture(); SetTool(XyvTool.Select); e.Handled = true; return; }
         if (_gestureSource is not null || _panPointer is not null) return;

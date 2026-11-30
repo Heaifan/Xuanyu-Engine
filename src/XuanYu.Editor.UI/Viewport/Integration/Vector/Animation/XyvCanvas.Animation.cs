@@ -5,7 +5,8 @@ internal sealed partial class XyvCanvas
     public void FitAnimationPage()
     {
         _fitPending = false;
-        _camera.Fit(_box.X, _box.Y, _box.Width, _box.Height);
+        var area = WorkspaceBounds;
+        _camera.Fit(area.X, area.Y, area.Width, area.Height);
         Publish();
     }
 }

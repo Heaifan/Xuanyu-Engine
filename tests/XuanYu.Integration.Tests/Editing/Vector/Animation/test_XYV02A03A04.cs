@@ -62,7 +62,7 @@ public sealed class test_XYV02A03A04
     [Fact]
     public void UnsupportedTrackIsReportedWithoutDroppingSourceOrValidTrack()
     {
-        var doc = Doc("<animateMotion dur='2s' path='M0 0 L10 10'/><animate attributeName='opacity' from='0' to='1' dur='1s'/>");
+        var doc = Doc("<animateMotion dur='2s' path='M0 0 A5 5 0 0 1 10 10'/><animate attributeName='opacity' from='0' to='1' dur='1s'/>");
         var p = doc.CreatePlayback(); Assert.Single(p.Diagnostics); Assert.Equal(1, p.TrackCount);
         Assert.Equal("0.5", Value(p, .5, "opacity")); Assert.Contains("animateMotion", doc.Svg);
         Assert.DoesNotContain("animateMotion", p.EvaluateSvg(.5));

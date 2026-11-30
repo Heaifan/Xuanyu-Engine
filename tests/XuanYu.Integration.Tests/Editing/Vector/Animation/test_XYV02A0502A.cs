@@ -42,12 +42,15 @@ public sealed class test_XYV02A0502A
         Assert.Equal(before, d.Svg); Assert.False(d.CanUndo);
     }
     [Fact]
-    public void SplineMoveKeepsCurvesButStructuralEditIsRejected()
+    public void SplineMoveKeepsCurvesAndInsertSplitsSegment()
     {
         var d = Doc("<animate attributeName='opacity' values='0;0.5;1' dur='4s' calcMode='spline' keySplines='0.3 0 0.7 1;0.3 0 0.7 1'/>");
         Assert.True(d.MoveAnimationKeys(0, [1], 1)); string before = d.Svg;
         Assert.Contains("keySplines=\"0.3 0 0.7 1;0.3 0 0.7 1\"", before);
-        Assert.Throws<InvalidDataException>(() => d.InsertAnimationKey(0, 1)); Assert.Equal(before, d.Svg);
+        Assert.True(d.InsertAnimationKey(0, 1));
+        Assert.Equal(3, d.GetAnimationInterpolation(0).Splines.Count);
+        Assert.Equal(4, d.CreatePlayback().Channels.Single().KeySeconds.Count);
+        d.Undo(); Assert.Equal(before, d.Svg);
     }
     [Fact]
     public void MultiMoveAndTransformValuesRemainNative()

@@ -7,7 +7,7 @@ using XuanYu.Render;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed class XyvNativeScene : IXyvVisual
+internal sealed partial class XyvNativeScene : IXyvVisual
 {
     private readonly XyvNativeNode _root;
     private readonly List<Entry> _layers = [];
@@ -37,11 +37,14 @@ internal sealed class XyvNativeScene : IXyvVisual
         return Visible(e) && e.Node.Bounds is { } b && Matrix3x2.Invert(e.World,out _)
             ? new(Convert(b),e.World) : null;
     }
-    public int PickLayer(XyvPoint p)
+    public int PickLayer(XyvPoint p) => PickLayer(p, []);
+    public int PickLayer(XyvPoint p, IReadOnlyList<int> isolated)
     {
+        var allowed = isolated.Where(i => i >= 0 && i < _layers.Count).Select(i => _layers[i].Node).ToHashSet();
         for(int i=_layers.Count-1;i>=0;i--)
         {
             var entry=_layers[i];
+            if (isolated.Count > 0 && !entry.Path.Any(allowed.Contains)) continue;
             if(!_root.Local(new Point(p.X,p.Y),out var local)) return -1;
             bool valid=true;
             foreach(var node in entry.Path.Take(entry.Path.Length-1))
@@ -55,7 +58,18 @@ internal sealed class XyvNativeScene : IXyvVisual
         using var view=c.PushTransform(transform);
         if(index<0) _root.Draw(c); else _root.Draw(c,_layers[index].Path);
     }
-    public Rect? ThumbnailBounds(int index) => index<0 ? Bounds : LayerBounds(index) is { } b
-        ? new Rect(b.Left,b.Top,b.Right-b.Left,b.Bottom-b.Top) : null;
+    public void DrawFocused(DrawingContext c, Matrix transform, int index)
+    {
+        using var view = c.PushTransform(transform);
+        if (index < 0 || index >= _layers.Count) _root.Draw(c);
+        else _root.Draw(c, _layers[index].Path, focus: true);
+    }
+    public Rect? ThumbnailBounds(int index)
+    {
+        if (index < 0) return Bounds;
+        var entry = _layers[index];
+        if (Visible(entry) && entry.Node.HasThumbnailPaint && entry.Node.Bounds is { } visual) return XyvNativeNode.Map(visual, entry.World);
+        return entry.Node.GeometryBounds is { } b ? XyvNativeNode.Map(b, entry.World) : null;
+    }
     private static XyvBounds Convert(Rect b) => new(b.Left,b.Top,b.Right,b.Bottom);
 }

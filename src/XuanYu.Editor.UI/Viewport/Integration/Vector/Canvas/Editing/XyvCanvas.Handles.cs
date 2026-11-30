@@ -28,7 +28,7 @@ internal sealed partial class XyvCanvas
     private XyvHandle HitHandle(Point pointer)
     {
         var doc = _interactionDocument;
-        if (doc is null || _selected < 0 || _selected >= doc.Layers.Count ||
+        if (_objectSelection.Length > 1 || doc is null || _selected < 0 || _selected >= doc.Layers.Count ||
             doc.SelectionFrame(_selected) is not { } frame) return XyvHandle.None;
         if (HandleRect(RotationHandle(frame), 12).Contains(pointer)) return XyvHandle.Rotate;
         foreach (var handle in ResizeHandles)

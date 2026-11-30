@@ -67,7 +67,7 @@ internal sealed partial class XyvPanel
     {
         PrepareSourceEdit();
         int caret=_source.CaretIndex;
-        if(_committedSource!=_document.FormattedSource) { SyncSource(); _source.CaretIndex=Math.Min(caret,(_source.Text??"").Length); }
+        if(!_animationMode && _committedSource!=_document.FormattedSource) { SyncSource(); _source.CaretIndex=Math.Min(caret,(_source.Text??"").Length); }
         if (!_animationMode) _canvas.FitAll();
         _sourceFeedback.Text = "已保存到当前页面（未写入磁盘）。";
     });

@@ -65,9 +65,11 @@ internal sealed partial class XyvCanvas
     }
     private void DrawSelection(DrawingContext context)
     {
+        DrawObjectSelection(context);
         if (!_editingEnabled) return;
         if(_tool==XyvTool.Pen) { DrawPen(context); return; }
         if(_tool==XyvTool.Nodes) { DrawNodes(context); return; }
+        if (_objectSelection.Length > 1 && _gesturePreview is null) return;
         var document = _gesturePreview ?? _interactionDocument;
         int index = _gesturePreview is not null && XyvObjectGesture.IsDrawing(_gestureTool) ? document!.Layers.Count - 1 : _selected;
         if (document is null || index < 0 || index >= document.Layers.Count || document.SelectionFrame(index) is not { } frame) return;

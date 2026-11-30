@@ -36,7 +36,7 @@ internal sealed partial class XyvCanvas
         if (!XyvObjectGesture.IsDrawing(tool) && handle == XyvHandle.None && (!modal && tool == XyvTool.Select || index < 0))
         {
             var doc=source??_interactionDocument;
-            int hit=doc?.PickLayer(DocumentAt(p))??-1;
+            int hit=PickPreviewLayer(doc, DocumentAt(p));
             if(index<0 || doc is null || hit<0 || !IsWithin(doc,hit,index)) index=hit;
             SetSelection(index); SelectionChanged?.Invoke(index);
         }
@@ -85,6 +85,7 @@ internal sealed partial class XyvCanvas
 
     private void CancelGesture()
     {
+        CancelBoxSelection();
         CancelPathInteraction();
         var pointer = _editPointer;
         _editPointer = null; _gestureSource = null; _gesturePreview = null; _gestureDrawing = null; _modal = false;

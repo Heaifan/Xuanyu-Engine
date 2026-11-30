@@ -6,7 +6,7 @@ namespace XuanYu.Editor.UI;
 internal sealed class XyvNativeStyle
 {
     private static readonly string[] Inherited = ("fill stroke stroke-width fill-rule clip-rule fill-opacity stroke-opacity " +
-        "stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset stroke-miterlimit font-family font-size font-weight text-anchor letter-spacing").Split(' ');
+        "stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset stroke-miterlimit font-family font-size font-weight text-anchor letter-spacing visibility").Split(' ');
     private static readonly string[] Local = ["opacity", "clip-path", "filter"];
     private readonly Dictionary<string,string> _values = new(StringComparer.Ordinal);
     public XyvNativeStyle(XElement e, XyvNativeStyle? parent, string geometry)
@@ -28,9 +28,15 @@ internal sealed class XyvNativeStyle
             if (pair.Length!=2 || !IsStyle(pair[0])) throw new InvalidDataException($"暂不支持 SVG style：{part}。");
             _values[pair[0]]=pair[1];
         }
+        string visibility=Get("visibility","visible").Trim();
+        if (visibility=="inherit") visibility=parent?.Get("visibility","visible") ?? "visible";
+        if (visibility is not ("visible" or "hidden" or "collapse"))
+            throw new InvalidDataException($"无效 SVG visibility：{visibility}。");
+        _values["visibility"]=visibility;
     }
     private static bool IsStyle(string key) => Inherited.Contains(key) || Local.Contains(key);
     public string Get(string name,string fallback) => _values.GetValueOrDefault(name,fallback);
     public double Number(string name,double fallback) => _values.TryGetValue(name,out string? value) ? SvgMeshReader.ReadNumber(value) : fallback;
     public double Alpha(string name) => Math.Clamp(Number(name,1),0,1);
+    public bool IsVisible => Get("visibility","visible")=="visible";
 }

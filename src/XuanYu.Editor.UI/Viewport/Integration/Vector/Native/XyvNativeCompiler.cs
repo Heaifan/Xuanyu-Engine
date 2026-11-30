@@ -61,9 +61,9 @@ internal sealed partial class XyvNativeCompiler
             fill=kind=="line" ? null : Brush(style.Get("fill","black"),shape.Bounds,style.Alpha("fill-opacity"));
             pen=Stroke(style,shape.Bounds);
         }
-        var clip=Clip(style); var (effect,region)=Filter(style,shape,children);
+        var clip=Clip(style); var (effect,region,mergeSource)=Filter(style,shape,children);
         var node=new XyvNativeNode { Matrix=matrix, IsGroup=kind is "svg" or "g", Hidden=(string?)e.Attribute("display")=="none", Children=children, Shape=shape, Fill=fill, Pen=pen,
-            Clip=clip, Opacity=style.Alpha("opacity"), Effect=effect, FilterRegion=region };
+            ShapeVisible=style.IsVisible, Clip=clip, Opacity=style.Alpha("opacity"), Effect=effect, FilterRegion=region, MergeSource=mergeSource };
         node.Measure(); return node;
     }
     private static double N(XElement e,string key,double fallback=0) => e.Attribute(key) is { } a ? SvgMeshReader.ReadNumber(a.Value) : fallback;

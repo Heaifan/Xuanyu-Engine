@@ -38,13 +38,15 @@ internal sealed partial class XyvPanel
     }
     private void SavePageSelection()
     {
-        PrepareEdit();
+        PrepareSourceEdit();
+        if (_animationMode) PauseAnimation();
         _pages.Current.SelectedId=_layers.SelectedId;
     }
     private void ActivatePage()
     {
         _canvas.SetTool(XyvTool.Select);
         Refresh(_document.IndexOf(_pages.Current.SelectedId)); RefreshPageTabs();
+        if (_animationMode) EnterAnimation();
         Avalonia.Threading.Dispatcher.UIThread.Post(() => _canvas.FitAll(),
             Avalonia.Threading.DispatcherPriority.Loaded);
     }

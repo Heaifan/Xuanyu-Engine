@@ -7,6 +7,7 @@ internal static class XyvCdProbe
 {
     public static void Verify()
     {
+        XyvLayerManagementProbe.Verify();
         var doc=new XyvDocument(XyvNativeScene.Compile);
         doc.ApplySource("""
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">

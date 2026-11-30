@@ -44,27 +44,6 @@ internal sealed partial class XyvPanel : Border
         SetMode(false); Refresh(-1); RefreshPageTabs();
     }
 
-    private void BuildToolbar(Panel bar)
-    {
-        Add(bar, "新建", AddBlankPage);
-        var open = new Button { Content = "打开 SVG" };
-        open.Click += async (_, _) => await OpenAsync(); bar.Children.Add(open);
-        var save = new Button { Content = "导出新 SVG" };
-        save.Click += async (_, _) => await ExportAsync(); bar.Children.Add(save);
-        _undo.Click += (_, _) => RunHistory(false);
-        _redo.Click += (_, _) => RunHistory(true);
-        bar.Children.Add(_undo); bar.Children.Add(_redo);
-        var grid = new Button { Content = "网格" };
-        grid.Click += (_, _) => { _canvas.ToggleGrid(); TopToolRow.Paint(grid, _canvas.ShowGrid); };
-        bar.Children.Add(grid);
-        var snap = new Button { Content="吸附" };
-        snap.Click += (_,_) => { _canvas.SnapEnabled=!_canvas.SnapEnabled; TopToolRow.Paint(snap,_canvas.SnapEnabled); };
-        bar.Children.Add(snap); Add(bar,"编组",GroupSelected);
-        Add(bar, "绘制验证", () => { if (TopLevel.GetTopLevel(this) is Window owner) new XyvAvaloniaProbeWindow().Show(owner); });
-        foreach (var button in bar.Children.OfType<Button>()) StyleButton(button);
-        TopToolRow.Paint(grid, _canvas.ShowGrid);
-    }
-
     private void Refresh(int selected)
     {
         ShowDocument(_document, selected, !ReferenceEquals(_shownDocument, _document));
@@ -77,7 +56,10 @@ internal sealed partial class XyvPanel : Border
         var drawing = document.Visual as XyvNativeScene;
         _canvas.SetDocument(document.ViewBox, drawing, reset);
         _canvas.SetInteractionDocument(document);
-        _layers.SetLayers(document, selected);
+        _bindingLayers = true;
+        try { _layers.SetLayers(document, selected); }
+        finally { _bindingLayers = false; }
+        ApplyLayerFocus();
         _thumbnail.Content = drawing is not { HasDrawable: true } ? Hint("暂无图形") : new XyvThumbnail(drawing) { Width = 96, Height = 96, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     }
 

@@ -5,19 +5,25 @@ namespace XuanYu.Editor.Xyv;
 internal static class XyvTrackValues
 {
     private const string Numbers = "opacity fill-opacity stroke-opacity stroke-width stroke-dashoffset x y cx cy r rx ry width height x1 y1 x2 y2 offset stdDeviation stop-opacity";
-    internal static double[][] Read(XyvAnimationInfo info, string attribute, string? transform, out bool color)
+    internal static string[] Raw(XyvAnimationInfo info)
     {
-        color = attribute is "fill" or "stroke" or "stop-color";
-        bool isColor = color;
-        if (transform is null && !color && !Numbers.Split(' ').Contains(attribute))
-            throw new InvalidDataException($"暂不支持属性 {attribute} 的求值。");
         var a = info.Attributes;
         string[] raw = info.Kind == "set" ? [a.GetValueOrDefault("to", "")] :
             info.Values.Count != 0 ? info.Values.ToArray() :
             [a.GetValueOrDefault("from", ""), a.GetValueOrDefault("to", "")];
         if (raw.Any(string.IsNullOrWhiteSpace) || (info.Kind != "set" && raw.Length < 2))
             throw new InvalidDataException("需要显式 values 或 from/to；set 需要 to。");
-        var values = raw.Select(s => isColor ? ReadColor(s) : Vector(s)).ToArray();
+        return raw;
+    }
+    internal static double[][] Read(XyvAnimationInfo info, string attribute, string? transform, out bool color)
+    {
+        color = attribute is "fill" or "stroke" or "stop-color";
+        bool isColor = color;
+        if (attribute == "visibility" && transform is null)
+            return Raw(info).Select(v => new[] { Visibility(v) }).ToArray();
+        if (transform is null && !color && !Numbers.Split(' ').Contains(attribute))
+            throw new InvalidDataException($"暂不支持属性 {attribute} 的求值。");
+        var values = Raw(info).Select(s => isColor ? ReadColor(s) : Vector(s)).ToArray();
         int n = values[0].Length;
         if (values.Any(v => v.Length != n)) throw new InvalidDataException("关键值维度不一致。");
         bool valid = transform switch
@@ -30,7 +36,16 @@ internal static class XyvTrackValues
         if (!valid) throw new InvalidDataException("关键值维度或变换类型暂不支持。");
         return values;
     }
-
+    private static double Visibility(string value) => value.Trim() switch
+    {
+        "visible" => 0, "hidden" => 1, "collapse" => 2,
+        _ => throw new InvalidDataException("visibility 关键值暂支持 visible/hidden/collapse。")
+    };
+    internal static string FormatVisibility(double value) => value switch
+    {
+        0 => "visible", 1 => "hidden", 2 => "collapse",
+        _ => throw new InvalidDataException("无效 visibility 关键值。")
+    };
     internal static double[] Vector(string text) => text.Split([' ', '\t', '\r', '\n', ','],
         StringSplitOptions.RemoveEmptyEntries).Select(Number).ToArray();
 

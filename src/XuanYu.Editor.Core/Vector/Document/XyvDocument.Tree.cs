@@ -29,17 +29,21 @@ public sealed partial class XyvDocument
         }
     }
 
+    private State? _treeState;
+    private IReadOnlyList<XyvTreeItem> _cachedTree = [];
     public IReadOnlyList<XyvTreeItem> Tree
     {
         get
         {
+            if (ReferenceEquals(_treeState, _state)) return _cachedTree;
             var nodes = Nodes(_state.Root).ToArray();
             var indices = nodes.Select((node, index) => (node, index)).ToDictionary(x => x.node, x => x.index);
-            return nodes.Select((node, index) => new XyvTreeItem(index,
+            _cachedTree = Array.AsReadOnly(nodes.Select((node, index) => new XyvTreeItem(index,
                 Guid.TryParse((string?)node.Attribute(IdentityAttribute), out var id) ? id : Guid.Empty,
                 indices.GetValueOrDefault(node.Parent!, -1), node.Ancestors().Count() - 1,
                 node.Name.LocalName, (string?)node.Element(Ns + "title") ?? (string?)node.Attribute("id") ?? node.Name.LocalName,
-                (string?)node.Attribute("display") != "none")).ToArray();
+                (string?)node.Attribute("display") != "none")).ToArray());
+            _treeState = _state; return _cachedTree;
         }
     }
     public int IndexOf(Guid id) => id==Guid.Empty ? -1 : Tree.FirstOrDefault(x => x.Id == id)?.Index ?? -1;

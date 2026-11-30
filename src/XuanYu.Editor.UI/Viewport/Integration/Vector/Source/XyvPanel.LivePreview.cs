@@ -13,7 +13,8 @@ internal sealed partial class XyvPanel
 
     private void WireSourcePreview()
     {
-        _sourceTimer.Tick += (_, _) => RefreshSourcePreview();
+        _sourceTimer.Tick += (_, _) => Run(RefreshSourcePreview);
+        WireAnimationSourceSelection();
         _source.PropertyChanged += (_, e) =>
         { if (e.Property == Avalonia.Controls.TextBox.CaretIndexProperty) UpdateSourcePosition(); };
         _source.TextChanged += (_, _) =>
@@ -25,7 +26,11 @@ internal sealed partial class XyvPanel
         _source.AddHandler(KeyDownEvent, (_,e)=>
         {
             if(e.Key==Key.S && e.KeyModifiers==KeyModifiers.Control)
-            { ApplySource(); e.Handled=true; }
+            { ApplySource(); e.Handled=true; return; }
+            // 未提交的源码草稿仍由文本框处理局部撤销；已提交内容使用文档历史。
+            if (!SourceDirty && (e.KeyModifiers == KeyModifiers.Control && (e.Key is Key.Z or Key.Y) ||
+                e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift) && e.Key == Key.Z))
+            { e.Handled = true; RunHistory(e.Key == Key.Y || e.KeyModifiers.HasFlag(KeyModifiers.Shift)); }
         },RoutingStrategies.Tunnel);
     }
 
@@ -42,18 +47,7 @@ internal sealed partial class XyvPanel
         }
         catch(Exception error)
         { _sourceError=error.Message; UpdateSourceState(); return; }
-        var selected=_layers.SelectedId;
-        bool fit=!_document.HasDrawable || _document.ViewBox!=preview.ViewBox;
-        _sourceError=null; _committedSource=text;
-        bool changed = _document.ApplyPreview(preview);
-        if(changed)
-        {
-            _committingSource=true;
-            try { ShowDocument(_document,_document.IndexOf(selected)); if(fit) _canvas.FitAll(); }
-            finally { _committingSource=false; }
-        }
-        UpdateSourceState(); RefreshSourceBrowser();
-        if (changed && _animationMode) EnterAnimation(false);
+        CommitSourcePreview(preview, text);
     }
 
     private void PrepareEdit()

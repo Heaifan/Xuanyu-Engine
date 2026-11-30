@@ -4,16 +4,18 @@ namespace XuanYu.Editor.Xyv;
 
 internal sealed record XyvTrack(int Target, string Attribute, string? Transform, bool Color,
     double Begin, double Duration, double Repeat, bool Freeze, string Mode,
-    double[][] Values, double[] Times, double[][] Splines)
+    double[][] Values, double[] Times, double[][] Splines, XyvPathMorph? Shape = null, XyvMotionPath? Motion = null)
 {
     public double PreviewEnd => Begin + Duration * (double.IsPositiveInfinity(Repeat) ? 1 : Repeat);
 
-    public string? Sample(double time)
+    public string? Sample(double time) => Sample(time, Begin);
+
+    internal string? Sample(double time, double begin)
     {
-        double elapsed = time - Begin;
+        double elapsed = time - begin;
         if (elapsed < 0) return null;
         double progress;
-        if (elapsed >= Duration * Repeat)
+        if (time >= begin + Duration * Repeat)
         {
             if (!Freeze) return null;
             progress = Repeat % 1;
@@ -22,10 +24,16 @@ internal sealed record XyvTrack(int Target, string Attribute, string? Transform,
         else progress = (elapsed % Duration) / Duration;
         int i = Array.FindLastIndex(Times, t => t <= progress);
         if (i >= Values.Length - 1 || Mode == "discrete") return Format(Values[i]);
-        double u = (progress - Times[i]) / (Times[i + 1] - Times[i]);
-        if (Mode == "spline") u = Ease(u, Splines[i]);
+        double u = SegmentWeight(i, progress);
         var a = Values[i]; var b = Values[i + 1];
         return Format(a.Select((x, j) => x * (1 - u) + b[j] * u).ToArray());
+    }
+
+    internal double SegmentWeight(int segment, double progress)
+    {
+        if (Mode == "discrete") return 0;
+        double u = (progress - Times[segment]) / (Times[segment + 1] - Times[segment]);
+        return Mode == "spline" ? Ease(u, Splines[segment]) : u;
     }
 
     private static double Ease(double x, double[] p)
@@ -44,6 +52,8 @@ internal sealed record XyvTrack(int Target, string Attribute, string? Transform,
 
     internal string Format(double[] value)
     {
+        if (Shape is not null) return Shape.Format(value);
+        if (Attribute == "visibility") return XyvTrackValues.FormatVisibility(value[0]);
         if (Color) return "#" + string.Concat(value.Select(v =>
             ((int)Math.Round(Math.Clamp(v, 0, 255), MidpointRounding.AwayFromZero)).ToString("x2", CultureInfo.InvariantCulture)));
         string text = string.Join(" ", value.Select(v => v.ToString("G17", CultureInfo.InvariantCulture)));

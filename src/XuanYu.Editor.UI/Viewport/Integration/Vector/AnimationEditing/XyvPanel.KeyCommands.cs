@@ -38,9 +38,10 @@ internal sealed partial class XyvPanel
     }
     private void InsertKey()
     {
-        if (_animationTracks.Selection.Count > 1) throw new InvalidDataException("插入请选择单个通道。");
+        if (_animationTracks.SelectedSources.Length != 1) throw new InvalidDataException("插入请选择单个通道。");
         var c = RequireChannel(); double t = _animationPosition;
-        CommitKeyEdit(c.SourceIndex, [t], () => _document.InsertAnimationKey(c.SourceIndex, t));
+        void Insert() => CommitKeyEdit(c.SourceIndex, [t], () => _document.InsertAnimationKey(c.SourceIndex, t));
+        if (_curveMode) _curveView.KeepView(Insert); else Insert();
     }
     private void DeleteKeys()
     {
@@ -73,10 +74,20 @@ internal sealed partial class XyvPanel
     }
     private void OnTimelineKey(KeyEventArgs e)
     {
+        if ((e.Key is Key.Left or Key.Right) && (e.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift))
+        {
+            e.Handled = true; Run(() => StepPlayhead(e.Key == Key.Right ? 1 : -1, e.KeyModifiers == KeyModifiers.Shift)); return;
+        }
+        if (e.Key == Key.H && e.KeyModifiers == KeyModifiers.Alt)
+        { e.Handled = true; Run(_animationTracks.RestoreAllChannels); return; }
+        if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift))
+        { e.Handled = true; RunHistory(true); return; }
         Action? action = e.KeyModifiers == KeyModifiers.Control ? e.Key switch
         { Key.C => CopyKeys, Key.V => PasteKeys, Key.Z => () => RunHistory(false), Key.Y => () => RunHistory(true), _ => null } :
             e.KeyModifiers == KeyModifiers.None ? e.Key switch
             { Key.I => InsertKey, Key.Delete => DeleteKeys, Key.A => _animationTracks.SelectAllKeys,
+                Key.Divide => _animationTracks.ToggleChannelSolo, Key.H => () => _animationTracks.SetSelectedVisible(false),
+                Key.F or Key.Home => FitAnimationWorkspace,
                 Key.Space => () => { if (_animationTimer.IsEnabled) PauseAnimation(); else StartAnimation(); },
                 Key.Up => () => JumpKey(false), Key.Down => () => JumpKey(true), _ => null } : null;
         if (action is null) return; e.Handled = true; Run(action);

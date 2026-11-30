@@ -15,6 +15,12 @@ internal sealed partial class XyvPanel
             return null;
         };
         _canvas.SelectionChanged += _layers.Select;
+        _canvas.ObjectSelectionStarted += () => { if (_animationMode) PauseAnimation(); };
+        _canvas.ObjectsSelected += indices => Run(() =>
+        {
+            var tree = _document.Tree;
+            _layers.SelectIds(indices.Select(i => tree[i].Id));
+        });
         _canvas.ConvertPathRequested += () => Run(ConvertSelectedPath);
         _canvas.DeleteObjectRequested += () => Run(DeleteSelected);
         _canvas.EditCommitted += (preview, index) => Run(() =>

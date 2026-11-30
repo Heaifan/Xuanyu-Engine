@@ -23,8 +23,7 @@ internal sealed partial class XyvLayerList
                 var label=item.Label==item.Kind?LayerLabel(item.Kind):item.Label;
                 var node=new LeftTreeNode(label,item.Kind=="g"?"Nodes/folder":"Types/image") { IsExpanded=!_collapsed.Contains(item.Id) };
                 if(children.Contains(item.Index)) node.Children.Add(new LeftTreeNode("","Nodes/file"));
-                var thumbnail=doc.Visual is XyvNativeScene scene && scene.ThumbnailBounds(item.Index) is not null
-                    ? new XyvThumbnail(scene,item.Index) { Width=18,Height=18,IsHitTestVisible=false } : null;
+                var thumbnail = new XyvThumbnail(doc.Visual as XyvNativeScene, item.Index, item.Kind) { Width=18,Height=18,IsHitTestVisible=false };
                 var row=new LeftTreeRow(node,item.Depth,continuation,last,thumbnail) { Focusable=true };
                 row.Opacity=item.Visible?1:.5;
                 row.ExpandRequested+=()=>
@@ -38,11 +37,12 @@ internal sealed partial class XyvLayerList
                     var b=e.GetCurrentPoint(row).Properties;
                     if(b.IsRightButtonPressed && !_selected.Contains(item.Index)) Select(item.Index);
                     if(b.IsLeftButtonPressed && e.KeyModifiers.HasFlag(KeyModifiers.Control))
-                    { ToggleSelection(item.Index); row.Focus(); e.Handled=true; }
+                    { ToggleSelection(item.Index); row.Focus(); e.Handled=true; return; }
+                    if(b.IsLeftButtonPressed) BeginLayerDrag(row, item, e);
                 },RoutingStrategies.Tunnel);
                 row.Click+=(_,_)=> { Select(item.Index); FocusSelection(); };
                 row.ContextMenu=CreateMenu(item.Index);
-                _items.Add(item.Index,row); _rows.Children.Add(row);
+                _items.Add(item.Index,row); _rows.Children.Add(new Border { Child = LayerRow(row,item) });
                 if(node.IsExpanded) AddChildren(item.Index,[..continuation,!last]);
             }
         }
@@ -57,6 +57,8 @@ internal sealed partial class XyvLayerList
             int i=Math.Clamp(Array.IndexOf(rows,SelectedIndex)+(e.Key==Key.Up?-1:1),0,rows.Length-1);
             Select(rows[i]); _items[rows[i]].Focus(); e.Handled=true; return;
         }
+        if (e.Key == Key.Divide && e.KeyModifiers == KeyModifiers.None)
+        { SoloRequested?.Invoke(); e.Handled = true; return; }
         if(SelectedIndex>=0 && e.KeyModifiers==KeyModifiers.None)
         {
             if(e.Key==Key.F2) { RenameRequested?.Invoke(); e.Handled=true; return; }

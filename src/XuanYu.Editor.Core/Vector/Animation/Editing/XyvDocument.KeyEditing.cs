@@ -33,16 +33,12 @@ public sealed partial class XyvDocument
         EditKeys(root, index, edit);
         return Commit(root);
     }
-    private void EditKeys(XElement root, int index, Action<XyvKeyEdit> edit)
+    private static void EditKeys(XElement root, int index, Action<XyvKeyEdit> edit)
     {
         var nodes = root.Descendants().Where(XyvSvgAnimationReader.IsAnimation).ToArray();
-        var info = Animations[index];
-        var target = root;
-        foreach (var part in (info.TargetPath ?? throw new InvalidDataException("动画目标未解析。")).Split('/', StringSplitOptions.RemoveEmptyEntries))
-            target = target.Elements().ElementAt(int.Parse(part, System.Globalization.CultureInfo.InvariantCulture));
-        var track = XyvTrackReader.Read(info, target, 0);
-        var editor = new XyvKeyEdit(nodes[index], track);
+        var playback = new XyvPlayback(root, XyvSvgAnimationReader.Read(root), null);
+        var editor = new XyvKeyEdit(nodes[index], playback.Track(index));
         edit(editor); editor.Write();
-        XyvTrackReader.Read(XyvSvgAnimationReader.Read(root)[index], target, 0);
+        new XyvPlayback(root, XyvSvgAnimationReader.Read(root), null).Track(index);
     }
 }
