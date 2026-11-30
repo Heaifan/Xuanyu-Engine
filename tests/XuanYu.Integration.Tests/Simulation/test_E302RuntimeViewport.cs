@@ -16,8 +16,14 @@ public sealed class test_E302RuntimeViewport
         Transform original = wb.World.Find(terrain.Id)!.Transform;
         wb.Scene.Select(terrain.Id);
         var editorDraw = LocalTerrain(wb);
+        var originalDraw = Assert.Single(wb.Scene.Draws);
         wb.StartSimulation();
+        Assert.True(wb.IsSimulating);
         var runtime = wb.Simulation.RunningWorld!;
+        Assert.NotSame(wb.World, runtime);
+        Assert.Equal(terrain.Id, Assert.Single(runtime.Entities).Id);
+        for (int i = 0; i < 30; i++) wb.AdvanceSimulationTick();
+        Assert.Equal(1d, wb.Simulation.ElapsedSeconds);
         var moved = new Transform(new Vector3(3f, 0f, 0f),
             Quaternion.Identity, Vector3.One);
         runtime.SetTransform(terrain.Id, moved);
@@ -28,7 +34,12 @@ public sealed class test_E302RuntimeViewport
         Assert.False(runtimeDraw.Selected);
         Assert.Equal(3f, Assert.Single(wb.RenderDraws).ModelToClip.M41);
         Assert.Equal(original, wb.World.Find(terrain.Id)!.Transform);
+        Assert.Equal(originalDraw.ModelToClip, wb.Scene.Draws[0].ModelToClip);
         wb.StopSimulation();
+        Assert.False(wb.IsSimulating);
+        Assert.Null(wb.Simulation.RunningWorld);
+        Assert.Equal(terrain.Id, Assert.Single(wb.Scene.Objects).Id);
+        Assert.Contains(wb.Log.Items, line => line.Contains("模拟停止"));
         var restored = LocalTerrain(wb);
         Assert.Equal(editorDraw.ModelToClip, restored.ModelToClip);
         Assert.True(restored.Selected);

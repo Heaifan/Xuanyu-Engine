@@ -30,7 +30,7 @@ public sealed class test_E506ASmoothStroke
     }
 
     [Fact]
-    public void WorkbenchSmooth_UsesExistingHistoryAndExclusiveToolSelection()
+    public void Workbench_SmoothAndFlattenUseSharedHistoryAndExclusiveTools()
     {
         var wb = new Workbench(use3D: true);
         wb.ResizeLocalTerrain(100, 100, 1);
@@ -45,6 +45,7 @@ public sealed class test_E506ASmoothStroke
         var field = wb.TerrainMap.HeightField;
         var before = field.Samples.ToArray();
         Assert.Equal(100f, field.GetHeight(50, 50));
+        Assert.True(field.GetHeight(53, 50) < 100f);
         wb.SelectTerrainSmoothTool();
         Assert.True(wb.IsTerrainSmoothTool);
         Assert.False(wb.IsTerrainElevationTool);
@@ -52,12 +53,10 @@ public sealed class test_E506ASmoothStroke
         wb.AdvanceTerrainSculpt(0.1f);
         wb.EndTerrainSculpt();
         Assert.True(field.GetHeight(50, 50) < 100f);
-        var after = field.Samples.ToArray();
+        var smooth = field.Samples.ToArray();
         Assert.True(wb.CanUndoTerrain);
-        wb.UndoTerrain();
-        Assert.Equal(before, field.Samples.ToArray());
-        wb.RedoTerrain();
-        Assert.Equal(after, field.Samples.ToArray());
+        wb.UndoTerrain(); Assert.Equal(before, field.Samples.ToArray());
+        wb.RedoTerrain(); Assert.Equal(smooth, field.Samples.ToArray());
         wb.SelectTerrainElevationTool(false);
         Assert.False(wb.IsTerrainSmoothTool);
         Assert.False(wb.IsTerrainElevationTool);
@@ -66,5 +65,32 @@ public sealed class test_E506ASmoothStroke
         Assert.True(wb.IsTerrainElevationTool);
         Assert.False(wb.IsTerrainSmoothTool);
         Assert.Equal(100f, wb.TerrainTargetElevation);
+        wb.UndoTerrain(); Assert.Equal(before, field.Samples.ToArray());
+        wb.SetTerrainElevation(999f, true);
+        wb.SelectTerrainFlattenTool();
+        Assert.True(wb.IsTerrainFlattenTool);
+        Assert.False(wb.IsTerrainElevationTool);
+        Assert.False(wb.IsTerrainSmoothTool);
+        wb.SetTerrainBrush(new TerrainBrushSettings(8f, 1f, 0.5f));
+        Assert.True(wb.TryBeginTerrainSculpt(new(400, 300), 800, 600, false));
+        wb.EndTerrainSculpt();
+        Assert.InRange(field.GetHeight(53, 50), 99.9f, 100.1f);
+        Assert.False(wb.CanRedoTerrain);
+        var flat = field.Samples.ToArray();
+        Assert.True(wb.CanUndoTerrain);
+        wb.UndoTerrain(); Assert.Equal(before, field.Samples.ToArray());
+        wb.RedoTerrain(); Assert.Equal(flat, field.Samples.ToArray());
+        wb.SelectTerrainSmoothTool();
+        Assert.True(wb.IsTerrainSmoothTool);
+        Assert.False(wb.IsTerrainFlattenTool);
+        wb.SelectTerrainElevationTool(true);
+        Assert.True(wb.IsTerrainElevationTool);
+        Assert.False(wb.IsTerrainFlattenTool);
+        Assert.Equal(999f, wb.TerrainTargetElevation);
+        Assert.True(wb.TerrainElevationArea);
+        wb.SelectTerrainFlattenTool();
+        wb.SelectTerrainElevationTool(false);
+        Assert.False(wb.IsTerrainFlattenTool);
+        Assert.False(wb.IsTerrainElevationTool);
     }
 }

@@ -6,41 +6,37 @@ namespace XuanYu.World.Tests;
 public sealed class test_Workbench
 {
     [Fact]
-    public void Catalog_ShouldHaveFivePages()
+    public void CatalogAndDefault_KeepFivePagesAndWorldViewport()
     {
-        Assert.Equal(5, PageCatalog.All.Count);
-        Assert.Equal(PageId.Project, PageCatalog.All[0].Id);
-        Assert.Equal(PageId.World, PageCatalog.All[1].Id);
-        Assert.Equal(PageId.Terrain, PageCatalog.All[2].Id);
-        Assert.Equal(PageId.Simulation, PageCatalog.All[3].Id);
-        Assert.Equal(PageId.Tools, PageCatalog.All[4].Id);
-    }
-
-    [Fact]
-    public void Workbench_Default_ShouldBeWorldAndKeepViewport()
-    {
+        Assert.Equal(new[] { PageId.Project, PageId.World, PageId.Terrain,
+            PageId.Simulation, PageId.Tools }, PageCatalog.All.Select(p => p.Id).ToArray());
         var wb = new Workbench();
-
         Assert.Equal(PageId.World, wb.CurrentId);
         Assert.True(wb.KeepViewportAlive);
         Assert.Single(wb.Log.Items);
     }
 
-    [Theory]
-    [InlineData(PageId.Project)]
-    [InlineData(PageId.World)]
-    [InlineData(PageId.Terrain)]
-    [InlineData(PageId.Simulation)]
-    [InlineData(PageId.Tools)]
-    public void SwitchTo_ValidPage_ShouldUpdateCurrent(PageId id)
+    [Fact]
+    public void SwitchingPages_UpdatesStateAndNotifiesOnlyOnChange()
     {
         var wb = new Workbench(PageId.Project);
-
-        wb.SwitchTo(id);
-
-        Assert.Equal(id, wb.CurrentId);
-        Assert.Equal(id, wb.Current.Id);
-        Assert.True(wb.KeepViewportAlive);
+        int notifications = 0;
+        wb.Changed += () => notifications++;
+        foreach (var page in PageCatalog.All)
+        {
+            int expected = notifications + (wb.CurrentId == page.Id ? 0 : 1);
+            int logs = wb.Log.Items.Count + (wb.CurrentId == page.Id ? 0 : 1);
+            wb.SwitchTo(page.Id);
+            Assert.Equal(page.Id, wb.CurrentId);
+            Assert.Equal(page.Id, wb.Current.Id);
+            Assert.True(wb.KeepViewportAlive);
+            Assert.Equal(expected, notifications);
+            Assert.Equal(logs, wb.Log.Items.Count);
+            if (expected > 0) Assert.Contains("切换页面", wb.Log.Items[^1]);
+            wb.SwitchTo(page.Id);
+            Assert.Equal(expected, notifications);
+            Assert.Equal(logs, wb.Log.Items.Count);
+        }
     }
 
     [Fact]
@@ -48,14 +44,5 @@ public sealed class test_Workbench
     {
         var wb = new Workbench();
         Assert.Throws<ArgumentOutOfRangeException>(() => wb.SwitchTo((PageId)99));
-    }
-
-    [Theory]
-    [InlineData("")]
-    [InlineData("  ")]
-    public void LogBox_BlankText_ShouldThrow(string blank)
-    {
-        var log = new LogBox();
-        Assert.Throws<ArgumentException>(() => log.Write(blank));
     }
 }

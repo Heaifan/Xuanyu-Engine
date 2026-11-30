@@ -34,14 +34,18 @@ public sealed class test_B01LogBox
     }
 
     [Fact]
-    public void LegacyWrite_StillRaisesOneEvent()
+    public void Write_TrimsTextNotifiesOnceAndRejectsBlank()
     {
         var log = new LogBox();
         int count = 0;
         log.Updated += () => count++;
-        log.Write("hello");
+        log.Write("  验证日志  ");
         Assert.Equal(1, count);
-        Assert.EndsWith("hello", log.Items[0]);
-        Assert.Throws<ArgumentException>(() => log.Write(" "));
+        Assert.Single(log.Items);
+        Assert.EndsWith("验证日志", log.Items[0]);
+        Assert.Throws<ArgumentException>(() => log.Write(""));
+        Assert.Throws<ArgumentException>(() => log.Write("  "));
+        Assert.Equal(1, count);
+        Assert.Single(log.Items);
     }
 }
