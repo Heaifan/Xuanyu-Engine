@@ -36,6 +36,7 @@ public sealed partial class XyvDocument
     private static void EditKeys(XElement root, int index, Action<XyvKeyEdit> edit)
     {
         var nodes = root.Descendants().Where(XyvSvgAnimationReader.IsAnimation).ToArray();
+        RequireEditableAnimation(root,nodes[index]);
         var playback = new XyvPlayback(root, XyvSvgAnimationReader.Read(root), null);
         var editor = new XyvKeyEdit(nodes[index], playback.Track(index));
         edit(editor); editor.Write();

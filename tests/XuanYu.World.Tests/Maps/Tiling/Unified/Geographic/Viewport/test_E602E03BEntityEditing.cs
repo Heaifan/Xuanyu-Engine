@@ -17,7 +17,7 @@ public sealed class test_E602E03BEntityEditing
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+        var geoid = Egm96GeoidGrid.LoadEmbedded();
         source.ConfigureG07Geoid(geoid);
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         Assert.Equal(GeoSampleStatus.Valid, wb.CreateG07Cube(cpu, new(23.25, 120.25, 0), 0.7, out var cube).Status);
@@ -53,7 +53,7 @@ public sealed class test_E602E03BEntityEditing
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         var point = new GeoCoordinate(23.5, 120.5, 0);
         Assert.Equal(GeoSampleStatus.Valid, wb.CreateG07Cube(cpu, point, 8, out var front).Status);

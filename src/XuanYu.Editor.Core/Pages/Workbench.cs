@@ -66,7 +66,11 @@ public sealed partial class Workbench
         PageInfo info = PageCatalog.Get(target);
         if (CurrentId == info.Id) return;
         ResetCameraKeys();
+        bool refresh = !IsSimulating && CurrentId == PageId.Tools &&
+            info.Id is PageId.World or PageId.Simulation;
         CurrentId = info.Id;
+        if (refresh)
+            foreach (string error in Scene.RefreshManagedSymbols()) Log.Write($"[XYA/资产刷新] {error}");
         Log.Write($"切换页面 -> {info.Title}");
         Changed?.Invoke();
     }

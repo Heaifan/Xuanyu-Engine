@@ -7,14 +7,17 @@ internal sealed class XyvNativeStyle
 {
     private static readonly string[] Inherited = ("fill stroke stroke-width fill-rule clip-rule fill-opacity stroke-opacity " +
         "stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset stroke-miterlimit font-family font-size font-weight text-anchor letter-spacing visibility").Split(' ');
-    private static readonly string[] Local = ["opacity", "clip-path", "filter"];
+    private static readonly string[] Local = ["opacity", "clip-path", "filter", "vector-effect"];
     private readonly Dictionary<string,string> _values = new(StringComparer.Ordinal);
     public XyvNativeStyle(XElement e, XyvNativeStyle? parent, string geometry)
     {
         if (parent is not null)
             foreach (string key in Inherited)
                 if (parent._values.TryGetValue(key,out string? value)) _values[key]=value;
-        var allowed = ("id transform transform-origin style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display " + geometry).Split(' ',StringSplitOptions.RemoveEmptyEntries);
+        if (e.Name.LocalName == "svg") geometry += " data-xya-symbol";
+        if (e.Name.LocalName == "use") geometry += " data-xya-ref data-xya-node-offsets data-xya-stroke-space data-xya-clock data-xya-clip";
+        if (e.Name.LocalName == "path") geometry += " data-xya-path-key";
+        var allowed = ("id transform transform-origin style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display role aria-label aria-hidden " + geometry).Split(' ',StringSplitOptions.RemoveEmptyEntries);
         foreach (var a in e.Attributes())
         {
             if (a.IsNamespaceDeclaration) continue;

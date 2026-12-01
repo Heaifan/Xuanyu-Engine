@@ -1,0 +1,9 @@
+EGM96 15-minute global geoid grid (egm96_15.gtx)
+Source: National Geospatial-Intelligence Agency (NGA)
+Distributor: OSGeo PROJ datum grid project
+License: Public Domain (per OSGeo project data inventory).
+https://github.com/OSGeo/proj-datumgrid/blob/master/egm96_15.gtx
+https://github.com/OSGeo/PROJ-data/blob/master/us_nga/us_nga_README.txt
+Original GTX, unchanged. 4,153,000 bytes.
+Git blob SHA-1: bf340336ce3c725f159e994493fb4a96e989f718
+SHA-256: c02a6eb70a7a78efebe5adf3ade626eb75390e170bb8b3f36136a2c28f5326a0

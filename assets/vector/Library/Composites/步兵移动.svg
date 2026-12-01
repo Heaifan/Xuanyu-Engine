@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="297" height="210" data-xya-symbol="composite">
+  <use href="#xya_d4110bce71fc4bfcab34662c57f0dc31" data-xya-ref="6effa45a-6167-45ce-996e-92a992768ca1" data-xyv-id="21145004d994419d953cd7cc240664ea" transform="matrix(1 0 0 1 23.904041 58.88889)">
+    <title>方块移动</title>
+  </use>
+  <use href="#xya_59508dc694504be5aa3e65c55e32d6b5" data-xya-ref="1fc8994a-dadf-4070-9264-42411aeb8226" data-xyv-id="487bfaacdf9943308745a866d6226fcf" transform="matrix(1 0 0 1 -0.02486229 -1.5258789E-05) matrix(0.2763157 0 0 0.45714304 20.440819 31.764565)" data-xya-stroke-space="document" stroke-width="2">
+    <title>步兵符号</title>
+    <animate attributeName="x" values="10;30" begin="0s" dur="2s" calcMode="linear" keyTimes="0;1" fill="freeze" />
+  </use>
+</svg>

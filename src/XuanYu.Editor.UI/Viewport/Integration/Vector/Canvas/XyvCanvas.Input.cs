@@ -1,9 +1,7 @@
 using Avalonia;
 using Avalonia.Input;
 using XuanYu.Editor.Xyv;
-
 namespace XuanYu.Editor.UI;
-
 internal sealed partial class XyvCanvas
 {
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
@@ -15,7 +13,6 @@ internal sealed partial class XyvCanvas
         _camera.ZoomAt(new(p.X - Ruler, p.Y - 24), Math.Pow(1.2, e.Delta.Y));
         Publish(); e.Handled = true;
     }
-
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
@@ -47,14 +44,13 @@ internal sealed partial class XyvCanvas
         {
             if (BeginBoxSelection(p, e)) { e.Handled = true; return; }
             if (!_editingEnabled) return;
-            if (SpecialPress(p,e)) { e.Handled=true; return; }
+            if (TryLineEndpoint(p,e.Pointer) || SpecialPress(p,e)) { e.Handled=true; return; }
             var handle = _tool == XyvTool.Select ? HitHandle(p) : XyvHandle.None;
             var tool = handle == XyvHandle.Rotate ? XyvTool.Rotate : handle != XyvHandle.None ? XyvTool.Scale : _tool;
             StartGesture(tool, p, e.Pointer, handle: handle);
             e.Handled = true;
         }
     }
-
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
@@ -67,7 +63,6 @@ internal sealed partial class XyvCanvas
         _camera.Pan(p.X - _last.X, p.Y - _last.Y);
         _last = p; Publish(); e.Handled = true;
     }
-
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
@@ -78,10 +73,10 @@ internal sealed partial class XyvCanvas
         if (_panPointer != e.Pointer || e.GetCurrentPoint(this).Properties.IsMiddleButtonPressed) return;
         _panPointer = null; e.Pointer.Capture(null); e.Handled = true;
     }
-
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
+        if (TryZoomShortcut(e)) { e.Handled=true; return; }
         if (e.KeyModifiers != KeyModifiers.None) return;
         if (_boxPointer is not null) { if (e.Key == Key.Escape) CancelBoxSelection(); e.Handled = true; return; }
         if (SpecialKey(e.Key)) { e.Handled=true; return; }
@@ -93,8 +88,6 @@ internal sealed partial class XyvCanvas
         if (e.Key == Key.F && _interactionDocument is { } doc && _selected >= 0 &&
             _selected < doc.Layers.Count && doc.LayerBounds(_selected) is { } b)
         { _camera.Fit(b.Left, b.Top, Math.Max(b.Right - b.Left, 1), Math.Max(b.Bottom - b.Top, 1)); Publish(); e.Handled = true; return; }
-        if (!_editingEnabled || !_hasMouse || !Plot.Contains(_mouse) || _selected < 0) return;
-        XyvTool? tool = e.Key switch { Key.G => XyvTool.Move, Key.R => XyvTool.Rotate, Key.S => XyvTool.Scale, _ => null };
-        if (tool is { } value) { StartGesture(value, _mouse, null, true); e.Handled = true; }
+        if (TryTransformShortcut(e)) e.Handled=true;
     }
 }

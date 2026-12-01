@@ -8,7 +8,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private static XyvDocument NewDocument() => new(XyvNativeScene.Compile);
+    private static XyvDocument NewDocument() => XyvDocument.CreateBlank(XyvNativeScene.Compile);
     private readonly Grid _pageBar = new() { ColumnDefinitions = new("*,Auto") };
     private readonly StackPanel _pageTabs = new() { Orientation=Orientation.Horizontal, Spacing=2 };
     private readonly Button _removePage = new() { Content="−" };
@@ -30,7 +30,7 @@ internal sealed partial class XyvPanel
         _pageTabs.Children.Clear();
         foreach(var page in _pages.Items)
         {
-            var tab=new Button { Content=page.Name }; StyleButton(tab);
+            var tab=new Button { Content=SymbolPrefix(page.Document)+page.Name }; StyleButton(tab);
             TopToolRow.Paint(tab,ReferenceEquals(page,_pages.Current));
             tab.Click+=(_,_)=>Run(()=>SwitchPage(page)); _pageTabs.Children.Add(tab);
         }
@@ -54,6 +54,7 @@ internal sealed partial class XyvPanel
     {
         if(ReferenceEquals(page,_pages.Current)) return;
         SavePageSelection(); _pages.Select(page); ActivatePage();
+        if (_document.ReferenceIds.Count>0) Run(RefreshCompositeReferences);
     }
     private void OpenPage(XyvDocument document,string name)
     { SavePageSelection(); _pages.Add(document,name); ActivatePage(); }
@@ -63,21 +64,22 @@ internal sealed partial class XyvPanel
     {
         var page=_pages.Current; var input=new TextBox { Text=page.Name, MinWidth=160 };
         var save=new Button { Content="确认" }; StyleButton(save);
-        var flyout=new Flyout { Content=new StackPanel { Spacing=4, Children={input,save} } };
+        var flyout=new CenteredEditorDialog { Title="重命名页面", Content=new StackPanel { Spacing=4, Children={input,save} } };
         save.Click+=(_,_)=>Run(()=>
         {
             _pages.Rename(input.Text??""); flyout.Hide(); RefreshPageTabs();
         });
-        flyout.ShowAt(_pageBar); input.Focus(); input.SelectAll();
+        flyout.ShowAt(_pageBar);
     }
     private void ConfirmRemovePage()
     {
         var button=new Button { Content="确认删除本页" }; StyleButton(button);
-        var flyout=new Flyout { Content=new StackPanel { Spacing=4,
+        var flyout=new CenteredEditorDialog { Title="删除页面", Content=new StackPanel { Spacing=4,
             Children={Hint($"删除「{_pages.Current.Name}」？本页内容及撤销历史将移除。"),button} } };
         button.Click+=(_,_)=>Run(()=>
         {
-            PrepareEdit(); flyout.Hide(); _pages.RemoveCurrent(); ActivatePage();
+            SavePageSelection(); flyout.Hide(); var removed=_document;
+            _pages.RemoveCurrent(); _symbolFolders.Remove(removed); ActivatePage();
         });
         flyout.ShowAt(_removePage);
     }

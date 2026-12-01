@@ -20,7 +20,6 @@ public sealed partial class EditorWindow : Window
     private ViewportBox? _nativeViewport;
     private ViewportSharedHost? _sharedViewport;
 
-
     public EditorWindow(Workbench wb, VkContext? vk = null)
     {
         _wb = wb;
@@ -36,6 +35,7 @@ public sealed partial class EditorWindow : Window
             id => _sharedViewport?.ReadG07EntityHeights(id),
             (id, target, aboveGround) => _sharedViewport is { } view
                 ? view.MoveG07Entity(id, target, aboveGround) : "当前没有可用的 G07 共享视口。");
+        _inspector.BindZoc(_wb);
         _leftPanel.OrganizationFocusRequested += _inspector.RevealOrganization;
         Control viewport = new TerrainWorkspaceToolbar(_wb, CreateViewport(vk));
         var root = new Grid { RowDefinitions = new("74,*,22") };

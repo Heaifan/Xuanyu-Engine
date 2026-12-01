@@ -1,2 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Geodesy/Geoid/Resources/egm96_15.gtx"
+                      LogicalName="XuanYu.Core.Geodesy.Geoid.egm96_15.gtx" />
+  </ItemGroup>
 </Project>

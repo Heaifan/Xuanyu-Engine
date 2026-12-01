@@ -5,11 +5,12 @@ using System.Xml.Linq;
 namespace XuanYu.Render;
 
 internal readonly record struct SvgPaint(string Fill, string Stroke, float StrokeWidth,
-    bool EvenOdd, float FillOpacity, float StrokeOpacity, float Opacity)
+    bool EvenOdd, float FillOpacity, float StrokeOpacity, float Opacity,
+    string LineCap, string LineJoin, float MiterLimit)
 {
-    public static SvgPaint Default => new("black", "none", 1, false, 1, 1, 1);
-    private const string PaintNames = "fill stroke stroke-width fill-rule fill-opacity stroke-opacity opacity";
-    private const string StyleNames = "id transform style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display " + PaintNames;
+    public static SvgPaint Default => new("black", "none", 1, false, 1, 1, 1, "butt", "miter", 4);
+    private const string PaintNames = "fill stroke stroke-width fill-rule fill-opacity stroke-opacity opacity stroke-linecap stroke-linejoin stroke-miterlimit";
+    private const string StyleNames = "id transform style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display role aria-label aria-hidden vector-effect clip-rule clip-path " + PaintNames;
 
     public SvgPaint Apply(XElement e)
     {
@@ -21,7 +22,10 @@ internal readonly record struct SvgPaint(string Fill, string Stroke, float Strok
             Get("stroke-width") is { } w ? SvgNumbers.NonNegative(w) : StrokeWidth,
             Get("fill-rule") is { } r ? r switch
             { "evenodd" => true, "nonzero" => false, _ => throw new InvalidDataException("无效 fill-rule。") } : EvenOdd,
-            Alpha("fill-opacity", FillOpacity), Alpha("stroke-opacity", StrokeOpacity), Alpha("opacity", 1));
+            Alpha("fill-opacity", FillOpacity), Alpha("stroke-opacity", StrokeOpacity), Alpha("opacity", 1),
+            Get("stroke-linecap") is { } cap ? cap switch { "butt" or "round" or "square"=>cap, _=>throw new InvalidDataException("无效 stroke-linecap。") }:LineCap,
+            Get("stroke-linejoin") is { } join ? join switch { "miter" or "round" or "bevel"=>join, _=>throw new InvalidDataException("无效 stroke-linejoin。") }:LineJoin,
+            Get("stroke-miterlimit") is { } limit ? Math.Max(1,SvgNumbers.NonNegative(limit)):MiterLimit);
     }
 
     private static Dictionary<string, string> ReadStyle(string? value)
@@ -39,6 +43,9 @@ internal readonly record struct SvgPaint(string Fill, string Stroke, float Strok
 
     public static void CheckAttributes(XElement e, string geometry)
     {
+        if (e.Name.LocalName == "svg") geometry += " data-xya-symbol";
+        if (e.Name.LocalName == "use") geometry += " data-xya-ref data-xya-node-offsets data-xya-stroke-space data-xya-clock data-xya-clip";
+        if (e.Name.LocalName == "path") geometry += " data-xya-path-key";
         var allowed = (StyleNames + " " + geometry).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         foreach (var a in e.Attributes())
             if (!a.IsNamespaceDeclaration && (a.Name.Namespace != XNamespace.None || !allowed.Contains(a.Name.LocalName)))

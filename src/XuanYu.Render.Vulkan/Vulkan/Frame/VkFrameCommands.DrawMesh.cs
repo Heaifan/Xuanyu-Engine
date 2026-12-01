@@ -6,11 +6,14 @@ namespace XuanYu.Render.Vulkan;
 internal static unsafe partial class VkFrameCommands
 {
     internal static void DrawMesh(Vk vk, CommandBuffer cmd, VkMeshScene scene,
-        RenderDraw draw, bool outline = false, bool mask = false)
+        RenderDraw draw, bool outline = false, bool mask = false, bool bindMesh = true, uint instances = 1, uint firstInstance = 0)
     {
-        Silk.NET.Vulkan.Buffer buffer = scene.BufferFor(draw.Mesh);
-        ulong offset = 0;
-        vk.CmdBindVertexBuffers(cmd, 0, 1, &buffer, &offset);
+        if (bindMesh)
+        {
+            Silk.NET.Vulkan.Buffer buffer = scene.BufferFor(draw.Mesh);
+            ulong offset = 0;
+            vk.CmdBindVertexBuffers(cmd, 0, 1, &buffer, &offset);
+        }
         bool hasDem = scene.BindDem(cmd, draw) && !outline;
         var gaps = scene.BindContourGaps(cmd, draw);
         bool raw = hasDem && VkMeshScene.DemContourEnabled && !draw.LegacyContourOnly;
@@ -44,6 +47,11 @@ internal static unsafe partial class VkFrameCommands
         };
         vk.CmdPushConstants(cmd, scene.Layout, ShaderStageFlags.VertexBit | ShaderStageFlags.FragmentBit,
             0, 128, push);
-        if (scene.TryGetIndexBuffer(draw.Mesh, out var index)) { vk.CmdBindIndexBuffer(cmd, index, 0, IndexType.Uint32); vk.CmdDrawIndexed(cmd, (uint)draw.Mesh.IndexCount, 1, 0, 0, 0); } else vk.CmdDraw(cmd, (uint)draw.Mesh.VertexCount, 1, 0, 0);
+        if (scene.TryGetIndexBuffer(draw.Mesh, out var index))
+        {
+            if (bindMesh) vk.CmdBindIndexBuffer(cmd, index, 0, IndexType.Uint32);
+            vk.CmdDrawIndexed(cmd, (uint)draw.Mesh.IndexCount, instances, 0, 0, firstInstance);
+        }
+        else vk.CmdDraw(cmd, (uint)draw.Mesh.VertexCount, instances, 0, firstInstance);
     }
 }

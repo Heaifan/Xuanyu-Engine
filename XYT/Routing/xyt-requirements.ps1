@@ -2,12 +2,12 @@ function Get-XytRequirements {
     param($Jobs)
     $needed = @()
     foreach ($job in $Jobs) {
-        if ($job.Project -eq 'Core') { $needed += 'XYE_EGM96_GRID' }
+
         if ($job.Project -eq 'World' -and -not $job.Filter) {
-            $needed += @('XYE_G07_WEST', 'XYE_G07_EAST', 'XYE_G06_R04_HGT', 'XYE_EGM96_GRID', 'G07_NORTH_FILE')
+            $needed += @('XYE_G07_WEST', 'XYE_G07_EAST', 'XYE_G06_R04_HGT', 'G07_NORTH_FILE')
         }
         if ($job.Project -eq 'Render') {
-            $needed += @('XYE_G07_WEST', 'XYE_G07_EAST', 'XYE_EGM96_GRID', 'GPU')
+            $needed += @('XYE_G07_WEST', 'XYE_G07_EAST', 'GPU')
         }
     }
     $needed | Sort-Object -Unique

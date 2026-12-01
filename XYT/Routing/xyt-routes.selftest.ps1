@@ -13,7 +13,7 @@ Assert-Route ($plan.Jobs.Count -eq 1 -and $plan.Jobs[0].Filter -eq 'FullyQualifi
 $plan = New-RoutePlan @('src/XuanYu.Editor.Core/Preview/Terrain/Sculpt/Local.cs')
 Assert-Route ($plan.Jobs.Count -eq 2 -and $plan.Jobs[0].Filter -eq 'FullyQualifiedName~test_E5' -and $plan.Requirements.Count -eq 0) 'Local sculpt scoped'
 $plan = New-RoutePlan @('src/XuanYu.Core/Geodesy/Wgs84.cs')
-Assert-Route ($plan.Jobs.Count -eq 6 -and $plan.Requirements -contains 'XYE_EGM96_GRID') 'Shared Core fanout'
+Assert-Route ($plan.Jobs.Count -eq 6 -and $plan.Requirements.Count -eq 5) 'Shared Core fanout'
 $plan = New-RoutePlan @('src/XuanYu.World/Ecs/EntityRegistry.cs')
 Assert-Route ($plan.Jobs.Count -eq 5 -and $plan.Jobs.Project -contains 'Ecs' -and $plan.Jobs.Project -contains 'Simulation') 'ECS consumers'
 $plan = New-RoutePlan @('src/XuanYu.Render.Vulkan/Vulkan/Terrain/Shaders/terrain.vert')
@@ -34,9 +34,9 @@ Assert-Route ($plan.Status -eq 'BLOCKED' -and $plan.RetirementsToReview.Count -e
 $plan = New-RoutePlan @('Directory.Build.props')
 Assert-Route ($plan.Status -eq 'BLOCKED' -and $plan.Unmapped.Count -eq 1) 'Shared configuration needs explicit scope'
 $plan = New-RoutePlan @('Directory.Build.props') -Full
-Assert-Route ($plan.Status -eq 'READY' -and $plan.Jobs.Count -eq 6 -and $plan.Requirements.Count -eq 6) 'Explicit full plan'
+Assert-Route ($plan.Status -eq 'READY' -and $plan.Jobs.Count -eq 6 -and $plan.Requirements.Count -eq 5) 'Explicit full plan'
 Assert-Route (@(Get-XytPrerequisiteIssues @('GPU')).Count -eq 1 -and @(Get-XytPrerequisiteIssues @('GPU') -Gpu).Count -eq 0) 'Explicit GPU permission'
-$envName = 'XYE_EGM96_GRID'
+$envName = 'XYE_G07_WEST'
 $previous = [Environment]::GetEnvironmentVariable($envName)
 try {
     [Environment]::SetEnvironmentVariable($envName, $null)

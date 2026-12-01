@@ -11,48 +11,34 @@ internal sealed partial class RightTerrainInspector
         if (!_wb.IsGeoTerrainPreview && !_wb.HasLocalTerrainContours) return;
         AddGroup("地形显示", _showContours, () => _showContours = !_showContours);
         if (!_showContours) return;
-        var toggle = new CheckBox
+        var options = new Grid
         {
-            Content = "启用等高线",
-            IsChecked = _wb.TerrainContoursEnabled,
-            FontSize = 11,
-            Margin = new Thickness(8, 4),
-            Foreground = EditorTheme.TextMain
+            ColumnDefinitions = new("*,*"), RowDefinitions = new("Auto,Auto"),
+            Margin = new Thickness(8, 0)
         };
-        toggle.PropertyChanged += (_, e) =>
-        {
-            if (e.Property == ToggleButton.IsCheckedProperty)
-                _wb.SetTerrainContoursEnabled(toggle.IsChecked == true);
-        };
-        _rows.Children.Add(toggle);
-        var labels = new CheckBox
-        {
-            Content = "显示高程数值",
-            IsChecked = _wb.TerrainContourLabelsEnabled,
-            FontSize = 11,
-            Margin = new Thickness(8, 0, 8, 4),
-            Foreground = EditorTheme.TextMain
-        };
-        labels.PropertyChanged += (_, e) =>
-        {
-            if (e.Property == ToggleButton.IsCheckedProperty)
-                _wb.SetTerrainContourLabelsEnabled(labels.IsChecked == true);
-        };
-        _rows.Children.Add(labels);
-        var shade = new CheckBox
-        {
-            Content = "地形晕渲", IsChecked = _wb.TerrainHillshadeEnabled,
-            FontSize = 11, Margin = new Thickness(8, 0, 8, 4),
-            Foreground = EditorTheme.TextMain
-        };
-        shade.PropertyChanged += (_, e) =>
-        {
-            if (e.Property == ToggleButton.IsCheckedProperty)
-                _wb.SetTerrainHillshadeEnabled(shade.IsChecked == true);
-        };
-        _rows.Children.Add(shade);
+        AddCheck("启用等高线", _wb.TerrainContoursEnabled, s => _wb.SetTerrainContoursEnabled(s), 0, 0);
+        AddCheck("显示高程数值", _wb.TerrainContourLabelsEnabled, s => _wb.SetTerrainContourLabelsEnabled(s), 0, 1);
+        AddCheck("地形晕渲", _wb.TerrainHillshadeEnabled, s => _wb.SetTerrainHillshadeEnabled(s), 1, 0);
+        _rows.Children.Add(options);
         AddPair("当前间距", $"{_wb.TerrainContourInterval} m");
         AddPair("显示规则", _wb.IsGeoTerrainPreview
             ? "六档自适应 · 远景淡化" : "1m 起 · 自适应等高距");
+
+        void AddCheck(string name, bool value, Action<bool> action, int row, int column)
+        {
+            var check = new CheckBox
+            {
+                Content = name, IsChecked = value, FontSize = 11,
+                Foreground = EditorTheme.TextMain
+            };
+            check.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == ToggleButton.IsCheckedProperty)
+                    action(check.IsChecked == true);
+            };
+            Grid.SetRow(check, row);
+            Grid.SetColumn(check, column);
+            options.Children.Add(check);
+        }
     }
 }

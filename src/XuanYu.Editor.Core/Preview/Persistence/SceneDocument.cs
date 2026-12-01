@@ -11,7 +11,8 @@ public sealed record SceneEntityData(WorldEntity Entity, [property: JsonRequired
     Guid? OrganizationParentId = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] SceneRepresentationData? Representation = null);
 
-public sealed record SceneRepresentationData(EntityRepresentationKind Kind, string? SvgPath, BillboardStyle Style);
+public sealed record SceneRepresentationData(EntityRepresentationKind Kind, string? SvgPath, BillboardStyle Style,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? AssetGuid = null);
 
 public sealed record SceneTerrainData(Guid EntityId, int SamplesX, int SamplesY,
     float SpacingX, float SpacingY, float[] Heights);

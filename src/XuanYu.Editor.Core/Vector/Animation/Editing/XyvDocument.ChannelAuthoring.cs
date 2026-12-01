@@ -34,6 +34,7 @@ public sealed partial class XyvDocument
         var root = new XElement(_state.Root);
         var old = CreatePlayback().Channels;
         var animation = root.Descendants().Where(XyvSvgAnimationReader.IsAnimation).ElementAt(source);
+        RequireEditableAnimation(root,animation);
         animation.Remove();
         var next = new XyvPlayback(root, XyvSvgAnimationReader.Read(root), null);
         var valid = next.Channels.Select(c => c.SourceIndex).ToHashSet();

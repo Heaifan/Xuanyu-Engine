@@ -29,7 +29,7 @@ internal sealed partial class XyvPanel
         var input = new TextBox { Text = _animationPosition.ToString("0.###", CultureInfo.InvariantCulture), Width = 112 };
         var go = new Button { Content = "跳转" }; StyleButton(go);
         var message = Hint("输入秒数，例如 1.2");
-        var flyout = new Flyout { Content = new StackPanel { Spacing = 4, Children = { message, input, go } } };
+        var flyout = new CenteredEditorDialog { Title = "定位播放时间", Content = new StackPanel { Spacing = 4, Children = { message, input, go } } };
         void Apply()
         {
             if (!XyvTimeInput.TryParse(input.Text, playback.Duration, out double seconds))
@@ -44,6 +44,6 @@ internal sealed partial class XyvPanel
             if (e.Key == Key.Enter) { e.Handled = true; Run(Apply); }
             else if (e.Key == Key.Escape) { e.Handled = true; flyout.Hide(); }
         };
-        flyout.ShowAt(_animationTime); input.Focus(); input.SelectAll();
+        flyout.ShowAt(_animationTime);
     }
 }

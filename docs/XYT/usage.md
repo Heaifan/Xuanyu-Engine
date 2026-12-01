@@ -22,7 +22,7 @@
 
 - `XYE_G07_WEST`、`XYE_G07_EAST`：N23E120 / N23E121 NASADEM。
 - 北侧 `NASADEM_HGT_n24e120.zip` 位于 WEST 同目录，供队列上限合同使用。
-- `XYE_G06_R04_HGT`：N23E120 兼容合同输入；`XYE_EGM96_GRID`：真实 EGM96 GTX。
+- `XYE_G06_R04_HGT`：N23E120 兼容合同输入；EGM96 GTX 已内置 Core DLL，无需外部路径。
 - 涉及 Render 时需显式 `-Gpu`，并由真实 Vulkan 测试证明设备与渲染行为。
 
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\XYT\xyt.ps1 -Full -Run -Gpu`

@@ -14,8 +14,11 @@ internal sealed partial class VkMeshScene
     {
         HashSet<RenderMesh> active = new(draws.Select(x => x.Mesh));
         foreach (RenderDraw draw in draws)
-            if (draw.Visible && !_buffers.ContainsKey(draw.Mesh))
-                TryReuseLocalBuffer(draw, active);
+        {
+            if (!draw.Visible || _buffers.ContainsKey(draw.Mesh)) continue;
+            if (draw.IsBillboard) TryReuseBillboardBuffer(draw, active);
+            else TryReuseLocalBuffer(draw, active);
+        }
         foreach (RenderMesh old in _buffers.Keys.ToArray())
             if (!active.Contains(old))
             {
@@ -35,8 +38,7 @@ internal sealed partial class VkMeshScene
                 new VkMeshBuffer(_vk, _gpu, _device, draw.Mesh, draw.DemUV));
             VertexBufferCreateCount++;
             VertexBufferUploadBytes += FullBytes(draw.Mesh);
-            if (draw.IsBillboard)
-                Console.WriteLine($"[C03/GPU] 二维缓冲区新建：{draw.Mesh.AssetId}，{draw.Mesh.VertexCount} 顶点");
+            if (draw.IsBillboard) ReportBillboardCreate(draw.Mesh);
             if (LocalUploadProbe && LocalTerrainVertexChanges.IsLocal(draw.Mesh))
                 Console.WriteLine($"[E5/GPU] 新建本地顶点缓冲区：{draw.Mesh.VertexCount} 顶点，{FullBytes(draw.Mesh)} 字节");
         }

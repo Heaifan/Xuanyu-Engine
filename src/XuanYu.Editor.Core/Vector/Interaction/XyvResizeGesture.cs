@@ -38,7 +38,7 @@ public static class XyvResizeGesture
             (float)Math.Clamp(y, .001, 1000), new((float)anchor.X, (float)anchor.Y));
         if (scale.IsIdentity) return draft;
         Matrix3x2.Invert(frame.LocalToDocument, out var inverse);
-        draft.TransformLayer(index, inverse * scale * frame.LocalToDocument);
+        draft.ScaleLayer(index, inverse * scale * frame.LocalToDocument);
         return draft;
     }
 }

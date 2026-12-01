@@ -1,54 +1,62 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private string? _libraryDirectory;
-    private readonly StackPanel _localAssets=new() { Spacing=2 };
-    private readonly TextBox _assetName=new() { PlaceholderText="资产名称" };
-    private Control BuildLocalLibrary()
-    {
-        var group=Group("本地矢量资产"); var body=new StackPanel { Spacing=3, Margin=new Avalonia.Thickness(6,3) };
-        var choose=new Button { Content="选择资源目录" };
-        StyleButton(choose); choose.HorizontalAlignment=HorizontalAlignment.Stretch;
-        choose.Click+=async (_,_)=>await ChooseLibrary(); body.Children.Add(choose);
-        body.Children.Add(_assetName);
-        var actions=new WrapPanel(); Add(actions,"保存",SaveLibraryAsset); Add(actions,"刷新",RefreshLibrary);
-        body.Children.Add(actions); body.Children.Add(_localAssets); group.AddControl(body);
-        group.SetExpanded(false); return group;
-    }
-    private async Task ChooseLibrary()
-    {
-        try
-        {
-            var folders=await TopLevel.GetTopLevel(this)!.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title="选择矢量资产目录",AllowMultiple=false });
-            if(folders.Count==0) return;
-            _libraryDirectory=folders[0].TryGetLocalPath()??throw new InvalidOperationException("仅支持本地目录。"); RefreshLibrary();
-        }
-        catch(Exception ex) { _status.Text=ex.Message; }
-    }
-    private void RefreshLibrary()
-    {
-        _localAssets.Children.Clear(); if(_libraryDirectory is null) return;
-        foreach(string path in Directory.EnumerateFiles(_libraryDirectory,"*.svg").Order())
-            Add(_localAssets,Path.GetFileNameWithoutExtension(path),()=>OpenLibraryAsset(path));
-    }
+    private readonly VectorAssetLibrary _sharedLibrary = VectorAssetLibrary.ForProject(Environment.CurrentDirectory);
+    private VectorAssetLibrary? _externalLibrary;
+    private SymbolDocumentKind _libraryKind = SymbolDocumentKind.Primitive;
+    private VectorAssetLibrary ActiveLibrary => _externalLibrary ?? _sharedLibrary;
+    private readonly WrapPanel _localAssets = new();
+    private readonly TextBox _assetSearch = new() { PlaceholderText = "搜索 SVG 资产…" };
+    private readonly TextBlock _libraryInfo = new() { FontSize = 11, TextWrapping = TextWrapping.Wrap };
+    private sealed record AssetPageBinding(Guid Id, VectorExportRange Range, string Padding, string Custom, SymbolDocumentKind? Kind = null);
+    private readonly Dictionary<XyvDocument, AssetPageBinding> _assetPages = [];
     private void OpenLibraryAsset(string path)
     {
-        PrepareEdit(); var document=NewDocument(); using var stream=File.OpenRead(path);
-        document.Open(stream); OpenPage(document,Path.GetFileNameWithoutExtension(path));
+        PrepareSourceEdit(); var document = NewDocument(); ReadLibraryDocument(path,document);
+        OpenPage(document, Path.GetFileNameWithoutExtension(path));
+        if (_sharedLibrary.Contains(path))
+        {
+            _assetPages[document] = new(_sharedLibrary.GetOrCreateId(path),VectorExportRange.Canvas,"0","");
+            _symbolFolders[document]=_sharedLibrary.FolderOf(path);
+        }
     }
-    private void SaveLibraryAsset()
+    private void SaveManagedAsset()
     {
-        if(_libraryDirectory is null) throw new InvalidOperationException("先选择资源目录。");
-        var name=(_assetName.Text??"").Trim();
-        if(name.Length==0 || name.IndexOfAny(Path.GetInvalidFileNameChars())>=0 || name is "." or "..") throw new InvalidOperationException("请输入合法资产名称。");
-        PrepareEdit(); if(_document.Layers.Count==0) throw new InvalidOperationException("空画布不能保存为资产。");
-        string path=Path.Combine(_libraryDirectory,name+".svg");
-        using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write)) _document.SaveEditable(stream);
-        RefreshLibrary(); _status.Text=$"XYV 已保存：{path}";
+        PrepareSourceEdit();
+        if (!_assetPages.TryGetValue(_document,out var binding)) { ShowExport(); return; }
+        string path = _sharedLibrary.Find(binding.Id) ?? throw new InvalidOperationException("原资产已删除，请另存为。");
+        RefreshCompositeReferences();
+        var source=binding.Kind is { } kind ? _document.WithAssetKind(kind) : _document;
+        var output=BuildExport(source,VectorExportKind.Original,"0",binding.Range,binding.Padding,binding.Custom);
+        _sharedLibrary.Update(path,output); RefreshLibrary();
+        _status.Text = $"已保存资产：{path}（世界已绑定实例需重新绑定或重启）";
+    }
+    private Button AssetTile(string path, double size, Action open)
+    {
+        var label = new TextBlock { Text=Path.GetFileNameWithoutExtension(path), FontSize=11, TextTrimming=TextTrimming.CharacterEllipsis };
+        var body = new StackPanel { Spacing=3, Width=size-12 }; label.TextAlignment=TextAlignment.Center; body.Children.Add(label);
+        try
+        {
+            var document=NewDocument(); ReadLibraryDocument(path,document);
+            body.Children.Insert(0,new XyvThumbnail(document.Visual as XyvNativeScene) { Width=size-12,Height=size*.68,HorizontalAlignment=HorizontalAlignment.Center });
+            
+            if(document.Animations.Count>0) label.Text="▶ "+label.Text;
+        }
+        catch(Exception error) { label.Text += "（不可预览）"; ToolTip.SetTip(label,error.Message); }
+        var button=new Button { Content=body,Width=size,Height=size*.68+42,Margin=new Thickness(2),Padding=new Thickness(4),
+            Background=EditorTheme.PanelBg,BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1),
+            CornerRadius=new CornerRadius(4),HorizontalContentAlignment=HorizontalAlignment.Center,VerticalContentAlignment=VerticalAlignment.Center };
+        if(size>100 && _sharedLibrary.Contains(path)) body.Children.Add(new TextBlock { Text=VectorAssetLibrary.FolderLabel(_sharedLibrary.FolderOf(path)),FontSize=10,Foreground=EditorTheme.TextSub,TextAlignment=TextAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis });
+        button.Click+=(_,_)=>Run(open); ToolTip.SetTip(button,path);
+        if (_sharedLibrary.Contains(path)) { AttachAssetMenu(button,path); WireAssetDrag(button,path); }
+        return button;
     }
 }

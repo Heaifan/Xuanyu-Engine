@@ -34,13 +34,14 @@ internal sealed partial class XyvPanel : Border
         _library = BuildLibrary(); _properties = BuildInspector();
         _rig = BuildRig(); _rigProperties = BuildRigInspector(); _timeline = BuildTimeline();
         BuildToolbar(_toolbar); BuildDrawingTools();
-        Toolbar = BuildModeToolbar();
-        Child = BuildLayout();
+        Toolbar = BuildAssetWorkspaceToolbar();
+        _vectorWorkspace = BuildLayout(); Child = _vectorWorkspace;
         _vector.Click += (_, _) => SetMode(false);
         _animation.Click += (_, _) => Run(() => { if (!_animationMode) { PrepareEdit(); SetMode(true); } });
         _canvas.ViewChanged += () => _zoom.Content = $"{_canvas.ZoomPercent:G4}%";
         WireSourcePreview();
         WireCanvasEditing();
+        _canvas.LayerMenuRequested+=action=>Run(()=>RunLayerMenu(action)); WireLayerClipboard();
         SetMode(false); Refresh(-1); RefreshPageTabs();
     }
 

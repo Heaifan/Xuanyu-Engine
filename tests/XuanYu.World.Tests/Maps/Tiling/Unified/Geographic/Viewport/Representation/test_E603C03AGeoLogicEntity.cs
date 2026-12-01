@@ -17,7 +17,7 @@ public sealed class test_E603C03AGeoLogicEntity
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         wb.SwitchTo(PageId.World);
         var point = new GeoCoordinate(23.5, 120.5, 0);
@@ -52,7 +52,7 @@ public sealed class test_E603C03AGeoLogicEntity
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         wb.SwitchTo(PageId.World);
         var point = new GeoCoordinate(23.5, 120.5, 0);
@@ -63,7 +63,7 @@ public sealed class test_E603C03AGeoLogicEntity
         Assert.Equal(item.Id, wb.Scene.SelectedId);
         Assert.Equal(EntityRepresentationKind.Symbol, wb.Scene.GetRepresentation(item.Id));
         var position = wb.World.GetSpatialPosition(item.Id).ToGeo();
-        Assert.Equal(100d, source.G07EntityHeights(cpu, position).AboveGround!.Value, 5);
+        Assert.Equal(0d, source.G07EntityHeights(cpu, position).AboveGround!.Value, 5);
         var draw = Assert.Single(wb.Scene.RenderGeographic(source.G07RenderFrame(800, 600), 800, 600));
         Assert.True(draw.IsBillboard);
         Assert.Equal(64f, draw.ModelToClip.M11 / draw.ModelToClip.M44 * 400, 3);

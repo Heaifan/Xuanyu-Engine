@@ -36,6 +36,7 @@ internal sealed partial class TopToolRow
         Divide(_world);
         _worldGrid = Add(_world, "网格", () => _wb.SetWorldGridEnabled(!_wb.WorldGridEnabled));
         _sky = Add(_world, "天空", () => _wb.SetSkyEnabled(!_wb.SkyEnabled));
+        BuildWorldZoc();
     }
 
     private void BuildSimulation(SimulationMenu simulation)
@@ -45,6 +46,7 @@ internal sealed partial class TopToolRow
         _stop = Add(_simulation, "停止", simulation.Stop);
         Divide(_simulation);
         AddUnavailable(_simulation, "实体", "事件", "记录", "回放");
+        BuildSimulationZoc();
     }
 
     private void BuildTools() =>
@@ -69,5 +71,6 @@ internal sealed partial class TopToolRow
         _stop.IsEnabled = _wb.IsSimulating;
         Paint(_worldGrid, _wb.WorldGridEnabled);
         Paint(_sky, _wb.SkyEnabled);
+        RefreshZocButtons();
     }
 }

@@ -26,8 +26,11 @@ internal sealed partial class XyvPanel
         _canvas.EditCommitted += (preview, index) => Run(() =>
         {
             PrepareEdit();
+            var ids = _layers.SelectedIndices.Count>1 && _layers.SelectedIndices.Contains(index) && preview.Layers.Count==_document.Layers.Count
+                ? _layers.SelectedIds : Array.Empty<Guid>();
             if(preview.Layers.Count>_document.Layers.Count) _inspectorHasSelection=false;
             _document.ApplyPreview(preview); Refresh(index);
+            if(ids.Length>1) _layers.SelectIds(ids);
         });
         _canvas.ToolChanged += PaintTools;
         _canvas.EditError += message => _status.Text = $"XYV：{message}";
@@ -38,6 +41,7 @@ internal sealed partial class XyvPanel
         Selected(i => { _document.ConvertToPath(i); return i; });
         _canvas.SetTool(XyvTool.Nodes); _canvas.Focus();
     }
+
     private void InsertShape(XyvTool tool)
     {
         PrepareEdit();
@@ -45,5 +49,4 @@ internal sealed partial class XyvPanel
         _document.ApplyPreview(draft); _inspectorHasSelection=false; Refresh(_document.Layers.Count - 1);
         _canvas.SetTool(XyvTool.Select); _canvas.Focus();
     }
-
 }

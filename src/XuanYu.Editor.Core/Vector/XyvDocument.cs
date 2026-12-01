@@ -27,7 +27,6 @@ public sealed partial class XyvDocument
         _state = next;
         _undo.Clear(); _redo.Clear();
     }
-
     public bool ApplySource(string svg)
     {
         if (string.IsNullOrWhiteSpace(svg)) return Clear();
@@ -35,46 +34,40 @@ public sealed partial class XyvDocument
         using var reader = XmlReader.Create(source, ReaderSettings());
         return Commit(ReadRoot(reader));
     }
-
     public void Export(Stream target)
     {
         if (!HasDrawable) throw new InvalidOperationException("空画布不能发布为引擎资产。");
         _state.Root.Save(target);
     }
-
     public void Undo()
     {
         if (_undo.Count == 0) return;
         _redo.Push(_state); _state = _undo.Pop();
     }
-
     public void Redo()
     {
         if (_redo.Count == 0) return;
         _undo.Push(_state); _state = _redo.Pop();
     }
-
     private void Edit(Action<XElement> change)
     {
         var root = new XElement(_state.Root);
         change(root);
         Commit(root);
     }
-
     private bool Commit(XElement root)
     {
+        RemoveDeletedClipTargets(root,_state.Root);
         if (XNode.DeepEquals(root, _state.Root)) return false;
         var next = Compile(root, allowEmpty: true);
         if (XNode.DeepEquals(next.Root, _state.Root)) return false;
         return CommitState(next);
     }
-
     private bool CommitState(State next)
     {
         _undo.Push(_state); _redo.Clear(); _state = next;
         return true;
     }
-
     private State Compile(XElement root, bool allowEmpty = false)
     {
         if (_compileVisual is not null) EnsureLayerIds(root);
@@ -87,7 +80,7 @@ public sealed partial class XyvDocument
             return new(root, null, visual.ViewBox, [], visual, animations);
         }
         List<SvgLayerRange> ranges = [];
-        var mesh = SvgMeshReader.ReadDocument("xyv/preview", frame, out var viewBox, ranges);
+        var mesh = SvgMeshReader.ReadDocument("xyv/preview", MaterializeInstanceClips(frame), out var viewBox, ranges);
         if (mesh is null && !allowEmpty) throw new InvalidDataException("SVG 没有可绘制的图元。");
         return new(root, mesh, viewBox, ranges, Animations: animations);
     }

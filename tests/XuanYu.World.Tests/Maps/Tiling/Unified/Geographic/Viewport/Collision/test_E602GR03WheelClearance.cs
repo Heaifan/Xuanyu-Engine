@@ -16,7 +16,7 @@ public sealed class test_E602GR03WheelClearance
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+        var geoid = Egm96GeoidGrid.LoadEmbedded();
         source.ConfigureG07Geoid(geoid);
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         var point = new GeoCoordinate(23.5, 120.5, 0d);
@@ -63,7 +63,7 @@ public sealed class test_E602GR03WheelClearance
             var wb = new Workbench(use3D: true);
             wb.ImportTerrain(path);
             var source = wb.G07PreviewSource!;
-            var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+            var geoid = Egm96GeoidGrid.LoadEmbedded();
             source.ConfigureG07Geoid(geoid);
             using var cpu = await source.LoadG07DatasetAsync(path, 512);
             var point = new GeoCoordinate(23.5, 120.5, 0d);

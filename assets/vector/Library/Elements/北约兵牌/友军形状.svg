@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11.601952 38.480507 128.92 84.92" width="128.92" height="84.92" data-xya-symbol="primitive">
+  <g data-xyv-id="bf76605403f648018f2b02c872b2b912" transform="matrix(1 0 0 1 -70.441414 -3.5939496) matrix(1 0 0 1 148.5 105)">
+    <title>步兵</title>
+    <g xmlns="http://www.w3.org/2000/svg" role="img" aria-label="步兵" fill="black" stroke="none" stroke-width="1" data-xyv-id="9965ddf0f497440a9bed75b862dcf56e">
+      <defs>
+        <clipPath id="copy_fe1844159b574cbf98a8d78948b7d533">
+          <rect x="-57" y="-35" width="114" height="70" />
+        </clipPath>
+      </defs>
+      <rect x="-57" y="-35" width="114" height="70" fill="#80cfff" data-xyv-id="6bb15fbe8e1a4eaa93f061eb6aa1400e" transform="matrix(1 0 0 1 -13.976471 10.981514) matrix(1 0 0 1 11.9798355 -31.44706)" />
+      <rect x="-57" y="-35" width="114" height="70" fill="none" stroke="#111" stroke-width="3.2" stroke-linejoin="round" data-xyv-id="f3b116b133524e0996820ea162337acf" transform="matrix(1 0 0 1 -13.976471 10.981514) matrix(1 0 0 1 11.9798355 -31.44706)" />
+    </g>
+  </g>
+</svg>

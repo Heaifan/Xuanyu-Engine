@@ -59,7 +59,7 @@ internal sealed partial class XyvCanvas
     private void DrawObjectSelection(DrawingContext context)
     {
         if (_editingEnabled && _objectSelection.Length <= 1) return;
-        if (_drawing is not { } scene) return;
+        if ((_gestureDrawing ?? _drawing) is not { } scene) return;
         foreach (int index in _objectSelection)
             if (scene.LayerBounds(index) is { } b)
                 context.DrawRectangle(null, SelectionPen, new Rect(Project(b.Left, b.Top), Project(b.Right, b.Bottom)));

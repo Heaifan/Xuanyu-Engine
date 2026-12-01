@@ -4,11 +4,12 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.Xyv;
-
 namespace XuanYu.Editor.UI;
-
 internal sealed partial class XyvLayerList
 {
+    public event Action? LayerCopyRequested,LayerCutRequested,LayerPasteRequested,LayerDuplicateRequested;
+    public event Action? ReferenceOpenRequested,ReferenceDetachRequested,ReferenceRefreshRequested;
+    public event Action? LayerExportRequested, ReleaseClipRequested, InstanceClipRequested, InstanceUnclipRequested;
     private void Rebuild()
     {
         _rows.Children.Clear(); _items.Clear();
@@ -21,6 +22,7 @@ internal sealed partial class XyvLayerList
             {
                 var item=siblings[i]; bool last=i==siblings.Length-1;
                 var label=item.Label==item.Kind?LayerLabel(item.Kind):item.Label;
+                if (doc.ReferenceId(item.Index) is not null) label="↗ "+label;
                 var node=new LeftTreeNode(label,item.Kind=="g"?"Nodes/folder":"Types/image") { IsExpanded=!_collapsed.Contains(item.Id) };
                 if(children.Contains(item.Index)) node.Children.Add(new LeftTreeNode("","Nodes/file"));
                 var thumbnail = new XyvThumbnail(doc.Visual as XyvNativeScene, item.Index, item.Kind) { Width=18,Height=18,IsHitTestVisible=false };
@@ -74,9 +76,20 @@ internal sealed partial class XyvLayerList
             item.Click+=(_,_)=> { if(!_selected.Contains(index)) Select(index); action(); };
             menu.Items.Add(item);
         }
+        Add("复制 Ctrl+C",()=>LayerCopyRequested?.Invoke()); Add("剪切 Ctrl+X",()=>LayerCutRequested?.Invoke());
+        Add("粘贴 Ctrl+V",()=>LayerPasteRequested?.Invoke()); Add("复制副本 Shift+D",()=>LayerDuplicateRequested?.Invoke());
         Add("重命名",()=>RenameRequested?.Invoke()); Add("显示/隐藏",()=>VisibilityRequested?.Invoke());
-        Add("升一层",()=>MoveRequested?.Invoke(1)); Add("降一层",()=>MoveRequested?.Invoke(-1));
+        Add("置于顶层",()=>MoveRequested?.Invoke(int.MaxValue)); Add("置于底层",()=>MoveRequested?.Invoke(int.MinValue));
+        Add("上移一层",()=>MoveRequested?.Invoke(1)); Add("下移一层",()=>MoveRequested?.Invoke(-1));
         Add("组合",()=>GroupRequested?.Invoke()); Add("拆组",()=>UngroupRequested?.Invoke());
+        if (_document?.ReferenceId(index) is not null)
+        {
+            Add("打开源资产",()=>ReferenceOpenRequested?.Invoke()); Add("解除引用",()=>ReferenceDetachRequested?.Invoke());
+            Add("刷新引用",()=>ReferenceRefreshRequested?.Invoke()); Add("设置裁剪对象",()=>InstanceClipRequested?.Invoke());
+            if(_document?.ReferenceClip(index) is not null) Add("解除实例裁剪",()=>InstanceUnclipRequested?.Invoke());
+        }
+        if (_document?.CanReleaseClip(index) == true) Add("解除所在裁剪约束",()=>ReleaseClipRequested?.Invoke());
+        Add("导出为资产",()=>LayerExportRequested?.Invoke());
         Add("删除",()=>DeleteRequested?.Invoke()); return menu;
     }
     private static string LayerLabel(string kind)=>kind switch

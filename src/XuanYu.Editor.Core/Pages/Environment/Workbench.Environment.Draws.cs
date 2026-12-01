@@ -18,6 +18,7 @@ public sealed partial class Workbench
                 ReferenceEquals(shared.Scene, Scene)
                 ? shared : null;
         var scene = preview?.Scene ?? Scene;
+        Scene.PrepareSymbolFrames(_runtimeBridge, Simulation.ElapsedSeconds);
         var camera = runtime is null ? scene.Camera : ActiveCamera;
         var draws = new List<RenderDraw>();
 
@@ -51,6 +52,7 @@ public sealed partial class Workbench
                 draws.AddRange(Scene.RenderWithProjection(projection, width, height).Where(
                     draw => !draw.Mesh.AssetId.StartsWith(
                         "terrain/local/", StringComparison.Ordinal)));
+            if (LocalZocDraw(projection) is { } zoc) draws.Add(zoc);
         }
         return draws;
     }

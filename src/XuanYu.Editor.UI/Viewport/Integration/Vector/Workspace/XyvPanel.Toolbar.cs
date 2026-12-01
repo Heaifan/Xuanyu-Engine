@@ -18,10 +18,13 @@ internal sealed partial class XyvPanel
             button.Click += (_, _) => Run(action); bar.Children.Add(button); return button;
         }
         Tool("新建", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", AddBlankPage);
+        Tool("新建组合", "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z",
+            ()=>CreateSymbolPage(XuanYu.Editor.Xyv.SymbolDocumentKind.Composite, XuanYu.Editor.Xyv.VectorAssetLibrary.Composites));
         var open = new Button(); ConfigureTopButton(open, "打开 SVG", "M1 4 H6 L8 6 H15 L12 14 H1 Z M1 4 V2 H7 L9 4 H14 V6");
         open.Click += async (_, _) => await OpenAsync(); bar.Children.Add(open);
-        var save = new Button(); ConfigureTopButton(save, "导出 SVG", "M2 6 V14 H14 V6 M8 1 V11 M4 5 L8 1 12 5");
-        save.Click += async (_, _) => await ExportAsync(); bar.Children.Add(save);
+        ConfigureTopButton(_exportAsset, "导出资产 / 另存为", "M2 6 V14 H14 V6 M8 1 V11 M4 5 L8 1 12 5");
+        _exportAsset.Click += (_, _) => Run(ShowExport); bar.Children.Add(_exportAsset);
+        Tool("保存资产", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", SaveManagedAsset);
         ConfigureTopButton(_undo, "撤销", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13");
         ConfigureTopButton(_redo, "重做", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13");
         _undo.Click += (_, _) => RunHistory(false); _redo.Click += (_, _) => RunHistory(true);
@@ -42,7 +45,7 @@ internal sealed partial class XyvPanel
     {
         _animationTracks.SnapSeconds = _curveView.SnapSeconds = _snapAnimation;
         TopToolRow.Paint(_snapButton, _animationMode ? _snapAnimation : _canvas.SnapEnabled);
-        ToolTip.SetTip(_snapButton, _animationMode ? "时间刻度与关键帧吸附（Shift 临时吸附）" : "空间网格吸附");
+        ToolTip.SetTip(_snapButton, _animationMode ? "时间刻度与关键帧吸附（Shift 临时吸附）" : "吸附可见网格；10 DIP 内优先真实顶点。蓝色：网格；绿色：顶点。");
     }
     private static void ConfigureTopButton(Button button, string label, string path)
     {

@@ -17,7 +17,7 @@ public sealed class test_E603C02GeographicRepresentation
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         Assert.Equal(GeoSampleStatus.Valid, wb.CreateG07Cube(cpu,
             new GeoCoordinate(23.5, 120.5, 0), 8, out var cube).Status);

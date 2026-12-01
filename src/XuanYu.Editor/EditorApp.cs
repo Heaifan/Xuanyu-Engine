@@ -16,6 +16,7 @@ public sealed class EditorApp : Application
     {
         RequestedThemeVariant = ThemeVariant.Light;
         Styles.Add(new FluentTheme());
+        CompactCheckBoxTheme.Install(this);
     }
 
     public override void OnFrameworkInitializationCompleted()

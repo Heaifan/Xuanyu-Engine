@@ -30,6 +30,7 @@ public sealed partial class XyvDocument
         var root = new XElement(_state.Root);
         var (node, track) = ReadInterpolation(root, channel);
         if (track.Mode == mode) return false;
+        RequireEditableAnimation(root,node);
         RequireInterpolation(node, track);
         WriteInterpolation(node, track, mode, DefaultSplines(track));
         ReadInterpolation(root, channel);
@@ -42,6 +43,7 @@ public sealed partial class XyvDocument
             throw new InvalidDataException("贝塞尔控制值必须位于 [0,1]。");
         var root = new XElement(_state.Root);
         var (node, track) = ReadInterpolation(root, channel);
+        RequireEditableAnimation(root,node);
         RequireInterpolation(node, track);
         if (segment < 0 || segment >= track.Times.Length - 1)
             throw new InvalidDataException("无效的插值区间。");

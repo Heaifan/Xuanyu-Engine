@@ -26,16 +26,18 @@ internal sealed partial class XyvNativeScene : IXyvVisual
     public SvgViewBox ViewBox { get; }
     public bool HasDrawable => _root.Bounds is not null;
     public Rect? Bounds => _root.ParentBounds;
-    public static IXyvVisual Compile(XElement root) => new XyvNativeCompiler(root).Compile();
+    public static IXyvVisual Compile(XElement root) => new XyvNativeCompiler(XyvDocument.MaterializeInstanceClips(root)).Compile();
     private bool Visible(Entry e) => _root.Bounds is not null && e.Path.All(n=>n.Bounds is not null);
-    public XyvBounds? LayerBounds(int index) => SelectionFrame(index) is { } frame
-        ? Convert(XyvNativeNode.Map(new Rect(frame.Bounds.Left,frame.Bounds.Top,
-            frame.Bounds.Right-frame.Bounds.Left,frame.Bounds.Bottom-frame.Bounds.Top),frame.LocalToDocument)) : null;
+    public XyvBounds? LayerBounds(int index)
+    {
+        var e=_layers[index];
+        return Visible(e) && e.Node.Bounds is { } bounds ? Convert(XyvNativeNode.Map(bounds,e.World)) : null;
+    }
     public XyvSelectionFrame? SelectionFrame(int index)
     {
         var e=_layers[index];
         return Visible(e) && e.Node.Bounds is { } b && Matrix3x2.Invert(e.World,out _)
-            ? new(Convert(b),e.World) : null;
+            ? new(Convert(e.Node.Shape?.Bounds ?? b),e.World) : null;
     }
     public int PickLayer(XyvPoint p) => PickLayer(p, []);
     public int PickLayer(XyvPoint p, IReadOnlyList<int> isolated)

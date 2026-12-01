@@ -27,7 +27,7 @@ internal sealed partial class XyvNativeNode
     {
         MeasureGeometry();
         Rect? bounds = ShapeVisible && Shape is { } g && (Fill is not null || Pen is not null)
-            ? Pen is { } pen ? g.GetRenderBounds(pen) : g.Bounds : null;
+            ? PaintedBounds(g) : null;
         foreach (var child in Children)
             if (child.ParentBounds is { } b) bounds = bounds is { } a ? a.Union(b) : b;
         _contentBounds = bounds;
@@ -54,7 +54,7 @@ internal sealed partial class XyvNativeNode
     }
     private void DrawContent(DrawingContext c,IReadOnlyList<XyvNativeNode>? path,int depth,bool focus,IReadOnlySet<XyvNativeNode>? keep,double outside)
     {
-        if (ShapeVisible && Shape is { } shape) c.DrawGeometry(Fill, Pen, shape);
+        if (ShapeVisible && Shape is { } shape) DrawShape(c,shape);
         if (keep is not null)
         {
             foreach (var child in Children)
@@ -82,7 +82,7 @@ internal sealed partial class XyvNativeNode
     public bool Hit(Point p)
     {
         if (!Local(p, out var local)) return false;
-        if (ShapeVisible && Shape is { } g && (Fill is not null && g.FillContains(local) || Pen is { } pen && g.StrokeContains(pen, local))) return true;
+        if (ShapeVisible && Shape is { } g && (Fill is not null && g.FillContains(local) || HitStroke(g,local))) return true;
         return Children.Any(child => child.Hit(local));
     }
     internal static Matrix AvaloniaMatrix(Matrix3x2 m) => new(m.M11,m.M12,m.M21,m.M22,m.M31,m.M32);

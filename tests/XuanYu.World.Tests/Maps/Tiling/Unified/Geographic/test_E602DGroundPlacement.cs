@@ -76,9 +76,7 @@ public sealed class test_E602DGroundPlacement
         GeoUnifiedLodSession.CreateDatasetAsync(new NasademTileCatalog([path]),
             new EnuFrame(new GeoCoordinate(23.5, 120.5, 0)), 512);
 
-    private static Egm96GeoidGrid LoadGeoid() => Egm96GeoidGrid.Load(
-        Environment.GetEnvironmentVariable("XYE_EGM96_GRID") ??
-        throw new InvalidOperationException("请设置 XYE_EGM96_GRID。"));
+    private static Egm96GeoidGrid LoadGeoid() => Egm96GeoidGrid.LoadEmbedded();
 
     private static void AssertPosition(WorldScene world, Guid id, double lat, double lon, double height)
     {

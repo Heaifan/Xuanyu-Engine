@@ -9,6 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XyvCanvas
 {
     public event Action? ConvertPathRequested, DeleteObjectRequested;
+    public event Action<string>? LayerMenuRequested;
 
     public XyvDocument CreateCenteredShape(XyvDocument source, XyvTool tool)
     {
@@ -20,6 +21,7 @@ internal sealed partial class XyvCanvas
         var a=new XyvPoint(c.X-span/2,c.Y-span*.35);
         var b=new XyvPoint(c.X+span/2,c.Y+span*.35);
         if(tool==XyvTool.Circle) { a=c; b=new(c.X+span/2,c.Y); }
+        if(SnapEnabled) { double step=_camera.MajorGridStep/5; a=XyvSnap.Grid(a,step); b=XyvSnap.Grid(b,step); }
         return XyvObjectGesture.Preview(source,tool,-1,a,b);
     }
 
@@ -65,6 +67,11 @@ internal sealed partial class XyvCanvas
             Mode("单控制柄 · 入侧",XyvAnchorMode.SingleIncoming); Mode("单控制柄 · 出侧",XyvAnchorMode.SingleOutgoing);
         }
         Add("设置轴心",()=>{ SetTool(XyvTool.Pivot); Focus(); });
+        Add("重命名",()=>LayerMenuRequested?.Invoke("rename"));
+        Add("复制",()=>LayerMenuRequested?.Invoke("copy")); Add("剪切",()=>LayerMenuRequested?.Invoke("cut"));
+        Add("粘贴",()=>LayerMenuRequested?.Invoke("paste"));
+        Add("置于顶层",()=>LayerMenuRequested?.Invoke("top")); Add("置于底层",()=>LayerMenuRequested?.Invoke("bottom"));
+        Add("上移一层",()=>LayerMenuRequested?.Invoke("up")); Add("下移一层",()=>LayerMenuRequested?.Invoke("down"));
         Add("删除图形",()=>DeleteObjectRequested?.Invoke());
         menu.Open(this); InvalidateVisual(); return true;
     }

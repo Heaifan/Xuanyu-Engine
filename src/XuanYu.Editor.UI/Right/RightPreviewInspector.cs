@@ -48,12 +48,13 @@ public sealed partial class RightPreviewInspector : RightWorkspacePanel
             _geoEditor = null;
             ClearOrganization();
             _representationEditor = null;
+            _zocStats = null;
             Show(null);
             return;
         }
         if (_shownId == item.Id && _shownName == item.Name &&
             _shownVisible == item.Visible)
-        { _representationEditor?.Refresh(); RefreshSpaceHint(item); return; }
+        { _representationEditor?.Refresh(); RefreshSpaceHint(item); RefreshZocStats(); return; }
         _shownId = item.Id;
         _shownName = item.Name;
         _shownVisible = item.Visible;
@@ -82,6 +83,7 @@ public sealed partial class RightPreviewInspector : RightWorkspacePanel
         if (item.Mesh is null) editor = new StackPanel { Children = { CreateSpaceGroup(item), editor } };
         _representationEditor = PreviewScene.SupportsRepresentation(item)
             ? new RightRepresentationEditor(_scene, item.Id) : null;
+        editor = AppendZocGroup(editor);
         Show(snapshot, visible => _scene.SetVisible(item.Id, visible), editor,
             CreateOrganizationGroup(item.Id), _representationEditor);
     }

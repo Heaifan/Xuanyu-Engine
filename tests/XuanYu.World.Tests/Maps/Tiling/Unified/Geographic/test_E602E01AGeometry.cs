@@ -56,7 +56,5 @@ public sealed class test_E602E01AGeometry
         Assert.Equal(0d, cpu.SampleElevation(point).HeightMeters);
     }
 
-    private static Egm96GeoidGrid LoadGeoid() => Egm96GeoidGrid.Load(
-        Environment.GetEnvironmentVariable("XYE_EGM96_GRID") ??
-        throw new InvalidOperationException("请设置 XYE_EGM96_GRID。"));
+    private static Egm96GeoidGrid LoadGeoid() => Egm96GeoidGrid.LoadEmbedded();
 }

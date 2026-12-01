@@ -17,7 +17,7 @@ public sealed class test_E602E02RelativeSurface
             string path = Path.Combine(folder, "N23E120.hgt");
             using (var file = File.Create(path)) file.SetLength(NasademTile.ByteLength);
             var anchor = new EnuFrame(new GeoCoordinate(0, 0, 0));
-            var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+            var geoid = Egm96GeoidGrid.LoadEmbedded();
             using var cpu = await GeoUnifiedLodSession.CreateDatasetAsync(new NasademTileCatalog([path]),
                 anchor, 512, geoid: geoid);
             var geo = new GeoCoordinate(23.5, 120.5, 0);

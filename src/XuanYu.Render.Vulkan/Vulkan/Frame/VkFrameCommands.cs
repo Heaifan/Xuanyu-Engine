@@ -41,21 +41,21 @@ internal static unsafe partial class VkFrameCommands
         vk.CmdBindPipeline(command, PipelineBindPoint.Graphics, scene.Pipeline);
         foreach (RenderDraw draw in draws)
         {
-            if (!draw.Visible || draw.IsBillboard) continue;
+            if (!draw.Visible || draw.IsBillboard || draw.IsSurfaceOverlay) continue;
             DrawMesh(vk, command, scene, draw);
         }
         recordTerrain?.Invoke(command);
-        bool billboardBound = false;
-        foreach (RenderDraw draw in draws.Where(d => d.Visible && d.IsBillboard)
-            .OrderByDescending(d => d.ModelToClip.M43 / d.ModelToClip.M44))
+        bool surfaceBound = false;
+        foreach (RenderDraw draw in draws.Where(d => d.Visible && d.IsSurfaceOverlay))
         {
-            if (!billboardBound)
+            if (!surfaceBound)
             {
-                vk.CmdBindPipeline(command, PipelineBindPoint.Graphics, scene.BillboardPipeline);
-                billboardBound = true;
+                vk.CmdBindPipeline(command, PipelineBindPoint.Graphics, scene.SurfaceOverlayPipeline);
+                surfaceBound = true;
             }
             DrawMesh(vk, command, scene, draw);
         }
+        RecordBillboards(vk, command, scene, draws, extent);
         VkFrameSelection.Record(vk, command, scene, extent, draws);
         vk.CmdEndRenderPass(command);
         Check(vk.EndCommandBuffer(command), "结束命令缓冲区");

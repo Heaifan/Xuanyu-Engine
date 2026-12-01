@@ -25,9 +25,28 @@ public static class XyvObjectGesture
                 draft.AddLine((float)start.X, (float)start.Y, (float)end.X, (float)end.Y); break;
             default:
                 var center = source.Pivot(index) ?? source.LayerBounds(index)?.Center ?? start;
-                draft.TransformLayer(index, Delta(tool, center, start, end, snapRotation)); break;
+                var delta = Delta(tool, center, start, end, snapRotation);
+                if (tool == XyvTool.Scale) draft.ScaleLayer(index,delta); else draft.TransformLayer(index,delta);
+                break;
         }
         if (IsDrawing(tool)) draft.PlaceNewLayerInDocumentSpace(draft.Layers.Count - 1);
+        return draft;
+    }
+
+    public static XyvSelectionFrame? GroupFrame(XyvDocument document, IReadOnlyList<int> indices)
+    {
+        var bounds = indices.Select(document.LayerBounds).OfType<XyvBounds>().ToArray();
+        if (bounds.Length == 0) return null;
+        return new(new(bounds.Min(b=>b.Left),bounds.Min(b=>b.Top),bounds.Max(b=>b.Right),bounds.Max(b=>b.Bottom)),Matrix3x2.Identity);
+    }
+
+    public static XyvDocument Preview(XyvDocument source, XyvTool tool, IReadOnlyList<int> indices,
+        XyvPoint start, XyvPoint end, bool snapRotation = false)
+    {
+        if (indices.Count == 1) return Preview(source,tool,indices[0],start,end,snapRotation);
+        var draft = source.CreateEditPreview();
+        if (GroupFrame(source,indices) is not { } frame) return draft;
+        draft.TransformLayers(indices,Delta(tool,frame.Center,start,end,snapRotation));
         return draft;
     }
 

@@ -18,7 +18,7 @@ public sealed partial class XyvDocument
         root.Add(new XElement(Ns + "line", new XAttribute("x1", x1), new XAttribute("y1", y1),
             new XAttribute("x2", x2), new XAttribute("y2", y2),
             new XAttribute("fill", "none"), new XAttribute("stroke", "#26374a"),
-            new XAttribute("stroke-width", 2))));
+            new XAttribute("stroke-width", 1))));
 
     public void SetPaint(int index, string fill, string stroke, float width) => Edit(root =>
     {

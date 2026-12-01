@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-xya-symbol="primitive">
+  <rect x="10" y="35" width="30" height="30" fill="#80cfff" stroke="#111" stroke-width="2" data-xyv-id="9ef41a8a7ede4ff68cd26c0e7bd1270d">
+    <animate attributeName="x" from="10" to="60" dur="2s" repeatCount="indefinite" />
+  </rect>
+</svg>

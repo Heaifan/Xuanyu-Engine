@@ -23,7 +23,7 @@ internal sealed partial class XyvPanel
         Place(_canvasArea, new Border { Background = EditorTheme.PanelHeaderBg,
             Padding = new Thickness(2, 4), Child = new ScrollViewer { Content = _drawing, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled } }, 0);
         Place(_canvasArea, _canvas, 0, 1);
-        _sourceArea = BuildSourceArea();
+        _sourceArea = BuildSourceModes(BuildSourceArea());
         Place(_sourceWorkspace, _canvasArea, 0);
         Place(_sourceWorkspace, _sourceSplit, 0, 1);
         Place(_sourceWorkspace, _sourceArea, 0, 2);

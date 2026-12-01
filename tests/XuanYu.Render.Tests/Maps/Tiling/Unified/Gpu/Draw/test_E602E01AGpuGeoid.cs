@@ -21,8 +21,7 @@ public sealed class test_E602E01AGpuGeoid
             string path = Path.Combine(folder, "N23E120.hgt");
             using (var file = File.Create(path)) file.SetLength(NasademTile.ByteLength);
             var catalog = new NasademTileCatalog([path]);
-            var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID") ??
-                throw new InvalidOperationException("请设置 XYE_EGM96_GRID。"));
+            var geoid = Egm96GeoidGrid.LoadEmbedded();
             var tile = new GeoUnifiedTile(0, 33806, 12768);
             var origin = new GeoCoordinate((tile.South + 16) / 3600d - 90d,
                 (tile.West + 16) / 3600d - 180d, 0);

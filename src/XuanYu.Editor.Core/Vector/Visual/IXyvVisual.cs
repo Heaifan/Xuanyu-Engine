@@ -21,7 +21,7 @@ public sealed partial class XyvDocument
     public bool HasDrawable => Visual?.HasDrawable ?? Mesh is not null;
 
     private XElement EmptyRoot() => new(Ns + "svg", new XAttribute("xmlns", Ns.NamespaceName),
-        _state.Root.Attributes().Where(a => a.Name.LocalName is "viewBox" or "width" or "height").Select(a => new XAttribute(a)));
+        _state.Root.Attributes().Where(a => a.Name.LocalName is "viewBox" or "width" or "height" or SymbolKindAttribute).Select(a => new XAttribute(a)));
     public bool Clear() => Commit(EmptyRoot());
     public XyvDocument CreateSourcePreview(string svg)
     {

@@ -12,7 +12,7 @@ public sealed class test_E602E01BGeoidBound
     public void UpperBoundContainsInteriorAndGridCrossings(double south, double north,
         double west, double east)
     {
-        var grid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+        var grid = Egm96GeoidGrid.LoadEmbedded();
         double bound = grid.UpperBoundMeters(south, north, west, east);
         for (int y = 0; y <= 16; y++)
             for (int x = 0; x <= 16; x++)

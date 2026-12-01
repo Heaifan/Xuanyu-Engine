@@ -30,6 +30,7 @@ internal sealed partial class RightRepresentationEditor : StackPanel
     {
         _scene = scene; _id = id; Spacing = 2; Margin = new Thickness(8, 3);
         BuildRows();
+        Children.Add(CreateAnimationControl());
         _choice.SelectionChanged += (_, _) =>
         {
             if (!_refreshing && _choice.SelectedIndex >= 0)
@@ -65,6 +66,7 @@ internal sealed partial class RightRepresentationEditor : StackPanel
             _style.IsVisible = asset is not null;
             if (asset is null) _shownStyle = null;
             else RefreshSize(_scene.GetSymbolStyle(_id));
+            RefreshAnimation();
         }
         finally { _refreshing = false; }
     }

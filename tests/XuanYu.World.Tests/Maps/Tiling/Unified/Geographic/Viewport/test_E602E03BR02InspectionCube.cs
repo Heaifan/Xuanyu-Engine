@@ -18,7 +18,7 @@ public sealed class test_E602E03BR02InspectionCube
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+        var geoid = Egm96GeoidGrid.LoadEmbedded();
         source.ConfigureG07Geoid(geoid);
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         wb.SwitchTo(PageId.World);
@@ -67,7 +67,7 @@ public sealed class test_E602E03BR02InspectionCube
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         wb.SwitchTo(PageId.World);
         var local = wb.Scene.CreateCube();

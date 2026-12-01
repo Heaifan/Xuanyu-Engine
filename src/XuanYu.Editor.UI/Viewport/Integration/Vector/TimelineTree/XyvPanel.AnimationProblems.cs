@@ -15,8 +15,9 @@ internal sealed partial class XyvPanel
         StyleButton(_problemButton); _problemButton.Height = 22; _problemButton.MinHeight = 0;
         _problemButton.Padding = new Thickness(8, 0); _problemButton.VerticalAlignment = VerticalAlignment.Center;
         ToolTip.SetTip(_problemButton, "打开 SVG 动画解析问题");
-        _problemButton.Flyout = new Flyout { Content = new StackPanel { Width = 340, Spacing = 5,
+        var dialog = new CenteredEditorDialog { Title = "SVG 动画解析问题", Content = new StackPanel { Width = 340, Spacing = 5,
             Children = { _animationSummary, new ScrollViewer { MaxHeight = 250, Content = _animationIssues } } } };
+        _problemButton.Click += (_, _) => Run(() => dialog.ShowAt(_problemButton));
         Place(row, _status, 0); Place(row, _problemButton, 0, 1); return row;
     }
     private void UpdateAnimationProblems()

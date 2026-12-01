@@ -50,6 +50,10 @@ internal sealed partial class XyvCanvas
             if(p!=q) c.DrawEllipse(EditorTheme.PanelBg,SelectionPen,HandleRect(q,6));
         }
         var last=points[^1].Item1;
-        if(_hasMouse && _pathPointer is null) c.DrawLine(SelectionPen,new(last.X,last.Y),_mouse);
+        if(_hasMouse && _pathPointer is null)
+        {
+            var p=_snapHit is { } hit && SnapEnabled?Project(hit.Point.X,hit.Point.Y):_mouse;
+            c.DrawLine(SelectionPen,new(last.X,last.Y),p);
+        }
     }
 }

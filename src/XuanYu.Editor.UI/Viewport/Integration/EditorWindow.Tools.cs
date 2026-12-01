@@ -16,6 +16,7 @@ public sealed partial class EditorWindow
     {
         _normalToolsLayout = [_leftPanel, viewport, _rightHost, leftSplit, rightSplit];
         _workspaceLog = bottom; _workspaceLogSplit = bottomSplit;
+        _xyv.AssetInUse = id => _wb.Scene.UsesManagedAsset(id);
         Grid.SetColumnSpan(_xyv, 5); workspace.Children.Add(_xyv);
     }
 

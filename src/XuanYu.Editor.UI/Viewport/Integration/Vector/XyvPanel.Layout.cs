@@ -52,9 +52,10 @@ internal sealed partial class XyvPanel
         _rightMode.Content = animation ? _rigProperties : _properties;
         TopToolRow.Paint(_vector, !animation);
         TopToolRow.Paint(_animation, animation);
+        bool changed = _animationMode != animation;
         _animationMode = animation;
+        if (changed) _libraryMotionChoice.SelectedIndex = animation ? 1 : 0;
         ShowAnimationLayers(true); if (animation) _sourceOpen = true;
-        _pageBar.IsEnabled = !animation;
         _canvas.SetEditingEnabled(!animation);
         _drawing.IsVisible = !animation;
         _canvasArea.ColumnDefinitions[0].Width = new GridLength(animation ? 0 : 52);

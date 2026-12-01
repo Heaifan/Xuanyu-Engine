@@ -2,7 +2,7 @@ using Silk.NET.Vulkan;
 
 namespace XuanYu.Render.Vulkan;
 
-internal enum VkSelectionPass { Base, Mask, Outline, OverlayMask, OverlayOutline, Billboard }
+internal enum VkSelectionPass { Base, Mask, Outline, OverlayMask, OverlayOutline, Billboard, SurfaceOverlay }
 
 internal static class VkSelectionPipelineState
 {
@@ -11,10 +11,11 @@ internal static class VkSelectionPipelineState
         ref PipelineColorBlendAttachmentState color)
     {
         if (pass == VkSelectionPass.Base) return;
-        if (pass == VkSelectionPass.Billboard)
+        if (pass is VkSelectionPass.Billboard or VkSelectionPass.SurfaceOverlay)
         {
-            // 二维标绘覆盖地表，地球遮挡由全球表现桥判定。
-            depth.DepthTestEnable = false;
+            // 地表区域需要地形深度遮挡；兵牌仍由表现桥判定地球遮挡。
+            depth.DepthTestEnable = pass == VkSelectionPass.SurfaceOverlay;
+            if (pass == VkSelectionPass.SurfaceOverlay) depth.DepthCompareOp = CompareOp.LessOrEqual;
             depth.DepthWriteEnable = false;
             color.BlendEnable = true;
             color.SrcColorBlendFactor = BlendFactor.SrcAlpha;

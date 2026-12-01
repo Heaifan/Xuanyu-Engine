@@ -12,23 +12,8 @@ internal sealed partial class XyvPanel
     private Control BuildLibrary()
     {
         var side = new StackPanel { Spacing = 0 };
-        var shapes = new WrapPanel { Margin = new Thickness(8, 3) };
-        AddShapes(shapes);
-        var basic = Group("基础图形"); basic.AddControl(shapes); side.Children.Add(basic);
         side.Children.Add(BuildLocalLibrary());
-        foreach (string label in new[] { "线条与箭头", "陆军兵牌", "海军兵牌", "空军兵牌" })
-        {
-            var group = Group(label); group.AddControl(Hint("待后续资产集成"));
-            group.SetExpanded(false); side.Children.Add(group);
-        }
         return Section("图形资源库", new ScrollViewer { Content = side });
-    }
-
-    private void AddShapes(Panel bar)
-    {
-        Add(bar, "矩形", () => InsertShape(XyvTool.Rectangle));
-        Add(bar, "圆形", () => InsertShape(XyvTool.Circle));
-        Add(bar, "直线", () => InsertShape(XyvTool.Line));
     }
 
     private Control BuildInspector()
@@ -47,6 +32,7 @@ internal sealed partial class XyvPanel
                 throw new InvalidOperationException("线宽必须为非负数。");
             ApplyPaint("stroke-width",width.ToString(System.Globalization.CultureInfo.InvariantCulture));
         });
+        paint.AddControl(BuildInstanceControls());
         var transform = Group("变换"); _transformGroup=transform; transform.AddSubheading("相对位移");
         transform.AddControl(new RightNumberField("X", _dx, .1f, value => _dx = value, wide: true));
         transform.AddControl(new RightNumberField("Y", _dy, .1f, value => _dy = value, wide: true));

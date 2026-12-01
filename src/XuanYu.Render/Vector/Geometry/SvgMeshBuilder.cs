@@ -35,38 +35,6 @@ internal sealed partial class SvgMeshBuilder(Vector2 center, float extent)
     {
         Triangle(a,b,c,color); Triangle(a,c,d,color);
     }
-
-    public void Stroke(SvgContour contour, Vector3 color, float width)
-    {
-        var p = contour.Points.DistinctAdjacent().ToArray();
-        if (p.Length < 2) return;
-        if (contour.Closed && p[0] == p[^1]) p = p[..^1];
-        if (p.Length < 2) return;
-        int segments = contour.Closed ? p.Length : p.Length-1;
-        Vector2[] normals = new Vector2[segments];
-        for (int i=0; i<segments; i++)
-        {
-            var a=p[i]; var b=p[(i+1)%p.Length];
-            var delta=Vector2.Normalize(b-a);
-            var n = normals[i] = new Vector2(-delta.Y,delta.X)*(width/2);
-            Quad(a+n,b+n,b-n,a-n,color);
-        }
-        for (int i=contour.Closed ? 0 : 1; i<(contour.Closed ? p.Length : p.Length-1); i++)
-        {
-            var previous=normals[(i+segments-1)%segments]; var next=normals[i%segments];
-            Join(p[i],previous,next,color);
-            Join(p[i],-previous,-next,color);
-        }
-    }
-
-    private void Join(Vector2 p, Vector2 a, Vector2 b, Vector3 color)
-    {
-        float denominator = Vector2.Dot(a+b,b);
-        Triangle(p,p+a,p+b,color);
-        if (denominator <= 0) return;
-        Vector2 m = (a+b)*(b.LengthSquared()/denominator);
-        if (m.LengthSquared() <= 16*b.LengthSquared()) Triangle(p+a,p+m,p+b,color);
-    }
 }
 
 internal static class SvgPoints

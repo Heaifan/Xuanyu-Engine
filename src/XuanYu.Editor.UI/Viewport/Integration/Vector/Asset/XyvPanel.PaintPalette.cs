@@ -13,9 +13,18 @@ internal sealed partial class XyvPanel
         var doc=_document;
         bool selected=index>=0 && index<doc.Layers.Count;
         _lineWidth.IsReadOnly=!selected;
-        _fill.Content=PaintSwatch(selected?doc.PaintValue(index,"fill"):"—");
-        _stroke.Content=PaintSwatch(selected?doc.PaintValue(index,"stroke"):"—");
-        _lineWidth.Text=selected?doc.PaintValue(index,"stroke-width"):"";
+        _fill.Content=PaintSwatch(selected?doc.ReferencePaintValue(index,"fill"):"—");
+        _stroke.Content=PaintSwatch(selected?doc.ReferencePaintValue(index,"stroke"):"—");
+        _lineWidth.Text=selected?doc.ReferencePaintValue(index,"stroke-width"):"";
+        string tip="线宽为 SVG 用户单位，不是屏幕像素；视图缩放不改变源码。";
+        RefreshInstanceControls(index,selected);
+        if(selected && doc.ReferenceId(index) is not null) tip=doc.ReferenceFixedStroke(index)?"固定线宽：组合文档单位。":"源坐标线宽：随对象缩放。";
+        if(selected && doc.ReferenceId(index) is null && doc.PaintValue(index,"stroke")!="none")
+        {
+            var (min,max)=doc.DocumentStrokeWidth(index);
+            tip+=$" 文档实际线宽：{min:G5}"+(Math.Abs(max-min)<1e-5?"":$"–{max:G5}")+"。";
+        }
+        ToolTip.SetTip(_lineWidth,tip);
     }
     private static Control PaintSwatch(string value)
     {
@@ -29,16 +38,19 @@ internal sealed partial class XyvPanel
     }
     private void ApplyPaint(string name,string value)
     {
-        var id=_layers.SelectedId; PrepareEdit(); int index=_document.IndexOf(id);
+        var id=_layers.SelectedId; var ids=_layers.SelectedIds; PrepareSourceEdit(); if(_animationMode) PauseAnimation(); int index=_document.IndexOf(id);
         if(index<0) throw new InvalidOperationException("请选择图层。");
-        _document.SetPaintValue(index,name,value); Refresh(index);
+        var selected=ids.Select(_document.IndexOf).Where(i=>i>=0).ToArray();
+        if(_document.ReferenceId(index) is not null) _document.SetReferencePaint(_sharedLibrary,selected,name,value,ReferenceOwner);
+        else _document.SetPaintValue(index,name,value);
+        Refresh(index); if(_animationMode) EnterAnimation(false); if(ids.Length>1) _layers.SelectIds(ids);
     }
     private void OpenPaintPalette(Button target,string name)
     {
-        PrepareEdit(); if(_layers.SelectedIndex<0) throw new InvalidOperationException("请选择图层。");
-        string current=_document.PaintValue(_layers.SelectedIndex,name);
+        PrepareSourceEdit(); if(_animationMode) PauseAnimation(); if(_layers.SelectedIndex<0) throw new InvalidOperationException("请选择图层。");
+        string current=_document.ReferencePaintValue(_layers.SelectedIndex,name);
         var body=new StackPanel { Width=252,Spacing=5 };
-        var flyout=new Flyout { Content=body };
+        var flyout=new CenteredEditorDialog { Title=name=="fill"?"填充颜色":"描边颜色", Content=body };
         var board=new WrapPanel { Width=252 };
         void Choose(string value) { flyout.Hide(); Run(()=>ApplyPaint(name,value)); }
         foreach(string color in PaletteColors())

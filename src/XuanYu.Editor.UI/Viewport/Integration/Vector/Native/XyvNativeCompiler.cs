@@ -23,10 +23,7 @@ internal sealed partial class XyvNativeCompiler
             if ((string?)e.Attribute("id") is { Length: > 0 } id && !_ids.TryAdd(id,e))
                 throw new InvalidDataException($"重复 SVG id：{id}。");
     }
-    public XyvNativeScene Compile()
-    {
-        var root=Visit(_root,null); return new(_box,root);
-    }
+    public XyvNativeScene Compile() => new(_box,Visit(_root,null));
     private static bool IsLayer(XElement e) => XyvDocument.IsLayerElement(e);
     private XElement Resolve(string reference)
     {
@@ -36,34 +33,40 @@ internal sealed partial class XyvNativeCompiler
             throw new InvalidDataException($"无效 SVG 本地引用：{reference}。");
         return e;
     }
-    private XyvNativeNode Visit(XElement e,XyvNativeStyle? parent)
+    private XyvNativeNode Visit(XElement e,XyvNativeStyle? parent,Matrix3x2? parentMatrix=null)
     {
         if (!_active.Add(e)) throw new InvalidDataException("循环 SVG 引用。");
-        try { return Build(e,parent); } finally { _active.Remove(e); }
+        try { return Build(e,parent,parentMatrix??Matrix3x2.Identity); } finally { _active.Remove(e); }
     }
-    private XyvNativeNode Build(XElement e,XyvNativeStyle? parent)
+    private XyvNativeNode Build(XElement e,XyvNativeStyle? parent,Matrix3x2 parentMatrix)
     {
         if (e.Name.Namespace != Ns) throw new InvalidDataException("不支持外部 SVG 命名空间。");
         string kind=e.Name.LocalName;
         if (kind=="svg" && !ReferenceEquals(e,_root)) throw new InvalidDataException("暂不支持嵌套 SVG。");
         var style=new XyvNativeStyle(e,parent,GeometryAttributes(kind));
         var matrix=Transform(e);
+        if(kind=="use") matrix=Matrix3x2.CreateTranslation((float)N(e,"x"),(float)N(e,"y"))*matrix;
+        var world=matrix*parentMatrix;
         XyvNativeNode[] children=[]; Geometry? shape=null; IBrush? fill=null; IPen? pen=null;
-        if (kind is "svg" or "g") children=e.Elements().Where(IsLayer).Select(x=>Visit(x,style)).ToArray();
-        else if (kind=="use")
-        {
-            children=[Visit(Resolve((string?)e.Attribute("href") ?? ""),style)];
-            matrix=Matrix3x2.CreateTranslation((float)N(e,"x"),(float)N(e,"y"))*matrix;
-        }
+        Geometry? fixedShape=null; Matrix3x2 inverse=Matrix3x2.Identity;
+        if (kind is "svg" or "g") children=e.Elements().Where(IsLayer).Select(x=>Visit(x,style,world)).ToArray();
+        else if (kind=="use") children=[Visit(Resolve((string?)e.Attribute("href") ?? ""),style,world)];
         else
         {
             shape=Shape(e,style);
             fill=kind=="line" ? null : Brush(style.Get("fill","black"),shape.Bounds,style.Alpha("fill-opacity"));
             pen=Stroke(style,shape.Bounds);
+            if(pen is not null && style.Get("vector-effect","none")=="non-scaling-stroke")
+            {
+                if(pen.Brush is not SolidColorBrush) throw new InvalidDataException("固定线宽暂只支持纯色描边。");
+                if(!Matrix3x2.Invert(world,out inverse)) throw new InvalidDataException("固定线宽要求可逆变换。");
+                fixedShape=Shape(e,style); fixedShape.Transform=new MatrixTransform(XyvNativeNode.AvaloniaMatrix(world));
+            }
         }
         var clip=Clip(style); var (effect,region,mergeSource)=Filter(style,shape,children);
         var node=new XyvNativeNode { Matrix=matrix, IsGroup=kind is "svg" or "g", Hidden=(string?)e.Attribute("display")=="none", Children=children, Shape=shape, Fill=fill, Pen=pen,
-            ShapeVisible=style.IsVisible, Clip=clip, Opacity=style.Alpha("opacity"), Effect=effect, FilterRegion=region, MergeSource=mergeSource };
+            ShapeVisible=style.IsVisible, Clip=clip, Opacity=style.Alpha("opacity"), Effect=effect, FilterRegion=region, MergeSource=mergeSource,
+            FixedStrokeShape=fixedShape, StrokeWorld=world, StrokeInverse=inverse };
         node.Measure(); return node;
     }
     private static double N(XElement e,string key,double fallback=0) => e.Attribute(key) is { } a ? SvgMeshReader.ReadNumber(a.Value) : fallback;

@@ -11,7 +11,7 @@ internal sealed partial class XyvCanvas : Control
 {
     private const double Ruler = 42;
     private readonly XyvCamera2D _camera = new();
-    private SvgViewBox _box = new(0, 0, 100, 100);
+    private SvgViewBox _box = new(0, 0, XyvDocument.A4LandscapeWidth, XyvDocument.A4LandscapeHeight);
     private XyvNativeScene? _drawing;
     private bool _fitPending = true;
     private Rect? _animationExtent;
@@ -66,8 +66,13 @@ internal sealed partial class XyvCanvas : Control
     {
         get
         {
-            var page = _animationExtent ?? PageBounds;
-            return (_gestureDrawing ?? _drawing)?.Bounds is { } b ? page.Union(b) : page;
+            // SVG viewBox 是导出边界，不等于可编辑工作区；小资产不应被强制放大到铺满视口。
+            var page = PageBounds;
+            double w = Math.Max(page.Width, XyvDocument.A4LandscapeWidth);
+            double h = Math.Max(page.Height, XyvDocument.A4LandscapeHeight);
+            var workspace = new Rect(page.Center.X-w/2,page.Center.Y-h/2,w,h);
+            if (_animationExtent is { } extent) workspace=workspace.Union(extent);
+            return (_gestureDrawing ?? _drawing)?.Bounds is { } b ? workspace.Union(b) : workspace;
         }
     }
 

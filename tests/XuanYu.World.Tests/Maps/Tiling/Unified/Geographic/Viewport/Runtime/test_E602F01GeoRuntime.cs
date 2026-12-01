@@ -35,7 +35,7 @@ public sealed class test_E602F01GeoRuntime
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         wb.SwitchTo(PageId.World);
         source.Camera.FrameTop(new(23.5, 120.5, 0), 100_000d);

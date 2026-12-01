@@ -26,8 +26,14 @@ public sealed partial class XyvDocument
         if (Visual is { } visual) return visual.SelectionFrame(index);
         var range = _state.Ranges[index];
         if (range.VertexCount == 0) return null;
-        var matrix = SvgMeshReader.ReadTransform(Node(_state.Root, index)) * SvgMeshReader.RootTransform(_state.Root);
+        var node = Node(_state.Root,index);
+        var matrix = EffectiveMatrix(node) * ParentMatrix(node);
         if (!Matrix3x2.Invert(matrix, out var inverse)) return null;
+        if (node.Name.LocalName is "rect" or "line" or "circle" or "ellipse" or "polygon" or "polyline")
+        {
+            var points=GeometryVertices(index).Select(p=>Project(p,inverse)).ToArray();
+            if (points.Length>0) return new(new(points.Min(p=>p.X),points.Min(p=>p.Y),points.Max(p=>p.X),points.Max(p=>p.Y)),matrix);
+        }
         var vertices = Mesh!.Vertices.Span.Slice(range.FirstVertex * 7, range.VertexCount * 7);
         double l = double.PositiveInfinity, t = l, r = double.NegativeInfinity, b = r;
         for (int i = 0; i < vertices.Length; i += 7)

@@ -7,6 +7,8 @@ namespace XuanYu.Runtime;
 
 public sealed partial class WorldRenderBridge
 {
+    public Func<Guid,RenderMesh,RenderMesh?>? SymbolFrame { get; set; }
+
     public RenderDraw[] Snapshot(Matrix4x4 worldToClip, Guid? selectedId = null,
         uint width = 0, uint height = 0)
     {
@@ -17,7 +19,10 @@ public sealed partial class WorldRenderBridge
                 !_bindings.TryGetValue(entity.Id,out var binding) || binding.ActiveMesh is not { } mesh) continue;
             var matrix = LocalMatrix(entity.Transform, binding, worldToClip, width, height);
             bool billboard = IsBillboard(binding.Active);
-            draws.Add(new(mesh, matrix, entity.IsVisible && (!billboard || IsBillboardInDepth(matrix)), entity.Id == selectedId)
+            bool visible = entity.IsVisible && (!billboard || IsBillboardInDepth(matrix));
+            if (visible && binding.Active == EntityRepresentationKind.Symbol && SymbolFrame is { } sample)
+            { if (sample(entity.Id,mesh) is not { } frame) continue; mesh = frame; }
+            draws.Add(new(mesh, matrix, visible, entity.Id == selectedId)
                 { IsBillboard = billboard, OutlineThroughOcclusion = billboard });
         }
         return [.. draws];
@@ -34,6 +39,8 @@ public sealed partial class WorldRenderBridge
             var matrix = GeographicMatrix(entity.Transform,binding,frame,width,height);
             bool billboard = IsBillboard(binding.Active);
             bool visible = entity.IsVisible && (!billboard || (IsBillboardInDepth(matrix) && frame.IsAboveHorizon(entity.Transform.Spatial.ToEcef())));
+            if (visible && binding.Active == EntityRepresentationKind.Symbol && SymbolFrame is { } sample)
+            { if (sample(entity.Id,mesh) is not { } pose) continue; mesh = pose; }
             draws.Add(new(mesh,matrix,visible,entity.Id==selectedId)
                 { IsBillboard = billboard, OutlineThroughOcclusion = billboard });
         }

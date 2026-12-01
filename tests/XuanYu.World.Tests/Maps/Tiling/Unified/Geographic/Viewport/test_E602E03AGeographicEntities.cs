@@ -17,7 +17,7 @@ public sealed class test_E602E03AGeographicEntities
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        var geoid = Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!);
+        var geoid = Egm96GeoidGrid.LoadEmbedded();
         source.ConfigureG07Geoid(geoid);
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         var local = wb.Scene.CreateCube();
@@ -60,7 +60,7 @@ public sealed class test_E602E03AGeographicEntities
         var wb = new Workbench(use3D: true);
         wb.ImportTerrain(path);
         var source = wb.G07PreviewSource!;
-        source.ConfigureG07Geoid(Egm96GeoidGrid.Load(Environment.GetEnvironmentVariable("XYE_EGM96_GRID")!));
+        source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
         using var cpu = await source.LoadG07DatasetAsync(path, 512);
         int count = wb.Scene.Objects.Count;
         var missing = wb.CreateG07Cube(cpu, new(23.5, 120.5, 0), 0.7d, out var cube);

@@ -33,8 +33,7 @@ internal sealed partial class XyvLayerList : ScrollViewer
     {
         Background=EditorTheme.PanelBg; Content=_rows; Focusable=true;
         HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled;
-        VerticalScrollBarVisibility=ScrollBarVisibility.Auto;
-        _rows.Margin=new Thickness(0,0,16,0);
+        VerticalScrollBarVisibility=ScrollBarVisibility.Hidden;
         WireDragGestures();
         AddHandler(KeyDownEvent, OnLayerKeyDown, RoutingStrategies.Tunnel, handledEventsToo:true);
     }

@@ -15,6 +15,8 @@ internal sealed class SvgMeshTraversal(SvgResources resources, SvgViewBox box, S
         string name = node.Name.LocalName;
         var paint = inherited.Apply(node);
         var transform = SvgTransform.Read((string?)node.Attribute("transform")) * parent;
+        if(name=="use") transform=Matrix3x2.CreateTranslation(SvgNumbers.Value((string?)node.Attribute("x")??"0"),SvgNumbers.Value((string?)node.Attribute("y")??"0"))*transform;
+        int start=mesh.VertexCount;
         if (name is "svg" or "g")
         {
             SvgPaint.CheckAttributes(node, name == "svg" ? "viewBox width height version" : "");
@@ -22,9 +24,7 @@ internal sealed class SvgMeshTraversal(SvgResources resources, SvgViewBox box, S
             RequireOpaqueGroup(paint);
             foreach (var child in node.Elements().Where(IsLayer))
             {
-                int first = mesh.VertexCount;
-                Visit(child, paint, transform);
-                layers?.Add(new(first, mesh.VertexCount - first));
+                int first = mesh.VertexCount; Visit(child, paint, transform); layers?.Add(new(first, mesh.VertexCount-first));
             }
         }
         else if (name == "use")
@@ -33,22 +33,23 @@ internal sealed class SvgMeshTraversal(SvgResources resources, SvgViewBox box, S
             var target = resources.Enter((string?)node.Attribute("href") ?? "");
             try
             {
-                float x = SvgNumbers.Value((string?)node.Attribute("x") ?? "0");
-                float y = SvgNumbers.Value((string?)node.Attribute("y") ?? "0");
-                if (target.Name.LocalName is not ("g" or "rect" or "circle" or "ellipse" or "line" or "path" or "polygon" or "polyline" or "use"))
+                if(target.Name.LocalName is not ("g" or "rect" or "circle" or "ellipse" or "line" or "path" or "polygon" or "polyline" or "use"))
                     throw new InvalidDataException("暂不支持此 use 引用类型。");
-                Visit(target, paint, Matrix3x2.CreateTranslation(x, y) * transform);
-            }
-            finally { resources.Leave(target); }
+                Visit(target,paint,transform);
+            } finally { resources.Leave(target); }
         }
         else Draw(node, paint, transform);
+        if((string?)node.Attribute("clip-path") is { } clip && clip!="none")
+        {
+            if(layers is not null) throw new InvalidDataException("网格根裁剪暂不支持逐层范围。");
+            var mask=SvgMeshClip.Mask(resources,box,clip,transform); mesh.ClipFrom(start,mask);
+        }
     }
 
     private static void RequireOpaqueGroup(SvgPaint paint)
     {
         if (paint.Opacity != 1) throw new InvalidDataException("组透明度需要离屏合成，当前尚不支持。");
     }
-
     private void Draw(XElement node, SvgPaint paint, Matrix3x2 transform)
     {
         var contours = SvgShapes.Read(node);
@@ -66,7 +67,15 @@ internal sealed class SvgMeshTraversal(SvgResources resources, SvgViewBox box, S
         mesh.Opacity = paint.Opacity * paint.StrokeOpacity;
         mesh.Gradient = stroke.Gradient;
         if (hasStroke && mesh.Opacity > 0)
-            foreach (var contour in contours) mesh.Stroke(contour, stroke.Color!.Value, paint.StrokeWidth);
+        {
+            if((string?)node.Attribute("vector-effect")=="non-scaling-stroke")
+            {
+                if(stroke.Gradient is not null) throw new InvalidDataException("固定线宽暂只支持纯色描边。");
+                mesh.Transform=Matrix3x2.Identity;
+                foreach(var contour in contours) mesh.Stroke(contour with { Points=contour.Points.Select(p=>Vector2.Transform(p,transform)).ToArray() },stroke.Color!.Value,paint.StrokeWidth,paint.LineCap,paint.LineJoin,paint.MiterLimit);
+            }
+            else foreach (var contour in contours) mesh.Stroke(contour, stroke.Color!.Value, paint.StrokeWidth,paint.LineCap,paint.LineJoin,paint.MiterLimit);
+        }
         mesh.Gradient = null;
     }
 

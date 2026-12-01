@@ -31,9 +31,7 @@ public sealed partial class ViewportSharedHost
             if (!_vk.ShaderFloat64Enabled)
                 throw new NotSupportedException("G07 需要 Vulkan shaderFloat64。");
             ReleaseG07Session();
-            string gridPath = Environment.GetEnvironmentVariable("XYE_EGM96_GRID") ??
-                Path.Combine(Environment.CurrentDirectory, "artifacts", "terrain", "geoid", "egm96_15.gtx");
-            source.ConfigureG07Geoid(Egm96GeoidGrid.Load(gridPath));
+            source.ConfigureG07Geoid(Egm96GeoidGrid.LoadEmbedded());
             string? path = _wb.TerrainSourcePath;
             _g07Cpu = await Task.Run(() => source.LoadG07DatasetAsync(path, G07Capacity));
             _g07Source = source;

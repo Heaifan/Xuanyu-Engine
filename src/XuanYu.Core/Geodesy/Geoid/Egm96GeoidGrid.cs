@@ -10,9 +10,24 @@ public sealed class Egm96GeoidGrid
 
     private Egm96GeoidGrid(float[] values) => _values = values;
 
-    public static Egm96GeoidGrid Load(string path)
+    private static readonly Lazy<Egm96GeoidGrid> Embedded = new(ReadEmbedded);
+
+    public static Egm96GeoidGrid LoadEmbedded() => Embedded.Value;
+
+    public static Egm96GeoidGrid Load(string path) => Parse(File.ReadAllBytes(path));
+
+    private static Egm96GeoidGrid ReadEmbedded()
     {
-        byte[] bytes = File.ReadAllBytes(path);
+        using var stream = typeof(Egm96GeoidGrid).Assembly.GetManifestResourceStream(
+            "XuanYu.Core.Geodesy.Geoid.egm96_15.gtx") ??
+            throw new InvalidOperationException("缺少内置 EGM96 格网资源，请检查 Core 构建配置。");
+        using var buffer = new MemoryStream();
+        stream.CopyTo(buffer);
+        return Parse(buffer.ToArray());
+    }
+
+    private static Egm96GeoidGrid Parse(byte[] bytes)
+    {
         ValidateHeader(bytes);
         var values = new float[Rows * Columns];
         for (int i = 0; i < values.Length; i++)
