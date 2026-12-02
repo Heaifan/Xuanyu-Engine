@@ -27,7 +27,8 @@ internal sealed partial class RightNumberField
             _dragged = true;
             _scrub?.Invoke(true);
         }
-        float multiplier = (e.KeyModifiers & KeyModifiers.Shift) != 0 ? 10f : 1f;
+        float multiplier = (e.KeyModifiers & KeyModifiers.Shift) != 0 ? .1f :
+            (e.KeyModifiers & KeyModifiers.Control) != 0 ? 10f : 1f;
         Apply(TransformNumber.Scrub(_startValue, _step * multiplier, pixels));
         e.Handled = true;
     }

@@ -41,7 +41,7 @@ public sealed class TopBar : Border
         first.Children.Add(_pages);
         first.Children.Add(_status);
         _tools = new TopToolRow(wb, scene, simulation, createCube, createUnit);
-        var root = new Grid { RowDefinitions = new RowDefinitions("38,36") };
+        var root = new Grid { RowDefinitions = new RowDefinitions("38,40") };
         Grid.SetRow(_tools, 1);
         root.Children.Add(first);
         root.Children.Add(_tools);
@@ -50,10 +50,5 @@ public sealed class TopBar : Border
     }
 
     internal void SetToolsContent(Control content) => _tools.SetToolsContent(content);
-
-    public void Refresh()
-    {
-        _pages.Refresh();
-        _tools.Refresh();
-    }
+    public void Refresh() { _pages.Refresh(); _tools.Refresh(); }
 }

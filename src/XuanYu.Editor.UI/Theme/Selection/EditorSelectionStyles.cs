@@ -1,0 +1,85 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Styling;
+
+namespace XuanYu.Editor.UI;
+
+public static class EditorSelectionStyles
+{
+    public static void Install(Application app)
+    {
+        var r = app.Resources;
+        r["ComboBoxMinHeight"] = EditorControlStyles.Height;
+        r["ComboBoxPadding"] = EditorControlStyles.Padding;
+        r["ComboBoxBackground"] = EditorTheme.InputBg;
+        r["ComboBoxBackgroundPointerOver"] = EditorTheme.Hover;
+        r["ComboBoxBackgroundPressed"] = EditorTheme.Pressed;
+        r["ComboBoxBorderBrush"] = EditorTheme.Border;
+        r["ComboBoxBorderBrushPointerOver"] = EditorTheme.Border;
+        r["ComboBoxBorderBrushPressed"] = EditorTheme.Border;
+        r["ComboBoxBackgroundBorderBrushFocused"] = EditorTheme.Accent;
+        r["ComboBoxForeground"] = EditorTheme.TextMain;
+        r["ComboBoxForegroundFocused"] = EditorTheme.TextMain;
+        r["ComboBoxDropDownGlyphForeground"] = EditorTheme.TextSub;
+        r["ComboBoxDropDownGlyphForegroundFocused"] = EditorTheme.Accent;
+        r["ComboBoxDropDownBackground"] = EditorTheme.PanelBg;
+        r["ComboBoxDropDownBorderBrush"] = EditorTheme.Border;
+        r["ComboBoxItemForeground"] = EditorTheme.TextMain;
+        r["ComboBoxItemBackgroundPointerOver"] = EditorTheme.Hover;
+        r["ComboBoxItemBackgroundSelected"] = EditorTheme.AccentSoft;
+        r["ComboBoxItemForegroundSelected"] = EditorTheme.Accent;
+        r["ComboBoxItemBackgroundSelectedPointerOver"] = EditorTheme.AccentSoft;
+        r["ComboBoxItemForegroundSelectedPointerOver"] = EditorTheme.Accent;
+        r["ComboBoxItemThemePadding"] = new Thickness(8, 0);
+        r["TreeViewItemForeground"] = EditorTheme.TextMain;
+        r["TreeViewItemBackgroundSelected"] = EditorTheme.AccentSoft;
+        r["TreeViewItemForegroundSelected"] = EditorTheme.Accent;
+        r["TreeViewItemBackgroundSelectedPointerOver"] = EditorTheme.AccentSoft;
+        r["TreeViewItemForegroundSelectedPointerOver"] = EditorTheme.Accent;
+        r["TreeViewItemBackgroundPointerOver"] = EditorTheme.Hover;
+        app.Styles.Add(new Style(s => s.OfType<ComboBox>())
+        {
+            Setters = {
+                new Setter(ComboBox.MinHeightProperty, EditorControlStyles.Height),
+                new Setter(ComboBox.FontSizeProperty, EditorControlStyles.FontSize),
+                new Setter(ComboBox.PaddingProperty, EditorControlStyles.Padding),
+                new Setter(ComboBox.CornerRadiusProperty, EditorControlStyles.Radius),
+                new Setter(ComboBox.BorderThicknessProperty, new Thickness(1)),
+                new Setter(ComboBox.VerticalContentAlignmentProperty, VerticalAlignment.Center)
+            }
+        });
+        app.Styles.Add(new Style(s => s.OfType<ComboBoxItem>())
+        {
+            Setters = {
+                new Setter(ComboBoxItem.MinHeightProperty, 24d),
+                new Setter(ComboBoxItem.FontSizeProperty, 13d),
+                new Setter(ComboBoxItem.PaddingProperty, new Thickness(8, 0)),
+                new Setter(ComboBoxItem.VerticalContentAlignmentProperty, VerticalAlignment.Center)
+            }
+        });
+        app.Styles.Add(new Style(s => s.OfType<TreeViewItem>())
+        {
+            Setters = { new Setter(TreeViewItem.MinHeightProperty, 24d),
+                new Setter(TreeViewItem.CornerRadiusProperty, new CornerRadius(3)) }
+        });
+        EditorSelectionGlyphs.Install(app);
+    }
+
+    internal static void ApplyCombo(ComboBox combo)
+    {
+        combo.Height = EditorControlStyles.Height;
+        combo.MinHeight = EditorControlStyles.Height;
+        combo.MinWidth = 0;
+        combo.FontSize = EditorControlStyles.FontSize;
+        combo.Padding = EditorControlStyles.Padding;
+        combo.CornerRadius = EditorControlStyles.Radius;
+        combo.Background = EditorTheme.InputBg;
+        combo.Foreground = EditorTheme.TextMain;
+        combo.BorderBrush = EditorTheme.Border;
+        combo.BorderThickness = new Thickness(1);
+        combo.HorizontalAlignment = HorizontalAlignment.Stretch;
+        combo.VerticalContentAlignment = VerticalAlignment.Center;
+    }
+}

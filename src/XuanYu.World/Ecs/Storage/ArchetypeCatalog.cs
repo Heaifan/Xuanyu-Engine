@@ -14,22 +14,25 @@ internal sealed class ArchetypeCatalog
         return table;
     }
 
-    public Archetype Transition<T>(Archetype source, bool adding) where T : unmanaged
+    public Archetype Transition<T>(Archetype source, bool adding) where T : unmanaged =>
+        Transition(source, ComponentType.Of<T>(), adding);
+
+    public Archetype Transition(Archetype source, ComponentType changed, bool adding)
     {
-        Type changed = typeof(T);
+        object key = changed.Key;
         int count = source.ComponentCount + (adding ? 1 : -1);
         foreach (Archetype table in _tables)
         {
-            if (table.ComponentCount == count && table.Has(changed) == adding &&
-                MatchesTransition(source, table, changed))
+            if (table.ComponentCount == count && table.Has(key) == adding &&
+                MatchesTransition(source, table, key))
                 return table;
         }
 
         var types = new ComponentType[count];
         int next = 0;
         foreach (ComponentType type in source.Types)
-            if (type.ValueType != changed) types[next++] = type;
-        if (adding) types[next] = ComponentType.Of<T>();
+            if (!Equals(type.Key, key)) types[next++] = type;
+        if (adding) types[next] = changed;
         var target = new Archetype(types);
         _tables.Add(target);
         return target;
@@ -46,17 +49,17 @@ internal sealed class ArchetypeCatalog
                 yield return new ArchetypeView(table);
     }
 
-    private static bool MatchesTransition(Archetype source, Archetype target, Type changed)
+    private static bool MatchesTransition(Archetype source, Archetype target, object changed)
     {
         foreach (ComponentType type in source.Types)
-            if (type.ValueType != changed && !target.Has(type.ValueType)) return false;
+            if (!Equals(type.Key, changed) && !target.Has(type.Key)) return false;
         return true;
     }
 
     private static bool MatchesQuery(Archetype table, ComponentType[] required)
     {
         foreach (ComponentType type in required)
-            if (!table.Has(type.ValueType)) return false;
+            if (!table.Has(type.Key)) return false;
         return true;
     }
 }

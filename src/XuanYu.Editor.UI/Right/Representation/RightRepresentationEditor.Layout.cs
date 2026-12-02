@@ -40,7 +40,8 @@ internal sealed partial class RightRepresentationEditor
 
     private static Grid Field(TextBlock label, Control input)
     {
-        var row = new Grid { ColumnDefinitions = new("74,*"), Height = 27 };
+        var row = new Grid { ColumnDefinitions = new("74,*"),
+            Height = input is Button or TextBox or ComboBox ? 30 : 27 };
         label.FontSize = 11;
         label.Foreground = EditorTheme.TextSub;
         label.VerticalAlignment = VerticalAlignment.Center;
@@ -54,34 +55,30 @@ internal sealed partial class RightRepresentationEditor
 
     private static void StyleInput(Control input)
     {
-        input.Height = 25;
+        input.Height = input is Button or TextBox or ComboBox ? EditorControlStyles.Height : 25;
         input.MinHeight = 0;
         input.MinWidth = 0;
         input.HorizontalAlignment = HorizontalAlignment.Stretch;
         input.VerticalAlignment = VerticalAlignment.Center;
         if (input is ComboBox combo)
         {
-            combo.FontSize = 11; combo.Padding = new Thickness(5, 0);
-            combo.Background = EditorTheme.PanelHeaderBg; combo.Foreground = EditorTheme.TextMain;
-            combo.BorderBrush = EditorTheme.Border; combo.BorderThickness = new Thickness(1);
-            combo.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            combo.VerticalContentAlignment = VerticalAlignment.Center;
+            EditorSelectionStyles.ApplyCombo(combo);
         }
         else if (input is TextBox text)
         {
-            text.FontSize = 11; text.Padding = new Thickness(5, 0);
-            text.Background = EditorTheme.PanelHeaderBg; text.Foreground = EditorTheme.TextMain;
+            text.FontSize = EditorControlStyles.FontSize; text.Padding = EditorControlStyles.Padding;
+            text.Background = EditorTheme.InputBg; text.Foreground = EditorTheme.TextMain;
             text.BorderBrush = EditorTheme.Border; text.BorderThickness = new Thickness(1);
+            text.CornerRadius = EditorControlStyles.Radius;
             text.TextAlignment = TextAlignment.Right;
             text.VerticalContentAlignment = VerticalAlignment.Center;
         }
         else if (input is Button button)
         {
-            button.FontSize = 11; button.Padding = new Thickness(5, 0);
-            button.Background = EditorTheme.PanelHeaderBg; button.Foreground = EditorTheme.TextMain;
-            button.BorderBrush = EditorTheme.Border; button.BorderThickness = new Thickness(1);
+            EditorControlStyles.ApplyButton(button);
+            button.Background = EditorTheme.TabIdle; button.Foreground = EditorTheme.TextMain;
+            button.BorderBrush = EditorTheme.Border;
             button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            button.VerticalContentAlignment = VerticalAlignment.Center;
         }
     }
 }

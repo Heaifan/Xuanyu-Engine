@@ -1,8 +1,4 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -49,11 +45,6 @@ internal sealed partial class XyvPanel
     }
     private static void ConfigureTopButton(Button button, string label, string path)
     {
-        StyleButton(button);
-        var icon = new Path { Data = StreamGeometry.Parse(path), Width = 14, Height = 14, Stretch = Stretch.Uniform,
-            Stroke = EditorTheme.TextSub, StrokeThickness = 1.3, Fill = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center };
-        var text = new TextBlock { Text = label, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Children = { icon, text } };
-        ToolTip.SetTip(button, label); Avalonia.Automation.AutomationProperties.SetName(button, label);
+        TopToolRow.ConfigureCompactTool(button, label, path);
     }
 }

@@ -7,7 +7,7 @@ internal sealed partial class XyvPanel
 {
     private Guid? ReferenceOwner => _assetPages.TryGetValue(_document,out var binding) ? binding.Id : null;
     private bool IsAssetReferenced(Guid id) => AssetInUse?.Invoke(id)==true ||
-        _pages.Items.Any(p=>p.Document.ReferenceIds.Contains(id));
+        _entityWorkspace?.UsesAsset(id)==true || _pages.Items.Any(p=>p.Document.ReferenceIds.Contains(id));
 
     private void InsertAssetReference(string path,XyvPoint? point=null)
     {

@@ -2,13 +2,16 @@ using System.Runtime.InteropServices;
 
 namespace XuanYu.World.Ecs;
 
-internal sealed class ComponentColumn<T> : IComponentColumn where T : unmanaged
+internal sealed class ComponentColumn<T> : IComponentColumn
 {
     private readonly List<T> _values = [];
+    private readonly T _default;
 
+    public ComponentColumn() : this(default!) { }
+    public ComponentColumn(T value) => _default = value;
     public Span<T> Values => CollectionsMarshal.AsSpan(_values);
 
-    public void AppendDefault() => _values.Add(default);
+    public void AppendDefault() => _values.Add(_default);
 
     public void RemoveAtSwapBack(int row)
     {

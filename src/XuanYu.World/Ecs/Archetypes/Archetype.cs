@@ -5,7 +5,7 @@ namespace XuanYu.World.Ecs;
 public sealed class Archetype
 {
     private readonly List<EntityId> _entities = [];
-    private readonly Dictionary<Type, IComponentColumn> _columns = [];
+    private readonly Dictionary<object, IComponentColumn> _columns = [];
     private readonly ComponentType[] _types;
 
     public int Count => _entities.Count;
@@ -22,16 +22,19 @@ public sealed class Archetype
         foreach (ComponentType component in _types)
         {
             ArgumentNullException.ThrowIfNull(component);
-            if (!_columns.TryAdd(component.ValueType, component.CreateColumn()))
+            if (!_columns.TryAdd(component.Key, component.CreateColumn()))
                 throw new ArgumentException("Archetype 组件类型重复。", nameof(components));
         }
     }
 
     public bool Has<T>() where T : unmanaged => Has(typeof(T));
-    internal bool Has(Type type) => _columns.ContainsKey(type);
+    internal bool Has(object key) => _columns.ContainsKey(key);
 
     public Span<T> GetColumn<T>() where T : unmanaged =>
         ((ComponentColumn<T>)_columns[typeof(T)]).Values;
+
+    internal Span<T> GetDynamicColumn<T>(string component, string field) =>
+        ((DynamicComponentColumn)_columns[component]).GetColumn<T>(field);
 
     // 调用方负责确保实体存活、属于当前世界且尚未占据任何行。
     public int Append(EntityId entity)

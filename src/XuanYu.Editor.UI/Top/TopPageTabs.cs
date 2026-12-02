@@ -29,13 +29,8 @@ internal sealed class TopPageTabs : StackPanel
                 PageId.Simulation => "模拟",
                 _ => "工具"
             };
-            var button = new Button
-            {
-                Content = label,
-                FontSize = 12,
-                Padding = new Thickness(10, 5),
-                BorderThickness = new Thickness(0)
-            };
+            var button = new Button { Content = label };
+            EditorControlStyles.ApplyButton(button);
             PageId id = page.Id;
             button.Click += (_, _) => _wb.SwitchTo(id);
             _buttons[id] = button;
@@ -48,8 +43,7 @@ internal sealed class TopPageTabs : StackPanel
         foreach ((PageId id, Button button) in _buttons)
         {
             bool active = id == _wb.CurrentId;
-            button.Background = active ? EditorTheme.AccentSoft : EditorTheme.TabIdle;
-            button.Foreground = active ? EditorTheme.Accent : EditorTheme.TextSub;
+            TopToolRow.Paint(button, active);
             button.FontWeight = active ? FontWeight.SemiBold : FontWeight.Normal;
         }
     }

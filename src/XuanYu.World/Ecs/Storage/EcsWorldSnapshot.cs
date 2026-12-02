@@ -6,6 +6,8 @@ public sealed partial class EcsWorld
     public EcsWorld Clone()
     {
         var snapshot = new EcsWorld();
+        foreach (var schema in _dynamicSchemas.Values)
+            snapshot.RegisterDynamic(schema);
         foreach (Archetype source in _catalog.Tables)
         {
             if (source.Count == 0) continue;

@@ -14,9 +14,15 @@ public sealed class EditorApp : Application
 
     public override void Initialize()
     {
-        RequestedThemeVariant = ThemeVariant.Light;
+        bool dark = string.Equals(Environment.GetEnvironmentVariable("XYE_UI_THEME"),
+            "Dark", StringComparison.OrdinalIgnoreCase);
+        EditorTheme.Configure(dark);
+        RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light;
         Styles.Add(new FluentTheme());
+        EditorControlStyles.Install(this);
         CompactCheckBoxTheme.Install(this);
+        EditorSelectionStyles.Install(this);
+        EditorDisplayStyles.Install(this);
     }
 
     public override void OnFrameworkInitializationCompleted()

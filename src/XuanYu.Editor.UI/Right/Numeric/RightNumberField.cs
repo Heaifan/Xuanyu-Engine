@@ -28,7 +28,7 @@ internal sealed partial class RightNumberField : Grid
         _step = step;
         _changed = changed;
         _scrub = scrub;
-        Height = 25;
+        Height = EditorControlStyles.Height;
         Margin = new Thickness(8, 0);
         ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : "22,*,90");
         var label = new TextBlock
@@ -40,31 +40,31 @@ internal sealed partial class RightNumberField : Grid
         };
         _display = new TextBlock
         {
-            Text = TransformNumber.Display(initial), FontSize = 12,
+            Text = TransformNumber.Display(initial), FontSize = EditorControlStyles.FontSize,
             Foreground = EditorTheme.TextMain,
             TextAlignment = TextAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(5, 0)
+            Margin = EditorControlStyles.Padding
         };
         _edit = new TextBox
         {
             Text = TransformNumber.Display(initial),
-            FontSize = 12, Height = 20, MinHeight = 0, MinWidth = 0,
-            Padding = new Thickness(5, 0),
-            Background = Brushes.Transparent,
+            FontSize = EditorControlStyles.FontSize, MinHeight = 0, MinWidth = 0,
+            Padding = EditorControlStyles.Padding,
+            Background = Brushes.Transparent, Foreground = EditorTheme.TextMain,
             BorderThickness = new Thickness(0),
             TextAlignment = TextAlignment.Right,
             VerticalContentAlignment = VerticalAlignment.Center
         };
         _surface = new Border
         {
-            Height = wide ? 25 : 22, Background = EditorTheme.PanelHeaderBg,
+            Height = EditorControlStyles.Height, Background = EditorTheme.InputBg,
             BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(3),
+            CornerRadius = EditorControlStyles.Radius,
             ClipToBounds = true, Child = _display
         };
-        Styles.Add(new Style(x => x.OfType<TextBox>().Class(":focus")
+        Styles.Add(new Style(x => x.OfType<TextBox>()
             .Template().OfType<Border>().Name("PART_BorderElement"))
         {
             Setters =
@@ -74,7 +74,7 @@ internal sealed partial class RightNumberField : Grid
                 new Setter(Border.BorderThicknessProperty, new Thickness(0))
             }
         });
-        ToolTip.SetTip(_surface, "单击编辑；水平拖动调整数值");
+        ToolTip.SetTip(_surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
         Grid.SetColumn(_surface, wide ? 1 : 2);
         Children.Add(label);
         Children.Add(_surface);

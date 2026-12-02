@@ -6,6 +6,9 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvCanvas
 {
+    internal bool IsWorkspaceGestureActive => _gestureSource is not null || _pathPointer is not null ||
+        _boxPointer is not null || _panPointer is not null || _penPoints.Count > 0;
+
     internal void BeginDuplicateMove()
     {
         if (_interactionDocument?.SelectionFrame(_selected) is not { } frame) return;
@@ -14,7 +17,7 @@ internal sealed partial class XyvCanvas
     }
     internal bool TryZoomShortcut(KeyEventArgs e)
     {
-        if (_gestureSource is not null || _pathPointer is not null || _boxPointer is not null || _panPointer is not null || _penPoints.Count>0) return false;
+        if (IsWorkspaceGestureActive) return false;
         if (e.KeyModifiers == KeyModifiers.Control && e.Key == Key.D0) { ResetZoom(); return true; }
         if (e.KeyModifiers is not (KeyModifiers.None or KeyModifiers.Shift)) return false;
         double factor = e.Key switch { Key.Add or Key.OemPlus => 1.2, Key.Subtract or Key.OemMinus => 1/1.2, _ => 0 };
@@ -24,8 +27,8 @@ internal sealed partial class XyvCanvas
     }
     internal bool TryTransformShortcut(KeyEventArgs e)
     {
-        if (e.KeyModifiers != KeyModifiers.None || !_editingEnabled || _selected < 0 || _gestureSource is not null ||
-            _pathPointer is not null || _boxPointer is not null || _panPointer is not null || _penPoints.Count>0 || _tool == XyvTool.Nodes) return false;
+        if (e.KeyModifiers != KeyModifiers.None || !_editingEnabled || _selected < 0 ||
+            IsWorkspaceGestureActive || _tool == XyvTool.Nodes) return false;
         XyvTool? tool = e.Key switch { Key.G => XyvTool.Move, Key.R => XyvTool.Rotate, Key.S => XyvTool.Scale, _ => null };
         if (tool is not { } value || _interactionDocument is not { } doc ||
             CurrentGestureFrame(doc,_objectSelection,_selected) is not { } frame) return false;

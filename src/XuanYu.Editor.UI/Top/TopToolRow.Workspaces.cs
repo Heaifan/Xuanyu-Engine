@@ -54,7 +54,9 @@ internal sealed partial class TopToolRow
 
     private void RefreshWorkspaces()
     {
-        _createCube.Content = _wb.IsGeoTerrainPreview ? "创建全球立方体（200m）" : "创建立方体";
+        string cubeLabel = _wb.IsGeoTerrainPreview ? "创建全球立方体（200m）" : "创建立方体";
+        ToolTip.SetTip(_createCube, cubeLabel);
+        Avalonia.Automation.AutomationProperties.SetName(_createCube, cubeLabel);
         _createCube.IsEnabled = _createUnit.IsEnabled = !_wb.IsSimulating;
         bool edit = !_wb.IsSimulating;
         bool geo = _wb.IsGeoTerrainPreview && edit;

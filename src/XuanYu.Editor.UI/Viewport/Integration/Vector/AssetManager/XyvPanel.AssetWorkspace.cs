@@ -6,29 +6,63 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private Control _vectorWorkspace = null!, _vectorToolbar = null!;
+    private Control _vectorWorkspace = null!, _vectorToolbar = null!, _xysToolbarHost = null!;
     private XyaPanel? _assetWorkspace;
-    private readonly Button _xyvTab = new() { Content="XYV 矢量与动画" }, _xyaTab = new() { Content="XYA 资产管理" };
+    private XysPanel? _entityWorkspace;
+    private int _workspaceMode;
+    private readonly ComboBox _toolMode = new()
+    {
+        Width = 120, Height = 28, FontSize = 12,
+        ItemsSource = new[] { "XYV 矢量动画", "XYA 资产管理", "XYS 实体编辑" }, SelectedIndex = 0
+    };
     internal Func<Guid,bool>? AssetInUse { get; set; }
     private Control BuildAssetWorkspaceToolbar()
     {
-        var row=new StackPanel { Orientation=Orientation.Horizontal,Spacing=4 };
-        StyleButton(_xyvTab); StyleButton(_xyaTab); TopToolRow.Paint(_xyvTab,true);
-        _xyvTab.Click+=(_,_)=>Run(ShowVectorWorkspace); _xyaTab.Click+=(_,_)=>Run(ShowAssetManager);
-        row.Children.Add(_xyvTab); row.Children.Add(_xyaTab);
-        _vectorToolbar=BuildModeToolbar(); row.Children.Add(_vectorToolbar); return row;
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        ToolTip.SetTip(_toolMode, "切换工具工作区");
+        row.Children.Add(_toolMode);
+        _vectorToolbar = BuildModeToolbar(); row.Children.Add(_vectorToolbar);
+        _xysToolbarHost = new ContentControl { IsVisible = false }; row.Children.Add(_xysToolbarHost);
+        _toolMode.SelectionChanged += (_, _) => ChangeToolWorkspace();
+        return row;
+    }
+    private void ChangeToolWorkspace()
+    {
+        int mode = _toolMode.SelectedIndex;
+        if (mode < 0 || mode == _workspaceMode) return;
+        Run(() =>
+        {
+            switch (mode)
+            {
+                case 0: ShowVectorWorkspace(); break;
+                case 1: ShowAssetManager(); break;
+                case 2: ShowEntityWorkspace(); break;
+            }
+        });
+        if (_toolMode.SelectedIndex != _workspaceMode) _toolMode.SelectedIndex = _workspaceMode;
     }
     private void ShowAssetManager()
     {
-        PrepareSourceEdit(); if(_animationMode) PauseAnimation();
-        _assetWorkspace??=new XyaPanel(_sharedLibrary, path=>{ ShowVectorWorkspace(); OpenLibraryAsset(path); },
-            (path,open)=>AssetTile(path,142,open), IsAssetReferenced, CreateSymbolPage);
-        Child=_assetWorkspace; _vectorToolbar.IsVisible=false;
-        TopToolRow.Paint(_xyvTab,false); TopToolRow.Paint(_xyaTab,true); _assetWorkspace.Reload();
+        if (_workspaceMode == 0) { PrepareSourceEdit(); if (_animationMode) PauseAnimation(); }
+        _assetWorkspace ??= new XyaPanel(_sharedLibrary, path => { ShowVectorWorkspace(); OpenLibraryAsset(path); },
+            (path,open) => AssetTile(path,142,open), IsAssetReferenced, CreateSymbolPage);
+        _assetWorkspace.Reload(); Child = _assetWorkspace; SetWorkspaceTabs(1);
     }
     private void ShowVectorWorkspace()
     {
-        Child=_vectorWorkspace; _vectorToolbar.IsVisible=true;
-        TopToolRow.Paint(_xyvTab,true); TopToolRow.Paint(_xyaTab,false); RefreshLibrary();
+        Child = _vectorWorkspace; SetWorkspaceTabs(0); RefreshLibrary();
+    }
+    private void ShowEntityWorkspace()
+    {
+        if (_workspaceMode == 0) { PrepareSourceEdit(); if (_animationMode) PauseAnimation(); }
+        _entityWorkspace ??= new XysPanel(_sharedLibrary);
+        ((ContentControl)_xysToolbarHost).Content = _entityWorkspace.Toolbar;
+        Child = _entityWorkspace; SetWorkspaceTabs(2);
+    }
+    private void SetWorkspaceTabs(int mode)
+    {
+        _workspaceMode = mode;
+        _vectorToolbar.IsVisible = mode == 0; _xysToolbarHost.IsVisible = mode == 2;
+        if (_toolMode.SelectedIndex != mode) _toolMode.SelectedIndex = mode;
     }
 }

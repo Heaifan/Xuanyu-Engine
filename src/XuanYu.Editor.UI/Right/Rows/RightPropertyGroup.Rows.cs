@@ -13,9 +13,8 @@ public sealed partial class RightPropertyGroup
     {
         _rows.Children.Add(new TextBlock
         {
-            Text = title, FontSize = 11,
+            Text = title, Classes = { EditorDisplayStyles.HintClass },
             FontWeight = FontWeight.SemiBold,
-            Foreground = EditorTheme.TextSub,
             Margin = new Thickness(10, 6, 0, 2)
         });
     }
@@ -25,10 +24,7 @@ public sealed partial class RightPropertyGroup
         var grid = CreateRow(name);
         var text = new TextBlock
         {
-            Text = value,
-            FontSize = 12,
-            Foreground = EditorTheme.TextMain,
-            VerticalAlignment = VerticalAlignment.Center,
+            Text = value, Classes = { EditorDisplayStyles.LabelClass },
             TextTrimming = TextTrimming.CharacterEllipsis,
             Margin = new Thickness(6, 0, 0, 0)
         };
@@ -70,9 +66,7 @@ public sealed partial class RightPropertyGroup
         };
         grid.Children.Add(new TextBlock
         {
-            Text = name,
-            FontSize = 12,
-            Foreground = EditorTheme.TextSub,
+            Text = name, Classes = { EditorDisplayStyles.HintClass },
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis
         });

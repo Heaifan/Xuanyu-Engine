@@ -9,13 +9,7 @@ namespace XuanYu.Editor.UI.Right;
 internal sealed class RightOrganizationEditor : StackPanel
 {
     private readonly PreviewScene _scene;
-    private readonly ComboBox _parents = new()
-    {
-        MinHeight = 0, Height = 24, MinWidth = 0, FontSize = 11,
-        Padding = new Thickness(5, 0), HorizontalAlignment = HorizontalAlignment.Stretch,
-        Background = EditorTheme.PanelHeaderBg, BorderBrush = EditorTheme.Border,
-        BorderThickness = new Thickness(1), Foreground = EditorTheme.TextMain
-    };
+    private readonly ComboBox _parents = new();
     private readonly TextBlock _depth = Value(), _direct = Value(), _all = Value();
     private IReadOnlyList<OrganizationParentOption> _options = [];
     private bool _refreshing;
@@ -26,7 +20,8 @@ internal sealed class RightOrganizationEditor : StackPanel
         _scene = scene;
         EntityId = id;
         Spacing = 1;
-        AddRow("直属上级", _parents, 28);
+        EditorSelectionStyles.ApplyCombo(_parents);
+        AddRow("直属上级", _parents, 30);
         AddRow("当前层级", _depth);
         AddRow("直属下属", _direct);
         AddRow("全部下属", _all);
@@ -64,8 +59,8 @@ internal sealed class RightOrganizationEditor : StackPanel
     {
         var row = new Grid { Height = height, Margin = new Thickness(8, 0),
             ColumnDefinitions = new ColumnDefinitions("2*,3*") };
-        row.Children.Add(new TextBlock { Text = title, FontSize = 12,
-            Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = title,
+            Classes = { EditorDisplayStyles.HintClass }, VerticalAlignment = VerticalAlignment.Center });
         Grid.SetColumn(value, 1);
         row.Children.Add(value);
         Children.Add(row);
@@ -73,8 +68,7 @@ internal sealed class RightOrganizationEditor : StackPanel
 
     private static TextBlock Value() => new()
     {
-        FontSize = 12, Foreground = EditorTheme.TextMain,
-        VerticalAlignment = VerticalAlignment.Center,
+        Classes = { EditorDisplayStyles.ValueClass },
         TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(6, 0, 0, 0)
     };
 }

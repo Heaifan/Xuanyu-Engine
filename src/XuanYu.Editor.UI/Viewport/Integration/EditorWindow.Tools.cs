@@ -1,10 +1,12 @@
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace XuanYu.Editor.UI;
 
 public sealed partial class EditorWindow
 {
-    private readonly XyvPanel _xyv = new() { IsVisible = false };
+    private readonly XyvPanel _xyv = new() { IsVisible = false, Focusable = true };
     internal XyvPanel VectorEditor => _xyv;
     private Control[] _normalToolsLayout = [];
     private LogPanel _workspaceLog = null!;
@@ -18,6 +20,10 @@ public sealed partial class EditorWindow
         _workspaceLog = bottom; _workspaceLogSplit = bottomSplit;
         _xyv.AssetInUse = id => _wb.Scene.UsesManagedAsset(id);
         Grid.SetColumnSpan(_xyv, 5); workspace.Children.Add(_xyv);
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (_xyv.IsVisible) _xyv.HandleWorkspaceShortcut(e);
+        }, RoutingStrategies.Tunnel);
     }
 
     private void SetToolsLayout(bool tools)

@@ -37,7 +37,7 @@ internal sealed partial class XyaPanel : Grid
         ColumnDefinitions=new(Picking?"160,6,*,6,168":"200,6,*,6,220"); RowDefinitions=new("Auto,*,Auto");
         var commands=new WrapPanel { Margin=new Thickness(4),Background=EditorTheme.PanelHeaderBg };
         if(!Picking) BuildManagementCommands(commands);
-        Add(commands,"刷新",Reload);
+        Add(commands,"刷新",Reload,true);
         SetColumnSpan(commands,5); Children.Add(commands);
         PlaceAssetPanel(AssetSection("资产目录",_folders),1,0);
         var center=new Grid { RowDefinitions=new("Auto,*,Auto"), Margin=new Thickness(6) };
@@ -60,10 +60,10 @@ internal sealed partial class XyaPanel : Grid
     }
     private void BuildManagementCommands(Panel commands)
     {
-        Add(commands,"新建文件夹",NewFolder); Add(commands,"重命名目录",RenameFolder); Add(commands,"删除空目录",DeleteFolder);
-        Add(commands,"新建元素",()=>_createSymbol(SymbolDocumentKind.Primitive,_folder));
-        Add(commands,"新建组合",()=>_createSymbol(SymbolDocumentKind.Composite,_folder));
-        Add(commands,"导入 SVG",()=>_ = ImportAsync());
+        Add(commands,"新建文件夹",NewFolder,true); Add(commands,"重命名目录",RenameFolder,true); Add(commands,"删除空目录",DeleteFolder,true);
+        Add(commands,"新建元素",()=>_createSymbol(SymbolDocumentKind.Primitive,_folder),true);
+        Add(commands,"新建组合",()=>_createSymbol(SymbolDocumentKind.Composite,_folder),true);
+        Add(commands,"导入 SVG",()=>_ = ImportAsync(),true);
     }
     private static Control AssetSection(string title,Control content)
     {
@@ -73,9 +73,12 @@ internal sealed partial class XyaPanel : Grid
         return new Border { Child=panel,Background=EditorTheme.PanelBg,BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1) };
     }
     private void PlaceAssetPanel(Control item,int row,int column) { SetRow(item,row); SetColumn(item,column); Children.Add(item); }
-    private void Add(Panel panel,string name,Action action)
+    private void Add(Panel panel,string name,Action action,bool command=false)
     {
-        var button=new Button { Content=name }; TopToolRow.StyleButton(button); button.Click+=(_,_)=>Run(action); panel.Children.Add(button);
+        var button=new Button { Content=name };
+        if(command) { TopToolRow.ConfigureCompactTool(button,name); button.Margin=new Thickness(0,0,4,0); }
+        else TopToolRow.StyleButton(button);
+        button.Click+=(_,_)=>Run(action); panel.Children.Add(button);
     }
     private void Run(Action action) { try { action(); } catch(Exception ex) { _status.Text=ex.Message; } }
     private string RequireAsset()=>_selected is { } path && File.Exists(path)?path:throw new InvalidOperationException("请选择资产。");
