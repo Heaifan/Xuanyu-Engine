@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Layout;
 using Avalonia.Controls;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Top.Persistence;
@@ -58,17 +57,16 @@ internal static class TopMenuBar
     private static MenuItem CreateAbout(Window owner)
     {
         var item = new MenuItem { Header = "关于玄域引擎" };
-        item.Click += async (_, _) =>
+        item.Click += (_, _) =>
         {
-            var dialog = new Window { Title = "关于玄域引擎", Width = 360,
-                Height = 180, CanResize = false,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner };
-            var close = new Button { Content = "关闭", HorizontalAlignment = HorizontalAlignment.Right };
-            close.Click += (_, _) => dialog.Close();
-            dialog.Content = new StackPanel { Margin = new Thickness(16), Spacing = 10,
-                Children = { new TextBlock { Text = "XuanYu Engine · Editor", FontSize = 16 },
-                    new TextBlock { Text = $"UI 程序集版本：{typeof(EditorWindow).Assembly.GetName().Version}\n.NET：{Environment.Version}" }, close } };
-            await dialog.ShowDialog(owner);
+            CenteredEditorDialog dialog = null!;
+            var close = EditorDialogChrome.ActionButton("确定", () => dialog.Hide());
+            dialog = new CenteredEditorDialog { Title = "关于玄域引擎",
+                Content = new StackPanel { Spacing = 10, Children = {
+                    new TextBlock { Text = "XuanYu Engine · Editor", FontSize = 16 },
+                    new TextBlock { Text = $"UI 程序集版本：{typeof(EditorWindow).Assembly.GetName().Version}\n.NET：{Environment.Version}" } } },
+                Footer = EditorDialogChrome.Actions(close) };
+            dialog.ShowAt(owner);
         };
         return item;
     }

@@ -24,6 +24,9 @@ public sealed class EditorApp : Application
         EditorSelectionStyles.Install(this);
         EditorDisplayStyles.Install(this);
         EditorContainerStyles.Install(this);
+        EditorMenuStyles.Install(this);
+        EditorCollectionStyles.Install(this);
+        EditorFeedbackStyles.Install(this);
     }
 
     public override void OnFrameworkInitializationCompleted()

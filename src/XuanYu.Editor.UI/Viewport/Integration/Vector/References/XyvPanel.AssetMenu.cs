@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Layout;
 using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.Xyv;
 
@@ -23,7 +22,6 @@ internal sealed partial class XyvPanel
         Item("删除资产",()=>ConfirmAssetDelete(button,path));
         button.ContextMenu=menu;
     }
-
     private void AssetNamePrompt(Button anchor,string path,bool copy)
     {
         var kind=VectorAssetLibrary.FolderKind(_sharedLibrary.FolderOf(path));
@@ -32,40 +30,50 @@ internal sealed partial class XyvPanel
         var name=new TextBox { Text=Path.GetFileNameWithoutExtension(path)+(copy?" 副本":""),MinWidth=220 };
         var target=new ComboBox { ItemsSource=folders.Select(VectorAssetLibrary.FolderLabel).ToArray(),
             SelectedIndex=Math.Max(0,Array.IndexOf(folders.ToArray(),folder=="."?"":folder)),
-            HorizontalAlignment=HorizontalAlignment.Stretch };
-        var body=new StackPanel { Spacing=4,Children={Hint(copy?"复制资产":"重命名 / 移动资产"),name,target} };
-        var buttons=AssetDialogButtons();
-        var flyout=new CenteredEditorDialog { Title=copy?"复制资产":"重命名 / 移动资产", Content=body, Footer=buttons };
-        Add(buttons,"取消",flyout.Hide);
-        Add(buttons,"确认",()=>
+            HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Stretch };
+        var error=new TextBlock { Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false };
+        var body=new StackPanel { Spacing=4,Children={Hint(copy?"复制资产":"重命名 / 移动资产"),name,target,error} };
+        CenteredEditorDialog flyout=null!;
+        var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
+        var confirm=EditorDialogChrome.ActionButton("确认",()=>
         {
-            if (copy)
+            try
             {
-                var doc=NewDocument(); ReadLibraryDocument(path,doc);
-                _sharedLibrary.Save(folders[target.SelectedIndex],name.Text??"",doc);
+                if (copy)
+                {
+                    var doc=NewDocument(); ReadLibraryDocument(path,doc);
+                    _sharedLibrary.Save(folders[target.SelectedIndex],name.Text??"",doc);
+                }
+                else _sharedLibrary.Move(path,folders[target.SelectedIndex],name.Text??"");
+                flyout.Hide(); RefreshAssetViews();
             }
-            else _sharedLibrary.Move(path,folders[target.SelectedIndex],name.Text??"");
-            flyout.Hide(); RefreshAssetViews();
+            catch(Exception ex) { error.Text=ex.Message; error.IsVisible=true; _status.Text=ex.Message; }
         });
+        flyout=new CenteredEditorDialog { Title=copy?"复制资产":"重命名 / 移动资产", Content=body,
+            Footer=EditorDialogChrome.Actions(confirm,cancel) };
         flyout.ShowAt(anchor);
     }
-
     private void ConfirmAssetDelete(Button anchor,string path)
     {
-        var body=new StackPanel { Spacing=4,Children={Hint("永久删除此资产？未打开的旧场景可能仍引用它。")} };
-        var buttons=AssetDialogButtons();
-        var flyout=new CenteredEditorDialog { Title="确认删除资产", Content=body, Footer=buttons };
-        Add(buttons,"取消",flyout.Hide);
-        Add(buttons,"确认删除",()=>
+        var error=new TextBlock { Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false };
+        var body=new StackPanel { Spacing=4,Children={Hint("永久删除此资产？未打开的旧场景可能仍引用它。"),error} };
+        CenteredEditorDialog flyout=null!;
+        var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
+        var confirm=EditorDialogChrome.ActionButton("确认删除",()=>
         {
-            if(IsAssetReferenced(_sharedLibrary.GetOrCreateId(path))) throw new InvalidOperationException("资产仍被引用，请先解除绑定。");
-            _sharedLibrary.Delete(path); flyout.Hide(); RefreshAssetViews();
+            try
+            {
+                if(IsAssetReferenced(_sharedLibrary.GetOrCreateId(path))) throw new InvalidOperationException("资产仍被引用，请先解除绑定。");
+                _sharedLibrary.Delete(path); flyout.Hide(); RefreshAssetViews();
+            }
+            catch(Exception ex) { error.Text=ex.Message; error.IsVisible=true; _status.Text=ex.Message; }
         });
+        flyout=new CenteredEditorDialog { Title="确认删除资产", Content=body, Footer=EditorDialogChrome.Actions(confirm,cancel) };
         flyout.ShowAt(anchor);
     }
 
     private static StackPanel AssetDialogButtons() => new()
-    { Orientation=Orientation.Horizontal, Spacing=6, HorizontalAlignment=HorizontalAlignment.Right };
+    { Orientation=Avalonia.Layout.Orientation.Horizontal, Spacing=6, HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right };
 
     private void ShowAssetReferences(Button anchor,string path)
     {
@@ -73,15 +81,17 @@ internal sealed partial class XyvPanel
         var files=_sharedLibrary.ReferencingAssets(id).Select(p=>Path.GetRelativePath(_sharedLibrary.DirectoryPath,p));
         var pages=_pages.Items.Where(p=>p.Document.ReferenceIds.Contains(id)).Select(p=>"编辑页："+p.Name);
         string text=string.Join("\n",files.Concat(pages));
-        new CenteredEditorDialog { Title="资产引用关系", Content=new ScrollViewer { MaxHeight=300,Content=Hint($"直接引用：\n{(text.Length==0?"无复合符号引用":text)}\n世界引用：{(AssetInUse?.Invoke(id)==true?"有":"无")}") } }.ShowAt(anchor);
+        CenteredEditorDialog flyout=null!;
+        var confirm=EditorDialogChrome.ActionButton("确定",()=>flyout.Hide());
+        flyout=new CenteredEditorDialog { Title="资产引用关系", Content=new ScrollViewer { MaxHeight=300,Content=Hint($"直接引用：\n{(text.Length==0?"无复合符号引用":text)}\n世界引用：{(AssetInUse?.Invoke(id)==true?"有":"无")}") }, Footer=EditorDialogChrome.Actions(confirm) };
+        flyout.ShowAt(anchor);
     }
 
     private async Task ExportLibraryAsset(string path)
     {
         try
         {
-            var doc=NewDocument(); ReadLibraryDocument(path,doc);
-            doc.RefreshReferences(_sharedLibrary,_sharedLibrary.GetOrCreateId(path));
+            var doc=NewDocument(); ReadLibraryDocument(path,doc); doc.RefreshReferences(_sharedLibrary,_sharedLibrary.GetOrCreateId(path));
             await ExportExternalAsync(doc,Path.GetFileNameWithoutExtension(path));
         }
         catch(Exception ex) { _status.Text=ex.Message; }

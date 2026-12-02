@@ -37,7 +37,7 @@ public sealed partial class TileMonitorWindow : Window
         root.Children.Add(toolbar);
         root.Children.Add(_pane);
         root.Children.Add(_stats);
-        Content = root;
+        Content = EditorDialogChrome.Frame(this, root);
         _timer.Tick += (_, _) => Refresh();
         Opened += (_, _) => { Refresh(); _timer.Start(); };
         Closed += (_, _) =>

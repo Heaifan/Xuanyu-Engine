@@ -1,0 +1,44 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Styling;
+
+namespace XuanYu.Editor.UI;
+
+public static class EditorFeedbackStyles
+{
+    public const string ErrorClass = "xyui-error-message";
+    public const string EmptyClass = "xyui-empty-state";
+    public static void Install(Application app)
+    {
+        app.Styles.Add(new Style(s => s.OfType<ToolTip>())
+        {
+            Setters = { new Setter(ToolTip.BackgroundProperty, EditorTheme.PanelBg),
+                new Setter(ToolTip.ForegroundProperty, EditorTheme.TextMain),
+                new Setter(ToolTip.BorderBrushProperty, EditorTheme.Border),
+                new Setter(ToolTip.BorderThicknessProperty, new Thickness(1)),
+                new Setter(ToolTip.CornerRadiusProperty, EditorControlStyles.Radius),
+                new Setter(ToolTip.PaddingProperty, new Thickness(8, 4)),
+                new Setter(ToolTip.FontSizeProperty, 11d) }
+        });
+        app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(ErrorClass))
+        {
+            Setters = { new Setter(TextBlock.ForegroundProperty, EditorTheme.Error),
+                new Setter(TextBlock.FontSizeProperty, 11d),
+                new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap) }
+        });
+        app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(EmptyClass))
+        {
+            Setters = { new Setter(TextBlock.ForegroundProperty, EditorTheme.TextSub),
+                new Setter(TextBlock.FontSizeProperty, EditorControlStyles.FontSize),
+                new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap),
+                new Setter(TextBlock.MarginProperty, new Thickness(12)) }
+        });
+        app.Styles.Add(new Style(s => s.OfType<Window>())
+        {
+            Setters = { new Setter(Window.BackgroundProperty, EditorTheme.PanelBg),
+                new Setter(Window.ForegroundProperty, EditorTheme.TextMain),
+                new Setter(Window.FontSizeProperty, EditorControlStyles.FontSize) }
+        });
+    }
+}

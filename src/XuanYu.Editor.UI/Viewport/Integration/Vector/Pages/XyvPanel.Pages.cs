@@ -63,24 +63,23 @@ internal sealed partial class XyvPanel
     private void RenamePage()
     {
         var page=_pages.Current; var input=new TextBox { Text=page.Name, MinWidth=160 };
-        var save=new Button { Content="确认" }; StyleButton(save);
-        var flyout=new CenteredEditorDialog { Title="重命名页面", Content=new StackPanel { Spacing=4, Children={input,save} } };
-        save.Click+=(_,_)=>Run(()=>
-        {
-            _pages.Rename(input.Text??""); flyout.Hide(); RefreshPageTabs();
-        });
+        CenteredEditorDialog flyout=null!;
+        var save=EditorDialogChrome.ActionButton("确认",()=>Run(()=>
+        { _pages.Rename(input.Text??""); flyout.Hide(); RefreshPageTabs(); }));
+        var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
+        flyout=new CenteredEditorDialog { Title="重命名页面", Content=new StackPanel { Spacing=4, Children={Hint("请输入新的页面名称。"),input} },
+            Footer=EditorDialogChrome.Actions(save,cancel) };
         flyout.ShowAt(_pageBar);
     }
     private void ConfirmRemovePage()
     {
-        var button=new Button { Content="确认删除本页" }; StyleButton(button);
-        var flyout=new CenteredEditorDialog { Title="删除页面", Content=new StackPanel { Spacing=4,
-            Children={Hint($"删除「{_pages.Current.Name}」？本页内容及撤销历史将移除。"),button} } };
-        button.Click+=(_,_)=>Run(()=>
-        {
-            SavePageSelection(); flyout.Hide(); var removed=_document;
-            _pages.RemoveCurrent(); _symbolFolders.Remove(removed); ActivatePage();
-        });
+        CenteredEditorDialog flyout=null!;
+        var button=EditorDialogChrome.ActionButton("确认删除本页",()=>Run(()=>
+        { SavePageSelection(); flyout.Hide(); var removed=_document;
+          _pages.RemoveCurrent(); _symbolFolders.Remove(removed); ActivatePage(); }));
+        var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
+        flyout=new CenteredEditorDialog { Title="删除页面", Content=Hint($"删除「{_pages.Current.Name}」？本页内容及撤销历史将移除。"),
+            Footer=EditorDialogChrome.Actions(button,cancel) };
         flyout.ShowAt(_removePage);
     }
 }

@@ -52,9 +52,15 @@ internal sealed partial class XysPanel
     { if (string.IsNullOrWhiteSpace(input.Text)) node.Remove(key); else node[key] = JsonNode.Parse(input.Text); }
     private void ShowForm(string title, Control content, Action apply)
     {
-        var error = Hint(""); var body = new StackPanel { Spacing = 4, Children = { content, error } };
+        var error = new TextBlock { Classes = { EditorFeedbackStyles.ErrorClass }, IsVisible = false };
+        var body = new StackPanel { Spacing = 6 };
+        if (content is TextBox) body.Children.Add(new TextBlock { Text = "请输入新的名称。", Foreground = EditorTheme.TextSub });
+        body.Children.Add(content); body.Children.Add(error);
         CenteredEditorDialog dialog = null!;
-        var button = Command("确认", () => { try { RequireValidSource(); apply(); dialog.Hide(); } catch (Exception e) { error.Text = e.Message; } });
-        dialog = new CenteredEditorDialog { Title = title, Content = body, Footer = button }; dialog.ShowAt(this);
+        var confirm = EditorDialogChrome.ActionButton("确认", () =>
+        { try { RequireValidSource(); apply(); dialog.Hide(); } catch (Exception e) { error.Text = e.Message; error.IsVisible = true; } });
+        var cancel = EditorDialogChrome.ActionButton("取消", () => dialog.Hide());
+        dialog = new CenteredEditorDialog { Title = title, Content = body, Footer = EditorDialogChrome.Actions(confirm, cancel) };
+        dialog.ShowAt(this);
     }
 }

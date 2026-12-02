@@ -17,12 +17,12 @@ internal sealed class XyvAssetExportForm
     private bool _animated;
     public event Action? ScopeChanged;
     public StackPanel Body { get; } = new() { Width=420, Spacing=5 };
-    public StackPanel Footer { get; } = new() { Orientation=Orientation.Horizontal, Spacing=6, HorizontalAlignment=HorizontalAlignment.Right };
+    public StackPanel Footer { get; }
     public TextBox Name { get; }
     public TextBox Seconds { get; }
     public TextBox Padding { get; } = new() { Text="5" };
     public TextBox Custom { get; } = new();
-    public TextBlock Error { get; } = new() { FontSize=11, Foreground=Brushes.IndianRed, TextWrapping=TextWrapping.Wrap };
+    public TextBlock Error { get; } = new() { Classes = { EditorFeedbackStyles.ErrorClass } };
     public Button Confirm { get; } = new() { Content="确认导出" };
     public Button Cancel { get; } = new() { Content="取消" };
     public SymbolDocumentKind AssetKind { get; private set; }
@@ -51,8 +51,7 @@ internal sealed class XyvAssetExportForm
         _target.SelectionChanged+=(_,_)=>UpdateRows(); _range.SelectionChanged+=(_,_)=>UpdateRows();
         _kind.SelectionChanged+=(_,_)=>{ _range.SelectedIndex=_animated&&Mode==VectorExportKind.Original?1:0; UpdateRows(); };
         UpdateDocument(doc);
-        TopToolRow.StyleButton(Cancel); TopToolRow.StyleButton(Confirm); TopToolRow.Paint(Confirm,true);
-        Cancel.MinWidth=72; Confirm.MinWidth=94; Footer.Children.Add(Cancel); Footer.Children.Add(Confirm);
+        Cancel.MinWidth=72; Confirm.MinWidth=94; Footer=EditorDialogChrome.Actions(Confirm,Cancel);
     }
     public void UpdateDocument(XyvDocument doc)
     {

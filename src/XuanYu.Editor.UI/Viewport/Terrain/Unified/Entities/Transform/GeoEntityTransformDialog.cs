@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed class GeoEntityTransformDialog : Window
 {
     private readonly TextBox[] _fields = [new(), new(), new()];
-    private readonly TextBlock _status = new();
+    private readonly TextBlock _status = new() { Classes = { EditorFeedbackStyles.ErrorClass } };
     private readonly Key _operation;
     public EnuPosition Value { get; private set; }
 
@@ -28,14 +28,11 @@ internal sealed class GeoEntityTransformDialog : Window
             panel.Children.Add(_fields[i]);
         }
         panel.Children.Add(_status);
-        var apply = new Button { Content = "应用（Enter）" };
-        var cancel = new Button { Content = "取消（Esc）" };
-        apply.Click += (_, _) => Apply();
-        cancel.Click += (_, _) => Close(false);
-        panel.Children.Add(new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Spacing = 8, Children = { apply, cancel } });
-        Content = panel;
-        Opened += (_, _) => _fields[0].Focus();
+        var apply = EditorDialogChrome.ActionButton("应用（Enter）", Apply);
+        var cancel = EditorDialogChrome.ActionButton("取消（Esc）", () => Close(false));
+        panel.Children.Add(EditorDialogChrome.Actions(apply, cancel));
+        Content = EditorDialogChrome.Frame(this, panel, () => Close(false));
+        Opened += (_, _) => { _fields[0].Focus(); _fields[0].SelectAll(); };
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.Enter) { Apply(); e.Handled = true; }

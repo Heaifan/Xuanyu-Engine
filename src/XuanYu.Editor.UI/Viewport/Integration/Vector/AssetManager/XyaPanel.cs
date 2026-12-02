@@ -88,6 +88,7 @@ internal sealed partial class XyaPanel : Grid
         _selected=path; var preview=_tile(path,()=>_open(path));
         preview.IsHitTestVisible=!Picking; _largePreview.Content=preview;
         _selection.Text=_library.Contains(path) ? $"{Path.GetFileNameWithoutExtension(path)}\n{VectorAssetLibrary.FolderLabel(_library.FolderOf(path))}\nGUID：{_library.GetOrCreateId(path)}" : "内置图标";
-        foreach(var (key,tile) in _tiles) tile.Background=key==path?EditorTheme.AccentSoft:EditorTheme.PanelBg;
+        foreach (var (key, tile) in _tiles)
+            EditorCollectionStyles.PaintAssetCard(tile, key == path);
     }
 }

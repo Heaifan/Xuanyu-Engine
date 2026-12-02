@@ -71,10 +71,12 @@ internal sealed partial class XyaPanel
         foreach(string path in entries.Skip(_page*PageSize).Take(PageSize))
         {
             var button=_tile(path,()=>SelectAsset(path));
-            button.Background=path==_selected?EditorTheme.AccentSoft:EditorTheme.PanelBg;
+            EditorCollectionStyles.PaintAssetCard(button, path == _selected);
             _tiles[path]=button; _assets.Children.Add(button);
         }
-        if(entries.Count==0) _assets.Children.Add(new TextBlock { Text="此目录及子目录暂无匹配资产",Margin=new Thickness(12),Foreground=EditorTheme.TextSub });
+        if (entries.Count == 0)
+            _assets.Children.Add(new TextBlock { Text = "此目录及子目录暂无匹配资产",
+                Classes = { EditorFeedbackStyles.EmptyClass } });
         EditorNavigationLayout.FillPagination(_pagination,_page,pages,next=>Run(()=>{ if(next!=_page) { _page=next; RefreshAssets(); } }));
         _pageInfo.Text=$"共 {entries.Count} 项 · {_page+1} / {pages} 页";
         _status.Text=$"{(_folder==BuiltinFolder?"内置图标":VectorAssetLibrary.FolderLabel(_folder))} · {entries.Count} 项";

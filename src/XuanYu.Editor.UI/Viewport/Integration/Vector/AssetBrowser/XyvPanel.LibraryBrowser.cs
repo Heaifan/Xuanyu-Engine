@@ -69,7 +69,9 @@ internal sealed partial class XyvPanel
         _libraryInfo.Text=$"{entries.Count} 项 · {_libraryPage+1}/{pages} 页";
         ToolTip.SetTip(_libraryInfo,ActiveLibrary.DirectoryPath); _localAssets.Children.Clear();
         foreach(string path in entries.Skip(_libraryPage*BrowserPageSize).Take(BrowserPageSize)) _localAssets.Children.Add(AssetTile(path,92,()=>OpenLibraryAsset(path)));
-        if(entries.Count==0) _localAssets.Children.Add(new TextBlock { Text="暂无匹配资产",Foreground=EditorTheme.TextSub,Margin=new Thickness(4) });
+        if (entries.Count == 0)
+            _localAssets.Children.Add(new TextBlock { Text = "暂无匹配资产",
+                Classes = { EditorFeedbackStyles.EmptyClass } });
     }
     private void RefreshBrowserFolders()
     {
