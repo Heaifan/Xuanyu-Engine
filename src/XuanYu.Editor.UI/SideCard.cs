@@ -24,10 +24,10 @@ public sealed class SideCard : Border
         Background = EditorTheme.PanelBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1);
-        CornerRadius = new CornerRadius(3);
+        CornerRadius = EditorControlStyles.Radius;
         _headerLabel = WorkspacePanelHeader.CreateLabel(roleTag);
         var header = WorkspacePanelHeader.Create(_headerLabel);
-        var grid = new Grid { RowDefinitions = new RowDefinitions("26,*") };
+        var grid = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
         Grid.SetRow(_content, 1);
         grid.Children.Add(header);
         grid.Children.Add(_content);

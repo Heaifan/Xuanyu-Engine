@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using System.Text.Json.Nodes;
+using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.Xys;
 
 namespace XuanYu.Editor.UI;
@@ -19,22 +20,20 @@ internal sealed partial class XysPanel
                 ResourceName(node).Contains(search, StringComparison.OrdinalIgnoreCase) ||
                 XysResourceEdits.Id(node).Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
             bool expanded = search.Length > 0 || !_collapsedResources.Contains(key);
-            var header = EditorInspectorStyles.Heading($"{label}  ({matches.Length})", expanded);
-            header.Click += (_, _) =>
-            {
-                if (!_collapsedResources.Add(key)) _collapsedResources.Remove(key);
-                RefreshResources();
-            };
+            var group = new LeftTreeNode($"{label}  ({matches.Length})", "Nodes/folder") { IsExpanded = expanded };
+            if (matches.Length > 0) group.Children.Add(new LeftTreeNode("", "Nodes/file"));
+            var header = new LeftTreeRow(group, 0, [], true);
+            void Toggle() { if (!_collapsedResources.Add(key)) _collapsedResources.Remove(key); RefreshResources(); }
+            header.ExpandRequested += Toggle; header.Click += (_, _) => Toggle();
             _resources.Children.Add(header);
             if (!expanded) continue;
-            foreach (var node in matches)
+            for (int i = 0; i < matches.Length; i++)
             {
-                string id = XysResourceEdits.Id(node), name = ResourceName(node);
+                var node = matches[i]; string id = XysResourceEdits.Id(node), name = ResourceName(node);
                 int destination = key == "templates" ? (_mode == 4 ? 4 : node["members"] is JsonArray { Count: > 0 } ? 3 : mode) : mode;
-                var row = Command(name, () => SelectResource(key, id, destination), id);
-                row.Height = 24; row.MinHeight = 0; row.HorizontalAlignment = HorizontalAlignment.Stretch;
-                row.HorizontalContentAlignment = HorizontalAlignment.Left;
-                row.Margin = new Thickness(5, 0, 0, 0); TopToolRow.Paint(row, _section == key && _resource == id);
+                var row = new LeftTreeRow(new LeftTreeNode(name, "Types/data"), 1, [], i == matches.Length - 1);
+                row.Refresh(_section == key && _resource == id); ToolTip.SetTip(row, id);
+                row.Click += (_, _) => SelectResource(key, id, destination);
                 row.ContextMenu = ResourceMenu(key, id);
                 _resources.Children.Add(row);
             }

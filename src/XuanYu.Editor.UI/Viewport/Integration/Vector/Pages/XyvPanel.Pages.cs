@@ -31,8 +31,8 @@ internal sealed partial class XyvPanel
         foreach(var page in _pages.Items)
         {
             var tab=new Button { Content=SymbolPrefix(page.Document)+page.Name }; StyleButton(tab);
-            TopToolRow.Paint(tab,ReferenceEquals(page,_pages.Current));
-            tab.Click+=(_,_)=>Run(()=>SwitchPage(page)); _pageTabs.Children.Add(tab);
+            var visual=EditorNavigationLayout.DocumentTab(tab,ReferenceEquals(page,_pages.Current));
+            tab.Click+=(_,_)=>Run(()=>SwitchPage(page)); _pageTabs.Children.Add(visual);
         }
         _removePage.IsEnabled=_pages.Items.Count>1;
     }

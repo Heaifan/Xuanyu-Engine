@@ -1,6 +1,6 @@
-# XYE / XYUI A–D 使用规范
+# XYE / XYUI A–F 使用规范
 
-适用：玄域引擎所有工作区及 XYV、XYA、XYS、后续 XYLab。AB 已人工验收；CD 设计已确认，实装以实际验收为准。
+适用：玄域引擎所有工作区及 XYV、XYA、XYS、后续 XYLab。AB/CD 已人工验收；EF 设计已确认，EF-R01 人工验收 17/17；R02 用户确认验收通过；R03 实装以实际验收为准。
 
 ## 共享入口
 
@@ -10,6 +10,8 @@
 - EditorSelectionStyles：原生选择控件；ApplyCombo 用于清除必要的局部覆盖。
 - EditorDisplayStyles：LabelClass、ValueClass、HintClass 与进度条样式。
 - EditorInspectorStyles：属性检查器组合结构；RightPropertyGroup、RightObjectHeader、WorkspacePanelHeader 复用现有实现。
+- EditorContainerStyles / EditorContainerLayout：容器尺寸、面板、折叠标题、分隔线和树节点样式。
+- EditorNavigationLayout：文档页签与分页；EditorNativeTreeLayout：原生 TreeView 标题布局；复用 LeftTreeGuide。
 
 ## A 按钮 / B 输入
 
@@ -58,9 +60,28 @@ TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字�
 上述为设计合同；尚未使用或尚未完整实现的类型不视为已有运行时能力，不为凑齐目录提前造控件。
 主题颜色仅作用于界面，不修改 SVG、实体符号、渐变、地形分色及动画内容。
 
+## E 容器 / F 导航
+
+| ID | 规范 |
+| --- | --- |
+| E01/E02 | 面板/分组标题 28 DIP，圆角 4，边框 1；标题父行 Auto |
+| E03 | 折叠标题 28 DIP，Chevron 和文字垂直居中，收起不保留内容高度 |
+| E04 | 页签容器复用 F02 |
+| E05/E11 | 分割布局复用 GridSplitter，命中宽度 6 DIP，悬停/拖动高亮 |
+| E06/E12 | ScrollViewer 复用 6 DIP 滚动条，尊重已有隐藏策略 |
+| E07 | 浮动容器细边框、轻阴影；已有 Popup 保留，统一视觉尚待核验 |
+| E08/E10 | 工具栏复用 AB 按钮和既有图标，分隔线 1 DIP |
+| E09 | 状态栏 24 DIP，辅助字号 11，文字垂直居中 |
+| F01 | 五大工作区一级导航居中，复用 A 类按钮 |
+| F02 | 文档/内容页签，选中线 2 DIP |
+| F03 | 模式切换复用 A 类互斥按钮组，不另建样式 |
+| F04 | 面包屑采用细线 Chevron |
+| F05 | 分页复用 AB 28 DIP 按钮，当前页高亮，隐藏无效端点入口 |
+| F06 | 24 DIP 行高；树形每级缩进 5 DIP，1 DIP Connector Lines，整行选中高亮；叶节点与同级父节点图标对齐 |
+
 ## 属性检查器
 
-标题 26 DIP，对象头 40 DIP，图标容器 28×28 DIP，分组标题 22 DIP，组间距 2 DIP，标准输入高 28 DIP。空选择统一使用已有共享样式。属性内容按业务决定，资产详情不必伪装成实体检查器。
+标题及折叠分组标题 28 DIP，对象头 40 DIP，图标容器 28×28 DIP，组间距 2 DIP，标准输入高 28 DIP。空选择统一使用已有共享样式。属性内容按业务决定，资产详情不必伪装成实体检查器。
 
 ## 新增 UI 门禁
 

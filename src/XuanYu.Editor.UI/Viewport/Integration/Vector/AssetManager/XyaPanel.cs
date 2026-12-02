@@ -22,7 +22,8 @@ internal sealed partial class XyaPanel : Grid
     private readonly TextBox _search = new() { PlaceholderText="搜索当前库资产…" };
     private readonly ComboBox _motionChoice = new() { ItemsSource=new[]{"静态图形","动画资产","全部类型"},SelectedIndex=0,
         HorizontalAlignment=HorizontalAlignment.Stretch };
-    private readonly TextBlock _status = new() { FontSize=12,TextWrapping=TextWrapping.Wrap };
+    private readonly TextBlock _status = new() { FontSize=11, Foreground=EditorTheme.TextSub,
+        VerticalAlignment=VerticalAlignment.Center, TextTrimming=TextTrimming.CharacterEllipsis };
     private readonly ContentControl _largePreview=new();
     private readonly TextBlock _selection = new() { Text="尚未选择资产",TextWrapping=TextWrapping.Wrap };
     private string _folder=VectorAssetLibrary.Elements;
@@ -34,7 +35,7 @@ internal sealed partial class XyaPanel : Grid
     {
         _library=library; _library.EnsureTypedRoots(); _open=open; _tile=tile; _inUse=inUse; _createSymbol=createSymbol; _builtins=builtins;
         if(Picking) _folder=VectorAssetLibrary.Composites;
-        ColumnDefinitions=new(Picking?"160,6,*,6,168":"200,6,*,6,220"); RowDefinitions=new("Auto,*,Auto");
+        ColumnDefinitions=new(Picking?"160,6,*,6,168":"200,6,*,6,220"); RowDefinitions=new($"Auto,*,{EditorContainerStyles.StatusHeight}");
         var commands=new WrapPanel { Margin=new Thickness(4),Background=EditorTheme.PanelHeaderBg };
         if(!Picking) BuildManagementCommands(commands);
         Add(commands,"刷新",Reload,true);
@@ -44,15 +45,21 @@ internal sealed partial class XyaPanel : Grid
         var filters=new Grid { ColumnDefinitions=new("124,4,*") };
         filters.Children.Add(_motionChoice); SetColumn(_search,2); filters.Children.Add(_search); center.Children.Add(filters);
         var list=new ScrollViewer { Content=_assets, HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled }; SetRow(list,1); center.Children.Add(list);
-        var pages=new StackPanel { Orientation=Orientation.Horizontal,Spacing=4 };
-        Add(pages,"上一页",()=>{ if(_page>0) { _page--; RefreshAssets(); } });
-        Add(pages,"下一页",()=>{ _page++; RefreshAssets(); }); pages.Children.Add(_pageInfo); SetRow(pages,2); center.Children.Add(pages); PlaceAssetPanel(AssetSection("资产列表",center),1,2);
+        var pages=new StackPanel { Orientation=Orientation.Vertical,Spacing=2 };
+        pages.Children.Add(new ScrollViewer { Content=_pagination,
+            HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden,
+            VerticalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled });
+        pages.Children.Add(_pageInfo); SetRow(pages,2); center.Children.Add(pages); PlaceAssetPanel(AssetSection("资产列表",center),1,2);
         var right=new StackPanel { Spacing=6,Margin=new Thickness(8) };
         right.Children.Add(_largePreview); right.Children.Add(_selection);
         var actions=new WrapPanel();
         if(!Picking) { Add(actions,"打开编辑",()=>_open(RequireAsset())); Add(actions,"重命名 / 移动",MoveAsset); Add(actions,"删除资产",DeleteAsset); }
         right.Children.Add(actions);
-        PlaceAssetPanel(AssetSection("资产详情",new ScrollViewer { Content=right }),1,4); SetRow(_status,2); SetColumnSpan(_status,5); Children.Add(_status);
+        PlaceAssetPanel(AssetSection("资产详情",new ScrollViewer { Content=right }),1,4);
+        var statusBar=new Border { Child=_status, Background=EditorTheme.PanelHeaderBg, BorderBrush=EditorTheme.Border,
+            BorderThickness=new Thickness(0,1,0,0), Padding=new Thickness(8,0) };
+        SetRow(statusBar,2); SetColumnSpan(statusBar,5); Children.Add(statusBar);
+        _status.PropertyChanged+=(_,e)=>{ if(e.Property==TextBlock.TextProperty) ToolTip.SetTip(_status,_status.Text); };
         _folders.SelectionChanged+=(_,_)=>{ if(!_buildingTree && _folders.SelectedItem is TreeViewItem { Tag:string folder }) Run(()=>SelectFolder(folder)); };
         if(!Picking) _folders.ContextMenu=FolderMenu(null);
         _motionChoice.SelectionChanged+=(_,_)=>Run(()=>{ _page=0; RefreshAssets(); });
@@ -65,13 +72,7 @@ internal sealed partial class XyaPanel : Grid
         Add(commands,"新建组合",()=>_createSymbol(SymbolDocumentKind.Composite,_folder),true);
         Add(commands,"导入 SVG",()=>_ = ImportAsync(),true);
     }
-    private static Control AssetSection(string title,Control content)
-    {
-        var panel=new Grid { RowDefinitions=new("26,*") };
-        panel.Children.Add(WorkspacePanelHeader.Create(title));
-        SetRow(content,1); panel.Children.Add(content);
-        return new Border { Child=panel,Background=EditorTheme.PanelBg,BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1) };
-    }
+    private static Control AssetSection(string title,Control content) => EditorContainerLayout.Section(title,content);
     private void PlaceAssetPanel(Control item,int row,int column) { SetRow(item,row); SetColumn(item,column); Children.Add(item); }
     private void Add(Panel panel,string name,Action action,bool command=false)
     {

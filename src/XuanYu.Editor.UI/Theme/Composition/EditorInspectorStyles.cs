@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorInspectorStyles
 {
-    public const double GroupGap = 2, HeaderHeight = 22;
+    public const double GroupGap = 2, HeaderHeight = EditorContainerStyles.HeaderHeight;
 
     public static StackPanel CreateBody() => new()
     { Spacing = GroupGap, HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -49,19 +49,15 @@ public static class EditorInspectorStyles
 
     internal static Button Heading(string title, ContentControl arrow)
     {
-        var caption = new TextBlock { Text = title, FontSize = 12,
-            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center,
+        var caption = new TextBlock { Text = title, FontSize = EditorControlStyles.FontSize,
+            Foreground = EditorTheme.TextMain, FontWeight = FontWeight.SemiBold,
+            VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis };
         var heading = new Grid { ColumnDefinitions = new("14,*"), ColumnSpacing = 4,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(caption, 1); heading.Children.Add(arrow); heading.Children.Add(caption);
-        return new Button
-        {
-            Height = HeaderHeight, MinHeight = 0, Padding = new Thickness(8, 0),
-            HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            VerticalAlignment = VerticalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
-            Background = EditorTheme.PanelHeaderBg, Foreground = EditorTheme.TextMain,
-            BorderThickness = new Thickness(0), CornerRadius = new CornerRadius(0), Content = heading
-        };
+        var button = new Button { Content = heading };
+        EditorContainerLayout.ConfigureFoldHeader(button);
+        return button;
     }
 }

@@ -16,6 +16,7 @@ public class RightWorkspacePanel : Border
         Background = EditorTheme.PanelBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1);
+        CornerRadius = EditorControlStyles.Radius;
         var heading = WorkspacePanelHeader.Create("属性检查器");
         var scroll = EditorInspectorStyles.Scroll(_body);
         var root = new DockPanel { LastChildFill = true };

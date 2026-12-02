@@ -23,9 +23,9 @@ internal sealed partial class RightTerrainInspector : Border
         Background = EditorTheme.PanelBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1);
-        CornerRadius = new CornerRadius(3);
+        CornerRadius = EditorControlStyles.Radius;
 
-        var root = new Grid { RowDefinitions = new("*,22") };
+        var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
         var footer = new Border
         {
             Background = EditorTheme.PanelHeaderBg,
@@ -35,7 +35,7 @@ internal sealed partial class RightTerrainInspector : Border
             Child = new TextBlock
             {
                 Text = "地形数据",
-                FontSize = 10,
+                FontSize = 11,
                 Foreground = EditorTheme.TextMuted,
                 VerticalAlignment = VerticalAlignment.Center
             }

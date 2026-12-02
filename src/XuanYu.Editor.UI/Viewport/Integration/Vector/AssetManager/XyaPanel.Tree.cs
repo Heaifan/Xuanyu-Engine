@@ -1,6 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media;
+using Avalonia.Layout;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
@@ -8,7 +8,8 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XyaPanel
 {
     private readonly Dictionary<string,TreeViewItem> _nodes=new();
-    private readonly TextBlock _pageInfo=new() { FontSize=11,VerticalAlignment=Avalonia.Layout.VerticalAlignment.Center };
+    private readonly TextBlock _pageInfo=new() { FontSize=11,VerticalAlignment=VerticalAlignment.Center };
+    private readonly StackPanel _pagination=new() { Orientation=Orientation.Horizontal,Spacing=4 };
     private bool _buildingTree;
 
     public void Reload()
@@ -23,11 +24,13 @@ internal sealed partial class XyaPanel
         try
         {
             _folders.Items.Clear(); _nodes.Clear();
-            foreach(string root in Picking?new[]{VectorAssetLibrary.Composites}:new[]{VectorAssetLibrary.Elements,VectorAssetLibrary.Composites})
-                _folders.Items.Add(BuildFolder(root,folders,expanded));
+            var roots=Picking?new[]{VectorAssetLibrary.Composites}:new[]{VectorAssetLibrary.Elements,VectorAssetLibrary.Composites};
+            for(int i=0;i<roots.Length;i++)
+                _folders.Items.Add(BuildFolder(roots[i],folders,expanded,0,[],i==roots.Length-1));
             if(Picking)
             {
-                var builtin=new TreeViewItem { Header="内置图标",Tag=BuiltinFolder };
+                var builtin=new TreeViewItem { Header=EditorNativeTreeLayout.Caption("内置图标",true),Tag=BuiltinFolder };
+                EditorNativeTreeLayout.Apply(builtin,0,[],true);
                 _nodes.Add(BuiltinFolder,builtin); _folders.Items.Add(builtin);
             }
             for(string? parent=Path.GetDirectoryName(_folder); !string.IsNullOrEmpty(parent); parent=Path.GetDirectoryName(parent))
@@ -38,15 +41,17 @@ internal sealed partial class XyaPanel
         RefreshAssets();
     }
 
-    private TreeViewItem BuildFolder(string folder,string[] folders,HashSet<string> expanded)
+    private TreeViewItem BuildFolder(string folder,string[] folders,HashSet<string> expanded,int depth,bool[] continuations,bool last)
     {
         bool root=VectorAssetLibrary.IsTypedRoot(folder);
-        var item=new TreeViewItem { Header=new TextBlock { Text=root?VectorAssetLibrary.FolderLabel(folder):Path.GetFileName(folder),
-            FontSize=12,FontWeight=root?FontWeight.SemiBold:FontWeight.Normal },Tag=folder,
+        var item=new TreeViewItem { Header=EditorNativeTreeLayout.Caption(root?VectorAssetLibrary.FolderLabel(folder):Path.GetFileName(folder),root),Tag=folder,
             IsExpanded=expanded.Contains(folder),ContextMenu=Picking?null:FolderMenu(folder) };
         _nodes.Add(folder,item);
-        foreach(string child in folders.Where(f=>Path.GetDirectoryName(f)==folder).OrderBy(f=>f,StringComparer.OrdinalIgnoreCase))
-            item.Items.Add(BuildFolder(child,folders,expanded));
+        var children=folders.Where(f=>Path.GetDirectoryName(f)==folder).OrderBy(f=>f,StringComparer.OrdinalIgnoreCase).ToArray();
+        bool[] next=depth==0?[]:[..continuations,!last];
+        for(int i=0;i<children.Length;i++)
+            item.Items.Add(BuildFolder(children[i],folders,expanded,depth+1,next,i==children.Length-1));
+        EditorNativeTreeLayout.Apply(item,depth,continuations,last);
         return item;
     }
 
@@ -70,7 +75,8 @@ internal sealed partial class XyaPanel
             _tiles[path]=button; _assets.Children.Add(button);
         }
         if(entries.Count==0) _assets.Children.Add(new TextBlock { Text="此目录及子目录暂无匹配资产",Margin=new Thickness(12),Foreground=EditorTheme.TextSub });
-        _pageInfo.Text=$"{_page+1} / {pages}";
+        EditorNavigationLayout.FillPagination(_pagination,_page,pages,next=>Run(()=>{ if(next!=_page) { _page=next; RefreshAssets(); } }));
+        _pageInfo.Text=$"共 {entries.Count} 项 · {_page+1} / {pages} 页";
         _status.Text=$"{(_folder==BuiltinFolder?"内置图标":VectorAssetLibrary.FolderLabel(_folder))} · {entries.Count} 项";
     }
 
