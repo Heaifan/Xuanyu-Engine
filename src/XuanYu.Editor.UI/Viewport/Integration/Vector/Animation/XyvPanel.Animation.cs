@@ -30,9 +30,10 @@ internal sealed partial class XyvPanel
     }
     private Control BuildRigInspector()
     {
-        var body = new StackPanel { Children = { BuildChannelAuthoring(), _animationChannelInfo, BuildKeyInspector() } };
-        return Section("属性检查器", new ScrollViewer { Content = body,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled });
+        var body = EditorInspectorStyles.CreateBody();
+        body.Children.Add(_animationInspectorHeader);
+        body.Children.Add(BuildChannelAuthoring()); body.Children.Add(_animationChannelInfo); body.Children.Add(BuildKeyInspector());
+        return Section("属性检查器", EditorInspectorStyles.Scroll(body));
     }
     private Control BuildTimeline()
     {

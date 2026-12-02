@@ -12,13 +12,14 @@ internal sealed partial class XyvPanel
     private int _workspaceMode;
     private readonly ComboBox _toolMode = new()
     {
-        Width = 120, Height = 28, FontSize = 12,
+        MinWidth = 144, Height = EditorControlStyles.Height,
         ItemsSource = new[] { "XYV 矢量动画", "XYA 资产管理", "XYS 实体编辑" }, SelectedIndex = 0
     };
     internal Func<Guid,bool>? AssetInUse { get; set; }
     private Control BuildAssetWorkspaceToolbar()
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+            VerticalAlignment = VerticalAlignment.Center };
         ToolTip.SetTip(_toolMode, "切换工具工作区");
         row.Children.Add(_toolMode);
         _vectorToolbar = BuildModeToolbar(); row.Children.Add(_vectorToolbar);

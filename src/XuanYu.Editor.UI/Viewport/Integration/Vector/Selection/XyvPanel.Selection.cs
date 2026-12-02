@@ -11,7 +11,7 @@ internal sealed partial class XyvPanel
     private void LayerSelectionChanged(int index)
     {
         _canvas.SetObjectSelection(index, _layers.SelectedIndices);
-        RefreshPaint(index); ExpandInspector(index);
+        RefreshPaint(index); ExpandInspector(index); RefreshInspectorHeader(index);
         if (_bindingLayers || _syncSelection) return;
         NavigateSource(index);
         if (_animationMode && _playback is not null) SyncChannelsFromLayers();

@@ -1,0 +1,71 @@
+# XYE / XYUI A–D 使用规范
+
+适用：玄域引擎所有工作区及 XYV、XYA、XYS、后续 XYLab。AB 已人工验收；CD 设计已确认，实装以实际验收为准。
+
+## 共享入口
+
+- EditorTheme：主题颜色。浅色、深色共用结构，不因主题切换改变内容颜色。
+- EditorControlStyles：原生 Button、TextBox 的基础样式。
+- EditorToolStyles.Configure / Paint：紧凑工具按钮及状态。旧 TopToolRow 调用转发至此。
+- EditorSelectionStyles：原生选择控件；ApplyCombo 用于清除必要的局部覆盖。
+- EditorDisplayStyles：LabelClass、ValueClass、HintClass 与进度条样式。
+- EditorInspectorStyles：属性检查器组合结构；RightPropertyGroup、RightObjectHeader、WorkspacePanelHeader 复用现有实现。
+
+## A 按钮 / B 输入
+
+普通按钮及单行输入高 28 DIP，圆角 4、边框 1、字号 13、标准图标 16、横向图文间距 6、水平内边距 8 DIP。
+TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字号 8.5、图文间距 2，上下留白各 5 DIP。TOP 第二行 40 DIP。
+工具按钮调用 EditorToolStyles.Configure(button, 完整名称, 图标路径, 短名称)，切换状态使用 Paint。不得自行复制图文布局。普通操作按钮和仅图标操作不强制改成紧凑图文按钮。
+数值使用现有数值编辑机制；首次进入编辑焦点全选，再次点击正常定位光标；拖动调节支持 Shift 精调、Ctrl 快调，一次连续拖动一次撤销。复合输入复用基础输入。
+
+## C 选择
+
+| ID | 规范 | 复用方向 |
+| --- | --- | --- |
+| C01 | 复选框 13×13 | CheckBox |
+| C02 | 单选框 13×13 | RadioButton |
+| C03 | 开关 32×16 | ToggleSwitch |
+| C04 | 下拉 28 高；候选行最小 24 | ComboBox |
+| C05 | 多选 | Popup + CheckBox |
+| C06 | 分段选择 | 原生按钮组合 |
+| C07 | 滑块轨道 4、手柄 12 | Slider |
+| C08 | 范围滑块 | 双手柄共享轨道 |
+| C09 | 颜色选择 | 复用已有颜色面板 |
+| C10 | 渐变选择 | 色标 + 颜色选择 |
+| C11 | 资产选择 | XYA |
+| C12 | 实体选择 | 现有实体数据及组织树 |
+| C13 | 文件选择 | StorageProvider + 路径输入 |
+| C14 | 目录选择 | StorageProvider + 路径输入 |
+
+下拉与折叠使用细线 Chevron，实际展开朝下，折叠朝右。不可展开的对象行不显示展开箭头。下拉宽度按内容、边距及箭头占位确定，禁止为所有下拉框写死统一宽度。工具工作区选择框 MinWidth=144 DIP，不设固定 Width。
+
+## D 信息显示
+
+| ID | 规范 | 复用方向 |
+| --- | --- | --- |
+| D01 | 标签正文 13、辅助 11 DIP | TextBlock |
+| D02 | 数值右对齐 | TextBlock + 格式 |
+| D03 | 标准图标 16、紧凑图标 12 | SVG / PathIcon |
+| D04 | 图像 | Image |
+| D05 | 缩略图 | 现有预览能力 |
+| D06 | 标签高 22、圆角 3 | Border + TextBlock |
+| D07 | 独立色块 28×28 | Border + Brush |
+| D08 | 状态圆点 8 | 圆点 + TextBlock |
+| D09 | 横向进度条最小 8 | ProgressBar |
+| D10 | 加载 | 不确定进度 / 20×20 环形设计 |
+| D11 | 动画显示 | XYV 动画运行时 |
+
+上述为设计合同；尚未使用或尚未完整实现的类型不视为已有运行时能力，不为凑齐目录提前造控件。
+主题颜色仅作用于界面，不修改 SVG、实体符号、渐变、地形分色及动画内容。
+
+## 属性检查器
+
+标题 26 DIP，对象头 40 DIP，图标容器 28×28 DIP，分组标题 22 DIP，组间距 2 DIP，标准输入高 28 DIP。空选择统一使用已有共享样式。属性内容按业务决定，资产详情不必伪装成实体检查器。
+
+## 新增 UI 门禁
+
+1. 新控件先查原生 Avalonia 及上述共享入口，不另建 XYButton 等替代类。
+2. 不为普通工作区局部调整全局尺寸；有真实新需求时先评审规范再修改共享入口。
+3. 保留命令、状态、数据绑定、撤销重做；禁止视觉重构夹带业务重写。
+4. Release 0W0E、现有单测、git diff --check；视觉和交互由用户人工验收。
+5. 设计变更先更新本规范；未验收的实现不得标记为已完成。

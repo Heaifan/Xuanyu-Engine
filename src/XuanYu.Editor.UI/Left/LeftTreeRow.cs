@@ -19,12 +19,7 @@ internal sealed partial class LeftTreeRow : Button
         bool[] continuations, bool isLast, Control? thumbnail = null)
     {
         _node = node;
-        Height = 28;
-        Padding = new Thickness(0);
-        BorderThickness = new Thickness(2, 0, 0, 0);
-        Background = Brushes.Transparent;
-        BorderBrush = Brushes.Transparent;
-        HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        EditorContainerStyles.ApplyTreeRow(this);
         _normalWeight = node.Item is null
             ? depth == 0 ? FontWeight.Bold : FontWeight.SemiBold
             : FontWeight.Normal;
@@ -32,7 +27,7 @@ internal sealed partial class LeftTreeRow : Button
         {
             Text = node.Title,
             FontFamily = TreeFont,
-            FontSize = 12,
+            FontSize = EditorControlStyles.FontSize,
             FontWeight = _normalWeight,
             Foreground = EditorTheme.TextMain,
             TextTrimming = TextTrimming.CharacterEllipsis,
@@ -51,6 +46,7 @@ internal sealed partial class LeftTreeRow : Button
         _icon = LeftSvgIcon.Create(node.Icon);
         _normalIconStroke = _icon.Stroke!;
         Control visual = thumbnail ?? _icon;
+        visual.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(visual, 2);
         columns.Children.Add(visual);
         Grid.SetColumn(_title, 3);
@@ -77,8 +73,7 @@ internal sealed partial class LeftTreeRow : Button
 
     public void Refresh(bool selected)
     {
-        Background = selected ? EditorTheme.AccentSoft : Brushes.Transparent;
-        BorderBrush = selected ? EditorTheme.Accent : Brushes.Transparent;
+        EditorContainerStyles.PaintTreeRow(this, selected);
         _title.Foreground = selected ? EditorTheme.Accent : EditorTheme.TextMain;
         _title.FontWeight = selected ? FontWeight.SemiBold : _normalWeight;
         _title.Opacity = _node.Item?.Visible == false ? 0.55 : 1;

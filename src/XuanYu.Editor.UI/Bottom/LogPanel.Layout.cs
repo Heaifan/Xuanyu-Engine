@@ -12,9 +12,10 @@ public sealed partial class LogPanel
 
     private Control BuildLayout()
     {
-        var root = new Grid { RowDefinitions = new("26,*") };
+        var root = new Grid { RowDefinitions = new("Auto,*") };
         var header = new Grid
         {
+            Height = EditorContainerStyles.HeaderHeight,
             Background = EditorTheme.PanelHeaderBg,
             ColumnDefinitions = new("Auto,*,Auto")
         };
@@ -27,7 +28,8 @@ public sealed partial class LogPanel
         {
             var button = new Button
             {
-                Content = name, Padding = new Thickness(12, 4),
+                Content = name, Padding = new Thickness(12, 0),
+                Height = EditorContainerStyles.HeaderHeight - 2, MinHeight = 0,
                 FontSize = 11, Background = Brushes.Transparent,
                 BorderThickness = new Thickness(0)
             };
@@ -51,7 +53,7 @@ public sealed partial class LogPanel
         _search.TextChanged += (_, _) => RebuildRows();
         _level.SelectionChanged += (_, _) => RebuildRows();
         var copy = new Button { Content = "复制", FontSize = 11,
-            Padding = new Thickness(7, 2) };
+            Padding = new Thickness(7, 0) };
         copy.Click += async (_, _) =>
         {
             var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;

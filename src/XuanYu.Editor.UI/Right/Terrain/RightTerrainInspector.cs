@@ -10,7 +10,7 @@ internal sealed partial class RightTerrainInspector : Border
     private readonly Workbench _wb;
     private readonly StackPanel _rows = new()
     {
-        Spacing = 2, Margin = new Thickness(9, 5)
+        Spacing = EditorInspectorStyles.GroupGap, Margin = new Thickness(9, 5)
     };
     private bool _showMapInfo = true;
     private bool _showHeightField = true;
@@ -40,7 +40,7 @@ internal sealed partial class RightTerrainInspector : Border
                 VerticalAlignment = VerticalAlignment.Center
             }
         };
-        var scroll = new ScrollViewer { Content = _rows };
+        var scroll = EditorInspectorStyles.Scroll(_rows);
         Grid.SetRow(footer, 1);
         root.Children.Add(scroll);
         root.Children.Add(footer);

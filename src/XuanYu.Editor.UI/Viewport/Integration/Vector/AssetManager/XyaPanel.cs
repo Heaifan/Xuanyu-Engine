@@ -20,7 +20,7 @@ internal sealed partial class XyaPanel : Grid
     private readonly WrapPanel _assets = new();
     private readonly Dictionary<string,Button> _tiles = [];
     private readonly TextBox _search = new() { PlaceholderText="搜索当前库资产…" };
-    private readonly ComboBox _motionChoice = new() { ItemsSource=new[]{"静态图形","动画资产","全部类型"},SelectedIndex=0,FontSize=11,
+    private readonly ComboBox _motionChoice = new() { ItemsSource=new[]{"静态图形","动画资产","全部类型"},SelectedIndex=0,
         HorizontalAlignment=HorizontalAlignment.Stretch };
     private readonly TextBlock _status = new() { FontSize=12,TextWrapping=TextWrapping.Wrap };
     private readonly ContentControl _largePreview=new();
@@ -68,7 +68,7 @@ internal sealed partial class XyaPanel : Grid
     private static Control AssetSection(string title,Control content)
     {
         var panel=new Grid { RowDefinitions=new("26,*") };
-        panel.Children.Add(new TextBlock { Text=title,FontSize=12,Padding=new Thickness(6,4),Background=EditorTheme.PanelHeaderBg,Foreground=EditorTheme.TextMain });
+        panel.Children.Add(WorkspacePanelHeader.Create(title));
         SetRow(content,1); panel.Children.Add(content);
         return new Border { Child=panel,Background=EditorTheme.PanelBg,BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1) };
     }

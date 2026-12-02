@@ -61,8 +61,9 @@ public sealed partial class EditorWindow
             if (folded)
             {
                 expandedHeight = Math.Max(100d, panel.ActualHeight);
-                panel.MinHeight = 28d;
-                panel.Height = new GridLength(28d);
+                double height = EditorContainerStyles.HeaderHeight + bottom.BorderThickness.Top + bottom.BorderThickness.Bottom;
+                panel.MinHeight = height;
+                panel.Height = new GridLength(height);
                 space.Height = new GridLength(0d);
                 splitter.IsVisible = false;
             }
@@ -70,7 +71,7 @@ public sealed partial class EditorWindow
             {
                 panel.MinHeight = 100d;
                 panel.Height = new GridLength(expandedHeight);
-                space.Height = new GridLength(6d);
+                space.Height = new GridLength(EditorContainerStyles.SplitterSize);
                 splitter.IsVisible = true;
             }
         };

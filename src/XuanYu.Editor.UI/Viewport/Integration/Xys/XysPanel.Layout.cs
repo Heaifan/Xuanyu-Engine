@@ -16,13 +16,12 @@ internal sealed partial class XysPanel
         string[] labels = ["类型", "组件", "模板", "组合", "预览"];
         for (int i = 0; i < labels.Length; i++)
         { int index = i; _modes[i] = Command(labels[i], () => SelectMode(index)); bar.Children.Add(_modes[i]); }
-        bar.Children.Add(new Border { Width = 1, Height = 20, Background = EditorTheme.Border,
-            Margin = new Thickness(3, 0), VerticalAlignment = VerticalAlignment.Center });
+        bar.Children.Add(EditorContainerLayout.Divider());
         bar.Children.Add(BuildSourceToolbar()); return bar;
     }
     private Control BuildLayout()
     {
-        var root = new Grid { RowDefinitions = new("*,26") };
+        var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
         var columns = new Grid { ColumnDefinitions = new("190,6,*,6,350") };
         columns.ColumnDefinitions[0].MinWidth = 150; columns.ColumnDefinitions[2].MinWidth = 250;
         columns.ColumnDefinitions[4].MinWidth = 250;
@@ -81,9 +80,5 @@ internal sealed partial class XysPanel
     { Grid.SetRow(child, row); Grid.SetColumn(child, column); grid.Children.Add(child); }
     private static GridSplitter Split(GridResizeDirection direction) => new() { ResizeDirection = direction,
         ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true, Background = EditorTheme.Border };
-    private static Control Section(string title, Control content)
-    {
-        var grid = new Grid { RowDefinitions = new("26,*") }; Place(grid, WorkspacePanelHeader.Create(title), 0); Place(grid, content, 1);
-        return new Border { Child = grid, Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1) };
-    }
+    private static Control Section(string title, Control content) => EditorContainerLayout.Section(title, content);
 }

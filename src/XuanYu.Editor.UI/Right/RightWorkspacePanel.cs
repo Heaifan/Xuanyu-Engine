@@ -6,10 +6,7 @@ namespace XuanYu.Editor.UI.Right;
 
 public class RightWorkspacePanel : Border
 {
-    private readonly StackPanel _body = new()
-    {
-        Spacing = 2, HorizontalAlignment = HorizontalAlignment.Stretch
-    };
+    private readonly StackPanel _body = EditorInspectorStyles.CreateBody();
     private readonly Dictionary<string, bool> _expanded = [];
     private readonly Func<string, int, Control>? _iconFactory;
 
@@ -20,12 +17,7 @@ public class RightWorkspacePanel : Border
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1);
         var heading = WorkspacePanelHeader.Create("属性检查器");
-        var scroll = new ScrollViewer
-        {
-            Content = _body, HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
-        };
+        var scroll = EditorInspectorStyles.Scroll(_body);
         var root = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(heading, Dock.Top);
         root.Children.Add(heading);
@@ -41,13 +33,7 @@ public class RightWorkspacePanel : Border
         _body.Children.Clear();
         if (snapshot is null)
         {
-            _body.Children.Add(new TextBlock
-            {
-                Text = "未选中对象", FontSize = 12,
-                Foreground = EditorTheme.TextMuted,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(8, 28)
-            });
+            _body.Children.Add(EditorInspectorStyles.Empty());
             return;
         }
         _body.Children.Add(new RightObjectHeader(snapshot, _iconFactory));

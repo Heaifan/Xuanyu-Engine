@@ -24,13 +24,13 @@ internal sealed partial class LeftWorkspacePanel : Border
         Background = EditorTheme.PanelBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1);
-        CornerRadius = new CornerRadius(3);
+        CornerRadius = EditorControlStyles.Radius;
         _scroll.Padding = new Thickness(4, 0, 6, 0);
         _scroll.Background = Brushes.Transparent;
         _scroll.ContextMenu = _sceneMenu;
         _scroll.Content = _tree;
         _infoPanel.Children.Add(_infoDetail);
-        var root = new Grid { RowDefinitions = new("26,*") };
+        var root = new Grid { RowDefinitions = new("Auto,*") };
         var header = WorkspacePanelHeader.Create(_headerLabel);
         Grid.SetRow(_scroll, 1);
         root.Children.Add(header);

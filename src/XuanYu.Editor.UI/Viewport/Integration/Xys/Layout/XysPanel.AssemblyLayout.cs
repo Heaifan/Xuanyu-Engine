@@ -17,7 +17,7 @@ internal sealed partial class XysPanel
         Place(_centerLayout, Scroll(_rows), 1);
         _centerSplit = Split(GridResizeDirection.Columns); _centerSplit.IsVisible = false;
         Place(_centerLayout, _centerSplit, 1, 1);
-        _detailSection = Section("属性检查器", Scroll(_inspector));
+        _detailSection = Section("属性检查器", EditorInspectorStyles.Scroll(_inspector));
         _rightLayout = new Grid { RowDefinitions = new("2*,6,3*") };
         _rightSplit = Split(GridResizeDirection.Rows);
         Place(_rightLayout, _detailSection, 0); Place(_rightLayout, _rightSplit, 1);

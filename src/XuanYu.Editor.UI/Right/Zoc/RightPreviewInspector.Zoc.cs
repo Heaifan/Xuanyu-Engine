@@ -50,7 +50,7 @@ public sealed partial class RightPreviewInspector
             Margin = new Thickness(8, 3) };
         group.AddControl(_zocStats);
         RefreshZocStats();
-        return new StackPanel { Children = { editor, group } };
+        return new StackPanel { Spacing = EditorInspectorStyles.GroupGap, Children = { editor, group } };
 
         void AddCheck(string name, bool value, Action<bool> action)
         {

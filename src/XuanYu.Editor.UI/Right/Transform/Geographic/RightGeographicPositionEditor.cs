@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Core.Geodesy;
 
@@ -25,8 +26,7 @@ internal sealed class RightGeographicPositionEditor : StackPanel
         AddField("经度 (°)", _longitude);
         AddField("高度模式", _mode);
         AddField("高度 (m)", _height);
-        var applyButton = new Button { Content = "应用地理位置", FontSize = 11, Height = 24, MinHeight = 0,
-            Padding = new Thickness(6, 0), Background = EditorTheme.PanelHeaderBg, Foreground = EditorTheme.TextMain };
+        var applyButton = new Button { Content = "应用地理位置" };
         applyButton.Click += (_, _) => Apply();
         Children.Add(applyButton);
         Children.Add(_status);
@@ -37,14 +37,13 @@ internal sealed class RightGeographicPositionEditor : StackPanel
 
     private void AddField(string label, Control input)
     {
-        var row = new Grid { ColumnDefinitions = new("74,*"), Height = 25 };
+        var row = new Grid { ColumnDefinitions = new("74,*"), MinHeight = EditorControlStyles.Height };
         row.Children.Add(new TextBlock { Text = label, FontSize = 11, Foreground = EditorTheme.TextSub,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
-        if (input is TextBox text)
-        { text.FontSize = 11; text.MinHeight = 0; text.Height = 22; text.Padding = new Thickness(5, 0);
-            text.Background = EditorTheme.PanelHeaderBg; text.BorderBrush = EditorTheme.Border;
-            text.BorderThickness = new Thickness(1); text.TextAlignment = TextAlignment.Right; }
-        else if (input is ComboBox mode) { mode.FontSize = 11; mode.MinHeight = 0; mode.Height = 23; mode.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch; mode.Padding = new Thickness(5, 0); }
+            VerticalAlignment = VerticalAlignment.Center });
+        input.MinWidth = 0;
+        input.HorizontalAlignment = HorizontalAlignment.Stretch;
+        if (input is TextBox text) text.TextAlignment = TextAlignment.Right;
+        else if (input is ComboBox mode) EditorSelectionStyles.ApplyCombo(mode);
         Grid.SetColumn(input, 1); row.Children.Add(input); Children.Add(row);
     }
 

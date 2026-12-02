@@ -1,33 +1,11 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class TopToolRow
 {
-    internal static void ConfigureCompactTool(Button button, string label, string? path = null)
-    {
-        StyleButton(button);
-        button.Classes.Add("top-command");
-        button.Width = button.MinWidth = 36;
-        button.Height = 34;
-        button.Padding = new Thickness(0);
-        var icon = new Path { Data = StreamGeometry.Parse(path ?? IconPath(label)),
-            Width = 12, Height = 12, Stretch = Stretch.Uniform,
-            Stroke = button.Foreground, StrokeThickness = 1, Fill = Brushes.Transparent,
-            HorizontalAlignment = HorizontalAlignment.Center, ClipToBounds = true };
-        var text = new TextBlock { Text = CompactLabel(label), FontSize = 8.5,
-            Height = 10, LineHeight = 10, TextAlignment = TextAlignment.Center,
-            Foreground = button.Foreground, HorizontalAlignment = HorizontalAlignment.Center };
-        button.Content = new StackPanel { Orientation = Orientation.Vertical, Spacing = 2,
-            Height = 24, VerticalAlignment = VerticalAlignment.Center,
-            HorizontalAlignment = HorizontalAlignment.Center, Children = { icon, text } };
-        ToolTip.SetTip(button, label);
-        Avalonia.Automation.AutomationProperties.SetName(button, label);
-    }
+    internal static void ConfigureCompactTool(Button button, string label, string? path = null) =>
+        EditorToolStyles.Configure(button, label, path ?? IconPath(label), CompactLabel(label));
 
     private static string CompactLabel(string label) => label switch
     {

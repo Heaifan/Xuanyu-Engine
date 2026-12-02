@@ -19,21 +19,20 @@ internal sealed partial class XysPanel
                 ResourceName(node).Contains(search, StringComparison.OrdinalIgnoreCase) ||
                 XysResourceEdits.Id(node).Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
             bool expanded = search.Length > 0 || !_collapsedResources.Contains(key);
-            var header = Command($"{(expanded ? "▾" : "▸")}  {label}  ({matches.Length})", () =>
+            var header = EditorInspectorStyles.Heading($"{label}  ({matches.Length})", expanded);
+            header.Click += (_, _) =>
             {
                 if (!_collapsedResources.Add(key)) _collapsedResources.Remove(key);
                 RefreshResources();
-            });
-            header.Height = 24; header.HorizontalAlignment = HorizontalAlignment.Stretch;
-            header.HorizontalContentAlignment = HorizontalAlignment.Left;
-            header.Background = EditorTheme.PanelHeaderBg; _resources.Children.Add(header);
+            };
+            _resources.Children.Add(header);
             if (!expanded) continue;
             foreach (var node in matches)
             {
                 string id = XysResourceEdits.Id(node), name = ResourceName(node);
                 int destination = key == "templates" ? (_mode == 4 ? 4 : node["members"] is JsonArray { Count: > 0 } ? 3 : mode) : mode;
                 var row = Command(name, () => SelectResource(key, id, destination), id);
-                row.Height = 24; row.HorizontalAlignment = HorizontalAlignment.Stretch;
+                row.Height = 24; row.MinHeight = 0; row.HorizontalAlignment = HorizontalAlignment.Stretch;
                 row.HorizontalContentAlignment = HorizontalAlignment.Left;
                 row.Margin = new Thickness(5, 0, 0, 0); TopToolRow.Paint(row, _section == key && _resource == id);
                 row.ContextMenu = ResourceMenu(key, id);

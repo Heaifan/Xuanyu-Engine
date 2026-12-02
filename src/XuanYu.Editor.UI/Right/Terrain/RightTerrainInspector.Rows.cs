@@ -1,4 +1,3 @@
-
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -10,37 +9,8 @@ internal sealed partial class RightTerrainInspector
 {
     private void AddGroup(string title, bool expanded, Action toggle)
     {
-        var bar = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 6,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-        };
-        bar.Children.Add(expanded
-            ? TerrainUiGlyphs.ChevronDown()
-            : TerrainUiGlyphs.ChevronRight());
-        bar.Children.Add(new TextBlock
-        {
-            Text = title,
-            FontSize = 12,
-            FontWeight = FontWeight.SemiBold,
-            Foreground = EditorTheme.TextMain,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-        });
-        var row = new Border
-        {
-            Background = EditorTheme.PanelHeaderBg,
-            Height = 28,
-            Margin = new Thickness(0, 7, 0, 4),
-            Padding = new Thickness(7, 0),
-            Child = bar
-        };
-        row.PointerPressed += (_, e) =>
-        {
-            toggle();
-            Refresh();
-            e.Handled = true;
-        };
+        var row = EditorInspectorStyles.Heading(title, expanded);
+        row.Click += (_, _) => { toggle(); Refresh(); };
         _rows.Children.Add(row);
     }
 

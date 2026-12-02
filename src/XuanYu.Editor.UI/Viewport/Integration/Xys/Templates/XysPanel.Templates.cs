@@ -25,7 +25,7 @@ internal sealed partial class XysPanel
         }
         if (_mode == 2 && !definition.Components.Any(c => c.Component.Schema.Id == _field) ||
             _mode == 3 && !definition.Members.Any(m => m.Id == _field)) _field = "";
-        _rows.Children.Add(AssemblyNode("", "▾ " + definition.Name, "根实体"));
+        _rows.Children.Add(AssemblyNode("", definition.Name, "根实体"));
         _rows.Children.Add(Hint($"展开实体 {definition.EntityCount} · 直接成员 {definition.Members.Count}"));
         if (_mode == 2) ShowComponentNodes(definition); else ShowMemberNodes(definition);
     }

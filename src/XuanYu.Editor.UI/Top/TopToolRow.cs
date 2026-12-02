@@ -69,7 +69,7 @@ internal sealed partial class TopToolRow : Border
         Paint(button, false);
     }
     private static void AddUnavailable(StackPanel panel, params string[] labels) { foreach (string label in labels) Add(panel, label).IsVisible = false; }
-    private static void Divide(StackPanel panel) => panel.Children.Add(new Border { Width = 1, Height = 28, Background = EditorTheme.Border, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0) });
+    private static void Divide(StackPanel panel) => panel.Children.Add(EditorContainerLayout.Divider());
 
     internal static void Paint(Button button, bool active)
     {

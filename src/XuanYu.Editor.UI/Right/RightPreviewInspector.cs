@@ -76,11 +76,11 @@ public sealed partial class RightPreviewInspector : RightWorkspacePanel
                     : "当前没有可用的 G07 共享视口。");
             var group = new RightPropertyGroup("地理位置 · WGS84", (key, size) => LeftSvgIcon.Create(key, size));
             group.AddControl(_geoEditor);
-            editor = new StackPanel { Children = { group, orientation,
+            editor = new StackPanel { Spacing = EditorInspectorStyles.GroupGap, Children = { group, orientation,
                 new TextBlock { Text = "视口快捷键：G 平移 · R 旋转 · S 缩放 · B 贴地 · F 聚焦",
                     FontSize = 11, TextWrapping = Avalonia.Media.TextWrapping.Wrap } } };
         }
-        if (item.Mesh is null) editor = new StackPanel { Children = { CreateSpaceGroup(item), editor } };
+        if (item.Mesh is null) editor = new StackPanel { Spacing = EditorInspectorStyles.GroupGap, Children = { CreateSpaceGroup(item), editor } };
         _representationEditor = PreviewScene.SupportsRepresentation(item)
             ? new RightRepresentationEditor(_scene, item.Id) : null;
         editor = AppendZocGroup(editor);

@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using System.Text.Json.Nodes;
+using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.UI.Right;
 using XuanYu.Editor.Xys;
 
 namespace XuanYu.Editor.UI;
@@ -14,7 +16,11 @@ internal sealed partial class XysPanel
     {
         UpdateAssemblyLayout();
         _inspector.Children.Clear(); var resource = Selected(root);
-        if (resource is null) { _inspector.Children.Add(Hint("未选中资源")); return; }
+        if (resource is null) { _inspector.Children.Add(EditorInspectorStyles.Empty("未选中资源")); return; }
+        string type = _section switch { "types" => "数据类型", "components" => "数据组件",
+            "relationTypes" => "关系类型", _ => "实体模板" };
+        _inspector.Children.Add(new RightObjectHeader(new RightInspectorSnapshot(ResourceName(resource),
+            type, _resource, "Types/data", []), (key, size) => LeftSvgIcon.Create(key, size)));
         if (_section == "templates") { RefreshTemplateInspector(root, resource); return; }
         var resourceFields = InspectorSection("资源定义");
         resourceFields.Children.Add(Property("名称", Hint(ResourceName(resource))));
@@ -37,18 +43,13 @@ internal sealed partial class XysPanel
     }
     private StackPanel InspectorSection(string title)
     {
-        var fields = new StackPanel { IsVisible = !_collapsedInspector.Contains(title) };
-        var header = new Button(); TopToolRow.StyleButton(header); ToolTip.SetTip(header, title);
-        header.Height = 24; header.HorizontalAlignment = HorizontalAlignment.Stretch;
-        header.HorizontalContentAlignment = HorizontalAlignment.Left; header.Background = EditorTheme.PanelHeaderBg;
-        header.Content = (fields.IsVisible ? "▾  " : "▸  ") + title;
-        header.Click += (_, _) =>
+        var group = new RightPropertyGroup(title);
+        group.SetExpanded(!_collapsedInspector.Contains(title));
+        group.ExpandedChanged += expanded =>
         {
-            if (!_collapsedInspector.Add(title)) _collapsedInspector.Remove(title);
-            fields.IsVisible = !_collapsedInspector.Contains(title);
-            header.Content = (fields.IsVisible ? "▾  " : "▸  ") + title;
+            if (expanded) _collapsedInspector.Remove(title); else _collapsedInspector.Add(title);
         };
-        _inspector.Children.Add(header); _inspector.Children.Add(fields); return fields;
+        _inspector.Children.Add(group); return group.Rows;
     }
     private Control DefaultControl(JsonObject root, JsonObject entry)
     {

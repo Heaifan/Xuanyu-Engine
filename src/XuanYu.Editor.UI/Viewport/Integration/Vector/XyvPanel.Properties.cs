@@ -9,6 +9,9 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
+    private readonly ContentControl _vectorInspectorHeader = new() { Content = EditorInspectorStyles.Empty("未选中图层") };
+    private readonly ContentControl _animationInspectorHeader = new() { Content = EditorInspectorStyles.Empty("未选中图层") };
+
     private Control BuildLibrary()
     {
         var side = new StackPanel { Spacing = 0 };
@@ -18,8 +21,8 @@ internal sealed partial class XyvPanel
 
     private Control BuildInspector()
     {
-        var side = new StackPanel();
-        side.Children.Add(Hint("先选择图层，再应用属性"));
+        var side = EditorInspectorStyles.CreateBody();
+        side.Children.Add(_vectorInspectorHeader);
         var paint = Group("外观"); _paintGroup=paint; var form = RightRepresentationEditor.FormBody();
         form.Children.Add(RightRepresentationEditor.Field("填充", _fill));
         form.Children.Add(RightRepresentationEditor.Field("描边", _stroke));
@@ -40,7 +43,23 @@ internal sealed partial class XyvPanel
         paint.SetExpanded(false); transform.SetExpanded(false);
         side.Children.Add(paint); side.Children.Add(transform);
         side.Children.Add(BuildEditInspector());
-        return Section("属性检查器", new ScrollViewer { Content = side });
+        return Section("属性检查器", EditorInspectorStyles.Scroll(side));
+    }
+
+    private void RefreshInspectorHeader(int index)
+    {
+        if (index < 0)
+        {
+            _vectorInspectorHeader.Content = EditorInspectorStyles.Empty("未选中图层");
+            _animationInspectorHeader.Content = EditorInspectorStyles.Empty("未选中图层");
+            return;
+        }
+        var layer = _document.Tree[index];
+        int count = _layers.SelectedIndices.Count;
+        string context = count > 1 ? $"{layer.Kind} · 已选 {count} 层" : layer.Kind;
+        var snapshot = new RightInspectorSnapshot(layer.Label, "矢量图层", context, "Types/image", []);
+        _vectorInspectorHeader.Content = new RightObjectHeader(snapshot, (key, size) => LeftSvgIcon.Create(key, size));
+        _animationInspectorHeader.Content = new RightObjectHeader(snapshot, (key, size) => LeftSvgIcon.Create(key, size));
     }
 
     private static RightPropertyGroup Group(string title) => new(title, (key, size) => LeftSvgIcon.Create(key, size));

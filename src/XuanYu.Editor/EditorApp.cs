@@ -23,6 +23,7 @@ public sealed class EditorApp : Application
         CompactCheckBoxTheme.Install(this);
         EditorSelectionStyles.Install(this);
         EditorDisplayStyles.Install(this);
+        EditorContainerStyles.Install(this);
     }
 
     public override void OnFrameworkInitializationCompleted()

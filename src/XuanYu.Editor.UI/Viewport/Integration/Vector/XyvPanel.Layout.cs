@@ -13,7 +13,7 @@ internal sealed partial class XyvPanel
     private GridLength _vectorInspectorWidth;
     private Control BuildLayout()
     {
-        var root = new Grid { RowDefinitions = new("*,22") };
+        var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
         var columns = new Grid { ColumnDefinitions = new("222,6,*,6,180") };
         columns.ColumnDefinitions[0].MinWidth = 170;
         columns.ColumnDefinitions[2].MinWidth = 320;
@@ -39,8 +39,7 @@ internal sealed partial class XyvPanel
         ConfigureTopButton(_animation, "动画编辑", "M2 3 H14 V13 H2 Z M6 5 L11 8 6 11 Z");
         modes.Children.Add(WorkspacePanelHeader.CreateLabel("XYV"));
         modes.Children.Add(_vector); modes.Children.Add(_animation);
-        modes.Children.Add(new Border { Width = 1, Height = 20, Background = EditorTheme.Border,
-            Margin = new Thickness(3, 0), VerticalAlignment = VerticalAlignment.Center });
+        modes.Children.Add(EditorContainerLayout.Divider());
         modes.Children.Add(_toolbar); ConfigureVectorFocus(modes); return modes;
     }
     private void SetMode(bool animation)
@@ -84,14 +83,8 @@ internal sealed partial class XyvPanel
     private static GridSplitter Split(GridResizeDirection direction) => new()
     { ResizeDirection = direction, ResizeBehavior = GridResizeBehavior.PreviousAndNext,
         ShowsPreview = true, Background = EditorTheme.Border };
-    private static Border Frame(Control child) => new() { Child = child, Background = EditorTheme.PanelBg,
-        BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1) };
-    private static Control Section(string title, Control body)
-    {
-        var grid = new Grid { RowDefinitions = new("26,*") };
-        Place(grid, WorkspacePanelHeader.Create(title), 0);
-        Place(grid, body, 1); return Frame(grid);
-    }
+    private static Border Frame(Control child) => EditorContainerLayout.Frame(child);
+    private static Control Section(string title, Control body) => EditorContainerLayout.Section(title, body);
     private static TextBlock Hint(string value) => new() { Text = value, FontSize = 12,
         Margin = new Thickness(6, 3), Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap };
     private static void StyleButton(Button button) => TopToolRow.StyleButton(button);

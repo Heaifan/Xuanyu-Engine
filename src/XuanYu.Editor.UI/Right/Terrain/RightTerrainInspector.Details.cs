@@ -1,4 +1,5 @@
 using System.IO;
+using XuanYu.Editor.UI.Left;
 using XuanYu.World.Maps;
 
 namespace XuanYu.Editor.UI.Right;
@@ -10,12 +11,16 @@ internal sealed partial class RightTerrainInspector
         _rows.Children.Clear();
         if (_wb.TerrainMultiSourceLabel is { } pair)
         {
+            _rows.Children.Add(new RightObjectHeader(new RightInspectorSnapshot(pair,
+                "NASADEM", $"{_wb.TerrainSourceCount} 片瓦片", "Terrain/terrain", []), (key, size) => LeftSvgIcon.Create(key, size)));
             RefreshMulti(pair);
             return;
         }
         MapDocument map = _wb.TerrainMap;
         TerrainHeightField field = map.HeightField;
         NasademTile? tile = _wb.TerrainSourceTile;
+        _rows.Children.Add(new RightObjectHeader(new RightInspectorSnapshot(map.Name,
+            "地形数据", $"{field.SamplesX} × {field.SamplesY}", "Terrain/heightfield", []), (key, size) => LeftSvgIcon.Create(key, size)));
 
         if (_wb.IsTerrainEditMode && _wb.CanEditLocalTerrain)
             AddEditToolSummary();
