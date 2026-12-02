@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Layout;
 using Avalonia.Controls;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Top.Persistence;
@@ -57,16 +58,23 @@ internal static class TopMenuBar
     private static MenuItem CreateAbout(Window owner)
     {
         var item = new MenuItem { Header = "关于玄域引擎" };
-        item.Click += (_, _) =>
+        item.Click += async (_, _) =>
         {
-            CenteredEditorDialog dialog = null!;
-            var close = EditorDialogChrome.ActionButton("确定", () => dialog.Hide());
-            dialog = new CenteredEditorDialog { Title = "关于玄域引擎",
-                Content = new StackPanel { Spacing = 10, Children = {
-                    new TextBlock { Text = "XuanYu Engine · Editor", FontSize = 16 },
-                    new TextBlock { Text = $"UI 程序集版本：{typeof(EditorWindow).Assembly.GetName().Version}\n.NET：{Environment.Version}" } } },
-                Footer = EditorDialogChrome.Actions(close) };
-            dialog.ShowAt(owner);
+            var dialog = new Window { Title = "关于玄域引擎", Width = 360,
+                SizeToContent = SizeToContent.Height, CanResize = false,
+                ShowInTaskbar = false, Icon = EditorBrand.CreateWindowIcon(),
+                WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            var close = new Button { Content = "关闭", HorizontalAlignment = HorizontalAlignment.Right };
+            close.Click += (_, _) => dialog.Close();
+            var content = new StackPanel { Margin = new Thickness(16), Spacing = 10,
+                Children = { EditorBrand.CreateImage(72),
+                    new TextBlock { Text = "玄域引擎", FontSize = 20,
+                        HorizontalAlignment = HorizontalAlignment.Center },
+                    new TextBlock { Text = "XuanYu Engine · Editor", FontSize = 16,
+                        HorizontalAlignment = HorizontalAlignment.Center },
+                    new TextBlock { Text = $"UI 程序集版本：{typeof(EditorWindow).Assembly.GetName().Version}\n.NET：{Environment.Version}" }, close } };
+            dialog.Content = EditorDialogChrome.Frame(dialog, content);
+            await dialog.ShowDialog(owner);
         };
         return item;
     }

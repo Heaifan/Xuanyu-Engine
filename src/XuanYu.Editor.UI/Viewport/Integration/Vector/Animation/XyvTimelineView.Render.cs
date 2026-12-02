@@ -6,16 +6,16 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvTimelineView
 {
-    private static readonly Pen Line = new(new SolidColorBrush(Color.Parse("#CFD5DC")), 1);
-    private static readonly IBrush Orange = new SolidColorBrush(Color.Parse("#C66B31"));
-    private static readonly Pen Playhead = new(Orange, 1.5);
-    private static readonly IBrush SelectedLane = new SolidColorBrush(Color.Parse("#D5E4F5"));
-    private static readonly IBrush TrackFill = new SolidColorBrush(Color.Parse("#A3B1C0"));
-    private static readonly IBrush GroupFill = new SolidColorBrush(Color.Parse("#E9EDF0"));
-    private static readonly IBrush LaneFill = new SolidColorBrush(Color.Parse("#F6F7F9"));
-    private static readonly IBrush TimeFill = new SolidColorBrush(Color.Parse("#F1F3F6"));
-    private static readonly IBrush SummaryFill = new SolidColorBrush(Color.Parse("#8996A7"));
-    private static readonly IBrush KeyFill = new SolidColorBrush(Color.Parse("#427FC5"));
+    private static readonly Pen Line = new(EditorTheme.Border, 1);
+    private static readonly IBrush HeadBrush = EditorTheme.Accent;
+    private static readonly Pen Playhead = new(HeadBrush, 1.5);
+    private static readonly IBrush SelectedLane = EditorTheme.AccentSoft;
+    private static readonly IBrush TrackFill = EditorTheme.Border;
+    private static readonly IBrush GroupFill = EditorTheme.PanelHeaderBg;
+    private static readonly IBrush LaneFill = EditorTheme.TabIdle;
+    private static readonly IBrush TimeFill = EditorTheme.InputBg;
+    private static readonly IBrush SummaryFill = EditorTheme.TextSub;
+    private static readonly IBrush KeyFill = EditorTheme.TextSub;
     private static readonly Typeface Font = new(new FontFamily("Microsoft YaHei UI"));
 
     public override void Render(DrawingContext context)
@@ -23,7 +23,7 @@ internal sealed partial class XyvTimelineView
         base.Render(context); context.FillRectangle(EditorTheme.PanelBg, new Rect(Bounds.Size));
         double width = Math.Max(0, Bounds.Width - Names - 4);
         if (!_namesOnly && width > 0 && Bounds.Height > Header)
-            context.DrawRectangle(TimeFill, null, new Rect(Names, Header, width, Bounds.Height - Header), 4, 4);
+            context.DrawRectangle(TimeFill, null, new Rect(Names, Header, width, Bounds.Height - Header));
         DrawNames(context);
         if (!_namesOnly)
         using (context.PushClip(new Rect(Names, 0, Math.Max(0, Bounds.Width - Names), Bounds.Height)))
@@ -46,8 +46,8 @@ internal sealed partial class XyvTimelineView
             var row = _rows[i]; double y = Header + i * Lane;
             bool selected = !row.IsGroup && (row.ChannelIndex == _selected || _nameSelection.Contains(row.ChannelIndex) || _keys.Any(k => k.Row == row.ChannelIndex));
             var brush = selected ? SelectedLane : row.IsGroup ? GroupFill : LaneFill;
-            context.DrawRectangle(brush, null, new Rect(4, y + 1, Names - 8, Lane - 2), 4, 4);
-            if (selected) context.FillRectangle(EditorTheme.Accent, new Rect(4, y + 3, 3, Lane - 6));
+            context.DrawRectangle(brush, null, new Rect(4, y, Names - 8, Lane));
+            if (selected) context.FillRectangle(EditorTheme.Accent, new Rect(4, y + 2, 2, Lane - 4));
             using (context.PushClip(new Rect(4, y, Names - EyeWidth - 8, Lane))) DrawName(context, row, y);
             DrawEye(context, row, y);
         }
@@ -57,22 +57,22 @@ internal sealed partial class XyvTimelineView
         if (!TrackVisible(index)) return;
         var c = _channels[index]; double y = Y(visible);
         double start = X(c.Begin), end = X(Math.Min(c.End, c.CycleEnd));
-        context.FillRectangle(TrackFill, new Rect(start, y - 5, Math.Max(0, end - start), 10));
+        context.FillRectangle(TrackFill, new Rect(start, y - 3, Math.Max(0, end - start), 6));
         if (c.End > c.CycleEnd)
             context.DrawLine(new Pen(EditorTheme.Accent, 1, DashStyle.Dash), new Point(end, y), new Point(X(c.End), y));
         for (int k = 0; k < c.KeySeconds.Count; k++)
         {
             bool selected = _keys.Contains((index, k));
-            DrawDiamond(context, X(c.KeySeconds[k] + (selected ? _dragDelta : 0)), y, KeyRadius, selected ? Orange : KeyFill);
+            DrawDiamond(context, X(c.KeySeconds[k] + (selected ? _dragDelta : 0)), y, KeyRadius, selected ? HeadBrush : KeyFill, !selected);
         }
     }
-    private static void DrawDiamond(DrawingContext context, double x, double y, double size, IBrush fill)
+    private static void DrawDiamond(DrawingContext context, double x, double y, double size, IBrush fill, bool outline = false)
     {
         var geometry = new StreamGeometry();
         using (var g = geometry.Open())
         { g.BeginFigure(new Point(x, y - size), true); g.LineTo(new Point(x + size, y));
           g.LineTo(new Point(x, y + size)); g.LineTo(new Point(x - size, y)); g.EndFigure(true); }
-        context.DrawGeometry(fill, null, geometry);
+        context.DrawGeometry(outline ? EditorTheme.PanelBg : fill, outline ? new Pen(fill, 1) : null, geometry);
     }
     private static FormattedText MakeText(string text, double size = 12, bool bold = false) => new(
         text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,

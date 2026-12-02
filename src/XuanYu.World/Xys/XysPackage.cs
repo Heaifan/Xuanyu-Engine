@@ -32,7 +32,7 @@ public sealed class XysPackage
             .Select(v => XysTemplate.Read(v, Components)).ToDictionary(v => v.Id, StringComparer.Ordinal);
         XysCompositionGraph.Compile(source, templates, Components);
         Templates = new ReadOnlyDictionary<string, XysTemplate>(templates);
-        // 关系路径解析和复合实例化由后续运行时完成。
+        // 关系路径解析和引用绑定留待 XYS-03。
         XysCompositionShape.Validate(source, Components);
     }
 
@@ -62,7 +62,7 @@ public sealed class XysPackage
     public EntityId InstantiateBase(EcsWorld world, string template)
     {
         var definition = Templates[template];
-        if (definition.HasComposition) throw new InvalidOperationException("复合模板尚未接入实例化。");
+        if (definition.HasComposition) throw new InvalidOperationException("复合模板请使用 Instantiate。");
         foreach (var component in definition.Components)
             if (!ReferenceEquals(world.GetDynamicSchema(component.Component.Schema.Id), component.Component.Schema))
                 throw new InvalidOperationException("模板与世界注册的组件定义不一致。");
@@ -70,4 +70,7 @@ public sealed class XysPackage
         foreach (var component in definition.Components) component.Attach(world, entity);
         return entity;
     }
+
+    public XysInstantiation Instantiate(EcsWorld world, string template) =>
+        XysInstantiator.Create(this, world, Templates[template]);
 }

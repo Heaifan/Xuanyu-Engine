@@ -91,9 +91,9 @@ internal sealed partial class XyvTimelineView
     private void DrawHeadTime(DrawingContext context, double head, double seconds)
     {
         string value = seconds.ToString("0.000", CultureInfo.InvariantCulture) + "s";
-        var text = new FormattedText(value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Font, 11, Brushes.White);
+        var text = new FormattedText(value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Font, 11, EditorTheme.PanelBg);
         double x = Math.Clamp(head - text.Width / 2 - 4, Names, Math.Max(Names, Bounds.Width - text.Width - 8));
-        context.DrawRectangle(Orange, null, new Rect(x, _scrollY + 1, text.Width + 8, 16), 3, 3);
+        context.DrawRectangle(HeadBrush, null, new Rect(x, _scrollY + 1, text.Width + 8, 16), 3, 3);
         context.DrawText(text, new Point(x + 4, _scrollY + 1));
     }
 }

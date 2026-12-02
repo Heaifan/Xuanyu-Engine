@@ -14,7 +14,7 @@ internal sealed partial class XyvPanel
     private readonly Grid _sourceWorkspace = new() { ColumnDefinitions = new("*,0,0") };
     private readonly Grid _canvasArea = new() { ColumnDefinitions = new("52,*") };
     private readonly GridSplitter _sourceSplit = Split(GridResizeDirection.Columns);
-    private Control _sourceArea = null!;
+    private Control _sourceArea = null!, _sourceEditor = null!;
 
     private Control BuildCanvas()
     {
@@ -23,7 +23,7 @@ internal sealed partial class XyvPanel
         Place(_canvasArea, new Border { Background = EditorTheme.PanelHeaderBg,
             Padding = new Thickness(2, 4), Child = new ScrollViewer { Content = _drawing, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled } }, 0);
         Place(_canvasArea, _canvas, 0, 1);
-        _sourceArea = BuildSourceModes(BuildSourceArea());
+        _sourceArea = BuildSourceModes();
         Place(_sourceWorkspace, _canvasArea, 0);
         Place(_sourceWorkspace, _sourceSplit, 0, 1);
         Place(_sourceWorkspace, _sourceArea, 0, 2);
@@ -53,29 +53,29 @@ internal sealed partial class XyvPanel
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 
-    private Control BuildSourceArea()
+    private Control BuildSourceArea(Panel commands)
     {
-        var body = new Grid { RowDefinitions = new("Auto,*,Auto") };
-        var commands = new WrapPanel { Background = EditorTheme.PanelHeaderBg };
-        StyleButton(_applySource); StyleButton(_discardSource);
+        var body = new Grid { RowDefinitions = new("*,Auto") };
+        RefreshSourceEditIcon();
+        SourceIcon(_applySource, SaveSourceGlyph, "保存源码 (Ctrl+S)");
+        SourceIcon(_discardSource, "M3 3 L13 13 M13 3 L3 13", "放弃修改");
         _applySource.Click += (_, _) => ApplySource();
         _discardSource.Click += (_, _) => DiscardSource();
-        StyleButton(_sourceEditToggle); _sourceEditToggle.Click += (_, _) => Run(ToggleSourceEdit);
+        _sourceEditToggle.Click += (_, _) => Run(ToggleSourceEdit);
         commands.Children.Add(_sourceEditToggle); commands.Children.Add(_applySource); commands.Children.Add(_discardSource);
-        var copy = new Button { Content = "复制" }; StyleButton(copy);
+        var copy = new Button(); SourceIcon(copy, "M5 5 H14 V14 H5 Z M2 11 V2 H11", "复制源码");
         copy.Click += async (_, _) => await CopySourceAsync(); commands.Children.Add(copy);
-        ScrollViewer.SetHorizontalScrollBarVisibility(_source, ScrollBarVisibility.Disabled);
-        ScrollViewer.SetVerticalScrollBarVisibility(_source, ScrollBarVisibility.Auto);
         body.Styles.Add(new Style(x => x.OfType<TextBox>().Template().OfType<Border>().Name("PART_BorderElement"))
         { Setters = { new Setter(Border.BorderBrushProperty, EditorTheme.Border),
             new Setter(Border.BorderThicknessProperty, new Thickness(1)) } });
         body.Styles.Add(new Style(x => x.OfType<TextBox>().Class(":focus").Template().OfType<Border>().Name("PART_BorderElement"))
         { Setters = { new Setter(Border.BorderBrushProperty, EditorTheme.Accent),
             new Setter(Border.BorderThicknessProperty, new Thickness(1)) } });
-        Place(body, commands, 0); Place(body, _sourceHost, 1);
-        _sourceHost.Content = _source;
+        Place(body, _sourceHost, 0);
+        _sourceEditor = EditorCodeStyles.Wrap(_source, _sourceFeedback, _sourcePosition);
+        _sourceHost.Content = _sourceEditor;
         var footer = new StackPanel { Background = EditorTheme.PanelHeaderBg, Children = { _sourceFeedback, _sourcePosition } };
-        Place(body, footer, 2);
+        Place(body, footer, 1);
         return Frame(body);
     }
 

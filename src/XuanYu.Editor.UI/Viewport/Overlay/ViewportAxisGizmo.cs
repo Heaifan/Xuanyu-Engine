@@ -12,8 +12,9 @@ internal sealed partial class ViewportAxisGizmo : Canvas
     private static readonly Vector3[] Axes =
         [Vector3.UnitX, -Vector3.UnitX, Vector3.UnitY,
          -Vector3.UnitY, Vector3.UnitZ, -Vector3.UnitZ];
-    private static readonly string[] Tints =
-        ["#D45465", "#A34150", "#84B64B", "#557E37", "#4085D8", "#295786"];
+    private static readonly IBrush[] Tints =
+        [EditorAxisPalette.X, EditorAxisPalette.X, EditorAxisPalette.Y,
+         EditorAxisPalette.Y, EditorAxisPalette.Z, EditorAxisPalette.Z];
     private readonly Border[] _dots = new Border[6];
     private readonly Line[] _lines = new Line[6];
     private readonly DispatcherTimer _timer = new()
@@ -28,8 +29,8 @@ internal sealed partial class ViewportAxisGizmo : Canvas
         var ring = new Ellipse
         {
             Width = 68, Height = 68,
-            Fill = new SolidColorBrush(Color.Parse("#42556B"), 0.10),
-            Stroke = new SolidColorBrush(Color.Parse("#728398"), 0.35),
+            Fill = new SolidColorBrush(Color.Parse("#728398"), 0.22),
+            Stroke = new SolidColorBrush(Color.Parse("#728398"), 0.65),
             StrokeThickness = 1, IsHitTestVisible = false
         };
         SetLeft(ring, 4); SetTop(ring, 9); Children.Add(ring);
@@ -37,7 +38,7 @@ internal sealed partial class ViewportAxisGizmo : Canvas
         {
             _lines[i] = new Line
             {
-                Stroke = Paint(Tints[i]), StrokeThickness = 1.5,
+                Stroke = Tints[i], StrokeThickness = 1,
                 IsHitTestVisible = false, ZIndex = 1
             };
             Children.Add(_lines[i]);
@@ -45,8 +46,8 @@ internal sealed partial class ViewportAxisGizmo : Canvas
             var dot = new Border
             {
                 Width = 20, Height = 20, CornerRadius = new CornerRadius(10),
-                Background = Paint(Tints[i]), BorderBrush = Brushes.White,
-                BorderThickness = new Thickness(0.6),
+                Background = Tints[i], BorderBrush = Brushes.White,
+                BorderThickness = new Thickness(0.8),
                 Child = new TextBlock
                 {
                     Text = i % 2 == 0 ? "XYZ"[i / 2].ToString() : "",
@@ -78,7 +79,4 @@ internal sealed partial class ViewportAxisGizmo : Canvas
         _pose = pose; _orbit = orbit; _snap = snap;
         Refresh();
     }
-
-    private static IBrush Paint(string hex) =>
-        new SolidColorBrush(Color.Parse(hex));
 }

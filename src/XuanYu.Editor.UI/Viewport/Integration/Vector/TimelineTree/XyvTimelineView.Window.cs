@@ -72,7 +72,7 @@ internal sealed partial class XyvTimelineView
         using (var g = marker.Open())
         { g.BeginFigure(new Point(head - 5, HeaderBottom - 9), true); g.LineTo(new Point(head + 5, HeaderBottom - 9));
           g.LineTo(new Point(head, HeaderBottom)); g.EndFigure(true); }
-        context.DrawGeometry(Orange, null, marker);
+        context.DrawGeometry(HeadBrush, null, marker);
         DrawHeadTime(context, head, seconds);
     }
 }

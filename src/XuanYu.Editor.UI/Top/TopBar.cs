@@ -34,10 +34,18 @@ public sealed class TopBar : Border
         var simulation = new SimulationMenu(owner, wb);
         var menu = TopMenuBar.Create(owner, wb, scene, simulation);
         menu.HorizontalAlignment = HorizontalAlignment.Left;
+        var left = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center,
+            Spacing = 6,
+            Children = { EditorBrand.CreateImage(24), menu }
+        };
         _pages = new TopPageTabs(wb);
         Grid.SetColumn(_pages, 1);
         Grid.SetColumn(_status, 2);
-        first.Children.Add(menu);
+        first.Children.Add(left);
         first.Children.Add(_pages);
         first.Children.Add(_status);
         _tools = new TopToolRow(wb, scene, simulation, createCube, createUnit);

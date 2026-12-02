@@ -15,7 +15,7 @@ public sealed partial class RightPropertyGroup
         {
             Text = title, Classes = { EditorDisplayStyles.HintClass },
             FontWeight = FontWeight.SemiBold,
-            Margin = new Thickness(10, 6, 0, 2)
+            Margin = new Thickness(8, 3, 0, 1)
         });
     }
 
@@ -26,7 +26,7 @@ public sealed partial class RightPropertyGroup
         {
             Text = value, Classes = { EditorDisplayStyles.LabelClass },
             TextTrimming = TextTrimming.CharacterEllipsis,
-            Margin = new Thickness(6, 0, 0, 0)
+            VerticalAlignment = VerticalAlignment.Center
         };
         ToolTip.SetTip(text, value);
         Grid.SetColumn(text, 1);
@@ -61,8 +61,8 @@ public sealed partial class RightPropertyGroup
         var grid = new Grid
         {
             Height = 24,
-            Margin = new Thickness(8, 0),
-            ColumnDefinitions = new ColumnDefinitions("2*,3*")
+            Margin = new Thickness(8, 0), ColumnSpacing = 4,
+            ColumnDefinitions = new ColumnDefinitions("74,*")
         };
         grid.Children.Add(new TextBlock
         {
@@ -70,6 +70,7 @@ public sealed partial class RightPropertyGroup
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis
         });
+        ToolTip.SetTip(grid.Children[0], name);
         return grid;
     }
 }

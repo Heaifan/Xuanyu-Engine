@@ -13,19 +13,19 @@ internal sealed partial class XyvPanel
     private readonly Button _sourceEditToggle = new() { Content="高亮浏览" };
     private readonly StackPanel _codeRows = new();
     private readonly ScrollViewer _codeScroll = new() { HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,
-        VerticalScrollBarVisibility=ScrollBarVisibility.Auto, Background=Brushes.White };
+        VerticalScrollBarVisibility=ScrollBarVisibility.Auto, Background=EditorTheme.InputBg };
     private IReadOnlyDictionary<Guid,int> _sourceLines = new Dictionary<Guid,int>();
     private string? _shownSource;
     private int _highlightLine=-1;
     private bool _editingSource=true;
-    private const double CodeLineHeight=15;
+    private const double CodeLineHeight=EditorCodeStyles.LineHeight;
 
     private void ToggleSourceEdit()
     {
         if(_editingSource) { PrepareSourceEdit(); SyncSource(); }
         _editingSource=!_editingSource;
-        _sourceEditToggle.Content=_editingSource?"高亮浏览":"编辑源码";
-        _sourceHost.Content=_editingSource?_source:_codeScroll;
+        RefreshSourceEditIcon();
+        _sourceHost.Content=_editingSource?_sourceEditor:_codeScroll;
         if(_editingSource) _source.Focus();
         else RefreshSourceBrowser();
         if (_animationMode && _animationTracks.SelectedChannel is { } channel) NavigateAnimationSource(channel.SourceIndex);
@@ -37,10 +37,11 @@ internal sealed partial class XyvPanel
         _shownSource=_committedSource; _sourceLines=XyvSourceIndex.Lines(_committedSource,_document.Tree);
         _codeRows.Children.Clear(); _highlightLine=-1;
         var lines=_committedSource.Replace("\r\n","\n").Split('\n');
+        int width = EditorCodeStyles.GutterWidth(lines.Length);
         for(int i=0;i<lines.Length;i++)
         {
             int line = i + 1;
-            var row = XyvCodeLine.Create(line, lines[i], CodeLineHeight);
+            var row = XyvCodeLine.Create(line, lines[i], CodeLineHeight, width);
             row.PointerPressed += (_, e) =>
             { if (e.GetCurrentPoint(row).Properties.IsLeftButtonPressed) Run(() => PickSourceLine(line)); };
             _codeRows.Children.Add(row);

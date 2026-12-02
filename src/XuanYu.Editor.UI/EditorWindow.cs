@@ -24,6 +24,7 @@ public sealed partial class EditorWindow : Window
     {
         _wb = wb;
         Title = "XuanYu Engine · Editor";
+        Icon = EditorBrand.CreateWindowIcon();
         Width = 1280; Height = 800;
         MinWidth = 1100; MinHeight = 600;
         Background = EditorTheme.WindowBg;

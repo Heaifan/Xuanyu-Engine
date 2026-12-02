@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class GeoGizmoOverlay : Control
 {
-    private static readonly IBrush[] ColorsByAxis = [Brush("#DF4141"), Brush("#31AD58"), Brush("#307CE9")];
+    private static readonly IBrush[] ColorsByAxis = [EditorAxisPalette.X, EditorAxisPalette.Y, EditorAxisPalette.Z];
     private static readonly IBrush Active = Brush("#E6B522");
     private static readonly Pen Shadow = new(Brush("#263645"), 5.5);
     private GeoGizmoLayout? _layout;
@@ -26,11 +26,11 @@ internal sealed partial class GeoGizmoOverlay : Control
         if (layout.Mode != GeoGizmoMode.Translate) { DrawOrientation(context, layout); return; }
         foreach (var h in layout.Handles.Where(h => h.Points.Length == 4))
         {
-            var color = h.Id switch { GeoGizmoHandle.EN => Color.Parse("#D5AA2D"),
-                GeoGizmoHandle.EU => Color.Parse("#BB54BE"), _ => Color.Parse("#24B6BC") };
+            var color = h.Id switch { GeoGizmoHandle.EN => Color.Parse("#307CE9"),
+                GeoGizmoHandle.EU => Color.Parse("#31AD58"), _ => Color.Parse("#DF4141") };
             bool selected = h.Id == _active;
-            Polygon(context, h.Points, new SolidColorBrush(color, selected ? .8 : _active == GeoGizmoHandle.None ? .24 : .10),
-                new Pen(new SolidColorBrush(color), 1.4));
+            Polygon(context, h.Points, new SolidColorBrush(color, selected ? .75 : _active == GeoGizmoHandle.None ? .28 : .10),
+                new Pen(selected ? Active : new SolidColorBrush(color), 1));
         }
         foreach (var h in layout.Handles.Where(h => h.Points.Length == 2))
         {
@@ -40,9 +40,9 @@ internal sealed partial class GeoGizmoOverlay : Control
             var tip = h.Points[1];
             var direction = Vector2.Normalize(tip - layout.Center);
             var side = new Vector2(-direction.Y, direction.X) * 5.5f;
-            var end = tip - direction * 12;
-            context.DrawLine(Shadow, Pt(layout.Center), Pt(end));
-            context.DrawLine(new Pen(brush, h.Id == _active ? 4.5 : 3.3), Pt(layout.Center), Pt(end));
+            var end = tip - direction * 13;
+            context.DrawLine(new Pen(Brush("#263645"), 3.5), Pt(layout.Center), Pt(end));
+            context.DrawLine(new Pen(brush, h.Id == _active ? 3 : 2.2), Pt(layout.Center), Pt(end));
             Polygon(context, [tip, end+side, end-side], brush, null);
             var text = new FormattedText(_geographic ? h.Id.ToString() : "XYZ"[index].ToString(), CultureInfo.InvariantCulture,
                 FlowDirection.LeftToRight, new Typeface("Arial"), 12, brush);
@@ -50,8 +50,11 @@ internal sealed partial class GeoGizmoOverlay : Control
             context.DrawText(text, new Point(label.X - text.Width/2, label.Y - text.Height/2));
         }
         if (layout.Handles.Any(h => h.Id == GeoGizmoHandle.EN))
-            context.DrawEllipse(_active == GeoGizmoHandle.EN ? Active : Brushes.White,
-                new Pen(Brush("#465565"), 1.5), Pt(layout.Center), 6, 6);
+        {
+            var ring = _active == GeoGizmoHandle.EN ? Active : Brushes.White;
+            context.DrawEllipse(null, new Pen(Brush("#465565"), 3), Pt(layout.Center), 7, 7);
+            context.DrawEllipse(null, new Pen(ring, 1.6), Pt(layout.Center), 7, 7);
+        }
     }
 
     private static void Polygon(DrawingContext context, Vector2[] points, IBrush fill, Pen? pen)

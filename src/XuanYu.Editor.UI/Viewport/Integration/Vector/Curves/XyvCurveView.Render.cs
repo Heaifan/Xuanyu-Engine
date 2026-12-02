@@ -10,14 +10,19 @@ internal sealed partial class XyvCurveView
     private static readonly IBrush[] Colors = [new SolidColorBrush(Color.Parse("#BB534F")),
         new SolidColorBrush(Color.Parse("#36815B")), new SolidColorBrush(Color.Parse("#367ABF")),
         new SolidColorBrush(Color.Parse("#9060B0")), new SolidColorBrush(Color.Parse("#9C702A")), new SolidColorBrush(Color.Parse("#168B91"))];
-    private static readonly IBrush Head = new SolidColorBrush(Color.Parse("#C66B31"));
-    private static readonly Pen GridLine = new(new SolidColorBrush(Color.Parse("#DCE2E8")), 1);
+    private static readonly IBrush Head = EditorTheme.Accent;
+    private static readonly Pen GridLine = new(EditorTheme.Border, 1);
     private static readonly Typeface CurveFont = new(new FontFamily("Microsoft YaHei UI"));
 
     public override void Render(DrawingContext context)
     {
         base.Render(context); context.FillRectangle(EditorTheme.PanelBg, new Rect(Bounds.Size));
         if (Bounds.Width < 100 || Bounds.Height < 85) return;
+        if (_series.Count == 0)
+        {
+            context.DrawText(Label("请选择动画通道", EditorTheme.TextSub), new Point(12, 12));
+            return;
+        }
         DrawAxes(context);
         using (context.PushClip(Plot))
         {
@@ -28,7 +33,6 @@ internal sealed partial class XyvCurveView
                 context.DrawLine(new Pen(Head, 1.5), new Point(x, Plot.Y), new Point(x, Plot.Bottom));
         }
         DrawLegend(context);
-        if (_series.Count == 0) context.DrawText(Label("请选择动画通道", EditorTheme.TextSub), new Point(Plot.X + 12, Plot.Y + 10));
     }
 
     private void DrawAxes(DrawingContext context)
@@ -65,11 +69,7 @@ internal sealed partial class XyvCurveView
             var key = series.Keys[k];
             var p = Screen(key.Seconds, key.Value);
             bool selected = IsDisplayedKeySelected(entry.Source, k, key.Seconds); double r = selected ? 8 : 7;
-            var marker = new StreamGeometry();
-            using (var g = marker.Open())
-            { g.BeginFigure(new Point(p.X, p.Y - r), true); g.LineTo(new Point(p.X + r, p.Y));
-              g.LineTo(new Point(p.X, p.Y + r)); g.LineTo(new Point(p.X - r, p.Y)); g.EndFigure(true); }
-            context.DrawGeometry(selected ? Head : brush, new Pen(EditorTheme.PanelBg, 1), marker);
+            context.DrawEllipse(selected ? Head : EditorTheme.PanelBg, new Pen(selected ? Head : brush, 1.3), p, r, r);
         }
     }
     private void DrawLegend(DrawingContext context)

@@ -23,6 +23,7 @@ internal sealed partial class XyvPanel
         ToolTip.SetTip(_toolMode, "切换工具工作区");
         row.Children.Add(_toolMode);
         _vectorToolbar = BuildModeToolbar(); row.Children.Add(_vectorToolbar);
+        row.Children.Add(BuildXysReturnCommands());
         _xysToolbarHost = new ContentControl { IsVisible = false }; row.Children.Add(_xysToolbarHost);
         _toolMode.SelectionChanged += (_, _) => ChangeToolWorkspace();
         return row;
@@ -56,7 +57,13 @@ internal sealed partial class XyvPanel
     private void ShowEntityWorkspace()
     {
         if (_workspaceMode == 0) { PrepareSourceEdit(); if (_animationMode) PauseAnimation(); }
+        ReturnToEntityWorkspace();
+    }
+    private void ReturnToEntityWorkspace()
+    {
+        _xysAssetEdit = null;
         _entityWorkspace ??= new XysPanel(_sharedLibrary);
+        _entityWorkspace.EditAssetInVector = BeginXysAssetEdit;
         ((ContentControl)_xysToolbarHost).Content = _entityWorkspace.Toolbar;
         Child = _entityWorkspace; SetWorkspaceTabs(2);
     }
@@ -64,6 +71,7 @@ internal sealed partial class XyvPanel
     {
         _workspaceMode = mode;
         _vectorToolbar.IsVisible = mode == 0; _xysToolbarHost.IsVisible = mode == 2;
+        _xysReturnCommands.IsVisible = mode == 0 && _xysAssetEdit is not null;
         if (_toolMode.SelectedIndex != mode) _toolMode.SelectedIndex = mode;
     }
 }

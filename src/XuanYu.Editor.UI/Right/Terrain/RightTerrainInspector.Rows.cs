@@ -18,16 +18,18 @@ internal sealed partial class RightTerrainInspector
     {
         var row = new Grid
         {
-            ColumnDefinitions = new("85,*"),
-            MinHeight = 26
+            ColumnDefinitions = new("74,*"), ColumnSpacing = 4,
+            MinHeight = 24
         };
         var label = new TextBlock
         {
             Text = name,
             FontSize = 11,
             Foreground = EditorTheme.TextSub,
+            TextTrimming = TextTrimming.CharacterEllipsis,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
         };
+        ToolTip.SetTip(label, name);
         var data = new TextBlock
         {
             Text = value,

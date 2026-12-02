@@ -18,5 +18,7 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\Left\**\*.svg" />
     <AvaloniaResource Include="Assets\Monitor\**\*.svg" />
+    <AvaloniaResource Include="Assets\Brand\*.svg" />
+    <AvaloniaResource Include="Assets\Brand\XYE-AppIcon.png" />
   </ItemGroup>
 </Project>

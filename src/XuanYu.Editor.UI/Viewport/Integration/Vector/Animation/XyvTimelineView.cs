@@ -7,7 +7,8 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvTimelineView : Control
 {
-    private const double Header = 30, Lane = 32, Names = 225, Pad = 16;
+    private const double Header = 30, Lane = 22, TimelineNames = 225, Pad = 16;
+    private double Names => _namesOnly ? Math.Max(1, Bounds.Width) : TimelineNames;
     private const double KeyRadius = 8, SummaryRadius = 7, KeyHitRadius = KeyRadius + 3;
     private double _scrollY;
     private double HeaderBottom => _scrollY + Header;

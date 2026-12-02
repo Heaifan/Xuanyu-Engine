@@ -13,8 +13,8 @@ internal sealed partial class XysPanel
     private void RefreshResources()
     {
         _resources.Children.Clear(); var root = Root; string search = _search.Text ?? "";
-        foreach (var (key, label, mode) in new[] { ("types", "数据类型", 0), ("components", "数据组件", 1),
-            ("relationTypes", "关系类型", 3), ("templates", "实体模板", 2) })
+        foreach (var (key, label, mode) in new[] { ("types", "值类型", 0), ("components", "属性组件", 1),
+            ("relationTypes", "关系定义", 3), ("templates", "实体模板", 2) })
         {
             var matches = root[key]!.AsArray().OfType<JsonObject>().Where(node =>
                 ResourceName(node).Contains(search, StringComparison.OrdinalIgnoreCase) ||

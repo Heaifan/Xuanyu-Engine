@@ -36,9 +36,8 @@ internal sealed partial class XysPanel
     private Control BuildSource()
     {
         var panel = new Grid { RowDefinitions = new("*,Auto,Auto") };
-        ScrollViewer.SetHorizontalScrollBarVisibility(_source, ScrollBarVisibility.Disabled);
-        ScrollViewer.SetVerticalScrollBarVisibility(_source, ScrollBarVisibility.Auto);
-        Place(panel, _source, 0); Place(panel, _sourceFeedback, 1); Place(panel, _sourcePosition, 2);
+        Place(panel, EditorCodeStyles.Wrap(_source, _sourceFeedback, _sourcePosition), 0);
+        Place(panel, _sourceFeedback, 1); Place(panel, _sourcePosition, 2);
         return panel;
     }
     private Control BuildSourceToolbar()

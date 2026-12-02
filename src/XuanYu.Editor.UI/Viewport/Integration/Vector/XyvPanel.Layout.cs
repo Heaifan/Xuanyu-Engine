@@ -45,7 +45,7 @@ internal sealed partial class XyvPanel
     private void SetMode(bool animation)
     {
         if (animation && !_animationMode) { _vectorInspectorWidth = _inspectorColumn.Width; _inspectorColumn.Width = new GridLength(260); }
-        if (_animationMode && !animation) { ExitAnimation(); _inspectorColumn.Width = _vectorInspectorWidth; }
+        if (_animationMode && !animation) { RememberAnimationLayout(); ExitAnimation(); _inspectorColumn.Width = _vectorInspectorWidth; }
         _leftMode.Content = _library;
         _rig.IsVisible = animation; _leftLayout.RowDefinitions[0].Height = new GridLength(animation ? 28 : 0);
         _rightMode.Content = animation ? _rigProperties : _properties;
@@ -60,9 +60,7 @@ internal sealed partial class XyvPanel
         _canvasArea.ColumnDefinitions[0].Width = new GridLength(animation ? 0 : 52);
         RefreshTopSnap();
         UpdateSourceView(); UpdateSourceState();
-        _timeline.IsVisible = _timelineSplit.IsVisible = animation; _body.RowDefinitions[1].Height = new GridLength(animation ? 6 : 0);
-        _body.RowDefinitions[2].Height = animation ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
-        _body.RowDefinitions[0].Height = new GridLength(animation ? 2 : 1, GridUnitType.Star);
+        _timeline.IsVisible = animation; RestoreAnimationLayout();
         _focusVector.IsVisible = _soloVector.IsVisible = !animation;
         if (animation) EnterAnimation(); else ApplyLayerFocus();
     }

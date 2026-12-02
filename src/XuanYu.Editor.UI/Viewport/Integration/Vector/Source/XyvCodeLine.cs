@@ -9,18 +9,17 @@ namespace XuanYu.Editor.UI;
 
 internal static class XyvCodeLine
 {
-    private static readonly FontFamily CodeFont = new("Consolas");
-    private static readonly IBrush Tag = new SolidColorBrush(Color.Parse("#184F9A"));
-    private static readonly IBrush Attribute = new SolidColorBrush(Color.Parse("#8E4B16"));
-    private static readonly IBrush Value = new SolidColorBrush(Color.Parse("#267342"));
-    private static readonly IBrush Comment = new SolidColorBrush(Color.Parse("#778598"));
+    private static readonly IBrush Tag = EditorTheme.Accent;
+    private static readonly IBrush Attribute = EditorTheme.TextMain;
+    private static readonly IBrush Value = new SolidColorBrush(Color.Parse("#3B9461"));
+    private static readonly IBrush Comment = EditorTheme.TextSub;
     private static readonly Regex Tokens = new("<!--.*?-->|</?[A-Za-z_:][\\w:.-]*|[A-Za-z_:][\\w:.-]*(?=\\s*=)|\"[^\"]*\"|'[^']*'|/?>",RegexOptions.CultureInvariant);
 
-    public static Border Create(int number,string line,double height)
+    public static Border Create(int number,string line,double height,int gutterWidth)
     {
-        var text=new TextBlock { FontFamily=CodeFont, FontSize=12,
+        var text=new TextBlock { FontFamily=EditorCodeStyles.Font, FontSize=EditorCodeStyles.FontSize,
             Foreground=EditorTheme.TextMain, VerticalAlignment=VerticalAlignment.Top,
-            TextWrapping=TextWrapping.Wrap, LineHeight=height };
+            TextWrapping=TextWrapping.Wrap, LineHeight=height, Margin=new Thickness(4,0,0,0) };
         int position=0;
         foreach(Match match in Tokens.Matches(line))
         {
@@ -31,11 +30,13 @@ internal static class XyvCodeLine
             Add(text,token,brush); position=match.Index+match.Length;
         }
         Add(text,line[position..],EditorTheme.TextMain);
-        var numberText=new TextBlock { Text=number.ToString(), FontFamily=CodeFont, FontSize=11,
+        var numberText=new TextBlock { Text=EditorCodeStyles.Number(number), FontFamily=EditorCodeStyles.Font, FontSize=EditorCodeStyles.NumberSize,
             Foreground=Comment, TextAlignment=TextAlignment.Right,
-            Margin=new Thickness(0,0,4,0), VerticalAlignment=VerticalAlignment.Top, LineHeight=height };
-        var row=new Grid { ColumnDefinitions=new("34,*") };
-        Grid.SetColumn(text,1); row.Children.Add(numberText); row.Children.Add(text);
+            Margin=new Thickness(0,0,5,0), VerticalAlignment=VerticalAlignment.Top, LineHeight=height };
+        var gutter=new Border { Background=EditorTheme.PanelHeaderBg, BorderBrush=EditorTheme.Border,
+            BorderThickness=new Thickness(0,0,1,0), Child=numberText };
+        var row=new Grid { ColumnDefinitions=new($"{gutterWidth},*") };
+        Grid.SetColumn(text,1); row.Children.Add(gutter); row.Children.Add(text);
         return new Border { MinHeight=height, Child=row, Background=Brushes.Transparent };
     }
     private static void Add(TextBlock text,string content,IBrush brush)

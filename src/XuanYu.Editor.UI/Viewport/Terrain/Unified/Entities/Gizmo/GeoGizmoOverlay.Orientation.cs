@@ -9,6 +9,13 @@ internal sealed partial class GeoGizmoOverlay
 {
     private void DrawOrientation(DrawingContext context, GeoGizmoLayout layout)
     {
+        if (layout.Mode == GeoGizmoMode.Rotate)
+        {
+            double radius = layout.Handles.SelectMany(h => h.Points)
+                .Select(p => (double)Vector2.Distance(p, layout.Center)).DefaultIfEmpty(80).Max();
+            context.DrawEllipse(null, new Pen(new SolidColorBrush(Color.Parse("#728398"), .8), 1.3),
+                Pt(layout.Center), radius, radius);
+        }
         foreach (var h in layout.Handles)
         {
             int index = h.Id == GeoGizmoHandle.E ? 0 : h.Id == GeoGizmoHandle.N ? 1 : 2;
@@ -24,8 +31,8 @@ internal sealed partial class GeoGizmoOverlay
                     foreach (var point in h.Points.Skip(1)) g.LineTo(Pt(point));
                     g.EndFigure(true);
                 }
-                context.DrawGeometry(null, Shadow, path);
-                context.DrawGeometry(null, pen, path);
+                context.DrawGeometry(null, new Pen(Brush("#263645"), 3.5), path);
+                context.DrawGeometry(null, new Pen(color, h.Id == _active ? 3 : 2), path);
             }
             else
             {

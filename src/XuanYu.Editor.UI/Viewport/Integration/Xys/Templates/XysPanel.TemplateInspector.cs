@@ -20,16 +20,12 @@ internal sealed partial class XysPanel
             panel.Children.Add(Command("重命名", () => ResourceName(_section, _resource)));
             var presentation = InspectorSection("表现资产");
             presentation.Children.Add(AssetPreview(definition.Representation));
-            presentation.Children.Add(Command("绑定 / 修改 XYA 资产", EditRepresentation));
-            if (definition.Representation is not null)
-                presentation.Children.Add(Command("解除绑定", () => Commit(r => Template(r).Remove("representation"))));
             return;
         }
         if (_mode == 2)
         {
             var use = definition.Components.Single(c => c.Component.Schema.Id == _field);
             var fields = InspectorSection(use.Component.Name + " · 模板属性");
-            fields.Children.Add(Hint("修改仅影响此模板，不改变组件默认值。"));
             AddValueRows(root, template, null, use, fields); return;
         }
         var member = definition.Members.Single(m => m.Id == _field);

@@ -1,8 +1,8 @@
-
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationIcon>../XuanYu.Editor.UI/Assets/Brand/XYE-AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" />
@@ -11,14 +11,8 @@
     <PackageReference Include="Avalonia.Fonts.Inter" />
   </ItemGroup>
   <ItemGroup>
-
-
-
-
-
-
+    <ProjectReference Include="..\XuanYu.Editor.Core\XuanYu.Editor.Core.csproj" />
+    <ProjectReference Include="..\XuanYu.Editor.UI\XuanYu.Editor.UI.csproj" />
+    <ProjectReference Include="..\XuanYu.Render.Vulkan\XuanYu.Render.Vulkan.csproj" />
   </ItemGroup>
-  <ItemGroup>
-
-  </ItemGroup>
-<ItemGroup><ProjectReference Include="..\XuanYu.Editor.Core\XuanYu.Editor.Core.csproj" /><ProjectReference Include="..\XuanYu.Editor.UI\XuanYu.Editor.UI.csproj" /><ProjectReference Include="..\XuanYu.Render.Vulkan\XuanYu.Render.Vulkan.csproj" /></ItemGroup></Project>
+</Project>

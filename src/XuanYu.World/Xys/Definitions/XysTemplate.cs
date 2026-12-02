@@ -8,6 +8,7 @@ public sealed record XysTemplate(string Id, string Name, IReadOnlyList<XysCompon
     public IReadOnlyList<XysMember> Members { get; internal init; } = [];
     public BigInteger EntityCount { get; internal init; } = BigInteger.One;
     public XysRepresentation? Representation { get; internal init; }
+    internal bool HasDeferredLinks { get; init; }
 
     internal static XysTemplate Read(JsonElement node, IReadOnlyDictionary<string, XysComponent> library)
     {
@@ -21,9 +22,10 @@ public sealed record XysTemplate(string Id, string Name, IReadOnlyList<XysCompon
             if (!ids.Add(id)) throw new InvalidDataException($"模板组件重复：{id}");
             uses.Add(library[id].Compile(item.TryGetProperty("values", out var values) ? values : null));
         }
-        bool hasComposition = XysJson.OptionalArray(node, "members").Any() |
-            XysJson.OptionalArray(node, "relations").Any() | XysJson.OptionalArray(node, "bindings").Any();
+        bool hasLinks = XysJson.OptionalArray(node, "relations").Any() | XysJson.OptionalArray(node, "bindings").Any();
+        bool hasComposition = XysJson.OptionalArray(node, "members").Any() | hasLinks;
         return new(XysJson.Id(node.GetProperty("id"), "tpl."), XysJson.Name(node.GetProperty("name")),
-            uses.AsReadOnly(), hasComposition) { Representation = XysRepresentation.Read(node) };
+            uses.AsReadOnly(), hasComposition)
+        { Representation = XysRepresentation.Read(node), HasDeferredLinks = hasLinks };
     }
 }

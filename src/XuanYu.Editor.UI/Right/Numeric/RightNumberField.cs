@@ -30,11 +30,12 @@ internal sealed partial class RightNumberField : Grid
         _scrub = scrub;
         Height = EditorControlStyles.Height;
         Margin = new Thickness(8, 0);
-        ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : "22,*,90");
+        ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : "22,*");
+        ColumnSpacing = 4;
         var label = new TextBlock
         {
             Text = axis, FontSize = 11,
-            Foreground = EditorTheme.TextSub,
+            Foreground = EditorAxisPalette.Label(axis),
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = wide ? HorizontalAlignment.Left : HorizontalAlignment.Center
         };
@@ -75,7 +76,7 @@ internal sealed partial class RightNumberField : Grid
             }
         });
         ToolTip.SetTip(_surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
-        Grid.SetColumn(_surface, wide ? 1 : 2);
+        Grid.SetColumn(_surface, 1);
         Children.Add(label);
         Children.Add(_surface);
         WireInput();

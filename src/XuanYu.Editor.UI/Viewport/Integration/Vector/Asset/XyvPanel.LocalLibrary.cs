@@ -40,6 +40,7 @@ internal sealed partial class XyvPanel
         var output = BuildExport(source, VectorExportKind.Original, "0", binding.Range, binding.Padding, binding.Custom);
         _sharedLibrary.Update(path, output); RefreshLibrary();
         _status.Text = $"已保存资产：{path}（世界已绑定实例需重新绑定或重启）";
+        CompleteXysAssetEdit(_document, binding.Id);
     }
 
     private Button AssetTile(string path, double size, Action open)
