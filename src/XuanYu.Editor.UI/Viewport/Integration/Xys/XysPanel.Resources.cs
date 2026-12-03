@@ -8,7 +8,7 @@ internal sealed partial class XysPanel
 {
     private void RefreshResources()
     {
-        _resources.Children.Clear(); var root = Root; string search = _search.Text ?? "";
+        _entityIconScenes.Clear(); _resources.Children.Clear(); var root = Root; string search = _search.Text ?? "";
         var groups = new List<EntityTreeNode>();
         foreach (var (key, label, mode) in new[] { ("properties", "属性库", 0), ("types", "值类型", 0), ("components", "组件库", 1),
             ("templates", "实体库", 2) })
@@ -36,7 +36,8 @@ internal sealed partial class XysPanel
         string id = XysResourceEdits.Id(node); int destination = section == "templates" && node["members"] is JsonArray { Count: > 0 } ? 3 : mode;
         IReadOnlyList<EntityTreeNode> children = section == "templates" ? BuildResourceMembers(id, id) : [];
         string icon = section switch { "properties" => "Nodes/file", "types" => "Types/code", "templates" => "Types/model", _ => "Types/data" };
-        return new(id, ResourceName(node), icon, () => SelectResource(section, id, destination), children, () => ResourceMenu(section, id));
+        return new(id, ResourceName(node), icon, () => SelectResource(section, id, destination), children, () => ResourceMenu(section, id),
+            section == "templates" ? _document.Package.Templates[id].Representation?.Asset : null);
     }
     private ContextMenu ResourceMenu(string section, string id) => new() { ItemsSource = new[]
     { Menu("重命名", () => ResourceName(section, id)), Menu("复制", () => CopyResource(section, id)), Menu("删除", () => DeleteResource(section, id)) } };

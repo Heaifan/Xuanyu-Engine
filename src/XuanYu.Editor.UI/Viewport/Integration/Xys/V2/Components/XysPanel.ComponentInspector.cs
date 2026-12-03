@@ -76,7 +76,7 @@ internal sealed partial class XysPanel
         labels.Children.Add(PropertyText(template.Name, 13, EditorTheme.TextMain, true));
         labels.Children.Add(PropertyText(template.Id, 11, EditorTheme.TextSub));
         var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = 8 };
-        Place(row, PropertyGlyph("Types/model", 16), 0); Place(row, labels, 0, 1);
+        Place(row, EntityGlyph(template, 16), 0); Place(row, labels, 0, 1);
         Place(row, LeftSvgIcon.Create("Controls/chevron-right", 12), 0, 2);
         var button = Command("", () => SelectResource("templates", template.Id, 2), "打开实体模板 · " + template.Name);
         button.Content = row; button.Height = 42; button.Padding = new Thickness(8, 2);

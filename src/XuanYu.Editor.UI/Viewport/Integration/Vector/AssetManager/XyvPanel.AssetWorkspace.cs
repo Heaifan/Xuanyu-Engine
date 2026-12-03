@@ -67,6 +67,7 @@ internal sealed partial class XyvPanel
         _xysAssetEdit = null;
         _entityWorkspace ??= new XysPanel(_sharedLibrary);
         _entityWorkspace.EditAssetInVector = BeginXysAssetEdit;
+        _entityWorkspace.RefreshAssetIcons();
         ((ContentControl)_xysToolbarHost).Content = _entityWorkspace.Toolbar;
         Child = _entityWorkspace; SetWorkspaceTabs(2);
     }

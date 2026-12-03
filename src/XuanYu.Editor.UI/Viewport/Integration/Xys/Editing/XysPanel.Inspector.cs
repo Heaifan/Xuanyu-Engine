@@ -19,13 +19,11 @@ internal sealed partial class XysPanel
         bool property = _section == "properties" && resource is not null;
         bool component = _section == "components" && resource is not null;
         bool valueType = _section == "types" && resource is not null;
-        _inspector.Margin = property || component || valueType ? new Thickness(11, 6, 11, 12) : new Thickness(0);
+        _inspector.Margin = resource is not null ? new Thickness(11, 6, 11, 12) : new Thickness(0);
         if (resource is null) { _inspector.Children.Add(EditorInspectorStyles.Empty("未选中资源")); return; }
         if (property) { InspectV2Property(root, resource); return; }
         if (component) { InspectV2Component(root, resource); return; }
         if (valueType) { InspectValueType(root, resource); return; }
-        _inspector.Children.Add(new RightObjectHeader(new RightInspectorSnapshot(ResourceName(resource),
-            "实体模板", _resource, "Types/data", []), (key, size) => LeftSvgIcon.Create(key, size)));
         RefreshTemplateInspector(root, resource);
     }
     private StackPanel InspectorSection(string title)

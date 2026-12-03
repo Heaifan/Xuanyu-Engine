@@ -9,7 +9,7 @@ internal sealed partial class XysPanel
     private void RefreshRows(JsonObject root)
     {
         _rows.Children.Clear(); var selected = Selected(root);
-        bool detailed = selected is not null && (_section is "properties" or "components" or "types");
+        bool detailed = selected is not null && (_section is "properties" or "components" or "types" or "templates");
         _heading.IsVisible = !detailed;
         _rows.Margin = detailed ? new Thickness(15, 10, 15, 12) : new Thickness(0);
         _heading.Text = selected is null ? "请选择资源" : ResourceName(selected) + " · " + _resource;

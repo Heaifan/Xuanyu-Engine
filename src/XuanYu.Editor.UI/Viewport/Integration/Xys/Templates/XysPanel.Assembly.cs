@@ -35,7 +35,7 @@ internal sealed partial class XysPanel
         var choice = new ComboBox { ItemsSource = entries.Select(p => p.Value.Name + " · " + p.Key).ToArray(), SelectedIndex = 0, MinWidth = 250 };
         ShowForm("选择组件", choice, () => apply(entries[choice.SelectedIndex].Key));
     }
-    private void EditMember(bool adding) => Run(() =>
+    private void EditMember(bool adding, bool batch = true) => Run(() =>
     {
         RequireValidSource(); if (!adding && _field.Length == 0) return;
         var member = adding ? null : Member(Root);
@@ -45,11 +45,11 @@ internal sealed partial class XysPanel
         var name = new TextBox { Text = adding ? templates[0].Name : ResourceName(member!), MinWidth = 280 };
         var count = new TextBox { Text = "1" };
         var body = new StackPanel { Spacing = 4 }; AddInput(body, "来源模板", choice); AddInput(body, "成员名称", name);
-        if (adding) AddInput(body, "批量添加数量（每个独立 ID）", count);
+        if (adding && batch) AddInput(body, "批量添加数量（每个独立 ID）", count);
         if (adding) choice.SelectionChanged += (_, _) => { if (choice.SelectedIndex >= 0) name.Text = templates[choice.SelectedIndex].Name; };
-        ShowForm(adding ? "添加成员" : "编辑成员", body, () =>
+        ShowForm(adding ? (batch ? "批量添加成员" : "添加成员") : "编辑成员", body, () =>
         {
-            int number = adding ? int.Parse(count.Text ?? "", CultureInfo.InvariantCulture) : 1; string source = templates[choice.SelectedIndex].Id;
+            int number = adding && batch ? int.Parse(count.Text ?? "", CultureInfo.InvariantCulture) : 1; string source = templates[choice.SelectedIndex].Id;
             string id = _field;
             _document.Edit(root =>
             {

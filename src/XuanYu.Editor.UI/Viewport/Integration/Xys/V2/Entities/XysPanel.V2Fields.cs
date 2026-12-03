@@ -7,17 +7,6 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XysPanel
 {
-    private IReadOnlyList<EntityTreeNode> BuildV2Fields(XysComponentUse use)
-    {
-        string component = use.Component.Schema.Id; var root = Root;
-        return use.Component.Fields.Values.Select(field =>
-        {
-            var (definition, inherited, value, overridden) = V2FieldValues(root, Template(root), null, component, field.Id);
-            string label = field.Name + "   " + DisplayJson(value) + (overridden ? "  *" : "");
-            return new EntityTreeNode(component + "/" + field.Id, label, "Types/data", () =>
-            { _field = component; _v2Field = field.Id; RefreshInspector(Root); NavigateSource(); }, []);
-        }).ToArray();
-    }
     private static (JsonObject Definition, JsonNode? Inherited, JsonNode? Value, bool Overridden) V2FieldValues(
         JsonObject root, JsonObject template, JsonObject? member, string component, string field)
     {

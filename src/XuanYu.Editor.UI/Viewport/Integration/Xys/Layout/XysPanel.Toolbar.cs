@@ -14,16 +14,37 @@ internal sealed partial class XysPanel
         Stroke = EditorTheme.TextSub, StrokeThickness = 1.3, Fill = Brushes.Transparent,
         VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false
     };
-    private static Button IconCommand(string tip, string geometry, Action action)
+    private static Control CommandGlyph(string geometry, bool compact)
+    {
+        double size = compact ? 18 : 16;
+        // A fixed icon slot keeps the thin minus centered instead of stretching its path bounds.
+        if (geometry == "M3 7 H13 V9 H3 Z")
+            return new Grid { Width = size, Height = size, VerticalAlignment = VerticalAlignment.Center,
+                IsHitTestVisible = false, Children = { new Border { Width = size - 4, Height = 2,
+                    CornerRadius = new CornerRadius(1), Background = EditorTheme.TextSub,
+                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } } };
+        var icon = ToolGlyph(geometry); icon.Width = icon.Height = size; return icon;
+    }
+    private static void CompactCommand(Button button, double horizontalPadding)
+    {
+        button.Height = button.MinHeight = 28; button.MinWidth = 0;
+        button.Padding = new Thickness(horizontalPadding,0);
+        button.HorizontalContentAlignment = HorizontalAlignment.Center;
+        button.VerticalContentAlignment = VerticalAlignment.Center;
+    }
+    private static Button IconCommand(string tip, string geometry, Action action, bool compact = false)
     {
         var button = Command("", action, tip); button.Width = 28; button.Padding = new Thickness(4,0);
-        button.Content = ToolGlyph(geometry); return button;
+        if (compact) CompactCommand(button, 4);
+        button.Content = CommandGlyph(geometry, compact); return button;
     }
-    private static Button LabeledCommand(string label, string geometry, Action action)
+    private static Button LabeledCommand(string label, string geometry, Action action, bool compact = false)
     {
-        var button = Command(label, action); var icon = ToolGlyph(geometry);
-        var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, FontSize = 13 };
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { icon, text } };
+        var button = Command(label, action); var icon = CommandGlyph(geometry, compact);
+        if (compact) CompactCommand(button, 6);
+        var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center, FontSize = compact ? 12 : 13 };
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = compact ? 4 : 6,
+            Children = { icon, text } };
         return button;
     }
     private Control BuildFileCommands()

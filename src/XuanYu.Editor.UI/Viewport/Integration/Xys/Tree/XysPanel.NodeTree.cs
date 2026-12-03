@@ -7,11 +7,12 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XysPanel
 {
     private sealed record EntityTreeNode(string Key, string Label, string Icon, Action Select,
-        IReadOnlyList<EntityTreeNode> Children, Func<ContextMenu>? Menu = null);
+        IReadOnlyList<EntityTreeNode> Children, Func<ContextMenu>? Menu = null, Guid? Asset = null,
+        string Value = "", string Origin = "");
     private readonly Dictionary<string, HashSet<string>> _treeFolds = new(StringComparer.Ordinal);
     private void AddEntityTree(EntityTreeNode root, string selected, bool expandAll = true) =>
         AddTree(_rows, [root], selected, $"main/{_resource}/{_mode}", expandAll);
-    private void AddTree(StackPanel host, IReadOnlyList<EntityTreeNode> roots, string selected, string scope, bool expandAll = true)
+    private void AddTree(StackPanel host, IReadOnlyList<EntityTreeNode> roots, string selected, string scope, bool expandAll = true, bool definitionColumns = false, bool assemblyColumns = false)
     {
         var panel = new StackPanel(); host.Children.Add(panel);
         if (!_treeFolds.TryGetValue(scope, out var folded))
@@ -33,7 +34,15 @@ internal sealed partial class XysPanel
         {
             var model = new LeftTreeNode(node.Label, node.Icon) { IsExpanded = !folded.Contains(node.Key) };
             if (node.Children.Count > 0) model.Children.Add(new LeftTreeNode("", "Nodes/file"));
-            var row = new LeftTreeRow(model, depth, guides, last); row.Refresh(node.Key == selected);
+            var row = new LeftTreeRow(model, depth, guides, last, AssetThumbnail(node.Asset, 16)); row.Refresh(node.Key == selected);
+            if (definitionColumns || assemblyColumns)
+            {
+                var name = (Control)row.Content!; row.Content = null;
+                row.Content = assemblyColumns ? AssemblyColumns(name, node.Value, node.Origin) : EntityColumns(name, node.Value, node.Origin);
+                row.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
+                row.BorderThickness = new Thickness(1); row.Margin = new Thickness(4, 0);
+                row.Padding = new Thickness(4, 0);
+            }
             if (ReferenceEquals(host, _resources))
             { row.BorderThickness = new Thickness(1); row.Margin = new Thickness(4,0,4,0); }
             if (node.Menu is not null) row.ContextMenu = node.Menu();

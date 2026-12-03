@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using System.Globalization;
@@ -14,22 +15,13 @@ internal sealed partial class XysPanel
     internal bool UsesAsset(Guid id) => _document.Package.Templates.Values.Any(t => t.Representation?.Asset == id);
     private Control AssetPreview(XysRepresentation? representation)
     {
-        var content = new StackPanel { Spacing = 3 };
-        var image = new Button { Content = "+" }; TopToolRow.StyleButton(image);
-        ToolTip.SetTip(image, "图形资产操作");
-        image.Width = 76; image.Height = 76; image.HorizontalAlignment = HorizontalAlignment.Left;
         string? path = null;
         try { if (representation is not null) path = _assetLibrary.Find(representation.Asset); }
-        catch (Exception error) { ToolTip.SetTip(image, error.Message); }
-        if (path is not null)
-        {
-            try
-            {
-                var doc = XyvDocument.CreateBlank(XyvNativeScene.Compile); _assetLibrary.OpenAsset(path, doc);
-                image.Content = new XyvThumbnail(doc.Visual as XyvNativeScene) { Width = 64, Height = 64 };
-            }
-            catch (Exception error) { ToolTip.SetTip(image, error.Message); }
-        }
+        catch (Exception error) { Status(error.Message); }
+        var thumbnail = AssetThumbnail(representation?.Asset, 44);
+        var image = new Button { Content = thumbnail ?? PropertyGlyph("Types/model", 28) };
+        TopToolRow.StyleButton(image); ToolTip.SetTip(image, "图形资产操作");
+        image.Width = image.Height = 52;
         var items = new List<MenuItem> { Menu("从 XYA 选择资产", EditRepresentation),
             Menu("导入 SVG 文件", () => _ = ImportRepresentationAsync()),
             Menu("在 XYV 中新建", () => BeginRepresentationEdit(null)) };
@@ -41,12 +33,13 @@ internal sealed partial class XysPanel
         }
         var menu = new ContextMenu { ItemsSource = items };
         image.ContextMenu = menu; image.Click += (_, _) => menu.Open(image);
-        content.Children.Add(image);
-        content.Children.Add(Hint(path is not null ? System.IO.Path.GetFileNameWithoutExtension(path) :
-            representation is null ? "添加图形" : "资产缺失 · 点击替换"));
-        if (representation is not null)
-            content.Children.Add(Hint(representation.Size + (representation.SizeMode == "pixels" ? " px" : " m")));
-        return content;
+        var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
+        labels.Children.Add(PropertyText(thumbnail is not null && path is not null ? System.IO.Path.GetFileNameWithoutExtension(path) :
+            representation is null ? "未绑定资产" : "资产无法预览 · 点击替换", 13, EditorTheme.TextMain));
+        labels.Children.Add(PropertyText("从 XYA 选择 / 在 XYV 中编辑", 11, EditorTheme.TextSub));
+        if (representation is not null) labels.Children.Add(Hint(representation.Size + (representation.SizeMode == "pixels" ? " px" : " m")));
+        var row = new Grid { ColumnDefinitions = new("52,*"), ColumnSpacing = 9 };
+        Place(row, image, 0); Place(row, labels, 0, 1); return row;
     }
     private void BeginRepresentationEdit(string? path) => Run(() =>
     {
