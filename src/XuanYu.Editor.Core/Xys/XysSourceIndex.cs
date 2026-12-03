@@ -11,7 +11,7 @@ public static class XysSourceIndex
         byte[] bytes = Encoding.UTF8.GetBytes(source);
         if (FindItem(bytes, section, resourceId) is not { } resource) return null;
         int offset = resource.Start, length = resource.Length;
-        string identity = collection == "components" ? "ref" : "id";
+        string identity = collection is "components" or "properties" ? "ref" : "id";
         if (fieldId.Length > 0)
         {
             var data = bytes.AsSpan(offset, length);
@@ -21,10 +21,8 @@ public static class XysSourceIndex
         }
         var id = IdRange(bytes.AsSpan(offset, length), fieldId.Length == 0 ? "id" : identity);
         int start = offset + id.Start;
-        return (Encoding.UTF8.GetCharCount(bytes.AsSpan(0, start)),
-            Encoding.UTF8.GetCharCount(bytes.AsSpan(start, id.Length)));
+        return (Encoding.UTF8.GetCharCount(bytes.AsSpan(0, start)), Encoding.UTF8.GetCharCount(bytes.AsSpan(start, id.Length)));
     }
-
     private static (int Start, int Length)? FindItem(ReadOnlySpan<byte> source, string key, string id, string identity = "id")
     {
         var reader = new Utf8JsonReader(source); reader.Read();
@@ -36,14 +34,12 @@ public static class XysSourceIndex
             {
                 int start = (int)reader.TokenStartIndex;
                 using var item = JsonDocument.ParseValue(ref reader);
-                if (item.RootElement.GetProperty(identity).GetString() == id)
-                    return (start, (int)reader.BytesConsumed - start);
+                if (item.RootElement.GetProperty(identity).GetString() == id) return (start, (int)reader.BytesConsumed - start);
             }
             return null;
         }
         return null;
     }
-
     private static (int Start, int Length) IdRange(ReadOnlySpan<byte> source, string identity)
     {
         var reader = new Utf8JsonReader(source); reader.Read();

@@ -25,13 +25,12 @@ internal sealed partial class XysPanel
             if (direct && _mode != 4) SelectDefinitionNode(member.Id);
             else
             {
-                _field = "";
-                _inspector.Children.Clear();
+                _field = ""; _inspector.Children.Clear();
                 var panel = InspectorSection("成员 · " + member.Name);
                 panel.Children.Add(Property("来源模板", Hint(source.Name)));
-                panel.Children.Add(Property("数量", Hint(member.Count.ToString())));
+                panel.Children.Add(Property("稳定 ID", Hint(member.Id)));
                 panel.Children.Add(Property("每份展开", Hint(source.EntityCount.ToString())));
-                panel.Children.Add(Hint("此节点由来源组合定义。"));
+                panel.Children.Add(Hint("只读引用节点。编辑所属模板会影响该模板的引用。"));
                 panel.Children.Add(Command("打开所属模板编辑", OpenOwner));
                 panel.Children.Add(Command("打开来源模板", OpenSource));
             }
@@ -41,6 +40,6 @@ internal sealed partial class XysPanel
             Menu("打开来源模板", OpenSource), Menu("复制成员", () => { _field = member.Id; CopyTemplateMember(); }),
             Menu("删除成员", () => { _field = member.Id; RemoveTemplateMember(); }) }
             : new[] { Menu("打开所属模板编辑", OpenOwner), Menu("打开来源模板", OpenSource) } };
-        return new(path, member.Name + "  ×" + member.Count, "Types/data", Select, children, Context);
+        return new(path, member.Name, "Types/data", Select, children, Context);
     }
 }

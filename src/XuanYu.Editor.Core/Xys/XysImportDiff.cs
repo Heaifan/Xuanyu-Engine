@@ -10,11 +10,11 @@ internal static class XysImportDiff
         var before = JsonNode.Parse(original.ToJson())!.AsObject();
         var after = JsonNode.Parse(candidate.ToJson())!.AsObject();
         var changes = new List<string>();
-        foreach (string section in XysResourceEdits.Sections)
-            CompareArray(before[section]!.AsArray(), after[section]!.AsArray(), section, changes);
+        foreach (var entry in before)
+            if (entry.Value is JsonArray array)
+                CompareArray(array, after[entry.Key]!.AsArray(), entry.Key, changes);
         return changes.ToArray();
     }
-
     private static void CompareArray(JsonArray before, JsonArray after, string path, List<string> changes)
     {
         var old = before.OfType<JsonObject>().ToDictionary(XysResourceEdits.Id);

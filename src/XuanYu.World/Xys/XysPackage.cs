@@ -14,26 +14,32 @@ public sealed class XysPackage
     };
     public JsonElement Source => _source;
     public IReadOnlyDictionary<string, XysType> Types { get; }
+    public IReadOnlyDictionary<string, XysField> Properties { get; }
     public IReadOnlyDictionary<string, XysComponent> Components { get; }
     public IReadOnlyDictionary<string, XysTemplate> Templates { get; }
 
+    public const string Version = "0.2.0";
     private XysPackage(JsonElement source)
     {
         _source = source;
-        XysJson.Shape(source, "format version types components relationTypes templates",
-            "format version types components relationTypes templates");
-        if (XysJson.Text(source.GetProperty("format")) != "XYS" || XysJson.Text(source.GetProperty("version")) != "0.1.0")
-            throw new InvalidDataException("不支持的 XYS 协议版本。");
+        if (source.ValueKind != JsonValueKind.Object ||
+            !source.TryGetProperty("version", out var version) || version.ValueKind != JsonValueKind.String ||
+            version.GetString() != Version)
+            throw new InvalidDataException("XYS 仅支持 0.2.0 协议，请使用新版资源包。");
+        const string keys = "format version types properties components templates";
+        XysJson.Shape(source, keys, keys);
+        if (XysJson.Text(source.GetProperty("format")) != "XYS")
+            throw new InvalidDataException("无效的 XYS 资源包。");
         var resolver = new XysTypeResolver(source.GetProperty("types"));
         Types = new ReadOnlyDictionary<string, XysType>(resolver.Types.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal));
+        Properties = new ReadOnlyDictionary<string, XysField>(XysJson.Array(source.GetProperty("properties"))
+            .Select(v => XysField.Read(v, resolver, "property.")).ToDictionary(p => p.Id, StringComparer.Ordinal));
         Components = new ReadOnlyDictionary<string, XysComponent>(XysJson.Array(source.GetProperty("components"))
-            .Select(v => XysComponent.Read(v, resolver)).ToDictionary(v => v.Schema.Id, StringComparer.Ordinal));
+            .Select(v => XysComponent.Read(v, Properties)).ToDictionary(v => v.Schema.Id, StringComparer.Ordinal));
         var templates = XysJson.Array(source.GetProperty("templates"))
             .Select(v => XysTemplate.Read(v, Components)).ToDictionary(v => v.Id, StringComparer.Ordinal);
         XysCompositionGraph.Compile(source, templates, Components);
         Templates = new ReadOnlyDictionary<string, XysTemplate>(templates);
-        // 关系路径解析和引用绑定留待 XYS-03。
-        XysCompositionShape.Validate(source, Components);
     }
 
     public static XysPackage Parse(string json)

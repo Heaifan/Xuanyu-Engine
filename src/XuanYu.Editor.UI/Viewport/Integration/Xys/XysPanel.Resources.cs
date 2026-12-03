@@ -1,64 +1,63 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
 using System.Text.Json.Nodes;
-using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.Xys;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XysPanel
 {
-    private readonly HashSet<string> _collapsedResources = [];
     private void RefreshResources()
     {
         _resources.Children.Clear(); var root = Root; string search = _search.Text ?? "";
-        foreach (var (key, label, mode) in new[] { ("types", "值类型", 0), ("components", "属性组件", 1),
-            ("relationTypes", "关系定义", 3), ("templates", "实体模板", 2) })
+        var groups = new List<EntityTreeNode>();
+        foreach (var (key, label, mode) in new[] { ("properties", "属性库", 0), ("types", "值类型", 0), ("components", "组件库", 1),
+            ("templates", "实体库", 2) })
         {
-            var matches = root[key]!.AsArray().OfType<JsonObject>().Where(node =>
-                ResourceName(node).Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                XysResourceEdits.Id(node).Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
-            bool expanded = search.Length > 0 || !_collapsedResources.Contains(key);
-            var group = new LeftTreeNode($"{label}  ({matches.Length})", "Nodes/folder") { IsExpanded = expanded };
-            if (matches.Length > 0) group.Children.Add(new LeftTreeNode("", "Nodes/file"));
-            var header = new LeftTreeRow(group, 0, [], true);
-            void Toggle() { if (!_collapsedResources.Add(key)) _collapsedResources.Remove(key); RefreshResources(); }
-            header.ExpandRequested += Toggle; header.Click += (_, _) => Toggle();
-            _resources.Children.Add(header);
-            if (!expanded) continue;
-            for (int i = 0; i < matches.Length; i++)
+            if (root[key] is not JsonArray array) continue;
+            var matches = array.OfType<JsonObject>().Where(node => ResourceName(node).Contains(search, StringComparison.OrdinalIgnoreCase)
+                || XysResourceEdits.Id(node).Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
+            EntityTreeNode[] nodes;
+            if (key == "templates")
             {
-                var node = matches[i]; string id = XysResourceEdits.Id(node), name = ResourceName(node);
-                int destination = key == "templates" ? (_mode == 4 ? 4 : node["members"] is JsonArray { Count: > 0 } ? 3 : mode) : mode;
-                var row = new LeftTreeRow(new LeftTreeNode(name, "Types/data"), 1, [], i == matches.Length - 1);
-                row.Refresh(_section == key && _resource == id); ToolTip.SetTip(row, id);
-                row.Click += (_, _) => SelectResource(key, id, destination);
-                row.ContextMenu = ResourceMenu(key, id);
-                _resources.Children.Add(row);
+                bool IsComposite(JsonObject n) => _document.Package.Templates[XysResourceEdits.Id(n)].Members.Count > 0;
+                nodes = [Folder("base", "基础模板", matches.Where(n => !IsComposite(n)).Select(n => ResourceNode(key, mode, n)).ToArray()),
+                    Folder("composite", "复合模板", matches.Where(IsComposite).Select(n => ResourceNode(key, mode, n)).ToArray())];
             }
+            else nodes = matches.Select(node => ResourceNode(key, mode, node)).ToArray();
+            groups.Add(Folder(key, $"{label} ({matches.Length})", nodes));
         }
+        _resourceCount.Text = $"{root.Where(p => p.Value is JsonArray).Sum(p => ((JsonArray)p.Value!).Count)} 项资源";
+        AddTree(_resources, groups, _section == "templates" && _mode == 3 && _field.Length > 0 ? _resource + "/" + _field : _resource, search.Length == 0 ? "resources" : "search");
+    }
+    private static EntityTreeNode Folder(string key, string label, IReadOnlyList<EntityTreeNode> children) =>
+        new(key, label, "Nodes/folder", () => { }, children);
+    private EntityTreeNode ResourceNode(string section, int mode, JsonObject node)
+    {
+        string id = XysResourceEdits.Id(node); int destination = section == "templates" && node["members"] is JsonArray { Count: > 0 } ? 3 : mode;
+        IReadOnlyList<EntityTreeNode> children = section == "templates" ? BuildResourceMembers(id, id) : [];
+        string icon = section switch { "properties" => "Nodes/file", "types" => "Types/code", "templates" => "Types/model", _ => "Types/data" };
+        return new(id, ResourceName(node), icon, () => SelectResource(section, id, destination), children, () => ResourceMenu(section, id));
     }
     private ContextMenu ResourceMenu(string section, string id) => new() { ItemsSource = new[]
-    { Menu("重命名", () => ResourceName(section, id)), Menu("复制", () => CopyResource(section, id)),
-        Menu("删除", () => DeleteResource(section, id)) } };
+    { Menu("重命名", () => ResourceName(section, id)), Menu("复制", () => CopyResource(section, id)), Menu("删除", () => DeleteResource(section, id)) } };
     private static MenuItem Menu(string title, Action action)
     { var menu = new MenuItem { Header = title }; menu.Click += (_, _) => action(); return menu; }
-    private void NewResource() => Run(() =>
+    private void NewResource() => NewResource(_section);
+    private void NewResource(string section) => Run(() =>
     {
-        RequireValidSource();
-        if (_mode == 4) { Status("请切换至模板或组合模式创建资源。"); return; }
-        string section = _section;
-        var name = new TextBox { Text = section switch { "types" => "新类型", "components" => "新组件", "templates" => _mode == 3 ? "新组合" : "新模板", _ => "新关系" }, MinWidth = 230 };
-        var kind = new ComboBox { ItemsSource = new[] { "enum", "struct" }, SelectedIndex = 0 };
+        RequireValidSource(); if (_mode == 4) { Status("请切换至定义或组合结构。"); return; }
+        if (section == "properties") { ShowEntryForm(XysV2Edits.NewProperty(), "property", true); return; }
+        var name = new TextBox { Text = section switch { "types" => "新类型", "components" => "新组件", "templates" => "新实体", _ => throw new InvalidOperationException("未知资源类别。") }, MinWidth = 230 };
+        var kind = new ComboBox { ItemsSource = new[] { "枚举（Enum）", "结构体（Struct）" }, SelectedIndex = 0 };
         var body = new StackPanel { Spacing = 5, Children = { Hint("名称"), name } };
         if (section == "types") { body.Children.Add(Hint("类型种类")); body.Children.Add(kind); }
-        ShowForm("新建资源", body, () =>
+        ShowForm(section == "types" ? "新建自定义值类型" : "新建资源", body, () =>
         {
-            var node = XysResourceEdits.Create(section, name.Text ?? "", (string)kind.SelectedItem!);
-            if (section == "templates" && _mode == 3) node["members"] = new JsonArray();
+            var node = section == "components" ? XysV2Edits.NewComponent(name.Text ?? "") :
+                XysResourceEdits.Create(section, name.Text ?? "", kind.SelectedIndex == 0 ? "enum" : "struct");
             _document.Edit(root => root[section]!.AsArray().Add(node));
-            _resource = XysResourceEdits.Id(node); _field = ""; Refresh(true); AutoSave();
+            _section = section;
+            _resource = XysResourceEdits.Id(node); _field = _v2Field = ""; Refresh(true); AutoSave();
         });
     });
     private void ResourceName(string section, string id) => Run(() =>
@@ -68,8 +67,9 @@ internal sealed partial class XysPanel
     });
     private void CopyResource(string section, string id) => Commit(root =>
     {
-        var copy = XysResourceEdits.Copy(XysResourceEdits.Resource(root, section, id), section switch { "types" => "type.", "components" => "cmp.", "templates" => "tpl.", _ => "rel." });
-        root[section]!.AsArray().Add(copy); _section = section; _resource = XysResourceEdits.Id(copy); _field = ""; _mode = section switch { "types" => 0, "components" => 1, "templates" => copy["members"] is JsonArray { Count: > 0 } ? 3 : 2, _ => 3 };
+        var copy = XysResourceEdits.Copy(XysResourceEdits.Resource(root, section, id), section switch { "properties" => "property.", "types" => "type.", "components" => "cmp.", "templates" => "tpl.", _ => throw new InvalidOperationException("未知资源类别。") });
+        root[section]!.AsArray().Add(copy); _section = section; _resource = XysResourceEdits.Id(copy); _field = _v2Field = "";
+        _mode = section switch { "properties" or "types" => 0, "components" => 1, "templates" => copy["members"] is JsonArray { Count: > 0 } ? 3 : 2, _ => throw new InvalidOperationException("未知资源类别。") };
     });
     private void DeleteResource(string section, string id) => Run(() =>
     {

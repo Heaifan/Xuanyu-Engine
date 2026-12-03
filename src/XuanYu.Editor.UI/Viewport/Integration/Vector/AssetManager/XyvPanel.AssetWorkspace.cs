@@ -10,6 +10,7 @@ internal sealed partial class XyvPanel
     private XyaPanel? _assetWorkspace;
     private XysPanel? _entityWorkspace;
     private int _workspaceMode;
+    private Grid _workspaceToolbar = null!;
     private readonly ComboBox _toolMode = new()
     {
         MinWidth = 144, Height = EditorControlStyles.Height,
@@ -18,13 +19,15 @@ internal sealed partial class XyvPanel
     internal Func<Guid,bool>? AssetInUse { get; set; }
     private Control BuildAssetWorkspaceToolbar()
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+        var row = _workspaceToolbar = new Grid { ColumnDefinitions = new("Auto,Auto,Auto,*"), ColumnSpacing = 4,
             VerticalAlignment = VerticalAlignment.Center };
         ToolTip.SetTip(_toolMode, "切换工具工作区");
         row.Children.Add(_toolMode);
-        _vectorToolbar = BuildModeToolbar(); row.Children.Add(_vectorToolbar);
-        row.Children.Add(BuildXysReturnCommands());
-        _xysToolbarHost = new ContentControl { IsVisible = false }; row.Children.Add(_xysToolbarHost);
+        _vectorToolbar = BuildModeToolbar(); Grid.SetColumn(_vectorToolbar, 1); row.Children.Add(_vectorToolbar);
+        var returns = BuildXysReturnCommands(); Grid.SetColumn(returns, 2); row.Children.Add(returns);
+        _xysToolbarHost = new ContentControl { IsVisible = false, HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        Grid.SetColumn(_xysToolbarHost, 3); row.Children.Add(_xysToolbarHost);
+        SizeChanged += (_, _) => ResizeXysToolbar();
         _toolMode.SelectionChanged += (_, _) => ChangeToolWorkspace();
         return row;
     }
@@ -67,9 +70,11 @@ internal sealed partial class XyvPanel
         ((ContentControl)_xysToolbarHost).Content = _entityWorkspace.Toolbar;
         Child = _entityWorkspace; SetWorkspaceTabs(2);
     }
+    private void ResizeXysToolbar() => _workspaceToolbar.Width = _workspaceMode == 2 && Bounds.Width > 0
+        ? Math.Max(760, Bounds.Width - 8) : double.NaN;
     private void SetWorkspaceTabs(int mode)
     {
-        _workspaceMode = mode;
+        _workspaceMode = mode; ResizeXysToolbar();
         _vectorToolbar.IsVisible = mode == 0; _xysToolbarHost.IsVisible = mode == 2;
         _xysReturnCommands.IsVisible = mode == 0 && _xysAssetEdit is not null;
         if (_toolMode.SelectedIndex != mode) _toolMode.SelectedIndex = mode;

@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using XuanYu.Editor.UI.Left;
 
@@ -7,30 +8,34 @@ internal sealed partial class XysPanel
 {
     private sealed record EntityTreeNode(string Key, string Label, string Icon, Action Select,
         IReadOnlyList<EntityTreeNode> Children, Func<ContextMenu>? Menu = null);
-
-    private void AddEntityTree(EntityTreeNode root, string selected, bool expandAll = true)
+    private readonly Dictionary<string, HashSet<string>> _treeFolds = new(StringComparer.Ordinal);
+    private void AddEntityTree(EntityTreeNode root, string selected, bool expandAll = true) =>
+        AddTree(_rows, [root], selected, $"main/{_resource}/{_mode}", expandAll);
+    private void AddTree(StackPanel host, IReadOnlyList<EntityTreeNode> roots, string selected, string scope, bool expandAll = true)
     {
-        var panel = new StackPanel(); _rows.Children.Add(panel);
-        var folded = new HashSet<string>(StringComparer.Ordinal);
-        if (!expandAll) FoldChildren(root);
+        var panel = new StackPanel(); host.Children.Add(panel);
+        if (!_treeFolds.TryGetValue(scope, out var folded))
+        {
+            _treeFolds[scope] = folded = new HashSet<string>(StringComparer.Ordinal);
+            if (!expandAll) foreach (var root in roots) FoldChildren(root);
+        }
         void FoldChildren(EntityTreeNode node)
         {
             foreach (var child in node.Children)
-            {
-                if (child.Children.Count > 0) folded.Add(child.Key);
-                FoldChildren(child);
-            }
+            { if (child.Children.Count > 0) folded.Add(child.Key); FoldChildren(child); }
         }
         void Paint()
         {
-            panel.Children.Clear(); Render(root, 0, [], true);
+            panel.Children.Clear();
+            for (int i = 0; i < roots.Count; i++) Render(roots[i], 0, [], i == roots.Count - 1);
         }
         void Render(EntityTreeNode node, int depth, bool[] guides, bool last)
         {
             var model = new LeftTreeNode(node.Label, node.Icon) { IsExpanded = !folded.Contains(node.Key) };
             if (node.Children.Count > 0) model.Children.Add(new LeftTreeNode("", "Nodes/file"));
-            var row = new LeftTreeRow(model, depth, guides, last);
-            row.Refresh(node.Key == selected);
+            var row = new LeftTreeRow(model, depth, guides, last); row.Refresh(node.Key == selected);
+            if (ReferenceEquals(host, _resources))
+            { row.BorderThickness = new Thickness(1); row.Margin = new Thickness(4,0,4,0); }
             if (node.Menu is not null) row.ContextMenu = node.Menu();
             row.ExpandRequested += () => { if (!folded.Add(node.Key)) folded.Remove(node.Key); Paint(); };
             row.Click += (_, _) => { selected = node.Key; node.Select(); Paint(); };

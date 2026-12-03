@@ -30,7 +30,7 @@ internal sealed partial class XysPanel
         var editor = new ComboBox { ItemsSource = new[] { "auto", "number", "slider", "checkbox", "select", "text", "multiline", "color", "asset", "entity" },
             SelectedItem = node["editor"]?.GetValue<string>() ?? "auto" };
         AddInput(body, "单位", unit); AddInput(body, "控件提示", editor); AddInput(body, "最小值（可空）", min); AddInput(body, "最大值（可空）", max); AddInput(body, "描述", description);
-        ShowForm(adding ? "添加字段" : "编辑字段", body, () =>
+        ShowForm(kind == "property" ? (adding ? "新建属性" : "编辑属性") : adding ? "添加字段" : "编辑字段", body, () =>
         {
             node["name"] = name.Text ?? ""; node["type"] = JsonNode.Parse(type.Text ?? ""); node["default"] = JsonNode.Parse(initial.Text ?? "");
             SetOptional(node, "unit", unit); SetOptional(node, "description", description);
@@ -40,8 +40,10 @@ internal sealed partial class XysPanel
     private void SaveEntry(JsonObject node, bool adding)
     {
         string id = XysResourceEdits.Id(node);
-        _document.Edit(root => { var list = EntryList(root); if (adding) list.Add(node.DeepClone()); else XysResourceEdits.Replace(list, id, node); });
-        _field = id; Refresh(true); AutoSave();
+        _document.Edit(root => { var list = _section == "properties" ? root["properties"]!.AsArray() : EntryList(root);
+            if (adding) list.Add(node.DeepClone()); else XysResourceEdits.Replace(list, id, node); });
+        if (_section == "properties") { _resource = id; _field = ""; } else _field = id;
+        Refresh(true); AutoSave();
     }
     private static TextBox FieldText(JsonObject node, string key, bool json) => new()
     { Text = node.ContainsKey(key) ? json ? node[key]?.ToJsonString() ?? "null" : node[key]?.GetValue<string>() ?? "" : "" };

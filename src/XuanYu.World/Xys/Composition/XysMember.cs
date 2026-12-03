@@ -9,15 +9,13 @@ public sealed record XysMember(string Id, string Name, string TemplateId, int Co
     internal static XysMember Read(JsonElement node, IReadOnlyDictionary<string, XysComponent> library,
         IReadOnlyDictionary<string, XysTemplate> templates)
     {
-        XysJson.Shape(node, "id name description template count overrides", "id name template");
+        XysJson.Shape(node, "id name description template overrides", "id name template");
         string id = XysJson.Id(node.GetProperty("id"));
         string name = XysJson.Name(node.GetProperty("name"));
         string templateId = XysJson.Id(node.GetProperty("template"), "tpl.");
-        int count = node.TryGetProperty("count", out var number) ? number.GetInt32() : 1;
-        if (count < 1) throw new InvalidDataException("成员数量必须为正整数。");
         var uses = templates[templateId].Components.ToDictionary(v => v.Component.Schema.Id, StringComparer.Ordinal);
         if (node.TryGetProperty("overrides", out var overrides)) ApplyOverrides(overrides, library, uses);
-        return new(id, name, templateId, count, Array.AsReadOnly(uses.Values.ToArray()));
+        return new(id, name, templateId, 1, Array.AsReadOnly(uses.Values.ToArray()));
     }
 
     private static void ApplyOverrides(JsonElement node, IReadOnlyDictionary<string, XysComponent> library,

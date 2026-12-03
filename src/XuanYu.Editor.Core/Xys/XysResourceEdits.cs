@@ -5,7 +5,7 @@ namespace XuanYu.Editor.Xys;
 public static class XysResourceEdits
 {
     public static IReadOnlyList<string> Sections { get; } = Array.AsReadOnly(new[]
-        { "types", "components", "relationTypes", "templates" });
+        { "types", "properties", "components", "templates" });
     public static string Id(JsonNode node) => node["id"]!.GetValue<string>();
     public static JsonObject Find(JsonArray list, string id) => list.OfType<JsonObject>().Single(n => Id(n) == id);
     public static JsonObject Resource(JsonObject root, string section, string id) => Find(root[section]!.AsArray(), id);
@@ -14,8 +14,8 @@ public static class XysResourceEdits
     public static JsonObject Create(string section, string name, string kind = "enum")
     {
         var node = new JsonObject { ["id"] = NewId(section switch
-        { "types" => "type.", "components" => "cmp.", "templates" => "tpl.", _ => "rel." }), ["name"] = name };
-        if (section == "components") node["fields"] = new JsonArray();
+        { "types" => "type.", "components" => "cmp.", "templates" => "tpl.", _ => throw new ArgumentException("未知资源类别。", nameof(section)) }), ["name"] = name };
+        if (section == "components") node["properties"] = new JsonArray();
         if (section == "templates") node["components"] = new JsonArray();
         if (section == "types")
         {

@@ -4,10 +4,10 @@ namespace XuanYu.World.Xys;
 
 public sealed record XysField(string Id, string Name, XysType Type, object? DefaultValue)
 {
-    internal static XysField Read(JsonElement node, XysTypeResolver resolver)
+    internal static XysField Read(JsonElement node, XysTypeResolver resolver, string prefix = "")
     {
         XysJson.Shape(node, "id name type default description unit editor min max", "id name type default");
-        string id = XysJson.Id(node.GetProperty("id"));
+        string id = XysJson.Id(node.GetProperty("id"), prefix);
         string name = XysJson.Name(node.GetProperty("name"));
         XysType type = resolver.Resolve(node.GetProperty("type"));
         ValidateEditor(node);

@@ -17,11 +17,20 @@ public sealed class XysComponent
         Schema = new(id, fields.Select(f => f.Type.CreateField(f.Id, f.DefaultValue)));
     }
 
-    internal static XysComponent Read(JsonElement node, XysTypeResolver resolver)
+    internal static XysComponent Read(JsonElement node, IReadOnlyDictionary<string, XysField> properties)
     {
-        XysJson.Shape(node, "id name fields description", "id name fields");
+        XysJson.Shape(node, "id name properties description", "id name properties");
         return new(XysJson.Id(node.GetProperty("id"), "cmp."), XysJson.Name(node.GetProperty("name")),
-            XysJson.Array(node.GetProperty("fields")).Select(v => XysField.Read(v, resolver)).ToArray());
+            XysJson.Array(node.GetProperty("properties")).Select(v => ResolveProperty(v, properties)).ToArray());
+    }
+
+    private static XysField ResolveProperty(JsonElement node, IReadOnlyDictionary<string, XysField> properties)
+    {
+        XysJson.Shape(node, "ref default", "ref");
+        var definition = properties[XysJson.Id(node.GetProperty("ref"), "property.")];
+        return node.TryGetProperty("default", out var value)
+            ? definition with { DefaultValue = definition.Type.Read(value) }
+            : definition;
     }
 
     internal XysComponentUse Compile(JsonElement? values)

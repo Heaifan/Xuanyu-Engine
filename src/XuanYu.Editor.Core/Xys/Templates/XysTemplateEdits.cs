@@ -23,11 +23,6 @@ public static class XysTemplateEdits
         var values = Object(use, "values");
         if (reset) values.Remove(field); else values[field] = value?.DeepClone();
     }
-    public static JsonObject AddMember(JsonObject template, string source, string name, int count)
-    {
-        var node = new JsonObject { ["id"] = XysResourceEdits.NewId(), ["name"] = name, ["template"] = source, ["count"] = count };
-        Array(template, "members").Add(node); return node;
-    }
     public static void SetMemberValue(JsonObject member, string component, string field, JsonNode? value, bool reset)
     {
         var values = Object(Object(Object(member, "overrides"), "values"), component);
