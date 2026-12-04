@@ -80,9 +80,10 @@ public sealed partial class WorldScene
         _organization = replacement._organization;
     }
 
-    private void Insert(WorldEntity entity)
+    private void Insert(WorldEntity entity) => AttachSceneComponents(entity, _ecs.Create(entity.Id));
+
+    private void AttachSceneComponents(WorldEntity entity, EntityId handle)
     {
-        EntityId handle = _ecs.Create(entity.Id);
         _ecs.Add(handle, entity.Transform.Spatial);
         _ecs.Add(handle, new SceneOrientation(entity.Transform.Rotation, entity.Transform.Scale));
         _ecs.Add(handle, new SceneVisibility(entity.IsVisible));

@@ -45,4 +45,46 @@ public sealed class test_XYVAssetExport
         var target=new XyvDocument(); Assert.Equal(2,target.PasteLayers(copy).Length);
         Assert.Equal(source.Mesh!.Vertices.ToArray(),target.Mesh!.Vertices.ToArray());
     }
+    [Fact]
+    public void ExportGeometryToChosenCompositeFolderKeepsReferenceAndViewBox()
+    {
+        var dir=Directory.CreateTempSubdirectory("xyv-export-");
+        try
+        {
+            var library=new VectorAssetLibrary(dir.FullName); library.EnsureTypedRoots();
+            string folder=library.CreateFolder(VectorAssetLibrary.Composites,"units");
+            var doc=XyvDocument.ParsePreview("<svg xmlns='http://www.w3.org/2000/svg' viewBox='10 20 80 40'><rect x='30' y='25' width='20' height='10'/></svg>");
+            string before=doc.Svg;
+            string path=library.ExportTyped(folder,"unit",doc);
+            Assert.Equal(folder,library.FolderOf(path)); Assert.Equal(before,doc.Svg);
+            var raw=XElement.Load(path); var ns=raw.Name.Namespace;
+            Assert.Single(raw.Descendants(ns+"use")); Assert.Empty(raw.Descendants(ns+"rect")); Assert.Empty(raw.Descendants(ns+"defs"));
+            string element=Assert.Single(library.BrowseFolder(VectorAssetLibrary.Elements));
+            var opened=new XyvDocument(); library.OpenAsset(path,opened);
+            Assert.Equal(library.GetOrCreateId(element),Assert.Single(opened.ReferenceIds));
+            Assert.Equal(doc.ViewBox,opened.ViewBox);
+            Assert.Equal(doc.Mesh!.Vertices.ToArray(),opened.Mesh!.Vertices.ToArray());
+            Assert.Throws<IOException>(()=>library.ExportTyped(folder,"unit",doc));
+            Assert.Equal(2,library.Search("").Count);
+            string again=library.ExportTyped(folder,"another",opened);
+            Assert.Equal(folder,library.FolderOf(again)); Assert.Single(library.BrowseFolder(VectorAssetLibrary.Elements));
+            Assert.Throws<InvalidOperationException>(()=>library.ExportTyped(VectorAssetLibrary.Elements,"invalid",opened));
+            Assert.Equal(3,library.Search("").Count);
+        }
+        finally { dir.Delete(true); }
+    }
+    [Fact]
+    public void ExportGeometryToChosenElementFolderCreatesOnlyOneAsset()
+    {
+        var dir=Directory.CreateTempSubdirectory("xyv-element-");
+        try
+        {
+            var library=new VectorAssetLibrary(dir.FullName);
+            string folder=library.CreateFolder(VectorAssetLibrary.Elements,"units");
+            var doc=new XyvDocument(); doc.AddCircle(30,30,10);
+            string path=library.ExportTyped(folder,"unit",doc);
+            Assert.Equal(folder,library.FolderOf(path)); Assert.Single(library.Search(""));
+        }
+        finally { dir.Delete(true); }
+    }
 }

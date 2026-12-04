@@ -13,8 +13,9 @@ internal sealed class XyvAssetExportForm
     private IReadOnlyList<string> _folders=[];
     private readonly ComboBox _scope, _target, _folder, _symbol, _kind, _range;
     private readonly ContentControl _preview=new() { Height=72 };
+    private readonly TextBlock _notice=new() { FontSize=11, TextWrapping=TextWrapping.Wrap, Foreground=EditorTheme.TextSub };
     private readonly Control _secondsRow, _padRow, _customRow, _folderRow;
-    private bool _animated;
+    private bool _animated, _references;
     public event Action? ScopeChanged;
     public StackPanel Body { get; } = new() { Width=420, Spacing=5 };
     public StackPanel Footer { get; }
@@ -25,7 +26,7 @@ internal sealed class XyvAssetExportForm
     public TextBlock Error { get; } = new() { Classes = { EditorFeedbackStyles.ErrorClass } };
     public Button Confirm { get; } = new() { Content="确认导出" };
     public Button Cancel { get; } = new() { Content="取消" };
-    public SymbolDocumentKind AssetKind { get; private set; }
+    public SymbolDocumentKind AssetKind => VectorAssetLibrary.FolderKind(FolderPath);
     public VectorExportKind Mode => _kind.SelectedIndex==1?VectorExportKind.CurrentFrame:VectorExportKind.Original;
     public VectorExportRange Range => (VectorExportRange)_range.SelectedIndex;
     public bool External => _target.SelectedIndex==1;
@@ -42,12 +43,13 @@ internal sealed class XyvAssetExportForm
         Seconds=new TextBox { Text=FormattableString.Invariant($"{time:0.###}") };
         Body.Children.Add(Field("资产名称",Name)); Body.Children.Add(Field("导出对象",_scope)); Body.Children.Add(Field("导出目标",_target));
         _folderRow=Field("资产分类",_folder); Body.Children.Add(_folderRow);
-        Body.Children.Add(Field("资产类型",_symbol)); Body.Children.Add(Field("SVG 内容",_kind));
+        Body.Children.Add(Field("资产类型",_symbol)); Body.Children.Add(_notice); Body.Children.Add(Field("SVG 内容",_kind));
         _secondsRow=Field("静态帧时间（秒）",Seconds); Body.Children.Add(_secondsRow);
         Body.Children.Add(Field("导出范围",_range));
         _padRow=Field("裁切边距（%）",Padding); _customRow=Field("X Y 宽 高",Custom);
         Body.Children.Add(_padRow); Body.Children.Add(_customRow); Body.Children.Add(Field("对象预览",_preview)); Body.Children.Add(Error);
         _scope.SelectionChanged+=(_,_)=>ScopeChanged?.Invoke();
+        _folder.SelectionChanged+=(_,_)=>UpdateRows();
         _target.SelectionChanged+=(_,_)=>UpdateRows(); _range.SelectionChanged+=(_,_)=>UpdateRows();
         _kind.SelectionChanged+=(_,_)=>{ _range.SelectedIndex=_animated&&Mode==VectorExportKind.Original?1:0; UpdateRows(); };
         UpdateDocument(doc);
@@ -55,12 +57,13 @@ internal sealed class XyvAssetExportForm
     }
     public void UpdateDocument(XyvDocument doc)
     {
-        _animated=doc.Animations.Count>0;
-        AssetKind=doc.ReferenceIds.Count>0 || doc.SymbolKind==SymbolDocumentKind.Composite?SymbolDocumentKind.Composite:SymbolDocumentKind.Primitive;
-        _folders=_library.TypedFolders(AssetKind);
+        _animated=doc.Animations.Count>0; _references=doc.ReferenceIds.Count>0;
+        var preferred=_references || doc.SymbolKind==SymbolDocumentKind.Composite?SymbolDocumentKind.Composite:SymbolDocumentKind.Primitive;
+        string previous=_folder.SelectedIndex>=0?FolderPath:_folderHint;
+        _folders=[.._library.TypedFolders(SymbolDocumentKind.Primitive),.._library.TypedFolders(SymbolDocumentKind.Composite)];
         _folder.ItemsSource=_folders.Select(VectorAssetLibrary.FolderLabel).ToArray();
-        _folder.SelectedIndex=Math.Max(0,Array.IndexOf(_folders.ToArray(),_folderHint));
-        _symbol.ItemsSource=new[]{AssetKind==SymbolDocumentKind.Composite?"组合":"元素"}; _symbol.SelectedIndex=0;
+        int index=Array.IndexOf(_folders.ToArray(),previous);
+        _folder.SelectedIndex=index>=0?index:Array.IndexOf(_folders.ToArray(),VectorAssetLibrary.RootFor(preferred));
         _kind.ItemsSource=_animated?new[]{"完整动画 SVG","指定帧静态 SVG"}:new[]{"静态 SVG"}; _kind.SelectedIndex=0;
         _range.SelectedIndex=_animated?1:0;
         var b=doc.ViewBox; Custom.Text=FormattableString.Invariant($"{b.X} {b.Y} {b.Width} {b.Height}");
@@ -71,6 +74,13 @@ internal sealed class XyvAssetExportForm
     {
         _folderRow.IsVisible=!External; _secondsRow.IsVisible=_animated&&Mode==VectorExportKind.CurrentFrame;
         _padRow.IsVisible=Range==VectorExportRange.Auto; _customRow.IsVisible=Range==VectorExportRange.Custom;
+        if (_folder.SelectedIndex<0) return;
+        var kind=External?(_references?SymbolDocumentKind.Composite:SymbolDocumentKind.Primitive):AssetKind;
+        _symbol.ItemsSource=new[]{kind==SymbolDocumentKind.Composite?"组合":"元素"}; _symbol.SelectedIndex=0;
+        _notice.Text=External?"":kind==SymbolDocumentKind.Composite && !_references
+            ? "将同时在元素库生成“资产名称-元素”，组合引用该元素。"
+            : kind==SymbolDocumentKind.Primitive && _references?"含引用的文档请导出为组合，或先解除引用。":"";
+        _notice.IsVisible=!string.IsNullOrEmpty(_notice.Text);
     }
     private static ComboBox Choice(string[] items,int selected=0) => new()
     { ItemsSource=items,SelectedIndex=items.Length==0?-1:selected,HorizontalAlignment=HorizontalAlignment.Stretch };

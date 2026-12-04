@@ -19,10 +19,16 @@ public sealed partial class XyvDocument
                 node.Attribute("clip-path") is null && node.Attribute("filter") is null && node.Attribute("style") is null &&
                 node.Name.LocalName is ("rect" or "line" or "circle" or "ellipse"))
             {
-                Edit(root => ResizePrimitive(Node(root,index),local)); return;
+                Edit(root =>
+                {
+                    var target=Node(root,index);
+                    LockScaleStrokes(root,target);
+                    ResizePrimitive(target,local);
+                });
+                return;
             }
         }
-        TransformLayer(index,delta);
+        TransformLayer(index,delta,lockStroke:true);
     }
 
     private static void ResizePrimitive(XElement node, Matrix3x2 m)
@@ -56,7 +62,13 @@ public sealed partial class XyvDocument
     {
         var node=Node(_state.Root,index);
         var m=EffectiveMatrix(node)*ParentMatrix(node);
+        if (ReadReference(node) is not null && (string?)node.Attribute(StrokeSpaceAttribute)=="document")
+        {
+            double fixedWidth=SvgMeshReader.ReadNumber(ReferencePaintValue(index,"stroke-width"));
+            return (fixedWidth,fixedWidth);
+        }
         double w=SvgMeshReader.ReadNumber(PaintValue(index,"stroke-width"));
+        if (HasFixedScaleStroke(node)) return (w,w);
         double a=(double)m.M11*m.M11+(double)m.M12*m.M12;
         double b=(double)m.M21*m.M21+(double)m.M22*m.M22;
         double c=(double)m.M11*m.M21+(double)m.M12*m.M22;

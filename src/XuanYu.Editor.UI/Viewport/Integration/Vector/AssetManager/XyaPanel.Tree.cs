@@ -15,19 +15,20 @@ internal sealed partial class XyaPanel
     public void Reload()
     {
         _library.EnsureTypedRoots();
-        var folders=_library.Folders().Where(f=>Picking ? VectorAssetLibrary.FolderKind(f)==SymbolDocumentKind.Composite : VectorAssetLibrary.FolderKind(f)!=SymbolDocumentKind.None).ToArray();
-        if(!folders.Contains(_folder) && !(Picking && _folder==BuiltinFolder))
-            _folder=Picking?VectorAssetLibrary.Composites:VectorAssetLibrary.Elements;
+        bool unitsOnly=Picking && !_managedPicker;
+        var folders=_library.Folders().Where(f=>unitsOnly ? VectorAssetLibrary.FolderKind(f)==SymbolDocumentKind.Composite : VectorAssetLibrary.FolderKind(f)!=SymbolDocumentKind.None).ToArray();
+        if(!folders.Contains(_folder) && !(_builtins is not null && _folder==BuiltinFolder))
+            _folder=unitsOnly?VectorAssetLibrary.Composites:VectorAssetLibrary.Elements;
         var expanded=_nodes.Where(p=>p.Value.IsExpanded).Select(p=>p.Key).ToHashSet();
         if(_nodes.Count==0) { expanded.Add(VectorAssetLibrary.Elements); expanded.Add(VectorAssetLibrary.Composites); }
         _buildingTree=true;
         try
         {
             _folders.Items.Clear(); _nodes.Clear();
-            var roots=Picking?new[]{VectorAssetLibrary.Composites}:new[]{VectorAssetLibrary.Elements,VectorAssetLibrary.Composites};
+            var roots=unitsOnly?new[]{VectorAssetLibrary.Composites}:new[]{VectorAssetLibrary.Elements,VectorAssetLibrary.Composites};
             for(int i=0;i<roots.Length;i++)
                 _folders.Items.Add(BuildFolder(roots[i],folders,expanded,0,[],i==roots.Length-1));
-            if(Picking)
+            if(_builtins is not null)
             {
                 var builtin=new TreeViewItem { Header=EditorNativeTreeLayout.Caption("内置图标",true),Tag=BuiltinFolder };
                 EditorNativeTreeLayout.Apply(builtin,0,[],true);

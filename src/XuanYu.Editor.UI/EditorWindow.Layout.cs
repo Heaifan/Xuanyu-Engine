@@ -8,6 +8,8 @@ public sealed partial class EditorWindow
     private Grid BuildWorkspace(Control viewport)
     {
         var bottom = new LogPanel(_wb);
+        Control center = BuildProjectCenter(viewport);
+        Control right = BuildProjectRight();
         var workspace = new Grid
         {
             ColumnDefinitions = new("236,6,*,6,248"),
@@ -20,8 +22,8 @@ public sealed partial class EditorWindow
         workspace.RowDefinitions[0].MinHeight = 160;
         workspace.RowDefinitions[2].MinHeight = 100;
         Grid.SetColumn(_leftPanel, 0); Grid.SetRowSpan(_leftPanel, 3);
-        Grid.SetColumn(viewport, 2);
-        Grid.SetColumn(_rightHost, 4);
+        Grid.SetColumn(center, 2);
+        Grid.SetColumn(right, 4);
         Grid.SetColumn(bottom, 2); Grid.SetRow(bottom, 2);
         Grid.SetColumnSpan(bottom, 3);
         var leftSplit = MakeSplitter(GridResizeDirection.Columns);
@@ -32,14 +34,14 @@ public sealed partial class EditorWindow
         Grid.SetColumn(bottomSplit, 2); Grid.SetRow(bottomSplit, 1);
         Grid.SetColumnSpan(bottomSplit, 3);
         workspace.Children.Add(_leftPanel);
-        workspace.Children.Add(viewport);
-        workspace.Children.Add(_rightHost);
+        workspace.Children.Add(center);
+        workspace.Children.Add(right);
         workspace.Children.Add(bottom);
         workspace.Children.Add(leftSplit);
         workspace.Children.Add(rightSplit);
         workspace.Children.Add(bottomSplit);
         BindBottomFold(bottom, workspace, bottomSplit);
-        AttachTools(workspace, bottom, bottomSplit, viewport, leftSplit, rightSplit);
+        AttachTools(workspace, bottom, bottomSplit, center, right, leftSplit, rightSplit);
         return workspace;
     }
 

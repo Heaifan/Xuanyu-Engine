@@ -46,7 +46,7 @@ public static class XyvObjectGesture
         if (indices.Count == 1) return Preview(source,tool,indices[0],start,end,snapRotation);
         var draft = source.CreateEditPreview();
         if (GroupFrame(source,indices) is not { } frame) return draft;
-        draft.TransformLayers(indices,Delta(tool,frame.Center,start,end,snapRotation));
+        draft.TransformLayers(indices,Delta(tool,frame.Center,start,end,snapRotation),lockStroke:tool==XyvTool.Scale);
         return draft;
     }
 

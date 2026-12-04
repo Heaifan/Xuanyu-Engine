@@ -48,6 +48,12 @@ internal sealed partial class LeftSceneTree
             unit.Click += (_, _) => createUnit();
             create.Items.Add(unit);
         }
+        if (_deployXys is { } deploy)
+        {
+            MenuItem entity = LeftMenuStyle.Item("XYS 实体", "◇");
+            entity.Click += (_, _) => deploy();
+            create.Items.Add(entity);
+        }
         return create;
     }
 }

@@ -10,7 +10,8 @@ internal sealed partial class XyaPanel : Grid
 {
     private readonly VectorAssetLibrary _library;
     private readonly Func<string,IReadOnlyList<string>>? _builtins;
-    private bool Picking => _builtins is not null;
+    private readonly bool _managedPicker;
+    private bool Picking => _builtins is not null || _managedPicker;
     private const string BuiltinFolder="@builtin";
     private readonly Action<string> _open;
     private readonly Action<SymbolDocumentKind,string> _createSymbol;
@@ -31,10 +32,11 @@ internal sealed partial class XyaPanel : Grid
     private int _page;
     private const int PageSize=60;
     public XyaPanel(VectorAssetLibrary library,Action<string> open,Func<string,Action,Button> tile,Func<Guid,bool> inUse,
-        Action<SymbolDocumentKind,string> createSymbol, Func<string,IReadOnlyList<string>>? builtins=null)
+        Action<SymbolDocumentKind,string> createSymbol, Func<string,IReadOnlyList<string>>? builtins=null, bool managedPicker=false)
     {
         _library=library; _library.EnsureTypedRoots(); _open=open; _tile=tile; _inUse=inUse; _createSymbol=createSymbol; _builtins=builtins;
-        if(Picking) _folder=VectorAssetLibrary.Composites;
+        _managedPicker=managedPicker;
+        if(Picking && !_managedPicker) _folder=VectorAssetLibrary.Composites;
         ColumnDefinitions=new(Picking?"160,6,*,6,168":"200,6,*,6,220"); RowDefinitions=new($"Auto,*,{EditorContainerStyles.StatusHeight}");
         var commands=new WrapPanel { Margin=new Thickness(4),Background=EditorTheme.PanelHeaderBg };
         if(!Picking) BuildManagementCommands(commands);

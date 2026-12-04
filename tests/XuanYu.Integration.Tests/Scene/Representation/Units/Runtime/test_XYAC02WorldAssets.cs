@@ -24,7 +24,8 @@ public sealed class test_XYAC02WorldAssets
     [Fact]
     public void RealCompositeCanPreviewAndBindWithSharedMesh()
     {
-        var scene=new PreviewScene(); var library=scene.ManagedAssetLibrary;
+        using var isolated = new TestAssetProject();
+        var scene=new PreviewScene(isolated.Root); var library=scene.ManagedAssetLibrary;
         library.EnsureTypedRoots(); string name="c02-test-"+Guid.NewGuid().ToString("N");
         string elements=library.CreateFolder(VectorAssetLibrary.Elements,name);
         string composites=library.CreateFolder(VectorAssetLibrary.Composites,name);
@@ -45,7 +46,7 @@ public sealed class test_XYAC02WorldAssets
             Assert.Equal(a.Id,b.Id); Assert.Same(mesh,scene.SvgAssets.Resolve(a.Id));
             Assert.Equal(file,scene.GetSymbolAsset(second.Id)!.SourcePath);
             Assert.Same(mesh,scene.ResolveSymbolPreview(file));
-            cross=Source("<path d='M10 10L90 90 M90 10L10 90' fill='none' stroke='blue' stroke-linecap='round' stroke-width='4'/>");
+            cross=Source("<path d='M10 10L90 90 M90 10L10 90' fill='none' stroke='blue' stroke-width='4'/>");
             library.Update(crossPath,cross);
             var updated=scene.ResolveSymbolPreview(file); Assert.NotSame(mesh,updated);
             Assert.Same(updated,scene.ResolveSymbolPreview(file));

@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace XuanYu.World.Ecs;
 
 public sealed class DynamicComponentSchema
@@ -5,6 +7,7 @@ public sealed class DynamicComponentSchema
     public string Id { get; }
     public IReadOnlyList<DynamicField> Fields { get; }
     public ComponentType ComponentType { get; }
+    internal JsonElement? SourceDefinition { get; set; }
 
     public DynamicComponentSchema(string id, IEnumerable<DynamicField> fields)
     {

@@ -36,6 +36,7 @@ public sealed class XysPackage
             .Select(v => XysField.Read(v, resolver, "property.")).ToDictionary(p => p.Id, StringComparer.Ordinal));
         Components = new ReadOnlyDictionary<string, XysComponent>(XysJson.Array(source.GetProperty("components"))
             .Select(v => XysComponent.Read(v, Properties)).ToDictionary(v => v.Schema.Id, StringComparer.Ordinal));
+        XysSchemaDefinition.Attach(source, Components);
         var templates = XysJson.Array(source.GetProperty("templates"))
             .Select(v => XysTemplate.Read(v, Components)).ToDictionary(v => v.Id, StringComparer.Ordinal);
         XysCompositionGraph.Compile(source, templates, Components);
@@ -70,7 +71,7 @@ public sealed class XysPackage
         var definition = Templates[template];
         if (definition.HasComposition) throw new InvalidOperationException("复合模板请使用 Instantiate。");
         foreach (var component in definition.Components)
-            if (!ReferenceEquals(world.GetDynamicSchema(component.Component.Schema.Id), component.Component.Schema))
+            if (!XysSchemaDefinition.Matches(world.GetDynamicSchema(component.Component.Schema.Id), component.Component.Schema))
                 throw new InvalidOperationException("模板与世界注册的组件定义不一致。");
         EntityId entity = world.Create();
         foreach (var component in definition.Components) component.Attach(world, entity);

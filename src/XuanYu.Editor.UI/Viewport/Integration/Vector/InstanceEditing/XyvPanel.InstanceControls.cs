@@ -40,7 +40,7 @@ internal sealed partial class XyvPanel
         PrepareSourceEdit(); if(_animationMode) PauseAnimation(); int index=_layers.SelectedIndex;
         if(index<0 || _document.ReferenceId(index) is null || _document.Pivot(index) is not { } center)
             throw new InvalidOperationException("请选择有可见几何的引用图层。");
-        _document.TransformLayer(index,Matrix3x2.CreateScale(x,y,new Vector2((float)center.X,(float)center.Y)));
+        _document.TransformLayer(index,Matrix3x2.CreateScale(x,y,new Vector2((float)center.X,(float)center.Y)),lockStroke:true);
         _instanceScaleX.Text=_instanceScaleY.Text="1"; Refresh(index); if(_animationMode) EnterAnimation(false);
     }
     private void ResetInstance(bool nodes)

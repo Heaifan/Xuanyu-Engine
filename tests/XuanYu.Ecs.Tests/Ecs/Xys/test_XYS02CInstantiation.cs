@@ -59,7 +59,7 @@ public sealed class test_XYS02CInstantiation
     public void IncompatibleSchemasAndExcessiveCounts_RejectBeforeCreatingEntities()
     {
         var package = XysPackage.Parse(Source); var world = new EcsWorld();
-        XysPackage.Parse(Source).Register(world);
+        XysPackage.Parse(Source.Replace("Float64", "Int32", StringComparison.Ordinal)).Register(world);
         Assert.Throws<InvalidOperationException>(() => package.Instantiate(world, "tpl.fleet")); Assert.Equal(0, world.Count);
         var root = JsonNode.Parse(Source)!.AsObject(); var templates = root["templates"]!.AsArray();
         string child = "tpl.person";

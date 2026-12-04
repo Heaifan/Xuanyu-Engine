@@ -6,7 +6,7 @@ namespace XuanYu.Editor.Preview;
 
 public sealed partial class PreviewScene
 {
-    private readonly VectorAssetLibrary _managedAssets = VectorAssetLibrary.ForProject(Environment.CurrentDirectory);
+    private readonly VectorAssetLibrary _managedAssets;
     private readonly Dictionary<string, Guid> _managedIds = [];
     public VectorAssetLibrary ManagedAssetLibrary => _managedAssets;
     public RenderMesh ResolveSymbolPreview(string path) => SvgAssets.Resolve(RegisterSymbolAsset(path).Id);

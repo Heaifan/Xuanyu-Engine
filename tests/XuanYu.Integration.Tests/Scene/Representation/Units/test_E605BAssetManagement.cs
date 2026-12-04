@@ -40,16 +40,16 @@ public sealed class test_E605BAssetManagement : IDisposable
     [Fact]
     public void SavedSceneResolvesManagedGuidAfterAssetRename()
     {
-        var library=VectorAssetLibrary.ForProject(Environment.CurrentDirectory);
+        var library=VectorAssetLibrary.ForProject(_temp.FullName);
         string folder=library.CreateFolder("","test-"+Guid.NewGuid().ToString("N"));
         try
         {
             string original=library.Save(folder,"Before",Shape()); var id=library.GetOrCreateId(original);
-            var scene=new PreviewScene(); var entity=scene.CreateLogicEntity(); scene.BindSymbol(entity.Id,original);
+            var scene=new PreviewScene(_temp.FullName); var entity=scene.CreateLogicEntity(); scene.BindSymbol(entity.Id,original);
             string file=Path.Combine(_temp.FullName,"scene.xyscene"); SceneFile.Save(scene,file);
             string moved=library.Move(original,folder,"After");
             Assert.True(scene.UsesManagedAsset(id)); Assert.Equal(moved,scene.GetSymbolAsset(entity.Id)!.SourcePath);
-            var restored=new PreviewScene(); SceneFile.Load(restored,file);
+            var restored=new PreviewScene(_temp.FullName); SceneFile.Load(restored,file);
             Assert.Equal(moved,restored.GetSymbolAsset(entity.Id)!.SourcePath);
             Assert.True(restored.UsesManagedAsset(id));
         }

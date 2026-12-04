@@ -5,10 +5,10 @@ namespace XuanYu.Editor.Xyv;
 
 public sealed partial class XyvDocument
 {
-    private static void RemapClipboardIds(XElement fragment, Func<string,string>? rename = null)
+    private static void RemapClipboardIds(XElement fragment, Func<string,string>? rename = null, bool preserveExternal = false)
     {
         var map = fragment.Descendants().Attributes("id").ToDictionary(a=>a.Value,a=>rename?.Invoke(a.Value) ?? "copy_"+Guid.NewGuid().ToString("N"));
-        string Resolve(string id) => map.TryGetValue(id,out var replacement) ? replacement :
+        string Resolve(string id) => map.TryGetValue(id,out var replacement) ? replacement : preserveExternal ? id :
             throw new InvalidOperationException($"复制内容依赖未选中的 SVG 对象：{id}。请一并选择依赖对象。");
         foreach (var node in fragment.Descendants())
         {

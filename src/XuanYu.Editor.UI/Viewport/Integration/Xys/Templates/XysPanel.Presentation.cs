@@ -59,17 +59,6 @@ internal sealed partial class XysPanel
         });
         Refresh(true); AutoSave();
     }
-    private void EditRepresentation() => Run(() =>
-    {
-        RequireValidSource(); var paths = _assetLibrary.Search("").ToArray();
-        if (paths.Length == 0) { Status("XYA 当前没有 SVG 资源。"); return; }
-        string target = _resource;
-        var current = _document.Package.Templates[target].Representation;
-        string? path = current is null ? null : _assetLibrary.Find(current.Asset);
-        var choice = new ComboBox { ItemsSource = paths.Select(p => System.IO.Path.GetRelativePath(_assetLibrary.DirectoryPath, p)).ToArray(),
-            SelectedIndex = Math.Max(0, Array.IndexOf(paths, path)), MinWidth = 300 };
-        ShowForm("选择表现资产", choice, () => BindRepresentation(target, _assetLibrary.GetOrCreateId(paths[choice.SelectedIndex])));
-    });
     private void EditRepresentationSize() => Run(() =>
     {
         RequireValidSource(); var current = _document.Package.Templates[_resource].Representation!;

@@ -11,7 +11,7 @@ internal sealed partial class LeftSceneTree : StackPanel
 {
     private readonly PreviewScene _scene;
     private readonly Action _createCube, _createLogic;
-    private readonly Action? _createUnit;
+    private readonly Action? _createUnit, _deployXys;
     private readonly StackPanel _rows = new();
     private readonly LeftTreeNode _root = new("当前场景", "Nodes/scene");
     private readonly LeftTreeNode _meshes = new("本地实体", "Nodes/folder");
@@ -20,12 +20,14 @@ internal sealed partial class LeftSceneTree : StackPanel
 
     private readonly HashSet<Guid> _collapsed = [];
 
-    public LeftSceneTree(PreviewScene scene, Action? createCube = null, Action? createLogic = null, Action? createUnit = null)
+    public LeftSceneTree(PreviewScene scene, Action? createCube = null, Action? createLogic = null,
+        Action? createUnit = null, Action? deployXys = null)
     {
         _scene = scene;
         _createCube = createCube ?? (() => scene.CreateCube());
         _createLogic = createLogic ?? (() => scene.CreateLogicEntity());
         _createUnit = createUnit;
+        _deployXys = deployXys;
         Spacing = 5;
         _root.Children.Add(_meshes);
         Children.Add(new TextBlock

@@ -24,15 +24,15 @@ public sealed class test_XYAC03Animation
         Assert.Empty(clip.Diagnostics); Assert.Equal(1,clip.TrackCount);
         var first = clip.Sample(0,false)!; var second = clip.Sample(1,false)!;
         Assert.Equal(1,Left(second)-Left(first),4);
-        Assert.Same(second,clip.Sample(1.01,false));
-        Assert.Equal(2L,clip.FrameBuildCount);
+        Assert.Same(second,clip.Sample(1.01,false)); Assert.Equal(2L,clip.FrameBuildCount);
         Assert.Same(first,clip.Sample(2,true));
     }
 
     [Fact]
     public void WorldSamplesIndependentEntityOffsetsAndRefreshesDependency()
     {
-        var wb = new Workbench(); var scene = wb.Scene; scene.Camera = null;
+        using var isolated = new TestAssetProject();
+        var wb = new Workbench(managedAssetProjectRoot: isolated.Root); var scene = wb.Scene; scene.Camera = null;
         var library = scene.ManagedAssetLibrary;
         string name = "c03b-test-"+Guid.NewGuid().ToString("N");
         string elements = library.CreateFolder(VectorAssetLibrary.Elements,name);
@@ -49,10 +49,8 @@ public sealed class test_XYAC03Animation
             scene.SetSymbolAnimation(first.Id,new(1,0,false,false));
             scene.SetSymbolAnimation(second.Id,new(1,1,false,false));
             var poses = wb.ViewportDraws(800,600).Where(d => d.Visible && d.Mesh.AssetId == a.Id).Select(d => d.Mesh).ToArray();
-            Assert.Equal(2,poses.Length);
-            Assert.Equal(1,Math.Abs(Left(poses[0])-Left(poses[1])),4);
-            library.Update(part,Document(4));
-            Assert.Empty(scene.RefreshManagedSymbols());
+            Assert.Equal(2,poses.Length); Assert.Equal(1,Math.Abs(Left(poses[0])-Left(poses[1])),4);
+            library.Update(part,Document(4)); Assert.Empty(scene.RefreshManagedSymbols());
             Assert.NotEqual(a.Id,scene.GetSymbolAsset(first.Id)!.Id);
             Assert.Equal(scene.GetSymbolAsset(first.Id)!.Id,scene.GetSymbolAsset(second.Id)!.Id);
             Assert.Equal(1d,scene.GetSymbolAnimation(second.Id)!.Value.Offset);

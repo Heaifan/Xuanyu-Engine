@@ -1,15 +1,11 @@
+using XuanYu.Editor.Xya;
+
 namespace XuanYu.Editor.Xyv;
 
 public sealed partial class VectorAssetLibrary
 {
-    private static string Sidecar(string path) => path + ".asset-id";
-    public Guid GetOrCreateId(string path)
-    {
-        path = AssetPath(path);
-        string meta = Sidecar(path);
-        if (File.Exists(meta)) return ReadId(meta);
-        var id = Guid.NewGuid(); File.WriteAllText(meta, id.ToString("D")); return id;
-    }
+    private static string Sidecar(string path) => AssetIdentityFile.Sidecar(path);
+    public Guid GetOrCreateId(string path) => AssetIdentityFile.GetOrCreate(AssetPath(path));
     public bool HasIdentity(string path, Guid id) => File.Exists(path) && File.Exists(Sidecar(path)) && ReadId(Sidecar(path)) == id;
     public string? Find(Guid id)
     {
@@ -56,6 +52,5 @@ public sealed partial class VectorAssetLibrary
     }
     private static bool IsUnder(string folder, string path) => Path.GetRelativePath(folder, path)
         .Split(Path.DirectorySeparatorChar)[0] != ".." && !Path.IsPathRooted(Path.GetRelativePath(folder, path));
-    private static Guid ReadId(string path) => Guid.TryParse(File.ReadAllText(path), out var id) && id != Guid.Empty
-        ? id : throw new InvalidDataException($"无效资产身份：{path}");
+    private static Guid ReadId(string path) => AssetIdentityFile.Read(path);
 }

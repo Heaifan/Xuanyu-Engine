@@ -22,7 +22,7 @@ internal sealed partial class XysPanel
                     scene = document.Visual as XyvNativeScene;
                 }
             }
-            catch (Exception error) { Console.WriteLine($"[XYS/ￗￊﾲ￺ￍﾼﾱ￪] {id}: {error.Message}"); }
+            catch (Exception error) { Console.WriteLine($"[XYS/\u8D44\u4EA7\u56FE\u6807] {id}: {error.Message}"); }
             _entityIconScenes[id] = scene;
         }
         return scene is null ? null : new XyvThumbnail(scene) { Width = size, Height = size, IsHitTestVisible = false };

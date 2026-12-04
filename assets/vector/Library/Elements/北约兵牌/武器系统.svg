@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="127.193596 96.42669 45.61279 7.146617" width="45.61279" height="7.146617" data-xya-symbol="primitive">
+  <defs>
+    <g id="copy_107a5e9d8a8348f0824bbe9f55c8ef4f">
+      <g role="img" aria-label="友方步枪" fill="black" stroke="none" stroke-width="1">
+        <circle cx="50" cy="50" r="47" fill="#80d9f4" stroke="#111" stroke-width="3" />
+        <g transform="translate(17 17) scale(0.66)" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter" />
+      </g>
+    </g>
+    <g id="copy_bf9ce6ca5d224953a53c713fbea04a64">
+      <g role="img" aria-label="友方步枪" fill="black" stroke="none" stroke-width="1">
+        <g transform="translate(17 17) scale(0.66)" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter">
+          <path d="M50 17V83 M35 30L50 17 65 30" vector-effect="non-scaling-stroke" transform="matrix(1.9950222 0 0 1.9950222 38.127666 -57.40023)" stroke-width="3" data-xya-path-key="36a2e1779b72439385c74d4aa14cd230" />
+        </g>
+      </g>
+    </g>
+    <g id="copy_2f73dfee59644e97b964fe8c4ed69af0">
+      <g role="img" aria-label="武器／武器系统" fill="black" stroke="none" stroke-width="1">
+        <g transform="translate(17 17) scale(0.66)" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter">
+          <path d="M50 17V83" stroke-width="3" data-xya-path-key="551f33907c8d412cbb5f677356a9b522" />
+        </g>
+      </g>
+    </g>
+    <g id="copy_c988642b27ef4b3eb2bfef6b7b4dcd0a">
+      <g role="img" aria-label="武器／武器系统" fill="black" stroke="none" stroke-width="1">
+        <g transform="translate(17 17) scale(0.66)" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter">
+          <path d="M50 17V83" stroke-width="3" vector-effect="non-scaling-stroke" data-xya-path-key="551f33907c8d412cbb5f677356a9b522" />
+        </g>
+      </g>
+    </g>
+  </defs>
+  <g transform="matrix(0 0.99999994 -0.95193213 0 197.5966 49.999996)" data-xyv-id="8f7681bfcf0b45bb88da3634425ed5ae">
+    <title>武器系统</title>
+    <g transform="translate(0 0)" data-xyv-id="20104029f3654cb2bc979f40b37e3e40">
+      <g id="copy_aa8d3ad6052f4f0992724d256b842f41" data-xyv-id="2d42356b073548e482d5ce77fd31b5cc">
+        <g role="img" aria-label="武器／武器系统" fill="black" stroke="none" stroke-width="1" data-xyv-id="4db55a1321794b01a2b033d7a9aa78f4">
+          <g transform="translate(17 17) scale(0.66)" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter" data-xyv-id="b25082472e294ab2a68678bfe5862d11">
+            <path d="M50 17V83" stroke-width="3" vector-effect="non-scaling-stroke" data-xyv-id="be069826f8964145ba582274027d88b6" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

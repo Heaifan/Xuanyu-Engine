@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96.65 46.65 106.7 106.7" width="106.7" height="106.7" data-xya-symbol="composite">
+  <use href="#xya_518e5c24d7a7462bb5a97dfa7b384c89" data-xya-ref="740e1da9-dd76-49df-a577-8e3d1402fc8f" data-xyv-id="e00be9514a2c4c8cae9aec9ee8bb14d1" transform="matrix(1 0 0 1 100 50.000004)">
+    <title>武器形状</title>
+  </use>
+  <use href="#xya_98cfb0c9c02b4aac8d0a5b4731deeff7" data-xya-ref="f44cf3d3-ae43-42a3-a0bd-bfbe8003ef04" data-xyv-id="84cf69b58e054234846d7d70104d4695" transform="matrix(1 0 0 1 42.00002 56.0409)">
+    <title>步枪</title>
+  </use>
+  <use href="#xya_4d56e4c97fbd49b885e7eb6b43f66dd7" data-xya-ref="7087e93d-534c-48a8-a0c1-b8ee35769b90" data-xyv-id="575482b7bd264141b7dfc2b54288bd5c" transform="matrix(1 0 0 1 -1.2397766E-05 5.722046E-06)">
+    <title>武器系统</title>
+  </use>
+</svg>

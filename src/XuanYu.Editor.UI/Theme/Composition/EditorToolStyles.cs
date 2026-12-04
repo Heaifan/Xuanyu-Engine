@@ -13,18 +13,19 @@ public static class EditorToolStyles
         button.Classes.Remove("top-command");
         ApplyButton(button);
         button.Classes.Add("top-command");
-        button.Width = button.MinWidth = 36;
-        button.Height = 34;
-        button.Padding = new Thickness(0);
+        button.Width = double.NaN; button.MinWidth = 0;
+        button.Height = button.MinHeight = 28;
+        button.Padding = new Thickness(6, 0);
+        button.HorizontalContentAlignment = HorizontalAlignment.Center;
+        button.VerticalContentAlignment = VerticalAlignment.Center;
         var icon = new Path { Data = StreamGeometry.Parse(path),
-            Width = 12, Height = 12, Stretch = Stretch.Uniform,
-            Stroke = button.Foreground, StrokeThickness = 1, Fill = Brushes.Transparent,
-            HorizontalAlignment = HorizontalAlignment.Center, ClipToBounds = true };
-        var text = new TextBlock { Text = shortLabel ?? label, FontSize = 8.5,
-            Height = 10, LineHeight = 10, TextAlignment = TextAlignment.Center,
-            Foreground = button.Foreground, HorizontalAlignment = HorizontalAlignment.Center };
-        button.Content = new StackPanel { Orientation = Orientation.Vertical, Spacing = 2,
-            Height = 24, VerticalAlignment = VerticalAlignment.Center,
+            Width = 16, Height = 16, Stretch = Stretch.Uniform,
+            Stroke = button.Foreground, StrokeThickness = 1.3, Fill = Brushes.Transparent,
+            VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        var text = new TextBlock { Text = shortLabel ?? label, FontSize = 12,
+            Foreground = button.Foreground, VerticalAlignment = VerticalAlignment.Center };
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+            VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { icon, text } };
         ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);

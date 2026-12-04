@@ -17,7 +17,7 @@ internal static class XysInstantiator
         if (template.EntityCount > int.MaxValue - world.Count)
             throw new InvalidOperationException("展开实体数量超出当前 ECS 索引容量。");
         foreach (var component in package.Components.Values)
-            if (!ReferenceEquals(world.GetDynamicSchema(component.Schema.Id), component.Schema))
+            if (!XysSchemaDefinition.Matches(world.GetDynamicSchema(component.Schema.Id), component.Schema))
                 throw new InvalidOperationException($"世界注册的组件定义不一致：{component.Schema.Id}");
     }
 

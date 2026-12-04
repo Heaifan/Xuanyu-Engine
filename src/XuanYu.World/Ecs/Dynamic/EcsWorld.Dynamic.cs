@@ -6,6 +6,8 @@ public sealed partial class EcsWorld
 
     public void RegisterDynamic(DynamicComponentSchema schema) => _dynamicSchemas.Add(schema.Id, schema);
     public DynamicComponentSchema GetDynamicSchema(string id) => _dynamicSchemas[id];
+    internal bool TryGetDynamicSchema(string id, out DynamicComponentSchema? schema) =>
+        _dynamicSchemas.TryGetValue(id, out schema);
 
     public bool HasDynamic(EntityId id, string component) => Locate(id).Table.Has(component);
 

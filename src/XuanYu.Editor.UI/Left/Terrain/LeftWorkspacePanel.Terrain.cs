@@ -1,39 +1,69 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using XuanYu.Editor.Pages;
+using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftWorkspacePanel
 {
     private LeftTerrainPanel? _terrainPanel;
-    private Avalonia.Controls.ContextMenu? _terrainMenu;
+    private ContextMenu? _terrainMenu;
+    private LeftProjectPanel? _projectPanel;
+    private Workbench _workbench = null!;
+    private Control _professional = null!;
+    private ProjectResourceDock _dock = null!;
+    private Grid _sections = null!;
+    internal LeftProjectPanel ProjectPanel => _projectPanel!;
+    internal ProjectResourceDock ResourceDock => _dock;
+    internal event Action<bool>? ResourceFocusRequested;
 
     public void BindTerrain(Workbench workbench)
     {
+        _workbench = workbench;
         _terrainPanel = new LeftTerrainPanel(workbench);
         _terrainMenu = _terrainPanel.CreateTerrainMenu();
+        _projectPanel = new LeftProjectPanel(workbench);
+        _professional = Child!;
+        _dock = new ProjectResourceDock(_projectPanel);
+        _sections = new Grid { RowDefinitions = new("*,6,*") };
+        _dock.AddHandler(InputElement.PointerPressedEvent, (_, _) => ResourceFocusRequested?.Invoke(true), RoutingStrategies.Tunnel);
+        _professional.AddHandler(InputElement.PointerPressedEvent, (_, _) => ResourceFocusRequested?.Invoke(false), RoutingStrategies.Tunnel);
+    }
+
+    internal void ReleaseResourceDock()
+    {
+        if (ReferenceEquals(Child, _dock) || ReferenceEquals(Child, _sections)) Child = null;
+        _sections.Children.Clear();
     }
 
     public void SetPage(PageInfo info, string detail)
     {
-        bool isWorld = info.Id == PageId.World;
-        bool isTerrain = info.Id == PageId.Terrain;
-        _headerLabel.Text = isWorld ? "场景树" : info.LeftTitle;
-        _scroll.ContextMenu = isWorld ? _sceneMenu : isTerrain ? _terrainMenu : null;
+        bool project = info.Id == PageId.Project;
+        bool world = info.Id == PageId.World, terrain = info.Id == PageId.Terrain;
+        bool split = !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
+        _headerLabel.Text = world ? "场景树" : info.LeftTitle;
+        _scroll.ContextMenu = world ? _sceneMenu : terrain ? _terrainMenu : null;
         _infoDetail.Text = detail;
-
-        if (isWorld)
+        Control content = world ? _tree : terrain ? _terrainPanel! : _infoPanel;
+        if (world) _tree.Refresh();
+        if (terrain) _terrainPanel!.Refresh();
+        if (!ReferenceEquals(_scroll.Content, content)) _scroll.Content = content;
+        if (info.Id == PageId.Tools) return;
+        var scope = ProjectWorkspaceScope.ForPage(info.Id);
+        _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch
+        { PageId.World => "世界资源管理器", PageId.Terrain => "地形资源管理器", _ => "模拟资源管理器" }, project);
+        Control target = project ? _dock : split ? _sections : _professional;
+        if (ReferenceEquals(Child, target)) return;
+        Child = null; _sections.Children.Clear();
+        if (split)
         {
-            if (!ReferenceEquals(_scroll.Content, _tree))
-                _scroll.Content = _tree;
-            _tree.Refresh();
+            Grid.SetRow(_dock, 0); Grid.SetRow(_professional, 2);
+            var divider = new GridSplitter { ResizeDirection = GridResizeDirection.Rows,
+                ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true, Background = EditorTheme.Border };
+            Grid.SetRow(divider, 1); _sections.Children.Add(_dock); _sections.Children.Add(divider); _sections.Children.Add(_professional);
         }
-        else if (isTerrain)
-        {
-            _terrainPanel!.Refresh();
-            if (!ReferenceEquals(_scroll.Content, _terrainPanel))
-                _scroll.Content = _terrainPanel;
-        }
-        else if (!ReferenceEquals(_scroll.Content, _infoPanel))
-            _scroll.Content = _infoPanel;
+        Child = target;
     }
 }

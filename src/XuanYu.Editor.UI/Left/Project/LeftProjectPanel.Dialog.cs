@@ -1,0 +1,42 @@
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+
+namespace XuanYu.Editor.UI.Left;
+
+internal sealed partial class LeftProjectPanel
+{
+    private void ShowPrompt(string title, string message, Control? input,
+        string confirmLabel, Action commit)
+    {
+        var content = new StackPanel { Spacing = 8, MaxWidth = 360 };
+        content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
+        if (input is not null) content.Children.Add(input);
+        var error = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub };
+        content.Children.Add(error);
+        var cancel = new Button { Content = "取消" };
+        var confirm = new Button { Content = confirmLabel, IsDefault = input is TextBox { AcceptsReturn: false } };
+        EditorControlStyles.ApplyButton(cancel);
+        EditorControlStyles.ApplyButton(confirm);
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        footer.Children.Add(cancel);
+        footer.Children.Add(confirm);
+        var dialog = new CenteredEditorDialog { Title = title, Content = content, Footer = footer };
+        cancel.Click += (_, _) => dialog.Hide();
+        confirm.Click += (_, _) =>
+        {
+            try
+            {
+                if (_wb.IsSimulating) throw new InvalidOperationException("请先停止模拟。");
+                commit();
+                dialog.Hide();
+            }
+            catch (Exception exception)
+            {
+                error.Text = exception.Message;
+                _wb.Log.Write($"[XYA/项目] 操作失败：{exception.Message}");
+            }
+        };
+        dialog.ShowAt(this);
+    }
+}

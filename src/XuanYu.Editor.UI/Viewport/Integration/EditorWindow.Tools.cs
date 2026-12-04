@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using XuanYu.Editor.Pages;
 
 namespace XuanYu.Editor.UI;
 
@@ -10,34 +11,65 @@ public sealed partial class EditorWindow
     internal XyvPanel VectorEditor => _xyv;
     private Control[] _normalToolsLayout = [];
     private LogPanel _workspaceLog = null!;
-    private GridSplitter _workspaceLogSplit = null!;
+    private GridSplitter _workspaceLogSplit = null!, _resourceDockSplit = null!;
     private bool _normalLogFold, _toolsLogFold = true;
+    private bool _resourceInspectorActive;
+    private PageId? _resourcePage;
 
     private void AttachTools(Grid workspace, LogPanel bottom, GridSplitter bottomSplit,
-        Control viewport, GridSplitter leftSplit, GridSplitter rightSplit)
+        Control viewport, Control right, GridSplitter leftSplit, GridSplitter rightSplit)
     {
-        _normalToolsLayout = [_leftPanel, viewport, _rightHost, leftSplit, rightSplit];
-        _workspaceLog = bottom; _workspaceLogSplit = bottomSplit;
+        _normalToolsLayout = [viewport, right, rightSplit];
+        _workspaceLog = bottom; _workspaceLogSplit = bottomSplit; _resourceDockSplit = leftSplit;
         _xyv.AssetInUse = id => _wb.Scene.UsesManagedAsset(id);
         Grid.SetColumnSpan(_xyv, 5); workspace.Children.Add(_xyv);
+        _leftPanel.ResourceFocusRequested += active =>
+        { _resourceInspectorActive = active; RefreshResourceInspector(); };
+        viewport.AddHandler(InputElement.PointerPressedEvent, (_, _) =>
+        { _resourceInspectorActive = false; RefreshResourceInspector(); }, RoutingStrategies.Tunnel);
+        _xyv.PropertyChanged += (_, e) =>
+        { if (e.Property == Border.ChildProperty && _wb.CurrentId == PageId.Tools) UpdateResourceDock(true); };
+        _wb.Project.Changed += SyncUI;
         AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (_xyv.IsVisible) _xyv.HandleWorkspaceShortcut(e);
+            if (_xyv.IsVisible && !_leftPanel.ResourceDock.IsKeyboardFocusWithin) _xyv.HandleWorkspaceShortcut(e);
         }, RoutingStrategies.Tunnel);
     }
 
     private void SetToolsLayout(bool tools)
     {
-        if (_xyv.IsVisible == tools) return;
-        if (tools) _normalLogFold = _workspaceLog.IsFolded;
-        else _toolsLogFold = _workspaceLog.IsFolded;
-        foreach (var control in _normalToolsLayout) control.IsVisible = !tools;
-        _xyv.IsVisible = tools;
-        foreach (var control in new Control[] { _workspaceLog, _workspaceLogSplit })
+        if (_xyv.IsVisible != tools)
         {
-            Grid.SetColumn(control, tools ? 0 : 2);
-            Grid.SetColumnSpan(control, tools ? 5 : 3);
+            if (tools) _normalLogFold = _workspaceLog.IsFolded;
+            else _toolsLogFold = _workspaceLog.IsFolded;
+            foreach (var control in _normalToolsLayout) control.IsVisible = !tools;
+            _xyv.IsVisible = tools;
+            foreach (var control in new Control[] { _workspaceLog, _workspaceLogSplit })
+            {
+                Grid.SetColumn(control, tools ? 0 : 2);
+                Grid.SetColumnSpan(control, tools ? 5 : 3);
+            }
+            _workspaceLog.SetFolded(tools ? _toolsLogFold : _normalLogFold);
         }
-        _workspaceLog.SetFolded(tools ? _toolsLogFold : _normalLogFold);
+        UpdateResourceDock(tools);
+    }
+
+    private void UpdateResourceDock(bool tools)
+    {
+        if (_resourcePage != _wb.CurrentId)
+        { _resourcePage = _wb.CurrentId; _resourceInspectorActive = false; }
+        _leftPanel.IsVisible = _resourceDockSplit.IsVisible = !tools;
+        if (tools && _wb.Project.Current is not null)
+        {
+            _leftPanel.ReleaseResourceDock();
+            var dock = _leftPanel.ResourceDock;
+            bool entity = _xyv.IsEntityTool;
+            dock.SetWorkspace(XuanYu.Editor.Xya.ProjectWorkspaceScope.ForPage(PageId.Tools, entity),
+                entity ? "实体资源管理器" : "图形资源管理器", false);
+            if (!_xyv.SetProjectDock(dock)) _wb.Log.Write("[XYA/工具] 未找到专业 LEFT 布局，资源区未接入。");
+        }
+        else _xyv.SetProjectDock(null);
+        Grid.SetColumn(_xyv, 0); Grid.SetColumnSpan(_xyv, 5);
+        RefreshResourceInspector();
     }
 }

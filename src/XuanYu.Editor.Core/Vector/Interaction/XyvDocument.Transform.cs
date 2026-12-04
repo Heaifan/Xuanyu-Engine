@@ -18,13 +18,18 @@ public sealed partial class XyvDocument
         TransformLayer(index, inverse);
     }
 
-    public void TransformLayer(int index, Matrix3x2 delta)
+    public void TransformLayer(int index, Matrix3x2 delta, bool lockStroke = false)
     {
         if (delta.IsIdentity) return;
-        Edit(root => ApplyLayerDelta(Node(root,index), delta));
+        Edit(root =>
+        {
+            var node = Node(root,index);
+            if (lockStroke) LockScaleStrokes(root,node);
+            ApplyLayerDelta(node,delta);
+        });
     }
 
-    public void TransformLayers(IReadOnlyList<int> indices, Matrix3x2 delta)
+    public void TransformLayers(IReadOnlyList<int> indices, Matrix3x2 delta, bool lockStroke = false)
     {
         if (delta.IsIdentity || indices.Count == 0) return;
         Edit(root =>
@@ -34,7 +39,10 @@ public sealed partial class XyvDocument
             PromoteCompleteClipGroups(selected);
             // 父组和子层同时选中时，子层随父组变换，不再重复应用一次。
             foreach (var node in nodes.Where(n => selected.Contains(n) && !n.Ancestors().Any(selected.Contains)))
+            {
+                if (lockStroke) LockScaleStrokes(root,node);
                 ApplyLayerDelta(node,delta);
+            }
         });
     }
 

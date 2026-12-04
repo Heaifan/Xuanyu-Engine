@@ -34,4 +34,13 @@ public sealed partial class XyvDocument
         var boxes = Enumerable.Range(0, Layers.Count).Select(LayerBounds).OfType<XyvBounds>().ToArray();
         return boxes.Length == 0 ? null : new(boxes.Min(b=>b.Left),boxes.Min(b=>b.Top),boxes.Max(b=>b.Right),boxes.Max(b=>b.Bottom));
     }
+
+    internal XyvDocument CreateReferenceAsset(VectorAssetLibrary library, Guid id)
+    {
+        var result = CreateSymbol(SymbolDocumentKind.Composite, _compileVisual);
+        var box = ViewBox;
+        result.SetCanvasSize(box.X, box.Y, box.Width, box.Height);
+        result.AddReference(library, id, new XyvPoint(box.CenterX, box.CenterY));
+        return result;
+    }
 }

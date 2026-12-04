@@ -6,15 +6,12 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private readonly CheckBox _fixedWidth=new(){Content="缩放时保持线宽"};
     private readonly ComboBox _clipTarget=new(){HorizontalAlignment=HorizontalAlignment.Stretch};
     private readonly TextBox _clockSpeed=new(){Text="1"},_clockDelay=new(){Text="0"};
     private sealed record ClipChoice(int Index,string Label) { public override string ToString()=>Label; }
     private Control BuildReferenceOptions()
     {
         var body=new StackPanel { Spacing=4 };
-        body.Children.Add(_fixedWidth);
-        var width=new WrapPanel(); Add(width,"应用线宽模式",ApplyWidthMode); body.Children.Add(width);
         var form=RightRepresentationEditor.FormBody();
         form.Children.Add(RightRepresentationEditor.Field("裁剪对象",_clipTarget));
         form.Children.Add(RightRepresentationEditor.Field("动画倍速",_clockSpeed));
@@ -25,7 +22,6 @@ internal sealed partial class XyvPanel
     }
     private void RefreshReferenceOptions(int index)
     {
-        _fixedWidth.IsChecked=_document.ReferenceFixedStroke(index);
         var tree=_document.Tree;
         var choices=tree.Where(t=>t.Index!=index && t.Parent==tree[index].Parent && _document.ReferenceId(t.Index) is not null)
             .Select(t=>new ClipChoice(t.Index,t.Label)).ToArray();
@@ -39,14 +35,6 @@ internal sealed partial class XyvPanel
     {
         int index=_layers.SelectedIndex; if(index<0) throw new InvalidOperationException("请选择引用图层。");
         _paintGroup?.SetExpanded(true); RefreshReferenceOptions(index); _clipTarget.Focus(); _clipTarget.IsDropDownOpen=true;
-    }
-    private void ApplyWidthMode()
-    {
-        var ids=_layers.SelectedIds; var flag=_fixedWidth.IsChecked==true;
-        PrepareSourceEdit(); if(_animationMode) PauseAnimation();
-        var indices=ids.Select(_document.IndexOf).Where(i=>i>=0).ToArray();
-        _document.SetReferenceStrokeSpace(_sharedLibrary,indices,flag,ReferenceOwner);
-        Refresh(indices[0]); if(_animationMode) EnterAnimation(false); _layers.SelectIds(ids);
     }
     private void ApplyClip(bool release)
     {

@@ -30,7 +30,7 @@ public sealed partial class EditorWindow : Window
         Background = EditorTheme.WindowBg;
         _topBar = new TopBar(_wb, this, CreateWorldCube, CreateWorldUnit);
         _topBar.SetToolsContent(_xyv.Toolbar);
-        _leftPanel = new LeftWorkspacePanel(_wb.Scene, CreateWorldCube, CreateWorldLogicEntity, CreateWorldUnit);
+        _leftPanel = new LeftWorkspacePanel(_wb.Scene, CreateWorldCube, CreateWorldLogicEntity, CreateWorldUnit, DeployWorldXys);
         _leftPanel.BindTerrain(_wb);
         _inspector = new RightPreviewInspector(_wb.Scene,
             id => _sharedViewport?.ReadG07EntityHeights(id),
@@ -81,7 +81,8 @@ public sealed partial class EditorWindow : Window
             "未选中项目资产。\n\n可通过 TOP 打开或保存 .xyscene 场景；项目资产管理尚未开放。"),
         PageId.Simulation => (
             $"状态：{(_wb.IsSimulating ? "运行中" : "已停止")}\n" +
-            $"目标频率：{SimulationSession.TicksPerSecond} Hz\n\n通过 TOP 开始或停止模拟。",
+            $"目标频率：{SimulationSession.TicksPerSecond} Hz",
+            "通过 TOP 开始或停止模拟。\n" +
             $"累计 Tick：{_wb.Simulation.TickCount}\n" +
             $"模拟时间：{_wb.Simulation.ElapsedSeconds:0.00} s\n" +
             $"运行态实体：{_wb.Simulation.RunningWorld?.Entities.Count ?? 0}"),

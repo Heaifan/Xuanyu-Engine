@@ -16,31 +16,24 @@ public sealed partial class Workbench
     public PreviewScene Scene { get; }
     public WorldScene World => Scene.World;
     private WorldRenderBridge? _runtimeBridge;
-
-    public IReadOnlyList<RenderDraw> RenderDraws =>
-        _runtimeBridge is null ? Scene.Draws
-        : _runtimeBridge.Snapshot(Matrix4x4.Identity);
-
-    public IReadOnlyList<RenderDraw> ViewportDraws(uint width, uint height) =>
-        ComposeEditorDraws(width, height);
-
+    public IReadOnlyList<RenderDraw> RenderDraws => _runtimeBridge is null ? Scene.Draws : _runtimeBridge.Snapshot(Matrix4x4.Identity);
+    public IReadOnlyList<RenderDraw> ViewportDraws(uint width, uint height) => ComposeEditorDraws(width, height);
     public SimulationSession Simulation { get; }
     public bool IsSimulating => Simulation.IsRunning;
-    public string ViewportNote { get; private set; } =
-        "Vulkan 1.3 视口常驻容器（待初始化 GPU）";
+    public string ViewportNote { get; private set; } = "Vulkan 1.3 视口常驻容器（待初始化 GPU）";
     public LogBox Log { get; } = new();
     public event Action? Changed;
 
-    public Workbench(PageId startPage = PageId.World, bool use3D = false)
+    public Workbench(PageId startPage = PageId.World, bool use3D = false, string? managedAssetProjectRoot = null)
     {
         CurrentId = PageCatalog.Get(startPage).Id;
         if (use3D)
         {
-            _terrainPreview = new TerrainPreviewSession(
-                TerrainPreviewMap.CreateBlank(), centered: true);
+            _terrainPreview = new TerrainPreviewSession(TerrainPreviewMap.CreateBlank(),
+                sharedScene: managedAssetProjectRoot is null ? null : new PreviewScene(managedAssetProjectRoot), centered: true);
             Scene = _terrainPreview.Scene;
         }
-        else Scene = PreviewSeed.Create();
+        else Scene = PreviewSeed.Create(managedAssetProjectRoot ?? Environment.CurrentDirectory);
         Simulation = new SimulationSession(World);
         Scene.Changed += () => Changed?.Invoke();
         Scene.Restored += RebindRestoredLocalTerrain;
@@ -50,15 +43,13 @@ public sealed partial class Workbench
     public void BindGpu(GpuInfo gpu)
     {
         ViewportNote = $"GPU 已连接：{gpu.Summary}";
-        Log.Write($"Vulkan 初始化成功：{gpu.Summary}");
-        Changed?.Invoke();
+        Log.Write($"Vulkan 初始化成功：{gpu.Summary}"); Changed?.Invoke();
     }
 
     public void ReportGpuFailure(string reason)
     {
         ViewportNote = $"GPU 初始化失败：{reason}";
-        Log.Error($"Vulkan 初始化失败：{reason}", "Vulkan");
-        Changed?.Invoke();
+        Log.Error($"Vulkan 初始化失败：{reason}", "Vulkan"); Changed?.Invoke();
     }
 
     public void SwitchTo(PageId target)
@@ -66,12 +57,10 @@ public sealed partial class Workbench
         PageInfo info = PageCatalog.Get(target);
         if (CurrentId == info.Id) return;
         ResetCameraKeys();
-        bool refresh = !IsSimulating && CurrentId == PageId.Tools &&
-            info.Id is PageId.World or PageId.Simulation;
+        bool refresh = !IsSimulating && CurrentId == PageId.Tools && info.Id is PageId.World or PageId.Simulation;
         CurrentId = info.Id;
         if (refresh)
             foreach (string error in Scene.RefreshManagedSymbols()) Log.Write($"[XYA/资产刷新] {error}");
-        Log.Write($"切换页面 -> {info.Title}");
-        Changed?.Invoke();
+        Log.Write($"切换页面 -> {info.Title}"); Changed?.Invoke();
     }
 }

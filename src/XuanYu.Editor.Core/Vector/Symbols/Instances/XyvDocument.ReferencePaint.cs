@@ -42,8 +42,8 @@ public sealed partial class XyvDocument
     public void ResetReferencePaint(VectorAssetLibrary library,int index,Guid? owner=null) => Edit(root=>
     {
         var node=Node(root,index);
-        if(ReadReference(node) is null) throw new InvalidOperationException("请选择资产引用。");
-        foreach(var name in ReferencePaintNames.Append("opacity").Append(StrokeSpaceAttribute)) node.SetAttributeValue(name,null);
+        if(ReadReference(node) is null) throw new InvalidOperationException("请选择资产引用图层。");
+        foreach(var name in ReferencePaintNames.Append("opacity")) node.SetAttributeValue(name,null);
         ResolveReferences(root,new ReferenceLoad(library,owner is { } id?[id]:[]));
     });
 

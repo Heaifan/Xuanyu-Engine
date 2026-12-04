@@ -38,14 +38,15 @@ internal sealed partial class XyvPanel
                     throw new InvalidOperationException("来自 XYS 的图形请导出到共享资产库。");
                 if (!form.External && form.Mode==VectorExportKind.CurrentFrame && doc.ReferenceIds.Count>0)
                     throw new InvalidOperationException("组合保存保留源动画；静态帧请选择外部 SVG。");
-                var output = BuildExport(doc.WithAssetKind(form.AssetKind), form.Mode, form.Seconds.Text??"0",
+                var output = BuildExport(doc, form.Mode, form.Seconds.Text??"0",
                     form.Range, form.Padding.Text??"5", form.Custom.Text??"");
                 string name = (form.Name.Text??"").Trim();
                 if (name.Length==0) throw new InvalidOperationException("请输入资产名称。");
                 if (form.External) { dialog.Hide(); await ExportExternalAsync(output,name); return; }
-                string path = _sharedLibrary.SaveTyped(form.FolderPath,name,output);
+                bool wrapped=form.AssetKind==SymbolDocumentKind.Composite && output.ReferenceIds.Count==0;
+                string path = _sharedLibrary.ExportTyped(form.FolderPath,name,output);
                 Guid id = _sharedLibrary.GetOrCreateId(path);
-                if (form.Scope==0 && form.Mode==VectorExportKind.Original)
+                if (!wrapped && form.Scope==0 && form.Mode==VectorExportKind.Original)
                     _assetPages[source]=new(id,form.Range,form.Padding.Text??"5",form.Custom.Text??"",form.AssetKind);
                 dialog.Hide(); _externalLibrary=null; _libraryKind=VectorAssetLibrary.FolderKind(_sharedLibrary.FolderOf(path)); _libraryFolder=_sharedLibrary.FolderOf(path); _libraryPage=0; RefreshAssetViews(); _status.Text=$"已导出资产：{path}";
                 CompleteXysAssetEdit(source, id);
