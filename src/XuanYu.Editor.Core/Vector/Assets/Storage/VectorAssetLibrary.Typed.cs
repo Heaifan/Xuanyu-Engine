@@ -17,7 +17,8 @@ public sealed partial class VectorAssetLibrary
     }
     public void EnsureTypedRoots()
     {
-        Directory.CreateDirectory(Folder(Elements)); Directory.CreateDirectory(Folder(Composites));
+        if (_projectResources is { } project) project.EnsureGraphicsRoots();
+        else { Directory.CreateDirectory(Folder(Elements)); Directory.CreateDirectory(Folder(Composites)); }
     }
     public IReadOnlyList<string> TypedFolders(SymbolDocumentKind kind)
     {

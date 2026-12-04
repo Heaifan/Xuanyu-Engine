@@ -1,7 +1,10 @@
+using XuanYu.Editor.Xya;
+
 namespace XuanYu.Editor.Xyv;
 
-public sealed partial class VectorAssetLibrary(string directory)
+public sealed partial class VectorAssetLibrary(string directory, ProjectResources? projectResources = null)
 {
+    private readonly ProjectResources? _projectResources = projectResources;
     public string DirectoryPath { get; } = Path.GetFullPath(directory);
     public static VectorAssetLibrary ForProject(string root) =>
         new(Path.Combine(root, "assets", "vector", "Library"));
@@ -23,7 +26,9 @@ public sealed partial class VectorAssetLibrary(string directory)
     public string CreateFolder(string parent, string name)
     {
         string path = Path.Combine(Folder(parent), Name(name));
-        Directory.CreateDirectory(path);
+        if (_projectResources is { } project)
+        { EnsureTypedRoots(); project.CreateDirectory(Folder(parent), Path.GetFileName(path)); }
+        else Directory.CreateDirectory(path);
         return Path.GetRelativePath(DirectoryPath, path);
     }
 
@@ -33,10 +38,15 @@ public sealed partial class VectorAssetLibrary(string directory)
         string path = Path.Combine(Folder(folder), Name(name) + ".svg");
         if (document.Layers.Count == 0) throw new InvalidOperationException("空画布不能保存为资产。");
         document = ResolveForSave(document);
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         using var data = new MemoryStream(); WriteAsset(path, document, data);
-        using (var target = new FileStream(path, FileMode.CreateNew, FileAccess.Write)) data.WriteTo(target);
-        GetOrCreateId(path);
+        if (_projectResources is { } project)
+        { EnsureTypedRoots(); project.CreateVectorFile(path, data); }
+        else
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            using (var target = new FileStream(path, FileMode.CreateNew, FileAccess.Write)) data.WriteTo(target);
+            GetOrCreateId(path);
+        }
         return path;
     }
 
@@ -47,7 +57,8 @@ public sealed partial class VectorAssetLibrary(string directory)
         var id = GetOrCreateId(path);
         document = ResolveForSave(document,id);
         using var data = new MemoryStream(); WriteAsset(path, document, data);
-        File.WriteAllBytes(path, data.ToArray());
+        if (_projectResources is { } project) project.UpdateVectorFile(path, data);
+        else File.WriteAllBytes(path, data.ToArray());
         ForgetSource(id);
     }
 

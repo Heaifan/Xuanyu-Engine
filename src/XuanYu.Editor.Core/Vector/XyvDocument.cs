@@ -49,28 +49,29 @@ public sealed partial class XyvDocument
         if (_redo.Count == 0) return;
         _undo.Push(_state); _state = _redo.Pop();
     }
-    private void Edit(Action<XElement> change)
+    private void Edit(Action<XElement> change, bool allowLockChange = false)
     {
         var root = new XElement(_state.Root);
         change(root);
-        Commit(root);
+        Commit(root, allowLockChange);
     }
-    private bool Commit(XElement root)
+    private bool Commit(XElement root, bool allowLockChange = false)
     {
         RemoveDeletedClipTargets(root,_state.Root);
         if (XNode.DeepEquals(root, _state.Root)) return false;
         var next = Compile(root, allowEmpty: true);
         if (XNode.DeepEquals(next.Root, _state.Root)) return false;
-        return CommitState(next);
+        return CommitState(next, allowLockChange);
     }
-    private bool CommitState(State next)
+    private bool CommitState(State next, bool allowLockChange = false)
     {
+        if (!allowLockChange && !_detachedPreview) ValidateLayerLocks(next.Root);
         _undo.Push(_state); _redo.Clear(); _state = next;
         return true;
     }
     private State Compile(XElement root, bool allowEmpty = false)
     {
-        if (_compileVisual is not null) EnsureLayerIds(root);
+        if (_compileVisual is not null || EditableNodes(root).Any(HasLock)) EnsureLayerIds(root);
         var animations = XyvSvgAnimationReader.Read(root);
         var frame = animations.Count == 0 ? root : XyvSvgAnimationReader.BaseFrame(root);
         if (_compileVisual is { } compile)

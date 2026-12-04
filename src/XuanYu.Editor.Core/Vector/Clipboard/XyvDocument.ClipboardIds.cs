@@ -13,6 +13,8 @@ public sealed partial class XyvDocument
         foreach (var node in fragment.Descendants())
         {
             node.SetAttributeValue(IdentityAttribute,null);
+            // 新实例获得独立身份，不继承源资产的编辑锁。
+            node.SetAttributeValue(LayerLockAttribute,null);
             if (node.Attribute("id") is { } id) id.Value = Resolve(id.Value);
             foreach (var attr in node.Attributes().Where(a=>!a.IsNamespaceDeclaration && a.Name.LocalName!="id").ToArray())
             {

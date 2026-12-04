@@ -56,14 +56,14 @@ public sealed partial class XyvDocument
     {
         if(Animations.Count>0 && _state.Root.Descendants().Attributes(InstanceClipAttribute).Any())
             throw new InvalidOperationException("动态裁剪请导出当前帧，完整动画的标准 SVG 裁剪导出尚不支持。");
-        var copy = CreateEditPreview();
+        var copy = CreateExportPreview();
         copy.ApplySource(MaterializeInstanceClips(_state.Root).ToString());
         copy.Edit(root =>
         {
             foreach (var a in root.Descendants().Attributes().Where(a=>a.Name.LocalName is ReferenceAttribute or ReferenceOffsetsAttribute or SourcePathAttribute or StrokeSpaceAttribute or ClockAttribute).ToArray()) a.Remove();
             SetAssetKind(root, SymbolDocumentKind.None);
         });
-        return copy;
+        copy._detachedPreview=false; return copy;
     }
 
     public void DetachReference(int index)

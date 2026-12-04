@@ -9,16 +9,14 @@ internal sealed partial class XysPanel
     private void RefreshRows(JsonObject root)
     {
         _rows.Children.Clear(); var selected = Selected(root);
-        bool detailed = selected is not null && (_section is "properties" or "components" or "types" or "templates");
-        _heading.IsVisible = !detailed;
-        _rows.Margin = detailed ? new Thickness(15, 10, 15, 12) : new Thickness(0);
-        _heading.Text = selected is null ? "请选择资源" : ResourceName(selected) + " · " + _resource;
+        _heading.IsVisible = false;
+        _rows.Margin = selected is not null ? new Thickness(15, 10, 15, 12) : new Thickness(0);
         if (selected is null)
         {
-            _rows.Children.Add(Hint("从左侧选择资源，或创建新的空白定义。"));
-            if (_section == "properties") _rows.Children.Add(Command("自定义值类型", () => NewResource("types")));
+            _emptyWorkspace.Content = BuildEmptyWorkspace();
             return;
         }
+        _emptyWorkspace.Content = null;
         if (_section == "templates") { RefreshTemplateRows(selected); return; }
         if (_section == "properties") { ShowV2Property(selected); return; }
         if (_section == "components") { ShowV2Component(root, selected); return; }

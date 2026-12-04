@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
@@ -27,12 +29,6 @@ internal sealed partial class XyvPanel
             });
             _drawing.Children.Add(button); _toolButtons.Add(tool, button);
         }
-        foreach (string name in new[] { "文字" })
-        {
-            var button = DrawingButton(name, name == "路径" ? "M2 14 C2 2 14 14 14 2 M2 12 V16 M12 2 H16" : "M2 3 H14 M8 3 V14 M5 14 H11");
-            button.IsEnabled = false;
-            PaintDrawingButton(button, false); _drawing.Children.Add(button);
-        }
         PaintTools(XyvTool.Select);
     }
 
@@ -45,6 +41,9 @@ internal sealed partial class XyvPanel
     {
         var button = new Button();
         TopToolRow.ConfigureCompactTool(button, label, path);
+        ((StackPanel)button.Content!).Children[1].IsVisible = false;
+        button.Width = button.Height = 30; button.MinHeight = 0; button.Padding = new Thickness(0);
+        button.HorizontalAlignment = HorizontalAlignment.Center;
         return button;
     }
 

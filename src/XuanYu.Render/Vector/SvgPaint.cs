@@ -10,7 +10,7 @@ internal readonly record struct SvgPaint(string Fill, string Stroke, float Strok
 {
     public static SvgPaint Default => new("black", "none", 1, false, 1, 1, 1, "butt", "miter", 4);
     private const string PaintNames = "fill stroke stroke-width fill-rule fill-opacity stroke-opacity opacity stroke-linecap stroke-linejoin stroke-miterlimit";
-    private const string StyleNames = "id transform style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display role aria-label aria-hidden vector-effect clip-rule clip-path " + PaintNames;
+    private const string StyleNames = "id transform style data-xyv-id data-xyv-pivot data-xyv-anchor-modes data-xyv-locked display role aria-label aria-hidden vector-effect clip-rule clip-path " + PaintNames;
 
     public SvgPaint Apply(XElement e)
     {

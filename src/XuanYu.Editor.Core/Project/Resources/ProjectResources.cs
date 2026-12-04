@@ -1,9 +1,24 @@
+using System.Xml.Linq;
+using XuanYu.Editor.Xyv;
+
 namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources(XyaProject project)
 {
     public XyaProject Project { get; } = project;
+    private VectorAssetLibrary? _graphics;
+    public VectorAssetLibrary Graphics => _graphics ??= new(Path.Combine(Project.RootPath, "Graphics"), this);
     public IReadOnlyList<string> IdentityIssues { get; private set; } = [];
+
+    public XElement ReadVectorPreview(string path)
+    {
+        string file = ResourcePath(path);
+        if (ProjectResourceTypes.Classify(Path.GetFileName(file), false) != ProjectResourceKind.Vector)
+            throw new ArgumentException("预览需要 SVG 资源。", nameof(path));
+        if (!Graphics.Contains(file)) return XElement.Load(file);
+        using var input = Graphics.OpenResolved(file, baseFrame: true);
+        return XElement.Load(input);
+    }
 
     public ProjectFileNode RefreshCatalog()
     {

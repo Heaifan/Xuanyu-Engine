@@ -9,19 +9,16 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XyvPanel
 {
     private readonly StackPanel _instanceControls=new() { Spacing=4,IsVisible=false };
-    private readonly TextBox _instanceOpacity=new() { Text="1" };
     private readonly TextBox _instanceScaleX=new() { Text="1" }, _instanceScaleY=new() { Text="1" };
     private Control BuildInstanceControls()
     {
         _instanceControls.Children.Add(Hint("仅修改当前引用；颜色覆盖已有着色区域。"));
         var form=RightRepresentationEditor.FormBody();
-        form.Children.Add(RightRepresentationEditor.Field("不透明度",_instanceOpacity));
         form.Children.Add(RightRepresentationEditor.Field("相对缩放 X",_instanceScaleX));
         form.Children.Add(RightRepresentationEditor.Field("相对缩放 Y",_instanceScaleY));
         _instanceControls.Children.Add(form);
         var row=new WrapPanel { Orientation=Orientation.Horizontal };
         Add(row,"应用缩放",ApplyInstanceScale);
-        Add(row,"应用透明度",()=>ApplyPaint("opacity",_instanceOpacity.Text??"1"));
         Add(row,"恢复外观",()=>ResetInstance(false));
         Add(row,"恢复节点",()=>ResetInstance(true));
         Add(row,"编辑原件",OpenReferenceSource);
@@ -30,7 +27,7 @@ internal sealed partial class XyvPanel
     private void RefreshInstanceControls(int index,bool selected)
     {
         _instanceControls.IsVisible=selected && _document.ReferenceId(index) is not null;
-        if(_instanceControls.IsVisible) { _instanceOpacity.Text=_document.ReferencePaintValue(index,"opacity"); RefreshReferenceOptions(index); }
+        if(_instanceControls.IsVisible) RefreshReferenceOptions(index);
     }
     private void ApplyInstanceScale()
     {

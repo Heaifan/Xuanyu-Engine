@@ -8,9 +8,35 @@ internal sealed partial class LeftProjectPanel
     private ProjectResourceScope _scope;
     private HashSet<string> _visiblePaths = [];
     internal event Action? RevealAllRequested;
+    internal event Action? ClearSearchRequested;
+    internal event Action<string>? ToolResourceOpenRequested;
+    private string _resourceSearch = "";
+
+    internal void SetResourceSearch(string query)
+    {
+        if (_resourceSearch == query) return;
+        _resourceSearch = query;
+        if (Snapshot is not { } snapshot) return;
+        _building = true;
+        try { RenderSnapshot(snapshot); }
+        finally { _building = false; }
+        ResourceSelectionChanged?.Invoke();
+    }
+
+    private bool CanOpenToolResource(ProjectFileNode node) => !node.IsDirectory && !_wb.IsSimulating &&
+        Context.Resources is { } resources && (resources.Graphics.Contains(node.Path) &&
+        node.Kind == ProjectResourceKind.Vector || resources.EntityPackageFiles().Contains(node.Path));
+
+    internal void RefreshToolTree(string? target)
+    {
+        if (Context.Current is not { } project) return;
+        ShowProjectTree(project);
+        if(target is not null) RevealOperationResult(target);
+    }
 
     private void RevealOperationResult(string path)
     {
+        if (!_nodes.ContainsKey(path)) ClearSearchRequested?.Invoke();
         if (!_nodes.ContainsKey(path)) RevealAllRequested?.Invoke();
         if (_nodes.TryGetValue(path, out var item) && item.Tag is ProjectFileNode node) SelectResource(node);
     }
@@ -32,7 +58,8 @@ internal sealed partial class LeftProjectPanel
         bool expandAll = scopeChanged || Snapshot is null || !_nodes.Comparer.Equals(Snapshot.Path, snapshot.Path);
         string? selected = SelectedNode?.Path;
         _projectTree.Items.Clear(); _nodes.Clear(); Snapshot = snapshot;
-        _visiblePaths = ProjectWorkspaceScope.VisiblePaths(snapshot, _scope);
+        _visiblePaths = ProjectResourceSearch.VisiblePaths(snapshot, _scope, _resourceSearch);
+        expandAll |= _resourceSearch.Trim().Length > 0;
         var root = BuildNode(snapshot, 0, [], true, expanded, expandAll);
         _projectTree.Items.Add(root);
         _projectTree.SelectedItem = !scopeChanged && selected is not null && _nodes.TryGetValue(selected, out var item)

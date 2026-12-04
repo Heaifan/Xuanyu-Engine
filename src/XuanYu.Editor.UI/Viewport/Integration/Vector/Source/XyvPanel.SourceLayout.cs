@@ -12,7 +12,7 @@ internal sealed partial class XyvPanel
     private readonly Button _sourceToggle = new() { Content = "SVG 源码" };
     private readonly StackPanel _viewCommands = new() { Orientation = Orientation.Horizontal, Spacing = 2 };
     private readonly Grid _sourceWorkspace = new() { ColumnDefinitions = new("*,0,0") };
-    private readonly Grid _canvasArea = new() { ColumnDefinitions = new("52,*") };
+    private readonly Grid _canvasArea = new() { ColumnDefinitions = new("46,*") };
     private readonly GridSplitter _sourceSplit = Split(GridResizeDirection.Columns);
     private Control _sourceArea = null!, _sourceEditor = null!;
 
@@ -21,8 +21,8 @@ internal sealed partial class XyvPanel
         var layout = new Grid { RowDefinitions = new("26,*,30") };
         Place(layout, BuildCanvasHeader(), 0);
         Place(_canvasArea, new Border { Background = EditorTheme.PanelHeaderBg,
-            Padding = new Thickness(2, 4), Child = new ScrollViewer { Content = _drawing, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled } }, 0);
-        Place(_canvasArea, _canvas, 0, 1);
+            Padding = new Thickness(4, 4), Child = new ScrollViewer { Content = _drawing, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled } }, 0);
+        Place(_canvasArea, BuildCanvasViewport(), 0, 1);
         _sourceArea = BuildSourceModes();
         Place(_sourceWorkspace, _canvasArea, 0);
         Place(_sourceWorkspace, _sourceSplit, 0, 1);

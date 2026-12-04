@@ -39,6 +39,8 @@ internal sealed partial class XyvCanvas
         if (source is null) return false;
         _gestureIndices = XyvObjectGesture.IsDrawing(tool) ? [] : _objectSelection.Length>1 ? _objectSelection.ToArray() : [index];
         if (!XyvObjectGesture.IsDrawing(tool) && (index<0 || CurrentGestureFrame(source,_gestureIndices,index) is null)) return false;
+        if (_gestureIndices.Any(source.IsLayerEditLocked))
+        { EditError?.Invoke("图层或其子层已锁定，请先解锁。"); return false; }
         _gestureSource = source; _gestureTool = tool; _gestureIndex = index;
         _gestureStart = p; _editPointer = pointer; _modal = modal; _gestureHandle = handle;
         BeginObjectSnap(source,tool,index);

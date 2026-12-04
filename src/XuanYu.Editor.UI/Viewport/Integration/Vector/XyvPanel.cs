@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using XuanYu.Editor.Xya;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
@@ -11,12 +12,10 @@ internal sealed partial class XyvPanel : Border
     private XyvDocument _document => _pages.Current.Document;
     private readonly XyvLayerList _layers = new();
     private XyvDocument? _shownDocument;
-    private readonly ContentControl _thumbnail = new();
     private readonly ContentControl _leftMode = new(), _rightMode = new();
     private readonly TextBlock _status = WorkspacePanelHeader.CreateLabel("");
     private readonly Button _fill = new(), _stroke = new();
     private readonly TextBox _lineWidth = new();
-    private float _dx = 5, _dy;
     private readonly Button _undo = new() { Content = "撤销" }, _redo = new() { Content = "重做" };
     private readonly Button _vector = new() { Content = "矢量编辑" }, _animation = new() { Content = "骨骼动画" };
     private readonly XyvCanvas _canvas = new();
@@ -27,9 +26,13 @@ internal sealed partial class XyvPanel : Border
     private readonly StackPanel _drawing = new() { Spacing = 4 };
     private readonly Control _library, _properties, _rig, _rigProperties, _timeline;
     private readonly GridSplitter _timelineSplit = Split(GridResizeDirection.Rows);
+    private ProjectResources? _projectResources;
+    internal ProjectResources? ProjectStorage => _projectResources;
 
-    public XyvPanel()
+    public XyvPanel(ProjectResources? resources = null)
     {
+        _projectResources = resources;
+        resources?.Graphics.EnsureTypedRoots();
         Background = EditorTheme.WindowBg;
         _library = BuildLibrary(); _properties = BuildInspector();
         _rig = BuildRig(); _rigProperties = BuildRigInspector(); _timeline = BuildTimeline();
@@ -43,6 +46,18 @@ internal sealed partial class XyvPanel : Border
         WireCanvasEditing();
         _canvas.LayerMenuRequested+=action=>Run(()=>RunLayerMenu(action)); WireLayerClipboard();
         SetMode(false); Refresh(-1); RefreshPageTabs();
+        if (resources is null)
+        {
+            Child = null;
+            Toolbar.IsVisible = false;
+        }
+    }
+
+    internal void EndProject()
+    {
+        _projectResources = null;
+        _entityWorkspace?.EndProject();
+        _sourceTimer.Stop(); PauseAnimation(); SetProjectDock(null);
     }
 
     private void Refresh(int selected)
@@ -61,7 +76,6 @@ internal sealed partial class XyvPanel : Border
         try { _layers.SetLayers(document, selected); }
         finally { _bindingLayers = false; }
         ApplyLayerFocus();
-        _thumbnail.Content = drawing is not { HasDrawable: true } ? Hint("暂无图形") : new XyvThumbnail(drawing) { Width = 96, Height = 96, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     }
 
     private void Add(Panel panel, string label, Action action)

@@ -51,6 +51,7 @@ public sealed partial class XyvDocument
 
     public void BringToFront(int index) => Edit(root =>
     {
+        RequireLayerEditable(index);
         var node = Node(root, index);
         var parent = node.Parent!;
         if (ReferenceEquals(node, parent.Elements().Where(IsLayerElement).Last())) return;

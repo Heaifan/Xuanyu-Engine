@@ -38,6 +38,7 @@ internal sealed partial class XyvCanvas : Control
             _animationExtent = (_animationExtent ?? PageBounds).Union(bounds);
         if (reset) { _fitPending = true; ResizeCamera(); }
         else InvalidateVisual();
+        NavigatorChanged?.Invoke();
     }
 
     public void ToggleGrid() { ShowGrid = !ShowGrid; InvalidateVisual(); }

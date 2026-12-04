@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Controls.Templates;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
@@ -13,7 +14,7 @@ internal sealed partial class XyvPanel
     private Grid _workspaceToolbar = null!;
     private readonly ComboBox _toolMode = new()
     {
-        MinWidth = 144, Height = EditorControlStyles.Height,
+        MinWidth = 164, Height = EditorControlStyles.Height,
         ItemsSource = new[] { "XYV 矢量动画", "XYA 资产管理", "XYS 实体编辑" }, SelectedIndex = 0
     };
     internal Func<Guid,bool>? AssetInUse { get; set; }
@@ -21,6 +22,7 @@ internal sealed partial class XyvPanel
     {
         var row = _workspaceToolbar = new Grid { ColumnDefinitions = new("Auto,Auto,Auto,*"), ColumnSpacing = 4,
             VerticalAlignment = VerticalAlignment.Center };
+        _toolMode.ItemTemplate = new FuncDataTemplate<string>((name, _) => ToolBrandIcon.Row(name ?? ""));
         ToolTip.SetTip(_toolMode, "切换工具工作区");
         row.Children.Add(_toolMode);
         _vectorToolbar = BuildModeToolbar(); Grid.SetColumn(_vectorToolbar, 1); row.Children.Add(_vectorToolbar);
@@ -34,7 +36,7 @@ internal sealed partial class XyvPanel
     private void ChangeToolWorkspace()
     {
         int mode = _toolMode.SelectedIndex;
-        if (mode < 0 || mode == _workspaceMode) return;
+        if (_projectResources is null || mode < 0 || mode == _workspaceMode) return;
         Run(() =>
         {
             switch (mode)
@@ -50,7 +52,7 @@ internal sealed partial class XyvPanel
     {
         if (_workspaceMode == 0) { PrepareSourceEdit(); if (_animationMode) PauseAnimation(); }
         _assetWorkspace ??= new XyaPanel(_sharedLibrary, path => { ShowVectorWorkspace(); OpenLibraryAsset(path); },
-            (path,open) => AssetTile(path,142,open), IsAssetReferenced, CreateSymbolPage);
+            (path,open) => AssetTile(path,142,open), IsAssetReferenced, CreateSymbolPage, project: _projectResources);
         _assetWorkspace.Reload(); Child = _assetWorkspace; SetWorkspaceTabs(1);
     }
     private void ShowVectorWorkspace()
@@ -65,7 +67,7 @@ internal sealed partial class XyvPanel
     private void ReturnToEntityWorkspace()
     {
         _xysAssetEdit = null;
-        _entityWorkspace ??= new XysPanel(_sharedLibrary);
+        _entityWorkspace ??= new XysPanel(_sharedLibrary) { ProjectStorage = _projectResources };
         _entityWorkspace.EditAssetInVector = BeginXysAssetEdit;
         _entityWorkspace.RefreshAssetIcons();
         ((ContentControl)_xysToolbarHost).Content = _entityWorkspace.Toolbar;

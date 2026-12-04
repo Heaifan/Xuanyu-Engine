@@ -25,19 +25,22 @@ internal sealed partial class XyvPanel
     private void OpenWorkspaceMenu()
     {
         var grid = new Grid { ColumnDefinitions = new("128,128,128"), RowDefinitions = new("40,40,24") };
-        Button Choice(int mode, string label, string path, int row, int column)
+        Button Choice(int mode, string label, int row, int column)
         {
             var button = new Button { Margin = new Thickness(2) };
-            ConfigureTopButton(button, label, path);
+            StyleButton(button);
+            button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5,
+                Children = { new ToolBrandIcon(mode) { Width = 20, Height = 22, VerticalAlignment = VerticalAlignment.Center },
+                    new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center } } };
             button.Height = 36; button.Focusable = true;
             button.HorizontalAlignment = HorizontalAlignment.Stretch;
             TopToolRow.Paint(button, _workspaceMode == mode);
             button.Click += (_, _) => SelectWorkspaceShortcut(mode);
             Place(grid, button, row, column); return button;
         }
-        var vector = Choice(0, "1 · XYV", "M2 14 L6 2 14 10 2 14 Z M2 14 L9 7", 1, 0);
-        var assets = Choice(1, "2 · XYA", "M1 4 H6 L8 6 H15 L12 14 H1 Z M1 4 V2 H7 L9 4 H14 V6", 0, 1);
-        var entities = Choice(2, "3 · XYS", "M2 2 H7 V7 H2 Z M9 2 H14 V7 H9 Z M5 9 H11 V15 H5 Z", 1, 2);
+        var vector = Choice(0, "1 · XYV", 1, 0);
+        var assets = Choice(1, "2 · XYA", 0, 1);
+        var entities = Choice(2, "3 · XYS", 1, 2);
         var center = Hint("Tab · 工具"); center.HorizontalAlignment = HorizontalAlignment.Center;
         center.VerticalAlignment = VerticalAlignment.Center; Place(grid, center, 1, 1);
         var footer = Hint("Esc / Tab 取消"); footer.HorizontalAlignment = HorizontalAlignment.Center;

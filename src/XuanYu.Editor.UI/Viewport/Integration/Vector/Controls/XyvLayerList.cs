@@ -33,7 +33,7 @@ internal sealed partial class XyvLayerList : ScrollViewer
     {
         Background=EditorTheme.PanelBg; Content=_rows; Focusable=true;
         HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled;
-        VerticalScrollBarVisibility=ScrollBarVisibility.Hidden;
+        VerticalScrollBarVisibility=ScrollBarVisibility.Auto;
         WireDragGestures();
         AddHandler(KeyDownEvent, OnLayerKeyDown, RoutingStrategies.Tunnel, handledEventsToo:true);
     }
@@ -65,7 +65,13 @@ internal sealed partial class XyvLayerList : ScrollViewer
         PaintSelection(); SelectionChanged?.Invoke(SelectedIndex);
     }
     private void PaintSelection()
-    { foreach(var (i,row) in _items) row.Refresh(_selected.Contains(i)); }
+    {
+        foreach(var (i,row) in _items)
+        {
+            bool selected = _selected.Contains(i); row.Refresh(selected);
+            if (row.Parent is Grid grid) grid.Background = selected ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
+        }
+    }
     public void BeginRename(Action<string> rename) => _items[SelectedIndex].BeginRename(rename);
     public void FocusSelection()
     {

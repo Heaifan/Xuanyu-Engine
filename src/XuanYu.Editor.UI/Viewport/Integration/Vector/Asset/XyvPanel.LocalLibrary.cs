@@ -2,17 +2,15 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Platform.Storage;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private readonly VectorAssetLibrary _sharedLibrary = VectorAssetLibrary.ForProject(Environment.CurrentDirectory);
-    private VectorAssetLibrary? _externalLibrary;
+    private VectorAssetLibrary _sharedLibrary => _projectResources?.Graphics ??
+        throw new InvalidOperationException("请先打开项目。");
     private SymbolDocumentKind _libraryKind = SymbolDocumentKind.Primitive;
-    private VectorAssetLibrary ActiveLibrary => _externalLibrary ?? _sharedLibrary;
     private readonly WrapPanel _localAssets = new();
     private readonly TextBox _assetSearch = new() { PlaceholderText = "搜索 SVG 资产…" };
     private readonly TextBlock _libraryInfo = new() { FontSize = 11, TextWrapping = TextWrapping.Wrap };
@@ -38,8 +36,8 @@ internal sealed partial class XyvPanel
         RefreshCompositeReferences();
         var source = binding.Kind is { } kind ? _document.WithAssetKind(kind) : _document;
         var output = BuildExport(source, VectorExportKind.Original, "0", binding.Range, binding.Padding, binding.Custom);
-        _sharedLibrary.Update(path, output); RefreshLibrary();
-        _status.Text = $"已保存资产：{path}（世界已绑定实例需重新绑定或重启）";
+        _sharedLibrary.Update(path, output); RefreshAssetViews();
+        _status.Text = $"已保存项目资产：{path}";
         CompleteXysAssetEdit(_document, binding.Id);
     }
 

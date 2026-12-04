@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using XuanYu.Editor.Xyv;
 
@@ -9,77 +9,68 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private readonly Button _elementsTab=new() { Content="元素库" },_compositesTab=new() { Content="组合库" },_externalTab=new() { Content="外部" };
-    private readonly ComboBox _libraryFolderChoice=new() { HorizontalAlignment=HorizontalAlignment.Stretch,FontSize=11 };
-    private readonly ComboBox _libraryMotionChoice=new() { ItemsSource=new[]{"静态图形","动画资产","全部类型"},
-        SelectedIndex=0,HorizontalAlignment=HorizontalAlignment.Stretch,FontSize=11 };
-    private string _libraryFolder=VectorAssetLibrary.Elements;
-    private string[] _browserFolders=[];
-    private bool _updatingFolders;
+    private readonly ComboBox _libraryMotionChoice = new() { ItemsSource = new[] { "静态图形", "动画资产", "全部类型" }, SelectedIndex = 0, HorizontalAlignment = HorizontalAlignment.Stretch, FontSize = 11 };
+    private string _libraryFolder = VectorAssetLibrary.Elements;
     private int _libraryPage;
-    private const int BrowserPageSize=24;
+    private const int BrowserPageSize = 24;
 
     private Control BuildLocalLibrary()
     {
-        var group=Group("共享矢量资产库");
-        var body=new StackPanel { Spacing=4,Margin=new Thickness(5,3) };
-        var tabs=new Grid { ColumnDefinitions=new("*,*,*") };
-        Button[] buttons=[_elementsTab,_compositesTab,_externalTab];
-        for(int i=0;i<buttons.Length;i++) { StyleButton(buttons[i]); buttons[i].HorizontalAlignment=HorizontalAlignment.Stretch; Grid.SetColumn(buttons[i],i); tabs.Children.Add(buttons[i]); }
-        _elementsTab.Click+=(_,_)=>Run(()=>SwitchLibrary(SymbolDocumentKind.Primitive));
-        _compositesTab.Click+=(_,_)=>Run(()=>SwitchLibrary(SymbolDocumentKind.Composite));
-        _externalTab.Click+=async (_,_)=>await ChooseLibrary();
-        body.Children.Add(tabs); body.Children.Add(_libraryMotionChoice); body.Children.Add(_libraryFolderChoice); body.Children.Add(_assetSearch);
-        var tools=new StackPanel { Orientation=Orientation.Horizontal,Spacing=3 };
-        Add(tools,"XYA",ShowAssetManager); Add(tools,"刷新",RefreshLibrary); body.Children.Add(tools);
-        body.Children.Add(_libraryInfo); body.Children.Add(_localAssets);
-        var pages=new StackPanel { Orientation=Orientation.Horizontal,Spacing=4,HorizontalAlignment=HorizontalAlignment.Center };
-        Add(pages,"‹",()=>{ _libraryPage--; RefreshLibrary(); }); Add(pages,"›",()=>{ _libraryPage++; RefreshLibrary(); }); body.Children.Add(pages);
-        _libraryMotionChoice.SelectionChanged+=(_,_)=>Run(()=>{ _libraryPage=0; RefreshLibrary(); });
-        _assetSearch.TextChanged+=(_,_)=>Run(()=>{ _libraryPage=0; RefreshLibrary(); });
-        _libraryFolderChoice.SelectionChanged+=(_,_)=>{ if(!_updatingFolders && _libraryFolderChoice.SelectedIndex>=0) Run(()=>{ _libraryFolder=_browserFolders[_libraryFolderChoice.SelectedIndex]; _libraryPage=0; RefreshLibrary(); }); };
-        group.AddControl(body); Run(RefreshLibrary); group.SetExpanded(true); return group;
+        var body = new Grid { RowDefinitions = new("Auto,*,Auto"), Margin = new Thickness(4,2) };
+        var head = new StackPanel { Spacing = 3, Children = { _assetSearch, _libraryMotionChoice, _libraryInfo } };
+        Place(body, head, 0);
+        Place(body, new ScrollViewer { Content = _localAssets, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, 1);
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, HorizontalAlignment = HorizontalAlignment.Center };
+        Add(footer, "‹", () => { _libraryPage--; RefreshLibrary(); });
+        Add(footer, "›", () => { _libraryPage++; RefreshLibrary(); });
+        var append = new Button { Content = "追加旧库" }; StyleButton(append); footer.Children.Add(append);
+        ToolTip.SetTip(append, "将旧图形库复制到当前项目，保留 GUID。");
+        append.Click += async (_,_) => await AppendLegacyLibrary();
+        Place(body, footer, 2);
+        _libraryMotionChoice.SelectionChanged += (_,_) => Run(() => { _libraryPage=0; RefreshLibrary(); });
+        _assetSearch.TextChanged += (_,_) => Run(() => { _libraryPage=0; RefreshLibrary(); });
+        Run(RefreshLibrary); return body;
     }
-    private void SwitchLibrary(SymbolDocumentKind kind)
-    {
-        _externalLibrary=null; _libraryKind=kind; _libraryFolder=VectorAssetLibrary.RootFor(kind); _libraryPage=0; RefreshLibrary();
-    }
-    private async Task ChooseLibrary()
+    private async Task AppendLegacyLibrary()
     {
         try
         {
-            var folders=await TopLevel.GetTopLevel(this)!.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title="选择外部矢量资产目录",AllowMultiple=false });
+            var folders=await TopLevel.GetTopLevel(this)!.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title="选择待追加的旧图形库根目录",AllowMultiple=false });
             if(folders.Count==0) return;
-            _externalLibrary=new VectorAssetLibrary(folders[0].TryGetLocalPath()??throw new InvalidOperationException("仅支持本地目录。"));
-            _libraryPage=0; RefreshLibrary();
+            var resources=_projectResources??throw new InvalidOperationException("请先打开项目。");
+            string path=folders[0].TryGetLocalPath()??throw new InvalidOperationException("仅支持本地目录。");
+            int count=resources.AppendStarterResources(path);
+            _libraryPage=0; RefreshAssetViews(); _status.Text=$"[XYA/追加] 已追加 {count} 项旧图形资源";
         }
         catch(Exception ex) { _status.Text=ex.Message; }
     }
     private void RefreshLibrary()
     {
-        bool external=_externalLibrary is not null;
-        TopToolRow.Paint(_elementsTab,!external&&_libraryKind==SymbolDocumentKind.Primitive);
-        TopToolRow.Paint(_compositesTab,!external&&_libraryKind==SymbolDocumentKind.Composite); TopToolRow.Paint(_externalTab,external);
-        _libraryFolderChoice.IsVisible=!external;
-        if(!external) RefreshBrowserFolders();
-        string term=_assetSearch.Text??"";
-        var entries=external?ActiveLibrary.Search(term):_sharedLibrary.BrowseFolder(_libraryFolder,term);
-        entries=ActiveLibrary.FilterByMotion(entries,_libraryMotionChoice.SelectedIndex switch { 0=>false,1=>true,_=>(bool?)null },!external);
-        int pages=Math.Max(1,(entries.Count+BrowserPageSize-1)/BrowserPageSize); _libraryPage=Math.Clamp(_libraryPage,0,pages-1);
-        _libraryInfo.Text=$"{entries.Count} 项 · {_libraryPage+1}/{pages} 页";
-        ToolTip.SetTip(_libraryInfo,ActiveLibrary.DirectoryPath); _localAssets.Children.Clear();
-        foreach(string path in entries.Skip(_libraryPage*BrowserPageSize).Take(BrowserPageSize)) _localAssets.Children.Add(AssetTile(path,92,()=>OpenLibraryAsset(path)));
-        if (entries.Count == 0)
-            _localAssets.Children.Add(new TextBlock { Text = "暂无匹配资产",
-                Classes = { EditorFeedbackStyles.EmptyClass } });
+        _localAssets.Children.Clear();
+        if (_projectResources is null) { _libraryInfo.Text = "尚未打开项目"; return; }
+        string term = _assetSearch.Text ?? "";
+        var library = _sharedLibrary;
+        var folder = SelectedGraphicsFolder();
+        IReadOnlyList<string> entries = folder is null ? [] : folder.Length == 0 ? library.Search(term) :
+            library.BrowseFolder(folder, term);
+        entries = library.FilterByMotion(entries, _libraryMotionChoice.SelectedIndex switch { 0 => false, 1 => true, _ => (bool?)null });
+        int pages = Math.Max(1,(entries.Count+BrowserPageSize-1)/BrowserPageSize);
+        _libraryPage = Math.Clamp(_libraryPage,0,pages-1);
+        string label = folder is null ? "请选择图形目录" : folder.Length == 0 ? "全部图形" : VectorAssetLibrary.FolderLabel(folder);
+        _libraryInfo.Text = $"{label} · {entries.Count} 项 · {_libraryPage+1}/{pages}";
+        ToolTip.SetTip(_libraryInfo, label);
+        foreach (string path in entries.Skip(_libraryPage*BrowserPageSize).Take(BrowserPageSize))
+            _localAssets.Children.Add(AssetTile(path, 92, () => OpenLibraryAsset(path)));
+        if (entries.Count == 0) _localAssets.Children.Add(Hint("暂无匹配资产"));
     }
-    private void RefreshBrowserFolders()
+
+    private string? SelectedGraphicsFolder()
     {
-        var folders=_sharedLibrary.TypedFolders(_libraryKind).ToArray();
-        if(!folders.Contains(_libraryFolder)) { _libraryFolder=VectorAssetLibrary.RootFor(_libraryKind); _libraryPage=0; }
-        if(_browserFolders.SequenceEqual(folders) && _libraryFolderChoice.SelectedIndex==Array.IndexOf(folders,_libraryFolder)) return;
-        _updatingFolders=true;
-        try { _browserFolders=folders; _libraryFolderChoice.ItemsSource=folders.Select(VectorAssetLibrary.FolderLabel).ToArray(); _libraryFolderChoice.SelectedIndex=Array.IndexOf(folders,_libraryFolder); }
-        finally { _updatingFolders=false; }
+        if (_graphicsTree?.SelectedNode is not { } node) return _graphicsTree is null ? VectorAssetLibrary.FolderKind(_libraryFolder) == _libraryKind ? _libraryFolder : VectorAssetLibrary.RootFor(_libraryKind) : "";
+        string folder = node.IsDirectory ? node.Path : Path.GetDirectoryName(node.Path)!;
+        if (folder == _projectResources!.Project.RootPath) return "";
+        string relative = Path.GetRelativePath(_sharedLibrary.DirectoryPath, folder);
+        if (relative == ".") return "";
+        return VectorAssetLibrary.FolderKind(relative) == SymbolDocumentKind.None ? null : relative;
     }
 }

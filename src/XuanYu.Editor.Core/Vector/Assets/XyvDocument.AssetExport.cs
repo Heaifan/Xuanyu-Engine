@@ -10,7 +10,7 @@ public sealed partial class XyvDocument
     public XyvDocument PrepareAsset(VectorExportKind kind, double seconds, VectorExportRange range,
         XyvBounds? visibleBounds, XyvBounds? customBounds, double paddingPercent)
     {
-        var result = CreateEditPreview();
+        var result = CreateExportPreview();
         if (kind == VectorExportKind.CurrentFrame)
         {
             var playback = CreatePlayback();
@@ -18,7 +18,7 @@ public sealed partial class XyvDocument
             result.ApplySource(playback.EvaluateSvg(seconds));
         }
         if (!result.HasDrawable) throw new InvalidOperationException("空画布不能导出。");
-        if (range == VectorExportRange.Canvas) return result;
+        if (range == VectorExportRange.Canvas) { result._detachedPreview=false; return result; }
         if (range == VectorExportRange.Auto && result.Animations.Count > 0)
             throw new InvalidOperationException("完整动画请保留画布或指定导出范围，不能仅按基准帧裁切。");
         var b = range == VectorExportRange.Custom ? customBounds : visibleBounds ?? result.DrawableBounds();
@@ -27,7 +27,7 @@ public sealed partial class XyvDocument
         double pad = range == VectorExportRange.Auto ? Math.Max(bounds.Right-bounds.Left,bounds.Bottom-bounds.Top)*paddingPercent/100 : 0;
         result.SetCanvasSize((float)(bounds.Left-pad), (float)(bounds.Top-pad),
             (float)(bounds.Right-bounds.Left+2*pad), (float)(bounds.Bottom-bounds.Top+2*pad));
-        return result;
+        result._detachedPreview=false; return result;
     }
     public XyvBounds? DrawableBounds()
     {

@@ -15,8 +15,10 @@ internal sealed partial class XyvPanel
         var keys = _animationTracks.Selection;
         var counts = _playback?.Channels.ToDictionary(c => c.SourceIndex, c => c.KeySeconds.Count);
         int segment = _splineSegment, splineSource = _splineSource;
+        bool changed;
+        try { changed = _document.ApplyPreview(preview); }
+        catch (InvalidOperationException error) { _sourceError = error.Message; UpdateSourceState(); return; }
         _sourceError = null; _committedSource = text;
-        bool changed = _document.ApplyPreview(preview);
         UpdateSourceState(); RefreshSourceBrowser();
         if (!changed) { if (_animationMode && _editingSource) PickSourceCaret(); return; }
         _committingSource = true;

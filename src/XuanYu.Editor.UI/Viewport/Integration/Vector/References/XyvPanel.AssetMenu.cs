@@ -14,6 +14,7 @@ internal sealed partial class XyvPanel
             var item = LeftMenuStyle.Item(title,""); item.Click+=(_,_)=>Run(action); menu.Items.Add(item);
         }
         Item("打开编辑",()=>{ ShowVectorWorkspace(); OpenLibraryAsset(path); });
+        Item("在资源树定位",()=>LocateGraphicResource(path));
         Item("添加到当前组合",()=>InsertAssetReference(path));
         Item("复制资产",()=>AssetNamePrompt(button,path,true));
         Item("重命名 / 移动至文件夹",()=>AssetNamePrompt(button,path,false));
@@ -71,7 +72,6 @@ internal sealed partial class XyvPanel
         flyout=new CenteredEditorDialog { Title="确认删除资产", Content=body, Footer=EditorDialogChrome.Actions(confirm,cancel) };
         flyout.ShowAt(anchor);
     }
-
     private static StackPanel AssetDialogButtons() => new()
     { Orientation=Avalonia.Layout.Orientation.Horizontal, Spacing=6, HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right };
 
@@ -96,5 +96,5 @@ internal sealed partial class XyvPanel
         }
         catch(Exception ex) { _status.Text=ex.Message; }
     }
-    private void RefreshAssetViews() { RefreshLibrary(); _assetWorkspace?.Reload(); }
+    private void RefreshAssetViews() { if (_graphicsTree is { } tree) tree.RefreshToolTree(null); else RefreshLibrary(); _assetWorkspace?.Reload(); }
 }

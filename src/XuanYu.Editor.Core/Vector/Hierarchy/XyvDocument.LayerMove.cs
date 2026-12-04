@@ -10,6 +10,7 @@ public sealed partial class XyvDocument
     public bool MoveLayers(IReadOnlyList<Guid> ids, Guid anchor, XyvLayerDrop drop)
     {
         if (_compileVisual is null) throw new InvalidOperationException("层级拖放需要 CAA 文档。");
+        foreach (var id in ids) RequireLayerEditable(IndexOf(id));
         var root = new XElement(_state.Root);
         var nodes = Nodes(root).ToArray();
         var lookup = nodes.ToDictionary(n => Guid.Parse((string)n.Attribute(IdentityAttribute)!));
@@ -65,6 +66,6 @@ public sealed partial class XyvDocument
         var chosen = ids.ToHashSet();
         foreach (var node in Nodes(root).Where(n => chosen.Contains(Guid.Parse((string)n.Attribute(IdentityAttribute)!))))
             node.SetAttributeValue("display", visible ? null : "none");
-        return Commit(root);
+        return Commit(root, allowLockChange:true);
     }
 }

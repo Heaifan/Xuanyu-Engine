@@ -1,4 +1,3 @@
-using System.Xml.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -41,15 +40,21 @@ internal sealed partial class ProjectWorkspaceCenter
     private Control Thumbnail(ProjectFileNode node, int width, int height)
     {
         Control? visual = null;
+        string? failure = null;
         if (!node.IsDirectory)
         {
             try { visual = ReadVisual(node, width); }
             catch (Exception error)
-            { _wb.Log.Write($"[XYA/预览] {node.Name}：{error.Message}"); }
+            {
+                failure = error.Message;
+                _wb.Log.Write($"[XYA/预览] {node.Name}：{failure}");
+            }
         }
         visual ??= LeftSvgIcon.Create(node.IsDirectory ? "Nodes/folder" : LeftSvgIcon.ForFileName(node.Name), 32);
-        return new Border { Width = width, Height = height, Background = EditorTheme.PanelHeaderBg,
+        var border = new Border { Width = width, Height = height, Background = EditorTheme.PanelHeaderBg,
             CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(4), Child = visual };
+        if (failure is not null) ToolTip.SetTip(border, $"{node.Name}：{failure}");
+        return border;
     }
 
     private Control? ReadVisual(ProjectFileNode node, int width)
@@ -62,12 +67,9 @@ internal sealed partial class ProjectWorkspaceCenter
             _images.Add(bitmap);
             return new Image { Source = bitmap, Stretch = Stretch.Uniform };
         }
-        if (extension == ".svg" && node.Bytes <= 1048576)
+        if (extension == ".svg" && node.Bytes <= 1048576 && _wb.Project.Resources is { } resources)
         {
-            var root = XElement.Load(node.Path);
-            // 引用解析仍由 XYV 负责；含引用的 SVG 不显示可能不完整的几何。
-            if (root.DescendantsAndSelf().Any(element => element.Name.LocalName == "use" ||
-                element.Attributes().Any(attribute => attribute.Name.LocalName.Contains("ref", StringComparison.OrdinalIgnoreCase)))) return null;
+            var root = resources.ReadVectorPreview(node.Path);
             if (XyvNativeScene.Compile(root) is XyvNativeScene scene && scene.HasDrawable)
                 return new XyvThumbnail(scene);
         }

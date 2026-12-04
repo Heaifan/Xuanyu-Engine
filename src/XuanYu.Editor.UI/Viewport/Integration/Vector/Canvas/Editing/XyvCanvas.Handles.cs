@@ -29,7 +29,7 @@ internal sealed partial class XyvCanvas
     {
         var doc = _interactionDocument;
         if (_objectSelection.Length > 1 || doc is null || _selected < 0 || _selected >= doc.Layers.Count ||
-            doc.SelectionFrame(_selected) is not { } frame) return XyvHandle.None;
+            doc.IsLayerEditLocked(_selected) || doc.SelectionFrame(_selected) is not { } frame) return XyvHandle.None;
         if (HandleRect(RotationHandle(frame), 12).Contains(pointer)) return XyvHandle.Rotate;
         foreach (var handle in ResizeHandles)
             if (HandleRect(FramePoint(frame, handle), 10).Contains(pointer)) return handle;
@@ -43,6 +43,7 @@ internal sealed partial class XyvCanvas
         for (int i = 0; i < points.Length; i++)
             context.DrawLine(SelectionPen, points[i], points[(i + 1) % points.Length]);
         if (_tool != XyvTool.Select || _gestureSource is not null) return;
+        if (_interactionDocument is { } doc && _selected>=0 && _selected<doc.Layers.Count && doc.IsLayerEditLocked(_selected)) return;
         var rotation = RotationHandle(frame);
         context.DrawLine(SelectionPen, FramePoint(frame, XyvHandle.Top), rotation);
         context.DrawEllipse(EditorTheme.PanelBg, SelectionPen, HandleRect(rotation, 9));
@@ -61,5 +62,4 @@ internal sealed partial class XyvCanvas
         for(int i=hit;i>=0;i=tree[i].Parent) if(i==selected) return true;
         return false;
     }
-
 }

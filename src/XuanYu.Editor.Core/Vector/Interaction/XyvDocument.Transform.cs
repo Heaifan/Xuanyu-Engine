@@ -9,6 +9,11 @@ public sealed partial class XyvDocument
     public XyvDocument CreateEditPreview() => _compileVisual is { } compiler
         ? new XyvDocument(compiler) { _state = this._state } : new XyvDocument { _state = this._state };
 
+    private XyvDocument CreateExportPreview()
+    {
+        var copy = CreateEditPreview(); copy._detachedPreview = true; return copy;
+    }
+
     internal void PlaceNewLayerInDocumentSpace(int index)
     {
         var parent = SvgMeshReader.RootTransform(_state.Root);

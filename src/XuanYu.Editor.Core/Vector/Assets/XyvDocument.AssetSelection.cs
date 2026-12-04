@@ -27,9 +27,9 @@ public sealed partial class XyvDocument
     {
         if (kind != SymbolDocumentKind.Composite && ReferenceIds.Count > 0)
             throw new InvalidOperationException("包含资产引用，请保存为复合符号，或先解除引用。");
-        var copy = CreateEditPreview();
+        var copy = CreateExportPreview();
         copy.Edit(root => SetAssetKind(root, kind));
-        return copy;
+        copy._detachedPreview=false; return copy;
     }
 
     private static void SetAssetKind(XElement root, SymbolDocumentKind kind) =>

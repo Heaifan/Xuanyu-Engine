@@ -17,7 +17,7 @@ internal sealed class XyvNativeStyle
         if (e.Name.LocalName == "svg") geometry += " data-xya-symbol";
         if (e.Name.LocalName == "use") geometry += " data-xya-ref data-xya-node-offsets data-xya-stroke-space data-xya-clock data-xya-clip";
         if (e.Name.LocalName == "path") geometry += " data-xya-path-key";
-        var allowed = ("id transform transform-origin style data-xyv-id data-xyv-pivot data-xyv-anchor-modes display role aria-label aria-hidden " + geometry).Split(' ',StringSplitOptions.RemoveEmptyEntries);
+        var allowed = ("id transform transform-origin style data-xyv-id data-xyv-pivot data-xyv-anchor-modes data-xyv-locked display role aria-label aria-hidden " + geometry).Split(' ',StringSplitOptions.RemoveEmptyEntries);
         foreach (var a in e.Attributes())
         {
             if (a.IsNamespaceDeclaration) continue;

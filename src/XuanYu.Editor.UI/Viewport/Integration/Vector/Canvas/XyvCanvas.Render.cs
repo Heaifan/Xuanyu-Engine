@@ -47,6 +47,7 @@ internal sealed partial class XyvCanvas
             DrawSelection(context);
             DrawBoxSelection(context);
             if ((_gestureDrawing ?? _drawing) is not { HasDrawable: true }) Label(context, "空画布 · 从左侧添加图元", new Point(plot.Left + 8, plot.Top + 5));
+            DrawAssetDrop(context);
         }
         using (context.PushClip(new Rect(Ruler, 0, plot.Width, 24)))
             DrawRuler(context, min.X, max.X, major, true);

@@ -45,6 +45,7 @@ public sealed partial class XyvDocument
     public void MoveLayer(int index, int target) => Edit(root =>
     {
         if (index == target) return;
+        RequireLayerEditable(index);
         var node = Node(root, index);
         var anchor = Node(root, target);
         if (node.Parent != anchor.Parent) throw new InvalidOperationException("只能在同级图层内排序。");

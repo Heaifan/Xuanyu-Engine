@@ -29,7 +29,7 @@ internal sealed partial class LeftProjectPanel
     private Task CloseAsync()
     {
         if (Context.Current is null) return Task.CompletedTask;
-        ShowPrompt("关闭项目", "本轮仅关闭项目上下文，不保存或清空现有工作区内容。",
+        ShowPrompt("关闭项目", "关闭后将清空专业工具的编辑页和未保存草稿。请先保存需要保留的 SVG 与 XYS 资源包。当前世界场景仍需单独保存。",
             null, "关闭", () =>
             {
                 string path = Context.Current!.RootPath;

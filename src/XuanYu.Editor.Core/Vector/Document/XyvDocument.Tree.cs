@@ -52,7 +52,7 @@ public sealed partial class XyvDocument
         if (Layers.Count==0) throw new InvalidOperationException("空文档不能保存为资产。");
         _state.Root.Save(target);
     }
-    public void SetVisible(int index, bool visible) => Edit(root => Node(root,index).SetAttributeValue("display", visible ? null : "none"));
+    public void SetVisible(int index, bool visible) => Edit(root => Node(root,index).SetAttributeValue("display", visible ? null : "none"), allowLockChange:true);
     public int SiblingTarget(int index, int delta)
     {
         var node = Node(_state.Root,index);
