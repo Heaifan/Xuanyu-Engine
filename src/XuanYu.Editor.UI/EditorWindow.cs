@@ -17,9 +17,9 @@ public sealed partial class EditorWindow : Window
     private readonly ContentControl _rightHost = new();
     private readonly SideCard _otherRight = new("属性检查器");
     private readonly RightPreviewInspector _inspector;
+    private readonly RightRuntimeInspector _runtimeInspector = new();
     private ViewportBox? _nativeViewport;
     private ViewportSharedHost? _sharedViewport;
-
     public EditorWindow(Workbench wb, VkContext? vk = null)
     {
         _wb = wb;
@@ -32,6 +32,7 @@ public sealed partial class EditorWindow : Window
         _topBar.SetToolsContent(_xyv.Toolbar);
         _leftPanel = new LeftWorkspacePanel(_wb.Scene, CreateWorldCube, CreateWorldLogicEntity, CreateWorldUnit, DeployWorldXys);
         _leftPanel.BindTerrain(_wb);
+        _leftPanel.RuntimeTree.SelectionChanged += (_, _) => { _wb.SelectRuntimeEntity(_leftPanel.RuntimeTree.SelectedId); RefreshRuntimeInspector(); };
         _inspector = new RightPreviewInspector(_wb.Scene,
             id => _sharedViewport?.ReadG07EntityHeights(id),
             (id, target, aboveGround) => _sharedViewport is { } view
@@ -43,13 +44,12 @@ public sealed partial class EditorWindow : Window
         var workspace = BuildWorkspace(viewport);
         Grid.SetRow(workspace, 1);
         Grid.SetRow(_statusBar, 2);
-        root.Children.Add(_topBar);
-        root.Children.Add(workspace);
-        root.Children.Add(_statusBar);
+        root.Children.Add(_topBar); root.Children.Add(workspace); root.Children.Add(_statusBar);
         Content = root;
         _wb.Changed += SyncUI;
         SyncUI();
     }
+    private void RefreshRuntimeInspector() => _runtimeInspector.Refresh(_wb.Simulation, _leftPanel.RuntimeTree.SelectedId);
 
     private void SyncUI()
     {
@@ -58,13 +58,19 @@ public sealed partial class EditorWindow : Window
         _statusBar.Refresh(_wb);
         bool isWorld = info.Id == PageId.World;
         bool isTerrain = info.Id == PageId.Terrain;
+        bool runtime = _wb.IsSimulating && (isWorld || info.Id == PageId.Simulation);
         SetToolsLayout(info.Id == PageId.Tools);
         var (leftDetail, rightDetail) = WorkspaceDetails(info);
         _leftPanel.SetPage(info, leftDetail);
-        _leftPanel.IsEnabled = !_wb.IsSimulating || (!isWorld && !isTerrain);
+        _leftPanel.IsEnabled = runtime || !_wb.IsSimulating || (!isWorld && !isTerrain);
         _inspector.IsEnabled = !_wb.IsSimulating;
         _inspector.SetViewportSpace(_wb.IsGeoTerrainPreview);
-        if (isWorld) _rightHost.Content = _inspector;
+        if (runtime)
+        {
+            _resourceInspectorActive = false; RefreshResourceInspector();
+            RefreshRuntimeInspector(); _rightHost.Content = _runtimeInspector;
+        }
+        else if (isWorld) _rightHost.Content = _inspector;
         else if (isTerrain) SyncTerrainInspector();
         else
         {
@@ -73,7 +79,6 @@ public sealed partial class EditorWindow : Window
         }
         _nativeViewport?.UpdateOverlay(info.Title);
     }
-
     private (string Left, string Right) WorkspaceDetails(PageInfo info) => info.Id switch
     {
         PageId.Project => (

@@ -4,6 +4,7 @@ using XuanYu.Editor.Pages;
 using XuanYu.Editor.Preview;
 using XuanYu.Editor.Preview.Terrain;
 using XuanYu.Runtime;
+using XuanYu.World;
 using XuanYu.World.Maps;
 
 namespace XuanYu.Editor.UI;
@@ -11,7 +12,8 @@ namespace XuanYu.Editor.UI;
 public sealed partial class ViewportSharedHost
 {
     private GeoRenderFrame? _g07EntityFrame;
-    private (GeoTerrainRenderSession Source, Vector2 Pixel, uint Width, uint Height)? _g07EntityPick;
+    private (GeoTerrainRenderSession Source, Vector2 Pixel, uint Width, uint Height, WorldScene? Runtime)? _g07EntityPick;
+    internal event Action<Guid?>? RuntimeEntityPicked;
 
     private bool G07EntitiesReady => _g07Cpu is not null && _g07Source is not null &&
         ReferenceEquals(_g07Source, _wb.G07PreviewSource);
@@ -55,7 +57,7 @@ public sealed partial class ViewportSharedHost
     {
         if (!G07EntitiesReady) return;
         var (width, height) = PixelSize;
-        _g07EntityPick = (_g07Source!, new Vector2(x, y), width, height);
+        _g07EntityPick = (_g07Source!, new Vector2(x, y), width, height, _wb.Simulation.RunningWorld);
     }
 
     private void DisplayG07EntityPick(GeoTerrainRenderSession source, uint width, uint height)
@@ -63,8 +65,14 @@ public sealed partial class ViewportSharedHost
         if (_g07EntityPick is not { } request) return;
         _g07EntityPick = null;
         if (!G07EntitiesReady || !ReferenceEquals(request.Source, source) ||
-            _wb.CurrentId != PageId.World || _wb.IsSimulating ||
+            !ReferenceEquals(request.Runtime, _wb.Simulation.RunningWorld) ||
+            (_wb.CurrentId != PageId.World && !(_wb.IsSimulating && _wb.CurrentId == PageId.Simulation)) ||
             _g07EntityFrame is not { } frame || request.Width != width || request.Height != height) return;
+        if (_wb.IsSimulating)
+        {
+            RuntimeEntityPicked?.Invoke(_wb.PickRuntimeGeographicEntity(_g07Cpu!, frame, request.Pixel, width, height));
+            return;
+        }
         Guid? id = GeoPreviewMeshPicker.Pick(_wb.Scene, _g07Cpu!, frame, request.Pixel, width, height);
         if (_wb.Scene.SelectedId == id) return;
         _wb.Scene.Select(id);

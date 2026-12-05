@@ -1,4 +1,6 @@
+using System.Numerics;
 using XuanYu.Editor.Camera;
+using XuanYu.Editor.Preview;
 using XuanYu.Runtime;
 
 namespace XuanYu.Editor.Pages;
@@ -7,18 +9,26 @@ public sealed partial class Workbench
 {
     private ViewportCamera? _runtimeCamera;
     private GameCameraKey _heldCameraKeys;
-
+    public Guid? RuntimeSelectedId { get; private set; }
     public bool CanNavigateRuntimeCamera => CurrentId is PageId.World or PageId.Simulation;
-
     public ViewportCamera? ActiveCamera => _geoPreview is not null
         ? null
         : IsSimulating ? _runtimeCamera ?? Scene.Camera
         : CurrentId == PageId.Terrain ? TerrainScene.Camera : Scene.Camera;
+    public void SelectRuntimeEntity(Guid? id) => RuntimeSelectedId =
+        id is Guid value && Simulation.RunningWorld?.Find(value) is not null ? id : null;
+
+    public IReadOnlyList<EntityOverlayNode> CaptureViewportEntityOverlay(Matrix4x4 projection,
+        uint width, uint height, GeoRenderFrame? geographic = null) =>
+        _runtimeBridge is null ? Scene.CaptureEntityOverlay(projection, width, height, geographic)
+        : PreviewScene.CaptureEntityOverlay(Simulation.RunningWorld!, _runtimeBridge,
+            projection, width, height, geographic);
 
     public void StartSimulation()
     {
         ViewportCamera? editorCamera = ActiveCamera;
         Simulation.Start();
+        RuntimeSelectedId = null;
         _runtimeCamera = editorCamera?.Copy();
         _geoPreview?.BeginRuntimeCamera();
         ResetCameraKeys();
@@ -39,6 +49,7 @@ public sealed partial class Workbench
     {
         double seconds = Simulation.ElapsedSeconds;
         Simulation.Stop();
+        RuntimeSelectedId = null;
         _runtimeBridge = null;
         _runtimeCamera = null;
         _geoPreview?.EndRuntimeCamera();
@@ -83,9 +94,6 @@ public sealed partial class Workbench
         _runtimeCamera.MoveGround(forward * step, right * step);
     }
 
-    private bool Has(GameCameraKey key) =>
-        (_heldCameraKeys & key) != 0;
-
-    private WorldRenderBridge CreateRuntimeBridge() =>
-        Scene.CreateRuntimeBridge(Simulation.RunningWorld!);
+    private bool Has(GameCameraKey key) => (_heldCameraKeys & key) != 0;
+    private WorldRenderBridge CreateRuntimeBridge() => Scene.CreateRuntimeBridge(Simulation.RunningWorld!);
 }

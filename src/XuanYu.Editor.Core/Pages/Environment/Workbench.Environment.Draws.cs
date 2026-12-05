@@ -42,7 +42,7 @@ public sealed partial class Workbench
         {
             Matrix4x4 projection = runtime is null ? scene.ViewProjection(width, height)
                 : camera?.ViewProjection(width, height) ?? Matrix4x4.Identity;
-            draws.AddRange(runtime is not null ? runtime.Snapshot(projection, width: width, height: height)
+            draws.AddRange(runtime is not null ? runtime.Snapshot(projection, RuntimeSelectedId, width, height)
                 : preview is null ? Scene.ViewportDraws(width, height)
                 : preview.ViewportDraws(width, height));
             bool showGrid = terrainPage ? TerrainGridEnabled : WorldGridEnabled;

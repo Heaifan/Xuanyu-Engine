@@ -1,6 +1,8 @@
 using System.Numerics;
 using XuanYu.Render;
 using XuanYu.Runtime;
+using XuanYu.World;
+using XuanYu.World.Ecs;
 
 namespace XuanYu.Editor.Preview;
 
@@ -11,19 +13,22 @@ public static partial class PreviewMeshPicker
             scene.ViewProjection(width, height));
 
     public static Guid? Pick(PreviewScene scene, int x, int y,
+        uint width, uint height, Matrix4x4 camera) =>
+        Pick(scene.World, scene.EntityRenderBridge, x, y, width, height, camera);
+
+    internal static Guid? Pick(WorldScene world, WorldRenderBridge bridge, int x, int y,
         uint width, uint height, Matrix4x4 camera)
     {
         Vector2 point = new(x, y);
-        var symbol = PickBillboard(scene, point, width, height, camera);
+        var symbol = PickBillboard(world, bridge, point, width, height, camera);
         if (symbol is not null) return symbol;
-        for (int i = scene.Objects.Count - 1; i >= 0; i--)
+        foreach (var item in world.Entities.Reverse())
         {
-            PreviewObject item = scene.Objects[i];
-            if (!item.Visible || item.IsGeographic ||
-                scene.GetActiveMesh(item.Id) is not { } mesh) continue;
-            Matrix4x4 transform = scene.LocalDrawMatrix(item.Id,camera,width,height);
-            if (WorldRenderBridge.IsBillboard(scene.GetRepresentation(item.Id))) continue;
-            if (Hits(mesh,point,transform,width,height)) return item.Id;
+            if (!item.IsVisible || item.Transform.Spatial.Space != SpatialSpace.Local ||
+                bridge.GetActiveMesh(item.Id) is not { } mesh) continue;
+            Matrix4x4 transform = bridge.LocalModelToClip(item.Id, camera, width, height);
+            if (WorldRenderBridge.IsBillboard(bridge.GetRepresentation(item.Id))) continue;
+            if (Hits(mesh, point, transform, width, height)) return item.Id;
         }
         return null;
     }

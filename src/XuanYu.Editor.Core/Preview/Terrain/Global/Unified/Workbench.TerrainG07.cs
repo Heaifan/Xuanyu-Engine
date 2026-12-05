@@ -35,7 +35,7 @@ public sealed partial class Workbench
         frame ??= source.G07RenderFrame(width, height);
         Scene.PrepareSymbolFrames(_runtimeBridge, Simulation.ElapsedSeconds);
         draws.AddRange(_runtimeBridge is null ? Scene.RenderGeographic(frame,width,height)
-            : _runtimeBridge.SnapshotGeographic(frame,width: width,height: height));
+            : _runtimeBridge.SnapshotGeographic(frame, terrainPage ? null : RuntimeSelectedId, width, height));
         if (GeographicZocDraw(source, cpu, frame) is { } zoc) draws.Add(zoc);
         return draws;
     }

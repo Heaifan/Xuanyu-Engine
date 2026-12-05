@@ -1,6 +1,8 @@
 using System.Numerics;
 using XuanYu.Editor.Camera;
 using XuanYu.Runtime;
+using XuanYu.World;
+using XuanYu.World.Ecs;
 using XuanYu.World.Maps;
 
 namespace XuanYu.Editor.Preview;
@@ -8,20 +10,24 @@ namespace XuanYu.Editor.Preview;
 public static class GeoPreviewMeshPicker
 {
     public static Guid? Pick(PreviewScene scene, GeoUnifiedLodSession cpu,
+        GeoRenderFrame frame, Vector2 pixel, uint width, uint height) =>
+        Pick(scene.World, scene.EntityRenderBridge, cpu, frame, pixel, width, height);
+
+    internal static Guid? Pick(WorldScene world, WorldRenderBridge bridge, GeoUnifiedLodSession cpu,
         GeoRenderFrame frame, Vector2 pixel, uint width, uint height)
     {
-        var symbol = PreviewMeshPicker.PickBillboard(scene, pixel, width, height, frame.RelativeProjection, frame);
+        var symbol = PreviewMeshPicker.PickBillboard(world, bridge, pixel, width, height, frame.RelativeProjection, frame);
         if (symbol is not null) return symbol;
         if (!ViewportScreenRay.TryCreate(frame.RelativeProjection, pixel, width, height,
             out var start, out var ray)) return null;
         Guid? selected = null;
         float closest = 1f;
-        foreach (var item in scene.Objects)
+        foreach (var item in world.Entities)
         {
-            if (!item.Visible || !item.IsGeographic ||
-                scene.GetActiveMesh(item.Id) is not { } mesh) continue;
-            var model = scene.GeographicDrawMatrix(item.Id,frame,width,height);
-            if (WorldRenderBridge.IsBillboard(scene.GetRepresentation(item.Id))) continue;
+            if (!item.IsVisible || item.Transform.Spatial.Space != SpatialSpace.Ecef ||
+                bridge.GetActiveMesh(item.Id) is not { } mesh) continue;
+            var model = bridge.GeographicModelToClip(item.Id, frame, width, height);
+            if (WorldRenderBridge.IsBillboard(bridge.GetRepresentation(item.Id))) continue;
             if (!ViewportScreenRay.TryCreate(model, pixel, width, height,
                 out var localStart, out var localRay)) continue;
             var data = mesh.Vertices.Span;

@@ -17,6 +17,7 @@ internal sealed partial class LeftWorkspacePanel
     private Control _professional = null!;
     private ProjectResourceDock _dock = null!;
     private Grid _sections = null!;
+    internal RuntimeEntityTree RuntimeTree { get; } = new();
     internal LeftProjectPanel ProjectPanel => _projectPanel!;
     internal ProjectResourceDock ResourceDock => _dock;
     internal event Action<bool>? ResourceFocusRequested;
@@ -33,12 +34,13 @@ internal sealed partial class LeftWorkspacePanel
         _sections = new Grid { RowDefinitions = new("*,6,*") };
         _dock.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
         {
+            if (_workbench.IsSimulating) return;
             var row = e.Source is Control source ? source as TreeViewItem ?? source.GetVisualAncestors().OfType<TreeViewItem>().FirstOrDefault() : null;
             ResourceFocusRequested?.Invoke(row?.Tag is not PreviewObject);
         }, RoutingStrategies.Tunnel);
         _projectPanel.ResourceSelectionChanged += () =>
         {
-            if (_workbench.CurrentId == PageId.World && _workbench.Project.Current is not null)
+            if (!_workbench.IsSimulating && _workbench.CurrentId == PageId.World && _workbench.Project.Current is not null)
                 ResourceFocusRequested?.Invoke(_projectPanel.SelectedNode is not null);
         };
         _professional.AddHandler(InputElement.PointerPressedEvent, (_, _) => ResourceFocusRequested?.Invoke(false), RoutingStrategies.Tunnel);
@@ -54,16 +56,20 @@ internal sealed partial class LeftWorkspacePanel
     {
         bool project = info.Id == PageId.Project;
         bool world = info.Id == PageId.World, terrain = info.Id == PageId.Terrain;
-        bool unified = world && _workbench.Project.Current is not null;
-        bool split = !world && !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
-        _headerLabel.Text = world ? "场景树" : info.LeftTitle;
-        _scroll.ContextMenu = world ? _sceneMenu : terrain ? _terrainMenu : null;
+        bool runtime = _workbench.IsSimulating && (world || info.Id == PageId.Simulation);
+        if (runtime || !_workbench.IsSimulating)
+            RuntimeTree.Refresh(runtime ? _workbench.Simulation.RunningWorld : null, _workbench.Scene.SelectedId);
+        bool unified = world && !runtime && _workbench.Project.Current is not null;
+        bool split = (!world || runtime) && !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
+        _headerLabel.Text = runtime ? $"运行态实体 · {RuntimeTree.EntityCount}" : world ? "场景树" : info.LeftTitle;
+        _scroll.ContextMenu = runtime ? null : world ? _sceneMenu : terrain ? _terrainMenu : null;
         _infoDetail.Text = detail;
-        Control content = world ? _tree : terrain ? _terrainPanel! : _infoPanel;
-        if (world && !unified) _tree.Refresh();
+        Control content = runtime ? RuntimeTree : world ? _tree : terrain ? _terrainPanel! : _infoPanel;
+        if (world && !unified && !runtime) _tree.Refresh();
         if (terrain) _terrainPanel!.Refresh();
         if (!ReferenceEquals(_scroll.Content, content)) _scroll.Content = content;
         _projectPanel!.SetWorldTree(unified);
+        _dock.SetRuntimeBrowsing(runtime);
         if (info.Id == PageId.Tools) return;
         var scope = ProjectWorkspaceScope.ForPage(info.Id);
         _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch

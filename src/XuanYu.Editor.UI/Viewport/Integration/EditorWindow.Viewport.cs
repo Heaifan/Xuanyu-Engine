@@ -13,6 +13,7 @@ public sealed partial class EditorWindow
         {
             _sharedViewport = new ViewportSharedHost(vk, _wb);
             _sharedViewport.Clicked += OnViewportClicked;
+            _sharedViewport.RuntimeEntityPicked += RevealRuntimeEntity;
             _sharedViewport.G07TransformCommitted += _inspector.RefreshTransform;
             _sharedViewport.G07PositionChanged += _inspector.RefreshGeographicPosition;
             bool closing = false, released = false;
@@ -72,19 +73,24 @@ public sealed partial class EditorWindow
 
     private void OnViewportClicked(int x, int y)
     {
-        if (_wb.CurrentId != PageId.World || _wb.IsSimulating) return;
+        if (_wb.CurrentId != PageId.World && !(_wb.IsSimulating && _wb.CurrentId == PageId.Simulation)) return;
         if (_wb.IsGeoTerrainPreview)
         {
             _sharedViewport?.QueueG07EntityPick(x, y);
             return;
         }
-        var (width, height) = _sharedViewport?.PixelSize ??
-            _nativeViewport?.PixelSize ?? (0u, 0u);
+        var (width, height) = _sharedViewport?.PixelSize ?? _nativeViewport?.PixelSize ?? (0u, 0u);
+        if (width == 0 || height == 0) return;
+        if (_wb.IsSimulating) { RevealRuntimeEntity(_wb.PickRuntimeEntity(x, y, width, height)); return; }
         Guid? hit = PreviewMeshPicker.Pick(_wb.Scene, x, y, width, height);
         if (_wb.Scene.SelectedId == hit) return;
         _wb.Scene.Select(hit);
-        _wb.Log.Write(hit is null
-            ? "视口点击空白，已取消选择"
-            : $"视口选中：{_wb.Scene.Selected!.Name}");
+        _wb.Log.Write(hit is null ? "视口点击空白，已取消选择" : $"视口选中：{_wb.Scene.Selected!.Name}");
+    }
+
+    private void RevealRuntimeEntity(Guid? id)
+    {
+        _leftPanel.RuntimeTree.Refresh(_wb.Simulation.RunningWorld, _wb.RuntimeSelectedId);
+        _leftPanel.RuntimeTree.Reveal(id);
     }
 }

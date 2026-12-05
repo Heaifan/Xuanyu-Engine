@@ -14,6 +14,7 @@ internal sealed partial class ProjectResourceDock : Border
     internal LeftProjectPanel Commands => _commands;
     private readonly TextBlock _title = WorkspacePanelHeader.CreateLabel("项目资源管理器");
     private readonly StackPanel _tools = new() { Spacing = 3, Margin = new Thickness(4, 2) };
+    private readonly StackPanel _fileButtons = new() { Orientation = Orientation.Horizontal, Spacing = 3 };
     private readonly ComboBox _range = new() { ItemsSource = new[] { "当前工作区", "全部资源" }, SelectedIndex = 0 };
     private ProjectResourceScope _scope;
     private readonly TextBox _search = new() { PlaceholderText = "搜索资源名称…" };
@@ -22,18 +23,17 @@ internal sealed partial class ProjectResourceDock : Border
     {
         _commands = commands;
         Background = EditorTheme.PanelBg;
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
-        Add(buttons, "新建文件夹", "M1 4 H6 L8 6 H15 V14 H1 Z M8 8 V12 M6 10 H10", commands.NewFolderAsync);
-        Add(buttons, "新建文件", "M4 1 H10 L14 5 V15 H4 Z M10 1 V5 H14 M9 7 V13 M6 10 H12", commands.NewResourceAsync);
-        Add(buttons, "导入资源", "M2 9 V15 H14 V9 M8 1 V11 M4 7 L8 11 12 7", commands.ImportResourcesAsync);
-        Add(buttons, "刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", commands.RefreshProjectAsync);
+        Add(_fileButtons, "新建文件夹", "M1 4 H6 L8 6 H15 V14 H1 Z M8 8 V12 M6 10 H10", commands.NewFolderAsync);
+        Add(_fileButtons, "新建文件", "M4 1 H10 L14 5 V15 H4 Z M10 1 V5 H14 M9 7 V13 M6 10 H12", commands.NewResourceAsync);
+        Add(_fileButtons, "导入资源", "M2 9 V15 H14 V9 M8 1 V11 M4 7 L8 11 12 7", commands.ImportResourcesAsync);
+        Add(_fileButtons, "刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", commands.RefreshProjectAsync);
         _range.HorizontalAlignment = HorizontalAlignment.Stretch;
         _range.SelectionChanged += (_, _) => ApplyScope();
         commands.RevealAllRequested += () => _range.SelectedIndex = 1;
         _search.TextChanged += (_, _) => commands.SetResourceSearch(_search.Text ?? "");
         commands.ClearSearchRequested += () => _search.Text = "";
         commands.ResourceSelectionChanged += UpdateSceneCount;
-        _tools.Children.Add(buttons); _tools.Children.Add(_range); _tools.Children.Add(_search);
+        _tools.Children.Add(_fileButtons); _tools.Children.Add(_range); _tools.Children.Add(_search);
         BuildGraphicControls(); _tools.Children.Add(_graphicControls);
         var grid = new Grid { RowDefinitions = new("Auto,Auto,*") };
         grid.Children.Add(WorkspacePanelHeader.Create(_title));
@@ -45,6 +45,8 @@ internal sealed partial class ProjectResourceDock : Border
         body.AddHandler(InputElement.PointerPressedEvent, commands.OpenBlankWorldCreateMenu, RoutingStrategies.Tunnel);
         Grid.SetRow(body, 2); grid.Children.Add(body); Child = grid;
     }
+
+    internal void SetRuntimeBrowsing(bool runtime) => _fileButtons.IsVisible = !runtime;
 
     internal void SetWorkspace(ProjectResourceScope scope, string title, bool projectPage)
     {
