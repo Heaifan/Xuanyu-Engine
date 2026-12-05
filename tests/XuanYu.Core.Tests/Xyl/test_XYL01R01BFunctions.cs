@@ -1,0 +1,45 @@
+using XuanYu.Core.Xyl;
+using Xunit;
+
+namespace XuanYu.Core.Tests;
+
+public sealed class test_XYL01R01BFunctions
+{
+    [Theory]
+    [InlineData("abs(-4)", 4)]
+    [InlineData("min(3, -2)", -2)]
+    [InlineData("max(3, -2)", 3)]
+    [InlineData("clamp(12, 0, 10)", 10)]
+    [InlineData("clamp(-2, 0, 10)", 0)]
+    [InlineData("clamp(4, 0, 10)", 4)]
+    [InlineData("clamp(4, 2, 2)", 2)]
+    [InlineData("floor(-1.2)", -2)]
+    [InlineData("ceil(-1.2)", -1)]
+    [InlineData("round(2.5)", 2)]
+    [InlineData("round(3.5)", 4)]
+    [InlineData("round(-2.5)", -2)]
+    [InlineData("pow(2, 3)", 8)]
+    [InlineData("sqrt(81)", 9)]
+    [InlineData("exp(0)", 1)]
+    [InlineData("ln(e)", 1)]
+    [InlineData("log10(1000)", 3)]
+    [InlineData("sin(pi / 2)", 1)]
+    [InlineData("cos(pi)", -1)]
+    [InlineData("tan(pi / 4)", 1)]
+    [InlineData("asin(1)", Math.PI / 2)]
+    [InlineData("acos(-1)", Math.PI)]
+    [InlineData("atan(1)", Math.PI / 4)]
+    [InlineData("atan2(1, -1)", 3 * Math.PI / 4)]
+    [InlineData("degrees(pi)", 180)]
+    [InlineData("radians(90)", Math.PI / 2)]
+    [InlineData("lerp(10, 20, 0)", 10)]
+    [InlineData("lerp(10, 20, 1)", 20)]
+    [InlineData("lerp(10, 20, 0.25)", 12.5)]
+    [InlineData("lerp(10, 20, 1.5)", 25)]
+    [InlineData("max(abs(-3), sqrt(16)) + 2^3", 12)]
+    [InlineData("sin(radians(30))", 0.5)]
+    public void NumericFunction(string source, double expected)
+    {
+        Assert.Equal(expected, XylExpression.Parse(source).Evaluate().AsNumber(), 12);
+    }
+}
