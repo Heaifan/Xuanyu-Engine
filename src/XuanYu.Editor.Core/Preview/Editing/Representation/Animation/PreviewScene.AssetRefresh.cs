@@ -25,7 +25,7 @@ public sealed partial class PreviewScene
             if (_animationStates.TryGetValue(item.Id,out var state))
                 _animationStates[item.Id] = (mesh.AssetId,state.Settings,state.Started);
         }
-        Publish();
+        Publish(content: false);
         return errors;
     }
 }

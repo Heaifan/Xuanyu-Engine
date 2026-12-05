@@ -17,7 +17,7 @@ public sealed partial class PreviewScene
 
     public PreviewObject CreateSymbolEntity(string prefix, string path, SpatialPosition position = default)
     {
-        var asset = RegisterSymbolAsset(path);
+        var asset = RegisterSymbolAsset(ProjectSymbolPath(path));
         var mesh = SvgAssets.Resolve(asset.Id);
         var entity = World.Create($"{prefix}_{NextNumber(prefix):000}", position);
         var item = RegisterObject(entity.Id, null);
@@ -32,7 +32,7 @@ public sealed partial class PreviewScene
         var item=_objects.First(x=>x.Id==id);
         var before = _bridge.CaptureRepresentation(id);
         if (!SupportsRepresentation(item)) throw new InvalidOperationException("当前资产不支持二维表现。");
-        var asset=RegisterSymbolAsset(path);
+        var asset=RegisterSymbolAsset(ProjectSymbolPath(path));
         var mesh=SvgAssets.Resolve(asset.Id);
         _bridge.BindRepresentation(id,EntityRepresentationKind.Symbol,mesh);
         _bridge.SetRepresentation(id,EntityRepresentationKind.Symbol);
@@ -70,7 +70,7 @@ public sealed partial class PreviewScene
             () => _bridge.RestoreRepresentation(id, after));
     }
 
-    internal Matrix4x4 LocalDrawMatrix(Guid id, Matrix4x4 projection,uint width,uint height) =>
+    internal Matrix4x4 LocalDrawMatrix(Guid id,Matrix4x4 projection,uint width,uint height) =>
         _bridge.LocalModelToClip(id,projection,width,height);
 
     internal Matrix4x4 GeographicDrawMatrix(Guid id,GeoRenderFrame frame,uint width,uint height) =>

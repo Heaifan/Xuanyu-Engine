@@ -3,6 +3,7 @@ namespace XuanYu.World.Ecs;
 public sealed partial class EcsWorld
 {
     private readonly Dictionary<string, DynamicComponentSchema> _dynamicSchemas = new(StringComparer.Ordinal);
+    internal IEnumerable<DynamicComponentSchema> DynamicSchemas => _dynamicSchemas.Values;
 
     public void RegisterDynamic(DynamicComponentSchema schema) => _dynamicSchemas.Add(schema.Id, schema);
     public DynamicComponentSchema GetDynamicSchema(string id) => _dynamicSchemas[id];

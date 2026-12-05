@@ -16,10 +16,12 @@ internal sealed partial class ProjectWorkspaceCenter
         panel.Children.Add(EditorBrand.CreateImage(64));
         panel.Children.Add(Heading("玄域引擎", 24));
         panel.Children.Add(new TextBlock { Text = "XuanYu Engine  /  PROJECT", FontSize = 11, Foreground = EditorTheme.TextSub, HorizontalAlignment = HorizontalAlignment.Center });
-        var actions = new Grid { ColumnDefinitions = new("*,8,*"), Margin = new Thickness(0, 12, 0, 12) };
+        var actions = new Grid { ColumnDefinitions = new("*,8,*,8,*"), Margin = new Thickness(0, 12, 0, 12) };
         var create = StartButton("新建项目", "M2 4H6L8 6H14V14H2Z M8 8V12 M6 10H10", _commands.NewProjectAsync);
         var open = StartButton("打开项目", "M1 5H6L8 7H15L12 14H1Z M1 5V2H7L9 5H14", _commands.OpenProjectAsync);
+        var scene = StartButton("打开场景", "M2 5L8 2L14 5L8 8Z M2 8L8 11L14 8 M2 11L8 14L14 11", _commands.OpenSceneAsync);
         actions.Children.Add(create); Grid.SetColumn(open, 2); actions.Children.Add(open);
+        Grid.SetColumn(scene, 4); actions.Children.Add(scene);
         panel.Children.Add(actions);
         panel.Children.Add(new Border { Height = 1, Background = EditorTheme.Border });
         panel.Children.Add(new TextBlock { Text = "最近项目", FontWeight = FontWeight.SemiBold });
@@ -60,6 +62,7 @@ internal sealed partial class ProjectWorkspaceCenter
         button.HorizontalAlignment = button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         ToolTip.SetTip(button, project.RootPath);
         button.Click += async (_, _) => await _commands.OpenRecentAsync(project.RootPath);
+        _commands.BindRecentMenu(button, project);
         return button;
     }
 }

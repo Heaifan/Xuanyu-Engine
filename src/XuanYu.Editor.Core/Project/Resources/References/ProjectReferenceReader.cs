@@ -34,7 +34,7 @@ internal static class ProjectReferenceReader
         using var file = File.OpenRead(path);
         using var document = JsonDocument.Parse(file);
         var root = document.RootElement;
-        if (root.GetProperty("Version").GetInt32() is not (1 or 2 or 3 or 4))
+        if (root.GetProperty("Version").GetInt32() is not (1 or 2 or 3 or 4 or 5))
             throw new InvalidDataException("不支持的场景版本，无法检查资源引用。");
         var links = new List<ProjectReference>();
         foreach (var part in root.GetProperty("Entities").EnumerateArray())

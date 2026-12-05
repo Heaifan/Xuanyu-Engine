@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using XuanYu.Editor.Xya;
 using XuanYu.Editor.Xyv;
 using XuanYu.Render;
 
@@ -6,9 +7,16 @@ namespace XuanYu.Editor.Preview;
 
 public sealed partial class PreviewScene
 {
-    private readonly VectorAssetLibrary _managedAssets;
+    private VectorAssetLibrary _managedAssets;
     private readonly Dictionary<string, Guid> _managedIds = [];
     public VectorAssetLibrary ManagedAssetLibrary => _managedAssets;
+    private ProjectResources? _projectAssets;
+    internal void BindProjectAssets(ProjectResources? resources)
+    {
+        _projectAssets = resources;
+        _managedAssets = resources?.Graphics ?? VectorAssetLibrary.ForProject(Environment.CurrentDirectory);
+        UnitIcons.BindLibrary(_managedAssets, resources is not null);
+    }
     public RenderMesh ResolveSymbolPreview(string path) => SvgAssets.Resolve(RegisterSymbolAsset(path).Id);
     private SvgAssetEntry RegisterSymbolAsset(string path)
     {

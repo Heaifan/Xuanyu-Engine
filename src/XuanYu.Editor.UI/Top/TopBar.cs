@@ -17,13 +17,30 @@ public sealed class TopBar : Border
         VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right
     };
     private readonly TopToolRow _tools;
+    private readonly SceneFileCommands _scene;
 
     public TopBar(Workbench wb, Window owner, Action createCube, Action? createUnit = null)
     {
         Background = EditorTheme.PanelBg; BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(0, 0, 0, 1);
         var first = new Grid { ColumnDefinitions = new("*,Auto,*"), Margin = new Thickness(6, 0) };
-        var scene = new SceneFileCommands(owner, wb);
+        var scene = _scene = new SceneFileCommands(owner, wb);
+        owner.Closing += (_, e) =>
+        {
+            if (e.Cancel || wb.Project.Current is null) return;
+            try
+            {
+                if (wb.IsSimulating) wb.StopSimulation();
+                wb.Log.Write("[XYA/退出] 开始自动保存活动场景。");
+                wb.SaveProjectScene();
+                wb.Log.Write("[XYA/退出] 自动保存成功。");
+            }
+            catch (Exception error)
+            {
+                e.Cancel = true;
+                wb.Log.Write($"[XYA/退出] 场景保存失败，已取消退出：{error.Message}");
+            }
+        };
         var simulation = new SimulationMenu(owner, wb);
         var menu = TopMenuBar.Create(owner, wb, scene, simulation);
         menu.HorizontalAlignment = HorizontalAlignment.Left;
@@ -39,7 +56,11 @@ public sealed class TopBar : Border
         Refresh();
     }
 
-    internal void BindProject(LeftProjectPanel commands) => _tools.BindProject(commands);
+    internal void BindProject(LeftProjectPanel commands)
+    {
+        commands.OpenSceneAsync = _scene.OpenAsync;
+        _tools.BindProject(commands);
+    }
     internal void SetToolsContent(Control content) => _tools.SetToolsContent(content);
     public void Refresh() { _pages.Refresh(); _tools.Refresh(); }
 }

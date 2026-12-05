@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace XuanYu.Editor.Xya;
 
-public sealed class ProjectContext
+public sealed partial class ProjectContext
 {
     public const string ManifestFileName = "project.xyproject";
     private const int CurrentVersion = 1;

@@ -58,11 +58,11 @@ internal sealed class XyvAssetExportForm
     public void UpdateDocument(XyvDocument doc)
     {
         _animated=doc.Animations.Count>0; _references=doc.ReferenceIds.Count>0;
-        var preferred=_references || doc.SymbolKind==SymbolDocumentKind.Composite?SymbolDocumentKind.Composite:SymbolDocumentKind.Primitive;
+        var preferred=_references?SymbolDocumentKind.Composite:SymbolDocumentKind.Primitive;
         string previous=_folder.SelectedIndex>=0?FolderPath:_folderHint;
         _folders=[.._library.TypedFolders(SymbolDocumentKind.Primitive),.._library.TypedFolders(SymbolDocumentKind.Composite)];
         _folder.ItemsSource=_folders.Select(VectorAssetLibrary.FolderLabel).ToArray();
-        int index=Array.IndexOf(_folders.ToArray(),previous);
+        int index=VectorAssetLibrary.FolderKind(previous)==preferred?Array.IndexOf(_folders.ToArray(),previous):-1;
         _folder.SelectedIndex=index>=0?index:Array.IndexOf(_folders.ToArray(),VectorAssetLibrary.RootFor(preferred));
         _kind.ItemsSource=_animated?new[]{"完整动画 SVG","指定帧静态 SVG"}:new[]{"静态 SVG"}; _kind.SelectedIndex=0;
         _range.SelectedIndex=_animated?1:0;
@@ -78,7 +78,7 @@ internal sealed class XyvAssetExportForm
         var kind=External?(_references?SymbolDocumentKind.Composite:SymbolDocumentKind.Primitive):AssetKind;
         _symbol.ItemsSource=new[]{kind==SymbolDocumentKind.Composite?"组合":"元素"}; _symbol.SelectedIndex=0;
         _notice.Text=External?"":kind==SymbolDocumentKind.Composite && !_references
-            ? "将同时在元素库生成“资产名称-元素”，组合引用该元素。"
+            ? "普通几何请先保存为元素，再创建引用组合；不会自动创建配套元素。"
             : kind==SymbolDocumentKind.Primitive && _references?"含引用的文档请导出为组合，或先解除引用。":"";
         _notice.IsVisible=!string.IsNullOrEmpty(_notice.Text);
     }

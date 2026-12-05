@@ -7,7 +7,8 @@ internal sealed partial class XyvPanel
 {
     private readonly Button _exportAsset = new();
     private void ShowExport() => ShowExport(false);
-    private void ShowExport(bool selectionOnly)
+    private void ShowExport(bool selectionOnly) => ShowExport(selectionOnly, false);
+    private void ShowExport(bool selectionOnly, bool savingNew)
     {
         var selected = _layers.SelectedIds;
         PrepareSourceEdit(); if (_animationMode) PauseAnimation();
@@ -18,16 +19,16 @@ internal sealed partial class XyvPanel
         { 2=>_sharedLibrary.ResolveForSave(source.ExtractAssetSelection(indices)),
             1=>_sharedLibrary.ResolveForSave(source.ExtractVisibleAsset()), _=>source };
         if(selectionOnly && indices.Length==0) throw new InvalidOperationException("请选择图层。");
-        bool only=indices.Length>0 && (selectionOnly || !IsXysAssetPage(source));
+        bool only=!savingNew && indices.Length>0 && (selectionOnly || !IsXysAssetPage(source));
         var doc=SelectDocument(only?2:0);
         var form = new XyvAssetExportForm(doc, _pages.Current.Name, only, _sharedLibrary,
-            _symbolFolders.GetValueOrDefault(source,""), _animationMode?_animationPosition:0, indices.Length>0);
+            _symbolFolders.GetValueOrDefault(source,""), _animationMode?_animationPosition:0, indices.Length>0 && !savingNew);
         form.ScopeChanged += () =>
         {
             try { doc=SelectDocument(form.Scope); form.UpdateDocument(doc); form.Error.Text=""; }
             catch(Exception ex) { form.Error.Text=ex.Message; }
         };
-        var dialog = new CenteredEditorDialog { Title="导出资产", Content=form.Body, Footer=form.Footer };
+        var dialog = new CenteredEditorDialog { Title=savingNew?"首次保存资产":"导出资产 / 另存为", Content=form.Body, Footer=form.Footer };
         form.Cancel.Click += (_,_)=>dialog.Hide();
         form.Confirm.Click += async (_,_)=>
         {
@@ -43,12 +44,15 @@ internal sealed partial class XyvPanel
                 string name = (form.Name.Text??"").Trim();
                 if (name.Length==0) throw new InvalidOperationException("请输入资产名称。");
                 if (form.External) { dialog.Hide(); await ExportExternalAsync(output,name); return; }
-                bool wrapped=form.AssetKind==SymbolDocumentKind.Composite && output.ReferenceIds.Count==0;
                 string path = _sharedLibrary.ExportTyped(form.FolderPath,name,output);
                 Guid id = _sharedLibrary.GetOrCreateId(path);
-                if (!wrapped && form.Scope==0 && form.Mode==VectorExportKind.Original)
+                if (form.Scope==0 && form.Mode==VectorExportKind.Original)
+                {
                     _assetPages[source]=new(id,form.Range,form.Padding.Text??"5",form.Custom.Text??"",form.AssetKind);
-                dialog.Hide(); _libraryKind=VectorAssetLibrary.FolderKind(_sharedLibrary.FolderOf(path)); _libraryFolder=_sharedLibrary.FolderOf(path); _libraryPage=0; RefreshAssetViews(); _status.Text=$"已导出项目资产：{path}";
+                    _symbolFolders[source]=_sharedLibrary.FolderOf(path);
+                }
+                dialog.Hide(); _libraryKind=VectorAssetLibrary.FolderKind(_sharedLibrary.FolderOf(path)); _libraryFolder=_sharedLibrary.FolderOf(path); _libraryPage=0;
+                RefreshAssetViews(); RevealGraphicAsset(path); _status.Text=$"已导出项目资产：{path}";
                 CompleteXysAssetEdit(source, id);
             }
             catch (Exception ex) { form.Error.Text=ex.Message; _status.Text=$"导出失败：{ex.Message}"; }

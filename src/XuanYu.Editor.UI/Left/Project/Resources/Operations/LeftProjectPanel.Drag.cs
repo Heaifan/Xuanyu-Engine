@@ -12,6 +12,9 @@ internal sealed partial class LeftProjectPanel
     private Point _dragOrigin;
     private string? _dragToken;
     private ProjectResources? _dragResources;
+    internal string? GraphicDragPath(IDataTransfer data) => _graphicsBrowserEnabled && _dragToken is not null &&
+        ReferenceEquals(_dragResources, Context.Resources) && _dragNode is { Kind: ProjectResourceKind.Vector } node &&
+        _dragResources!.Graphics.Contains(node.Path) && data.TryGetText() == _dragToken ? node.Path : null;
 
     private void BindResourceHeader(Control header, ProjectFileNode node)
     {
@@ -33,16 +36,18 @@ internal sealed partial class LeftProjectPanel
         header.DoubleTapped += (_, e) =>
         {
             ExpandFolderHeader(node, e);
-            e.Handled = true; // 原生双击会反转展开状态；目录名称应保持展开。
+            e.Handled = true;
         };
         DragDrop.SetAllowDrop(header, true);
         DragDrop.AddDragOverHandler(header, (_, e) =>
         {
+            if (e.DataTransfer.Formats.Contains(DataFormat.File)) return;
             e.DragEffects = CanDrop(node, e) ? DragDropEffects.Move : DragDropEffects.None;
             e.Handled = true;
         });
         DragDrop.AddDropHandler(header, (_, e) =>
         {
+            if (e.DataTransfer.Formats.Contains(DataFormat.File)) return;
             e.Handled = true; e.DragEffects = DragDropEffects.None;
             if (!CanDrop(node, e)) return;
             var resources = _dragResources!; var source = _dragNode!;
@@ -55,7 +60,6 @@ internal sealed partial class LeftProjectPanel
             { _status.Text = error.Message; _wb.Log.Write($"[XYA/移动] {error.Message}"); }
         });
     }
-
     private void ExpandFolderHeader(ProjectFileNode node, TappedEventArgs e)
     {
         if ((e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Shift | KeyModifiers.Meta)) != 0 ||
@@ -63,13 +67,11 @@ internal sealed partial class LeftProjectPanel
         if (_nodes.TryGetValue(node.Path, out var item) && item.Items.Count > 0)
             SetBranchExpansion(item, true);
     }
-
     private bool CanDrop(ProjectFileNode node, DragEventArgs e) => !_wb.IsSimulating &&
         _dragToken is not null && ReferenceEquals(_dragResources, Context.Resources) &&
         _dragNode is { } source && source.Path != node.Path && !IsChildPath(source.Path, node.Path) &&
         Path.GetRelativePath(node.Path, Path.GetDirectoryName(source.Path)!) != "." &&
         e.DataTransfer.TryGetText() == _dragToken;
-
     private async void ResourcePointerMoved(object? sender, PointerEventArgs e)
     {
         if (_dragPress is not { } press || _dragNode is null || _dragToken is not null) return;
@@ -80,7 +82,8 @@ internal sealed partial class LeftProjectPanel
         _dragPress = null; _dragResources = Context.Resources;
         _dragToken = Guid.NewGuid().ToString("N");
         var data = new DataTransfer(); data.Add(DataTransferItem.CreateText(_dragToken));
-        try { await DragDrop.DoDragDropAsync(press, data, DragDropEffects.Move); }
+        var effects = GraphicDragPath(data) is not null ? DragDropEffects.Move | DragDropEffects.Copy : DragDropEffects.Move;
+        try { await DragDrop.DoDragDropAsync(press, data, effects); }
         catch (Exception error) { _wb.Log.Write($"[XYA/拖拽] {error.Message}"); }
         finally { _dragNode = null; _dragToken = null; _dragResources = null; }
     }

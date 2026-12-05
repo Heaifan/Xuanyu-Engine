@@ -29,6 +29,10 @@ public sealed partial class ProjectResources
         if (paths.Length == 0) return;
         bool Selected(string path) => paths.Any(root => Inside(root, path));
         var report = InspectReferences();
+        if (Project.Manifest.ActiveSceneId is Guid active && report.Find(active) is { } scene && Selected(scene))
+            throw new InvalidOperationException("当前场景正在使用，请先切换至其他场景再删除。");
+        if (SceneAssetInUse is { } inUse && report.Identities.Any(p => p.Value.Any(Selected) && inUse(p.Key)))
+            throw new InvalidOperationException("当前世界仍在使用所选图形资产，请先解除实例引用。");
         var issue = report.Issues.FirstOrDefault(i =>
             (i.Kind == ProjectReferenceIssueKind.Read && !Selected(i.Path)) ||
             (i.Kind == ProjectReferenceIssueKind.Identity && Selected(i.Path)));
@@ -43,6 +47,10 @@ public sealed partial class ProjectResources
     private void RequireReferenceMove(string source, string target)
     {
         var report = InspectReferences();
+        if (!Directory.Exists(source) && Project.Manifest.ActiveSceneId is Guid active &&
+            report.Find(active) is { } scene && SamePath(source, scene) &&
+            !Path.GetExtension(target).Equals(".xyscene", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("活动场景必须保留 .xyscene 扩展名。");
         var link = report.References.FirstOrDefault(r => r.LegacyPath &&
             ((r.TargetPath is { } path && Inside(source, path)) ||
              (Inside(source, r.SourcePath) && (Directory.Exists(source) ||

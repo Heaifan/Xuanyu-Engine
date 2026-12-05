@@ -12,26 +12,29 @@ internal sealed partial class XyvPanel
         throw new InvalidOperationException("请先打开项目。");
     private SymbolDocumentKind _libraryKind = SymbolDocumentKind.Primitive;
     private readonly WrapPanel _localAssets = new();
-    private readonly TextBox _assetSearch = new() { PlaceholderText = "搜索 SVG 资产…" };
     private readonly TextBlock _libraryInfo = new() { FontSize = 11, TextWrapping = TextWrapping.Wrap };
     private sealed record AssetPageBinding(Guid Id, VectorExportRange Range, string Padding, string Custom, SymbolDocumentKind? Kind = null);
     private readonly Dictionary<XyvDocument, AssetPageBinding> _assetPages = [];
 
     private void OpenLibraryAsset(string path)
     {
-        PrepareSourceEdit(); var document = NewDocument(); ReadLibraryDocument(path, document);
+        PrepareSourceEdit();
+        Guid? id = _sharedLibrary.Contains(path) ? _sharedLibrary.GetOrCreateId(path) : null;
+        if (id is Guid existing && _pages.Items.FirstOrDefault(page =>
+            _assetPages.TryGetValue(page.Document, out var binding) && binding.Id == existing) is { } opened)
+        { SwitchPage(opened); return; }
+        var document = NewDocument(); ReadLibraryDocument(path, document);
         OpenPage(document, Path.GetFileNameWithoutExtension(path));
-        if (_sharedLibrary.Contains(path))
+        if (id is Guid asset)
         {
-            _assetPages[document] = new(_sharedLibrary.GetOrCreateId(path), VectorExportRange.Canvas, "0", "");
+            _assetPages[document] = new(asset, VectorExportRange.Canvas, "0", "");
             _symbolFolders[document] = _sharedLibrary.FolderOf(path);
         }
     }
-
     private void SaveManagedAsset()
     {
         PrepareSourceEdit();
-        if (!_assetPages.TryGetValue(_document, out var binding)) { ShowExport(); return; }
+        if (!_assetPages.TryGetValue(_document, out var binding)) { ShowExport(false, true); return; }
         string path = _sharedLibrary.Find(binding.Id) ?? throw new InvalidOperationException("原资产已删除，请另存为。");
         RefreshCompositeReferences();
         var source = binding.Kind is { } kind ? _document.WithAssetKind(kind) : _document;
@@ -40,7 +43,6 @@ internal sealed partial class XyvPanel
         _status.Text = $"已保存项目资产：{path}";
         CompleteXysAssetEdit(_document, binding.Id);
     }
-
     private Button AssetTile(string path, double size, Action open)
     {
         var label = new TextBlock { Text = Path.GetFileNameWithoutExtension(path), FontSize = 11,
@@ -62,6 +64,7 @@ internal sealed partial class XyvPanel
                 TextTrimming = TextTrimming.CharacterEllipsis });
         button.Click += (_, _) => Run(open); ToolTip.SetTip(button, path);
         if (_sharedLibrary.Contains(path)) { AttachAssetMenu(button, path); WireAssetDrag(button, path); }
+        if (_graphicsTree?.SelectedNode?.Path == path) EditorCollectionStyles.PaintAssetCard(button, true);
         return button;
     }
 }

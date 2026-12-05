@@ -1,11 +1,13 @@
 using System.Text.Json.Serialization;
 using XuanYu.World;
+using XuanYu.World.Xys;
 using XuanYu.Runtime;
 
 namespace XuanYu.Editor.Preview.Persistence;
 
 public sealed record SceneDocument(int Version, SceneEntityData[] Entities,
-    SceneTerrainData? LocalTerrain = null);
+    SceneTerrainData? LocalTerrain = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] XysSceneData? Xys = null);
 
 public sealed record SceneEntityData(WorldEntity Entity, [property: JsonRequired] string? MeshId,
     Guid? OrganizationParentId = null,

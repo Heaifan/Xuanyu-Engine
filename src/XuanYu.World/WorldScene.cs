@@ -1,13 +1,12 @@
 using System.Numerics;
 using XuanYu.World.Ecs;
-
+using XuanYu.World.Xys;
 namespace XuanYu.World;
 
 public sealed partial class WorldScene
 {
     private EcsWorld _ecs = new();
     private Dictionary<Guid, string> _names = [];
-
     public IReadOnlyCollection<WorldEntity> Entities =>
         _names.Keys.Select(id => Read(id, Require(id))).ToArray();
 
@@ -68,13 +67,14 @@ public sealed partial class WorldScene
     };
 
     public void Replace(IReadOnlyList<WorldEntity> entities,
-        IReadOnlyDictionary<Guid, Guid>? organizationParents = null)
+        IReadOnlyDictionary<Guid, Guid>? organizationParents = null, XysSceneData? xys = null)
     {
         var replacement = new WorldScene();
         foreach (WorldEntity entity in entities) replacement.Insert(entity);
         if (organizationParents is not null)
             foreach (var (child, parent) in organizationParents)
                 replacement.SetOrganizationParent(child, parent);
+        if (xys is not null) replacement.RestoreXys(xys);
         _ecs = replacement._ecs;
         _names = replacement._names;
         _organization = replacement._organization;

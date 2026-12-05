@@ -11,10 +11,12 @@ public sealed partial class PreviewScene
     {
         var entities = _objects.Select(item => new SceneEntityData(World.Find(item.Id)!, item.Mesh?.AssetId,
             World.GetOrganizationParent(item.Id), CaptureRepresentation(item))).ToArray();
-        int version = entities.Any(part => part.Representation is not null || part.Entity.Transform.Spatial.Space == XuanYu.World.Ecs.SpatialSpace.Ecef)
+        var xys = World.CaptureXys();
+        int version = xys is not null ? 5 : entities.Any(part => part.Representation is not null ||
+            part.Entity.Transform.Spatial.Space == XuanYu.World.Ecs.SpatialSpace.Ecef)
             ? 4 : entities.Any(part => part.MeshId is null) ? 3 : 2;
         return new(version, entities, LocalTerrainId is Guid id && LocalTerrainMap is { } map
-            ? SceneTerrainCodec.Capture(id, map) : null);
+            ? SceneTerrainCodec.Capture(id, map) : null, xys);
     }
 
     internal void Restore(SceneDocument document)
@@ -58,15 +60,12 @@ public sealed partial class PreviewScene
             .ToDictionary(part => part.Entity.Id, part => part.OrganizationParentId!.Value);
         try
         {
-            World.Replace(document.Entities.Select(part => part.Entity).ToArray(), parents);
+            World.Replace(document.Entities.Select(part => part.Entity).ToArray(), parents, document.Xys);
         }
-        catch (KeyNotFoundException error)
+        catch (Exception error) when (error is KeyNotFoundException or InvalidOperationException or
+            ArgumentException or FormatException or OverflowException or System.Text.Json.JsonException)
         {
-            throw new InvalidDataException("组织关系引用了不存在的实体。", error);
-        }
-        catch (InvalidOperationException error)
-        {
-            throw new InvalidDataException("组织关系无效。", error);
+            throw new InvalidDataException("场景组织关系或 XYS 组件数据无效。", error);
         }
     }
 }

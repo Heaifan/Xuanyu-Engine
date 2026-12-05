@@ -14,6 +14,7 @@ internal sealed partial class ProjectWorkspaceCenter : Border
     private readonly LeftProjectPanel _commands;
     private bool _tiles = true;
     private string _browsePath = "", _browseQuery = "";
+    private Control? _activeBrowser;
     private readonly List<Avalonia.Media.Imaging.Bitmap> _images = [];
 
     internal ProjectWorkspaceCenter(Workbench wb, LeftProjectPanel commands)
@@ -29,6 +30,7 @@ internal sealed partial class ProjectWorkspaceCenter : Border
 
     private void Refresh()
     {
+        _activeBrowser = null;
         Child = null;
         foreach (var image in _images) image.Dispose();
         _images.Clear();

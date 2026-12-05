@@ -21,7 +21,7 @@ internal sealed partial class LeftProjectPanel
 
     private Task OpenPathAsync(string path)
     {
-        var project = Context.Open(path);
+        var project = _wb.OpenProject(path);
         _wb.Log.Write($"[XYA/项目] 已打开：{project.RootPath}");
         return Task.CompletedTask;
     }
@@ -29,13 +29,12 @@ internal sealed partial class LeftProjectPanel
     private Task CloseAsync()
     {
         if (Context.Current is null) return Task.CompletedTask;
-        ShowPrompt("关闭项目", "关闭后将清空专业工具的编辑页和未保存草稿。请先保存需要保留的 SVG 与 XYS 资源包。当前世界场景仍需单独保存。",
-            null, "关闭", () =>
-            {
-                string path = Context.Current!.RootPath;
-                Context.Close();
-                _wb.Log.Write($"[XYA/项目] 已关闭：{path}");
-            });
+        ShowPrompt("关闭项目", "当前世界场景将保存。请先保存需要保留的 SVG 与 XYS 草稿。", null, "关闭", () =>
+        {
+            string path = Context.Current!.RootPath;
+            _wb.CloseProject();
+            _wb.Log.Write($"[XYA/项目] 已关闭：{path}");
+        });
         return Task.CompletedTask;
     }
 
@@ -43,9 +42,7 @@ internal sealed partial class LeftProjectPanel
     {
         var owner = TopLevel.GetTopLevel(this) ?? throw new InvalidOperationException("找不到所属窗口。");
         var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
-        {
-            Title = title, AllowMultiple = false
-        });
+        { Title = title, AllowMultiple = false });
         if (folders.Count == 0) return null;
         return folders[0].TryGetLocalPath() ?? throw new NotSupportedException("仅支持本地项目目录。");
     }
@@ -53,9 +50,7 @@ internal sealed partial class LeftProjectPanel
     private Task OpenDirectoryAsync()
     {
         if (Context.Current is not { } project) return Task.CompletedTask;
-        string path = project.RootPath;
-        var info = new ProcessStartInfo(path) { UseShellExecute = true };
-        using var process = Process.Start(info);
+        using var process = Process.Start(new ProcessStartInfo(project.RootPath) { UseShellExecute = true });
         return Task.CompletedTask;
     }
 }

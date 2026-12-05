@@ -37,35 +37,17 @@ public sealed partial class VectorAssetLibrary
         if (FolderKind(folder) != kind) folder = RootFor(kind);
         return Save(folder, name, document.WithAssetKind(kind));
     }
-
     public string ExportTyped(string folder, string name, XyvDocument document)
     {
         var kind = FolderKind(folder);
         if (kind == SymbolDocumentKind.None) throw new ArgumentException("请选择元素库或组合库。");
-        if (kind == SymbolDocumentKind.Primitive && document.ReferenceIds.Count > 0)
+        bool references = document.ReferenceIds.Count > 0;
+        if (kind == SymbolDocumentKind.Primitive && references)
             throw new InvalidOperationException("含资产引用的文档请导出为组合，或先解除引用。");
-        if (kind != SymbolDocumentKind.Composite || document.ReferenceIds.Count > 0)
-            return Save(folder, name, document.WithAssetKind(kind));
-        return ExportGeometryAsComposite(folder, name, document);
+        if (kind == SymbolDocumentKind.Composite && !references)
+            throw new InvalidOperationException("请先保存为元素，再新建组合并引用该元素；不会自动生成配套文件。");
+        return Save(folder, name, document.WithAssetKind(kind));
     }
-
-    private string ExportGeometryAsComposite(string folder, string name, XyvDocument document)
-    {
-        name = Name(name);
-        string elementName = name + "-元素";
-        string target = Path.Combine(Folder(folder), name + ".svg");
-        string element = Path.Combine(Folder(Elements), elementName + ".svg");
-        if (File.Exists(target) || File.Exists(Sidecar(target)) || File.Exists(element) || File.Exists(Sidecar(element)))
-            throw new IOException("组合或配套元素已存在，请更换资产名称。");
-        string path = Save(Elements, elementName, document.WithAssetKind(SymbolDocumentKind.Primitive));
-        try
-        {
-            var composite = document.CreateReferenceAsset(this, GetOrCreateId(path));
-            return Save(folder, name, composite);
-        }
-        catch { Delete(path); throw; }
-    }
-
     public void OpenAsset(string path, XyvDocument document)
     {
         using var input = OpenResolved(path);

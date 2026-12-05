@@ -20,6 +20,11 @@ internal static class TopMenuBar
             owner.Height = 800;
         };
         var history = new WorkspaceHistoryCommands(owner, wb);
+        var maps = new MenuItem { Header = "地图", ItemsSource = TerrainFileMenu.Create(owner, wb) };
+        var run = new MenuItem { Header = "运行", ItemsSource = simulation.Create() };
+        void RefreshProjectMenus()
+        { maps.IsVisible = run.IsVisible = !wb.RequireProjectForWorkspace || wb.Project.Current is not null; }
+        wb.Project.Changed += RefreshProjectMenus; RefreshProjectMenus();
         return new Menu
         {
             Background = EditorTheme.PanelBg,
@@ -28,7 +33,7 @@ internal static class TopMenuBar
             {
                 new() { Header = "文件", ItemsSource = SceneFileMenu.Create(owner, wb, scene) },
                 new() { Header = "编辑", ItemsSource = history.Create() },
-                new() { Header = "地图", ItemsSource = TerrainFileMenu.Create(owner, wb) },
+                maps,
                 new()
                 {
                     Header = "视图",
@@ -38,7 +43,7 @@ internal static class TopMenuBar
                         ViewportEnvironmentViewMenu.Create(wb)
                     }
                 },
-                new() { Header = "运行", ItemsSource = simulation.Create() },
+                run,
                 new() { Header = "帮助", ItemsSource = new[] { CreateAbout(owner) } }
             }
         };

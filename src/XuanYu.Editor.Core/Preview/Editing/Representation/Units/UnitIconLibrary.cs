@@ -8,7 +8,8 @@ public sealed record UnitIconEntry(string Name, string Category, string SourcePa
 public sealed class UnitIconLibrary
 {
     private readonly SvgAssetCatalog _catalog;
-    private readonly VectorAssetLibrary _library;
+    private VectorAssetLibrary _library;
+    private bool _projectBound;
     private readonly UnitIconEntry[] _presets;
     private static readonly StringComparer Paths = OperatingSystem.IsWindows()
         ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
@@ -33,6 +34,12 @@ public sealed class UnitIconLibrary
         UnitIconEntry Land(string name, string path) => new(name, "陆军", Path.Combine(examples, path.Replace('/', Path.DirectorySeparatorChar)));
     }
 
+    internal void BindLibrary(VectorAssetLibrary library, bool projectBound)
+    {
+        _library = library; _projectBound = projectBound;
+        _recentId = null; _recentPath = _presets[0].SourcePath;
+    }
+
     public IReadOnlyList<UnitIconEntry> Search(string category, string query)
     {
         string term = query.Trim();
@@ -48,6 +55,7 @@ public sealed class UnitIconLibrary
     {
         var managed = _library.BrowseFolder(VectorAssetLibrary.Composites,query)
             .Select(path => new UnitIconEntry(Path.GetFileNameWithoutExtension(path), "自定义", path));
+        if (_projectBound) return managed;
         var loaded = _catalog.LoadedEntries.Where(x => FindPreset(x.SourcePath) is null && x.Category != "Managed SVG" && File.Exists(x.SourcePath) && !_library.Contains(x.SourcePath))
             .Select(x => new UnitIconEntry(x.Name, "自定义", x.SourcePath));
         return managed.Concat(loaded).DistinctBy(x => x.SourcePath, Paths);

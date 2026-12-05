@@ -15,7 +15,7 @@ internal sealed partial class XyvPanel
     private readonly StackPanel _vectorFields = EditorInspectorStyles.CreateBody();
     private readonly TextBlock _lockedInspector = Hint("图层或其子层已锁定。请从图层树解锁后编辑。");
 
-    private Control BuildLibrary() => Section("图形资产 · 缩略图", BuildLocalLibrary());
+    private Control BuildLibrary() => BuildLocalLibrary();
 
     private Control BuildInspector()
     {
@@ -39,7 +39,6 @@ internal sealed partial class XyvPanel
         side.Children.Add(_vectorFields);
         return Section("属性检查器", EditorInspectorStyles.Scroll(side));
     }
-
     private void RefreshInspectorHeader(int index)
     {
         bool selected = index>=0, locked = selected && _document.IsLayerEditLocked(index);
@@ -59,7 +58,6 @@ internal sealed partial class XyvPanel
         _animationInspectorHeader.Content = new RightObjectHeader(snapshot, (key, size) => LeftSvgIcon.Create(key, size));
         RefreshNumericInspector(index);
     }
-
     private static Control EmptyVectorInspector()
     {
         var icon=LeftSvgIcon.Create("Types/image",28); icon.HorizontalAlignment=HorizontalAlignment.Center;
@@ -68,14 +66,11 @@ internal sealed partial class XyvPanel
         var detail=Hint("从画布或图层树选择对象以编辑属性。"); detail.TextAlignment=TextAlignment.Center;
         return new StackPanel { Margin=new Thickness(8,22),Spacing=4,Children={icon,title,detail} };
     }
-
     private static RightPropertyGroup Group(string title) => new(title, (key, size) => LeftSvgIcon.Create(key, size));
-
     private static Grid InspectorField(string label,Control input)
     {
         var row = RightRepresentationEditor.Field(label,input); row.Height=EditorControlStyles.Height+2; return row;
     }
-
     private void Selected(Func<int, int> action)
     {
         PrepareEdit();

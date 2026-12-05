@@ -19,6 +19,7 @@ public sealed partial class PreviewScene
     public Guid? SelectedId { get; private set; }
     public PreviewObject? Selected => _objects.FirstOrDefault(x => x.Id == SelectedId);
     public event Action? Changed;
+    public event Action? ContentChanged;
 
     public PreviewScene() : this(Environment.CurrentDirectory) { }
 
@@ -51,7 +52,7 @@ public sealed partial class PreviewScene
     {
         if (id is not null && _objects.All(x => x.Id != id)) throw new ArgumentOutOfRangeException(nameof(id));
         if (SelectedId == id) return;
-        SelectedId = id; Publish();
+        SelectedId = id; Publish(content: false);
     }
 
     public void SetVisible(Guid id, bool visible)
@@ -79,5 +80,9 @@ public sealed partial class PreviewScene
         Publish(); return true;
     }
 
-    private void Publish() => Changed?.Invoke();
+    private void Publish(bool content = true)
+    {
+        if (content) ContentChanged?.Invoke();
+        Changed?.Invoke();
+    }
 }

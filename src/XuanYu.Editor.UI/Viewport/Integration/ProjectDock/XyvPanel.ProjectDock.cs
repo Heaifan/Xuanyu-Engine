@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using XuanYu.Editor.UI.Left;
 
 namespace XuanYu.Editor.UI;
@@ -9,67 +8,57 @@ internal sealed partial class XyvPanel
     private Grid? _projectDockGrid, _projectDockSplit;
     private Control? _projectDockOriginal;
     private LeftProjectPanel? _graphicsTree;
+    private ProjectResourceDock? _graphicsDock;
     private XyaPanel? _dockedAssetPanel;
     private int _projectDockRow, _projectDockIndex;
+    private bool _showGraphicTiles;
     internal bool IsEntityTool => Child is XysPanel;
+    internal bool IsVectorTool => _projectResources is not null && ReferenceEquals(Child, _vectorWorkspace);
 
     internal bool SetProjectDock(ProjectResourceDock? dock)
     {
-        if (Child is XysPanel) { DetachProjectDock(); return true; }
-        var grid = dock is null ? null : FindProjectDockGrid();
-        if (grid is not null && ReferenceEquals(grid, _projectDockGrid)) return true;
+        if (IsEntityTool) { DetachProjectDock(); return true; }
+        if (dock is not null && IsVectorTool && ReferenceEquals(dock, _graphicsDock)) return true;
+        if (dock is not null && Child is XyaPanel current && ReferenceEquals(current, _dockedAssetPanel)) return true;
         DetachProjectDock();
         if (dock is null) return true;
-        if (grid is null) return false;
-        int row = Child is XyaPanel ? 1 : 0;
-        var original = grid.Children.FirstOrDefault(c => Grid.GetColumn(c) == 0 && Grid.GetRow(c) == row);
-        if (original is null) return false;
-        _projectDockGrid = grid; _projectDockOriginal = original; _projectDockRow = row;
-        _projectDockIndex = grid.Children.IndexOf(original);
-        var split = _projectDockSplit = new Grid { RowDefinitions = new("*,6,*") };
-        grid.Children.Remove(original);
-        Grid.SetRow(dock, 0); Grid.SetColumn(dock, 0);
-        split.Children.Add(dock);
-        if (Child is XyaPanel assets)
+        if (IsVectorTool)
         {
-            split.RowDefinitions = new("*");
-            _dockedAssetPanel = assets;
-        }
-        else
-        {
-            Grid.SetRow(original, 2);
-            var divider = Split(GridResizeDirection.Rows); Grid.SetRow(divider, 1);
-            split.Children.Add(divider); split.Children.Add(original);
-        }
-        Grid.SetRow(split, row); grid.Children.Insert(_projectDockIndex, split);
-        if (_dockedAssetPanel is not null) _dockedAssetPanel.BindProjectTree(dock.Commands);
-        if (ReferenceEquals(Child, _vectorWorkspace))
-        {
-            _graphicsTree = dock.Commands;
+            _graphicsDock = dock; _graphicsTree = dock.Commands;
+            _leftMode.Content = null;
+            dock.AttachGraphics(_library, _libraryMotionChoice, () => Run(() => RefreshLibrary(true)), _showGraphicTiles);
+            _leftMode.Content = dock;
             _graphicsTree.ResourceSelectionChanged += OnGraphicsSelection;
-            OnGraphicsSelection();
+            OnGraphicsSelection(); return true;
         }
+        if (Child is not XyaPanel assets) return false;
+        var original = assets.Children.FirstOrDefault(c => Grid.GetColumn(c) == 0 && Grid.GetRow(c) == 1);
+        if (original is null) return false;
+        _projectDockGrid = assets; _projectDockOriginal = original; _projectDockRow = 1;
+        _projectDockIndex = assets.Children.IndexOf(original);
+        var split = _projectDockSplit = new Grid { RowDefinitions = new("*") };
+        assets.Children.Remove(original);
+        Grid.SetRow(dock, 0); Grid.SetColumn(dock, 0); split.Children.Add(dock);
+        Grid.SetRow(split, 1); assets.Children.Insert(_projectDockIndex, split);
+        _dockedAssetPanel = assets; assets.BindProjectTree(dock.Commands);
         return true;
     }
-
     private void OnGraphicsSelection()
     {
         if (_graphicsTree?.IsLocatingToolResource == true) return;
-        _libraryPage = 0; Run(RefreshLibrary);
+        _libraryPage = 0; Run(() => RefreshLibrary(true));
     }
-
-    private Grid? FindProjectDockGrid()
-    {
-        if (Child is XyaPanel assets) return assets;
-        if (ReferenceEquals(Child, _vectorWorkspace)) return _body.Children.OfType<Grid>().FirstOrDefault();
-        return null;
-    }
-
     private void DetachProjectDock()
     {
-        _dockedAssetPanel?.BindProjectTree(null); _dockedAssetPanel = null;
         if (_graphicsTree is not null) _graphicsTree.ResourceSelectionChanged -= OnGraphicsSelection;
         _graphicsTree = null;
+        if (_graphicsDock is { } dock)
+        {
+            _showGraphicTiles = dock.ShowingThumbnails;
+            dock.DetachGraphics(); _leftMode.Content = null; _graphicsDock = null;
+            _leftMode.Content = _library;
+        }
+        _dockedAssetPanel?.BindProjectTree(null); _dockedAssetPanel = null;
         if (_projectDockGrid is not { } grid || _projectDockSplit is not { } split || _projectDockOriginal is not { } original) return;
         split.Children.Clear(); grid.Children.Remove(split);
         Grid.SetRow(original, _projectDockRow); grid.Children.Insert(_projectDockIndex, original);

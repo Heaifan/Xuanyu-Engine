@@ -40,8 +40,10 @@ public static partial class SceneFile
 
     private static void Validate(SceneDocument? document)
     {
-        if (document is null || document.Version is not (1 or 2 or 3 or 4) || document.Entities is null)
+        if (document is null || document.Version is not (1 or 2 or 3 or 4 or 5) || document.Entities is null)
             throw new InvalidDataException("场景版本或实体列表无效。");
+        if ((document.Version == 5) != (document.Xys is not null))
+            throw new InvalidDataException("场景版本与 XYS 数据不匹配。");
         SceneTerrainData? terrain = document.LocalTerrain;
         if (terrain is not null)
             ValidateTerrain(terrain, document.Entities);
@@ -82,5 +84,4 @@ public static partial class SceneFile
                 part.MeshId.StartsWith("terrain/local/", StringComparison.Ordinal)))
             throw new InvalidDataException("场景中的本地 Terrain 高程数据无效。");
     }
-
 }

@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI.Left;
 internal sealed partial class LeftProjectPanel
 {
     private void ShowPrompt(string title, string message, Control? input,
-        string confirmLabel, Action commit)
+        string confirmLabel, Action commit, Control? anchor = null)
     {
         var content = new StackPanel { Spacing = 8, MaxWidth = 360 };
         content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
@@ -37,6 +37,6 @@ internal sealed partial class LeftProjectPanel
                 _wb.Log.Write($"[XYA/项目] 操作失败：{exception.Message}");
             }
         };
-        dialog.ShowAt(this);
+        dialog.ShowAt(anchor ?? this);
     }
 }

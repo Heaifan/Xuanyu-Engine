@@ -11,6 +11,7 @@ namespace XuanYu.Editor.Pages;
 public sealed partial class Workbench
 {
     public PageId CurrentId { get; private set; }
+    public bool RequireProjectForWorkspace { get; set; }
     public PageInfo Current => PageCatalog.Get(CurrentId);
     public bool KeepViewportAlive => true;
     public PreviewScene Scene { get; }
@@ -36,6 +37,7 @@ public sealed partial class Workbench
         else Scene = PreviewSeed.Create(managedAssetProjectRoot ?? Environment.CurrentDirectory);
         Simulation = new SimulationSession(World);
         Scene.Changed += () => Changed?.Invoke();
+        Scene.ContentChanged += MarkProjectSceneDirty;
         Scene.Restored += RebindRestoredLocalTerrain;
         Log.Write($"工作台已就绪，当前页面：{Current.Title}");
     }
@@ -54,6 +56,12 @@ public sealed partial class Workbench
 
     public void SwitchTo(PageId target)
     {
+        if (RequireProjectForWorkspace && Project.Current is null &&
+            target is PageId.World or PageId.Terrain or PageId.Simulation)
+        {
+            Log.Write("[XYA/项目] 请先新建或打开项目，也可以通过项目页打开场景自动绑定。");
+            target = PageId.Project;
+        }
         PageInfo info = PageCatalog.Get(target);
         if (CurrentId == info.Id) return;
         ResetCameraKeys();

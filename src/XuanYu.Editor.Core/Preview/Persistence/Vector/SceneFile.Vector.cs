@@ -26,7 +26,7 @@ public static partial class SceneFile
             EntityRepresentationKind.Mesh or EntityRepresentationKind.Proxy => part.MeshId == "builtin/cube",
             _ => false
         };
-        if (version != 4 || !supported || !valid || !float.IsFinite(data.Style.Size) || data.Style.Size <= 0 ||
+        if (version < 4 || !supported || !valid || !float.IsFinite(data.Style.Size) || data.Style.Size <= 0 ||
             (data.SvgPath is { } path && (string.IsNullOrWhiteSpace(path) ||
                 !string.Equals(Path.GetExtension(path), ".svg", StringComparison.OrdinalIgnoreCase))))
             throw new InvalidDataException("场景二维表现数据无效。");
@@ -35,7 +35,7 @@ public static partial class SceneFile
     private static bool Valid(XuanYu.World.Transform value, int version, bool terrain)
     {
         var p = value.Spatial;
-        bool validSpace = p.Space == SpatialSpace.Local || (version == 4 && !terrain && p.Space == SpatialSpace.Ecef &&
+        bool validSpace = p.Space == SpatialSpace.Local || (version >= 4 && !terrain && p.Space == SpatialSpace.Ecef &&
             (p.X != 0 || p.Y != 0 || p.Z != 0));
         return validSpace && (p.Space != SpatialSpace.Local || Finite(value.Position)) && double.IsFinite(p.X) && double.IsFinite(p.Y) && double.IsFinite(p.Z) &&
             Finite(value.Scale) && Finite(value.Rotation) && value.Rotation.LengthSquared() > 1e-12f;

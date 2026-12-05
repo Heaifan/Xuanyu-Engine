@@ -9,6 +9,7 @@ public sealed partial class EditorWindow
 {
     private XyvPanel _xyv = new() { IsVisible = false, Focusable = true };
     internal XyvPanel VectorEditor => _xyv;
+    internal event Action? VectorEditorChanged;
     private Control[] _normalToolsLayout = [];
     private LogPanel _workspaceLog = null!;
     private GridSplitter _workspaceLogSplit = null!, _resourceDockSplit = null!;
@@ -21,7 +22,7 @@ public sealed partial class EditorWindow
     {
         _normalToolsLayout = [viewport, right, rightSplit];
         _workspaceLog = bottom; _workspaceLogSplit = bottomSplit; _resourceDockSplit = leftSplit;
-        BindToolPanel(workspace);
+        BindToolPanel(workspace); BindExternalFileDrop();
         _leftPanel.ProjectPanel.ToolResourceOpenRequested += path =>
         {
             _wb.SwitchTo(PageId.Tools);
@@ -37,7 +38,6 @@ public sealed partial class EditorWindow
             if (_wb.Project.Current is not null && _xyv.IsVisible && !_leftPanel.ResourceDock.IsKeyboardFocusWithin) _xyv.HandleWorkspaceShortcut(e);
         }, RoutingStrategies.Tunnel);
     }
-
     private void BindToolPanel(Grid workspace)
     {
         if (ReferenceEquals(_xyv.ProjectStorage, _wb.Project.Resources) && workspace.Children.Contains(_xyv)) return;
@@ -51,9 +51,9 @@ public sealed partial class EditorWindow
         _topBar.SetToolsContent(_xyv.Toolbar);
         _xyv.PropertyChanged += (_, e) =>
         { if (e.Property == Border.ChildProperty && _wb.CurrentId == PageId.Tools) UpdateResourceDock(true); };
+        VectorEditorChanged?.Invoke();
         _wb.Log.Write(_wb.Project.Current is { } project ? $"[XYA/工具] 已绑定项目：{project.RootPath}" : "[XYA/工具] 已解除项目绑定");
     }
-
     private void SetToolsLayout(bool tools)
     {
         if (_xyv.IsVisible != tools)
@@ -71,7 +71,6 @@ public sealed partial class EditorWindow
         }
         UpdateResourceDock(tools);
     }
-
     private void UpdateResourceDock(bool tools)
     {
         if (_resourcePage != _wb.CurrentId)
@@ -81,9 +80,7 @@ public sealed partial class EditorWindow
         {
             _leftPanel.ReleaseResourceDock();
             var dock = _leftPanel.ResourceDock;
-            bool entity = _xyv.IsEntityTool;
-            dock.SetWorkspace(XuanYu.Editor.Xya.ProjectWorkspaceScope.ForPage(PageId.Tools, entity),
-                entity ? "实体资源管理器" : "图形资源管理器", false);
+            dock.SetWorkspace(XuanYu.Editor.Xya.ProjectWorkspaceScope.ForPage(PageId.Tools), "图形资源管理器", false);
             if (!_xyv.SetProjectDock(dock)) _wb.Log.Write("[XYA/工具] 未找到专业 LEFT 布局，资源区未接入。");
         }
         else _xyv.SetProjectDock(null);

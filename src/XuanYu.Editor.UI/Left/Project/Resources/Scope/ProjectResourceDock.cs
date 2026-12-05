@@ -6,7 +6,7 @@ using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
 
-internal sealed class ProjectResourceDock : Border
+internal sealed partial class ProjectResourceDock : Border
 {
     private readonly LeftProjectPanel _commands;
     internal LeftProjectPanel Commands => _commands;
@@ -30,22 +30,33 @@ internal sealed class ProjectResourceDock : Border
         commands.RevealAllRequested += () => _range.SelectedIndex = 1;
         _search.TextChanged += (_, _) => commands.SetResourceSearch(_search.Text ?? "");
         commands.ClearSearchRequested += () => _search.Text = "";
+        commands.ResourceSelectionChanged += UpdateSceneCount;
         _tools.Children.Add(buttons); _tools.Children.Add(_range); _tools.Children.Add(_search);
+        BuildGraphicControls(); _tools.Children.Add(_graphicControls);
         var grid = new Grid { RowDefinitions = new("Auto,Auto,*") };
         grid.Children.Add(WorkspacePanelHeader.Create(_title));
         Grid.SetRow(_tools, 1); grid.Children.Add(_tools);
-        var scroll = new ScrollViewer { Content = commands, Padding = new Thickness(4, 0, 6, 0),
+        _treeScroll = new ScrollViewer { Content = commands, Padding = new Thickness(4, 0, 6, 0),
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        Grid.SetRow(scroll, 2); grid.Children.Add(scroll); Child = grid;
+        var body = new Grid { Background = EditorTheme.PanelBg, Children = { _treeScroll, _graphicContent } };
+        body.ContextRequested += commands.OpenBlankResourceMenu;
+        Grid.SetRow(body, 2); grid.Children.Add(body); Child = grid;
     }
 
     internal void SetWorkspace(ProjectResourceScope scope, string title, bool projectPage)
     {
         bool changed = _scope != scope;
-        _scope = scope; _title.Text = title; _tools.IsVisible = !projectPage;
+        _scope = scope; if (changed || scope != ProjectResourceScope.World) _title.Text = title; _tools.IsVisible = !projectPage;
+        _search.PlaceholderText = scope == ProjectResourceScope.World ? "搜索场景、实体名称…" : "搜索资源名称…";
         if (changed || projectPage) _search.Text = "";
         if (changed) _range.SelectedIndex = 0;
-        ApplyScope();
+        ApplyScope(); if (changed) UpdateSceneCount();
+    }
+
+    private void UpdateSceneCount()
+    {
+        if (_scope == ProjectResourceScope.World)
+            _title.Text = $"世界资源管理器 · 场景 {_commands.Snapshot?.Descendants().Count(n => n.Kind == ProjectResourceKind.Scene) ?? 0}";
     }
 
     private void ApplyScope() => _commands.SetScope(_range.SelectedIndex == 1 ? ProjectResourceScope.All : _scope);

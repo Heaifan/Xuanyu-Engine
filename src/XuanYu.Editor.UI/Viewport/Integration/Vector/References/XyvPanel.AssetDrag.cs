@@ -56,7 +56,7 @@ internal sealed partial class XyvPanel
                 foreach (var card in _localAssets.Children.OfType<Button>())
                     EditorCollectionStyles.PaintAssetCard(card, ReferenceEquals(card, tile));
                 _status.Text = $"已选择：{Path.GetFileNameWithoutExtension(path)} · 拖入添加 / 双击编辑";
-                LocateGraphicResource(path);
+                SelectGraphicTile(path);
             });
             else if (valid) Run(() =>
             {

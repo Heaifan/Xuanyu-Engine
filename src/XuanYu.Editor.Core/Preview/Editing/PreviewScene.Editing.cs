@@ -42,6 +42,7 @@ public sealed partial class PreviewScene
         var item = new PreviewObject(World, id, mesh);
         if (mesh is not null) _bridge.Bind(id, mesh);
         _objects.Add(item);
+        ContentChanged?.Invoke();
         return item;
     }
 
@@ -64,5 +65,6 @@ public sealed partial class PreviewScene
         PreviewObject item = _objects.First(x => x.Id == id);
         _bridge.Bind(id, mesh);
         item.ReplaceMesh(mesh);
+        ContentChanged?.Invoke();
     }
 }

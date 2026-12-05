@@ -56,13 +56,18 @@ internal sealed partial class LeftProjectPanel
     {
         var expanded = _nodes.Where(p => p.Value.IsExpanded).Select(p => p.Key).ToHashSet(_nodes.Comparer);
         bool expandAll = scopeChanged || Snapshot is null || !_nodes.Comparer.Equals(Snapshot.Path, snapshot.Path);
-        string? selected = SelectedNode?.Path;
-        _projectTree.Items.Clear(); _nodes.Clear(); Snapshot = snapshot;
+        string? selected = SelectedNode?.Path; Guid? entity = SelectedWorldEntity?.Id;
+        RememberEntityExpansion();
+        _previousSceneNodes = _nodes.Where(p => p.Value.Tag is ProjectFileNode n && n.Kind == ProjectResourceKind.Scene && p.Value.Items.Count > 0).Select(p => p.Key).ToHashSet(_nodes.Comparer);
+        _projectTree.Items.Clear(); _nodes.Clear(); _entityNodes.Clear(); Snapshot = snapshot;
         _visiblePaths = ProjectResourceSearch.VisiblePaths(snapshot, _scope, _resourceSearch);
+        IncludeWorldSearch();
+        ApplyGraphicsFilter();
         expandAll |= _resourceSearch.Trim().Length > 0;
         var root = BuildNode(snapshot, 0, [], true, expanded, expandAll);
         _projectTree.Items.Add(root);
-        _projectTree.SelectedItem = !scopeChanged && selected is not null && _nodes.TryGetValue(selected, out var item)
+        _projectTree.SelectedItem = _worldTree && !scopeChanged && entity is Guid id && _entityNodes.TryGetValue(id, out var entityItem)
+            ? entityItem : !scopeChanged && selected is not null && _nodes.TryGetValue(selected, out var item)
             ? item : PreferredFolder(root);
     }
 

@@ -32,7 +32,7 @@ public sealed class test_XYVAssetExport
         var doc=XyvDocument.ParsePreview("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect id='unit' x='10' y='10' width='20' height='20'><animate id='walk' attributeName='x' from='10' to='40' dur='2s'/></rect></svg>");
         var copy=doc.CopyLayers([0]);
         Assert.Single(doc.PasteLayers(copy)); Assert.Equal(2,doc.Layers.Count); Assert.Equal(2,doc.Animations.Count);
-        var xml=System.Xml.Linq.XElement.Parse(doc.Svg);
+        var xml=XElement.Parse(doc.Svg);
         var ids=xml.Descendants().Attributes("id").Select(a=>a.Value).ToArray();
         Assert.Equal(4,ids.Distinct().Count()); Assert.Equal(2,doc.CreatePlayback().TrackCount);
         doc.Undo(); Assert.Single(doc.Layers); Assert.Single(doc.Animations);
@@ -46,7 +46,7 @@ public sealed class test_XYVAssetExport
         Assert.Equal(source.Mesh!.Vertices.ToArray(),target.Mesh!.Vertices.ToArray());
     }
     [Fact]
-    public void ExportGeometryToChosenCompositeFolderKeepsReferenceAndViewBox()
+    public void CompositeExportRequiresExplicitElementAndReference()
     {
         var dir=Directory.CreateTempSubdirectory("xyv-export-");
         try
@@ -55,16 +55,19 @@ public sealed class test_XYVAssetExport
             string folder=library.CreateFolder(VectorAssetLibrary.Composites,"units");
             var doc=XyvDocument.ParsePreview("<svg xmlns='http://www.w3.org/2000/svg' viewBox='10 20 80 40'><rect x='30' y='25' width='20' height='10'/></svg>");
             string before=doc.Svg;
-            string path=library.ExportTyped(folder,"unit",doc);
-            Assert.Equal(folder,library.FolderOf(path)); Assert.Equal(before,doc.Svg);
+            Assert.Throws<InvalidOperationException>(()=>library.ExportTyped(folder,"unit",doc));
+            Assert.Empty(library.Search("")); Assert.Equal(before,doc.Svg);
+            string element=library.ExportTyped(VectorAssetLibrary.Elements,"part",doc);
+            var composite=XyvDocument.CreateSymbol(SymbolDocumentKind.Composite);
+            composite.AddReference(library,library.GetOrCreateId(element));
+            string path=library.ExportTyped(folder,"unit",composite);
             var raw=XElement.Load(path); var ns=raw.Name.Namespace;
             Assert.Single(raw.Descendants(ns+"use")); Assert.Empty(raw.Descendants(ns+"rect")); Assert.Empty(raw.Descendants(ns+"defs"));
-            string element=Assert.Single(library.BrowseFolder(VectorAssetLibrary.Elements));
             var opened=new XyvDocument(); library.OpenAsset(path,opened);
             Assert.Equal(library.GetOrCreateId(element),Assert.Single(opened.ReferenceIds));
-            Assert.Equal(doc.ViewBox,opened.ViewBox);
-            Assert.Equal(doc.Mesh!.Vertices.ToArray(),opened.Mesh!.Vertices.ToArray());
-            Assert.Throws<IOException>(()=>library.ExportTyped(folder,"unit",doc));
+            Assert.Equal(composite.ViewBox,opened.ViewBox);
+            Assert.Equal(composite.Mesh!.Vertices.ToArray(),opened.Mesh!.Vertices.ToArray());
+            Assert.Throws<IOException>(()=>library.ExportTyped(folder,"unit",composite));
             Assert.Equal(2,library.Search("").Count);
             string again=library.ExportTyped(folder,"another",opened);
             Assert.Equal(folder,library.FolderOf(again)); Assert.Single(library.BrowseFolder(VectorAssetLibrary.Elements));

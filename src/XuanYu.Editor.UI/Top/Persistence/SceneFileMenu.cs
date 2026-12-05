@@ -23,23 +23,34 @@ internal static class SceneFileMenu
         {
             bool project = wb.CurrentId == PageId.Project && !wb.IsSimulating;
             bool active = wb.Project.Current is not null;
+            bool toolStartup = wb.CurrentId == PageId.Tools && !active && !wb.IsSimulating;
             create.IsVisible = load.IsVisible = project && !active;
-            close.IsVisible = folder.IsVisible = refresh.IsVisible = project && active;
-            open.IsVisible = save.IsVisible = saveAs.IsVisible = wb.CurrentId == PageId.World;
-            open.IsEnabled = save.IsEnabled = saveAs.IsEnabled = !wb.IsSimulating;
-            separator.IsVisible = project || wb.CurrentId == PageId.World;
+            close.IsVisible = folder.IsVisible = project && active;
+            refresh.IsVisible = project || toolStartup;
+            refresh.Header = active ? "刷新资源    F5" : "刷新最近项目    F5";
+            open.IsVisible = (project || wb.CurrentId == PageId.World) && !wb.IsSimulating;
+            save.IsVisible = saveAs.IsVisible = active && wb.CurrentId == PageId.World && !wb.IsSimulating;
+            separator.IsVisible = project || toolStartup || wb.CurrentId == PageId.World;
         }
         owner.KeyDown += async (_, e) =>
         {
-            if (wb.CurrentId != PageId.Project || wb.IsSimulating || e.Source is TextBox ||
-                owner.FocusManager?.GetFocusedElement() is TextBox) return;
+            if (wb.IsSimulating || e.Source is TextBox || owner.FocusManager?.GetFocusedElement() is TextBox) return;
             bool active = wb.Project.Current is not null;
+            if (wb.CurrentId == PageId.World && active)
+            {
+                if (e.Key == Key.F5 && e.KeyModifiers == KeyModifiers.None)
+                { e.Handled = true; await editor.ProjectCommands.RefreshProjectAsync(); return; }
+                if (e.Key == Key.S && e.KeyModifiers == KeyModifiers.Control)
+                { e.Handled = true; await commands.SaveAsync(); return; }
+            }
+            if (wb.CurrentId != PageId.Project &&
+                !(wb.CurrentId == PageId.Tools && !active && e.Key == Key.F5)) return;
             Func<Task>? action = (e.Key, e.KeyModifiers, active) switch
             {
                 (Key.N, KeyModifiers.Control, false) => editor.ProjectCommands.NewProjectAsync,
                 (Key.O, KeyModifiers.Control, false) => editor.ProjectCommands.OpenProjectAsync,
                 (Key.W, KeyModifiers.Control | KeyModifiers.Shift, true) => editor.ProjectCommands.CloseProjectAsync,
-                (Key.F5, KeyModifiers.None, true) => editor.ProjectCommands.RefreshProjectAsync,
+                (Key.F5, KeyModifiers.None, _) => editor.ProjectCommands.RefreshProjectAsync,
                 _ => null
             };
             if (action is null) return; e.Handled = true; await action();

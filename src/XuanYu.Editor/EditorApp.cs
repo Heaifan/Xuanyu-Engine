@@ -33,7 +33,7 @@ public sealed class EditorApp : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var workbench = new Workbench(use3D: true);
+            var workbench = new Workbench(PageId.Project, use3D: true);
             try
             {
                 _gpu = new VkContext();
@@ -45,6 +45,8 @@ public sealed class EditorApp : Application
             }
             bool probe = OperatingSystem.IsWindows() && _gpu is not null &&
                 Environment.GetEnvironmentVariable("XYE_E306_GPU_PROBE") == "1";
+            workbench.RequireProjectForWorkspace = !probe;
+            if (probe) workbench.SwitchTo(PageId.World);
             desktop.MainWindow = probe
                 ? new WinSharedProbeWindow(_gpu!, workbench)
                 : new EditorWindow(workbench, _gpu);

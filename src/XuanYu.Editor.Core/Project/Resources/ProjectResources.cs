@@ -5,7 +5,8 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources(XyaProject project)
 {
-    public XyaProject Project { get; } = project;
+    public XyaProject Project { get; private set; } = project;
+    internal void UpdateProjectManifest(XyaProject updated) => Project = updated;
     private VectorAssetLibrary? _graphics;
     public VectorAssetLibrary Graphics => _graphics ??= new(Path.Combine(Project.RootPath, "Graphics"), this);
     public IReadOnlyList<string> IdentityIssues { get; private set; } = [];

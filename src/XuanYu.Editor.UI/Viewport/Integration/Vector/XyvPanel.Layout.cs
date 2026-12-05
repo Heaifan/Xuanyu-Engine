@@ -45,7 +45,7 @@ internal sealed partial class XyvPanel
     {
         if (animation && !_animationMode) { _vectorInspectorWidth = _inspectorColumn.Width; _inspectorColumn.Width = new GridLength(260); }
         if (_animationMode && !animation) { RememberAnimationLayout(); ExitAnimation(); _inspectorColumn.Width = _vectorInspectorWidth; }
-        _leftMode.Content = _library;
+        _leftMode.Content = (Control?)_graphicsDock ?? _library;
         _rig.IsVisible = animation; _leftLayout.RowDefinitions[0].Height = new GridLength(animation ? 28 : 0);
         _rightMode.Content = animation ? _rigProperties : _properties;
         TopToolRow.Paint(_vector, !animation); TopToolRow.Paint(_animation, animation);

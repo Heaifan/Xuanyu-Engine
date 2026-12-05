@@ -23,6 +23,7 @@ internal sealed partial class LeftProjectPanel : StackPanel
         Spacing = 4;
         Margin = new Thickness(0, 4, 0, 4);
         _projectTree.SelectionChanged += (_, _) => OnTreeSelection();
+        _projectTree.ContextRequested += OpenBlankResourceMenu;
         _projectTree.ContextMenu = BuildResourceMenu();
         _projectTree.KeyDown += ResourceKeyDown;
         _projectTree.AddHandler(InputElement.PointerMovedEvent, ResourcePointerMoved, RoutingStrategies.Bubble, true);
@@ -34,17 +35,24 @@ internal sealed partial class LeftProjectPanel : StackPanel
         Children.Add(_status);
         try { _recent.Load(); }
         catch (Exception error) { _wb.Log.Write($"[XYA/最近项目] 读取失败：{error.Message}"); }
+        _recentPage = wb.CurrentId;
+        wb.Changed += RefreshRecentOnPageChange;
         Context.Changed += RefreshProject;
         RefreshProject();
     }
 
     internal Task NewProjectAsync() => RunAsync(CreateAsync);
     internal Task OpenProjectAsync() => RunAsync(OpenAsync);
-    internal Task OpenRecentAsync(string path) => RunAsync(() => OpenPathAsync(path));
+    internal Task OpenRecentAsync(string path) => RunAsync(() => OpenRecentCoreAsync(path));
 
     internal Task CloseProjectAsync() => RunAsync(CloseAsync);
     internal Task ShowProjectDirectoryAsync() => RunAsync(OpenDirectoryAsync);
-    internal Task RefreshProjectAsync() => RunAsync(RefreshResourcesAsync);
+    internal Task RefreshProjectAsync() => RunAsync(() =>
+    {
+        if (Context.Current is not null) return RefreshResourcesAsync();
+        RefreshRecentAvailability();
+        return Task.CompletedTask;
+    });
 
     private static MenuItem ProjectMenuItem(string label, Func<Task> action)
     {
@@ -80,6 +88,10 @@ internal sealed partial class LeftProjectPanel : StackPanel
             catch (Exception error) { _wb.Log.Write($"[XYA/最近项目] 保存失败：{error.Message}"); }
             ShowProjectTree(project);
         }
-        else ClearProjectTree();
+        else
+        {
+            PruneRecent();
+            ClearProjectTree();
+        }
     }
 }

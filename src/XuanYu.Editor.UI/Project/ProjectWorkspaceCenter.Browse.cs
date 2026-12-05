@@ -39,6 +39,7 @@ internal sealed partial class ProjectWorkspaceCenter
         if (_browsePath != node.Path) { _browsePath = node.Path; _browseQuery = ""; _browseKind = null; }
         var root = _commands.Snapshot!;
         var panel = new StackPanel { Spacing = 6 };
+        _activeBrowser = panel;
         var search = new TextBox { PlaceholderText = "搜索资源（不区分大小写）", Text = _browseQuery };
         var scope = new ComboBox { ItemsSource = new[] { "整个项目", "当前目录及子目录" }, SelectedIndex = _wholeProject ? 0 : 1 };
         var kinds = new ComboBox { ItemsSource = new[] { "全部类型" }.Concat(SearchKinds.Select(ProjectResourceTypes.Label)).ToArray(),
@@ -58,6 +59,8 @@ internal sealed partial class ProjectWorkspaceCenter
         panel.Children.Add(entries);
         void Filter()
         {
+            // TextChanged 可能在旧浏览器被替换或项目关闭后才由 Dispatcher 派发。
+            if (!ReferenceEquals(_activeBrowser, panel) || !ReferenceEquals(_commands.Snapshot, root)) return;
             _browseQuery = search.Text ?? ""; _wholeProject = scope.SelectedIndex == 0;
             _browseKind = kinds.SelectedIndex > 0 ? SearchKinds[kinds.SelectedIndex - 1] : null;
             _includeSubdirectories = recursive.IsChecked == true;

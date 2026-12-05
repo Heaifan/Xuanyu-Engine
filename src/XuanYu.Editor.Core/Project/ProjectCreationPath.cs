@@ -2,6 +2,12 @@ namespace XuanYu.Editor.Xya;
 
 public static class ProjectCreationPath
 {
+    public static string DefaultParent(string engineDirectory)
+    {
+        string root = Path.GetFullPath(engineDirectory);
+        return Directory.GetParent(root)?.FullName ?? root;
+    }
+
     public static string Resolve(string parent, string name)
     {
         parent = parent.Trim();

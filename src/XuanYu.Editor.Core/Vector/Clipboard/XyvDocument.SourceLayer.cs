@@ -7,10 +7,10 @@ namespace XuanYu.Editor.Xyv;
 
 public sealed partial class XyvDocument
 {
-    public int AppendSourceLayer(string svg)
+    public int AppendSourceLayer(string svg, XyvPoint? center = null)
     {
         if (SymbolKind == SymbolDocumentKind.Composite)
-            throw new InvalidOperationException("组合只接受资产引用，请先在元素页面保存 SVG。");
+            throw new InvalidOperationException("组合只接受资产引用，请先将外部 SVG 导入元素库，再拖入组合。");
         using var input = new StringReader(svg);
         using var reader = XmlReader.Create(input, ReaderSettings());
         var source = ReadRoot(reader);
@@ -28,7 +28,8 @@ public sealed partial class XyvDocument
         RemapClipboardIds(fragment);
         if (!Matrix3x2.Invert(EffectiveMatrix(_state.Root), out var inverse))
             throw new InvalidOperationException("目标根变换不可逆。");
-        var delta = Matrix3x2.CreateTranslation(ViewBox.CenterX - box.CenterX, ViewBox.CenterY - box.CenterY) * inverse;
+        var at = center ?? new XyvPoint(ViewBox.CenterX, ViewBox.CenterY);
+        var delta = Matrix3x2.CreateTranslation((float)(at.X - box.CenterX), (float)(at.Y - box.CenterY)) * inverse;
         var id = Guid.NewGuid();
         var label = (string?)source.Attribute("aria-label") ?? (string?)source.Element(Ns + "title") ?? "SVG 图层";
         var layer = new XElement(Ns + "g", new XAttribute(IdentityAttribute, id.ToString("N")),

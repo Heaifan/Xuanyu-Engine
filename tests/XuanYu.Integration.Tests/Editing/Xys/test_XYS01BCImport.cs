@@ -41,4 +41,24 @@ public sealed class test_XYS01BCImport
         doc.Edit(root => XysResourceEdits.Resource(root, "components", "cmp.data")["name"] = "新名称");
         Assert.Throws<InvalidOperationException>(() => doc.ApplyImport(preview));
     }
+
+    [Fact]
+    public void RepeatedPreviewsAndInvalidDraftDoNotChangeDocumentUntilApply()
+    {
+        var doc = new XysEditDocument(); doc.Open(test_XYS01BCDocument.Source);
+        string original = doc.Source;
+        var first = doc.PrepareImport(Partial, XysImportMode.Merge);
+        Assert.NotEmpty(first.Changes);
+        Assert.ThrowsAny<System.Text.Json.JsonException>(() => doc.PrepareImport("{", XysImportMode.Merge));
+        Assert.Throws<InvalidDataException>(() => doc.PrepareImport(Partial, XysImportMode.Create));
+        const string final = """
+            {"format":"XYS","version":"0.2.0","properties":[{"id":"property.a","default":12}]}
+            """;
+        var latest = doc.PrepareImport(final, XysImportMode.Merge);
+        Assert.Equal(original, doc.Source);
+        Assert.False(doc.CanUndo);
+        Assert.True(doc.ApplyImport(latest));
+        Assert.Equal(12d, doc.Package.Components["cmp.data"].Fields["property.a"].DefaultValue);
+        Assert.True(doc.Undo()); Assert.Equal(original, doc.Source); Assert.False(doc.CanUndo);
+    }
 }
