@@ -58,6 +58,7 @@ public sealed partial class ViewportSharedHost
         float scale = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1d);
         long environmentStart = Stopwatch.GetTimestamp();
         CaptureG07Gizmo();
+        CaptureEntityAnnotations(width, height, renderFrame);
         var environment = _wb.G07EnvironmentDraws(source, _g07Cpu!, width, height, renderFrame);
         double environmentMs = Stopwatch.GetElapsedTime(environmentStart).TotalMilliseconds;
         var result = await Task.Run(() =>

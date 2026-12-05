@@ -67,7 +67,7 @@ internal sealed partial class LeftWorkspacePanel
         if (info.Id == PageId.Tools) return;
         var scope = ProjectWorkspaceScope.ForPage(info.Id);
         _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch
-        { PageId.World => "世界资源管理器", PageId.Terrain => "地形资源管理器", _ => "模拟资源管理器" }, project);
+        { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => "模拟资源浏览器" }, project);
         Control target = project || unified ? _dock : split ? _sections : _professional;
         if (ReferenceEquals(Child, target)) return;
         Child = null; _sections.Children.Clear();

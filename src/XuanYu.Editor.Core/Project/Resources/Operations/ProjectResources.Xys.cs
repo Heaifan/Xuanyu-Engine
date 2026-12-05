@@ -1,5 +1,6 @@
 using System.Text;
 using XuanYu.Editor.Xys;
+using XuanYu.World.Xys;
 
 namespace XuanYu.Editor.Xya;
 
@@ -10,6 +11,13 @@ public sealed partial class ProjectResources
     public IReadOnlyList<string> EntityPackageFiles() => ProjectCatalog.Read(Project).Descendants()
         .Where(node => node.Kind == ProjectResourceKind.Json && Inside(EntityRoot, node.Path))
         .Select(node => node.Path).OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
+
+    public XysPackage ReadEntityPackage(string path)
+    {
+        string file = ResourcePath(path);
+        RequireEntityPackage(file);
+        return XysPackage.Load(file);
+    }
 
     public string CreateEntityPackage(string name, XysEditDocument document)
     {

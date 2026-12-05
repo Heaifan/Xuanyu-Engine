@@ -18,7 +18,7 @@ public sealed partial class RightPreviewInspector : RightWorkspacePanel
     public RightPreviewInspector(PreviewScene scene,
         Func<Guid, (double Orthometric, double? AboveGround)?>? heights = null,
         Func<Guid, GeoCoordinate, bool, string?>? move = null)
-        : base((key, size) => LeftSvgIcon.Create(key, size))
+        : base((key, size) => LeftSvgIcon.Create(key, size), entityTabs: true)
     {
         _scene = scene;
         _heights = heights;
@@ -85,6 +85,6 @@ public sealed partial class RightPreviewInspector : RightWorkspacePanel
             ? new RightRepresentationEditor(_scene, item.Id) : null;
         editor = AppendZocGroup(editor);
         Show(snapshot, visible => _scene.SetVisible(item.Id, visible), editor,
-            CreateOrganizationGroup(item.Id), _representationEditor);
+            CreateOrganizationGroup(item.Id), _representationEditor, CreateXysGroups(item.Id));
     }
 }

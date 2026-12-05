@@ -21,4 +21,22 @@ public sealed partial class EcsWorld
         }
         return snapshot;
     }
+
+    internal sealed record RowSnapshot(Archetype Table, Archetype Values);
+
+    internal RowSnapshot CaptureRow(EntityId id)
+    {
+        var location = Locate(id);
+        var values = new Archetype(location.Table.Types.ToArray());
+        values.Append(id);
+        location.Table.CopySharedTo(location.Row, values, 0);
+        return new(location.Table, values);
+    }
+
+    internal void RestoreRow(Guid guid, RowSnapshot snapshot)
+    {
+        // 历史快照仅在原世界存活期间使用；加载场景时清空历史。
+        var id = Create(guid, snapshot.Table);
+        snapshot.Values.CopySharedTo(0, snapshot.Table, Locate(id).Row);
+    }
 }

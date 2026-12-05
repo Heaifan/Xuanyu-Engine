@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using XuanYu.Editor.Pages;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
@@ -6,6 +7,14 @@ namespace XuanYu.Editor.UI.Left;
 internal sealed partial class LeftProjectPanel
 {
     internal bool IsLocatingToolResource { get; private set; }
+
+    internal void LocateInManager(string path)
+    {
+        _wb.SwitchTo(PageId.Project);
+        if (_resourceSearch.Length > 0) { SetResourceSearch(""); ClearSearchRequested?.Invoke(); }
+        SetScope(ProjectResourceScope.All);
+        LocateToolResource(path);
+    }
 
     internal void LocateToolResource(string path)
     {

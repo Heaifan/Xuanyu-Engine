@@ -50,8 +50,7 @@ internal sealed partial class XyaPanel
         var right=new StackPanel { Spacing=6,Margin=new Thickness(8),Children={_largePreview,_selection} };
         if(!Picking)
         {
-            var actions=new WrapPanel(); Add(actions,"打开编辑",()=>_open(RequireAsset()));
-            Add(actions,"重命名 / 移动",MoveAsset); Add(actions,"删除资产",DeleteAsset); right.Children.Add(actions);
+            var actions=new WrapPanel(); Add(actions,"打开编辑",()=>_open(RequireAsset())); right.Children.Add(actions);
         }
         return EditorInspectorStyles.Scroll(right);
     }

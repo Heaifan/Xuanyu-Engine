@@ -29,6 +29,7 @@ internal sealed partial class LeftProjectPanel
             _dragPress = null; _dragNode = null;
             if (!point.Properties.IsLeftButtonPressed || ReferenceEquals(node, Snapshot) ||
                 node.Kind == ProjectResourceKind.ProjectManifest) return;
+            if (!CanManageFiles && (!_graphicsBrowserEnabled || node.Kind != ProjectResourceKind.Vector)) return;
             _dragPress = e; _dragNode = node; _dragOrigin = e.GetPosition(_projectTree);
         };
         if (!node.IsDirectory) return;
@@ -67,7 +68,7 @@ internal sealed partial class LeftProjectPanel
         if (_nodes.TryGetValue(node.Path, out var item) && item.Items.Count > 0)
             SetBranchExpansion(item, true);
     }
-    private bool CanDrop(ProjectFileNode node, DragEventArgs e) => !_wb.IsSimulating &&
+    private bool CanDrop(ProjectFileNode node, DragEventArgs e) => CanManageFiles && !_wb.IsSimulating &&
         _dragToken is not null && ReferenceEquals(_dragResources, Context.Resources) &&
         _dragNode is { } source && source.Path != node.Path && !IsChildPath(source.Path, node.Path) &&
         Path.GetRelativePath(node.Path, Path.GetDirectoryName(source.Path)!) != "." &&
@@ -82,7 +83,7 @@ internal sealed partial class LeftProjectPanel
         _dragPress = null; _dragResources = Context.Resources;
         _dragToken = Guid.NewGuid().ToString("N");
         var data = new DataTransfer(); data.Add(DataTransferItem.CreateText(_dragToken));
-        var effects = GraphicDragPath(data) is not null ? DragDropEffects.Move | DragDropEffects.Copy : DragDropEffects.Move;
+        var effects = CanManageFiles ? DragDropEffects.Move : DragDropEffects.Copy;
         try { await DragDrop.DoDragDropAsync(press, data, effects); }
         catch (Exception error) { _wb.Log.Write($"[XYA/拖拽] {error.Message}"); }
         finally { _dragNode = null; _dragToken = null; _dragResources = null; }

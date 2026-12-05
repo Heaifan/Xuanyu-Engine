@@ -41,6 +41,7 @@ public sealed partial class PreviewScene
     {
         var item = new PreviewObject(World, id, mesh);
         if (mesh is not null) _bridge.Bind(id, mesh);
+        _transformRedo.Clear();
         _objects.Add(item);
         ContentChanged?.Invoke();
         return item;
@@ -55,9 +56,18 @@ public sealed partial class PreviewScene
 
     public void Rename(Guid id, string name)
     {
-        World.Rename(id, name);
+        string before = World.Find(id)!.Name;
+        string after = World.Rename(id, name).Name;
+        if (before == after) return;
+        RecordEdit(() => ReplayName(id, before), () => ReplayName(id, after));
         EntityRenamed?.Invoke();
         Publish();
+    }
+
+    private void ReplayName(Guid id, string name)
+    {
+        World.RestoreEntityName(id, name);
+        EntityRenamed?.Invoke();
     }
 
     public void ReplaceMesh(Guid id, RenderMesh mesh)

@@ -2,6 +2,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
@@ -40,6 +42,7 @@ internal sealed partial class ProjectResourceDock : Border
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var body = new Grid { Background = EditorTheme.PanelBg, Children = { _treeScroll, _graphicContent } };
         body.ContextRequested += commands.OpenBlankResourceMenu;
+        body.AddHandler(InputElement.PointerPressedEvent, commands.OpenBlankWorldCreateMenu, RoutingStrategies.Tunnel);
         Grid.SetRow(body, 2); grid.Children.Add(body); Child = grid;
     }
 
@@ -56,7 +59,7 @@ internal sealed partial class ProjectResourceDock : Border
     private void UpdateSceneCount()
     {
         if (_scope == ProjectResourceScope.World)
-            _title.Text = $"世界资源管理器 · 场景 {_commands.Snapshot?.Descendants().Count(n => n.Kind == ProjectResourceKind.Scene) ?? 0}";
+            _title.Text = $"世界资源浏览器 · 场景 {_commands.Snapshot?.Descendants().Count(n => n.Kind == ProjectResourceKind.Scene) ?? 0}";
     }
 
     private void ApplyScope() => _commands.SetScope(_range.SelectedIndex == 1 ? ProjectResourceScope.All : _scope);

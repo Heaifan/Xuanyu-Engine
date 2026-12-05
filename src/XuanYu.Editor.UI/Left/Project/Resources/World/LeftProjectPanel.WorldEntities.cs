@@ -32,7 +32,7 @@ internal sealed partial class LeftProjectPanel
         header.Opacity = obj.Visible ? 1 : .55;
         var row = new TreeViewItem { Header = header, Tag = obj, IsExpanded = !_collapsedEntities.Contains(obj.Id) || _resourceSearch.Trim().Length > 0 };
         _entityNodes.Add(obj.Id, row);
-        row.ContextMenu = _sceneCommands.CreateUnifiedEntityMenu(obj.Id, () => RenameWorldEntity(obj));
+        row.ContextMenu = _sceneCommands.CreateUnifiedEntityMenu(obj.Id, () => RenameWorldEntity(obj), () => DeleteWorldInstance(obj));
         header.PointerPressed += (_, e) =>
         {
             if (e.GetCurrentPoint(header).Properties.IsRightButtonPressed)
@@ -60,14 +60,21 @@ internal sealed partial class LeftProjectPanel
         ShowPrompt("重命名实体", "仅修改当前场景实例名称。", name, "确定", () => _wb.Scene.Rename(obj.Id, name.Text ?? ""));
     }
 
+    private void DeleteWorldInstance(PreviewObject obj)
+    {
+        string name = obj.Name;
+        if (_wb.Scene.Delete(obj.Id)) _wb.Log.Write($"[世界/删除实例] {name} · {obj.Id}");
+    }
+
     private bool HandleWorldEntityKey(KeyEventArgs e)
     {
         if (!_worldTree || SelectedWorldEntity is not { } obj) return false;
-        if (e.Key == Key.F2 && e.KeyModifiers == KeyModifiers.None) RenameWorldEntity(obj);
-        else if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None) _wb.Scene.Delete(obj.Id);
-        else if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Shift && _entityNodes.TryGetValue(obj.Id, out var row)) row.ContextMenu?.Open(row);
+        if (e.Key == Key.F2 && e.KeyModifiers == KeyModifiers.None) { e.Handled = true; RenameWorldEntity(obj); }
+        else if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Shift) { e.Handled = true; _wb.Scene.CopyEntity(obj.Id); }
+        else if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None) { e.Handled = true; DeleteWorldInstance(obj); }
+        else if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Shift && _entityNodes.TryGetValue(obj.Id, out var row))
+        { e.Handled = true; row.ContextMenu?.Open(row); }
         else return false;
-        e.Handled = true;
         return true;
     }
 }

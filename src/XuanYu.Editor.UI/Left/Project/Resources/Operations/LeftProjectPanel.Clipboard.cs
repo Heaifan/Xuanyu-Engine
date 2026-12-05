@@ -11,6 +11,7 @@ internal sealed partial class LeftProjectPanel
 
     private Task CopyResourcesAsync(ProjectFileNode? target, bool cut)
     {
+        if (cut) RequireFileManager();
         var nodes = OperationNodes(target);
         _resourceClipboard.Clear(); _resourceClipboard.AddRange(nodes.Select(n => n.Path));
         _cutResources = cut;
@@ -29,7 +30,7 @@ internal sealed partial class LeftProjectPanel
 
     private async Task MoveResourcesAsync(ProjectFileNode? target)
     {
-        var resources = RequireResources(); var nodes = OperationNodes(target);
+        RequireFileManager(); var resources = RequireResources(); var nodes = OperationNodes(target);
         string? parent = await PickFolderAsync("选择当前项目内的目标目录");
         if (parent is null) return;
         ApplyFileOperation(resources, () => TransferResources(resources, parent, nodes.Select(n => n.Path).ToArray(), true, false));
@@ -37,6 +38,7 @@ internal sealed partial class LeftProjectPanel
 
     private string? TransferResources(ProjectResources resources, string parent, string[] paths, bool move, bool consume = true)
     {
+        if (move) RequireFileManager();
         string? last = null;
         foreach (string path in paths)
         {

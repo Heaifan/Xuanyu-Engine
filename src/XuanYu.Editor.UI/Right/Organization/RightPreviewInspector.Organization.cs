@@ -38,6 +38,7 @@ public sealed partial class RightPreviewInspector
     internal void RevealOrganization()
     {
         Refresh();
+        ShowBasicProperties();
         _organizationGroup?.Reveal();
     }
 }

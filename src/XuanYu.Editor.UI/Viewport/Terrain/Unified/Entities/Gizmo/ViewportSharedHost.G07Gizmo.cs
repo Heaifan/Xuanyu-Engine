@@ -36,14 +36,15 @@ public sealed partial class ViewportSharedHost
         _gizmoStatus.Child = _gizmoText;
         Children.Insert(2, _gizmo);
         Children.Add(_gizmoStatus);
-        PointerCaptureLost += (_, _) => FinishG07Drag(false);
+        PointerCaptureLost += (_, _) => { FinishG07Drag(false); FinishModalTransform(false); };
         PointerExited += (_, _) => { _gizmoHover = GeoGizmoHandle.None; RefreshG07GizmoPaint(); };
-        LostFocus += (_, _) => FinishG07Drag(false);
+        LostFocus += (_, _) => { FinishG07Drag(false); FinishModalTransform(false); };
         _wb.Changed += OnG07GizmoStateChanged;
     }
 
     private void OnG07GizmoStateChanged()
     {
+        CheckModalTransform();
         if (_gizmoDrag is { } drag && (!CanShowGizmo || _wb.Scene.SelectedId != drag.Id || drag.Mode != _wb.G07GizmoMode))
             FinishG07Drag(false);
         if (!CanShowGizmo || (_gizmoLayout is { } layout && layout.Mode != _wb.G07GizmoMode))
@@ -84,6 +85,7 @@ public sealed partial class ViewportSharedHost
     private void RefreshG07GizmoPaint()
     {
         _gizmo.SetFrame(_gizmoLayout, _gizmoDrag?.Handle ?? _gizmoHover, _wb.IsGeoTerrainPreview);
+        if (_modal is not null) { UpdateModalStatus(); return; }
         _gizmoStatus.IsVisible = _gizmoDrag is not null || _gizmoLayout is not null;
         if (_gizmoDrag is null) _gizmoText.Text = _wb.G07GizmoMode switch
         {

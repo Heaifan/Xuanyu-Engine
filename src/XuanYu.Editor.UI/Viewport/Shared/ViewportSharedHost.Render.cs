@@ -35,7 +35,7 @@ public sealed partial class ViewportSharedHost
             uint width = texture.Width, height = texture.Height;
             long stage = profile ? Stopwatch.GetTimestamp() : 0;
             var geo = _wb.G07PreviewSource;
-            if (geo is null) CaptureLocalGizmo(width, height);
+            if (geo is null) { CaptureLocalGizmo(width, height); CaptureEntityAnnotations(width, height); }
             RenderDraw[] draws = geo is null
                 ? PrepareContourLabels(_wb.ViewportDraws(width, height), width, height) : [];
             long prepared = profile ? Stopwatch.GetTimestamp() : 0;
@@ -59,6 +59,7 @@ public sealed partial class ViewportSharedHost
                 DisplayG07EntityPick(geo, width, height);
             }
             DisplayG07Gizmo(geo is not null);
+            DisplayEntityAnnotations(width, height);
             long uiUpdated = profile ? Stopwatch.GetTimestamp() : 0;
 
             if (next is { } ready)

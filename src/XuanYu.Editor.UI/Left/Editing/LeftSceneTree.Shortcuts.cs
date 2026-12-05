@@ -30,6 +30,11 @@ internal sealed partial class LeftSceneTree
             item.BeginRename(name => _scene.Rename(selected, name));
             e.Handled = true;
         }
+        else if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Shift)
+        {
+            _scene.CopyEntity(selected);
+            e.Handled = true;
+        }
         else if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None)
         {
             _scene.Delete(selected);

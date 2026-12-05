@@ -6,7 +6,7 @@ public sealed partial class PreviewScene
 {
     private readonly record struct EditChange(Action Undo, Action Redo);
     private readonly Stack<EditChange> _transformUndo = new(), _transformRedo = new();
-    private (Guid Id, Transform Before)? _transformEdit;
+    private (Guid Id, Dictionary<Guid, Transform> Before)? _transformEdit;
     public bool CanUndoTransform => _transformEdit is null && _transformUndo.Count > 0;
     public bool CanRedoTransform => _transformEdit is null && _transformRedo.Count > 0;
     public event Action? TransformHistoryReplayed;
@@ -14,7 +14,8 @@ public sealed partial class PreviewScene
     public void BeginTransformEdit(Guid id)
     {
         if (_transformEdit is not null) throw new InvalidOperationException("已有变换操作正在进行。");
-        _transformEdit = (id, World.Find(id)?.Transform ?? throw new KeyNotFoundException($"实体不存在：{id}"));
+        if (World.Find(id) is null) throw new KeyNotFoundException($"实体不存在：{id}");
+        _transformEdit = (id, CaptureLayout(id));
         Publish();
     }
 
@@ -22,16 +23,18 @@ public sealed partial class PreviewScene
     {
         if (_transformEdit is not { } edit) return;
         _transformEdit = null;
-        var after = World.Find(edit.Id)!.Transform;
-        if (commit) RecordTransform(edit.Id, edit.Before, after);
-        else if (after != edit.Before) World.SetTransform(edit.Id, edit.Before);
+        bool changed = edit.Before.Any(p => World.Find(p.Key)!.Transform != p.Value);
+        if (commit && changed) RecordTransform(edit.Before);
+        else if (changed) ApplyTransforms(edit.Before);
         Publish();
-        if (!commit && after != edit.Before) TransformHistoryReplayed?.Invoke();
+        if (!commit && changed) TransformHistoryReplayed?.Invoke();
     }
 
-    private void RecordTransform(Guid id, Transform before, Transform after)
+    private void RecordTransform(Dictionary<Guid, Transform> before)
     {
-        if (before != after) RecordEdit(() => World.SetTransform(id, before), () => World.SetTransform(id, after));
+        var after = before.Keys.ToDictionary(id => id, id => World.Find(id)!.Transform);
+        if (before.Any(p => after[p.Key] != p.Value))
+            RecordEdit(() => ApplyTransforms(before), () => ApplyTransforms(after));
     }
 
     private void RecordEdit(Action undo, Action redo)

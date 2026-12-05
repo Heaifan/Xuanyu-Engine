@@ -23,10 +23,6 @@ internal sealed partial class XyaPanel
             menu.Items.Add(item);
         }
         Item("新建文件夹","＋",NewFolder);
-        if(folder is { Length: > 0 } && !VectorAssetLibrary.IsTypedRoot(folder))
-        {
-            Item("重命名 / 移动目录","?",RenameFolder); Item("删除空目录","×",DeleteFolder);
-        }
         menu.Items.Add(LeftMenuStyle.Divider());
         Item("新建元素","＋",()=>_createSymbol(SymbolDocumentKind.Primitive,_folder));
         Item("新建组合","＋",()=>_createSymbol(SymbolDocumentKind.Composite,_folder));

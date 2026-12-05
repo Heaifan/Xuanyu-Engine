@@ -80,7 +80,7 @@ public sealed partial class EditorWindow
         {
             _leftPanel.ReleaseResourceDock();
             var dock = _leftPanel.ResourceDock;
-            dock.SetWorkspace(XuanYu.Editor.Xya.ProjectWorkspaceScope.ForPage(PageId.Tools), "图形资源管理器", false);
+            dock.SetWorkspace(XuanYu.Editor.Xya.ProjectWorkspaceScope.ForPage(PageId.Tools), "工具资源浏览器", false);
             if (!_xyv.SetProjectDock(dock)) _wb.Log.Write("[XYA/工具] 未找到专业 LEFT 布局，资源区未接入。");
         }
         else _xyv.SetProjectDock(null);

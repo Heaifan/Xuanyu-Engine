@@ -16,60 +16,42 @@ internal sealed partial class XyvPanel
         Item("打开编辑",()=>{ ShowVectorWorkspace(); OpenLibraryAsset(path); });
         Item("在资源树定位",()=>LocateGraphicResource(path));
         Item("添加到当前组合",()=>InsertAssetReference(path));
-        Item("复制资产",()=>AssetNamePrompt(button,path,true));
-        Item("重命名 / 移动至文件夹",()=>AssetNamePrompt(button,path,false));
+        Item("复制资产",()=>AssetNamePrompt(button,path));
         Item("查看引用关系",()=>ShowAssetReferences(button,path));
         Item("导出 SVG",()=>_ = ExportLibraryAsset(path));
-        Item("删除资产",()=>ConfirmAssetDelete(button,path));
+        Item("在资源管理器中定位",()=>
+        {
+            if (_graphicsTree is { } tree) tree.LocateInManager(path);
+            else if (_dockedAssetPanel is { } assets) assets.LocateAssetInManager(path);
+            else throw new InvalidOperationException("图形资源树尚未接入。");
+        });
         button.ContextMenu=menu;
     }
-    private void AssetNamePrompt(Button anchor,string path,bool copy)
+    private void AssetNamePrompt(Button anchor,string path)
     {
         var kind=VectorAssetLibrary.FolderKind(_sharedLibrary.FolderOf(path));
         var folders=_sharedLibrary.Folders().Where(f=>VectorAssetLibrary.FolderKind(f)==kind).ToArray();
         string folder=Path.GetRelativePath(_sharedLibrary.DirectoryPath,Path.GetDirectoryName(path)!);
-        var name=new TextBox { Text=Path.GetFileNameWithoutExtension(path)+(copy?" 副本":""),MinWidth=220 };
+        var name=new TextBox { Text=Path.GetFileNameWithoutExtension(path)+" 副本",MinWidth=220 };
         var target=new ComboBox { ItemsSource=folders.Select(VectorAssetLibrary.FolderLabel).ToArray(),
             SelectedIndex=Math.Max(0,Array.IndexOf(folders.ToArray(),folder=="."?"":folder)),
             HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Stretch };
         var error=new TextBlock { Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false };
-        var body=new StackPanel { Spacing=4,Children={Hint(copy?"复制资产":"重命名 / 移动资产"),name,target,error} };
+        var body=new StackPanel { Spacing=4,Children={Hint("复制资产"),name,target,error} };
         CenteredEditorDialog flyout=null!;
         var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
         var confirm=EditorDialogChrome.ActionButton("确认",()=>
         {
             try
             {
-                if (copy)
-                {
-                    var doc=NewDocument(); ReadLibraryDocument(path,doc);
-                    _sharedLibrary.Save(folders[target.SelectedIndex],name.Text??"",doc);
-                }
-                else _sharedLibrary.Move(path,folders[target.SelectedIndex],name.Text??"");
+                var doc=NewDocument(); ReadLibraryDocument(path,doc);
+                _sharedLibrary.Save(folders[target.SelectedIndex],name.Text??"",doc);
                 flyout.Hide(); RefreshAssetViews();
             }
             catch(Exception ex) { error.Text=ex.Message; error.IsVisible=true; _status.Text=ex.Message; }
         });
-        flyout=new CenteredEditorDialog { Title=copy?"复制资产":"重命名 / 移动资产", Content=body,
+        flyout=new CenteredEditorDialog { Title="复制资产", Content=body,
             Footer=EditorDialogChrome.Actions(confirm,cancel) };
-        flyout.ShowAt(anchor);
-    }
-    private void ConfirmAssetDelete(Button anchor,string path)
-    {
-        var error=new TextBlock { Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false };
-        var body=new StackPanel { Spacing=4,Children={Hint("永久删除此资产？未打开的旧场景可能仍引用它。"),error} };
-        CenteredEditorDialog flyout=null!;
-        var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
-        var confirm=EditorDialogChrome.ActionButton("确认删除",()=>
-        {
-            try
-            {
-                if(IsAssetReferenced(_sharedLibrary.GetOrCreateId(path))) throw new InvalidOperationException("资产仍被引用，请先解除绑定。");
-                _sharedLibrary.Delete(path); flyout.Hide(); RefreshAssetViews();
-            }
-            catch(Exception ex) { error.Text=ex.Message; error.IsVisible=true; _status.Text=ex.Message; }
-        });
-        flyout=new CenteredEditorDialog { Title="确认删除资产", Content=body, Footer=EditorDialogChrome.Actions(confirm,cancel) };
         flyout.ShowAt(anchor);
     }
     private static StackPanel AssetDialogButtons() => new()

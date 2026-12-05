@@ -9,8 +9,9 @@ public class RightWorkspacePanel : Border
     private readonly StackPanel _body = EditorInspectorStyles.CreateBody();
     private readonly Dictionary<string, bool> _expanded = [];
     private readonly Func<string, int, Control>? _iconFactory;
+    private readonly RightInspectorTabs? _entityTabs;
 
-    public RightWorkspacePanel(Func<string, int, Control>? iconFactory = null)
+    public RightWorkspacePanel(Func<string, int, Control>? iconFactory = null, bool entityTabs = false)
     {
         _iconFactory = iconFactory;
         Background = EditorTheme.PanelBg;
@@ -22,22 +23,27 @@ public class RightWorkspacePanel : Border
         var root = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(heading, Dock.Top);
         root.Children.Add(heading);
-        root.Children.Add(scroll);
+        if (entityTabs) _entityTabs = new RightInspectorTabs(scroll);
+        root.Children.Add(_entityTabs is null ? scroll : _entityTabs);
         Child = root;
         Show(null);
     }
 
     public void Show(RightInspectorSnapshot? snapshot,
         Action<bool>? setVisible = null, Control? transformEditor = null,
-        RightPropertyGroup? beforeDisplay = null, Control? displayEditor = null)
+        RightPropertyGroup? beforeDisplay = null, Control? displayEditor = null,
+        Control? entityEditor = null)
     {
         _body.Children.Clear();
         if (snapshot is null)
         {
+            _entityTabs?.SetContent(null, EditorInspectorStyles.Empty());
             _body.Children.Add(EditorInspectorStyles.Empty());
             return;
         }
-        _body.Children.Add(new RightObjectHeader(snapshot, _iconFactory));
+        var header = new RightObjectHeader(snapshot, _iconFactory);
+        if (_entityTabs is null) _body.Children.Add(header);
+        else _entityTabs.SetContent(header, entityEditor ?? EditorInspectorStyles.Empty("此实体没有 XYS 组件"));
         if (displayEditor is not null) AddDisplay(snapshot, setVisible, displayEditor);
         if (transformEditor is not null)
             _body.Children.Add(transformEditor);
@@ -51,6 +57,8 @@ public class RightWorkspacePanel : Border
         if (beforeDisplay is not null) _body.Children.Add(beforeDisplay);
         if (displayEditor is null) AddDisplay(snapshot, setVisible, null);
     }
+
+    protected void ShowBasicProperties() => _entityTabs?.SelectBasic();
 
     private void AddDisplay(RightInspectorSnapshot snapshot, Action<bool>? setVisible, Control? editor)
     {

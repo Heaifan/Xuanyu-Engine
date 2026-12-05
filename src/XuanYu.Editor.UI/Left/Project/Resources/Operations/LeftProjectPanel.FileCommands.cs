@@ -1,10 +1,16 @@
 using Avalonia.Controls;
+using XuanYu.Editor.Pages;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftProjectPanel
 {
+    private bool CanManageFiles => _wb.CurrentId == PageId.Project;
+    private void RequireFileManager()
+    {
+        if (!CanManageFiles) throw new InvalidOperationException("请在项目资源管理器中操作物理文件。");
+    }
     private ProjectResources RequireResources() => Context.Resources ??
         throw new InvalidOperationException("请先打开项目。");
 
@@ -16,6 +22,8 @@ internal sealed partial class LeftProjectPanel
 
     private ProjectFileNode[] OperationNodes(ProjectFileNode? target)
     {
+        if (target is null && _projectTree.SelectedItems?.OfType<TreeViewItem>().Any(i => i.Tag is XuanYu.Editor.Preview.PreviewObject) == true)
+            throw new InvalidOperationException("实体实例不是文件资源。");
         ProjectFileNode[] candidates = target is { } item ? [item] :
             _projectTree.SelectedItems?.OfType<TreeViewItem>().Select(i => i.Tag).OfType<ProjectFileNode>().ToArray() ?? [];
         if (candidates.Length == 0 || candidates.Any(n => ReferenceEquals(n, Snapshot) ||
@@ -44,25 +52,32 @@ internal sealed partial class LeftProjectPanel
 
     private Task RenameResourceAsync(ProjectFileNode? target)
     {
-        var resources = RequireResources(); var node = OperationNodes(target).Single();
+        RequireFileManager(); var resources = RequireResources(); var node = OperationNodes(target).Single();
         var name = new TextBox { Text = node.Name };
         ShowPrompt("重命名", "文件重命名保留原资源身份；请保留正确的扩展名。", name, "确定", () =>
-            ApplyFileOperation(resources, () => name.Text == node.Name ? node.Path : resources.Rename(node.Path, name.Text ?? "")));
+        {
+            RequireFileManager();
+            ApplyFileOperation(resources, () => name.Text == node.Name ? node.Path : resources.Rename(node.Path, name.Text ?? ""));
+        });
         return Task.CompletedTask;
     }
 
     private Task DeleteResourcesAsync(ProjectFileNode? target)
     {
-        var resources = RequireResources(); var nodes = OperationNodes(target);
+        RequireFileManager(); var resources = RequireResources(); var nodes = OperationNodes(target);
         string names = string.Join("\n", nodes.Take(5).Select(n => Path.GetRelativePath(resources.Project.RootPath, n.Path)));
         if (nodes.Length > 5) names += "\n…";
-        ShowPrompt("删除资源", $"永久删除所选 {nodes.Length} 项及其内部文件和身份文件？\n{names}\n删除前检查项目内已支持格式的引用。其他格式、未保存内容尚不在保护范围。此操作不可撤销。", null, "删除", () =>
+        ShowPrompt("永久删除物理资源", $"永久删除所选 {nodes.Length} 项及其内部文件和身份文件？\n{names}\n删除前检查项目内已支持格式的引用。其他格式、未保存内容尚不在保护范围。此操作不可撤销。", null, "删除", () =>
+        {
+            RequireFileManager();
             ApplyFileOperation(resources, () =>
             {
+                foreach (var node in nodes) _wb.Log.Write($"[XYA/删除请求] {node.Path}");
                 resources.DeleteMany(nodes.Select(n => n.Path));
                 foreach (var node in nodes) _wb.Log.Write($"[XYA/删除] {node.Path}");
                 return null;
-            }));
+            });
+        });
         return Task.CompletedTask;
     }
 

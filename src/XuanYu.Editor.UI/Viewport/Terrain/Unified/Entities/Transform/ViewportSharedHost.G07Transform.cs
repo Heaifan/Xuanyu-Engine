@@ -11,6 +11,7 @@ public sealed partial class ViewportSharedHost
 
     private bool TryHandleG07TransformKey(KeyEventArgs e)
     {
+        if (HandleModalKey(e)) return true;
         if (_gizmoDrag is not null)
         {
             if (e.Key == Key.Escape) FinishG07Drag(false);
@@ -22,7 +23,7 @@ public sealed partial class ViewportSharedHost
         var item = _wb.Scene.Selected!;
         if (e.Key == Key.B && !item.IsGeographic) return false;
         if (e.Key == Key.B) GroundSelectedG07Entity(item.Id);
-        else _wb.SetG07GizmoMode(e.Key switch
+        else BeginModalTransform(e.Key switch
         {
             Key.R => GeoGizmoMode.Rotate, Key.S => GeoGizmoMode.Scale, _ => GeoGizmoMode.Translate
         });

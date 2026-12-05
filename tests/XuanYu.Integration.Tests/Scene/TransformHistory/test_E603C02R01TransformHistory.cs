@@ -50,14 +50,17 @@ public sealed class test_E603C02R01TransformHistory
     }
 
     [Fact]
-    public void DeleteAndReloadClearTransformHistory()
+    public void DeleteRetainsHistoryAndReloadClearsIt()
     {
         var scene = new PreviewScene(); var cube = scene.CreateCube();
         scene.SetTransform(cube.Id, Transform.Identity with { Position = Vector3.One });
         Assert.True(scene.CanUndoTransform);
         scene.Delete(cube.Id);
-        Assert.False(scene.CanUndoTransform);
-        cube = scene.CreateCube();
+        Assert.True(scene.CanUndoTransform);
+        scene.UndoTransform();
+        Assert.Equal(Vector3.One, scene.World.Find(cube.Id)!.Transform.Position);
+        scene.UndoTransform();
+        Assert.Equal(Transform.Identity, scene.World.Find(cube.Id)!.Transform);
         var path = Path.Combine(AppContext.BaseDirectory, $"XYE-C02R01-{Guid.NewGuid():N}.xyscene");
         try
         {

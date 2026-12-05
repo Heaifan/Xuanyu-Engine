@@ -63,15 +63,18 @@ public sealed partial class PreviewScene
 
     public void SetTransform(Guid id, Transform transform, bool recordHistory = true)
     {
-        var before = World.Find(id)?.Transform ?? throw new KeyNotFoundException($"实体不存在：{id}");
-        if (before == transform) return;
-        var after = World.SetTransform(id, transform).Transform;
-        if (recordHistory && _transformEdit?.Id != id) RecordTransform(id, before, after);
+        var current = World.Find(id)?.Transform ?? throw new KeyNotFoundException($"实体不存在：{id}");
+        if (current == transform) return;
+        bool dragging = _transformEdit?.Id == id;
+        var before = dragging ? _transformEdit!.Value.Before : CaptureLayout(id);
+        ApplyLayout(id, before, transform);
+        if (recordHistory && !dragging) RecordTransform(before);
         Publish();
     }
 
     public bool Delete(Guid id)
     {
+        if (LocalTerrainId != id) return DeleteEntityEdits(id, false);
         if (!World.Delete(id)) return false;
         ClearTransformHistory(); ClearLocalTerrain(id); _bridge.Unbind(id);
         PreviewObject? item = _objects.FirstOrDefault(x => x.Id == id);

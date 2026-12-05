@@ -51,7 +51,7 @@ internal sealed partial class XyaPanel : Grid
     }
     private void BuildManagementCommands(Panel commands)
     {
-        Add(commands,"新建文件夹",NewFolder,true); Add(commands,"重命名目录",RenameFolder,true); Add(commands,"删除空目录",DeleteFolder,true);
+        Add(commands,"新建文件夹",NewFolder,true);
         Add(commands,"新建元素",()=>_createSymbol(SymbolDocumentKind.Primitive,RequireFolder()),true);
         Add(commands,"新建组合",()=>_createSymbol(SymbolDocumentKind.Composite,RequireFolder()),true);
         Add(commands,"导入 SVG",()=>_ = ImportAsync(),true);

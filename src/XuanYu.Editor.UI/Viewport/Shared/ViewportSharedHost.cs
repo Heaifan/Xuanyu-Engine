@@ -43,7 +43,6 @@ public sealed partial class ViewportSharedHost : Grid
         Console.WriteLine($"[GPU/退出] {Environment.TickCount64} 共享目标已释放");
     }
     public event Action<int, int>? Clicked;
-
     public (uint Width, uint Height) PixelSize
     {
         get
@@ -62,6 +61,7 @@ public sealed partial class ViewportSharedHost : Grid
         ClipToBounds = true;
         Focusable = true;
         Children.Add(_scene);
+        Children.Add(_entityAnnotations);
         Children.Add(_contourLabels);
         AttachGeoOverlays();
         _baseMiniMapMargin = _miniMapPanel.Margin;

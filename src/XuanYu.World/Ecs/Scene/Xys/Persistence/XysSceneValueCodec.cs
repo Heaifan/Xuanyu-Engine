@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace XuanYu.World.Xys;
 
-internal static class XysSceneValueCodec
+public static class XysSceneValueCodec
 {
     public static JsonElement Encode(object? value) => JsonSerializer.SerializeToElement(Normalize(value));
 
