@@ -10,6 +10,8 @@ internal sealed partial class XyvPanel
     private LeftProjectPanel? _graphicsTree;
     private ProjectResourceDock? _graphicsDock;
     private XyaPanel? _dockedAssetPanel;
+    private XylPanel? _dockedLabPanel;
+    private ProjectResourceDock? _labDock;
     private int _projectDockRow, _projectDockIndex;
     private bool _showGraphicTiles;
     internal bool IsEntityTool => Child is XysPanel;
@@ -20,8 +22,13 @@ internal sealed partial class XyvPanel
         if (IsEntityTool) { DetachProjectDock(); return true; }
         if (dock is not null && IsVectorTool && ReferenceEquals(dock, _graphicsDock)) return true;
         if (dock is not null && Child is XyaPanel current && ReferenceEquals(current, _dockedAssetPanel)) return true;
+        if (dock is not null && Child is XylPanel lab && ReferenceEquals(lab, _dockedLabPanel) && ReferenceEquals(dock, _labDock)) return true;
         DetachProjectDock();
         if (dock is null) return true;
+        if (Child is XylPanel panel)
+        {
+            _dockedLabPanel = panel; _labDock = dock; panel.SetResourceDock(dock); return true;
+        }
         if (IsVectorTool)
         {
             _graphicsDock = dock; _graphicsTree = dock.Commands;
@@ -50,6 +57,7 @@ internal sealed partial class XyvPanel
     }
     private void DetachProjectDock()
     {
+        _dockedLabPanel?.SetResourceDock(null); _dockedLabPanel = null; _labDock = null;
         if (_graphicsTree is not null) _graphicsTree.ResourceSelectionChanged -= OnGraphicsSelection;
         _graphicsTree = null;
         if (_graphicsDock is { } dock)

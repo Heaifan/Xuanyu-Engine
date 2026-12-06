@@ -32,7 +32,8 @@ internal sealed partial class XyvPanel
         else OpenLibraryAsset(path);
         _xysAssetEdit = new(_document, bind);
         ShowVectorWorkspace();
-        _status.Text = "来自 XYS：保存原资产或导出新资产后返回。";
+        NavigateToolRequested?.Invoke(0);
+        _status.Text = "来自 XYS：保存原资产或导出新资产后返回世界实体编辑。";
     }
     private void RequireXysAssetPage()
     {

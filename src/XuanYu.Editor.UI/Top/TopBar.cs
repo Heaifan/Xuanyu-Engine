@@ -5,6 +5,7 @@ using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.UI.Top.Persistence;
 using XuanYu.Editor.UI.Top.Simulation;
+using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
 
@@ -61,6 +62,14 @@ public sealed class TopBar : Border
         commands.OpenSceneAsync = _scene.OpenAsync;
         _tools.BindProject(commands);
     }
+    internal void BindProjectGraphics(LeftProjectPanel commands, Action<SymbolDocumentKind, string> createSymbol,
+        Action<int> navigate) => _tools.BindProjectGraphics(commands, createSymbol, navigate);
+    internal void BindWorldEntity(Action open, Action close, Action<int> navigate) => _tools.BindWorldEntity(open, close, navigate);
+    internal void SetWorldEntityContent(Control? content) => _tools.SetWorldEntityContent(content);
+    internal void SetWorldEntityActive(bool active) => _tools.SetWorldEntityActive(active);
+    internal void BindSimulationLab(Action open, Action close, Action<int> navigate) => _tools.BindSimulationLab(open, close, navigate);
+    internal void SetSimulationLabContent(Control? content) => _tools.SetSimulationLabContent(content);
+    internal void SetSimulationLabActive(bool active) => _tools.SetSimulationLabActive(active);
     internal void SetToolsContent(Control content) => _tools.SetToolsContent(content);
     public void Refresh() { _pages.Refresh(); _tools.Refresh(); }
 }

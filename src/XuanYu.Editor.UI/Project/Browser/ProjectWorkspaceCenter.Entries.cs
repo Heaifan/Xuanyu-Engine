@@ -45,7 +45,11 @@ internal sealed partial class ProjectWorkspaceCenter
         else { button.HorizontalAlignment = button.HorizontalContentAlignment = HorizontalAlignment.Stretch; }
         ToolTip.SetTip(button, Path.GetRelativePath(_commands.Snapshot!.Path, node.Path));
         button.ContextMenu = _commands.BuildResourceMenu(node);
-        button.Click += (_, _) => _commands.SelectResource(node);
+        button.Click += (_, _) =>
+        {
+            if (node.IsDirectory) _commands.SelectResource(node);
+            else _commands.LocateToolResource(node.Path);
+        };
         return button;
     }
 }

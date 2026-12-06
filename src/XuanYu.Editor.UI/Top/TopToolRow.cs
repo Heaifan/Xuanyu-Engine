@@ -27,7 +27,7 @@ internal sealed partial class TopToolRow : Border
         BuildProject(scene); BuildWorld(createCube, createUnit); BuildTerrain();
         BuildSimulation(simulation); BuildTools();
         var panels = new Grid();
-        foreach (var panel in new[] { _project, _world, _terrain, _simulation, _tools })
+        foreach (var panel in new[] { _project, _world, _terrain, _simulation, _tools, _worldEntityTools, _simulationLabTools })
             panels.Children.Add(panel);
         Child = new ScrollViewer
         {
@@ -40,9 +40,9 @@ internal sealed partial class TopToolRow : Border
     public void Refresh()
     {
         _project.IsVisible = _wb.CurrentId == PageId.Project;
-        _world.IsVisible = _wb.CurrentId == PageId.World;
+        RefreshWorldEntityVisibility();
         _terrain.IsVisible = _wb.CurrentId == PageId.Terrain;
-        _simulation.IsVisible = _wb.CurrentId == PageId.Simulation;
+        RefreshSimulationLabVisibility();
         _tools.IsVisible = _wb.CurrentId == PageId.Tools;
         RefreshTerrain(); RefreshWorkspaces();
     }

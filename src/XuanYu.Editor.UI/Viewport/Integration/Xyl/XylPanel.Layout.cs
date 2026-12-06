@@ -1,0 +1,61 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using Avalonia.Media;
+using XuanYu.Editor.Xyl;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XylPanel
+{
+    private Control BuildToolbar()
+    {
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        void Tool(string label, string icon, Action action)
+        {
+            var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, icon);
+            button.Click += (_, _) => Run(action); bar.Children.Add(button);
+        }
+        Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", () => Load(XylEditDocument.Blank()));
+        Tool("衰减示例", "M2 2 V14 H14 M3 4 L6 8 L10 11 L14 12", () => Load(XylEditDocument.Decay()));
+        Tool("应用表单", "M2 8 L6 12 L14 3", ApplyForm);
+        Tool("放弃草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
+        Tool("撤销", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => History(false));
+        Tool("重做", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
+        Tool("检查模型", "M3 3 H13 V13 H3 Z M5 8 L7 10 L11 6", CheckModel);
+        return bar;
+    }
+    private Control BuildLayout()
+    {
+        var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
+        var columns = new Grid { ColumnDefinitions = new("242,6,*,6,300") };
+        columns.ColumnDefinitions[0].MinWidth = 150; columns.ColumnDefinitions[2].MinWidth = 260;
+        columns.ColumnDefinitions[4].MinWidth = 200;
+        var form = new StackPanel { Spacing = 8, Margin = new Thickness(8) };
+        form.Children.Add(Label("模型名称")); form.Children.Add(_name);
+        form.Children.Add(Label("描述")); form.Children.Add(_description);
+        form.Children.Add(Label("输入参数 · 数值或 true / false")); form.Children.Add(_parameters);
+        form.Children.Add(Command("添加参数", AddDefaultParameter));
+        form.Children.Add(Label("输出表达式")); form.Children.Add(_outputs);
+        form.Children.Add(Command("添加输出", AddDefaultOutput));
+        form.Children.Add(Command("应用表单", ApplyForm));
+        Place(columns, EditorContainerLayout.Section("项目资源", _resourceDock), 0, 0);
+        Place(columns, Split(), 0, 1);
+        Place(columns, EditorContainerLayout.Section("模型编辑", new ScrollViewer { Content = form }), 0, 2);
+        Place(columns, Split(), 0, 3);
+        Place(columns, EditorContainerLayout.Section("JSON 源码", _source), 0, 4);
+        Place(root, columns, 0, 0); Place(root, _status, 1, 0); return root;
+    }
+    private Button Command(string text, Action action)
+    {
+        var button = new Button { Content = text }; TopToolRow.StyleButton(button);
+        button.Click += (_, _) => Run(action); return button;
+    }
+    private static TextBlock Label(string text) => new() { Text = text, FontWeight = FontWeight.SemiBold,
+        Foreground = EditorTheme.TextMain };
+    private static GridSplitter Split() => new() { ResizeDirection = GridResizeDirection.Columns,
+        ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true, Background = EditorTheme.Border };
+    private static void Place(Grid grid, Control child, int row, int column)
+    { Grid.SetRow(child, row); Grid.SetColumn(child, column); grid.Children.Add(child); }
+}

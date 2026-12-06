@@ -11,14 +11,17 @@ internal sealed class ToolBrandIcon(int index) : Control
     private static readonly Geometry[] Marks = [
         Geometry.Parse("M37 49 C45 67 53 90 60 90 C67 90 75 67 83 49"),
         Geometry.Parse("M34 53L60 39 86 53 60 67Z M34 68L60 82 86 68 M34 83L60 97 86 83"),
-        Geometry.Parse("M51 40H69V58H51Z M33 79H49V95H33Z M71 79H87V95H71Z M60 58V68H41V79 M60 68H79V79")];
+        Geometry.Parse("M51 40H69V58H51Z M33 79H49V95H33Z M71 79H87V95H71Z M60 58V68H41V79 M60 68H79V79"),
+        Geometry.Parse("M81 43 H39 L64 68 L39 93 H81")];
     private static readonly IBrush[] Colors = [new SolidColorBrush(Color.Parse("#CE462C")),
-        new SolidColorBrush(Color.Parse("#BA8B36")), new SolidColorBrush(Color.Parse("#258B66"))];
+        new SolidColorBrush(Color.Parse("#BA8B36")), new SolidColorBrush(Color.Parse("#258B66")),
+        new SolidColorBrush(Color.Parse("#2868B2"))];
 
     internal static Control Row(string name)
     {
         int i = name.StartsWith("XYV", StringComparison.Ordinal) ? 0 :
-            name.StartsWith("XYA", StringComparison.Ordinal) ? 1 : 2;
+            name.StartsWith("XYA", StringComparison.Ordinal) ? 1 :
+            name.StartsWith("XYL", StringComparison.Ordinal) ? 3 : 2;
         return new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = {
             new ToolBrandIcon(i) { Width = 20, Height = 22, VerticalAlignment = VerticalAlignment.Center },
             new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center } } };
@@ -33,7 +36,7 @@ internal sealed class ToolBrandIcon(int index) : Control
             (Bounds.Width - 120*s)/2, (Bounds.Height - 136*s)/2));
         var brush = Colors[index];
         context.DrawGeometry(brush, null, Frame);
-        context.DrawGeometry(null, new Pen(brush, index == 0 ? 4.5 : 4,
+        context.DrawGeometry(null, new Pen(brush, index == 3 ? 5 : index == 0 ? 4.5 : 4,
             lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), Marks[index]);
         if (index != 0) return;
         foreach (var point in new Point[] { new(37,49), new(83,49), new(60,90) })

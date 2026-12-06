@@ -76,7 +76,7 @@ public sealed partial class EditorWindow
         var loose = json.Except(xys).ToArray();
         if (loose.Length != 0) ImportDroppedJson(resources, loose, e);
         if (svg.Length != 0) { _wb.SwitchTo(PageId.Tools); _xyv.DropGraphicFiles(svg, store, point); }
-        if (xys.Length != 0) { _wb.SwitchTo(PageId.Tools); _xyv.DropXysFiles(xys); }
+        if (xys.Length != 0) _xyv.DropXysFiles(xys);
     }
     private static string Extension(string path) => Path.GetExtension(path).ToLowerInvariant();
     private static bool IsXysFile(string path)

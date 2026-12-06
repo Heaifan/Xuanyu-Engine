@@ -1,57 +1,72 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Media;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private Flyout? _workspaceMenu;
+    private Popup? _workspaceMenu;
+    private const double HubCellWidth = 120, HubCellHeight = 44;
 
-    internal void HandleWorkspaceShortcut(KeyEventArgs e)
+    internal void HandleWorkspaceShortcut(KeyEventArgs e, Control? projectAnchor = null, int anchorMode = 1)
     {
         if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
         if (_workspaceMenu is { IsOpen: true }) { HandleWorkspaceMenuKey(e); return; }
         if (e.Key != Key.Tab) return;
-        var focus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
+        Control anchor = projectAnchor ?? this;
+        var focus = TopLevel.GetTopLevel(anchor)?.FocusManager?.GetFocusedElement();
         if (focus is TextBox or NumericUpDown or ComboBox) return;
         e.Handled = true;
-        if (_workspaceMode == 0 && _canvas.IsWorkspaceGestureActive) return;
-        Run(OpenWorkspaceMenu);
+        if (projectAnchor is null && _workspaceMode == 0 && _canvas.IsWorkspaceGestureActive) return;
+        Run(() => OpenWorkspaceMenu(anchor, projectAnchor is null ? _workspaceMode : anchorMode));
     }
 
-    private void OpenWorkspaceMenu()
+    private void OpenWorkspaceMenu(Control anchor, int activeMode)
     {
-        var grid = new Grid { ColumnDefinitions = new("128,128,128"), RowDefinitions = new("40,40,24") };
-        Button Choice(int mode, string label, int row, int column)
-        {
-            var button = new Button { Margin = new Thickness(2) };
-            StyleButton(button);
-            button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5,
-                Children = { new ToolBrandIcon(mode) { Width = 20, Height = 22, VerticalAlignment = VerticalAlignment.Center },
-                    new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center } } };
-            button.Height = 36; button.Focusable = true;
-            button.HorizontalAlignment = HorizontalAlignment.Stretch;
-            TopToolRow.Paint(button, _workspaceMode == mode);
-            button.Click += (_, _) => SelectWorkspaceShortcut(mode);
-            Place(grid, button, row, column); return button;
-        }
-        var vector = Choice(0, "1 · XYV", 1, 0);
-        var assets = Choice(1, "2 · XYA", 0, 1);
-        var entities = Choice(2, "3 · XYS", 1, 2);
-        var center = Hint("Tab · 工具"); center.HorizontalAlignment = HorizontalAlignment.Center;
-        center.VerticalAlignment = VerticalAlignment.Center; Place(grid, center, 1, 1);
-        var footer = Hint("Esc / Tab 取消"); footer.HorizontalAlignment = HorizontalAlignment.Center;
-        Grid.SetColumnSpan(footer, 3); Place(grid, footer, 2);
-        ToolTip.SetTip(vector, "XYV 矢量与动画"); ToolTip.SetTip(assets, "XYA 资产管理");
-        ToolTip.SetTip(entities, "XYS 实体编辑");
+        var grid = new Grid { Width = HubCellWidth * 3, Height = HubCellHeight * 3,
+            ColumnDefinitions = new("120,120,120"), RowDefinitions = new("44,44,44"),
+            Background = Brushes.Transparent };
+        Button[] choices = [HubChoice(grid, 0, "XYV", 1, 0, activeMode), HubChoice(grid, 1, "XYA", 0, 1, activeMode),
+            HubChoice(grid, 2, "XYS", 1, 2, activeMode), HubChoice(grid, 3, "XYL", 2, 1, activeMode)];
         grid.AddHandler(KeyDownEvent, (_, e) => HandleWorkspaceMenuKey(e), RoutingStrategies.Tunnel);
-        var flyout = new Flyout { Content = grid, ShowMode = FlyoutShowMode.Standard };
-        _workspaceMenu = flyout;
-        flyout.ShowAt(this, true);
-        new[] { vector, assets, entities }[_workspaceMode].Focus();
+        grid.PointerPressed += (_, e) => { if (ReferenceEquals(e.Source, grid)) { e.Handled = true; CloseWorkspaceMenu(); } };
+        var previous = TopLevel.GetTopLevel(anchor)?.FocusManager?.GetFocusedElement();
+        var popup = new Popup { Child = grid, PlacementTarget = anchor, Placement = PlacementMode.Pointer,
+            HorizontalOffset = -grid.Width / 2, VerticalOffset = -grid.Height / 2,
+            PlacementConstraintAdjustment = PopupPositionerConstraintAdjustment.SlideX | PopupPositionerConstraintAdjustment.SlideY,
+            IsLightDismissEnabled = true, OverlayDismissEventPassThrough = false,
+            ShouldUseOverlayLayer = true, WindowManagerAddShadowHint = false };
+        ((ISetLogicalParent)popup).SetParent(anchor);
+        popup.Closed += (_, _) =>
+        {
+            _workspaceMenu = null;
+            popup.Child = null; ((ISetLogicalParent)popup).SetParent(null);
+            if (anchor.IsVisible) previous?.Focus();
+        };
+        _workspaceMenu = popup;
+        popup.IsOpen = true; choices[activeMode].Focus();
+    }
+
+    private Button HubChoice(Grid grid, int mode, string label, int row, int column, int activeMode)
+    {
+        var button = new Button { Margin = new Thickness(3), Focusable = true };
+        StyleButton(button);
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6,
+            Children = { new ToolBrandIcon(mode) { Width = 22, Height = 25, VerticalAlignment = VerticalAlignment.Center },
+                new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center },
+                new TextBlock { Text = (mode + 1).ToString(), FontSize = 10, VerticalAlignment = VerticalAlignment.Center } } };
+        button.Height = 38; button.HorizontalAlignment = HorizontalAlignment.Stretch;
+        button.HorizontalContentAlignment = HorizontalAlignment.Center;
+        TopToolRow.Paint(button, activeMode == mode);
+        ToolTip.SetTip(button, label);
+        button.Click += (_, _) => SelectWorkspaceShortcut(mode);
+        Place(grid, button, row, column); return button;
     }
 
     private void HandleWorkspaceMenuKey(KeyEventArgs e)
@@ -60,20 +75,19 @@ internal sealed partial class XyvPanel
         int mode = e.Key switch
         {
             Key.D1 or Key.NumPad1 => 0, Key.D2 or Key.NumPad2 => 1,
-            Key.D3 or Key.NumPad3 => 2, _ => -1
+            Key.D3 or Key.NumPad3 => 2, Key.D4 or Key.NumPad4 => 3, _ => -1
         };
         if (mode >= 0) { e.Handled = true; SelectWorkspaceShortcut(mode); }
-        else if (e.Key is Key.Tab or Key.Escape) { e.Handled = true; _workspaceMenu?.Hide(); }
+        else if (e.Key is Key.Tab or Key.Escape) { e.Handled = true; CloseWorkspaceMenu(); }
     }
+
+    private void CloseWorkspaceMenu()
+    { if (_workspaceMenu is { } popup) popup.IsOpen = false; }
 
     private void SelectWorkspaceShortcut(int mode)
     {
-        _workspaceMenu?.Hide();
-        if (mode == _workspaceMode) return;
-        _toolMode.SelectedIndex = mode;
-        if (_workspaceMode == mode)
-        {
-            if (mode == 0) _canvas.Focus(); else Focus();
-        }
+        CloseWorkspaceMenu();
+        if (IsVisible) SelectToolWorkspace(mode);
+        else NavigateToolRequested?.Invoke(mode);
     }
 }

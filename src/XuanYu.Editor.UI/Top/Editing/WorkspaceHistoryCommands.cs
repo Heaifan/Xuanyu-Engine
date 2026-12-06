@@ -12,6 +12,7 @@ internal sealed class WorkspaceHistoryCommands
     private readonly Window _owner;
     private readonly MenuItem _undo = new() { InputGesture = new KeyGesture(Key.Z, KeyModifiers.Control) };
     private readonly MenuItem _redo = new() { InputGesture = new KeyGesture(Key.Y, KeyModifiers.Control) };
+    private bool EntityEditor => _owner is EditorWindow { IsWorldEntityView: true };
 
     public WorkspaceHistoryCommands(Window owner, Workbench wb)
     {
@@ -19,6 +20,7 @@ internal sealed class WorkspaceHistoryCommands
         if (owner is EditorWindow editor)
         {
             editor.VectorEditorChanged += () => BindVector(editor.VectorEditor);
+            editor.WorldEntityViewChanged += Refresh;
             BindVector(editor.VectorEditor);
         }
         _undo.Click += (_, _) => Run(false); _redo.Click += (_, _) => Run(true);
@@ -37,14 +39,14 @@ internal sealed class WorkspaceHistoryCommands
     { if (e.Property == Border.ChildProperty) Refresh(); }
     public MenuItem[] Create() => [_undo, _redo];
 
-    private bool CanRun(bool redo) => _wb.CurrentId == PageId.Tools
+    private bool CanRun(bool redo) => !EntityEditor && (_wb.CurrentId == PageId.Tools
         ? _xyv is { IsVectorTool: true } panel && panel.CanRunHistory(redo)
         : !_wb.IsSimulating && (_wb.CurrentId switch
         {
             PageId.World => redo ? _wb.Scene.CanRedoTransform : _wb.Scene.CanUndoTransform,
             PageId.Terrain => redo ? _wb.CanRedoTerrain : _wb.CanUndoTerrain,
             _ => false
-        });
+        }));
     private void Run(bool redo)
     {
         if (!CanRun(redo)) return;
@@ -60,7 +62,8 @@ internal sealed class WorkspaceHistoryCommands
     {
         string suffix = _wb.CurrentId switch
         {
-            PageId.World => "实体编辑", PageId.Terrain => "地形", PageId.Tools => "矢量编辑", _ => ""
+            PageId.World => EntityEditor ? "（请使用 XYS 工具栏）" : "实体编辑",
+            PageId.Terrain => "地形", PageId.Tools => "矢量编辑", _ => ""
         };
         _undo.Header = "撤销" + suffix; _redo.Header = "重做" + suffix;
         _undo.IsEnabled = CanRun(false); _redo.IsEnabled = CanRun(true);
@@ -73,7 +76,7 @@ internal sealed class WorkspaceHistoryCommands
     }
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Handled || e.Source is TextBox || _wb.IsSimulating || _wb.CurrentId is not (PageId.World or PageId.Terrain)) return;
+        if (e.Handled || e.Source is TextBox || _wb.IsSimulating || EntityEditor || _wb.CurrentId is not (PageId.World or PageId.Terrain)) return;
         RouteHistory(e);
     }
     private void RouteHistory(KeyEventArgs e)

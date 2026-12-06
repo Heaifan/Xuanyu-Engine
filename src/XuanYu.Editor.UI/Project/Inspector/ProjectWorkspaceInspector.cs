@@ -65,6 +65,7 @@ internal sealed partial class ProjectWorkspaceInspector : Border
         {
             if (ProjectResourceTypes.CanRegister(node.Kind)) AddIdentity(node);
             AddFileTimes(node);
+            AddGraphicDetails(node);
         }
         AddReferences(node, isRoot);
     }

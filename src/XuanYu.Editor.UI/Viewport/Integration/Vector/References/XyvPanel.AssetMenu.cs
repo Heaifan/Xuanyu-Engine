@@ -78,5 +78,5 @@ internal sealed partial class XyvPanel
         }
         catch(Exception ex) { _status.Text=ex.Message; }
     }
-    private void RefreshAssetViews() { if (_graphicsTree is { } tree) tree.RefreshToolTree(null); else RefreshLibrary(); _assetWorkspace?.Reload(); }
+    private void RefreshAssetViews() { if (_graphicsTree is { } tree) tree.RefreshToolTree(null); else RefreshLibrary(); }
 }

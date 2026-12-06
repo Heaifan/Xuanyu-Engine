@@ -1,0 +1,57 @@
+using Avalonia.Controls;
+using Avalonia.Layout;
+using XuanYu.Editor.Pages;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class TopToolRow
+{
+    private readonly StackPanel _simulationLabTools = MakePanel();
+    private readonly ContentControl _simulationLabToolbar = new();
+    private bool _simulationLabActive;
+    private Button? _openSimulationLab;
+
+    internal void BindSimulationLab(Action open, Action close, Action<int> navigate)
+    {
+        var entry = new Button { Content = ToolBrandIcon.Row("XYL 数学实验") };
+        StyleButton(entry);
+        ToolTip.SetTip(entry, "打开数学实验视图");
+        entry.Click += (_, _) => open();
+        _openSimulationLab = entry;
+        _simulation.Children.Insert(0, entry);
+        var selector = CreateProfessionalSelector(3);
+        selector.SelectionChanged += (_, _) =>
+        {
+            int mode = selector.SelectedIndex;
+            if (mode < 0 || mode == 3) return;
+            selector.SelectedIndex = 3;
+            navigate(mode);
+        };
+        _simulationLabTools.Children.Add(selector);
+        var back = new Button();
+        EditorToolStyles.Configure(back, "返回模拟世界视口", "M6 2L1 7L6 12 M1 7H14", "模拟视口");
+        back.Click += (_, _) => close();
+        _simulationLabTools.Children.Add(back);
+        Divide(_simulationLabTools);
+        _simulationLabToolbar.VerticalAlignment = VerticalAlignment.Center;
+        _simulationLabTools.Children.Add(_simulationLabToolbar);
+        RefreshSimulationLabVisibility();
+    }
+
+    internal void SetSimulationLabContent(Control? content) => _simulationLabToolbar.Content = content;
+
+    internal void SetSimulationLabActive(bool active)
+    {
+        _simulationLabActive = active;
+        RefreshSimulationLabVisibility();
+    }
+
+    private void RefreshSimulationLabVisibility()
+    {
+        bool simulation = _wb.CurrentId == PageId.Simulation;
+        bool open = _wb.Project.Current is not null;
+        _simulationLabTools.IsVisible = simulation && open && _simulationLabActive;
+        _simulation.IsVisible = simulation && !_simulationLabTools.IsVisible;
+        if (_openSimulationLab is { } entry) entry.IsVisible = open;
+    }
+}

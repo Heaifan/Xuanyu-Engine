@@ -21,14 +21,15 @@ internal sealed class SimulationMenu
         };
         _timer.Tick += (_, _) => wb.AdvanceSimulationTick();
         owner.Closed += (_, _) => _timer.Stop();
-        owner.KeyDown += (_, e) => RouteCameraKey(e, true);
-        owner.KeyUp += (_, e) => RouteCameraKey(e, false);
+        owner.KeyDown += (_, e) => RouteCameraKey(owner, e, true);
+        owner.KeyUp += (_, e) => RouteCameraKey(owner, e, false);
         owner.Deactivated += (_, _) => wb.SetGameCameraKey(GameCameraKey.None, false);
     }
 
-    private void RouteCameraKey(KeyEventArgs e, bool down)
+    private void RouteCameraKey(Window owner, KeyEventArgs e, bool down)
     {
-        if (!_wb.IsSimulating || !_wb.CanNavigateRuntimeCamera || e.Source is TextBox ||
+        if (owner is EditorWindow { IsSimulationLabView: true } ||
+            !_wb.IsSimulating || !_wb.CanNavigateRuntimeCamera || e.Source is TextBox ||
             (down && e.KeyModifiers != KeyModifiers.None)) return;
         var key = ViewportSharedHost.MapGameKey(e.Key);
         if (key == GameCameraKey.None) return;

@@ -6,6 +6,8 @@ internal sealed partial class XyvPanel
 {
     private readonly Dictionary<XyvDocument, string> _symbolFolders = [];
 
+    internal void CreateProjectSymbol(SymbolDocumentKind kind, string folder) => Run(() => CreateSymbolPage(kind, folder));
+
     private static string SymbolPrefix(XyvDocument document) => document.SymbolKind switch
     {
         SymbolDocumentKind.Primitive => "[元素] ",

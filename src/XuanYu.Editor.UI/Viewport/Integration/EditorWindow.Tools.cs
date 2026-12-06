@@ -22,10 +22,12 @@ public sealed partial class EditorWindow
     {
         _normalToolsLayout = [viewport, right, rightSplit];
         _workspaceLog = bottom; _workspaceLogSplit = bottomSplit; _resourceDockSplit = leftSplit;
+        AttachWorldEntityView(workspace);
+        AttachSimulationLabView(workspace);
         BindToolPanel(workspace); BindExternalFileDrop();
         _leftPanel.ProjectPanel.ToolResourceOpenRequested += path =>
         {
-            _wb.SwitchTo(PageId.Tools);
+            if (Path.GetExtension(path).Equals(".svg", StringComparison.OrdinalIgnoreCase)) _wb.SwitchTo(PageId.Tools);
             _xyv.OpenProjectToolResource(path);
         };
         _leftPanel.ResourceFocusRequested += active =>
@@ -35,18 +37,25 @@ public sealed partial class EditorWindow
         _wb.Project.Changed += () => { BindToolPanel(workspace); SyncUI(); };
         AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (_wb.Project.Current is not null && _xyv.IsVisible && !_leftPanel.ResourceDock.IsKeyboardFocusWithin) _xyv.HandleWorkspaceShortcut(e);
+            if (_wb.Project.Current is null || _leftPanel.ResourceDock.IsKeyboardFocusWithin) return;
+            if (IsWorldEntityView) _xyv.HandleWorkspaceShortcut(e, _topBar, 2);
+            else if (IsSimulationLabView) _xyv.HandleWorkspaceShortcut(e, _topBar, 3);
+            else if (_wb.CurrentId == PageId.Project) _xyv.HandleWorkspaceShortcut(e, _topBar);
+            else if (_xyv.IsVisible) _xyv.HandleWorkspaceShortcut(e);
         }, RoutingStrategies.Tunnel);
     }
     private void BindToolPanel(Grid workspace)
     {
         if (ReferenceEquals(_xyv.ProjectStorage, _wb.Project.Resources) && workspace.Children.Contains(_xyv)) return;
+        ClearWorldEntityView();
+        ClearSimulationLabView();
         bool visible = _xyv.IsVisible;
         var next = new XyvPanel(_wb.Project.Resources) { IsVisible = visible, Focusable = true };
         _xyv.EndProject(); workspace.Children.Remove(_xyv);
         _xyv = next;
         if (_wb.Project.Current is null) _xyv.ShowProjectStartup(_leftPanel.ProjectPanel);
         _xyv.AssetInUse = id => _wb.Scene.UsesManagedAsset(id);
+        _xyv.NavigateToolRequested = NavigateProfessionalTool;
         Grid.SetColumnSpan(_xyv, 5); workspace.Children.Add(_xyv);
         _topBar.SetToolsContent(_xyv.Toolbar);
         _xyv.PropertyChanged += (_, e) =>
@@ -54,28 +63,11 @@ public sealed partial class EditorWindow
         VectorEditorChanged?.Invoke();
         _wb.Log.Write(_wb.Project.Current is { } project ? $"[XYA/工具] 已绑定项目：{project.RootPath}" : "[XYA/工具] 已解除项目绑定");
     }
-    private void SetToolsLayout(bool tools)
-    {
-        if (_xyv.IsVisible != tools)
-        {
-            if (tools) _normalLogFold = _workspaceLog.IsFolded;
-            else _toolsLogFold = _workspaceLog.IsFolded;
-            foreach (var control in _normalToolsLayout) control.IsVisible = !tools;
-            _xyv.IsVisible = tools;
-            foreach (var control in new Control[] { _workspaceLog, _workspaceLogSplit })
-            {
-                Grid.SetColumn(control, tools ? 0 : 2);
-                Grid.SetColumnSpan(control, tools ? 5 : 3);
-            }
-            _workspaceLog.SetFolded(tools ? _toolsLogFold : _normalLogFold);
-        }
-        UpdateResourceDock(tools);
-    }
     private void UpdateResourceDock(bool tools)
     {
         if (_resourcePage != _wb.CurrentId)
         { _resourcePage = _wb.CurrentId; _resourceInspectorActive = false; }
-        _leftPanel.IsVisible = _resourceDockSplit.IsVisible = !tools;
+        _leftPanel.IsVisible = _resourceDockSplit.IsVisible = !tools && !IsWorldEntityView && !IsSimulationLabView;
         if (tools && _wb.Project.Current is not null && !_xyv.IsEntityTool)
         {
             _leftPanel.ReleaseResourceDock();
