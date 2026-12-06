@@ -21,6 +21,10 @@ public sealed partial class EditorWindow
         Grid.SetColumnSpan(_simulationLabHost, 5);
         workspace.Children.Add(_simulationLabHost);
         _topBar.BindSimulationLab(OpenSimulationLabView, CloseSimulationLabView, NavigateProfessionalTool);
+        _leftPanel.ProjectPanel.ProjectDialogOwner = this;
+        _leftPanel.ProjectPanel.XylPendingEdits = HasXylPendingEdits;
+        _leftPanel.ProjectPanel.CloseWithXylDiscard = CloseWithXylDiscard;
+        _wb.BeforeProjectClose += PrepareXylProjectClose;
     }
 
     private void OpenSimulationLabView()
@@ -28,6 +32,7 @@ public sealed partial class EditorWindow
         if (_wb.Project.Current is null)
         { _wb.Log.Write("[XYL/导航] 请先打开项目。"); return; }
         var panel = _xyv.GetSimulationLabWorkspace();
+        panel.BindObjectAssets(_wb.Project, _leftPanel.ProjectPanel);
         _simulationLabHost.Content = panel;
         _topBar.SetSimulationLabContent(panel.Toolbar);
         _wb.SetGameCameraKey(GameCameraKey.None, false);
@@ -37,6 +42,15 @@ public sealed partial class EditorWindow
         else _wb.SwitchTo(PageId.Simulation);
     }
 
+    private bool TryOpenXylObject(string path)
+    {
+        if (!Path.GetExtension(path).Equals(XuanYu.Editor.Xya.ProjectResources.XylObjectExtension,
+            StringComparison.OrdinalIgnoreCase)) return false;
+        OpenSimulationLabView();
+        if (_simulationLabHost.Content is XylPanel panel) panel.OpenObjectAsset(path);
+        return true;
+    }
+
     private void CloseSimulationLabView()
     {
         _simulationLabMode = false;
@@ -44,8 +58,15 @@ public sealed partial class EditorWindow
         SyncUI();
     }
 
+    private void ReleaseSimulationLabDock()
+    {
+        if (_simulationLabHost.Content is XylPanel panel) panel.SetResourceDock(null);
+    }
+
     private void ClearSimulationLabView()
     {
+        ReleaseSimulationLabDock();
+        if (_simulationLabHost.Content is XylPanel panel) panel.EndObjectSession();
         _simulationLabMode = false;
         _simulationLabHost.Content = null;
         _topBar.SetSimulationLabContent(null);

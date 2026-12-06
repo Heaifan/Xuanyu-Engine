@@ -19,7 +19,7 @@ public sealed partial class EditorWindow
             bool closing = false, released = false;
             Closing += async (_, e) =>
             {
-                if (released) return;
+                if (e.Cancel || released) return;
                 e.Cancel = true;
                 if (closing) return;
                 closing = true;
@@ -37,7 +37,7 @@ public sealed partial class EditorWindow
         if (vk is not null)
         {
             _ = new ViewportSwapchainSession(_nativeViewport, vk, _wb);
-            Closing += (_, _) => vk.DetachSurface();
+            Closing += (_, e) => { if (!e.Cancel) vk.DetachSurface(); };
         }
         return _nativeViewport;
     }

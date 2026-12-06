@@ -12,6 +12,7 @@ internal sealed partial class LeftProjectPanel
     internal ProjectFileNode? Snapshot { get; private set; }
     internal ProjectFileNode? SelectedNode => (_projectTree.SelectedItem as TreeViewItem)?.Tag as ProjectFileNode;
     internal event Action? ResourceSelectionChanged;
+    internal event Action? ResourceFilesChanged;
     private Task RefreshResourcesAsync()
     {
         if (Context.Current is { } project) ShowProjectTree(project, true);
@@ -37,6 +38,7 @@ internal sealed partial class LeftProjectPanel
             _wb.Log.Write($"[XYA/目录] {_status.Text}");
         }
         finally { _building = false; }
+        if (register && Snapshot is not null) ResourceFilesChanged?.Invoke();
         ResourceSelectionChanged?.Invoke();
     }
 
@@ -69,11 +71,11 @@ internal sealed partial class LeftProjectPanel
             for (string? path = System.IO.Path.GetDirectoryName(node.Path); path is not null && _nodes.TryGetValue(path, out var parent);
                 path = System.IO.Path.GetDirectoryName(path)) parent.IsExpanded = true;
             if (expandDirectory && node.IsDirectory) SetBranchExpansion(item, true);
-            _projectTree.SelectedItems?.Clear(); _projectTree.SelectedItem = item;
+            if (!ReferenceEquals(_projectTree.SelectedItem, item) || _projectTree.SelectedItems?.Count != 1)
+            { _projectTree.SelectedItems?.Clear(); _projectTree.SelectedItem = item; }
             if (_worldTree) _wb.Scene.Select(null);
         }
         finally { _building = false; }
         ResourceSelectionChanged?.Invoke();
     }
-
 }

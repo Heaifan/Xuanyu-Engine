@@ -1,5 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.Media;
 using XuanYu.Editor.Xya;
 
@@ -14,6 +17,15 @@ internal sealed partial class LeftProjectPanel
         var item = new TreeViewItem { Header = node.IsDirectory ? EditorNativeTreeLayout.Caption(node.Name, depth == 0) : GraphicFileCaption(node),
             Tag = node, IsExpanded = (node.Children.Count > 0 || activeScene) && (expandAll || expanded.Contains(node.Path) || (activeScene && !_previousSceneNodes.Contains(node.Path))) };
         _nodes.Add(node.Path, item);
+        if (!node.IsDirectory)
+            item.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
+            {
+                if (e.ClickCount != 2 || e.KeyModifiers != KeyModifiers.None ||
+                    !e.GetCurrentPoint(item).Properties.IsLeftButtonPressed || !CanOpenToolResource(node)) return;
+                e.Handled = true; _dragPress = null; _dragNode = null;
+                string path = node.Path;
+                Dispatcher.UIThread.Post(() => OpenCurrentToolNode(path));
+            }, RoutingStrategies.Tunnel, true);
         if (item.Header is Control header)
         {
             ToolTip.SetTip(header, node.Name); BindResourceHeader(header, node); BindSceneHeader(header, node, activeScene);
@@ -29,6 +41,13 @@ internal sealed partial class LeftProjectPanel
         item.PropertyChanged += (_, e) =>
         { if (!_building && e.Property == TreeViewItem.IsExpandedProperty) SetBranchExpansion(item, item.IsExpanded); };
         return item;
+    }
+
+    private void OpenCurrentToolNode(string path)
+    {
+        if (_nodes.TryGetValue(path, out var current) && current.Tag is ProjectFileNode node && CanOpenToolResource(node))
+            ToolResourceOpenRequested?.Invoke(node.Path);
+        else _wb.Log.Write($"[XYA/打开] 专业资源已改变，请刷新后重试：{path}");
     }
 
     private static Control FileCaption(string name)

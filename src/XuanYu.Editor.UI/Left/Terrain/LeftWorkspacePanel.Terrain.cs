@@ -52,7 +52,7 @@ internal sealed partial class LeftWorkspacePanel
         _sections.Children.Clear();
     }
 
-    public void SetPage(PageInfo info, string detail)
+    public void SetPage(PageInfo info, string detail, bool externalDock = false)
     {
         bool project = info.Id == PageId.Project;
         bool world = info.Id == PageId.World, terrain = info.Id == PageId.Terrain;
@@ -74,6 +74,7 @@ internal sealed partial class LeftWorkspacePanel
         var scope = ProjectWorkspaceScope.ForPage(info.Id);
         _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch
         { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => "模拟资源浏览器" }, project);
+        if (externalDock) { ReleaseResourceDock(); return; }
         Control target = project || unified ? _dock : split ? _sections : _professional;
         if (ReferenceEquals(Child, target)) return;
         Child = null; _sections.Children.Clear();

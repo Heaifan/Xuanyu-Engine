@@ -7,7 +7,6 @@ using XuanYu.Render.Vulkan;
 using XuanYu.Runtime;
 
 namespace XuanYu.Editor.UI;
-
 public sealed partial class EditorWindow : Window
 {
     private readonly Workbench _wb;
@@ -28,6 +27,7 @@ public sealed partial class EditorWindow : Window
         Width = 1280; Height = 800;
         MinWidth = 1100; MinHeight = 600;
         Background = EditorTheme.WindowBg;
+        Closing += GuardXylWindowClose;
         _topBar = new TopBar(_wb, this, CreateWorldCube, CreateWorldUnit);
         _topBar.SetToolsContent(_xyv.Toolbar);
         _leftPanel = new LeftWorkspacePanel(_wb.Scene, CreateWorldCube, CreateWorldLogicEntity, CreateWorldUnit, DeployWorldXys);
@@ -50,7 +50,6 @@ public sealed partial class EditorWindow : Window
         SyncUI();
     }
     private void RefreshRuntimeInspector() => _runtimeInspector.Refresh(_wb.Simulation, _leftPanel.RuntimeTree.SelectedId);
-
     private void SyncUI()
     {
         PageInfo info = _wb.Current;
@@ -59,9 +58,11 @@ public sealed partial class EditorWindow : Window
         bool isWorld = info.Id == PageId.World;
         bool isTerrain = info.Id == PageId.Terrain;
         bool runtime = _wb.IsSimulating && (isWorld || info.Id == PageId.Simulation);
+        if (!IsSimulationLabView) LeaveXylView();
         SetToolsLayout(info.Id == PageId.Tools);
         var (leftDetail, rightDetail) = WorkspaceDetails(info);
-        _leftPanel.SetPage(info, leftDetail);
+        _leftPanel.SetPage(info, leftDetail, IsSimulationLabView);
+        if (IsSimulationLabView && _simulationLabHost.Content is XylPanel lab) lab.SetResourceDock(_leftPanel.ResourceDock);
         _leftPanel.IsEnabled = runtime || !_wb.IsSimulating || (!isWorld && !isTerrain);
         _inspector.IsEnabled = !_wb.IsSimulating;
         _inspector.SetViewportSpace(_wb.IsGeoTerrainPreview);
@@ -87,9 +88,9 @@ public sealed partial class EditorWindow : Window
         PageId.Simulation => (
             $"状态：{(_wb.IsSimulating ? "运行中" : "已停止")}\n" +
             $"目标频率：{SimulationSession.TicksPerSecond} Hz",
-            "通过 TOP 开始或停止模拟。\n" +
+            "通过 TOP 开始或停止模拟。\n\n" +
             $"累计 Tick：{_wb.Simulation.TickCount}\n" +
-            $"模拟时间：{_wb.Simulation.ElapsedSeconds:0.00} s\n" +
+            $"模拟时间：{_wb.Simulation.ElapsedSeconds:0.00} s\n\n" +
             $"运行态实体：{_wb.Simulation.RunningWorld?.Entities.Count ?? 0}"),
         PageId.Tools => (
             "XYV · 玄域矢量编辑器\n\n当前支持 SVG 文档与基本图元编辑。",

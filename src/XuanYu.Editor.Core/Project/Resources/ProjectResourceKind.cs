@@ -2,7 +2,7 @@ namespace XuanYu.Editor.Xya;
 
 public enum ProjectResourceKind
 {
-    Directory, ProjectManifest, IdentityMetadata, Vector, Scene, Json, Image, Elevation, Text, Other
+    Directory, ProjectManifest, IdentityMetadata, Vector, Scene, Json, Image, Elevation, Text, Other, XylObject
 }
 
 public static class ProjectResourceTypes
@@ -18,6 +18,7 @@ public static class ProjectResourceTypes
             ".svg" => ProjectResourceKind.Vector,
             ".xyscene" => ProjectResourceKind.Scene,
             ".json" => ProjectResourceKind.Json,
+            ProjectResources.XylObjectExtension => ProjectResourceKind.XylObject,
             ".png" or ".jpg" or ".jpeg" => ProjectResourceKind.Image,
             ".hgt" => ProjectResourceKind.Elevation,
             ".txt" or ".md" or ".xml" => ProjectResourceKind.Text,
@@ -36,6 +37,7 @@ public static class ProjectResourceTypes
         ProjectResourceKind.Vector => "矢量资源",
         ProjectResourceKind.Scene => "场景资源",
         ProjectResourceKind.Json => "JSON 数据",
+        ProjectResourceKind.XylObject => "XYL 对象",
         ProjectResourceKind.Image => "图像资源",
         ProjectResourceKind.Elevation => "高程数据",
         ProjectResourceKind.Text => "文本资源",

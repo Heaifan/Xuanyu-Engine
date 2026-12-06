@@ -15,6 +15,8 @@ internal sealed partial class XylPanel
         void Tool(string label, string icon, Action action)
         {
             var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, icon);
+            ((StackPanel)button.Content!).Children[1].IsVisible = false;
+            button.Width = 28; button.Padding = new Thickness(0);
             button.Click += (_, _) => Run(action); bar.Children.Add(button);
         }
         Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", () => Load(XylEditDocument.Blank()));
@@ -29,9 +31,24 @@ internal sealed partial class XylPanel
     private Control BuildLayout()
     {
         var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
-        var columns = new Grid { ColumnDefinitions = new("242,6,*,6,300") };
-        columns.ColumnDefinitions[0].MinWidth = 150; columns.ColumnDefinitions[2].MinWidth = 260;
-        columns.ColumnDefinitions[4].MinWidth = 200;
+        _workspaceColumns = new Grid { ColumnDefinitions = new("242,6,*") };
+        _workspaceColumns.ColumnDefinitions[0].MinWidth = 150;
+        _workspaceColumns.ColumnDefinitions[2].MinWidth = 300;
+        _workspace.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        _workspace.VerticalContentAlignment = VerticalAlignment.Stretch;
+        _modelPanel = BuildModelPanel();
+        _experimentPanel = EditorContainerLayout.Section("实验", new TextBlock
+        { Text = "实验配置与分析将在 XYL-02-D 接入。", Margin = new Thickness(12), Foreground = EditorTheme.TextSub });
+        Place(_workspaceColumns, EditorContainerLayout.Frame(_resourceDock), 0, 0);
+        Place(_workspaceColumns, Split(), 0, 1); Place(_workspaceColumns, _workspace, 0, 2);
+        _objectPanel.BeforeViewChanged = CaptureWorkspaceWidths;
+        _objectPanel.ViewChanged = UpdateWorkspaceColumns;
+        Place(root, _workspaceColumns, 0, 0); Place(root, _status, 1, 0); return root;
+    }
+    private Control BuildModelPanel()
+    {
+        var columns = new Grid { ColumnDefinitions = new("*,6,300") };
+        columns.ColumnDefinitions[0].MinWidth = 260; columns.ColumnDefinitions[2].MinWidth = 200;
         var form = new StackPanel { Spacing = 8, Margin = new Thickness(8) };
         form.Children.Add(Label("模型名称")); form.Children.Add(_name);
         form.Children.Add(Label("描述")); form.Children.Add(_description);
@@ -40,12 +57,20 @@ internal sealed partial class XylPanel
         form.Children.Add(Label("输出表达式")); form.Children.Add(_outputs);
         form.Children.Add(Command("添加输出", AddDefaultOutput));
         form.Children.Add(Command("应用表单", ApplyForm));
-        Place(columns, EditorContainerLayout.Section("项目资源", _resourceDock), 0, 0);
-        Place(columns, Split(), 0, 1);
-        Place(columns, EditorContainerLayout.Section("模型编辑", new ScrollViewer { Content = form }), 0, 2);
-        Place(columns, Split(), 0, 3);
-        Place(columns, EditorContainerLayout.Section("JSON 源码", _source), 0, 4);
-        Place(root, columns, 0, 0); Place(root, _status, 1, 0); return root;
+        Place(columns, EditorContainerLayout.Section("模型编辑", new ScrollViewer { Content = form }), 0, 0);
+        Place(columns, Split(), 0, 1); Place(columns, EditorContainerLayout.Section("JSON 源码", _source), 0, 2);
+        return columns;
+    }
+    private void SwitchWorkspace(int mode)
+    {
+        CaptureWorkspaceWidths();
+        _mode = mode;
+        _workspace.Content = mode switch { 0 => _objectPanel, 1 => _modelPanel, _ => _experimentPanel };
+        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _modelTools, _ => null };
+        for (int i = 0; i < _tabs.Length; i++) TopToolRow.Paint(_tabs[i], i == mode);
+        UpdateWorkspaceColumns();
+        Status(mode switch { 0 => "对象工作区", 1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。",
+            1 when _formDraft => "表单草稿，请应用或放弃。", 1 => "模型工作区", _ => "实验工作区 · 待 D 阶段接入" });
     }
     private Button Command(string text, Action action)
     {

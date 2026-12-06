@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using XuanYu.Editor.Pages;
 using XuanYu.Editor.Preview;
 using XuanYu.Editor.Xya;
 
@@ -57,7 +58,7 @@ internal sealed partial class LeftProjectPanel
             cut.IsVisible = move.IsVisible = delete.IsVisible = manage && valid;
             copy.IsVisible = export.IsVisible = active && valid;
             paste.IsVisible = active && !mixed && _resourceClipboard.Count > 0 && (!_cutResources || manage);
-            locate.IsVisible = active && !manage && single;
+            locate.IsVisible = active && _wb.CurrentId != PageId.Project && single;
         };
         return menu;
     }
@@ -69,9 +70,6 @@ internal sealed partial class LeftProjectPanel
         if (_worldTree && _projectTree.SelectedItems?.OfType<TreeViewItem>().Any(i => i.Tag is PreviewObject) == true) return;
         if (_worldTree && e.Key == Key.A && e.KeyModifiers == KeyModifiers.Shift && SelectedNode is { } node && IsActiveSceneNode(node))
         { var menu = _sceneCommands.CreateSceneMenu(); menu.Open(_projectTree); e.Handled = true; return; }
-        if (!CanManageFiles && ((e.KeyModifiers == KeyModifiers.None && e.Key is (Key.Delete or Key.F2)) ||
-            (e.KeyModifiers == KeyModifiers.Control && (e.Key == Key.X || e.Key == Key.V && _cutResources))))
-        { e.Handled = true; _status.Text = "请在项目资源管理器中操作物理文件。"; return; }
         Func<Task>? action = (e.Key, e.KeyModifiers) switch
         {
             (Key.F2, KeyModifiers.None) => () => RenameResourceAsync(null),

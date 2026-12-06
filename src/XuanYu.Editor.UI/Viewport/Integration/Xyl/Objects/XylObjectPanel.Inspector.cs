@@ -1,0 +1,83 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XylObjectPanel
+{
+    private Action? _commitDescription;
+    private Func<bool>? _descriptionPending;
+    private TextBlock _itemName = null!, _parentName = null!, _itemType = null!,
+        _itemId = null!, _itemValue = null!, _itemUnit = null!, _itemCount = null!;
+
+    private void Inspect()
+    {
+        _commitDescription = null; _descriptionPending = null; _inspector.Children.Clear();
+        if (_selected is not { } id)
+        { _inspector.Children.Add(EditorInspectorStyles.Empty("请选择对象或属性")); return; }
+        Guid? property = _property;
+        _itemName = Detail(); _parentName = Detail(); _itemType = Detail(); _itemId = Detail();
+        _itemValue = Detail(); _itemUnit = Detail(); _itemCount = Detail();
+        _itemName.FontSize = 16; _itemName.FontWeight = FontWeight.SemiBold;
+        _inspector.Children.Add(new Border { Padding = new Thickness(8), Background = EditorTheme.PanelHeaderBg,
+            Child = new StackPanel { Spacing = 3, Children = { _itemName, _itemType } } });
+        _inspector.Children.Add(Group("对象信息", property is null ? Row("属性数量", _itemCount) : Row("所属对象", _parentName)));
+        if (property is not null)
+            _inspector.Children.Add(Group("属性值", Row("数值", _itemValue), Row("单位", _itemUnit)));
+        string text = property is { } key ? _objects.GetProperty(id, key).Description : _objects.Get(id).Description;
+        var description = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 84 };
+        var apply = new Button { Content = "应用描述" }; TopToolRow.StyleButton(apply);
+        void CommitDescription()
+        {
+            RequireObjectClean(); string value = description.Text ?? "";
+            string current = property is Guid propId ? _objects.GetProperty(id, propId).Description : _objects.Get(id).Description;
+            if (value == current) return;
+            if (property is { } prop) _objects.EditProperty(id, prop, p => p with { Description = value });
+            else _objects.Describe(id, value);
+            ObjectChanged(); LocateObjectField(id, property, "description"); _status("描述已更新。");
+        }
+        _commitDescription = CommitDescription;
+        _descriptionPending = () => (description.Text ?? "") != (property is Guid p
+            ? _objects.GetProperty(id, p).Description : _objects.Get(id).Description);
+        apply.Click += (_, _) => Run(CommitDescription);
+        _inspector.Children.Add(Group("描述 / 来源", description, apply));
+        _inspector.Children.Add(Group("资源身份", _itemId));
+        UpdateDetails();
+    }
+    private void UpdateDetails()
+    {
+        if (_selected is not { } id) return;
+        var obj = _objects.Get(id);
+        _parentName.Text = obj.Name; _itemCount.Text = obj.Properties.Count.ToString();
+        if (_property is not { } key)
+        { _itemName.Text = obj.Name; _itemType.Text = "Object · 对象"; _itemId.Text = obj.Id.ToString(); return; }
+        var p = _objects.GetProperty(id, key);
+        _itemName.Text = p.Name; _itemType.Text = p.Value.IsBoolean ? "Property · boolean" : "Property · float64";
+        _itemId.Text = p.Id.ToString(); _itemValue.Text = XylEditRow.FormatValue(p.Value);
+        _itemUnit.Text = string.IsNullOrEmpty(p.Unit) ? "—" : p.Unit;
+    }
+    private static TextBlock Detail() => new() { Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap,
+        VerticalAlignment = VerticalAlignment.Center };
+    private static Control Row(string label, Control value)
+    {
+        var grid = new Grid { ColumnDefinitions = new("76,*"), MinHeight = 26 };
+        grid.Children.Add(new TextBlock { Text = label, Foreground = EditorTheme.TextSub,
+            VerticalAlignment = VerticalAlignment.Center });
+        Cell(grid, value, 1); return grid;
+    }
+    private static Control Group(string title, params Control[] fields)
+    {
+        var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
+        foreach (var field in fields) body.Children.Add(field);
+        var heading = EditorInspectorStyles.Heading(title, true);
+        bool expanded = true;
+        heading.Click += (_, _) =>
+        {
+            expanded = !expanded; body.IsVisible = expanded;
+            heading.Content = EditorContainerLayout.FoldCaption(title, expanded);
+        };
+        return new StackPanel { Children = { heading, body } };
+    }
+}

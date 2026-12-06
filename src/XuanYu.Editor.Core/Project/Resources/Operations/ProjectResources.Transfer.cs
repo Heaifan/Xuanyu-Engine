@@ -11,7 +11,15 @@ public sealed partial class ProjectResources
     public string Move(string source, string parent, string? name = null)
     {
         string path = EntryPath(source);
-        string target = Destination(parent, name ?? Path.GetFileName(path));
+        string target = Destination(parent, XylMoveName(path, name ?? Path.GetFileName(path)));
+        if (target == path && File.Exists(path) && Path.GetExtension(path).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) return path;
+        string? sourceJson = File.Exists(path) && Path.GetExtension(target).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)
+            ? XylRenamedSource(path, target) : null;
+        return MoveEntry(path, target, sourceJson);
+    }
+
+    private string MoveEntry(string path, string target, string? sourceJson)
+    {
         RequireTransfer(path, target);
         RequireReferenceMove(path, target);
         if (Directory.Exists(path))
@@ -22,12 +30,20 @@ public sealed partial class ProjectResources
         }
         else
         {
-            EnsureIdentity(path);
-            File.Move(path, target);
-            try { File.Move(AssetIdentityFile.Sidecar(path), AssetIdentityFile.Sidecar(target)); }
-            catch { File.Move(target, path); throw; }
+            MoveRegisteredFile(path, target, sourceJson);
         }
         return target;
+    }
+
+    private static string XylMoveName(string path, string name)
+    {
+        if (Directory.Exists(path) || !Path.GetExtension(path).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) return name;
+        name = name.Trim();
+        if (name.Length == 0) throw new ArgumentException("请输入对象资产名称。");
+        if (!Path.HasExtension(name)) return name + XylObjectExtension;
+        if (!Path.GetExtension(name).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("对象资产必须保留 .xylobj 扩展名。");
+        return name;
     }
 
     public string Copy(string source, string parent, string? name = null)

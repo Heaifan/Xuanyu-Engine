@@ -59,27 +59,7 @@ internal sealed partial class XysPanel
         Add("重做 Ctrl+Y", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
         return bar;
     }
-    private Control BuildSource()
-    {
-        var panel = new Grid { RowDefinitions = new("40,*,Auto") };
-        var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
-        Place(bar, PropertyText("完整资源包", 12, EditorTheme.TextSub), 0);
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
-        tools.Children.Add(IconCommand("格式化 JSON", "M5 2 L2 5 V7 L1 8 2 9 V11 L5 14 M11 2 L14 5 V7 L15 8 14 9 V11 L11 14", () => Run(() => { RequireValidSource(); SyncSource(); })));
-        tools.Children.Add(IconCommand("复制 JSON", "M5 5 H14 V14 H5 Z M2 11 V2 H11", () => _ = CopyAsync()));
-        tools.Children.Add(IconCommand("放弃未应用草稿", "M3 3 L13 13 M13 3 L3 13", () => { SyncSource(); Refresh(false); }));
-        Place(bar, tools, 0, 1);
-        Place(panel, new Border { Child = bar, Padding = new Thickness(10,5), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,0,0,1) }, 0);
-        var code = (Grid)EditorCodeStyles.Wrap(_source, _sourceFeedback, _sourcePosition);
-        code.Background = EditorTheme.InputBg;
-        _source.Background = Brushes.Transparent;
-        foreach (string key in new[] { "TextControlBackground", "TextControlBackgroundPointerOver", "TextControlBackgroundFocused" })
-            _source.Resources[key] = Brushes.Transparent;
-        var line = new XysCodeCurrentLine(_source); Grid.SetColumn(line, 1); code.Children.Insert(1, line);
-        Place(panel, code, 1);
-        var footer = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
-        Place(footer, _sourceFeedback, 0); Place(footer, _sourcePosition, 0, 1);
-        Place(panel, new Border { Child = footer, MinHeight = 32, Padding = new Thickness(6,4), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0) }, 2);
-        return panel;
-    }
+    private Control BuildSource() => new EditorJsonSourceView(_source, _sourceFeedback, _sourcePosition,
+        "完整资源包", () => Run(() => { RequireValidSource(); SyncSource(); }),
+        () => { SyncSource(); Refresh(false); }, Status);
 }

@@ -34,7 +34,7 @@ internal sealed partial class XysPanel
         {
             var model = new LeftTreeNode(node.Label, node.Icon) { IsExpanded = !folded.Contains(node.Key) };
             if (node.Children.Count > 0) model.Children.Add(new LeftTreeNode("", "Nodes/file"));
-            var row = new LeftTreeRow(model, depth, guides, last, AssetThumbnail(node.Asset, 16)); row.Refresh(node.Key == selected);
+            var row = new LeftTreeRow(model, depth, guides, last, AssetThumbnail(node.Asset, 16)); row.Tag = node.Key; row.Refresh(node.Key == selected);
             if (definitionColumns || assemblyColumns)
             {
                 var name = (Control)row.Content!; row.Content = null;

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using XuanYu.Editor.Xys;
 using XuanYu.World.Xys;
 
@@ -8,9 +9,31 @@ public sealed partial class ProjectResources
 {
     private string EntityRoot => Path.Combine(Project.RootPath, "Entities");
 
-    public IReadOnlyList<string> EntityPackageFiles() => ProjectCatalog.Read(Project).Descendants()
-        .Where(node => node.Kind == ProjectResourceKind.Json && Inside(EntityRoot, node.Path))
-        .Select(node => node.Path).OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
+    private IEnumerable<string> EntityJsonFiles() => ProjectCatalog.Read(Project).Descendants()
+        .Where(node => node.Kind == ProjectResourceKind.Json && Inside(EntityRoot, node.Path)).Select(node => node.Path);
+
+    public IReadOnlyList<string> EntityPackageFiles() => EntityJsonFiles().Where(IsEntityPackageFile)
+        .OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
+
+    public bool IsEntityPackageFile(string path)
+    {
+        if (!Inside(EntityRoot, path) || ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.Json)
+            return false;
+        try
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(path));
+            return json.RootElement.ValueKind == JsonValueKind.Object && json.RootElement.TryGetProperty("format", out var format) &&
+                format.ValueKind == JsonValueKind.String && format.GetString() == "XYS";
+        }
+        catch (Exception error) when (error is JsonException or IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    public string? DefaultEntityPackage()
+    {
+        var files = EntityPackageFiles();
+        return files.FirstOrDefault(path => Path.GetRelativePath(EntityRoot, path).Equals("entities.json", StringComparison.OrdinalIgnoreCase))
+            ?? (files.Count == 1 ? files[0] : null);
+    }
 
     public XysPackage ReadEntityPackage(string path)
     {
@@ -43,7 +66,7 @@ public sealed partial class ProjectResources
 
     public string UpdateEntityPackage(Guid id, XysEditDocument document)
     {
-        var matches = EntityPackageFiles().Where(path => ReadRegistered(path) == id).Take(2).ToArray();
+        var matches = EntityJsonFiles().Where(path => ReadRegistered(path) == id).Take(2).ToArray();
         if (matches.Length != 1) throw new InvalidOperationException("实体资源已删除、移出 Entities 或身份重复，请另存为。");
         string path = ResourcePath(matches[0]);
         document.Save(path);

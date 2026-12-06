@@ -19,7 +19,7 @@ internal sealed partial class XysPanel
     private void SyncSource()
     {
         _timer.Stop(); _syncing = true;
-        try { _sourceSnapshot = _document.Source; _source.Text = _sourceSnapshot; _draft = false; }
+        try { _sourceSnapshot = _document.Source; _source.Text = _sourceSnapshot; _draft = false; IndexSource(); }
         finally { _syncing = false; }
         _sourceFeedback.Foreground = EditorTheme.TextSub; _sourceFeedback.Text = "JSON 已同步";
     }
@@ -29,10 +29,10 @@ internal sealed partial class XysPanel
         try
         {
             bool changed = _document.ApplySource(_source.Text ?? "");
-            _sourceSnapshot = _source.Text ?? ""; _draft = false;
+            _sourceSnapshot = _source.Text ?? ""; _draft = false; IndexSource();
             _sourceFeedback.Foreground = EditorTheme.TextSub; _sourceFeedback.Text = "JSON 已同步";
             if (changed) FinishSourceChange(false); else Status("JSON 已同步");
-            return true;
+            SelectFromSource(); return true;
         }
         catch (Exception e) { _sourceFeedback.Foreground = Brushes.IndianRed; _sourceFeedback.Text = $"JSON 无效：{e.Message} · 保留上次有效数据"; Status(_sourceFeedback.Text!); return false; }
     }

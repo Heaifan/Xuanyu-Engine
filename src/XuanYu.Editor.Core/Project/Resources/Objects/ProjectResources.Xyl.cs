@@ -1,0 +1,51 @@
+using System.Text;
+using XuanYu.Core.Xyl;
+
+namespace XuanYu.Editor.Xya;
+
+public sealed partial class ProjectResources
+{
+    public const string XylObjectExtension = ".xylobj";
+    public IReadOnlyList<string> XylObjectFiles() => ProjectCatalog.Read(Project).Descendants()
+        .Where(n => n.Kind == ProjectResourceKind.XylObject).Select(n => n.Path).ToArray();
+
+    public string CreateXylObject(string name, XylExperimentObject item)
+    {
+        name = name.Trim();
+        if (name.Length == 0 || name.Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("请输入对象资产文件名。", nameof(name));
+        if (!name.EndsWith(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) name += XylObjectExtension;
+        string simulation = EnsureStarterFolder(Project.RootPath, "Simulation");
+        string folder = EnsureStarterFolder(simulation, "Objects");
+        string target = Destination(folder, name);
+        RequireVacant(target);
+        string source = XylExperimentJson.SerializeObject(item with { Name = Path.GetFileNameWithoutExtension(target) });
+        WriteFile(target, output => output.Write(Encoding.UTF8.GetBytes(source)), true);
+        return target;
+    }
+
+    public (Guid AssetId, XylExperimentObject Object) OpenXylObject(string path)
+    {
+        string file = ResourcePath(path);
+        if (ProjectResourceTypes.Classify(Path.GetFileName(file), false) != ProjectResourceKind.XylObject)
+            throw new ArgumentException("请选择 XYL 对象资产。", nameof(path));
+        var item = XylExperimentJson.DeserializeObject(File.ReadAllText(file));
+        return (Register(file), item with { Name = Path.GetFileNameWithoutExtension(file) });
+    }
+
+    public string UpdateXylObject(Guid assetId, XylExperimentObject item)
+    {
+        var paths = XylObjectFiles().Where(path => ReadRegistered(path) == assetId).Take(2).ToArray();
+        if (paths.Length != 1) throw new InvalidOperationException("对象资产已删除、格式已更改或身份重复，请另存为。");
+        string path = ResourcePath(paths[0]);
+        string name = ProjectResourcePaths.FolderName(item.Name);
+        string target = Destination(Path.GetDirectoryName(path)!, name + XylObjectExtension);
+        string source = XylExperimentJson.SerializeObject(item with { Name = name });
+        if (SamePath(path, target))
+        {
+            WriteXylSource(path, XylExperimentJson.SerializeObject(item with { Name = Path.GetFileNameWithoutExtension(path) }));
+            return path;
+        }
+        return MoveEntry(path, target, source);
+    }
+}

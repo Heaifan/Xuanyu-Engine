@@ -20,8 +20,7 @@ public static partial class XylExperimentJson
         CheckObject(root, "$", "version", "name", "description", "objects", "model", "bindings");
         string version = ReadString(root, "version", "$");
         if (version != Version) throw Invalid("$.version", $"不支持的实验版本：{version}");
-        var objects = new XylExperimentObjects();
-        foreach (var item in ReadArray(root, "objects", ReadObject)) objects.Add(item);
+        var objects = ReadObjects(root);
         var model = XylModelJson.Deserialize(RequireProperty(root, "model", "$").GetRawText());
         return new XylExperimentDocument(ReadString(root, "name", "$"), objects, model,
             ReadArray(root, "bindings", ReadBinding), ReadString(root, "description", "$", optional: true));
@@ -35,20 +34,7 @@ public static partial class XylExperimentJson
             version = Version,
             name = experiment.Name,
             description = experiment.Description,
-            objects = experiment.Objects.Objects.Select(item => new
-            {
-                id = item.Id,
-                name = item.Name,
-                description = item.Description,
-                properties = item.Properties.Select(p => new
-                {
-                    id = p.Id,
-                    name = p.Name,
-                    value = p.Value.IsBoolean ? (object)p.Value.AsBoolean() : p.Value.AsNumber(),
-                    unit = p.Unit,
-                    description = p.Description
-                })
-            }),
+            objects = experiment.Objects.Objects.Select(WriteObject),
             model = model.RootElement,
             bindings = experiment.Bindings.Select(b => new
             {

@@ -27,6 +27,7 @@ public sealed partial class EditorWindow
         BindToolPanel(workspace); BindExternalFileDrop();
         _leftPanel.ProjectPanel.ToolResourceOpenRequested += path =>
         {
+            if (TryOpenXylObject(path)) return;
             if (Path.GetExtension(path).Equals(".svg", StringComparison.OrdinalIgnoreCase)) _wb.SwitchTo(PageId.Tools);
             _xyv.OpenProjectToolResource(path);
         };

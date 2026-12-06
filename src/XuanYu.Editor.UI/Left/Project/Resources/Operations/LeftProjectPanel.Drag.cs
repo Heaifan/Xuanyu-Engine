@@ -83,7 +83,7 @@ internal sealed partial class LeftProjectPanel
         _dragPress = null; _dragResources = Context.Resources;
         _dragToken = Guid.NewGuid().ToString("N");
         var data = new DataTransfer(); data.Add(DataTransferItem.CreateText(_dragToken));
-        var effects = CanManageFiles ? DragDropEffects.Move : DragDropEffects.Copy;
+        var effects = _graphicsBrowserEnabled && _dragNode is { Kind: ProjectResourceKind.Vector } ? DragDropEffects.Copy | DragDropEffects.Move : DragDropEffects.Move;
         try { await DragDrop.DoDragDropAsync(press, data, effects); }
         catch (Exception error) { _wb.Log.Write($"[XYA/拖拽] {error.Message}"); }
         finally { _dragNode = null; _dragToken = null; _dragResources = null; }

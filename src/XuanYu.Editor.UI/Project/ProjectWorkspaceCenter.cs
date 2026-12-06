@@ -39,7 +39,11 @@ internal sealed partial class ProjectWorkspaceCenter : Border
         var node = _commands.SelectedNode ?? root;
         Control content = project is null ? Startup() : root is null || node is null ? Detail("资源读取失败，请刷新资源。") :
             ReferenceEquals(node, root) ? Overview(project, root) : node.IsDirectory ? DirectoryView(root, node) : FileView(root, node);
-        Child = new ScrollViewer { Content = content, Padding = new Thickness(12) };
+        bool graphic = project is not null && root is not null && node is { IsDirectory: false } &&
+            ProjectPreviewData.Kind(node) is (ProjectPreviewKind.Vector or ProjectPreviewKind.Image);
+        // 图形页必须在有限高度内布局，普通资源页仍可纵向滚动。
+        Child = graphic ? new Border { Child = content, Padding = new Thickness(12), ClipToBounds = true } :
+            new ScrollViewer { Content = content, Padding = new Thickness(12) };
     }
 
     private Control Breadcrumb(ProjectFileNode root, ProjectFileNode node)

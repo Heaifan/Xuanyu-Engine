@@ -58,4 +58,32 @@ public sealed class test_XYA02D02BXysStorage
         Assert.Throws<InvalidOperationException>(() => resources.UpdateEntityPackage(id, doc));
         Assert.False(File.Exists(path)); Assert.True(File.Exists(moved));
     }
+
+    [Fact]
+    public void XysNavigationIgnoresOrdinaryAndMalformedJson()
+    {
+        using var temp = new TestAssetProject(); var context = new ProjectContext();
+        context.Create(temp.Root, "Project"); var resources = context.Resources!;
+        var doc = new XysEditDocument(); string path = resources.CreateEntityPackage("Squad", doc);
+        string ordinary = Path.Combine(temp.Root, "Entities", "Test.json");
+        string broken = Path.Combine(temp.Root, "Entities", "Broken.json");
+        File.WriteAllText(ordinary, "{\"name\":\"Test\",\"value\":100}"); File.WriteAllText(broken, "{");
+        Assert.False(resources.IsEntityPackageFile(ordinary)); Assert.False(resources.IsEntityPackageFile(broken));
+        Assert.True(resources.IsEntityPackageFile(path)); Assert.Equal(path, Assert.Single(resources.EntityPackageFiles()));
+        Assert.Equal(path, resources.DefaultEntityPackage());
+        var reopened = new XysEditDocument(); resources.OpenEntityPackage(path, reopened); Assert.Equal(doc.Source, reopened.Source);
+        Guid identity = resources.ReadIdentity(path)!.Value; File.WriteAllText(path, "{");
+        Assert.Equal(path, resources.UpdateEntityPackage(identity, doc)); Assert.True(resources.IsEntityPackageFile(path));
+    }
+
+    [Fact]
+    public void DefaultPackageIsExplicitOrUnique()
+    {
+        using var temp = new TestAssetProject(); var context = new ProjectContext();
+        context.Create(temp.Root, "Project"); var resources = context.Resources!; var doc = new XysEditDocument();
+        Assert.Null(resources.DefaultEntityPackage());
+        string a = resources.CreateEntityPackage("A", doc); Assert.Equal(a, resources.DefaultEntityPackage());
+        resources.CreateEntityPackage("B", doc); Assert.Null(resources.DefaultEntityPackage());
+        string standard = resources.CreateEntityPackage("entities", doc); Assert.Equal(standard, resources.DefaultEntityPackage());
+    }
 }

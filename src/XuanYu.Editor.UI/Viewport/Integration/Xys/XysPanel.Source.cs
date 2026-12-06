@@ -1,5 +1,6 @@
 using Avalonia.Controls;
-using Avalonia.Input.Platform;
+using System.Text.Json.Nodes;
+using XuanYu.Editor.Xys;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI;
@@ -22,7 +23,7 @@ internal sealed partial class XysPanel
             RequireValidSource(); var resources = RequireProjectStorage();
             if (_packageId is null && _document.CanUndo) { Status("当前资源尚未保存，请先保存或使用批量导入。"); return; }
             var files = resources.EntityPackageFiles();
-            if (files.Count == 0) { Status("当前项目 Entities 内没有 JSON，请先新建资源包或导入旧 JSON。"); return; }
+            if (files.Count == 0) { Status("当前项目 Entities 内没有 XYS 资源包，请先创建或导入。"); return; }
             var choice = new ComboBox { ItemsSource = files.Select(path => Path.GetRelativePath(resources.Project.RootPath, path)).ToArray(),
                 SelectedIndex = 0, MinWidth = 280 };
             ShowForm("打开当前项目 XYS 资源包", choice, () =>
@@ -35,12 +36,31 @@ internal sealed partial class XysPanel
 
     internal void OpenProjectPackageFromTree(string path) => Run(() => OpenProjectPackage(path));
 
+    internal void OpenDefaultProjectPackage()
+    {
+        if (ProjectStorage is not { } resources || _packageId is not null || _document.CanUndo || _document.CanRedo || _draft) return;
+        Run(() =>
+        {
+            if (resources.DefaultEntityPackage() is { } path) OpenProjectPackage(path);
+            else Status("请选择资源包打开，或新建 XYS 资源。");
+        });
+    }
+
     private void OpenProjectPackage(string path)
     {
         RequireValidSource(); var current = RequireProjectStorage();
         if (_packageId is null && _document.CanUndo) throw new InvalidOperationException("当前资源尚未保存，请先保存或使用批量导入。");
         _packageId = current.OpenEntityPackage(path, _document); _path = path;
-        _resource = _field = _v2Field = ""; Refresh(true);
+        _resource = _field = _v2Field = _sourcePropertyKey = "";
+        var root = Root;
+        foreach (string section in new[] { "properties", "types", "components", "templates" })
+        {
+            if (root[section] is not JsonArray { Count: > 0 } entries) continue;
+            var entry = entries[0]!; _section = section; _resource = XysResourceEdits.Id(entry);
+            _mode = section switch { "components" => 1, "templates" => entry["members"] is JsonArray { Count: > 0 } ? 3 : 2, _ => 0 };
+            break;
+        }
+        Refresh(true);
     }
 
     private Task SaveAsync(bool choose)
@@ -72,5 +92,4 @@ internal sealed partial class XysPanel
         try { _path = RequireProjectStorage().UpdateEntityPackage(id, _document); RefreshPackageCaption(); Status("已自动保存：" + _path); }
         catch (Exception e) { Status("自动保存失败：" + e.Message); }
     }
-    private async Task CopyAsync() { try { if (TopLevel.GetTopLevel(this)?.Clipboard is { } clipboard) await clipboard.SetTextAsync(_source.Text ?? ""); } catch (Exception e) { Status(e.Message); } }
 }

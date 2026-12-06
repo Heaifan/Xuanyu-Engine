@@ -12,28 +12,38 @@ internal sealed partial class ProjectWorkspaceCenter
 {
     private Control FileView(ProjectFileNode root, ProjectFileNode node)
     {
-        var panel = new StackPanel { Spacing = 10 };
+        var panel = new StackPanel { Spacing = 12 };
+        var kind = ProjectPreviewData.Kind(node);
+        var subtitle = Detail("");
+        string type = kind == ProjectPreviewKind.Terrain ? "地形地图" : ProjectResourceTypes.Label(node.Kind);
         panel.Children.Add(Breadcrumb(root, node));
-        panel.Children.Add(Heading(node.Name, 21));
-        panel.Children.Add(Detail($"{Path.GetRelativePath(root.Path, node.Path)} · {SizeText(node.Bytes)}"));
-        panel.Children.Add(Thumbnail(node, 320, 200));
-        string extension = Path.GetExtension(node.Path).ToLowerInvariant();
-        if (extension is ".svg" or ".json" or ".xyproject" or ".txt" or ".md" or ".xml" or ".xyscene" or ".asset-id")
+        panel.Children.Add(PreviewHeader(node, subtitle));
+        Control body;
+        try
         {
-            try
+            body = kind switch
             {
-                using var reader = File.OpenText(node.Path);
-                char[] buffer = new char[32769];
-                int count = reader.ReadBlock(buffer, 0, buffer.Length);
-                string text = new(buffer, 0, Math.Min(count, 32768));
-                panel.Children.Add(new TextBox { Text = text, IsReadOnly = true, AcceptsReturn = true,
-                    TextWrapping = TextWrapping.Wrap, MinHeight = 140, MaxHeight = 360, FontFamily = new FontFamily("Microsoft YaHei UI") });
-                if (count > 32768) panel.Children.Add(Detail("仅预览前 32768 个字符。"));
-            }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-            { panel.Children.Add(Detail($"无法读取文件：{error.Message}")); }
+                ProjectPreviewKind.Object => XylObjectPreview(node),
+                ProjectPreviewKind.Json or ProjectPreviewKind.Scene or ProjectPreviewKind.Manifest => StructuredPreview(node, kind, ref type),
+                ProjectPreviewKind.Vector or ProjectPreviewKind.Image => GraphicPreview(node, kind),
+                ProjectPreviewKind.Text => TextPreview(node),
+                _ => MetadataPreview(root, node, kind)
+            };
         }
-        else if (extension is not (".png" or ".jpg" or ".jpeg")) panel.Children.Add(Detail("此文件类型尚无专业预览。"));
+        catch (Exception error)
+        {
+            _wb.Log.Write($"[XYA/预览] {node.Name}：{error.Message}");
+            body = PreviewSection("预览失败", Detail(error.Message));
+        }
+        subtitle.Text = $"{type} · {SizeText(node.Bytes)} · 只读预览";
+        if (kind is ProjectPreviewKind.Vector or ProjectPreviewKind.Image)
+        {
+            var layout = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = 12, ClipToBounds = true };
+            layout.Children.Add(panel);
+            Grid.SetRow(body, 1); layout.Children.Add(body);
+            return layout;
+        }
+        panel.Children.Add(body);
         return panel;
     }
 

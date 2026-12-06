@@ -1,0 +1,72 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using XuanYu.Editor.Xyl;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XylObjectPanel : Grid
+{
+    private readonly XylObjectEditDocument _objects = new();
+    private readonly HashSet<Guid> _expanded = [];
+    private readonly StackPanel _rows = new(), _inspector = EditorInspectorStyles.CreateBody();
+    private readonly ContentControl _empty = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+    private readonly TextBlock _summary = new() { Margin = new Thickness(8, 4), Foreground = EditorTheme.TextSub };
+    private readonly TextBox _search = new() { PlaceholderText = "搜索对象 / 属性" };
+    private readonly List<(Border Row, Guid Id, Guid? Property)> _rowViews = [];
+    private readonly Action<string> _status;
+    private Guid? _selected, _property;
+    private bool _rendering;
+    public Control Toolbar { get; }
+
+    public XylObjectPanel(Action<string> status)
+    {
+        _status = status;
+        ColumnDefinitions = new("*,6,330");
+        ColumnDefinitions[0].MinWidth = 340; ColumnDefinitions[2].MinWidth = 220;
+        Toolbar = BuildTools();
+        var body = new Grid { RowDefinitions = new("Auto,Auto,Auto,*") };
+        body.Children.Add(_summary);
+        _search.Margin = new Thickness(4, 0, 4, 4);
+        Grid.SetRow(_search, 1); body.Children.Add(_search);
+        var headings = Cells(); headings.Background = EditorTheme.PanelHeaderBg;
+        Cell(headings, Caption("名称"), 0); Cell(headings, Caption("数值"), 1);
+        Cell(headings, Caption("单位"), 2); Cell(headings, Caption("类型"), 3);
+        Grid.SetRow(headings, 2); body.Children.Add(headings);
+        var scroll = EditorInspectorStyles.Scroll(_rows);
+        Grid.SetRow(scroll, 3); body.Children.Add(scroll);
+        Grid.SetRow(_empty, 3); body.Children.Add(_empty);
+        Children.Add(EditorContainerLayout.Section("对象 / 数据编辑", body));
+        var split = new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
+            ResizeBehavior = GridResizeBehavior.PreviousAndNext,
+            ShowsPreview = true, Background = EditorTheme.Border };
+        split.PointerEntered += (_, _) => split.Background = EditorTheme.Accent;
+        split.PointerExited += (_, _) => split.Background = EditorTheme.Border;
+        Grid.SetColumn(split, 1); Children.Add(split);
+        var inspector = BuildRight();
+        Grid.SetColumn(inspector, 2); Children.Add(inspector);
+        _search.TextChanged += (_, _) => RenderRows();
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.Key == Key.S && e.KeyModifiers == KeyModifiers.Control)
+            { e.Handled = true; Run(SaveSelected); }
+            else if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && (e.Key is Key.Z or Key.Y) &&
+                (!_json.IsKeyboardFocusWithin || !_sourceDraft))
+            { e.Handled = true; Run(() => ObjectHistory(e.Key == Key.Y || e.KeyModifiers.HasFlag(KeyModifiers.Shift))); }
+        }, RoutingStrategies.Tunnel);
+        RenderRows(); Inspect(); SyncObjectSource(); SetViewMode(1);
+    }
+    private void Run(Action action)
+    {
+        try { action(); } catch (Exception error) { _status(error.Message); }
+    }
+    private static Grid Cells() => new() { ColumnDefinitions = new("*,84,66,116"), ColumnSpacing = 2 };
+    private static void Cell(Grid grid, Control child, int column)
+    { Grid.SetColumn(child, column); grid.Children.Add(child); }
+    private static TextBlock Caption(string text) => new() { Text = text, Margin = new Thickness(5, 3),
+        Foreground = EditorTheme.TextMain, VerticalAlignment = VerticalAlignment.Center };
+}

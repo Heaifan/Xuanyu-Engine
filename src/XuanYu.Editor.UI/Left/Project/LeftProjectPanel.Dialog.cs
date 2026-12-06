@@ -6,7 +6,7 @@ namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftProjectPanel
 {
-    private void ShowPrompt(string title, string message, Control? input,
+    internal void ShowPrompt(string title, string message, Control? input,
         string confirmLabel, Action commit, Control? anchor = null)
     {
         var content = new StackPanel { Spacing = 8, MaxWidth = 360 };

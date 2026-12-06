@@ -31,9 +31,11 @@ internal sealed partial class XysPanel : Border
     {
         _assetLibrary = assetLibrary; Background = EditorTheme.WindowBg;
         Toolbar = BuildToolbar(); Child = BuildLayout();
-        _timer.Tick += (_, _) => { _timer.Stop(); FlushSource(); };
-        _source.TextChanged += (_, _) => { if (!_syncing && _source.Text != _sourceSnapshot) { _draft = true; _timer.Stop(); _timer.Start(); Status("正在解析 JSON…"); _sourceFeedback.Text = "正在解析 JSON…"; } };
-        _source.PropertyChanged += (_, e) => { if (e.Property == TextBox.CaretIndexProperty || e.Property == TextBox.TextProperty) UpdateSourcePosition(); };
+        EditorJsonSourceView.BindLive(_source, _timer, () =>
+        {
+            if (_syncing || (!_draft && _source.Text == _sourceSnapshot)) return false;
+            _draft = true; Status("正在解析 JSON…"); _sourceFeedback.Text = "正在解析 JSON…"; return true;
+        }, () => FlushSource(), () => { UpdateSourcePosition(); SelectFromSource(); });
         _search.TextChanged += (_, _) => RefreshResources();
         AddHandler(KeyDownEvent, HandleKeys, RoutingStrategies.Tunnel); Refresh(true);
     }
@@ -61,27 +63,20 @@ internal sealed partial class XysPanel : Border
             ((Avalonia.Controls.Shapes.Path)content.Children[0]).Stroke = _modes[i].Foreground;
             ((TextBlock)content.Children[1]).Foreground = _modes[i].Foreground;
         }
-        if (source) { SyncSource(); if (!_source.IsFocused) NavigateSource(); }
+        if (source) { var previous = _sourceIndex; SyncSource(); NavigateSource(previous); }
         Status($"属性 {_document.Package.Properties.Count} · 类型 {_document.Package.Types.Count} · 组件 {_document.Package.Components.Count} · 模板 {_document.Package.Templates.Count} · " + (_path ?? "未关联文件"));
     }
     private JsonObject? Selected(JsonObject root) => _resource.Length == 0 ? null : XysResourceEdits.Resource(root, _section, _resource);
     private static string ResourceName(JsonNode node) => node["name"]!.GetValue<string>();
     private static string Entries(JsonObject node) => node["kind"]?.GetValue<string>() == "enum" ? "members" : "fields";
-    private void NavigateSource()
-    {
-        if (_draft || _resource.Length == 0) return;
-        string collection = _section == "templates" ? (_mode == 2 ? "components" : "members") : _section == "components" ? "properties" : "";
-        if (XysSourceIndex.Find(_source.Text ?? "", _section, _resource, _field, collection) is not { } range) return;
-        _source.CaretIndex = range.Start; _source.SelectionStart = range.Start; _source.SelectionEnd = range.Start + range.Length; UpdateSourcePosition();
-    }
     private void SelectMode(int mode)
     {
         string section = mode == 0 ? "properties" : mode == 1 ? "components" : "templates";
         if (_section != section) _resource = "";
-        _mode = mode; _section = section; _field = _v2Field = ""; Refresh(false); NavigateSource();
+        _mode = mode; _section = section; _field = _v2Field = _sourcePropertyKey = ""; Refresh(false); NavigateSource();
     }
     private void SelectResource(string section, string id, int mode)
     {
-        _section = section; _resource = id; _field = _v2Field = ""; _mode = mode; Refresh(false); NavigateSource();
+        _section = section; _resource = id; _field = _v2Field = _sourcePropertyKey = ""; _mode = mode; Refresh(false); NavigateSource();
     }
 }

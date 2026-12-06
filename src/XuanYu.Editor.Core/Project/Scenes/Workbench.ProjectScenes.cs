@@ -5,7 +5,7 @@ namespace XuanYu.Editor.Pages;
 
 public sealed partial class Workbench
 {
-
+    public event Action? BeforeProjectClose;
     public void OpenProjectScene(string path)
     {
         RequireProjectEdit();
@@ -29,7 +29,6 @@ public sealed partial class Workbench
         }
         SwitchTo(PageId.World);
     }
-
     private void LoadProjectSceneCore(string path, string? previous = null)
     {
         var resources = Project.Resources!;
@@ -45,7 +44,6 @@ public sealed partial class Workbench
         NotifyProjectScene(resources);
         Log.Write($"[XYA/场景] 已加载：{path}");
     }
-
     public void SaveProjectScene()
     {
         RequireProjectEdit();
@@ -56,7 +54,6 @@ public sealed partial class Workbench
         NotifyProjectScene(resources);
         Log.Write($"[XYA/场景] 已保存：{path}");
     }
-
     public void SaveProjectSceneAs(string path)
     {
         RequireProjectEdit();
@@ -65,10 +62,10 @@ public sealed partial class Workbench
         NotifyProjectScene(resources);
         Log.Write($"[XYA/场景] 已另存：{path}");
     }
-
     public void CloseProject()
     {
         if (Project.Current is null) return;
+        BeforeProjectClose?.Invoke();
         SaveProjectScene();
         Scene.Restore(new SceneDocument(2, []));
         ResetProjectTerrainSource();
