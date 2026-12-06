@@ -4,7 +4,7 @@ namespace XuanYu.Core.Xyl;
 
 public static partial class XylModelJson
 {
-    private static void CheckObject(JsonElement item, string path, params string[] allowed)
+    internal static void CheckObject(JsonElement item, string path, params string[] allowed)
     {
         if (item.ValueKind != JsonValueKind.Object)
             throw Invalid(path, "需要 JSON 对象。");
@@ -19,11 +19,11 @@ public static partial class XylModelJson
         }
     }
 
-    private static JsonElement RequireProperty(JsonElement item, string field, string path) =>
+    internal static JsonElement RequireProperty(JsonElement item, string field, string path) =>
         item.TryGetProperty(field, out var value) ? value
             : throw Invalid(path + "." + field, "缺少必需字段。");
 
-    private static string ReadString(JsonElement item, string field, string path, bool optional = false)
+    internal static string ReadString(JsonElement item, string field, string path, bool optional = false)
     {
         if (!item.TryGetProperty(field, out var value))
         {
@@ -35,6 +35,6 @@ public static partial class XylModelJson
         return value.GetString()!;
     }
 
-    private static JsonException Invalid(string path, string message) =>
+    internal static JsonException Invalid(string path, string message) =>
         new(message, path, null, null);
 }

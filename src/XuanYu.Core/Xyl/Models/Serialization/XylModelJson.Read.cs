@@ -4,11 +4,11 @@ namespace XuanYu.Core.Xyl;
 
 public static partial class XylModelJson
 {
-    private static T[] ReadArray<T>(JsonElement root, string field,
-        Func<JsonElement, string, T> read)
+    internal static T[] ReadArray<T>(JsonElement root, string field,
+        Func<JsonElement, string, T> read, string parentPath = "$")
     {
-        string path = "$." + field;
-        JsonElement array = RequireProperty(root, field, "$");
+        string path = parentPath + "." + field;
+        JsonElement array = RequireProperty(root, field, parentPath);
         if (array.ValueKind != JsonValueKind.Array)
             throw Invalid(path, "需要 JSON 数组。");
         var items = new T[array.GetArrayLength()];
@@ -45,7 +45,7 @@ public static partial class XylModelJson
             ReadString(item, "description", path, optional: true));
     }
 
-    private static XylValue ReadValue(JsonElement value, string path) => value.ValueKind switch
+    internal static XylValue ReadValue(JsonElement value, string path) => value.ValueKind switch
     {
         JsonValueKind.True => XylValue.FromBoolean(true),
         JsonValueKind.False => XylValue.FromBoolean(false),
