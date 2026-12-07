@@ -24,11 +24,11 @@ internal sealed partial class XylCompositePanel : Grid
     internal Control Toolbar { get; }
     internal bool HasPendingEdits => _session.IsDirty || (_source.Text ?? "") != _snapshot;
 
-    internal XylCompositePanel(Action<string> status, Action<string, Control, Action> dialog, Action basic, Action composite)
+    internal XylCompositePanel(Action<string> status, Action<string, Control, Action> dialog, Action newModel)
     {
         _status = status; _dialog = dialog;
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
-        tools.Children.Add(Button("新建基础", basic)); tools.Children.Add(Button("新建复合", composite));
+        tools.Children.Add(Button("新建模型", newModel));
         tools.Children.Add(Button("保存", () => Save(false))); tools.Children.Add(Button("另存为", () => Save(true)));
         tools.Children.Add(Button("撤销", () => History(false))); tools.Children.Add(Button("重做", () => History(true)));
         tools.Children.Add(Button("检查模型", Evaluate)); Toolbar = tools;
@@ -37,7 +37,7 @@ internal sealed partial class XylCompositePanel : Grid
         center.Children.Add(new ScrollViewer { Content = _rows, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
         Place(center, 0, 1, Section("计算预览 / 诊断", Button("检查模型", Evaluate),
             new ScrollViewer { Content = _result, MinHeight = 64, MaxHeight = 130 }));
-        Place(this, 0, 0, EditorContainerLayout.Section("复合模型编辑 · 装配表", center));
+        Place(this, 0, 0, EditorContainerLayout.Section("旧版复合模型 · 装配表", center));
         Place(this, 1, 0, new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border });
         Place(this, 2, 0, BuildSource()); WireSource();

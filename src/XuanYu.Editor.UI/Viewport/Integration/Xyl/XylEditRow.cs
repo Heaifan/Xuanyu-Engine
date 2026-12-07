@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Input;
 using XuanYu.Core.Xyl;
 using XuanYu.Editor.Xyl;
 
@@ -14,17 +15,20 @@ internal sealed partial class XylEditRow : Border
     private readonly Button _unitButton, _formulaButton;
     private readonly bool _output;
     private bool _changingType;
+    private string _committedName;
     public string Identifier => _name.Text ?? "";
     public string Expression => _value.Text ?? "";
     public string Unit => _unit.Text ?? "";
     public bool IsBoolean => _type.SelectedIndex == 1;
 
     public XylEditRow(string name, string value, string unit, string description,
-        bool? booleanOutput, Action changed, Action<XylEditRow> remove)
+        bool? booleanOutput, Action changed, Action<XylEditRow> remove, bool commitName = false)
     {
         _output = booleanOutput.HasValue;
         var row = new Grid { ColumnDefinitions = new(Columns), ColumnSpacing = 4 };
-        _name = Field(name, changed); Add(row, _name, 0);
+        _committedName = name;
+        _name = Field(name, commitName ? () => { } : changed); Add(row, _name, 0);
+        if (commitName) WireNameCommit(changed);
         _type = EditorPropertyChoices.Choice(["float64", "boolean"], (booleanOutput ?? bool.TryParse(value, out _)) ? 1 : 0, 106);
         Add(row, _type, 1); _value = Field(value, changed);
         _booleanValue = EditorPropertyChoices.Choice(["false", "true"], bool.TryParse(value, out bool truth) && truth ? 1 : 0);
@@ -42,6 +46,16 @@ internal sealed partial class XylEditRow : Border
         BorderThickness = new Thickness(0, 0, 0, 1); WireType(changed);
     }
     public event Action<XylEditRow>? EditFormulaRequested, EditUnitRequested;
+    private void WireNameCommit(Action changed)
+    {
+        _name.LostFocus += (_, _) => { if (Identifier != _committedName) changed(); };
+        _name.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter) { changed(); e.Handled = true; }
+            else if (e.Key == Key.Escape) { _name.Text = _committedName; changed(); e.Handled = true; }
+        };
+    }
+    public void AcceptName() => _committedName = Identifier;
     public void SetExpression(string value) => _value.Text = value;
     public void SetUnit(string value) => _unit.Text = value;
     public XylModelTableRow Snapshot()

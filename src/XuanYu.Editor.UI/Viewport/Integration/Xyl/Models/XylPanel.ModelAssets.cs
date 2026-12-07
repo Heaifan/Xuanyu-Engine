@@ -12,7 +12,10 @@ internal sealed partial class XylPanel
     private XylEditDocument _document => _modelSession.Document;
     private ProjectResources? _modelResources;
     private LeftProjectPanel? _modelCommands;
-    private bool HasPendingModelEdits => _compositeActive ? _compositePanel.HasPendingEdits : _formDraft || _sourceInvalid ||
+    private XylMathPanel _mathPanel = null!;
+    private bool _mathActive = true;
+    private bool HasPendingModelEdits => _mathActive ? _mathPanel.HasPendingEdits :
+        _compositeActive ? _compositePanel.HasPendingEdits : _formDraft || _sourceInvalid ||
         (_source.Text ?? "") != _sourceSnapshot || _modelSession.IsDirty;
     private ProjectResources ModelResources => _modelResources ?? throw new InvalidOperationException("请先打开项目。");
 
@@ -20,12 +23,12 @@ internal sealed partial class XylPanel
     {
         _modelResources = context.Resources;
         _modelCommands = commands;
-        _compositePanel.Bind(context.Resources, commands);
+        _compositePanel.Bind(context.Resources, commands); _mathPanel.Bind(context, commands);
     }
 
     private void EndModelSession()
     {
-        _compositePanel.End(); _compositeActive = false;
+        _compositePanel.End(); _compositeActive = false; _mathPanel.End(); _mathActive = true;
         _modelResources = null; _modelCommands = null;
         _modelSelection = null; _modelSession.New(XylEditDocument.Blank()); Refresh(true);
     }
@@ -34,19 +37,27 @@ internal sealed partial class XylPanel
     {
         if (ProjectResourceTypes.Classify(Path.GetFileName(path), false) == ProjectResourceKind.XylCompositeModel)
         { OpenComposite(path); return; }
-        if (!_compositeActive && !HasPendingModelEdits && _modelSession.AssetId is Guid id && ModelResources.ReadIdentity(path) == id)
-        { SwitchWorkspace(1); Refresh(true); return; }
-        ConfirmModelSwitch(() =>
-        {
-            _modelSession.Open(ModelResources, path); LeaveComposite(); _modelSelection = null;
-            SwitchWorkspace(1); Refresh(true);
-            _modelCommands?.LocateToolResource(path);
-            Status("已打开基础模型：" + Path.GetFileName(path));
-        });
+        Guid? activeId = _mathActive ? _mathPanel.AssetId : _compositeActive ? null : _modelSession.AssetId;
+        if (!HasPendingModelEdits && activeId is Guid id && ModelResources.ReadIdentity(path) == id)
+        { SwitchWorkspace(1); return; }
+        ConfirmModelSwitch(() => OpenSingleModel(path));
     });
 
-    private void NewModel(XylModelDefinition definition) => ConfirmModelSwitch(() =>
-    { _modelSession.New(definition); LeaveComposite(); _modelSelection = null; Refresh(true); SwitchWorkspace(1); });
+    private void OpenSingleModel(string path)
+    {
+        var (id, model) = ModelResources.OpenXylModel(path);
+        if (model is XylCompiledMathModel math)
+        { _mathPanel.Open(id, math); _mathActive = true; ResetLegacyModel(); }
+        else if (model is XylCompiledModel basic)
+        { _modelSession.Open(id, basic); LeaveComposite(); _mathPanel.New(); _mathActive = false; _modelSelection = null; Refresh(true); }
+        else throw new InvalidOperationException("请选择数学模型资产。");
+        SwitchWorkspace(1); _modelCommands?.LocateToolResource(path);
+        Status("已打开模型：" + Path.GetFileName(path));
+    }
+    private void NewUnifiedModel() => ConfirmModelSwitch(() =>
+    { _mathPanel.New(); _mathActive = true; ResetLegacyModel(); SwitchWorkspace(1); });
+    private void ResetLegacyModel()
+    { LeaveComposite(); _modelSession.New(XylEditDocument.Blank()); _modelSelection = null; Refresh(true); }
 
     private void ConfirmModelSwitch(Action action)
     {
@@ -65,7 +76,7 @@ internal sealed partial class XylPanel
         { FinishModelSave(_modelSession.Save(resources)); return; }
         var commands = _modelCommands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var name = new TextBox { Text = _document.Model.Definition.Name + (copy ? "_副本" : "") };
-        commands.ShowPrompt(copy ? "另存为基础模型" : "保存基础模型", "保存至 Simulation/Models（.xylmodel）",
+        commands.ShowPrompt(copy ? "另存为旧版模型" : "保存旧版模型", "保存至 Simulation/Models（.xylmodel）",
             name, "保存", () =>
             {
                 RequireValidSource();
@@ -78,6 +89,6 @@ internal sealed partial class XylPanel
     {
         _modelCommands?.RefreshToolTree(path);
         _modelCommands?.LocateToolResource(path);
-        Status("已保存基础模型：" + Path.GetFileName(path));
+        Status("已保存旧版模型：" + Path.GetFileName(path));
     }
 }

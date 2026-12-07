@@ -4,6 +4,17 @@ public static class XylExpressionDependencies
 {
     public static IReadOnlyList<string> Read(string expression) => Read(XylExpression.Parse(expression).Root);
 
+    public static IReadOnlyList<string> ReadCalls(string expression)
+    {
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        Walk(XylExpression.Parse(expression).Root, node =>
+        {
+            if (node is XylCall call && seen.Add(call.Name)) names.Add(call.Name);
+        });
+        return names.AsReadOnly();
+    }
+
     internal static IReadOnlyList<string> Read(XylNode root)
     {
         var names = new List<string>();

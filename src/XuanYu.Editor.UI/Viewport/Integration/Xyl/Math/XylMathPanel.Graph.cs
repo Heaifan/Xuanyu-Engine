@@ -1,0 +1,83 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using XuanYu.Editor.Xyl;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class XylMathPanel
+{
+    private readonly EditorCanvas2D _graphCanvas = new() { SpreadConnections = true, BackgroundContextMenu = true };
+    private readonly ContentControl _centerView = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch,
+        VerticalContentAlignment = VerticalAlignment.Stretch };
+    private Control _tableView = null!, _graphView = null!;
+    private Border _graphNavigator = null!;
+    private Button _tableMode = null!, _graphMode = null!;
+    private bool _showGraph, _snapGraph;
+    private readonly Dictionary<(XylMathNodeKind Kind, string Name), Point> _positions = [];
+    private readonly Dictionary<XylMathGraphNode, Border> _cards = [];
+    private XylMathGraph _graph = new([], []);
+    private (XylMathNodeKind Kind, string Name)? _graphSelection;
+    private static (XylMathNodeKind, string) KeyOf(XylMathGraphNode n) => (n.Kind, n.Name);
+    private Button GraphButton(string text, Action action) => EditorPropertyChoices.Button(text, text, () => Run(action));
+    private void SwitchGraph(bool nodes)
+    {
+        RequireSource(); _showGraph = nodes;
+        _centerView.Content = nodes ? _graphView : _tableView;
+        TopToolRow.Paint(_tableMode, !nodes); TopToolRow.Paint(_graphMode, nodes);
+        if (nodes) { RefreshGraph(); _graphCanvas.FitAll(); }
+        UpdatePosition();
+    }
+    private Control BuildGraph()
+    {
+        var navigator = _graphNavigator = new Border { Child = new EditorCanvasNavigator(_graphCanvas),
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(8), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
+            Background = EditorTheme.PanelBg };
+        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
+        tools.Children.Add(GraphButton("+ 输入", () => AddRow(false)));
+        tools.Children.Add(GraphButton("+ 公式", () => AddRow(true)));
+        tools.Children.Add(GraphButton("+ 引用", AddSelectedReference));
+        tools.Children.Add(GraphButton("+ 输出", AddGraphOutput));
+        tools.Children.Add(GraphButton("适应", _graphCanvas.FitAll));
+        tools.Children.Add(GraphButton("1:1", _graphCanvas.ResetZoom));
+        tools.Children.Add(GraphButton("布局", ApplyAutoLayout));
+        AddGraphToggle(tools, "网格", _graphCanvas.ToggleGrid, () => _graphCanvas.GridVisible);
+        AddGraphToggle(tools, "吸附", () => _snapGraph = !_snapGraph, () => _snapGraph);
+        AddGraphToggle(tools, "导航", () => navigator.IsVisible = !navigator.IsVisible, () => navigator.IsVisible);
+        var zoom = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0) };
+        _graphCanvas.ViewChanged += () => zoom.Text = $"{_graphCanvas.ZoomPercent:0}%"; tools.Children.Add(zoom);
+        WireReferenceDrop(); WireGraphCommands();
+        var plot = new Grid { Children = { _graphCanvas, navigator }, ClipToBounds = true };
+        var result = new Grid { RowDefinitions = new("Auto,*") }; Place(result, tools, 0, 0); Place(result, plot, 1, 0);
+        return result;
+    }
+    private void AddGraphToggle(Panel tools, string text, Action action, Func<bool> state)
+    {
+        var button = GraphButton(text, () => { action(); });
+        button.Click += (_, _) => TopToolRow.Paint(button, state());
+        TopToolRow.Paint(button, state()); tools.Children.Add(button);
+    }
+    private void ResetGraph() { _positions.Clear(); _graphSelection = null; _graphWires.Clear(); _graphCanvas.SelectConnection(-1); }
+    private void RefreshGraph()
+    {
+        _graph = XylMathGraph.Build(_session.Definition);
+        if (!_graph.Nodes.Any(n => KeyOf(n) == _graphSelection)) _graphSelection = null;
+        if (!_showGraph) return;
+        _cards.Clear(); _wirePorts.Clear(); _wireModels.Clear();
+        var items = new List<(Control Item, Rect Area)>();
+        var nextY = new[] { 30d, 30d, 30d };
+        foreach (var node in _graph.Nodes)
+        {
+            int column = node.Kind == XylMathNodeKind.Input ? 0 : node.Kind == XylMathNodeKind.Output ? 2 : 1;
+            var fallback = new Point(30 + column * 255, nextY[column]);
+            if (!_positions.TryGetValue(KeyOf(node), out var point)) _positions[KeyOf(node)] = point = fallback;
+            var reference = ResolveWireModel(node);
+            _wirePorts[node] = XylMathWiring.Ports(node, reference);
+            var card = BuildGraphCard(node); _cards.Add(node, card);
+            var size = GraphCardSize(node, _wirePorts[node].Count);
+            items.Add((card, new Rect(point, size))); nextY[column] += size.Height + 24;
+        }
+        _graphCanvas.SetItems(items); RefreshGraphLinks(); PaintGraphSelection();
+    }
+}

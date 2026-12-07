@@ -42,7 +42,8 @@ internal sealed partial class XylObjectPanel
         Guid[] loaded = _objects.Objects.Select(o => assets.AssetId(o.Id)).OfType<Guid>().ToArray();
         Guid[] expanded = _expanded.Select(id => assets.AssetId(id)).OfType<Guid>().Where(loaded.Contains).ToArray();
         Guid? selected = _selected is Guid id ? assets.AssetId(id) : null;
-        try { context.SetXylWorkspace(new(loaded, expanded, selected, _property, _viewMode, LeftWidth, _rightWidth)); }
+        try { context.SetXylWorkspace(new(loaded, expanded, selected, _property, _viewMode, LeftWidth, _rightWidth)
+            { MathLayouts = context.Current!.Manifest.XylWorkspace?.MathLayouts }); }
         catch (Exception error) when (!required) { _status("工作台状态保存失败：" + error.Message); }
     }
     internal void CaptureRightWidth()

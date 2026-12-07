@@ -51,7 +51,7 @@ internal sealed partial class EditorCanvas2D
         { _panPointer = null; e.Pointer.Capture(null); e.Handled = true; return; }
         if (e.Handled || e.InitialPressMouseButton != MouseButton.Right || !OnCanvasBackground(e)) return;
         int index = _links.HitTest(e.GetPosition(this));
-        if (index >= 0) { Focus(); ConnectionPressed?.Invoke(index, true); e.Handled = true; }
+        if (index >= 0 || BackgroundContextMenu) { Focus(); ConnectionPressed?.Invoke(index, true); e.Handled = true; }
     }
     protected override void OnKeyDown(KeyEventArgs e)
     {

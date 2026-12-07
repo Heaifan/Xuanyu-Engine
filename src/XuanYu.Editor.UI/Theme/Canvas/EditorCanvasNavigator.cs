@@ -44,7 +44,11 @@ internal sealed class EditorCanvasNavigator : Control
         for (int i = 0; i < _canvas.Connections.Count; i++)
         {
             var (a, b) = _canvas.Connections[i];
-            context.DrawLine(i == _canvas.SelectedConnection ? SelectedLink : Link, Project(a), Project(b));
+            var pen = i == _canvas.SelectedConnection ? SelectedLink : Link;
+            var route = _canvas.ConnectionRoute(i);
+            if (route.Count > 1)
+                for (int j = 1; j < route.Count; j++) context.DrawLine(pen, Project(route[j - 1]), Project(route[j]));
+            else context.DrawLine(pen, Project(a), Project(b));
         }
         foreach (var area in _canvas.ItemAreas) context.DrawRectangle(EditorTheme.TextSub, null, Project(area));
         context.DrawRectangle(null, Outline, Project(_canvas.VisibleArea));

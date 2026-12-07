@@ -15,6 +15,9 @@ internal sealed partial class LeftProjectPanel
     internal string? GraphicDragPath(IDataTransfer data) => _graphicsBrowserEnabled && _dragToken is not null &&
         ReferenceEquals(_dragResources, Context.Resources) && _dragNode is { Kind: ProjectResourceKind.Vector } node &&
         _dragResources!.Graphics.Contains(node.Path) && data.TryGetText() == _dragToken ? node.Path : null;
+    internal string? MathModelDragPath(IDataTransfer data) => _dragToken is not null &&
+        ReferenceEquals(_dragResources, Context.Resources) && _dragNode is { } node &&
+        ProjectResourceTypes.IsXylModel(node.Kind) && data.TryGetText() == _dragToken ? node.Path : null;
 
     private void BindResourceHeader(Control header, ProjectFileNode node)
     {
@@ -29,7 +32,8 @@ internal sealed partial class LeftProjectPanel
             _dragPress = null; _dragNode = null;
             if (!point.Properties.IsLeftButtonPressed || ReferenceEquals(node, Snapshot) ||
                 node.Kind == ProjectResourceKind.ProjectManifest) return;
-            if (!CanManageFiles && (!_graphicsBrowserEnabled || node.Kind != ProjectResourceKind.Vector)) return;
+            if (!CanManageFiles && (!_graphicsBrowserEnabled || node.Kind != ProjectResourceKind.Vector) &&
+                !ProjectResourceTypes.IsXylModel(node.Kind)) return;
             _dragPress = e; _dragNode = node; _dragOrigin = e.GetPosition(_projectTree);
         };
         if (!node.IsDirectory) return;
@@ -83,7 +87,9 @@ internal sealed partial class LeftProjectPanel
         _dragPress = null; _dragResources = Context.Resources;
         _dragToken = Guid.NewGuid().ToString("N");
         var data = new DataTransfer(); data.Add(DataTransferItem.CreateText(_dragToken));
-        var effects = _graphicsBrowserEnabled && _dragNode is { Kind: ProjectResourceKind.Vector } ? DragDropEffects.Copy | DragDropEffects.Move : DragDropEffects.Move;
+        var effects = ProjectResourceTypes.IsXylModel(_dragNode.Kind)
+            ? DragDropEffects.Copy | (CanManageFiles ? DragDropEffects.Move : DragDropEffects.None)
+            : _graphicsBrowserEnabled && _dragNode.Kind == ProjectResourceKind.Vector ? DragDropEffects.Copy | DragDropEffects.Move : DragDropEffects.Move;
         try { await DragDrop.DoDragDropAsync(press, data, effects); }
         catch (Exception error) { _wb.Log.Write($"[XYA/拖拽] {error.Message}"); }
         finally { _dragNode = null; _dragToken = null; _dragResources = null; }

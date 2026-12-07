@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using XuanYu.Editor.Xyl;
 
 namespace XuanYu.Editor.UI;
 
@@ -19,9 +18,7 @@ internal sealed partial class XylPanel
             button.Width = 28; button.Padding = new Thickness(0);
             button.Click += (_, _) => Run(action); bar.Children.Add(button);
         }
-        Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", () => NewModel(XylEditDocument.Blank()));
-        Tool("新建复合模型", "M1 2 H6 V7 H1 Z M10 9 H15 V14 H10 Z M6 4 H8 V11 H10", NewComposite);
-        Tool("衰减示例", "M2 2 V14 H14 M3 4 L6 8 L10 11 L14 12", () => NewModel(XylEditDocument.Decay()));
+        Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", NewUnifiedModel);
         Tool("保存模型 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => SaveModel());
         Tool("另存为 Ctrl+Shift+S", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveModel(true));
         Tool("放弃草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
@@ -40,7 +37,7 @@ internal sealed partial class XylPanel
         _workspaceColumns.ColumnDefinitions[2].MinWidth = 300;
         _workspace.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _workspace.VerticalContentAlignment = VerticalAlignment.Stretch;
-        _modelPanel = BuildModelPanel();
+        _modelPanel = BuildModelPanel(); _mathPanel = new(Status, NewUnifiedModel, ShowModelEditor);
         _experimentPanel = EditorContainerLayout.Section("实验", new TextBlock
         { Text = "实验配置与分析将在 XYL-02-D 接入。", Margin = new Thickness(12), Foreground = EditorTheme.TextSub });
         Place(_workspaceColumns, EditorContainerLayout.Frame(_resourceDock), 0, 0);
@@ -65,12 +62,13 @@ internal sealed partial class XylPanel
     {
         CaptureWorkspaceWidths();
         _mode = mode;
-        _workspace.Content = mode switch { 0 => _objectPanel, 1 => _compositeActive ? _compositePanel : _modelPanel, _ => _experimentPanel };
-        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => null };
+        _workspace.Content = mode switch { 0 => _objectPanel, 1 => _mathActive ? _mathPanel : _compositeActive ? _compositePanel : _modelPanel, _ => _experimentPanel };
+        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _mathActive ? _mathPanel.Toolbar : _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => null };
         for (int i = 0; i < _tabs.Length; i++) TopToolRow.Paint(_tabs[i], i == mode);
         UpdateWorkspaceColumns();
-        Status(mode switch { 0 => "对象工作区", 1 when _compositeActive => "复合模型工作区", 1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。",
-            1 when _formDraft => "表格草稿无效，请修复或放弃。", 1 => "模型工作区", _ => "实验工作区 · 待 D 阶段接入" });
+        Status(mode switch { 0 => "对象工作区", 1 when _mathActive => "数学模型工作区", 1 when _compositeActive => "旧版复合模型工作区",
+            1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。", 1 when _formDraft => "表格草稿无效，请修复或放弃。",
+            1 => "旧版模型工作区", _ => "实验工作区 · 待 D 阶段接入" });
     }
     private Button Command(string text, Action action)
     {

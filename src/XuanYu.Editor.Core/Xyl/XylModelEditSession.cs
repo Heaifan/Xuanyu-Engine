@@ -22,10 +22,13 @@ public sealed class XylModelEditSession
     public void Open(ProjectResources resources, string path)
     {
         var (id, model) = resources.OpenXylModel(path);
-        if (model is XylCompiledMathModel)
-            throw new InvalidOperationException("统一数学模型的编辑界面尚未接入，当前仅支持资产加载和计算。");
         if (model is not XylCompiledModel basic)
-            throw new InvalidOperationException("请选择基础模型资产。");
+            throw new InvalidOperationException("请选择旧版基础模型资产。");
+        Open(id, basic);
+    }
+
+    public void Open(Guid id, XylCompiledModel basic)
+    {
         var next = new XylEditDocument();
         next.Reset(basic.Definition);
         Document = next;

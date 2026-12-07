@@ -15,8 +15,9 @@ internal sealed partial class EditorFormulaEditor
         while (start > 0 && (char.IsLetterOrDigit(source[start - 1]) || source[start - 1] == '_')) start--;
         string prefix = source[start..end];
         if (prefix.Length == 0 || (!char.IsLetter(prefix[0]) && prefix[0] != '_')) return;
-        var choices = _variables.Keys.Select(n => (Name: n, Function: false))
+        var choices = _variableNames.Select(n => (Name: n, Function: false))
             .Concat(XylFormulaCatalog.Functions.Select(f => (Name: f.Name, Function: true)))
+            .Concat((_modelNames ?? new HashSet<string>()).Select(n => (Name: n, Function: true)))
             .Where(c => c.Name != prefix && c.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(8);
         foreach (var choice in choices)
         {

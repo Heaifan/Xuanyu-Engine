@@ -62,7 +62,8 @@ internal sealed partial class EditorCanvas2D : Grid
         _camera.Resize(Bounds.Width, Bounds.Height);
         if (_fitPending)
         {
-            _camera.Fit(_extent.X, _extent.Y, _extent.Width, _extent.Height);
+            var extent = ContentExtent;
+            _camera.Fit(extent.X, extent.Y, extent.Width, extent.Height);
             if (_camera.Scale > 1) _camera.ResetScale();
             _fitPending = false;
         }

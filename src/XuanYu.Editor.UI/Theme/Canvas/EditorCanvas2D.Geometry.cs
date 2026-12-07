@@ -5,11 +5,14 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorCanvas2D
 {
-    internal Rect ContentExtent => _extent;
+    internal Rect ContentExtent => _links.ExpandExtent(_extent);
     internal Rect VisibleArea => new(ToDocument(new Point(0, 0)), ToDocument(new Point(Bounds.Width, Bounds.Height)));
     internal IEnumerable<Rect> ItemAreas => _layer.Children.Select(AreaOf);
     internal IReadOnlyList<(Point From, Point To)> Connections { get; private set; } = [];
     internal int SelectedConnection { get; private set; } = -1;
+    internal bool SpreadConnections { get; init; }
+    internal bool BackgroundContextMenu { get; init; }
+    internal IReadOnlyList<Point> ConnectionRoute(int index) => _links.Route(index);
     internal bool GridVisible => _grid.IsVisible;
     internal event Action<int, bool>? ConnectionPressed;
     internal event Action? ConnectionDeleteRequested;
@@ -31,9 +34,10 @@ internal sealed partial class EditorCanvas2D
     }
     internal void ZoomBy(double factor)
     { _camera.ZoomAt(new(Bounds.Width / 2, Bounds.Height / 2), factor); Publish(); }
-    internal void SetConnections(IEnumerable<(Point From, Point To)> links)
+    internal void SetConnections(IEnumerable<(Point From, Point To)> links, bool preview = false)
     {
         Connections = links.ToArray(); SelectedConnection = -1;
+        _links.UpdateRoutes(preview);
         _links.InvalidateVisual(); ViewChanged?.Invoke();
     }
     internal static Rect AreaOf(Control item) => new(Canvas.GetLeft(item), Canvas.GetTop(item), item.Width, item.Height);
