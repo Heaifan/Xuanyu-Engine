@@ -15,7 +15,7 @@ internal sealed partial class XylCompositePanel
     {
         foreach (var p in Definition.Parameters) yield return (new(null, p.Name), p.DefaultValue.IsBoolean);
         foreach (var step in Definition.Steps)
-            foreach (var port in _models[step.ModelId].OutputPorts) yield return (new(step.Id, port.Name), port.IsBoolean);
+            foreach (var port in _models[step.Id].OutputPorts) yield return (new(step.Id, port.Name), port.IsBoolean);
     }
     private void PickSource(string title, bool? boolean, Guid? exclude, Action<XylCompositeSource> accept)
     {

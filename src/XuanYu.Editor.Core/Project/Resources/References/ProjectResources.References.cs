@@ -56,7 +56,7 @@ public sealed partial class ProjectResources
             return Issue(path is not null && !Inside(Project.RootPath, path) ? ProjectReferenceIssueKind.External :
                 ProjectReferenceIssueKind.Missing, $"项目内无法解析 SVG 路径：{path}");
         link = link with { TargetPath = target.Path };
-        bool model = nodes[link.SourcePath].Kind == ProjectResourceKind.XylCompositeModel;
+        bool model = ProjectResourceTypes.IsXylModel(nodes[link.SourcePath].Kind);
         bool valid = model ? ProjectResourceTypes.IsXylModel(target.Kind) : target.Kind == ProjectResourceKind.Vector;
         return valid ? link : Issue(ProjectReferenceIssueKind.WrongType,
             $"引用目标不是 {(model ? "XYL 模型" : "SVG")}：{target.Path}");

@@ -4,9 +4,9 @@ public sealed class XylExpression
 {
     private static readonly IReadOnlyDictionary<string, XylValue> EmptyVariables =
         new Dictionary<string, XylValue>(StringComparer.Ordinal);
-    private readonly XylNode _root;
+    internal XylNode Root { get; }
 
-    private XylExpression(XylNode root) => _root = root;
+    private XylExpression(XylNode root) => Root = root;
 
     public static XylExpression Parse(string source)
     {
@@ -15,15 +15,23 @@ public sealed class XylExpression
     }
 
     public XylValue Evaluate(IReadOnlyDictionary<string, XylValue>? variables = null) =>
-        new XylEvaluator(variables ?? EmptyVariables).Evaluate(_root);
+        Evaluate(variables ?? EmptyVariables, null);
 
-    public XylTraceResult EvaluateTraced(IReadOnlyDictionary<string, XylValue>? variables = null)
+    internal XylValue Evaluate(IReadOnlyDictionary<string, XylValue> variables,
+        IReadOnlyDictionary<string, IXylExecutableModel>? models) =>
+        new XylEvaluator(variables, models: models).Evaluate(Root);
+
+    public XylTraceResult EvaluateTraced(IReadOnlyDictionary<string, XylValue>? variables = null) =>
+        EvaluateTraced(variables ?? EmptyVariables, null);
+
+    internal XylTraceResult EvaluateTraced(IReadOnlyDictionary<string, XylValue> variables,
+        IReadOnlyDictionary<string, IXylExecutableModel>? models)
     {
         var entries = new List<XylTraceEntry>();
-        var evaluator = new XylEvaluator(variables ?? EmptyVariables, entries);
+        var evaluator = new XylEvaluator(variables, entries, models);
         try
         {
-            return new XylTraceResult(evaluator.Evaluate(_root), null, entries);
+            return new XylTraceResult(evaluator.Evaluate(Root), null, entries);
         }
         catch (XylException error)
         {

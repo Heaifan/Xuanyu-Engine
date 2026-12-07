@@ -15,7 +15,9 @@ internal sealed partial class XylCompositePanel
     private void RebuildRows()
     {
         _rows.Children.Clear(); _selectionRows.Clear();
-        _models = Definition.Steps.Select(s => s.ModelId).Distinct().ToDictionary(id => id, id => ResourcesOfModel.LoadXylModel(id));
+        var assets = Definition.Steps.Where(s => s.InlineFormula is null).Select(s => s.ModelId).Distinct()
+            .ToDictionary(id => id, id => ResourcesOfModel.LoadXylModel(id));
+        _models = Definition.Steps.ToDictionary(s => s.Id, s => s.ResolveModel(id => assets[id]));
         var info = new StackPanel { Spacing = 4, Margin = new Thickness(8) };
         info.Children.Add(Selectable(["name"], new TextBlock { Text = Definition.Name, FontWeight = FontWeight.SemiBold }));
         info.Children.Add(Selectable(["description"], new TextBlock { Text = Definition.Description, TextWrapping = TextWrapping.Wrap }));

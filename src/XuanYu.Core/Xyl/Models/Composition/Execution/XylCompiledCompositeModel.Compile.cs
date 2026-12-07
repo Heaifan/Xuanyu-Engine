@@ -41,14 +41,17 @@ public sealed partial class XylCompiledCompositeModel
         var steps = new Dictionary<Guid, CompiledStep>(definitions.Count);
         foreach (var step in definitions)
         {
-            if (step is null || step.Id == Guid.Empty || step.ModelId == Guid.Empty ||
+            if (step is null || step.Id == Guid.Empty ||
                 string.IsNullOrWhiteSpace(step.Name) || step.Bindings is null)
-                throw new XylModelException("子模型必须包含实例 GUID、模型 GUID、名称及连接列表。");
+                throw new XylModelException("子模型必须包含实例 GUID、名称及连接列表。");
             if (steps.ContainsKey(step.Id))
                 throw new XylModelException($"重复的子模型实例 GUID：{step.Id}");
-            var model = resolveModel(step.ModelId) ??
-                throw new XylModelException($"子模型 {step.Name} 引用的模型不存在：{step.ModelId}");
-            var snapshot = step with { Bindings = Array.AsReadOnly(step.Bindings.ToArray()) };
+            var model = step.ResolveModel(resolveModel);
+            var snapshot = step with
+            {
+                Bindings = Array.AsReadOnly(step.Bindings.ToArray()),
+                InlineFormula = step.InlineFormula is null ? null : ((XylCompiledModel)model).Definition
+            };
             steps.Add(step.Id, new CompiledStep(snapshot, model));
         }
         return steps;

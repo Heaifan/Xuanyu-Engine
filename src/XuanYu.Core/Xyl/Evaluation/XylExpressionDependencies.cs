@@ -2,25 +2,29 @@ namespace XuanYu.Core.Xyl;
 
 public static class XylExpressionDependencies
 {
-    public static IReadOnlyList<string> Read(string expression)
+    public static IReadOnlyList<string> Read(string expression) => Read(XylExpression.Parse(expression).Root);
+
+    internal static IReadOnlyList<string> Read(XylNode root)
     {
         var names = new List<string>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        Visit(new XylParser(expression).Parse(), names, seen);
+        Walk(root, node =>
+        {
+            if (node is XylVariable variable && seen.Add(variable.Name)) names.Add(variable.Name);
+        });
         return names.AsReadOnly();
     }
-    private static void Visit(XylNode node, List<string> names, HashSet<string> seen)
+
+    internal static void Walk(XylNode node, Action<XylNode> visit)
     {
+        visit(node);
         switch (node)
         {
-            case XylVariable variable:
-                if (seen.Add(variable.Name)) names.Add(variable.Name);
-                break;
-            case XylUnary unary: Visit(unary.Operand, names, seen); break;
+            case XylUnary unary: Walk(unary.Operand, visit); break;
             case XylBinary binary:
-                Visit(binary.Left, names, seen); Visit(binary.Right, names, seen); break;
+                Walk(binary.Left, visit); Walk(binary.Right, visit); break;
             case XylCall call:
-                foreach (var arg in call.Arguments) Visit(arg, names, seen);
+                foreach (var arg in call.Arguments) Walk(arg, visit);
                 break;
         }
     }

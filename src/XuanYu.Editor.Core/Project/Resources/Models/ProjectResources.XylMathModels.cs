@@ -1,0 +1,24 @@
+using XuanYu.Core.Xyl;
+
+namespace XuanYu.Editor.Xya;
+
+public sealed partial class ProjectResources
+{
+    public XylCompiledMathModel CompileXylMathModel(XylMathModelDefinition definition, Guid? id = null) =>
+        new XylAssetLoader(this).CompileMath(definition, id);
+
+    public string CreateXylMathModel(string name, XylMathModelDefinition definition)
+    {
+        var model = CompileXylMathModel(definition);
+        return CreateModelFile(name, XylModelExtension, XylMathModelJson.Serialize(model.Definition));
+    }
+
+    public string UpdateXylMathModel(Guid id, XylMathModelDefinition definition)
+    {
+        var loader = new XylAssetLoader(this);
+        string path = RequireModelPath(loader.Report, id, ProjectResourceKind.XylModel);
+        var model = loader.CompileMath(definition, id);
+        WriteXylSource(path, XylMathModelJson.Serialize(model.Definition));
+        return path;
+    }
+}

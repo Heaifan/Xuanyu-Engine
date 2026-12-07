@@ -13,10 +13,17 @@ internal static class ProjectReferenceReader
             .Select(id => ById(node.Path, id)).ToArray(),
         ProjectResourceKind.Json => ReadXys(node.Path),
         ProjectResourceKind.Scene => ReadScene(node.Path),
+        ProjectResourceKind.XylModel => ReadMath(node.Path),
         ProjectResourceKind.XylCompositeModel => XylCompositeJson.DeserializeDefinition(File.ReadAllText(node.Path))
-            .Steps.Select(step => ById(node.Path, step.ModelId)).Distinct().ToArray(),
+            .Steps.Where(step => step.InlineFormula is null).Select(step => ById(node.Path, step.ModelId)).Distinct().ToArray(),
         _ => []
     };
+
+    private static ProjectReference[] ReadMath(string path)
+    {
+        var definition = XylMathModelJson.ReadIfUnified(File.ReadAllText(path));
+        return definition is null ? [] : definition.References.Values.Distinct().Select(id => ById(path, id)).ToArray();
+    }
 
     private static ProjectReference ById(string path, Guid id) => id != Guid.Empty
         ? new(path, id, null, false) : throw new InvalidDataException("引用 GUID 为空。");

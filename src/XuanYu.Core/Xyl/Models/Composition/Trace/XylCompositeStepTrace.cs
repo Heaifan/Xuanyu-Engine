@@ -5,4 +5,5 @@ public sealed record XylCompositeStepTrace(Guid StepId, Guid ModelId, string Nam
     XylModelTraceResult? FormulaTrace, XylCompositeTraceResult? CompositeTrace, XylModelException? Error)
 {
     public bool Succeeded => Error is null;
+    public bool IsInlineFormula => ModelId == Guid.Empty;
 }

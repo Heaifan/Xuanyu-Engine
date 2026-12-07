@@ -1,7 +1,7 @@
 namespace XuanYu.Core.Xyl;
 
 internal sealed class XylEvaluator(IReadOnlyDictionary<string, XylValue> variables,
-    List<XylTraceEntry>? trace = null)
+    List<XylTraceEntry>? trace = null, IReadOnlyDictionary<string, IXylExecutableModel>? models = null)
 {
     public XylValue Evaluate(XylNode node)
     {
@@ -62,26 +62,25 @@ internal sealed class XylEvaluator(IReadOnlyDictionary<string, XylValue> variabl
         return EvaluateNumbers(node.Operator, a, b, position);
     }
 
-    private static XylValue EvaluateNumbers(XylTokenKind op, double a, double b, int position)
+    private static XylValue EvaluateNumbers(XylTokenKind op, double a, double b, int position) => op switch
     {
-        return op switch
-        {
-            XylTokenKind.Greater => XylValue.FromBoolean(a > b),
-            XylTokenKind.GreaterEqual => XylValue.FromBoolean(a >= b),
-            XylTokenKind.Less => XylValue.FromBoolean(a < b),
-            XylTokenKind.LessEqual => XylValue.FromBoolean(a <= b),
-            XylTokenKind.Plus => XylValue.NumberAt(a + b, position),
-            XylTokenKind.Minus => XylValue.NumberAt(a - b, position),
-            XylTokenKind.Multiply => XylValue.NumberAt(a * b, position),
-            XylTokenKind.Divide => XylValue.NumberAt(a / NonZero(b, position), position),
-            XylTokenKind.Remainder => XylValue.NumberAt(a % NonZero(b, position), position),
-            XylTokenKind.Power => XylValue.NumberAt(Math.Pow(a, b), position),
-            _ => throw new InvalidOperationException("未知 XYL 二元运算符。")
-        };
-    }
+        XylTokenKind.Greater => XylValue.FromBoolean(a > b),
+        XylTokenKind.GreaterEqual => XylValue.FromBoolean(a >= b),
+        XylTokenKind.Less => XylValue.FromBoolean(a < b),
+        XylTokenKind.LessEqual => XylValue.FromBoolean(a <= b),
+        XylTokenKind.Plus => XylValue.NumberAt(a + b, position),
+        XylTokenKind.Minus => XylValue.NumberAt(a - b, position),
+        XylTokenKind.Multiply => XylValue.NumberAt(a * b, position),
+        XylTokenKind.Divide => XylValue.NumberAt(a / NonZero(b, position), position),
+        XylTokenKind.Remainder => XylValue.NumberAt(a % NonZero(b, position), position),
+        XylTokenKind.Power => XylValue.NumberAt(Math.Pow(a, b), position),
+        _ => throw new InvalidOperationException("未知 XYL 二元运算符。")
+    };
 
     private XylValue EvaluateCall(XylCall call)
     {
+        if (models is not null && models.TryGetValue(call.Name, out var model))
+            return XylModelFunction.Invoke(call, model, this);
         if (call.Name != "if") return XylFunctions.Evaluate(call, this);
         XylFunctions.RequireArity(call, 3);
         bool condition = Evaluate(call.Arguments[0]).RequireBoolean(call.Position);
@@ -89,6 +88,5 @@ internal sealed class XylEvaluator(IReadOnlyDictionary<string, XylValue> variabl
     }
 
     private static double NonZero(double value, int position) => value == 0
-        ? throw new XylException("除数不能为零。", position)
-        : value;
+        ? throw new XylException("除数不能为零。", position) : value;
 }

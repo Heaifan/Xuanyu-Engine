@@ -34,6 +34,14 @@ public sealed partial class ProjectResources
             finally { _active.Remove(root); }
         }
 
+        public XylCompiledMathModel CompileMath(XylMathModelDefinition definition, Guid? id = null)
+        {
+            if (id is not Guid root) return XylCompiledMathModel.Compile(definition, Load);
+            Enter(root);
+            try { return XylCompiledMathModel.Compile(definition, Load); }
+            finally { _active.Remove(root); }
+        }
+
         public void ValidateDraft(XylCompositeDefinition definition, Guid? id)
         {
             if (id is not Guid root) { XylCompiledCompositeModel.ValidateDraft(definition, Load); return; }
@@ -47,10 +55,16 @@ public sealed partial class ProjectResources
             var kind = ProjectResourceTypes.Classify(Path.GetFileName(path), false);
             return kind switch
             {
-                ProjectResourceKind.XylModel => XylModelJson.Deserialize(File.ReadAllText(path)),
+                ProjectResourceKind.XylModel => ReadMathOrLegacy(File.ReadAllText(path)),
                 ProjectResourceKind.XylCompositeModel => XylCompositeJson.Deserialize(File.ReadAllText(path), Load),
                 _ => throw new XylModelException($"引用目标不是 XYL 模型：{path}")
             };
+        }
+
+        private IXylExecutableModel ReadMathOrLegacy(string source)
+        {
+            var definition = XylMathModelJson.ReadIfUnified(source);
+            return definition is null ? XylModelJson.Deserialize(source) : XylCompiledMathModel.Compile(definition, Load);
         }
 
         private void Enter(Guid id)

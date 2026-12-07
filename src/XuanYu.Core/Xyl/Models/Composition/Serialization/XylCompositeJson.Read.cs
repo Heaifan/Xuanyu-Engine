@@ -5,11 +5,19 @@ namespace XuanYu.Core.Xyl;
 
 public static partial class XylCompositeJson
 {
-    private static XylCompositeStep ReadStep(JsonElement item, string path)
+    private static XylCompositeStep ReadStep(JsonElement item, string path, bool allowInline)
     {
-        CheckObject(item, path, "id", "modelId", "name", "bindings");
-        return new XylCompositeStep(ReadId(item, "id", path), ReadId(item, "modelId", path),
-            ReadString(item, "name", path), ReadArray(item, "bindings", ReadBinding, path));
+        CheckObject(item, path, "id", "modelId", "inlineFormula", "name", "bindings");
+        bool hasInline = item.TryGetProperty("inlineFormula", out var inline);
+        bool hasModel = item.TryGetProperty("modelId", out _);
+        if (hasInline && !allowInline)
+            throw Invalid(path + ".inlineFormula", "自由公式需要 0.2.0 复合模型协议。");
+        if (hasInline == hasModel)
+            throw Invalid(path, "步骤必须且只能包含 modelId 或 inlineFormula。");
+        return new XylCompositeStep(ReadId(item, "id", path),
+            hasModel ? ReadId(item, "modelId", path) : Guid.Empty,
+            ReadString(item, "name", path), ReadArray(item, "bindings", ReadBinding, path))
+        { InlineFormula = hasInline ? ReadDefinition(inline, path + ".inlineFormula") : null };
     }
 
     private static XylCompositeBinding ReadBinding(JsonElement item, string path)

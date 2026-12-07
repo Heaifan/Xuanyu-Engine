@@ -17,36 +17,39 @@ public static partial class XylModelJson
     {
         ArgumentNullException.ThrowIfNull(json);
         using var document = JsonDocument.Parse(json);
-        var root = document.RootElement;
-        CheckObject(root, "$", "version", "name", "description", "parameters", "outputs");
-        string version = ReadString(root, "version", "$");
+        return XylCompiledModel.Compile(ReadDefinition(document.RootElement, "$"));
+    }
+
+    internal static XylModelDefinition ReadDefinition(JsonElement root, string path)
+    {
+        CheckObject(root, path, "version", "name", "description", "parameters", "outputs");
+        string version = ReadString(root, "version", path);
         if (version != Version)
-            throw Invalid("$.version", $"不支持的 XYL 模型版本：{version}");
-        var definition = new XylModelDefinition(ReadString(root, "name", "$"),
-            ReadArray(root, "parameters", ReadParameter), ReadArray(root, "outputs", ReadOutput),
-            ReadString(root, "description", "$", optional: true));
-        return XylCompiledModel.Compile(definition);
+            throw Invalid(path + ".version", $"不支持的 XYL 模型版本：{version}");
+        return new XylModelDefinition(ReadString(root, "name", path),
+            ReadArray(root, "parameters", ReadParameter, path), ReadArray(root, "outputs", ReadOutput, path),
+            ReadString(root, "description", path, optional: true));
     }
 
     public static string Serialize(XylCompiledModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
-        var definition = model.Definition;
-        var document = new
-        {
-            version = Version,
-            name = definition.Name,
-            description = definition.Description,
-            parameters = definition.Parameters.Select(WriteParameter),
-            outputs = definition.Outputs.Select(o => new
-            {
-                name = o.Name,
-                type = o.IsBoolean ? "boolean" : "float64",
-                expression = o.Expression,
-                unit = o.Unit,
-                description = o.Description
-            })
-        };
-        return JsonSerializer.Serialize(document, WriteOptions);
+        return JsonSerializer.Serialize(WriteDefinition(model.Definition), WriteOptions);
     }
+
+    internal static object WriteDefinition(XylModelDefinition definition) => new
+    {
+        version = Version,
+        name = definition.Name,
+        description = definition.Description,
+        parameters = definition.Parameters.Select(WriteParameter),
+        outputs = definition.Outputs.Select(o => new
+        {
+            name = o.Name,
+            type = o.IsBoolean ? "boolean" : "float64",
+            expression = o.Expression,
+            unit = o.Unit,
+            description = o.Description
+        })
+    };
 }

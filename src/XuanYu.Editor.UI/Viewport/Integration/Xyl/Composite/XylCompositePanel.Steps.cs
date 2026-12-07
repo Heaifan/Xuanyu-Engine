@@ -10,11 +10,15 @@ internal sealed partial class XylCompositePanel
         var body = new StackPanel();
         for (int i = 0; i < Definition.Steps.Count; i++)
         {
-            var step = Definition.Steps[i]; var model = _models[step.ModelId];
+            var step = Definition.Steps[i]; var model = _models[step.Id];
             var card = new StackPanel { Spacing = 3, Margin = new Avalonia.Thickness(4) };
             string[] path = ["steps", i.ToString()];
             card.Children.Add(Selectable([..path, "name"], Row(step.Name, Button("移除", () => RemoveStep(step.Id)))));
-            card.Children.Add(Selectable([..path, "modelId"], new TextBlock { Text = step.ModelId.ToString(), FontSize = 11 }));
+            if (step.InlineFormula is { } formula)
+                card.Children.Add(Selectable([..path, "inlineFormula", "outputs", "0", "expression"],
+                    new TextBlock { Text = "fx  " + formula.Outputs[0].Expression, FontSize = 11, TextWrapping = Avalonia.Media.TextWrapping.Wrap }));
+            else
+                card.Children.Add(Selectable([..path, "modelId"], new TextBlock { Text = step.ModelId.ToString(), FontSize = 11 }));
             foreach (var parameter in model.Parameters)
             {
                 var binding = step.Bindings.FirstOrDefault(b => b.ParameterName == parameter.Name);
@@ -26,7 +30,8 @@ internal sealed partial class XylCompositePanel
             }
             foreach (var output in model.OutputPorts)
                 card.Children.Add(new TextBlock { Text = $"输出 · {output.Name}  ({(output.IsBoolean ? "boolean" : "float64")})", Margin = new Avalonia.Thickness(8, 0) });
-            body.Children.Add(Section("子模型实例 " + (i + 1), null, card));
+            string kind = step.InlineFormula is null ? "子模型实例 " : "自由公式 ";
+            body.Children.Add(Section(kind + (i + 1), null, card));
         }
         _rows.Children.Add(Section("子模型装配", Button("引用模型…", AddStep), body));
     }
