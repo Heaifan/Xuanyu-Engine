@@ -21,7 +21,8 @@ internal sealed partial class ProjectWorkspaceCenter
         Control body;
         try
         {
-            body = kind switch
+            body = node.Kind == ProjectResourceKind.XylCompositeModel ? XylCompositePreview(node) :
+                node.Kind == ProjectResourceKind.XylModel ? XylModelPreview(node) : kind switch
             {
                 ProjectPreviewKind.Object => XylObjectPreview(node),
                 ProjectPreviewKind.Json or ProjectPreviewKind.Scene or ProjectPreviewKind.Manifest => StructuredPreview(node, kind, ref type),

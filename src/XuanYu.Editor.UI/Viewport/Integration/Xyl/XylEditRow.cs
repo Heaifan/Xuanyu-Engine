@@ -1,56 +1,83 @@
-using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using XuanYu.Core.Xyl;
+using XuanYu.Editor.Xyl;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed class XylEditRow : Border
+internal sealed partial class XylEditRow : Border
 {
+    private const string Columns = "96,112,2*,108,*,32";
     private readonly TextBox _name, _value, _unit, _description;
-    private readonly ComboBox? _type;
-    private readonly Action _changed;
+    private readonly ComboBox _type, _booleanValue;
+    private readonly Button _unitButton, _formulaButton;
+    private readonly bool _output;
+    private bool _changingType;
+    public string Identifier => _name.Text ?? "";
+    public string Expression => _value.Text ?? "";
+    public string Unit => _unit.Text ?? "";
+    public bool IsBoolean => _type.SelectedIndex == 1;
+
     public XylEditRow(string name, string value, string unit, string description,
         bool? booleanOutput, Action changed, Action<XylEditRow> remove)
     {
-        _changed = changed;
-        var body = new StackPanel { Spacing = 4, Margin = new Thickness(6) };
-        _name = Field(body, "标识符", name);
-        if (booleanOutput is { } boolean)
-        {
-            _type = new ComboBox { ItemsSource = new[] { "float64", "boolean" }, SelectedIndex = boolean ? 1 : 0 };
-            _type.SelectionChanged += (_, _) => { if (_type.SelectedIndex != (boolean ? 1 : 0)) _changed(); };
-            body.Children.Add(_type);
-        }
-        _value = Field(body, booleanOutput.HasValue ? "表达式" : "默认值", value);
-        _unit = Field(body, "单位", unit); _description = Field(body, "描述", description);
-        var button = new Button { Content = "删除" }; TopToolRow.StyleButton(button);
-        button.Click += (_, _) => remove(this); body.Children.Add(button);
-        Child = body; BorderBrush = EditorTheme.Border; BorderThickness = new Thickness(1);
+        _output = booleanOutput.HasValue;
+        var row = new Grid { ColumnDefinitions = new(Columns), ColumnSpacing = 4 };
+        _name = Field(name, changed); Add(row, _name, 0);
+        _type = EditorPropertyChoices.Choice(["float64", "boolean"], (booleanOutput ?? bool.TryParse(value, out _)) ? 1 : 0, 106);
+        Add(row, _type, 1); _value = Field(value, changed);
+        _booleanValue = EditorPropertyChoices.Choice(["false", "true"], bool.TryParse(value, out bool truth) && truth ? 1 : 0);
+        _formulaButton = EditorPropertyChoices.Button("ƒx", "打开公式编辑器", () => EditFormulaRequested?.Invoke(this));
+        Add(row, BuildValueCell(), 2);
+        _unit = Field(unit, changed);
+        _unitButton = EditorPropertyChoices.DropDownButton("选择单位", () => EditUnitRequested?.Invoke(this));
+        Add(row, WithButton(_unit, _unitButton, false), 3);
+        _description = Field(description, changed); Add(row, _description, 4);
+        var button = new Button(); TopToolRow.ConfigureCompactTool(button, "删除行", "M3 4 H13 M5 4 V14 H11 V4 M6 2 H10");
+        ((StackPanel)button.Content!).Children[1].IsVisible = false;
+        button.Width = 28; button.Height = 28; button.MinHeight = 0; button.MinWidth = 0;
+        button.Padding = new Thickness(0); button.Click += (_, _) => remove(this); Add(row, button, 5);
+        Child = row; Padding = new Thickness(6, 2); BorderBrush = EditorTheme.Border;
+        BorderThickness = new Thickness(0, 0, 0, 1); WireType(changed);
     }
-    public XylModelParameter Parameter() => new(_name.Text ?? "", ParseValue(_value.Text ?? ""),
-        _unit.Text ?? "", _description.Text ?? "");
-    public XylModelOutput Output() => new(_name.Text ?? "", _value.Text ?? "", _type!.SelectedIndex == 1,
-        _unit.Text ?? "", _description.Text ?? "");
+    public event Action<XylEditRow>? EditFormulaRequested, EditUnitRequested;
+    public void SetExpression(string value) => _value.Text = value;
+    public void SetUnit(string value) => _unit.Text = value;
+    public XylModelTableRow Snapshot()
+    {
+        if (!_output && !IsBoolean && bool.TryParse(Expression, out _))
+            throw new FormatException("请使用类型下拉框切换为 boolean。");
+        return new(Identifier, Expression, Unit, _description.Text ?? "", _output && IsBoolean);
+    }
     public void SetReadOnly(bool value)
     {
         _name.IsReadOnly = _value.IsReadOnly = _unit.IsReadOnly = _description.IsReadOnly = value;
-        if (_type is not null) _type.IsEnabled = !value;
+        _type.IsEnabled = _booleanValue.IsEnabled = _unitButton.IsEnabled = _formulaButton.IsEnabled = !value;
     }
-    private TextBox Field(StackPanel body, string label, string value)
+    public static Control Header(bool output)
     {
-        body.Children.Add(new TextBlock { Text = label, FontSize = 11, Foreground = EditorTheme.TextSub });
-        var box = new TextBox { Text = value };
-        box.TextChanged += (_, _) => { if (box.Text != value) _changed(); };
-        body.Children.Add(box); return box;
+        var row = new Grid { ColumnDefinitions = new(Columns), ColumnSpacing = 4 };
+        string[] names = ["标识符", "类型", output ? "表达式" : "默认值", "单位", "描述", ""];
+        for (int i = 0; i < names.Length; i++)
+        {
+            var caption = Caption(names[i]);
+            if (output && i == 2) caption.Margin = new Thickness(34, 0, 0, 0);
+            Add(row, caption, i);
+        }
+        return new Border { Child = row, Padding = new Thickness(6, 4), Background = EditorTheme.PanelHeaderBg,
+            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1) };
     }
-    private static XylValue ParseValue(string text)
+    private static TextBlock Caption(string text) => new() { Text = text, FontSize = 11,
+        Foreground = EditorTheme.TextSub, Margin = new Thickness(4, 0), VerticalAlignment = VerticalAlignment.Center };
+    private TextBox Field(string value, Action changed)
     {
-        if (bool.TryParse(text, out bool boolean)) return XylValue.FromBoolean(boolean);
-        if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double number))
-            return XylValue.FromNumber(number);
-        throw new FormatException("默认值必须为有限数值或 true / false。");
+        var box = new TextBox { Text = value, Height = 28, MinHeight = 0, MinWidth = 0,
+            Padding = new Thickness(5, 2), VerticalContentAlignment = VerticalAlignment.Center };
+        ToolTip.SetTip(box, value);
+        box.TextChanged += (_, _) => { ToolTip.SetTip(box, box.Text); if (!_changingType) changed(); }; return box;
     }
-    public static string FormatValue(XylValue value) => value.IsBoolean
-        ? (value.AsBoolean() ? "true" : "false") : value.AsNumber().ToString("R", CultureInfo.InvariantCulture);
+    private static void Add(Grid row, Control item, int column) => EditorPropertyChoices.Place(row, item, column);
+    public static string FormatValue(XylValue value) => value.IsBoolean ? (value.AsBoolean() ? "true" : "false") :
+        value.AsNumber().ToString("R", System.Globalization.CultureInfo.InvariantCulture);
 }

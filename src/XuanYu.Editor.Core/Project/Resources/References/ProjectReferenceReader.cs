@@ -1,4 +1,5 @@
 using System.Text.Json;
+using XuanYu.Core.Xyl;
 using XuanYu.Editor.Xyv;
 using XuanYu.World.Xys;
 
@@ -12,6 +13,8 @@ internal static class ProjectReferenceReader
             .Select(id => ById(node.Path, id)).ToArray(),
         ProjectResourceKind.Json => ReadXys(node.Path),
         ProjectResourceKind.Scene => ReadScene(node.Path),
+        ProjectResourceKind.XylCompositeModel => XylCompositeJson.DeserializeDefinition(File.ReadAllText(node.Path))
+            .Steps.Select(step => ById(node.Path, step.ModelId)).Distinct().ToArray(),
         _ => []
     };
 

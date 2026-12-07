@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using XuanYu.Editor.Camera;
 using XuanYu.Editor.Pages;
+using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI;
 
@@ -44,10 +45,14 @@ public sealed partial class EditorWindow
 
     private bool TryOpenXylObject(string path)
     {
-        if (!Path.GetExtension(path).Equals(XuanYu.Editor.Xya.ProjectResources.XylObjectExtension,
-            StringComparison.OrdinalIgnoreCase)) return false;
+        var kind = ProjectResourceTypes.Classify(Path.GetFileName(path), false);
+        if (kind is not (ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel)) return false;
         OpenSimulationLabView();
-        if (_simulationLabHost.Content is XylPanel panel) panel.OpenObjectAsset(path);
+        if (_simulationLabHost.Content is XylPanel panel)
+        {
+            if (kind == ProjectResourceKind.XylObject) panel.OpenObjectAsset(path);
+            else panel.OpenModelAsset(path);
+        }
         return true;
     }
 

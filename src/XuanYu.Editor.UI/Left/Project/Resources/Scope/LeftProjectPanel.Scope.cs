@@ -24,7 +24,7 @@ internal sealed partial class LeftProjectPanel
     }
 
     private bool CanOpenToolResource(ProjectFileNode node) => !node.IsDirectory && !_wb.IsSimulating &&
-        Context.Resources is { } resources && (node.Kind == ProjectResourceKind.XylObject ||
+        Context.Resources is { } resources && (node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel ||
         resources.Graphics.Contains(node.Path) && node.Kind == ProjectResourceKind.Vector || node.Kind == ProjectResourceKind.Json && resources.IsEntityPackageFile(node.Path));
 
     internal void RefreshToolTree(string? target)

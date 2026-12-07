@@ -49,7 +49,7 @@ public static class ProjectWorkspaceScope
                 ProjectResourceScope.World => node.Kind == ProjectResourceKind.Scene,
                 ProjectResourceScope.Terrain => node.Kind == ProjectResourceKind.Elevation,
                 ProjectResourceScope.Graphics => node.Kind == ProjectResourceKind.Vector,
-                ProjectResourceScope.Simulation => node.Kind == ProjectResourceKind.XylObject,
+                ProjectResourceScope.Simulation => node.Kind == ProjectResourceKind.XylObject || ProjectResourceTypes.IsXylModel(node.Kind),
                 _ => false
             };
         if (included) paths.Add(node.Path);

@@ -2,7 +2,8 @@ namespace XuanYu.Editor.Xya;
 
 public enum ProjectResourceKind
 {
-    Directory, ProjectManifest, IdentityMetadata, Vector, Scene, Json, Image, Elevation, Text, Other, XylObject
+    Directory, ProjectManifest, IdentityMetadata, Vector, Scene, Json, Image, Elevation, Text, Other, XylObject,
+    XylModel, XylCompositeModel
 }
 
 public static class ProjectResourceTypes
@@ -19,12 +20,17 @@ public static class ProjectResourceTypes
             ".xyscene" => ProjectResourceKind.Scene,
             ".json" => ProjectResourceKind.Json,
             ProjectResources.XylObjectExtension => ProjectResourceKind.XylObject,
+            ProjectResources.XylModelExtension => ProjectResourceKind.XylModel,
+            ProjectResources.XylCompositeModelExtension => ProjectResourceKind.XylCompositeModel,
             ".png" or ".jpg" or ".jpeg" => ProjectResourceKind.Image,
             ".hgt" => ProjectResourceKind.Elevation,
             ".txt" or ".md" or ".xml" => ProjectResourceKind.Text,
             _ => ProjectResourceKind.Other
         };
     }
+
+    public static bool IsXylModel(ProjectResourceKind kind) => kind is
+        ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel;
 
     public static bool CanRegister(ProjectResourceKind kind) => kind is not
         (ProjectResourceKind.Directory or ProjectResourceKind.ProjectManifest or ProjectResourceKind.IdentityMetadata);
@@ -38,6 +44,8 @@ public static class ProjectResourceTypes
         ProjectResourceKind.Scene => "场景资源",
         ProjectResourceKind.Json => "JSON 数据",
         ProjectResourceKind.XylObject => "XYL 对象",
+        ProjectResourceKind.XylModel => "XYL 基础模型",
+        ProjectResourceKind.XylCompositeModel => "XYL 复合模型",
         ProjectResourceKind.Image => "图像资源",
         ProjectResourceKind.Elevation => "高程数据",
         ProjectResourceKind.Text => "文本资源",

@@ -12,7 +12,7 @@ public sealed partial class ProjectResources
     {
         string path = EntryPath(source);
         string target = Destination(parent, XylMoveName(path, name ?? Path.GetFileName(path)));
-        if (target == path && File.Exists(path) && Path.GetExtension(path).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) return path;
+        if (target == path && File.Exists(path) && IsXylAsset(path)) return path;
         string? sourceJson = File.Exists(path) && Path.GetExtension(target).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)
             ? XylRenamedSource(path, target) : null;
         return MoveEntry(path, target, sourceJson);
@@ -35,21 +35,33 @@ public sealed partial class ProjectResources
         return target;
     }
 
+    private static bool IsXylAsset(string path)
+    {
+        var kind = ProjectResourceTypes.Classify(Path.GetFileName(path), false);
+        return kind == ProjectResourceKind.XylObject || ProjectResourceTypes.IsXylModel(kind);
+    }
+
     private static string XylMoveName(string path, string name)
     {
-        if (Directory.Exists(path) || !Path.GetExtension(path).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) return name;
+        if (Directory.Exists(path) || !IsXylAsset(path)) return name;
+        string extension = Path.GetExtension(path);
         name = name.Trim();
-        if (name.Length == 0) throw new ArgumentException("请输入对象资产名称。");
-        if (!Path.HasExtension(name)) return name + XylObjectExtension;
-        if (!Path.GetExtension(name).Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("对象资产必须保留 .xylobj 扩展名。");
+        if (name.Length == 0) throw new ArgumentException(extension.Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)
+            ? "请输入对象资产名称。" : "请输入模型资产名称。");
+        if (!Path.HasExtension(name)) return name + extension;
+        if (!Path.GetExtension(name).Equals(extension, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException(extension.Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase)
+                ? "对象资产必须保留 .xylobj 扩展名。" : $"模型资产必须保留 {extension} 扩展名。");
         return name;
     }
 
     public string Copy(string source, string parent, string? name = null)
     {
         string path = EntryPath(source);
-        string target = Destination(parent, name ?? Path.GetFileName(path));
+        string next = name ?? Path.GetFileName(path);
+        if (File.Exists(path) && ProjectResourceTypes.IsXylModel(ProjectResourceTypes.Classify(Path.GetFileName(path), false)))
+            next = XylMoveName(path, next);
+        string target = Destination(parent, next);
         RequireTransfer(path, target);
         CopyEntry(path, target, true);
         return target;

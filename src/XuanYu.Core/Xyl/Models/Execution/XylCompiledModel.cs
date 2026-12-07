@@ -1,10 +1,12 @@
 namespace XuanYu.Core.Xyl;
 
-public sealed partial class XylCompiledModel
+public sealed partial class XylCompiledModel : IXylExecutableModel
 {
     private readonly Dictionary<string, XylValue> _defaults;
     private readonly (XylModelOutput Definition, XylExpression Expression)[] _outputs;
     public XylModelDefinition Definition { get; }
+    public IReadOnlyList<XylModelParameter> Parameters => Definition.Parameters;
+    public IReadOnlyList<XylModelPort> OutputPorts { get; }
 
     private XylCompiledModel(XylModelDefinition definition,
         Dictionary<string, XylValue> defaults,
@@ -13,6 +15,8 @@ public sealed partial class XylCompiledModel
         Definition = definition;
         _defaults = defaults;
         _outputs = outputs;
+        OutputPorts = Array.AsReadOnly(definition.Outputs.Select(o =>
+            new XylModelPort(o.Name, o.IsBoolean, o.Unit, o.Description)).ToArray());
     }
 
     public IReadOnlyDictionary<string, XylValue> Evaluate(
@@ -26,20 +30,8 @@ public sealed partial class XylCompiledModel
     }
 
     private IReadOnlyDictionary<string, XylValue> Bind(
-        IReadOnlyDictionary<string, XylValue>? overrides)
-    {
-        if (overrides is null || overrides.Count == 0) return _defaults;
-        var variables = new Dictionary<string, XylValue>(_defaults, StringComparer.Ordinal);
-        foreach (var (name, value) in overrides)
-        {
-            if (!_defaults.TryGetValue(name, out var original))
-                throw new XylModelException($"未定义模型参数：{name}");
-            if (value.IsBoolean != original.IsBoolean)
-                throw new XylModelException($"模型参数类型不匹配：{name}");
-            variables[name] = value;
-        }
-        return variables;
-    }
+        IReadOnlyDictionary<string, XylValue>? overrides) =>
+        XylModelContract.BindParameters(_defaults, overrides);
 
     private static XylValue EvaluateOutput(XylModelOutput output, XylExpression expression,
         IReadOnlyDictionary<string, XylValue> variables)

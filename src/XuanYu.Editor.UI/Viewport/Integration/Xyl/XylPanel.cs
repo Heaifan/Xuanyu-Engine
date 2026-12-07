@@ -2,15 +2,13 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using XuanYu.Editor.Xyl;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylPanel : Border
 {
-    private readonly XylEditDocument _document = new();
     private readonly ContentControl _resourceDock = new(), _workspace = new(), _workspaceTools = new();
-    private readonly StackPanel _parameters = new() { Spacing = 6 }, _outputs = new() { Spacing = 6 };
+    private readonly StackPanel _parameters = new() { Spacing = 0 }, _outputs = new() { Spacing = 0 };
     private readonly TextBox _name = new(), _description = new();
     private readonly TextBox _source = new() { AcceptsReturn = true, AcceptsTab = true,
         FontFamily = new FontFamily("Microsoft YaHei"), FontSize = 12, TextWrapping = TextWrapping.NoWrap };
@@ -27,11 +25,13 @@ internal sealed partial class XylPanel : Border
     public XylPanel()
     {
         Background = EditorTheme.WindowBg;
-        _objectPanel = new(Status); _modelTools = BuildToolbar(); Toolbar = BuildWorkspaceToolbar();
+        _objectPanel = new(Status);
+        _compositePanel = new(Status, ShowModelEditor, () => NewModel(XuanYu.Editor.Xyl.XylEditDocument.Blank()), NewComposite);
+        _modelTools = BuildToolbar(); Toolbar = BuildWorkspaceToolbar();
         Child = BuildLayout();
         _name.TextChanged += (_, _) => { if (_name.Text != _document.Model.Definition.Name) MarkForm(); };
         _description.TextChanged += (_, _) => { if (_description.Text != _document.Model.Definition.Description) MarkForm(); };
-        _source.TextChanged += (_, _) => OnSourceChanged();
+        WireModelSource();
         AddHandler(KeyDownEvent, OnKeys, RoutingStrategies.Tunnel);
         Refresh(true); SwitchWorkspace(0);
     }
@@ -42,11 +42,11 @@ internal sealed partial class XylPanel : Border
         if (!ReferenceEquals(_resourceDock.Content, dock)) _resourceDock.Content = dock;
     }
     internal void BindObjectAssets(XuanYu.Editor.Xya.ProjectContext context, Left.LeftProjectPanel commands)
-    { if (_objectPanel.BindAssets(context, commands)) UpdateWorkspaceColumns(); }
-    internal bool HasPendingObjectEdits => _objectPanel.HasPendingEdits;
+    { BindModelAssets(context, commands); if (_objectPanel.BindAssets(context, commands)) UpdateWorkspaceColumns(); }
+    internal bool HasPendingObjectEdits => _objectPanel.HasPendingEdits || HasPendingModelEdits;
     internal void SaveWorkspaceState(bool required = false) { CaptureWorkspaceWidths(); _objectPanel.PersistWorkspace(required); }
     internal void OpenObjectAsset(string path) { SwitchWorkspace(0); _objectPanel.OpenAsset(path); }
-    internal void EndObjectSession() => _objectPanel.EndAssetSession();
+    internal void EndObjectSession() { _objectPanel.EndAssetSession(); EndModelSession(); }
     private void Status(string text) => _status.Text = "XYL · " + text;
     private void Run(Action action)
     {
@@ -54,16 +54,21 @@ internal sealed partial class XylPanel : Border
     }
     private void RequireClean()
     {
+        FlushModelSource();
         if (_sourceInvalid || _formDraft)
-            throw new InvalidOperationException("请先应用或放弃当前草稿。");
+            throw new InvalidOperationException("请先修复或放弃当前草稿。");
     }
     private void MarkForm()
     {
         if (_syncing || _sourceInvalid) return;
-        _formDraft = true; _source.IsReadOnly = true; Status("表单草稿：应用后同步 JSON。");
+        if ((_source.Text ?? "") != _sourceSnapshot) { FlushModelSource(); return; }
+        _formDraft = true; _source.IsReadOnly = true;
+        try { ApplyForm(); }
+        catch (Exception error) { _modelResult.Text = "表格草稿无效；请修复后计算。"; ModelSourceFeedback("表格草稿无效：" + error.Message, true); }
     }
     private void Refresh(bool source)
     {
+        _modelSourceTimer.Stop(); _activeModelRow = null;
         _syncing = true;
         try
         {
@@ -77,17 +82,14 @@ internal sealed partial class XylPanel : Border
             _formDraft = _sourceInvalid = false; _source.IsReadOnly = false; SetFormReadOnly(false);
         }
         finally { _syncing = false; }
-        Status("模型已同步 · " + _document.Model.Definition.Name);
+        IndexModelSource(); RefreshModelViews();
+        if (!source && _source.IsKeyboardFocusWithin) SelectModelFromSource();
+        else RestoreModelSelection();
+        ModelSourceFeedback("模型已同步 · " + _document.Model.Definition.Name, false);
     }
     private void SetFormReadOnly(bool value)
     {
         _name.IsReadOnly = _description.IsReadOnly = value;
         foreach (var row in _parameterRows.Concat(_outputRows)) row.SetReadOnly(value);
-    }
-    private void OnKeys(object? sender, KeyEventArgs e)
-    {
-        if (_mode != 1 || (e.KeyModifiers & KeyModifiers.Control) == 0) return;
-        if (e.Key == Key.Z) { e.Handled = true; Run(() => History((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Y) { e.Handled = true; Run(() => History(true)); }
     }
 }

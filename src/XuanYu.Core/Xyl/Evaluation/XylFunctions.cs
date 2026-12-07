@@ -4,7 +4,7 @@ internal static class XylFunctions
 {
     public static XylValue Evaluate(XylCall call, XylEvaluator evaluator)
     {
-        int count = Arity(call);
+        int count = XylFormulaCatalog.Arity(call);
         RequireArity(call, count);
         double a = evaluator.Evaluate(call.Arguments[0]).RequireNumber(call.Position);
         double b = count >= 2 ? evaluator.Evaluate(call.Arguments[1]).RequireNumber(call.Position) : 0;
@@ -18,15 +18,6 @@ internal static class XylFunctions
         if (call.Arguments.Count != count)
             throw new XylException($"函数 {call.Name} 需要 {count} 个参数。", call.Position);
     }
-
-    private static int Arity(XylCall call) => call.Name switch
-    {
-        "abs" or "floor" or "ceil" or "round" or "sqrt" or "exp" or "ln" or "log10" or
-        "sin" or "cos" or "tan" or "asin" or "acos" or "atan" or "degrees" or "radians" => 1,
-        "min" or "max" or "pow" or "atan2" => 2,
-        "clamp" or "lerp" => 3,
-        _ => throw new XylException($"未知函数：{call.Name}", call.Position)
-    };
 
     private static double Calculate(XylCall call, double a, double b, double c) => call.Name switch
     {

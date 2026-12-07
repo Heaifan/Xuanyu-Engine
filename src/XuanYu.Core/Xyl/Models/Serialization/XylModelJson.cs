@@ -37,14 +37,7 @@ public static partial class XylModelJson
             version = Version,
             name = definition.Name,
             description = definition.Description,
-            parameters = definition.Parameters.Select(p => new
-            {
-                name = p.Name,
-                defaultValue = p.DefaultValue.IsBoolean
-                    ? (object)p.DefaultValue.AsBoolean() : p.DefaultValue.AsNumber(),
-                unit = p.Unit,
-                description = p.Description
-            }),
+            parameters = definition.Parameters.Select(WriteParameter),
             outputs = definition.Outputs.Select(o => new
             {
                 name = o.Name,

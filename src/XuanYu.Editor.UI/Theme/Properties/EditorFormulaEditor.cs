@@ -1,0 +1,70 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using Avalonia.Media;
+using XuanYu.Core.Xyl;
+
+namespace XuanYu.Editor.UI;
+
+internal sealed partial class EditorFormulaEditor : StackPanel
+{
+    private readonly TextBox _expression = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 56 };
+    private readonly ContentControl _preview = new();
+    private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly IReadOnlyDictionary<string, XylValue> _variables;
+    private readonly bool _boolean;
+    public EditorFormulaEditor(string expression, IReadOnlyDictionary<string, XylValue> variables, bool boolean)
+    {
+        _variables = variables; _boolean = boolean; Spacing = 8; Width = 720;
+        _expression.Text = expression; _expression.FontFamily = new FontFamily("Microsoft YaHei");
+        Children.Add(BuildEditorLayout());
+        var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8 };
+        _feedback.VerticalAlignment = VerticalAlignment.Center;
+        EditorPropertyChoices.Place(result, _feedback, 0);
+        EditorPropertyChoices.Place(result, EditorPropertyChoices.Button("检查 / 试算", "使用当前输入参数计算", Preview), 1);
+        Children.Add(new Border { Child = result, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(8),
+            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius });
+        _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); };
+        _expression.PropertyChanged += (_, e) => { if (e.Property == TextBox.CaretIndexProperty) RefreshSuggestions(); };
+        Preview(); RefreshSuggestions();
+    }
+    public string Accept()
+    {
+        string source = _expression.Text ?? "";
+        _ = XylMathPreview.Parse(source);
+        // 默认参数可能使合法公式暂时不可计算；试算错误单独提示，不阻止保存公式。
+        return source;
+    }
+    private void Preview()
+    {
+        string source = _expression.Text ?? "";
+        try
+        {
+            _preview.Content = EditorMathPreview.Build(XylMathPreview.Parse(source));
+        }
+        catch (XylException error) { _preview.Content = null; Error(error, source); return; }
+        try
+        {
+            var result = XylExpression.Parse(source).Evaluate(_variables);
+            if (result.IsBoolean != _boolean) throw new XylException("计算结果与输出类型不匹配。", -1);
+            _feedback.Text = "试算结果：" + (result.IsBoolean ? (result.AsBoolean() ? "true" : "false") : result.AsNumber().ToString("R", System.Globalization.CultureInfo.InvariantCulture)); _feedback.Foreground = EditorTheme.TextMain;
+        }
+        catch (XylException error) { Error(error, source); }
+    }
+    private void Error(XylException error, string source)
+    {
+        var location = error.GetLocation(source);
+        _feedback.Text = (location is null ? "" : $"位置 {error.Position + 1}：") + error.Message;
+        _feedback.Foreground = EditorTheme.Error;
+    }
+    private void Insert(string value, int? caret = null)
+    {
+        string source = _expression.Text ?? "";
+        int start = Math.Min(_expression.SelectionStart, _expression.SelectionEnd);
+        int end = Math.Max(_expression.SelectionStart, _expression.SelectionEnd);
+        _expression.Text = source[..start] + value + source[end..];
+        int next = start + (caret ?? value.Length); _expression.Focus();
+        _expression.CaretIndex = _expression.SelectionStart = _expression.SelectionEnd = next;
+    }
+}

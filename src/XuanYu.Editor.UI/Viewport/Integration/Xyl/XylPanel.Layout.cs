@@ -19,13 +19,17 @@ internal sealed partial class XylPanel
             button.Width = 28; button.Padding = new Thickness(0);
             button.Click += (_, _) => Run(action); bar.Children.Add(button);
         }
-        Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", () => Load(XylEditDocument.Blank()));
-        Tool("衰减示例", "M2 2 V14 H14 M3 4 L6 8 L10 11 L14 12", () => Load(XylEditDocument.Decay()));
-        Tool("应用表单", "M2 8 L6 12 L14 3", ApplyForm);
+        Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", () => NewModel(XylEditDocument.Blank()));
+        Tool("新建复合模型", "M1 2 H6 V7 H1 Z M10 9 H15 V14 H10 Z M6 4 H8 V11 H10", NewComposite);
+        Tool("衰减示例", "M2 2 V14 H14 M3 4 L6 8 L10 11 L14 12", () => NewModel(XylEditDocument.Decay()));
+        Tool("保存模型 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => SaveModel());
+        Tool("另存为 Ctrl+Shift+S", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveModel(true));
         Tool("放弃草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
         Tool("撤销", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => History(false));
         Tool("重做", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
         Tool("检查模型", "M3 3 H13 V13 H3 Z M5 8 L7 10 L11 6", CheckModel);
+        bar.Children.Add(EditorContainerLayout.Divider());
+        bar.Children.Add(BuildModelModeTools());
         return bar;
     }
     private Control BuildLayout()
@@ -49,28 +53,24 @@ internal sealed partial class XylPanel
     {
         var columns = new Grid { ColumnDefinitions = new("*,6,300") };
         columns.ColumnDefinitions[0].MinWidth = 260; columns.ColumnDefinitions[2].MinWidth = 200;
-        var form = new StackPanel { Spacing = 8, Margin = new Thickness(8) };
-        form.Children.Add(Label("模型名称")); form.Children.Add(_name);
-        form.Children.Add(Label("描述")); form.Children.Add(_description);
-        form.Children.Add(Label("输入参数 · 数值或 true / false")); form.Children.Add(_parameters);
-        form.Children.Add(Command("添加参数", AddDefaultParameter));
-        form.Children.Add(Label("输出表达式")); form.Children.Add(_outputs);
-        form.Children.Add(Command("添加输出", AddDefaultOutput));
-        form.Children.Add(Command("应用表单", ApplyForm));
-        Place(columns, EditorContainerLayout.Section("模型编辑", new ScrollViewer { Content = form }), 0, 0);
-        Place(columns, Split(), 0, 1); Place(columns, EditorContainerLayout.Section("JSON 源码", _source), 0, 2);
+        _modelCenter.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        _modelCenter.VerticalContentAlignment = VerticalAlignment.Stretch;
+        _tableView = BuildModelTable(); _nodeView = BuildNodePreview();
+        SwitchModelMode(false);
+        Place(columns, _modelCenter, 0, 0);
+        Place(columns, Split(), 0, 1); Place(columns, BuildModelSourceView(), 0, 2);
         return columns;
     }
     private void SwitchWorkspace(int mode)
     {
         CaptureWorkspaceWidths();
         _mode = mode;
-        _workspace.Content = mode switch { 0 => _objectPanel, 1 => _modelPanel, _ => _experimentPanel };
-        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _modelTools, _ => null };
+        _workspace.Content = mode switch { 0 => _objectPanel, 1 => _compositeActive ? _compositePanel : _modelPanel, _ => _experimentPanel };
+        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => null };
         for (int i = 0; i < _tabs.Length; i++) TopToolRow.Paint(_tabs[i], i == mode);
         UpdateWorkspaceColumns();
-        Status(mode switch { 0 => "对象工作区", 1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。",
-            1 when _formDraft => "表单草稿，请应用或放弃。", 1 => "模型工作区", _ => "实验工作区 · 待 D 阶段接入" });
+        Status(mode switch { 0 => "对象工作区", 1 when _compositeActive => "复合模型工作区", 1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。",
+            1 when _formDraft => "表格草稿无效，请修复或放弃。", 1 => "模型工作区", _ => "实验工作区 · 待 D 阶段接入" });
     }
     private Button Command(string text, Action action)
     {
