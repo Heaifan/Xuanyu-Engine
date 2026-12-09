@@ -12,6 +12,10 @@ internal sealed partial class XylExperimentPanel : Grid
     private readonly XylExperimentSession _session = new();
     private readonly Action<string> _status;
     private readonly Action<string> _openObject, _openModel;
+    private readonly Action<XylMathPanel, Action> _showModelCopy;
+    private readonly Action<XylObjectPanel, Action> _showObjectCopy;
+    private readonly Action _returnFromCopy;
+    private readonly Action<string, Control, Action> _showModelEditor;
     private ProjectResources? _resources;
     private LeftProjectPanel? _commands;
     private readonly StackPanel _objects = new(), _models = new(), _results = new();
@@ -22,22 +26,30 @@ internal sealed partial class XylExperimentPanel : Grid
     private CancellationTokenSource? _running;
     private int _page;
     internal Control Toolbar { get; }
-    internal XylExperimentPanel(Action<string> status, Action<string> openObject, Action<string> openModel)
+    internal string WorkspaceCaption => _showNodes ? "实验工作区 · 网格视图" : "实验工作区 · 表格视图";
+    internal XylExperimentPanel(Action<string> status, Action<string> openObject, Action<string> openModel,
+        Action<XylMathPanel, Action> showModelCopy, Action<XylObjectPanel, Action> showObjectCopy, Action returnFromCopy,
+        Action<string, Control, Action> showModelEditor)
     {
         _status = status; _openObject = openObject; _openModel = openModel;
+        _showModelCopy = showModelCopy; _showObjectCopy = showObjectCopy; _returnFromCopy = returnFromCopy;
+        _showModelEditor = showModelEditor;
         Toolbar = BuildTools(); BuildFixedLayout();
         WireDrop(); Refresh();
     }
     internal void Bind(ProjectContext context, LeftProjectPanel commands)
     { if (!ReferenceEquals(_resources, context.Resources)) End(); _resources = context.Resources; _commands = commands; }
     internal void End()
-    { _running?.Cancel(); _running = null; _resources = null; _commands = null; _session.Reset(); _page = 0; _progress.Value = 0; _progressText.Text = "尚未运行"; _collapsedMaterials.Clear(); _inputExpanded.Clear(); _inputObjects.Clear(); _advancedSettings.IsVisible = false; ResetNodes(); Refresh(); }
+    { _running?.Cancel(); _running = null; _resources = null; _commands = null; _session.Reset(); _page = 0; _progress.Value = 0; _progressText.Text = "尚未运行"; _collapsedMaterials.Clear(); _inputExpanded.Clear(); _inputObjects.Clear(); _advancedSettings.IsVisible = false; ResetNodes(); Refresh(); SetOperationNotice("等待导入对象或模型", neutral: true); }
     private void Run(Action action)
-    { try { action(); } catch (Exception error) { _status("实验：" + error.Message); _summary.Text = error.Message; } }
+    { try { action(); } catch (Exception error) { _status("实验：" + error.Message); _summary.Text = error.Message; SetOperationNotice("操作失败：" + error.Message, error: true); } }
     private void Edit(Action action)
     { if (_running is not null) throw new InvalidOperationException("请先结束或取消实验。");
-        if (_localModelEditor is not null) throw new InvalidOperationException("请先应用或放弃实验模型副本。");
-        action(); Refresh(); }
+        if (_localModelEditor is not null || _localObjectEditor is not null)
+            throw new InvalidOperationException("请先应用或放弃实验副本。");
+        var before = _session.State;
+        action(); Refresh();
+        if (!ReferenceEquals(before, _session.State)) SetOperationNotice("实验配置已更新 · 原始资产不变"); }
     private static void Place(Grid grid, Control child, int row, int column)
     { SetRow(child, row); SetColumn(child, column); grid.Children.Add(child); }
     private static Button ButtonFor(string text, Action action)

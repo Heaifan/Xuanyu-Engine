@@ -3,7 +3,11 @@ using XuanYu.Core.Xyl;
 namespace XuanYu.Editor.Xyl;
 
 public sealed record XylExperimentObjectMaterial(Guid AssetId, XylExperimentObject Object);
-public sealed record XylExperimentModelEntry(Guid AssetId, string Name, IXylExecutableModel Model);
+public sealed record XylExperimentModelEntry(Guid AssetId, string Name, IXylExecutableModel Model)
+{
+    // 保留首次添加的兼容身份；复制实例使用独立 GUID，资产身份始终不变。
+    public Guid InstanceId { get; init; } = AssetId;
+}
 public sealed record XylExperimentPair(Guid? ObjectId, Guid ModelId);
 public sealed record XylExperimentSessionState(XylExperimentObjectMaterial[] Objects,
     XylExperimentModelEntry[] Models, IReadOnlyDictionary<XylExperimentPair,
@@ -48,7 +52,7 @@ public sealed partial class XylExperimentSession
         var objects = new XylExperimentObjects();
         foreach (var item in State.Objects) objects.Add(item.Object);
         Guid?[] ids = State.Objects.Length == 0 ? [null] : State.Objects.Select(o => (Guid?)o.Object.Id).ToArray();
-        var models = State.Models.Select(m => new XylExperimentModelMaterial(m.AssetId, m.Model)).ToArray();
+        var models = State.Models.Select(m => new XylExperimentModelMaterial(m.InstanceId, m.Model)).ToArray();
         var cases = XylExperimentCase.Matrix(ids, models, (o, m) => EffectiveInputsFor(new(o, m)), State.Repetitions);
         return XylExperimentPlan.Create(objects, cases, State.Seed, State.MaxRuns);
     }

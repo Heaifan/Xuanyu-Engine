@@ -23,17 +23,19 @@ internal sealed partial class XylPanel
     }
     private void UpdateWorkspaceColumns()
     {
-        bool hide = _mode == 0 && _objectPanel.ViewMode == 2;
+        var objects = _experimentObjectCopy ?? _objectPanel;
+        bool hide = _mode == 0 && objects.ViewMode == 2;
         _leftHidden = hide;
         _workspaceColumns.Children[0].IsVisible = _workspaceColumns.Children[1].IsVisible = !hide;
         _workspaceColumns.ColumnDefinitions[0].MinWidth = hide ? 0 : 150;
-        _workspaceColumns.ColumnDefinitions[0].Width = new GridLength(hide ? 0 : _objectPanel.LeftWidth);
+        _workspaceColumns.ColumnDefinitions[0].Width = new GridLength(hide ? 0 : objects.LeftWidth);
         _workspaceColumns.ColumnDefinitions[1].Width = new GridLength(hide ? 0 : 6);
     }
     private void CaptureWorkspaceWidths()
     {
+        var objects = _experimentObjectCopy ?? _objectPanel;
         if (IsVisible && !_leftHidden && _workspaceColumns.ColumnDefinitions[0].ActualWidth >= 150)
-            _objectPanel.LeftWidth = _workspaceColumns.ColumnDefinitions[0].ActualWidth;
-        if (_mode == 0) _objectPanel.CaptureRightWidth();
+            objects.LeftWidth = _workspaceColumns.ColumnDefinitions[0].ActualWidth;
+        if (_mode == 0) objects.CaptureRightWidth();
     }
 }

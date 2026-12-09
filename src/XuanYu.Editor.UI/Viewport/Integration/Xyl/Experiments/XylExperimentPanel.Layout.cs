@@ -8,25 +8,32 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylExperimentPanel
 {
+    private Control _settingsPane = null!, _resultPane = null!;
+    private GridSplitter _materialSplitter = null!;
+    private double _tableRatio = .4, _graphRatio = .7;
+
     private void BuildFixedLayout()
     {
-        Margin = new Thickness(8); ClipToBounds = true;
+        Margin = new Thickness(6); ClipToBounds = true;
         RowDefinitions = new("Auto,2*,6,3*");
-        RowDefinitions[1].MinHeight = 100; RowDefinitions[3].MinHeight = 100;
-        var materials = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 8, ClipToBounds = true };
+        var materials = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 5, ClipToBounds = true };
         Place(materials, Pane("对象材料", "Types/xyl-object", ScrollBody(_objects, true), XylExperimentPalette.Object,
             ExperimentTool("添加对象", "M8 2 V14 M2 8 H14", () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent)), 0, 0);
         Place(materials, Pane("模型材料", "Types/code", ScrollBody(_models), XylExperimentPalette.Model,
             ExperimentTool("添加模型", "M8 2 V14 M2 8 H14", () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent)), 0, 1);
         _tableMaterials = materials; _nodeView = BuildNodes(); _materialView.Content = materials;
-        Place(this, BuildSettings(), 0, 0); Place(this, _materialView, 1, 0);
-        Place(this, new GridSplitter { ResizeDirection = GridResizeDirection.Rows,
+        _settingsPane = BuildSettings();
+        Place(this, _settingsPane, 0, 0); Place(this, _materialView, 1, 0);
+        _materialSplitter = new GridSplitter { ResizeDirection = GridResizeDirection.Rows,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true,
             Background = EditorTheme.Border, HorizontalAlignment = HorizontalAlignment.Stretch,
-            VerticalAlignment = VerticalAlignment.Stretch }, 2, 0);
+            VerticalAlignment = VerticalAlignment.Stretch };
+        Place(this, _materialSplitter, 2, 0);
         var results = new Grid { RowDefinitions = new("Auto,*"), ClipToBounds = true };
-        Place(results, _resultTools, 0, 0); Place(results, ScrollBody(_results, true), 1, 0);
-        Place(this, Pane("实验结果与分析", "Types/data", results, XylExperimentPalette.Experiment), 3, 0);
+        Place(results, _resultTools, 0, 0); Place(results, BuildAnalysisBody(), 1, 0);
+        _resultPane = Pane("实验结果与分析", "Types/data", results, XylExperimentPalette.Experiment);
+        Place(this, _resultPane, 3, 0);
+        InitializeWorkspaceLayout();
     }
 
     private static ScrollViewer ScrollBody(Control body, bool horizontal = false) => new()

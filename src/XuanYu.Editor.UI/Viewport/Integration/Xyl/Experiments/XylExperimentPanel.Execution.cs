@@ -32,6 +32,7 @@ internal sealed partial class XylExperimentPanel
             _progress.Value = result.Samples.Count;
             _progressText.Text = $"{(result.Cancelled ? "已取消" : "已完成")} · {result.Samples.Count} / {result.PlannedRuns}";
             _status("实验：" + _progressText.Text); RenderResults();
+            if (!result.Cancelled) SetWorkspaceMode(WorkspaceMode.Results);
         }
         catch (Exception e)
         { if (ReferenceEquals(_running, cancellation)) { _status("实验失败：" + e.Message); _progressText.Text = e.Message; } }

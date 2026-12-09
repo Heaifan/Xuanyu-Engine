@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Core.Xyl;
 using XuanYu.Editor.Xyl;
@@ -13,45 +14,24 @@ internal sealed partial class XylExperimentPanel
 
     private Control ModelInputs(XylExperimentModelEntry item)
     {
-        var body = new StackPanel { Spacing = 5 };
+        var body = new StackPanel { Spacing = 3 };
         var objects = _session.State.Objects;
         Guid?[] ids = objects.Length == 0 ? [null] : objects.Select(o => (Guid?)o.Object.Id).ToArray();
-        var pairs = ids.Select(id => new XylExperimentPair(id, item.AssetId)).ToArray();
+        var pairs = ids.Select(id => new XylExperimentPair(id, item.InstanceId)).ToArray();
         var inputs = pairs.Select(pair => _session.EffectiveInputsFor(pair)).ToArray();
-        var ports = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = 6 };
+        var ports = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = 4 };
         Place(ports, PortColumn("输入 · 实际来源", item.Model.Parameters.Select(p =>
             InputOverview(p, inputs)), XylExperimentPalette.Object.Accent, XylExperimentPalette.Object.Header), 0, 0);
         Place(ports, PortColumn($"输出 · {item.Model.OutputPorts.Count}", item.Model.OutputPorts.Select(p =>
             $"{p.Name} {p.Unit}"), XylExperimentPalette.Experiment.Accent, XylExperimentPalette.Experiment.Header), 0, 1);
         body.Children.Add(ports);
-        if (item.Model.Parameters.Count == 0) return body;
-        var details = new StackPanel { Spacing = 3, IsVisible = _inputExpanded.Contains(item.AssetId) };
-        var toggle = Disclosure(details.IsVisible, "输入设置（按需）", () =>
-        {
-            details.IsVisible = !details.IsVisible;
-            if (details.IsVisible) _inputExpanded.Add(item.AssetId); else _inputExpanded.Remove(item.AssetId);
-            return details.IsVisible;
-        });
-        body.Children.Add(toggle); body.Children.Add(details);
-        var choice = new ComboBox { ItemsSource = objects.Length == 0 ? new[] { "无对象" } : objects.Select(o => o.Object.Name).ToArray(),
-            SelectedIndex = Math.Max(0, Array.IndexOf(ids, _inputObjects.GetValueOrDefault(item.AssetId))), MinWidth = 0 };
-        var rows = new StackPanel(); details.Children.Add(Label("当前对象 · 仅修改该组合"));
-        details.Children.Add(choice); details.Children.Add(rows);
-        void Render()
-        {
-            if (choice.SelectedIndex < 0) return;
-            var pair = pairs[choice.SelectedIndex]; _inputObjects[item.AssetId] = pair.ObjectId;
-            rows.Children.Clear(); var configured = _session.InputsFor(pair); var effective = _session.EffectiveInputsFor(pair);
-            foreach (var p in item.Model.Parameters)
-            {
-                var source = effective.GetValueOrDefault(p.Name, new XylExperimentInput.Default());
-                rows.Children.Add(Label(p.Name + " · " + DescribeInput(source, p) + MatchReason(pair, p, configured.ContainsKey(p.Name), source)));
-                rows.Children.Add(ParameterRow(pair, p, configured.GetValueOrDefault(p.Name), source));
-            }
-        }
-        choice.SelectionChanged += (_, _) => Render();
-        toggle.Click += (_, _) => { if (details.IsVisible && rows.Children.Count == 0) Render(); };
-        if (details.IsVisible) Render();
+        body.Children.Add(FormulaPreview(item));
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var edit = ButtonFor("编辑实验模型…", () => Run(() => EditModelCopy(item)));
+        body.Children.Add(actions);
+        if (item.Model.Parameters.Count > 0)
+            actions.Children.Add(ButtonFor("输入设置…", () => Run(() => OpenModelInputSettings(item))));
+        actions.Children.Add(edit);
         return body;
     }
 

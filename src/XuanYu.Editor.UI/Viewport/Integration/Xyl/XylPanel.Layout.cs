@@ -39,12 +39,16 @@ internal sealed partial class XylPanel
         _workspace.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _workspace.VerticalContentAlignment = VerticalAlignment.Stretch;
         _modelPanel = BuildModelPanel(); _mathPanel = new(Status, NewUnifiedModel, ShowModelEditor);
-        _experimentPanel = new XylExperimentPanel(Status, OpenObjectAsset, OpenModelAsset);
+        _experimentPanel = new XylExperimentPanel(Status, OpenObjectAsset, OpenModelAsset,
+            ShowExperimentModelCopy, ShowExperimentObjectCopy, ReturnFromExperimentCopy, ShowModelEditor);
         Place(_workspaceColumns, EditorContainerLayout.Frame(_resourceDock), 0, 0);
         Place(_workspaceColumns, Split(), 0, 1); Place(_workspaceColumns, _workspace, 0, 2);
         _objectPanel.BeforeViewChanged = CaptureWorkspaceWidths;
         _objectPanel.ViewChanged = UpdateWorkspaceColumns;
-        Place(root, _workspaceColumns, 0, 0); Place(root, _status, 1, 0); return root;
+        var footer = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 8 };
+        _status.TextTrimming = TextTrimming.CharacterEllipsis;
+        Place(footer, _status, 0, 0); Place(footer, Experiment.OperationNotice, 0, 1);
+        Place(root, _workspaceColumns, 0, 0); Place(root, footer, 1, 0); return root;
     }
     private Control BuildModelPanel()
     {
@@ -58,17 +62,20 @@ internal sealed partial class XylPanel
         Place(columns, Split(), 0, 1); Place(columns, BuildModelSourceView(), 0, 2);
         return columns;
     }
-    private void SwitchWorkspace(int mode)
+    private void SwitchWorkspace(int mode, bool capture = true)
     {
-        CaptureWorkspaceWidths();
+        if (GuardExperimentCopy()) return;
+        if (capture) CaptureWorkspaceWidths();
         _mode = mode;
         _workspace.Content = mode switch { 0 => _objectPanel, 1 => _mathActive ? _mathPanel : _compositeActive ? _compositePanel : _modelPanel, _ => _experimentPanel };
         _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _mathActive ? _mathPanel.Toolbar : _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => Experiment.Toolbar };
         for (int i = 0; i < _tabs.Length; i++) TopToolRow.Paint(_tabs[i], i == mode);
         UpdateWorkspaceColumns();
+        Experiment.OperationNotice.IsVisible = mode == 2;
+        Grid.SetColumnSpan(_status, mode == 2 ? 1 : 2);
         Status(mode switch { 0 => "对象工作区", 1 when _mathActive => "数学模型工作区", 1 when _compositeActive => "旧版复合模型工作区",
             1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。", 1 when _formDraft => "表格草稿无效，请修复或放弃。",
-            1 => "旧版模型工作区", _ => "实验工作区 · 表格视图" });
+            1 => "旧版模型工作区", _ => Experiment.WorkspaceCaption });
     }
     private Button Command(string text, Action action)
     {

@@ -32,7 +32,7 @@ public sealed partial class XylExperimentSession
     public void RenameModel(Guid id, string name)
     {
         string value = Name(name);
-        Commit(State with { Models = State.Models.Select(m => m.AssetId == id ? m with { Name = value } : m).ToArray() });
+        Commit(State with { Models = State.Models.Select(m => m.InstanceId == id ? m with { Name = value } : m).ToArray() });
     }
     public void SetProperty(Guid id, Guid property, XylValue value) => EditObject(id, o => o with
     { Properties = Array.AsReadOnly(o.Properties.Select(p => p.Id == property ? p with { Value = value } : p).ToArray()) });
@@ -42,13 +42,17 @@ public sealed partial class XylExperimentSession
     }
     private static string Name(string value)
     { ArgumentException.ThrowIfNullOrWhiteSpace(value); return value.Trim(); }
-    public void RemoveObject(Guid id)
+    public void RemoveObject(Guid id) => RemoveMaterials([id], []);
+    public void RemoveModel(Guid id) => RemoveMaterials([], [id]);
+    public void RemoveMaterials(IReadOnlyCollection<Guid> objectIds, IReadOnlyCollection<Guid> modelIds)
     {
-        var inputs = State.Inputs.Where(p => p.Key.ObjectId != id).ToDictionary(p => p.Key,
+        var objects = State.Objects.Where(o => !objectIds.Contains(o.Object.Id)).ToArray();
+        var models = State.Models.Where(m => !modelIds.Contains(m.InstanceId)).ToArray();
+        if (objects.Length == State.Objects.Length && models.Length == State.Models.Length) return;
+        var inputs = State.Inputs.Where(p => !(p.Key.ObjectId is Guid id && objectIds.Contains(id)) &&
+            !modelIds.Contains(p.Key.ModelId)).ToDictionary(p => p.Key,
             p => (IReadOnlyDictionary<string, XylExperimentInput>)p.Value.Where(v =>
-                v.Value is not XylExperimentInput.Bound b || b.ObjectId != id).ToDictionary(v => v.Key, v => v.Value));
-        Commit(State with { Objects = State.Objects.Where(o => o.Object.Id != id).ToArray(), Inputs = inputs });
+                v.Value is not XylExperimentInput.Bound b || !objectIds.Contains(b.ObjectId)).ToDictionary(v => v.Key, v => v.Value));
+        Commit(State with { Objects = objects, Models = models, Inputs = inputs });
     }
-    public void RemoveModel(Guid id) => Commit(State with
-    { Models = State.Models.Where(m => m.AssetId != id).ToArray(), Inputs = State.Inputs.Where(p => p.Key.ModelId != id).ToDictionary(p => p.Key, p => p.Value) });
 }

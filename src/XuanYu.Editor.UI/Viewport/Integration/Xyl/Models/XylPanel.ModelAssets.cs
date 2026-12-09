@@ -29,6 +29,7 @@ internal sealed partial class XylPanel
 
     private void EndModelSession()
     {
+        _cancelExperimentCopy?.Invoke();
         Experiment.End();
         _compositePanel.End(); _compositeActive = false; _mathPanel.End(); _mathActive = true;
         _modelResources = null; _modelCommands = null;
@@ -37,6 +38,7 @@ internal sealed partial class XylPanel
 
     internal void OpenModelAsset(string path) => Run(() =>
     {
+        if (GuardExperimentCopy()) return;
         if (ProjectResourceTypes.Classify(Path.GetFileName(path), false) == ProjectResourceKind.XylCompositeModel)
         { OpenComposite(path); return; }
         Guid? activeId = _mathActive ? _mathPanel.AssetId : _compositeActive ? null : _modelSession.AssetId;

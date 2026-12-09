@@ -25,6 +25,7 @@ internal sealed partial class XylPanel
     private void OnKeys(object? sender, KeyEventArgs e)
     {
         if (_mode != 1 || (e.KeyModifiers & KeyModifiers.Control) == 0) return;
+        if (_experimentModelCopy is { } copy) { copy.HandleKeys(e); return; }
         if (_mathActive) { _mathPanel.HandleKeys(e); return; }
         if (_compositeActive) { _compositePanel.HandleKeys(e); return; }
         if (e.Key == Key.S) { e.Handled = true; Run(() => SaveModel((e.KeyModifiers & KeyModifiers.Shift) != 0)); }

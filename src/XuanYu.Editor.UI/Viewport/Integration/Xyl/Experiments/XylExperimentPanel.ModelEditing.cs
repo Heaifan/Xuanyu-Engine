@@ -1,6 +1,4 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Layout;
 using XuanYu.Core.Xyl;
 using XuanYu.Editor.Xyl;
@@ -20,27 +18,25 @@ internal sealed partial class XylExperimentPanel
         var commands = _commands ?? throw new InvalidOperationException("请先打开项目。");
         if (item.Model is not XylCompiledMathModel model)
             throw new InvalidOperationException("本轮仅支持统一数学模型的完整副本编辑；旧版模型仍可修改实验输入。");
-        var editor = new XylMathPanel(_status, () => { }, ExperimentDialog, true);
-        _localModelEditor = editor;
+        var editor = new XylMathPanel(_status, () => { }, _showModelEditor, true);
         editor.OpenExperimentCopy(resources, commands, item.AssetId, model, definition =>
         {
-            var compiled = resources.CompileXylMathModel(definition, item.AssetId);
             if (_running is not null) throw new InvalidOperationException("请先结束实验。");
-            _session.ReplaceModelMaterial(item.AssetId, compiled); CloseModelCopy();
+            if (XylMathModelJson.Serialize(model.Definition) != XylMathModelJson.Serialize(definition))
+                _session.ReplaceModelMaterial(item.InstanceId, resources.CompileXylMathModel(definition, item.AssetId));
+            CloseModelCopy(true, item.Name);
         });
-        editor.AddHandler(InputElement.KeyDownEvent, (_, e) =>
-        { if ((e.KeyModifiers & KeyModifiers.Control) != 0) editor.HandleKeys(e); }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
-        var tools = Line(); tools.Children.Add(ButtonFor("放弃副本编辑 / 返回", CloseModelCopy));
-        tools.Children.Add(editor.Toolbar);
-        var layout = new Grid { RowDefinitions = new("Auto,*") };
-        Place(layout, tools, 0, 0); Place(layout, editor, 1, 0);
-        _materialView.Content = layout;
-        _status("实验模型副本 · 应用后仅更新本次实验");
+        _localModelEditor = editor;
+        _showModelCopy(editor, () => CloseModelCopy(false, item.Name));
+        SetOperationNotice("正在编辑模型副本：" + item.Name, neutral: true);
     }
-    private void CloseModelCopy()
+    private void CloseModelCopy(bool applied, string name)
     {
+        _localModelEditor?.StopExperimentCopy();
         _localModelEditor = null;
-        _materialView.Content = _showNodes ? _nodeView : _tableMaterials;
-        Refresh();
+        _returnFromCopy();
+        if (applied) Refresh();
+        SetOperationNotice((applied ? "模型副本已应用：" : "已取消模型副本编辑：") + name, neutral: !applied);
+        _status(applied ? "实验模型副本已应用 · " + WorkspaceCaption : "已取消实验模型副本编辑 · " + WorkspaceCaption);
     }
 }

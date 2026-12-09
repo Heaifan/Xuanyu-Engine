@@ -11,6 +11,7 @@ internal sealed partial class XylObjectPanel
     private Control EmptyObjects(string search)
     {
         if (search.Length > 0) return Caption("没有匹配的对象或属性。");
+        if (_experimentCopy) return Caption("实验对象副本为空；请撤销或修复 JSON。");
         var body = new StackPanel { MaxWidth = 520, Margin = new Thickness(20, 24), Spacing = 10,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
         body.Children.Add(new ToolBrandIcon(3) { Width = 58, Height = 66, HorizontalAlignment = HorizontalAlignment.Center });
@@ -71,8 +72,17 @@ internal sealed partial class XylObjectPanel
             var item = new MenuItem { Header = name };
             item.Click += (_, _) => { Select(id, property); Run(action); }; menu.Items.Add(item);
         }
-        Add("添加属性", AddProperty); Add("保存对象", SaveSelected); Add("另存为", SaveSelectedAs);
-        Add(property is null ? "移出工作台" : "删除属性", RemoveSelected);
+        Add("添加属性", AddProperty);
+        if (_experimentCopy)
+        {
+            Add("应用并返回", ApplyExperimentCopy);
+            if (property is not null) Add("删除属性", RemoveSelected);
+        }
+        else
+        {
+            Add("保存对象", SaveSelected); Add("另存为", SaveSelectedAs);
+            Add(property is null ? "移出工作台" : "删除属性", RemoveSelected);
+        }
         return menu;
     }
 }

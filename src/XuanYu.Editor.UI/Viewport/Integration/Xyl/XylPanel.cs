@@ -43,13 +43,14 @@ internal sealed partial class XylPanel : Border
     }
     internal void BindObjectAssets(XuanYu.Editor.Xya.ProjectContext context, Left.LeftProjectPanel commands)
     { BindModelAssets(context, commands); if (_objectPanel.BindAssets(context, commands)) UpdateWorkspaceColumns(); }
-    internal bool HasPendingObjectEdits => _objectPanel.HasPendingEdits || HasPendingModelEdits;
+    internal bool HasPendingObjectEdits => _cancelExperimentCopy is not null || _objectPanel.HasPendingEdits || HasPendingModelEdits;
     internal void SaveWorkspaceState(bool required = false)
     {
         CaptureWorkspaceWidths(); _objectPanel.PersistWorkspace(required);
         if (_mathActive) _mathPanel.PersistGraphLayout(required);
     }
-    internal void OpenObjectAsset(string path) { SwitchWorkspace(0); _objectPanel.OpenAsset(path); }
+    internal void OpenObjectAsset(string path)
+    { if (GuardExperimentCopy()) return; SwitchWorkspace(0); _objectPanel.OpenAsset(path); }
     internal void EndObjectSession() { _objectPanel.EndAssetSession(); EndModelSession(); }
     private void Status(string text) => _status.Text = "XYL · " + text;
     private void Run(Action action)

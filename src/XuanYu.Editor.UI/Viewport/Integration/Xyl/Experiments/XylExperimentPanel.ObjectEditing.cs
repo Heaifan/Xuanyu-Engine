@@ -10,21 +10,23 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylExperimentPanel
 {
-    private Control ObjectPropertyEditor(XylExperimentObject item)
+    private Control ObjectPropertyEditor(XylExperimentObjectMaterial material)
     {
-        var body = new StackPanel { Spacing = 3 };
+        var item = material.Object;
+        var body = new StackPanel { Spacing = 2 };
         var header = PropertyGrid();
         string[] titles = ["名称", "数值", "类型", "单位", ""];
         for (int i = 0; i < titles.Length; i++) Place(header, Label(titles[i]), 0, i);
         body.Children.Add(header);
         foreach (var property in item.Properties) body.Children.Add(PropertyEditorRow(item.Id, property));
-        var tools = Line();
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         tools.Children.Add(ButtonFor("+ 属性", () => ChangeObject(item.Id, d => d.AddProperty(item.Id))));
         tools.Children.Add(ButtonFor("描述", () => EditDescription(item)));
+        tools.Children.Add(ButtonFor("编辑实验对象…", () => Run(() => EditObjectCopy(material))));
         body.Children.Add(tools);
         return body;
     }
-    private static Grid PropertyGrid() => new() { ColumnDefinitions = new("115,80,100,94,28"), ColumnSpacing = 4 };
+    private static Grid PropertyGrid() => new() { ColumnDefinitions = new("115,80,100,94,28"), ColumnSpacing = 3 };
     private Control PropertyEditorRow(Guid id, XylExperimentProperty p)
     {
         var row = PropertyGrid();

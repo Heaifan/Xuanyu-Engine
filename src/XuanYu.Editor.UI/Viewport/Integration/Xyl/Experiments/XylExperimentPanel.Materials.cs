@@ -21,29 +21,28 @@ internal sealed partial class XylExperimentPanel
         if (_showNodes) RefreshNodes();
         if (state.Objects.Length == 0) _objects.Children.Add(EmptyMaterial(false));
         if (state.Models.Length == 0) _models.Children.Add(EmptyMaterial(true));
-        Preview(); RenderResults();
+        Preview(); UpdateWorkspaceProgress(); RenderResults();
     }
     private void ShowObject(XylExperimentObjectMaterial item)
     {
         var o = item.Object;
-        var body = new StackPanel { Margin = new Thickness(6, 4), Spacing = 2 };
+        var body = new StackPanel { Margin = new Thickness(5, 2), Spacing = 1 };
         var header = MaterialHeader(o.Name, name => _session.RenameObject(o.Id, name), item.AssetId,
             false, () => _session.RemoveObject(o.Id));
-        body.Children.Add(ObjectPropertyEditor(o));
-        _objects.Children.Add(MaterialCard(item.AssetId, header, body, false));
+        body.Children.Add(ObjectPropertyEditor(item));
+        _objects.Children.Add(MaterialCard(o.Id, header, body, false));
     }
     private void ShowModel(XylExperimentModelEntry item)
     {
-        var header = MaterialHeader(item.Name, name => _session.RenameModel(item.AssetId, name), item.AssetId,
-            true, () => _session.RemoveModel(item.AssetId));
-        var body = new StackPanel { Margin = new Thickness(7, 6), Spacing = 4 };
+        var header = MaterialHeader(item.Name, name => _session.RenameModel(item.InstanceId, name), item.AssetId,
+            true, () => _session.RemoveModel(item.InstanceId));
+        var body = new StackPanel { Margin = new Thickness(5, 3), Spacing = 2 };
         body.Children.Add(ModelInputs(item));
-        body.Children.Add(ButtonFor("编辑实验模型…", () => Run(() => EditModelCopy(item))));
-        _models.Children.Add(MaterialCard(item.AssetId, header, body, true));
+        _models.Children.Add(MaterialCard(item.InstanceId, header, body, true));
     }
     private Control MaterialHeader(string name, Action<string> rename, Guid assetId, bool model, Action remove)
     {
-        var row = new Grid { ColumnDefinitions = new("18,*,Auto,Auto,Auto"), Margin = new Thickness(3, 3), ColumnSpacing = 4 };
+        var row = new Grid { ColumnDefinitions = new("18,*,Auto,Auto,Auto"), Margin = new Thickness(2, 1), ColumnSpacing = 3 };
         var colors = model ? XylExperimentPalette.Model : XylExperimentPalette.Object;
         Place(row, LeftSvgIcon.Create(model ? "Types/code" : "Types/xyl-object", 16), 0, 0);
         var field = Field(name, rename); field.Foreground = colors.Accent; field.FontWeight = FontWeight.SemiBold;
@@ -60,7 +59,7 @@ internal sealed partial class XylExperimentPanel
     private Control MaterialCard(Guid id, Control header, Control body, bool model)
     {
         var colors = model ? XylExperimentPalette.Model : XylExperimentPalette.Object;
-        var head = new Grid { ColumnDefinitions = new("26,*"), Background = colors.Header };
+        var head = new Grid { ColumnDefinitions = new("24,*"), Background = colors.Header };
         body.IsVisible = !_collapsedMaterials.Contains(id);
         var toggle = Disclosure(body.IsVisible, "", () =>
         {
@@ -70,8 +69,17 @@ internal sealed partial class XylExperimentPanel
         });
         toggle.Width = 24;
         Place(head, toggle, 0, 0); Place(head, header, 0, 1);
-        return new Border { Margin = new Thickness(6, 5, 6, 0), BorderBrush = colors.Border,
+        return new Border { Margin = new Thickness(4, 3, 4, 0), BorderBrush = colors.Border,
             BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, ClipToBounds = true,
             Child = new StackPanel { Children = { head, body } } };
+    }
+    private void UpdateWorkspaceProgress()
+    {
+        if (_running is not null) return;
+        var result = _session.Result;
+        if (result is null || _session.ResultIsStale)
+        { _progress.Value = 0; _progressText.Text = result is null ? "尚未运行" : "配置已修改 · 待运行"; return; }
+        _progress.Maximum = result.PlannedRuns; _progress.Value = result.Samples.Count;
+        _progressText.Text = $"{(result.Cancelled ? "已取消" : "已完成")} · {result.Samples.Count} / {result.PlannedRuns}";
     }
 }

@@ -20,4 +20,8 @@ internal sealed partial class XylMathPanel
         RequireSource();
         (_applyExperimentCopy ?? throw new InvalidOperationException("没有实验模型副本。"))(_session.Definition);
     }
+    internal void StopExperimentCopy()
+    {
+        _timer.Stop(); _applyExperimentCopy = null;
+    }
 }

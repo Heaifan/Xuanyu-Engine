@@ -40,12 +40,12 @@ internal sealed partial class XylExperimentPanel
         _summary.FontWeight = FontWeight.SemiBold; _summary.Foreground = EditorTheme.TextMain;
         _summary.VerticalAlignment = VerticalAlignment.Center; _summary.TextTrimming = TextTrimming.CharacterEllipsis;
         var toggle = ButtonFor("高级设置", () => bar.IsVisible = !bar.IsVisible);
-        var progress = new Grid { ColumnDefinitions = new("*,Auto,100,Auto"), ColumnSpacing = 8, Margin = new Thickness(7, 3) };
+        var progress = new Grid { ColumnDefinitions = new("*,Auto,72,Auto,Auto"), ColumnSpacing = 5, Margin = new Thickness(5, 3) };
         _progressText.VerticalAlignment = VerticalAlignment.Center; _progressText.Foreground = EditorTheme.TextSub;
         _progress.VerticalAlignment = VerticalAlignment.Center; _progress.Foreground = XylExperimentPalette.Experiment.Accent;
         _progress.Height = 6;
         Place(progress, _summary, 0, 0); Place(progress, _progressText, 0, 1);
-        Place(progress, _progress, 0, 2); Place(progress, toggle, 0, 3);
+        Place(progress, _progress, 0, 2); Place(progress, toggle, 0, 3); Place(progress, BuildWorkspaceModes(), 0, 4);
         return new Border { Margin = new Thickness(0, 0, 0, 6), BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, Background = XylExperimentPalette.Zebra,
             Child = new StackPanel { Children = { progress, bar } } };
@@ -66,8 +66,16 @@ internal sealed partial class XylExperimentPanel
     }
     private void AddMaterial(string path, bool model)
     {
-        var resources = _resources ?? throw new InvalidOperationException("请先打开项目。");
-        Edit(() => { if (model) _session.AddModel(resources, path); else _session.AddObject(resources, path); });
+        var before = _session.State;
+        try
+        {
+            var resources = _resources ?? throw new InvalidOperationException("请先打开项目。");
+            Edit(() => { if (model) _session.AddModel(resources, path); else _session.AddObject(resources, path); });
+        }
+        catch (Exception error) { SetOperationNotice("导入失败：" + error.Message, error: true); throw; }
+        RevealWorkspaceMaterials(); string name = Path.GetFileNameWithoutExtension(path), kind = model ? "模型" : "对象";
+        bool duplicate = ReferenceEquals(before, _session.State);
+        SetOperationNotice(duplicate ? $"{kind}已存在：{name} · 未重复导入" : $"{kind}导入成功：{name}", neutral: duplicate);
     }
     private void WireDrop()
     {

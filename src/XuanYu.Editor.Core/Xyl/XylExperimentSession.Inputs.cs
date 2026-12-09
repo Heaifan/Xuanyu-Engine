@@ -15,7 +15,7 @@ public sealed partial class XylExperimentSession
 
     public IReadOnlyDictionary<string, XylExperimentInput> EffectiveInputsFor(XylExperimentPair pair)
     {
-        var model = State.Models.First(m => m.AssetId == pair.ModelId).Model;
+        var model = State.Models.First(m => m.InstanceId == pair.ModelId).Model;
         var item = State.Objects.FirstOrDefault(o => o.Object.Id == pair.ObjectId)?.Object;
         var values = new Dictionary<string, XylExperimentInput>(InputsFor(pair), StringComparer.Ordinal);
         if (item is null) return values;

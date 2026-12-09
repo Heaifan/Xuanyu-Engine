@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Media;
+using Avalonia.Layout;
 using XuanYu.Core.Xyl;
 using XuanYu.Editor.Xyl;
 
@@ -12,51 +12,69 @@ internal sealed partial class XylExperimentPanel
     private static readonly string[] Modes = ["模型默认", "固定值", "对象属性", "范围扫描", "自定义序列", "均匀随机", "自动匹配"];
 
     private Control ParameterRow(XylExperimentPair pair, XylModelParameter parameter, XylExperimentInput? input,
-        XylExperimentInput effective)
+        XylExperimentInput effective, Action? changed = null, bool stacked = false)
     {
-        var row = new Grid { ColumnDefinitions = new("*,100,*,28"), ColumnSpacing = 4, Margin = new Thickness(3, 2) };
-        var mode = new ComboBox { ItemsSource = Modes, SelectedIndex = input is null ? 6 : ModeOf(input), MinWidth = 0 };
-        var text = new TextBox { Text = InputText(effective, parameter), MinWidth = 0 };
-        var properties = _session.State.Objects.SelectMany(o => o.Object.Properties.Where(p => p.Value.IsBoolean == parameter.DefaultValue.IsBoolean)
-            .Select(p => (ObjectId: o.Object.Id, PropertyId: p.Id, Label: o.Object.Name + " / " + p.Name))).ToArray();
-        var bound = new ComboBox { ItemsSource = properties.Select(p => p.Label).ToArray(), MinWidth = 0 };
-        bound.SelectedIndex = effective is XylExperimentInput.Bound b ? Array.FindIndex(properties, p => p.ObjectId == b.ObjectId && p.PropertyId == b.PropertyId) : properties.Length > 0 ? 0 : -1;
-        var editor = new Grid(); editor.Children.Add(text); editor.Children.Add(bound);
-        var hint = Label(""); editor.Children.Add(hint);
-        EditorSelectionStyles.ApplyCombo(mode); EditorSelectionStyles.ApplyCombo(bound);
-        void Update()
-        {
-            bound.IsVisible = mode.SelectedIndex == 2; text.IsVisible = mode.SelectedIndex is 1 or 3 or 4 or 5;
-            hint.IsVisible = mode.SelectedIndex is 0 or 6;
-            hint.Text = mode.SelectedIndex == 0 ? "默认值 " + XylEditRow.FormatValue(parameter.DefaultValue) : "按名称 / 类型 / 单位匹配";
-            text.IsReadOnly = mode.SelectedIndex is 0 or 6;
-            if (mode.SelectedIndex == 0) text.Text = XylEditRow.FormatValue(parameter.DefaultValue);
-            if (mode.SelectedIndex == 6) text.Text = "自动匹配";
-            text.PlaceholderText = mode.SelectedIndex switch { 3 => "起点;终点;步长", 4 => "值;值;值", 5 => "最小;最大", _ => "输入值" };
-        }
+        var field = BuildParameterEditor(parameter, input, effective);
+        var feedback = Label(""); feedback.Foreground = XylExperimentPalette.Error; feedback.IsVisible = false;
         void Commit()
         {
-            Run(() => Edit(() =>
+            try
             {
-                if (mode.SelectedIndex == 6) { _session.ResetInput(pair, parameter.Name); return; }
-                var source = mode.SelectedIndex == 2
-                    ? bound.SelectedIndex >= 0 ? new XylExperimentInput.Bound(properties[bound.SelectedIndex].ObjectId, properties[bound.SelectedIndex].PropertyId)
-                        : throw new InvalidOperationException("请选择匹配类型的对象属性。")
-                    : ParseInput(mode.SelectedIndex, text.Text ?? "", parameter.DefaultValue.IsBoolean);
-                _session.SetInput(pair, parameter.Name, source);
-            }));
+                ApplyExperimentParameter(pair, parameter, field.Read());
+                feedback.IsVisible = false; changed?.Invoke();
+            }
+            catch (Exception error)
+            {
+                _status("实验：" + error.Message); _summary.Text = error.Message;
+                SetOperationNotice("输入设置失败：" + error.Message, error: true);
+                feedback.Text = error.Message; feedback.IsVisible = true;
+            }
         }
-        mode.SelectionChanged += (_, _) =>
+        var apply = ButtonFor("应用输入", Commit); apply.HorizontalAlignment = HorizontalAlignment.Stretch;
+        field.View.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
-            if (mode.SelectedIndex is 1 or 3 or 4 or 5) text.Text = mode.SelectedIndex == ModeOf(effective)
-                ? InputText(effective, parameter) : XylEditRow.FormatValue(parameter.DefaultValue);
-            Update();
-        };
-        text.KeyDown += (_, e) => { if (e.Key == Key.Enter) { Commit(); e.Handled = true; } };
-        var label = Label(parameter.Name + (parameter.Unit.Length == 0 ? "" : " / " + parameter.Unit));
-        label.Foreground = XylExperimentPalette.Object.Accent; label.FontWeight = FontWeight.SemiBold;
-        Place(row, label, 0, 0); Place(row, mode, 0, 1); Place(row, editor, 0, 2);
-        Place(row, ExperimentTool("应用", "M3 8 L6 11 L13 4", Commit, true, XylExperimentPalette.Experiment.Accent), 0, 3);
-        Update(); return row;
+            if (e.Key == Key.Enter && e.Source is TextBox) { Commit(); e.Handled = true; }
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        return new StackPanel { Spacing = 6, Children = { Label("输入参数 · " + PortName(parameter.Name, parameter.Unit)), field.View, apply, feedback } };
+    }
+
+    private void ApplyExperimentParameter(XylExperimentPair pair, XylModelParameter parameter, XylExperimentInput? source)
+    {
+        Edit(() =>
+        {
+            if (source is null) _session.ResetInput(pair, parameter.Name);
+            else _session.SetInput(pair, parameter.Name, source);
+        });
+        SetOperationNotice("输入设置已应用：" + parameter.Name);
+    }
+
+    private (Control View, Func<XylExperimentInput?> Read) BuildParameterEditor(XylModelParameter parameter,
+        XylExperimentInput? input, XylExperimentInput effective, bool compact = false)
+    {
+        bool boolean = parameter.DefaultValue.IsBoolean;
+        int[] modes = boolean ? [0, 1, 2, 4, 6] : [0, 1, 2, 3, 4, 5, 6];
+        var mode = new ComboBox { ItemsSource = modes.Select(i => Modes[i]).ToArray(),
+            SelectedIndex = Array.IndexOf(modes, input is null ? 6 : ModeOf(input)), HorizontalAlignment = HorizontalAlignment.Stretch };
+        EditorSelectionStyles.ApplyCombo(mode);
+        var body = new StackPanel { Spacing = 6 }; var host = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        var type = Label("输入方式 · " + (boolean ? "boolean" : "float64") + (parameter.Unit.Length == 0 ? "" : " / " + parameter.Unit));
+        if (compact)
+        {
+            var line = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 8 };
+            Place(line, type, 0, 0); Place(line, mode, 0, 1); body.Children.Add(line);
+        }
+        else { body.Children.Add(type); body.Children.Add(mode); }
+        body.Children.Add(host);
+        var drafts = new Dictionary<int, (Control View, Func<XylExperimentInput?> Read)>();
+        Func<XylExperimentInput?> read = null!;
+        void Render()
+        {
+            int index = modes[mode.SelectedIndex];
+            if (!drafts.TryGetValue(index, out var fields))
+                drafts.Add(index, fields = BuildInputFields(parameter, effective, index, compact));
+            host.Content = fields.View; read = fields.Read;
+        }
+        mode.SelectionChanged += (_, _) => Render(); Render();
+        return (body, () => read());
     }
 }

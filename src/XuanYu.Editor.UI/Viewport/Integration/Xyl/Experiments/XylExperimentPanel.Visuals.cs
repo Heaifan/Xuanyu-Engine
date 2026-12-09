@@ -32,13 +32,13 @@ internal sealed partial class XylExperimentPanel
         detail.FontSize = 11;
         var row = new Grid { ColumnDefinitions = new("42,*"), ColumnSpacing = 8 };
         Place(row, icon, 0, 0); Place(row, new StackPanel { Spacing = 4, Children = { title, detail } }, 0, 1);
-        return new Border { Margin = new Thickness(8), Padding = new Thickness(10), Background = XylExperimentPalette.Zebra,
+        return new Border { Margin = new Thickness(4), Padding = new Thickness(6), Background = XylExperimentPalette.Zebra,
             BorderBrush = colors.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, Child = row };
     }
     private static Control PortColumn(string title, IEnumerable<string> ports, IBrush accent, IBrush background)
     {
         var caption = Label(title); caption.Foreground = accent; caption.FontWeight = FontWeight.SemiBold; caption.FontSize = 11;
-        var body = new StackPanel { Spacing = 3, Children = { caption } };
+        var body = new StackPanel { Spacing = 2, Children = { caption } };
         foreach (string port in ports)
         {
             var text = Label(port); text.Foreground = EditorTheme.TextMain; text.FontSize = 12;
@@ -47,7 +47,7 @@ internal sealed partial class XylExperimentPanel
                 VerticalAlignment = VerticalAlignment.Center }, 0, 0);
             Place(row, text, 0, 1); body.Children.Add(row);
         }
-        return new Border { Background = background, Padding = new Thickness(7, 5),
+        return new Border { Background = background, Padding = new Thickness(5, 3),
             CornerRadius = EditorControlStyles.Radius, Child = body };
     }
     private string AssetPath(Guid id)

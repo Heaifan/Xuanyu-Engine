@@ -20,13 +20,13 @@ public sealed partial class XylExperimentSession
     }
     public void ReplaceModelMaterial(Guid id, IXylExecutableModel model)
     {
-        var current = State.Models.Single(m => m.AssetId == id);
+        var current = State.Models.Single(m => m.InstanceId == id);
         var parameters = model.Parameters.ToDictionary(p => p.Name, StringComparer.Ordinal);
         var inputs = State.Inputs.ToDictionary(p => p.Key, p => p.Key.ModelId != id ? p.Value :
             (IReadOnlyDictionary<string, XylExperimentInput>)p.Value.Where(v =>
                 parameters.TryGetValue(v.Key, out var next) && current.Model.Parameters.Any(old =>
                     old.Name == next.Name && old.DefaultValue.IsBoolean == next.DefaultValue.IsBoolean && old.Unit == next.Unit))
                 .ToDictionary(v => v.Key, v => v.Value));
-        Commit(State with { Models = State.Models.Select(m => m.AssetId == id ? m with { Model = model } : m).ToArray(), Inputs = inputs });
+        Commit(State with { Models = State.Models.Select(m => m.InstanceId == id ? m with { Model = model } : m).ToArray(), Inputs = inputs });
     }
 }

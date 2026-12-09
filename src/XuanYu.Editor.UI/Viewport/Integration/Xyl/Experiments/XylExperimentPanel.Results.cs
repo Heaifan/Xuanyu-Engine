@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylExperimentPanel
 {
     private const int PageSize = 50;
-    private void RenderResults()
+    private void RenderRawResults()
     {
         _results.Children.Clear(); _resultTools.Content = null;
         if (_session.Result is not { } result || _session.ResultState is not { } state)
@@ -39,7 +39,7 @@ internal sealed partial class XylExperimentPanel
         foreach (var s in samples)
         {
             string name = state.Objects.FirstOrDefault(o => o.Object.Id == s.ObjectId)?.Object.Name ?? "—";
-            string model = state.Models.First(m => m.AssetId == s.ModelId).Name;
+            string model = state.Models.First(m => m.InstanceId == s.ModelId).Name;
             string[] values = [(++number).ToString(), name, model, (s.CombinationIndex + 1).ToString(), (s.RepeatIndex + 1).ToString(),
                 ..inputs.Select(n => ReadValue(s.Inputs, n)), ..outputs.Select(n => ReadValue(s.Outputs, n)), s.Error ?? "成功"];
             _results.Children.Add(ResultRow(values, inputs.Length, false, number % 2 == 0, s.Succeeded));

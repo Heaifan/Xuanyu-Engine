@@ -23,9 +23,9 @@ internal sealed partial class XylObjectPanel : Grid
     private bool _rendering;
     public Control Toolbar { get; }
 
-    public XylObjectPanel(Action<string> status)
+    public XylObjectPanel(Action<string> status, bool experimentCopy = false)
     {
-        _status = status;
+        _status = status; _experimentCopy = experimentCopy;
         ColumnDefinitions = new("*,6,330");
         ColumnDefinitions[0].MinWidth = 340; ColumnDefinitions[2].MinWidth = 220;
         Toolbar = BuildTools();
@@ -54,7 +54,9 @@ internal sealed partial class XylObjectPanel : Grid
         AddHandler(KeyDownEvent, (_, e) =>
         {
             if (e.Key == Key.S && e.KeyModifiers == KeyModifiers.Control)
-            { e.Handled = true; Run(SaveSelected); }
+            { e.Handled = true; if (_experimentCopy) Run(ApplyExperimentCopy); else Run(SaveSelected); }
+            else if (_experimentCopy && e.Key == Key.S && e.KeyModifiers.HasFlag(KeyModifiers.Control))
+            { e.Handled = true; _status("实验副本不支持另存原始资产。"); }
             else if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && (e.Key is Key.Z or Key.Y) &&
                 (!_json.IsKeyboardFocusWithin || !_sourceDraft))
             { e.Handled = true; Run(() => ObjectHistory(e.Key == Key.Y || e.KeyModifiers.HasFlag(KeyModifiers.Shift))); }

@@ -7,9 +7,9 @@ namespace XuanYu.Editor.UI.Left;
 internal sealed partial class LeftProjectPanel
 {
     internal void ShowPrompt(string title, string message, Control? input,
-        string confirmLabel, Action commit, Control? anchor = null)
+        string confirmLabel, Action commit, Control? anchor = null, double maxWidth = 360, Action<Action>? bindConfirm = null)
     {
-        var content = new StackPanel { Spacing = 8, MaxWidth = 360 };
+        var content = new StackPanel { Spacing = 8, MaxWidth = maxWidth };
         content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
         if (input is not null) content.Children.Add(input);
         var error = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub };
@@ -19,11 +19,10 @@ internal sealed partial class LeftProjectPanel
         EditorControlStyles.ApplyButton(cancel);
         EditorControlStyles.ApplyButton(confirm);
         var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        footer.Children.Add(cancel);
-        footer.Children.Add(confirm);
+        footer.Children.Add(cancel); footer.Children.Add(confirm);
         var dialog = new CenteredEditorDialog { Title = title, Content = content, Footer = footer };
         cancel.Click += (_, _) => dialog.Hide();
-        confirm.Click += (_, _) =>
+        void Confirm()
         {
             try
             {
@@ -36,7 +35,8 @@ internal sealed partial class LeftProjectPanel
                 error.Text = exception.Message;
                 _wb.Log.Write($"[XYA/项目] 操作失败：{exception.Message}");
             }
-        };
+        }
+        confirm.Click += (_, _) => Confirm(); bindConfirm?.Invoke(Confirm);
         dialog.ShowAt(anchor ?? this);
     }
 }

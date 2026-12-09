@@ -46,6 +46,13 @@ internal sealed partial class EditorCanvas2D : Grid
     }
     internal void FitAll() { _fitPending = true; ResizeView(); }
     internal void ResetZoom() { _camera.ResetScale(); Publish(); }
+    internal void ResetViewAtOrigin()
+    {
+        _fitPending = false;
+        _camera.ResetScale();
+        var origin = ToScreen(new Point(0, 0));
+        _camera.Pan(-origin.X, -origin.Y); Publish();
+    }
     internal void ToggleGrid() { _grid.IsVisible = !_grid.IsVisible; }
     internal void Reveal(Control item)
     {
