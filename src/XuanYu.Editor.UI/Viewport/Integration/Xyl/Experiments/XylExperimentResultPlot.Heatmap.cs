@@ -17,7 +17,7 @@ internal sealed partial class XylExperimentResultPlot
         return new Rect(X(plot, index) - width / 2, Y(plot, _values[index]!.Value) - height / 2, width, height);
     }
 
-    private void DrawHeat(DrawingContext context, Rect plot)
+    private void DrawHeat(XylExperimentPlotPainter context, Rect plot)
     {
         for (int i = 0; i < _values.Count; i++)
         {
@@ -33,7 +33,7 @@ internal sealed partial class XylExperimentResultPlot
     internal static IBrush HeatInk(double t) => new SolidColorBrush(Color.FromRgb(
         (byte)(237 - 181 * t), (byte)(244 - 169 * t), (byte)(226 - 121 * t)));
 
-    private void DrawHeatAxes(DrawingContext context, Rect plot)
+    private void DrawHeatAxes(XylExperimentPlotPainter context, Rect plot)
     {
         var grid = new Pen(XylExperimentPalette.GridLine, 1);
         context.DrawRectangle(null, grid, plot);
@@ -49,7 +49,7 @@ internal sealed partial class XylExperimentResultPlot
         {
             double y = Y(plot, i), height = plot.Height / (heat.YLabels.Length * _y.Span);
             if (y < plot.Y || y > plot.Bottom || i % Math.Max(1, (int)Math.Ceiling(22 / height)) != 0) continue;
-            var text = Text(heat.YLabels[i]); context.DrawText(text, new Point(Math.Max(0, plot.X - 8 - text.Width), y - 7));
+            string value = heat.YLabels[i]; var text = Text(value); context.DrawText(value, text, new Point(Math.Max(0, plot.X - 8 - text.Width), y - 7));
         }
     }
 

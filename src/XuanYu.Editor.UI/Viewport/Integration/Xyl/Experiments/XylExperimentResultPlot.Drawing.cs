@@ -5,7 +5,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylExperimentResultPlot
 {
-    private void DrawAxes(DrawingContext context, Rect plot)
+    private void DrawAxes(XylExperimentPlotPainter context, Rect plot)
     {
         if (_heat is not null) { DrawHeatAxes(context, plot); return; }
         var grid = new Pen(XylExperimentPalette.GridLine, 1);
@@ -14,8 +14,8 @@ internal sealed partial class XylExperimentResultPlot
         {
             double y = plot.Bottom - plot.Height * i / ticks;
             context.DrawLine(grid, new Point(plot.X, y), new Point(plot.Right, y));
-            var text = Text(ValueAt((double)i / ticks).ToString("G4"));
-            context.DrawText(text, new Point(Math.Max(0, plot.X - 8 - text.Width), y - 7));
+            string value = ValueAt((double)i / ticks).ToString("G4"); var text = Text(value);
+            context.DrawText(value, text, new Point(Math.Max(0, plot.X - 8 - text.Width), y - 7));
         }
         context.DrawLine(grid, new Point(plot.X, plot.Y), new Point(plot.X, plot.Bottom));
         if (_scatterX is not null) { DrawScatterTicks(context, plot); return; }
@@ -30,7 +30,7 @@ internal sealed partial class XylExperimentResultPlot
 
     private double Slot(Rect plot) => plot.Width / (SlotCount * _x.Span);
 
-    private void DrawBars(DrawingContext context, Rect plot)
+    private void DrawBars(XylExperimentPlotPainter context, Rect plot)
     {
         double width = BarWidth(plot), baseline = Y(plot, 0);
         context.DrawLine(new Pen(EditorTheme.TextSub, 1), new Point(plot.X, baseline), new Point(plot.Right, baseline));
@@ -45,7 +45,7 @@ internal sealed partial class XylExperimentResultPlot
         }
     }
 
-    private void DrawSamples(DrawingContext context, Rect plot)
+    private void DrawSamples(XylExperimentPlotPainter context, Rect plot)
     {
         var pen = new Pen(Ink(0), 1.5);
         Point? previous = null;

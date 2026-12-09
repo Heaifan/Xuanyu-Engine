@@ -14,7 +14,7 @@ public static class ProjectPreviewData
     public static ProjectPreviewKind Kind(ProjectFileNode node) => node.Kind switch
     {
         ProjectResourceKind.XylObject => ProjectPreviewKind.Object,
-        ProjectResourceKind.Json => ProjectPreviewKind.Json,
+        ProjectResourceKind.Json or ProjectResourceKind.XylExperiment => ProjectPreviewKind.Json,
         ProjectResourceKind.Scene => ProjectPreviewKind.Scene,
         ProjectResourceKind.Vector => ProjectPreviewKind.Vector,
         ProjectResourceKind.Image => ProjectPreviewKind.Image,

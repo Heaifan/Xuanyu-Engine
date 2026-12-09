@@ -12,7 +12,7 @@ internal sealed partial class XylExperimentPanel
 {
     private static readonly FontFamily ExperimentMathFont = new("Cambria Math, STIX Two Math, DejaVu Serif");
 
-    private static Control FormulaPreview(XylExperimentModelEntry item)
+    private static Control FormulaPreview(XylExperimentModelEntry item, bool inNode = false)
     {
         var equations = new StackPanel { Spacing = 5 };
         switch (item.Model)
@@ -41,10 +41,23 @@ internal sealed partial class XylExperimentPanel
         if (equations.Children.Count == 0) equations.Children.Add(Label("无自由公式"));
         var caption = Label("公式 · 实验模型");
         caption.Foreground = XylExperimentPalette.Model.Accent; caption.FontWeight = FontWeight.SemiBold;
+        var body = FormulaBody(equations, inNode);
+        return new Border { Background = XylExperimentPalette.Model.Header, CornerRadius = EditorControlStyles.Radius,
+            Padding = new Thickness(7, 5), Child = new StackPanel { Spacing = 3, Children = { caption, body } } };
+    }
+
+    private static Control FormulaBody(StackPanel equations, bool inNode)
+    {
+        if (inNode)
+        {
+            equations.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            if (equations.DesiredSize.Width <= NodeWidth - 16) return equations;
+        }
         var scroll = new ScrollViewer { Content = equations, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, HorizontalContentAlignment = HorizontalAlignment.Stretch };
-        return new Border { Background = XylExperimentPalette.Model.Header, CornerRadius = EditorControlStyles.Radius,
-            Padding = new Thickness(7, 5), Child = new StackPanel { Spacing = 3, Children = { caption, scroll } } };
+        // 节点在挂入画布之前确定高度，滚动模板此时可能还未完成测量。
+        if (inNode) scroll.Height = Math.Ceiling(equations.DesiredSize.Height) + 20;
+        return scroll;
     }
 
     private static Control Equation(XylModelOutput formula, IReadOnlySet<string>? aliases = null)

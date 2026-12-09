@@ -10,7 +10,7 @@ internal sealed partial class XylExperimentResultPlot
     private double SlotPosition(int i) => i / _seriesCount + (_bars && _seriesCount > 1
         ? (i % _seriesCount + .5) / _seriesCount : .5);
 
-    private void DrawMultiLines(DrawingContext context, Rect plot)
+    private void DrawMultiLines(XylExperimentPlotPainter context, Rect plot)
     {
         int first = Math.Max(0, (int)Math.Floor(_x.Start * SlotCount) - 1);
         int last = Math.Min(SlotCount - 1, (int)Math.Ceiling(_x.End * SlotCount));

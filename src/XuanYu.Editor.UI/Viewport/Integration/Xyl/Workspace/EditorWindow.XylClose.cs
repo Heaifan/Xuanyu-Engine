@@ -38,7 +38,7 @@ public sealed partial class EditorWindow
             return;
         }
         e.Cancel = true;
-        _leftPanel.ProjectPanel.ShowPrompt("退出编辑器", "XYL 有未保存对象或源码草稿。取消后可返回保存。",
+        _leftPanel.ProjectPanel.ShowPrompt("退出编辑器", "XYL 有未保存对象、模型或实验配置。取消后可返回保存。",
             null, "放弃并退出", () =>
             {
                 panel.SaveWorkspaceState(required: true); _exitXylApproved = true;

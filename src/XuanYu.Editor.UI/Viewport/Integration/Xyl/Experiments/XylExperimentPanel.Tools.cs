@@ -12,6 +12,12 @@ internal sealed partial class XylExperimentPanel
     private Control BuildTools()
     {
         var bar = Line();
+        bar.Children.Add(ExperimentTool("新建实验", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", () => Run(NewExperiment), true));
+        bar.Children.Add(ExperimentTool("保存实验 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => SaveExperiment(), true));
+        bar.Children.Add(ExperimentTool("另存为 Ctrl+Shift+S", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveExperiment(true), true));
+        bar.Children.Add(ExperimentTool("导入实验工程 JSON / ZIP", "M2 3 H7 L9 5 H14 V13 H2 Z M8 4 V10 M5 7 L8 10 L11 7", ImportExperimentProject, true));
+        bar.Children.Add(ExperimentTool("导出实验工程 JSON / ZIP", "M2 3 H7 L9 5 H14 V13 H2 Z M8 10 V4 M5 7 L8 4 L11 7", ExportExperimentProject, true));
+        bar.Children.Add(EditorContainerLayout.Divider());
         bar.Children.Add(ExperimentTool("对象", "M8 2 V14 M2 8 H14", () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent));
         bar.Children.Add(ExperimentTool("模型", "M8 2 V14 M2 8 H14", () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent));
         bar.Children.Add(ExperimentTool("添加选中项", "M2 3 H7 L9 5 H14 V13 H2 Z M8 6 V12 M5 9 H11", () => Run(AddSelected)));

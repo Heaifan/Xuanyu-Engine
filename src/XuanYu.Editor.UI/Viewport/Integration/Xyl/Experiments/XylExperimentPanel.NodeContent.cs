@@ -41,7 +41,7 @@ internal sealed partial class XylExperimentPanel
         foreach (var port in item.Model.OutputPorts)
             rows.Children.Add(NodeLine(PortName(port.Name, port.Unit), "输出", false, XylExperimentPalette.Model.Accent, "输出 · " + PortName(port.Name, port.Unit)));
         if (rows.Children.Count == 0) rows.Children.Add(NodeLine("无端口", "", null, XylExperimentPalette.Model.Accent, "无端口"));
-        rows.Children.Add(FormulaPreview(item));
+        rows.Children.Add(FormulaPreview(item, inNode: true));
         return rows;
     }
 

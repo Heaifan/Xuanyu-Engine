@@ -45,21 +45,25 @@ internal sealed partial class XylExperimentResultPlot : Control
     public override void Render(DrawingContext context)
     {
         base.Render(context);
+        if (DrawChart(new XylExperimentPlotPainter(context)) is not Rect plot) return;
+        using (context.PushClip(plot)) { DrawInspection(context, plot); DrawSelection(context, plot); }
+    }
+
+    private Rect? DrawChart(XylExperimentPlotPainter context)
+    {
         context.DrawRectangle(EditorTheme.PanelBg, null, new Rect(Bounds.Size));
-        if (!TryPlot(out var plot))
-        { DrawText(context, "请扩大结果区域", new Point(8, 8)); return; }
-        if (!_hasValues) { DrawText(context, "本组没有有效数值", new Point(90, 30)); return; }
+        if (!TryPlot(out var plot)) { DrawText(context, "请扩大结果区域", new Point(8, 8)); return null; }
+        if (!_hasValues) { DrawText(context, "本组没有有效数值", new Point(90, 30)); return null; }
         DrawAxes(context, plot);
-        using (context.PushClip(plot))
+        context.Clip(plot, () =>
         {
             if (_heat is not null) DrawHeat(context, plot);
             else if (_seriesCount > 1 && !_bars) DrawMultiLines(context, plot);
             else if (_scatterX is not null) DrawScatter(context, plot);
             else if (_boxes is not null) DrawBoxes(context, plot);
             else if (_bars) DrawBars(context, plot); else DrawSamples(context, plot);
-            DrawInspection(context, plot);
-            DrawSelection(context, plot);
-        }
+        });
+        return plot;
     }
 
     private bool TryPlot(out Rect plot)
@@ -89,7 +93,7 @@ internal sealed partial class XylExperimentResultPlot : Control
     private string AxisLabel(int i) => _labels?[i] ?? (i / _seriesCount + 1).ToString(CultureInfo.CurrentCulture);
     private static FormattedText Text(string value) => new(value, CultureInfo.CurrentCulture,
         FlowDirection.LeftToRight, Typeface.Default, 12, EditorTheme.TextMain);
-    private static void DrawText(DrawingContext context, string value, Point point) => context.DrawText(Text(value), point);
-    private static void DrawCentered(DrawingContext context, string value, double x, double y)
-    { var text = Text(value); context.DrawText(text, new Point(x - text.Width / 2, y)); }
+    private static void DrawText(XylExperimentPlotPainter context, string value, Point point) => context.DrawText(value, Text(value), point);
+    private static void DrawCentered(XylExperimentPlotPainter context, string value, double x, double y)
+    { var text = Text(value); context.DrawText(value, text, new Point(x - text.Width / 2, y)); }
 }

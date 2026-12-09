@@ -35,12 +35,12 @@ internal sealed partial class XylExperimentPanel : Grid
         _showModelCopy = showModelCopy; _showObjectCopy = showObjectCopy; _returnFromCopy = returnFromCopy;
         _showModelEditor = showModelEditor;
         Toolbar = BuildTools(); BuildFixedLayout();
-        WireDrop(); Refresh();
+        WireDrop(); Refresh(); MarkExperimentSaved(null);
     }
     internal void Bind(ProjectContext context, LeftProjectPanel commands)
     { if (!ReferenceEquals(_resources, context.Resources)) End(); _resources = context.Resources; _commands = commands; }
     internal void End()
-    { _running?.Cancel(); _running = null; _resources = null; _commands = null; _session.Reset(); _page = 0; _progress.Value = 0; _progressText.Text = "尚未运行"; _collapsedMaterials.Clear(); _inputExpanded.Clear(); _inputObjects.Clear(); _advancedSettings.IsVisible = false; ResetNodes(); Refresh(); SetOperationNotice("等待导入对象或模型", neutral: true); }
+    { _running?.Cancel(); _running = null; _resources = null; _commands = null; _session.Reset(); ResetExperimentPresentation(); Refresh(); MarkExperimentSaved(null); SetOperationNotice("等待导入对象或模型", neutral: true); }
     private void Run(Action action)
     { try { action(); } catch (Exception error) { _status("实验：" + error.Message); _summary.Text = error.Message; SetOperationNotice("操作失败：" + error.Message, error: true); } }
     private void Edit(Action action)

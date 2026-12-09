@@ -46,11 +46,12 @@ public sealed partial class EditorWindow
     private bool TryOpenXylObject(string path)
     {
         var kind = ProjectResourceTypes.Classify(Path.GetFileName(path), false);
-        if (kind is not (ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel)) return false;
+        if (kind is not (ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment)) return false;
         OpenSimulationLabView();
         if (_simulationLabHost.Content is XylPanel panel)
         {
             if (kind == ProjectResourceKind.XylObject) panel.OpenObjectAsset(path);
+            else if (kind == ProjectResourceKind.XylExperiment) panel.OpenExperimentAsset(path);
             else panel.OpenModelAsset(path);
         }
         return true;

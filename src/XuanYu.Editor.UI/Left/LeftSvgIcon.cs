@@ -35,6 +35,7 @@ internal static class LeftSvgIcon
             ".xylobj" => "Types/xyl-object",
             ".xylmodel" => "Types/code",
             ".xylcomposite" => "Types/model",
+            ".xylexperiment" => "Types/data",
             ".json" or ".yaml" or ".yml" or ".dem" or ".tif" => "Types/data",
             ".xyscene" or ".xyproject" => "Nodes/scene",
             ".png" or ".jpg" or ".jpeg" or ".webp" or ".svg" => "Types/image",

@@ -9,6 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylExperimentPanel
 {
     private static readonly string[] ObjectColors = ["#3979BC", "#C46B26", "#27866B", "#8057B5", "#B94A4A", "#168A99", "#9A6B21", "#AD5389"];
+    private XylExperimentPlotLegend[] _plotExportLegend = [];
 
     private IBrush ObjectInk(Guid? id)
     {
@@ -26,6 +27,7 @@ internal sealed partial class XylExperimentPanel
     private void AddObjectLegend(WrapPanel tools, IEnumerable<(int CaseIndex, Guid? ObjectId)> groups)
     {
         var entries = groups.DistinctBy(g => g.ObjectId).ToArray();
+        _plotExportLegend = entries.Select(g => new XylExperimentPlotLegend(AnalysisGroupName(g.CaseIndex, g.ObjectId), ObjectInk(g.ObjectId))).ToArray();
         if (entries.Length <= 3)
         {
             foreach (var group in entries) tools.Children.Add(LegendItem(group.CaseIndex, group.ObjectId));

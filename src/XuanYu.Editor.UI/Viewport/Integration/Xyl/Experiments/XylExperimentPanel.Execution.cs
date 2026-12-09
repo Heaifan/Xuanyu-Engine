@@ -28,10 +28,12 @@ internal sealed partial class XylExperimentPanel
                 });
             }));
             if (!ReferenceEquals(_running, cancellation)) return;
+            _history.Append(state, result, DateTimeOffset.UtcNow);
             _session.AcceptResult(state, result); _page = 0;
             _progress.Value = result.Samples.Count;
             _progressText.Text = $"{(result.Cancelled ? "已取消" : "已完成")} · {result.Samples.Count} / {result.PlannedRuns}";
             _status("实验：" + _progressText.Text); RenderResults();
+            SetOperationNotice($"已添加实验记录 · {_history.Records.Count} 条 · Ctrl+S 保存");
             if (!result.Cancelled) SetWorkspaceMode(WorkspaceMode.Results);
         }
         catch (Exception e)

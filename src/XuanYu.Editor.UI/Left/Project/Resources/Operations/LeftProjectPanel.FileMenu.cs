@@ -29,13 +29,14 @@ internal sealed partial class LeftProjectPanel
         var paste = Item("粘贴    Ctrl+V", () => PasteResourcesAsync(target));
         var move = Item("移动到…", () => MoveResourcesAsync(target));
         var export = Item("导出原文件", () => ExportResourcesAsync(target));
+        var exportExperiment = Item("导出实验工程 JSON / ZIP", () => ExportExperimentResourceAsync(target));
         var delete = Item("永久删除资源    Del", () => DeleteResourcesAsync(target));
         var locate = Item("在资源管理器中定位", () =>
         { if ((target ?? SelectedNode) is { } node) LocateInManager(node.Path); return Task.CompletedTask; });
         var append = Item("追加初始化资源…", AppendStarterAsync);
         var menu = new ContextMenu();
         foreach (var entry in new object[] { open, openScene, saveScene, create, file, import, importDirectory, append, new Separator(),
-            rename, cut, copy, paste, move, export, delete, locate, new Separator(),
+            rename, cut, copy, paste, move, export, exportExperiment, delete, locate, new Separator(),
             ProjectMenuItem("刷新资源", RefreshProjectAsync), ProjectMenuItem("打开项目目录", ShowProjectDirectoryAsync),
             ProjectMenuItem("关闭项目", CloseProjectAsync) }) menu.Items.Add(entry);
         MenuItem? createEntity = target is not null && IsActiveSceneNode(target) ? _sceneCommands.CreateUnifiedCreateItem() : null;
@@ -57,6 +58,7 @@ internal sealed partial class LeftProjectPanel
             rename.IsVisible = manage && single;
             cut.IsVisible = move.IsVisible = delete.IsVisible = manage && valid;
             copy.IsVisible = export.IsVisible = active && valid;
+            exportExperiment.IsVisible = manage && single && selected?.Kind == ProjectResourceKind.XylExperiment;
             paste.IsVisible = active && !mixed && _resourceClipboard.Count > 0 && (!_cutResources || manage);
             locate.IsVisible = active && _wb.CurrentId != PageId.Project && single;
         };

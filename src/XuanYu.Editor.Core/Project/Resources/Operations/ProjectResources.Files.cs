@@ -24,6 +24,7 @@ public sealed partial class ProjectResources
         string path = Path.GetFullPath(source);
         if (!File.Exists(path) || (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
             throw new IOException("导入需要存在的普通文件。");
+        if (IsXylExperimentProject(path)) return ImportXylExperimentProject(path);
         string target = Destination(parent, Path.GetFileName(path));
         RequireTransfer(path, target);
         CopyFile(path, target, true);

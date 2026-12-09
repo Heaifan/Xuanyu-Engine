@@ -17,7 +17,7 @@ internal sealed partial class XylExperimentResultPlot
 
     private IBrush Ink(int i) => _colors?[i] ?? (_bars ? XylExperimentPalette.Experiment.Accent : XylExperimentPalette.Object.Accent);
 
-    private void DrawScatter(DrawingContext context, Rect plot)
+    private void DrawScatter(XylExperimentPlotPainter context, Rect plot)
     {
         var visible = new Dictionary<Point, List<IBrush>>();
         for (int i = 0; i < _values.Count; i++)
@@ -36,7 +36,7 @@ internal sealed partial class XylExperimentResultPlot
             }
     }
 
-    private void DrawScatterTicks(DrawingContext context, Rect plot)
+    private void DrawScatterTicks(XylExperimentPlotPainter context, Rect plot)
     {
         int ticks = Math.Clamp((int)(plot.Width / 100), 1, 6);
         for (int i = 0; i <= ticks; i++)
@@ -47,7 +47,7 @@ internal sealed partial class XylExperimentResultPlot
         }
     }
 
-    private void DrawBoxes(DrawingContext context, Rect plot)
+    private void DrawBoxes(XylExperimentPlotPainter context, Rect plot)
     {
         double half = Math.Min(24, Slot(plot) * 0.3);
         for (int i = FirstVisible; i <= LastVisible; i++)

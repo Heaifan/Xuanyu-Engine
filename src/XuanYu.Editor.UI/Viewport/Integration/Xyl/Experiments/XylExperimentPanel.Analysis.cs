@@ -37,7 +37,7 @@ internal sealed partial class XylExperimentPanel
         _analysisChartBody.IsVisible = charts;
         _analysisChartBody.Content = null;
         if (result is null || _session.ResultState is null)
-        { RenderRawResults(); return; }
+        { RenderRawResults(); _resultTools.Content = HistoryButton(); return; }
         if (_analysisMode == 0) RenderRawResults();
         else { _results.Children.Clear(); _resultTools.Content = null; }
         var previous = _resultTools.Content as Control;
@@ -51,6 +51,9 @@ internal sealed partial class XylExperimentPanel
             tabs.Children.Add(AnalysisButton(names[i], _analysisMode == i,
                 () => { _analysisMode = mode; RenderResults(); }));
         }
+        tabs.Children.Add(HistoryButton());
+        tabs.Children.Add(AnalysisButton("报告 / 数据", false, ExportExperimentReport));
+        tabs.Children.Add(AnalysisButton("复制 CSV", false, CopyExperimentCsv));
         tools.Children.Add(tabs);
         if (previous is not null) tools.Children.Add(previous);
         if (_analysisMode != 0) RenderAnalysis(result, tools, tabs);
