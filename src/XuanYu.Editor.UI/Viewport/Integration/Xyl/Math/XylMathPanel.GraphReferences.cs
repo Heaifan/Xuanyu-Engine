@@ -35,7 +35,7 @@ internal sealed partial class XylMathPanel
         var definition = XylMathReferenceInsertion.Add(_session.Definition, id, model, Path.GetFileNameWithoutExtension(path));
         _session.ApplyDefinition(definition);
         var key = (XylMathNodeKind.Reference, definition.Formulas[^1].Name);
-        if (position is Point p) _positions[key] = new Point(Math.Max(0, p.X), Math.Max(0, p.Y));
+        if (position is Point p) _positions[key] = p;
         _graphSelection = key; Refresh(true);
         _status("已添加模型调用：" + definition.Formulas[^1].Name + " = " + definition.Formulas[^1].Expression);
     }

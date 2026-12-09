@@ -24,10 +24,12 @@ internal sealed partial class XylPanel
         _modelResources = context.Resources;
         _modelCommands = commands;
         _compositePanel.Bind(context.Resources, commands); _mathPanel.Bind(context, commands);
+        Experiment.Bind(context, commands);
     }
 
     private void EndModelSession()
     {
+        Experiment.End();
         _compositePanel.End(); _compositeActive = false; _mathPanel.End(); _mathActive = true;
         _modelResources = null; _modelCommands = null;
         _modelSelection = null; _modelSession.New(XylEditDocument.Blank()); Refresh(true);

@@ -15,7 +15,7 @@ internal sealed partial class XylMathPanel : Grid
     private readonly XylMathEditSession _session = new();
     private readonly Action<string> _status;
     private readonly Action<string, Control, Action> _dialog;
-    private readonly StackPanel _table = new() { Margin = new Thickness(8), Spacing = 8 };
+    private readonly StackPanel _table = new() { Margin = new Thickness(6), Spacing = 6 };
     private readonly TextBlock _result = new() { Margin = new Thickness(8, 4), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
     private ProjectResources? _resources;
     private LeftProjectPanel? _commands;
@@ -24,9 +24,9 @@ internal sealed partial class XylMathPanel : Grid
     internal Guid? AssetId => _session.AssetId;
     internal bool HasPendingEdits => _session.IsDirty || (_source.Text ?? "") != _snapshot || _formDraft || HasPendingNames;
 
-    internal XylMathPanel(Action<string> status, Action newModel, Action<string, Control, Action> dialog)
+    internal XylMathPanel(Action<string> status, Action newModel, Action<string, Control, Action> dialog, bool experimentCopy = false)
     {
-        _status = status; _dialog = dialog; Toolbar = BuildTools(newModel);
+        _status = status; _dialog = dialog; _experimentCopy = experimentCopy; Toolbar = BuildTools(newModel);
         ColumnDefinitions = new("*,6,300");
         ColumnDefinitions[0].MinWidth = 260; ColumnDefinitions[2].MinWidth = 200;
         var center = new Grid { RowDefinitions = new("*,6,196") };
@@ -37,10 +37,11 @@ internal sealed partial class XylMathPanel : Grid
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch, Background = EditorTheme.Border }, 1, 0);
         Place(center, BuildResults(), 2, 0);
-        Place(this, EditorContainerLayout.Section("数学模型", center), 0, 0);
+        Place(this, XylWorkspaceVisuals.Pane("数学模型", "Types/code", center, XylExperimentPalette.Model), 0, 0);
         Place(this, new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border }, 0, 1);
-        Place(this, BuildSource(), 0, 2); WireSource(); Refresh(true);
+        Place(this, XylWorkspaceVisuals.SourceFrame(BuildSource(), XylExperimentPalette.Model), 0, 2);
+        WireSource(); Refresh(true);
     }
     internal void Bind(ProjectContext context, LeftProjectPanel commands)
     { _layoutContext = context; _resources = context.Resources; _commands = commands; }

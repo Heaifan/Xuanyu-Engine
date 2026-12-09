@@ -21,15 +21,17 @@ internal sealed partial class XylObjectPanel
         Cell(cards, WelcomeCard("录入 JSON", "通过源码快速创建多个对象", "→ 编辑源码", "Types/code",
             () => { SetViewMode(1); _json.Focus(); PersistWorkspace(); }, false), 1);
         body.Children.Add(cards);
-        body.Children.Add(new Border { Height = 1, Background = EditorTheme.Border });
+        body.Children.Add(new Border { Height = 1, Background = XylExperimentPalette.GridLine });
         body.Children.Add(WelcomeText("实验工作流程", 12));
         var flow = new Grid { ColumnDefinitions = new("*,18,*,18,*"), Margin = new Thickness(8,4) };
         string[] names = ["对象", "模型", "实验"], icons = ["Types/xyl-object", "Types/code", "Types/data"];
+        var colors = new[] { XylExperimentPalette.Object, XylExperimentPalette.Model, XylExperimentPalette.Experiment };
         for (int i = 0; i < names.Length; i++)
         {
-            var step = new StackPanel { Spacing = 7, Children = { LeftSvgIcon.Create(icons[i], 20), WelcomeText(names[i], 12, true) } };
-            Cell(flow, new Border { Child = step, Padding = new Thickness(5,10), Background = EditorTheme.PanelBg,
-                BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius }, i*2);
+            var label = WelcomeText(names[i], 12, true); label.Foreground = colors[i].Accent;
+            var step = new StackPanel { Spacing = 7, Children = { LeftSvgIcon.Create(icons[i], 20), label } };
+            Cell(flow, new Border { Child = step, Padding = new Thickness(5,10), Background = colors[i].Header,
+                BorderBrush = colors[i].Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius }, i*2);
             if (i < 2) Cell(flow, WelcomeText("›", 20), i*2+1);
         }
         body.Children.Add(flow);
@@ -42,23 +44,23 @@ internal sealed partial class XylObjectPanel
     private static TextBlock WelcomeText(string text, double size, bool heading = false) => new()
     {
         Text = text, FontSize = size, FontWeight = heading ? FontWeight.SemiBold : FontWeight.Normal,
-        Foreground = heading ? EditorTheme.TextMain : EditorTheme.TextSub,
+        Foreground = heading ? XylExperimentPalette.Object.Accent : EditorTheme.TextSub,
         TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center
     };
     private static Control WelcomeCard(string title, string description, string actionText, string icon, Action action, bool primary)
     {
         var head = new Grid { ColumnDefinitions = new("34,*"), ColumnSpacing = 8 };
-        Cell(head, new Border { Width = 34, Height = 34, Background = EditorTheme.AccentSoft,
+        Cell(head, new Border { Width = 34, Height = 34, Background = XylExperimentPalette.Object.Header,
             CornerRadius = EditorControlStyles.Radius, Child = LeftSvgIcon.Create(icon, 20) }, 0);
         var name = WelcomeText(title,14,true); name.TextAlignment = TextAlignment.Left; name.VerticalAlignment = VerticalAlignment.Center;
         Cell(head,name,1);
         var detail = WelcomeText(description,11); detail.TextAlignment = TextAlignment.Left;
-        var link = WelcomeText(actionText,12); link.TextAlignment = TextAlignment.Left; link.Foreground = EditorTheme.Accent;
+        var link = WelcomeText(actionText,12); link.TextAlignment = TextAlignment.Left; link.Foreground = XylExperimentPalette.Object.Accent;
         var button = new Button { Content = new StackPanel { Spacing = 8, Children = { head, detail, link } },
             HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
         TopToolRow.StyleButton(button); button.Height = double.NaN; button.MinHeight = 110; button.MinWidth = 0;
-        button.Padding = new Thickness(12); button.Background = EditorTheme.PanelBg;
-        button.BorderBrush = primary ? EditorTheme.Accent : EditorTheme.Border;
+        button.Padding = new Thickness(12); button.Background = primary ? XylExperimentPalette.Object.Header : EditorTheme.PanelBg;
+        button.BorderBrush = primary ? XylExperimentPalette.Object.Accent : XylExperimentPalette.Object.Border;
         button.Click += (_, _) => action(); return button;
     }
     private ContextMenu ObjectMenu(Guid id, Guid? property)

@@ -12,7 +12,7 @@ internal sealed partial class EditorCanvas2D : Grid
     private readonly XyvCamera2D _camera = new();
     private readonly GridDrawing _grid;
     private readonly EditorCanvasLinks _links;
-    private readonly Canvas _layer = new() { HorizontalAlignment = HorizontalAlignment.Left,
+    private readonly NodeLayer _layer = new() { HorizontalAlignment = HorizontalAlignment.Left,
         VerticalAlignment = VerticalAlignment.Top };
     private Rect _extent = new(0, 0, 1, 1);
     private bool _fitPending = true;
@@ -34,7 +34,7 @@ internal sealed partial class EditorCanvas2D : Grid
     }
     internal void SetItems(IEnumerable<(Control Item, Rect Area)> items)
     {
-        _layer.Children.Clear();
+        _layer.Children.Clear(); _layer.Origin = default;
         foreach (var (item, area) in items)
         {
             item.Width = area.Width; item.Height = area.Height;
@@ -50,7 +50,8 @@ internal sealed partial class EditorCanvas2D : Grid
     internal void Reveal(Control item)
     {
         if (!_layer.Children.Contains(item) || Bounds.Width <= 0 || Bounds.Height <= 0) return;
-        var start = _camera.ToScreen(new(Canvas.GetLeft(item), Canvas.GetTop(item)));
+        var area = AreaOf(item);
+        var start = _camera.ToScreen(new(area.X, area.Y));
         double w = item.Width * _camera.Scale, h = item.Height * _camera.Scale;
         if (start.X >= 0 && start.Y >= 0 && start.X + w <= Bounds.Width && start.Y + h <= Bounds.Height) return;
         _camera.Pan(Bounds.Width / 2 - start.X - w / 2, Bounds.Height / 2 - start.Y - h / 2);
@@ -71,7 +72,7 @@ internal sealed partial class EditorCanvas2D : Grid
     }
     private void Publish()
     {
-        var origin = _camera.ToScreen(new(0, 0));
+        var origin = _camera.ToScreen(new(_layer.Origin.X, _layer.Origin.Y));
         _layer.RenderTransformOrigin = new RelativePoint(0, 0, RelativeUnit.Relative);
         _layer.RenderTransform = new MatrixTransform(new Matrix(_camera.Scale, 0, 0, _camera.Scale, origin.X, origin.Y));
         _grid.InvalidateVisual(); _links.InvalidateVisual(); ViewChanged?.Invoke();

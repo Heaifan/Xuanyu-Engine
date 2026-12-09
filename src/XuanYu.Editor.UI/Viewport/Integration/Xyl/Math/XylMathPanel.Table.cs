@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Core.Xyl;
+using XuanYu.Editor.Xyl;
 
 namespace XuanYu.Editor.UI;
 
@@ -22,25 +23,24 @@ internal sealed partial class XylMathPanel
         var info = new Grid { ColumnDefinitions = new("200,*"), ColumnSpacing = 8, Margin = new Thickness(8) };
         Place(info, _mathName, 0, 0); Place(info, _mathDescription, 0, 1);
         _mathName.PlaceholderText = "模型名称"; _mathDescription.PlaceholderText = "描述（可选）";
+        _mathName.BorderBrush = _mathDescription.BorderBrush = XylExperimentPalette.Model.Border;
         _mathName.TextChanged += (_, _) => ApplyTable(); _mathDescription.TextChanged += (_, _) => ApplyTable();
         BindRoot(_mathName, "name"); BindRoot(_mathDescription, "description");
-        _table.Children.Add(EditorContainerLayout.Section("模型信息", info));
+        _table.Children.Add(XylWorkspaceVisuals.Pane("模型信息", "Types/code", info, XylExperimentPalette.Model));
         _table.Children.Add(RowSection("输入参数", _inputRows, false, () => AddRow(false)));
         _table.Children.Add(RowSection("自由公式", _formulaRows, true, () => AddRow(true)));
-        _table.Children.Add(EditorContainerLayout.Section("模型引用", _referenceRows));
-        _table.Children.Add(EditorContainerLayout.Section("输出 · 选择公开变量", _outputRows));
+        _table.Children.Add(XylWorkspaceVisuals.Pane("模型引用", "Types/code", _referenceRows, XylWorkspaceVisuals.Math(XylMathNodeKind.Reference)));
+        _table.Children.Add(XylWorkspaceVisuals.Pane("输出 · 选择公开变量", "Types/data", _outputRows, XylWorkspaceVisuals.Math(XylMathNodeKind.Output)));
         return new ScrollViewer { Content = _table, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalContentAlignment = HorizontalAlignment.Stretch };
     }
     private Control RowSection(string title, StackPanel rows, bool formula, Action add)
     {
-        var header = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(6, 2) };
-        Place(header, new TextBlock { Text = title, VerticalAlignment = VerticalAlignment.Center,
-            FontWeight = FontWeight.SemiBold }, 0, 0);
-        Place(header, EditorPropertyChoices.Button(formula ? "+ 公式" : "+ 参数", title, () => Run(add)), 0, 1);
-        return new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-            CornerRadius = EditorControlStyles.Radius, ClipToBounds = true,
-            Child = new StackPanel { Children = { new Border { Background = EditorTheme.PanelHeaderBg, Child = header }, XylEditRow.Header(formula), rows } } };
+        var colors = XylWorkspaceVisuals.Math(formula ? XylMathNodeKind.Formula : XylMathNodeKind.Input);
+        var button = EditorPropertyChoices.Button(formula ? "+ 公式" : "+ 参数", title, () => Run(add));
+        button.Foreground = colors.Accent; button.BorderBrush = colors.Accent;
+        var body = new StackPanel { Children = { XylEditRow.Header(formula), rows } };
+        return XylWorkspaceVisuals.Pane(title, formula ? "Types/code" : "Types/data", body, colors, button);
     }
     private void RefreshTable()
     {
@@ -55,7 +55,8 @@ internal sealed partial class XylMathPanel
             foreach (var f in model.Formulas) CreateRow(true, f.Name, f.Expression, f.Unit, f.Description, f.IsBoolean);
             _referenceRows.Children.Clear();
             foreach (var (alias, id) in model.References)
-                _referenceRows.Children.Add(new TextBlock { Text = alias + "  ·  " + id.ToString("D"), Margin = new Thickness(8, 4) });
+                _referenceRows.Children.Add(new TextBlock { Text = alias + "  ·  " + id.ToString("D"), Margin = new Thickness(8, 4),
+                    Foreground = XylMathNodePalette.For(XylMathNodeKind.Reference).Accent });
             if (model.References.Count == 0) _referenceRows.Children.Add(new TextBlock { Text = "暂无引用", Margin = new Thickness(8), Foreground = EditorTheme.TextSub });
             RefreshOutputs(); SetTableReadOnly(false);
         }

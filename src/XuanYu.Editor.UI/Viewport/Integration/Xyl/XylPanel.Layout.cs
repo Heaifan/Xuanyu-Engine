@@ -8,6 +8,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylPanel
 {
+    private XylExperimentPanel Experiment => (XylExperimentPanel)_experimentPanel;
     private Control BuildToolbar()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
@@ -38,8 +39,7 @@ internal sealed partial class XylPanel
         _workspace.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _workspace.VerticalContentAlignment = VerticalAlignment.Stretch;
         _modelPanel = BuildModelPanel(); _mathPanel = new(Status, NewUnifiedModel, ShowModelEditor);
-        _experimentPanel = EditorContainerLayout.Section("实验", new TextBlock
-        { Text = "实验配置与分析将在 XYL-02-D 接入。", Margin = new Thickness(12), Foreground = EditorTheme.TextSub });
+        _experimentPanel = new XylExperimentPanel(Status, OpenObjectAsset, OpenModelAsset);
         Place(_workspaceColumns, EditorContainerLayout.Frame(_resourceDock), 0, 0);
         Place(_workspaceColumns, Split(), 0, 1); Place(_workspaceColumns, _workspace, 0, 2);
         _objectPanel.BeforeViewChanged = CaptureWorkspaceWidths;
@@ -63,12 +63,12 @@ internal sealed partial class XylPanel
         CaptureWorkspaceWidths();
         _mode = mode;
         _workspace.Content = mode switch { 0 => _objectPanel, 1 => _mathActive ? _mathPanel : _compositeActive ? _compositePanel : _modelPanel, _ => _experimentPanel };
-        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _mathActive ? _mathPanel.Toolbar : _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => null };
+        _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _mathActive ? _mathPanel.Toolbar : _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => Experiment.Toolbar };
         for (int i = 0; i < _tabs.Length; i++) TopToolRow.Paint(_tabs[i], i == mode);
         UpdateWorkspaceColumns();
         Status(mode switch { 0 => "对象工作区", 1 when _mathActive => "数学模型工作区", 1 when _compositeActive => "旧版复合模型工作区",
             1 when _sourceInvalid => "JSON 草稿无效，请修复或放弃。", 1 when _formDraft => "表格草稿无效，请修复或放弃。",
-            1 => "旧版模型工作区", _ => "实验工作区 · 待 D 阶段接入" });
+            1 => "旧版模型工作区", _ => "实验工作区 · 表格视图" });
     }
     private Button Command(string text, Action action)
     {

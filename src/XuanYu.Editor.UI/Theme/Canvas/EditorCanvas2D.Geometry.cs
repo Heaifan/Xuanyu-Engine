@@ -40,16 +40,32 @@ internal sealed partial class EditorCanvas2D
         _links.UpdateRoutes(preview);
         _links.InvalidateVisual(); ViewChanged?.Invoke();
     }
-    internal static Rect AreaOf(Control item) => new(Canvas.GetLeft(item), Canvas.GetTop(item), item.Width, item.Height);
+    private sealed class NodeLayer : Canvas
+    {
+        internal Point Origin { get; set; }
+    }
+    internal static Rect AreaOf(Control item)
+    {
+        var origin = item.Parent is NodeLayer layer ? layer.Origin : default;
+        return new Rect(Canvas.GetLeft(item) + origin.X, Canvas.GetTop(item) + origin.Y, item.Width, item.Height);
+    }
     internal void MoveItem(Control item, Point point)
     {
-        Canvas.SetLeft(item, point.X); Canvas.SetTop(item, point.Y);
+        Canvas.SetLeft(item, point.X - _layer.Origin.X); Canvas.SetTop(item, point.Y - _layer.Origin.Y);
         ResizeLayer(); Publish();
     }
     private void ResizeLayer()
     {
-        _extent = new Rect(0, 0, 1, 1);
-        foreach (var item in _layer.Children) _extent = _extent.Union(AreaOf(item));
-        _layer.Width = _extent.Right; _layer.Height = _extent.Bottom;
+        var areas = _layer.Children.Select(AreaOf).ToArray();
+        _extent = areas.Length == 0 ? new Rect(0, 0, 1, 1) : areas[0];
+        foreach (var area in areas.Skip(1)) _extent = _extent.Union(area);
+        // 逻辑坐标允许为负；节点层使用局部非负坐标，保证布局与命中测试。
+        _layer.Origin = _extent.TopLeft;
+        for (int i = 0; i < areas.Length; i++)
+        {
+            Canvas.SetLeft(_layer.Children[i], areas[i].X - _layer.Origin.X);
+            Canvas.SetTop(_layer.Children[i], areas[i].Y - _layer.Origin.Y);
+        }
+        _layer.Width = _extent.Width; _layer.Height = _extent.Height;
     }
 }

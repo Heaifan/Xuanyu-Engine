@@ -15,7 +15,7 @@ internal sealed partial class XylObjectPanel : Grid
     private readonly HashSet<Guid> _expanded = [];
     private readonly StackPanel _rows = new(), _inspector = EditorInspectorStyles.CreateBody();
     private readonly ContentControl _empty = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
-    private readonly TextBlock _summary = new() { Margin = new Thickness(8, 4), Foreground = EditorTheme.TextSub };
+    private readonly TextBlock _summary = new() { Margin = new Thickness(8, 4), Foreground = XylExperimentPalette.Object.Accent };
     private readonly TextBox _search = new() { PlaceholderText = "搜索对象 / 属性" };
     private readonly List<(Border Row, Guid Id, Guid? Property)> _rowViews = [];
     private readonly Action<string> _status;
@@ -29,22 +29,23 @@ internal sealed partial class XylObjectPanel : Grid
         ColumnDefinitions = new("*,6,330");
         ColumnDefinitions[0].MinWidth = 340; ColumnDefinitions[2].MinWidth = 220;
         Toolbar = BuildTools();
-        var body = new Grid { RowDefinitions = new("Auto,Auto,Auto,*") };
+        var body = new Grid { RowDefinitions = new("Auto,Auto,Auto,*"), ClipToBounds = true };
         body.Children.Add(_summary);
-        _search.Margin = new Thickness(4, 0, 4, 4);
+        _search.Margin = new Thickness(6, 0, 6, 6);
+        _search.BorderBrush = XylExperimentPalette.Object.Border;
         Grid.SetRow(_search, 1); body.Children.Add(_search);
-        var headings = Cells(); headings.Background = EditorTheme.PanelHeaderBg;
+        var headings = Cells(); headings.Background = XylExperimentPalette.Zebra;
         Cell(headings, Caption("名称"), 0); Cell(headings, Caption("数值"), 1);
         Cell(headings, Caption("单位"), 2); Cell(headings, Caption("类型"), 3);
         Grid.SetRow(headings, 2); body.Children.Add(headings);
         var scroll = EditorInspectorStyles.Scroll(_rows);
         Grid.SetRow(scroll, 3); body.Children.Add(scroll);
         Grid.SetRow(_empty, 3); body.Children.Add(_empty);
-        Children.Add(EditorContainerLayout.Section("对象 / 数据编辑", body));
+        Children.Add(XylWorkspaceVisuals.Pane("对象 / 数据编辑", "Types/xyl-object", body, XylExperimentPalette.Object));
         var split = new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext,
             ShowsPreview = true, Background = EditorTheme.Border };
-        split.PointerEntered += (_, _) => split.Background = EditorTheme.Accent;
+        split.PointerEntered += (_, _) => split.Background = XylExperimentPalette.Object.Accent;
         split.PointerExited += (_, _) => split.Background = EditorTheme.Border;
         Grid.SetColumn(split, 1); Children.Add(split);
         var inspector = BuildRight();

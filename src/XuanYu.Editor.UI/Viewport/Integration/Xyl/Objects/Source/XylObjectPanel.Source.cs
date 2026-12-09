@@ -17,8 +17,8 @@ internal sealed partial class XylObjectPanel
     private Control _inspectorView = null!, _sourceView = null!;
     private Control BuildRight()
     {
-        _inspectorView = EditorContainerLayout.Section("属性检查器", EditorInspectorStyles.Scroll(_inspector));
-        _sourceView = EditorContainerLayout.Section("JSON 源码 · 对象集合", BuildObjectSource());
+        _inspectorView = XylWorkspaceVisuals.Pane("属性检查器", "Types/xyl-object", EditorInspectorStyles.Scroll(_inspector), XylExperimentPalette.Object);
+        _sourceView = XylWorkspaceVisuals.Pane("JSON 源码 · 对象集合", "Types/code", BuildObjectSource(), XylExperimentPalette.Object);
         _rightContent = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch,
             VerticalContentAlignment = VerticalAlignment.Stretch };
         return _rightContent;

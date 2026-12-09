@@ -21,7 +21,7 @@ public static class XylMathLayoutStore
     {
         var keys = graph.Nodes.Select(n => (n.Kind, n.Name)).ToHashSet();
         return positions.Where(p => keys.Contains((p.Kind, p.Name)) &&
-            double.IsFinite(p.X) && double.IsFinite(p.Y) && p.X >= 0 && p.Y >= 0)
+            double.IsFinite(p.X) && double.IsFinite(p.Y))
             .DistinctBy(p => (p.Kind, p.Name)).OrderBy(p => p.Kind)
             .ThenBy(p => p.Name, StringComparer.Ordinal).ToArray();
     }

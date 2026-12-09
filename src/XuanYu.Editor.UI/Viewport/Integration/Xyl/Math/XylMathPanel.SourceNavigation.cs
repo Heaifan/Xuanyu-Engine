@@ -47,7 +47,13 @@ internal sealed partial class XylMathPanel
     }
     private void PaintRows()
     {
-        foreach (var row in _inputs.Concat(_formulas)) row.PaintSelection(row == _selectedRow, row == _selectedRow ? _selectedField : null);
+        foreach (var rows in new[] { _inputs, _formulas })
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var row = rows[i]; bool selected = row == _selectedRow;
+                row.PaintSelection(selected, selected ? _selectedField : null);
+                if (!selected) row.Background = i % 2 == 0 ? EditorTheme.PanelBg : XylExperimentPalette.Zebra;
+            }
     }
     private void RestoreRowSelection()
     {

@@ -15,11 +15,13 @@ internal sealed partial class XylMathPanel
     {
         var body = new Grid { RowDefinitions = new("Auto,*") };
         var status = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(3, 2) };
-        Place(status, _result, 0, 0); Place(status, GraphButton("计算", Evaluate), 0, 1);
-        Place(body, new Border { Child = status, BorderBrush = EditorTheme.Border,
+        var calculate = GraphButton("计算", Evaluate);
+        calculate.Foreground = calculate.BorderBrush = XylExperimentPalette.Experiment.Accent;
+        Place(status, _result, 0, 0); Place(status, calculate, 0, 1);
+        Place(body, new Border { Child = status, BorderBrush = XylExperimentPalette.GridLine,
             BorderThickness = new Thickness(0, 0, 0, 1) }, 0, 0);
         Place(body, new ScrollViewer { Content = _resultRows, HorizontalContentAlignment = HorizontalAlignment.Stretch }, 1, 0);
-        return EditorContainerLayout.Section("计算预览 / 诊断", body);
+        return XylWorkspaceVisuals.Pane("计算预览 / 诊断", "Types/data", body, XylExperimentPalette.Experiment);
     }
     private void ClearResults()
     {
@@ -37,7 +39,7 @@ internal sealed partial class XylMathPanel
     private void ShowResults(XylModelTraceResult trace)
     {
         var model = _session.Definition; _resultRows.Children.Clear(); _graphValues.Clear();
-        _result.Foreground = EditorTheme.Accent;
+        _result.Foreground = XylExperimentPalette.Experiment.Accent;
         _result.Text = $"计算通过  ·  输入 {model.Inputs.Count}  ·  公式 {model.Formulas.Count}  ·  输出 {trace.Values.Count}";
         AddResultRow("变量", "数值", "单位", "类别", null);
         foreach (var input in model.Inputs)
@@ -71,9 +73,9 @@ internal sealed partial class XylMathPanel
                 Foreground = i == 3 && kind is { } k ? XylMathNodePalette.For(k).Accent : i >= 2 ? EditorTheme.TextSub : EditorTheme.TextMain };
             ToolTip.SetTip(text, cells[i]); Place(row, text, 0, i);
         }
-        _resultRows.Children.Add(new Border { Child = row, Background = header ? EditorTheme.PanelHeaderBg :
+        _resultRows.Children.Add(new Border { Child = row, Background = header ? XylExperimentPalette.Experiment.Header :
             output ? XylMathNodePalette.For(XylMathNodeKind.Output).Header :
-            _resultRows.Children.Count % 2 == 0 ? EditorTheme.TabIdle : EditorTheme.PanelBg,
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1) });
+            _resultRows.Children.Count % 2 == 0 ? XylExperimentPalette.Zebra : EditorTheme.PanelBg,
+            BorderBrush = XylExperimentPalette.GridLine, BorderThickness = new Thickness(0, 0, 0, 1) });
     }
 }
