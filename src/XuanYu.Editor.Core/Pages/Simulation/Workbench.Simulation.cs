@@ -9,6 +9,7 @@ public sealed partial class Workbench
 {
     private ViewportCamera? _runtimeCamera;
     private GameCameraKey _heldCameraKeys;
+    private PageId _simulationReturnPage;
     public Guid? RuntimeSelectedId { get; private set; }
     public bool CanNavigateRuntimeCamera => CurrentId is PageId.World or PageId.Simulation;
     public ViewportCamera? ActiveCamera => _geoPreview is not null
@@ -28,21 +29,14 @@ public sealed partial class Workbench
     {
         ViewportCamera? editorCamera = ActiveCamera;
         Simulation.Start();
+        _simulationReturnPage = CurrentId;
         RuntimeSelectedId = null;
         _runtimeCamera = editorCamera?.Copy();
         _geoPreview?.BeginRuntimeCamera();
         ResetCameraKeys();
         _runtimeBridge = CreateRuntimeBridge();
-        Log.Write("模拟开始：已建立独立 World 副本，目标 30 Hz");
-        Changed?.Invoke();
-    }
-
-    public void AdvanceSimulationTick()
-    {
-        Simulation.Step();
-        TickRuntimeCamera();
-        if (Simulation.TickCount % SimulationSession.TicksPerSecond == 0)
-            Changed?.Invoke();
+        Log.Write($"模拟开始：已建立独立 World 副本，目标 {Simulation.TickRate} Hz");
+        NavigateSimulationPage(PageId.Simulation);
     }
 
     public void StopSimulation()
@@ -55,7 +49,7 @@ public sealed partial class Workbench
         _geoPreview?.EndRuntimeCamera();
         ResetCameraKeys();
         Log.Write($"模拟停止：累计 {seconds:0.0} 秒，编辑场景未被替换");
-        Changed?.Invoke();
+        NavigateSimulationPage(_simulationReturnPage);
     }
 
     public void SetGameCameraKey(GameCameraKey key, bool down)
@@ -70,9 +64,15 @@ public sealed partial class Workbench
         else _heldCameraKeys &= ~key;
     }
 
+    private void NavigateSimulationPage(PageId page)
+    {
+        if (CurrentId == page) Changed?.Invoke();
+        else SwitchTo(page);
+    }
+
     private void ResetCameraKeys() => _heldCameraKeys = GameCameraKey.None;
 
-    private void TickRuntimeCamera()
+    private void TickRuntimeCamera(double seconds)
     {
         if (!CanNavigateRuntimeCamera) return;
         int forward = (Has(GameCameraKey.Forward) ? 1 : 0) -
@@ -83,13 +83,13 @@ public sealed partial class Workbench
         if (_geoPreview is { } geo)
         {
             double meters = Math.Max(4d, geo.Camera.DistanceMeters * 0.25d);
-            double delta = meters / SimulationSession.TicksPerSecond;
+            double delta = meters * seconds;
             if (forward != 0 && right != 0) delta /= Math.Sqrt(2d);
             geo.Camera.MoveGround(forward * delta, right * delta);
             return;
         }
         if (_runtimeCamera is null) return;
-        double step = 4d / SimulationSession.TicksPerSecond;
+        double step = 4d * seconds;
         if (forward != 0 && right != 0) step /= Math.Sqrt(2d);
         _runtimeCamera.MoveGround(forward * step, right * step);
     }

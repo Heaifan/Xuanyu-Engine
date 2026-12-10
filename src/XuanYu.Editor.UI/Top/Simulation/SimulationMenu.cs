@@ -1,25 +1,26 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Input;
 using XuanYu.Editor.Camera;
 using Avalonia.Threading;
 using XuanYu.Editor.Pages;
-using XuanYu.Runtime;
 
 namespace XuanYu.Editor.UI.Top.Simulation;
 
-internal sealed class SimulationMenu
+internal sealed partial class SimulationMenu
 {
     private readonly Workbench _wb;
     private readonly DispatcherTimer _timer;
+    private readonly Stopwatch _clock = new();
 
     public SimulationMenu(Window owner, Workbench wb)
     {
         _wb = wb;
         _timer = new DispatcherTimer
         {
-            Interval = TimeSpan.FromSeconds(1d / SimulationSession.TicksPerSecond)
+            Interval = TimeSpan.FromSeconds(1d / Workbench.RuntimeFrameRate)
         };
-        _timer.Tick += (_, _) => wb.AdvanceSimulationTick();
+        _timer.Tick += (_, _) => FlushFrame();
         owner.Closed += (_, _) => _timer.Stop();
         owner.KeyDown += (_, e) => RouteCameraKey(owner, e, true);
         owner.KeyUp += (_, e) => RouteCameraKey(owner, e, false);
@@ -40,28 +41,36 @@ internal sealed class SimulationMenu
     public void Start()
     {
         _wb.StartSimulation();
+        _clock.Restart();
         _timer.Start();
     }
 
     public void Stop()
     {
         _timer.Stop();
+        _clock.Reset();
         _wb.StopSimulation();
     }
 
-    public MenuItem[] Create()
+    private void FlushFrame()
     {
-        var start = new MenuItem { Header = "开始模拟" };
-        var stop = new MenuItem { Header = "停止模拟" };
-        start.Click += (_, _) => Start();
-        stop.Click += (_, _) => Stop();
-        void Refresh()
-        {
-            start.IsEnabled = !_wb.IsSimulating;
-            stop.IsEnabled = _wb.IsSimulating;
-        }
-        _wb.Changed += Refresh;
-        Refresh();
-        return [start, stop];
+        if (!_wb.IsSimulating) { _timer.Stop(); _clock.Reset(); return; }
+        TimeSpan elapsed = _clock.Elapsed;
+        _clock.Restart();
+        _wb.AdvanceSimulationFrame(elapsed);
+    }
+
+    public void TogglePause()
+    {
+        FlushFrame();
+        _wb.SetSimulationPaused(!_wb.Simulation.IsPaused);
+    }
+
+    public void Step() => _wb.StepSimulationOnce();
+
+    public void SetSpeed(decimal value)
+    {
+        FlushFrame();
+        _wb.SetSimulationSpeed(value);
     }
 }

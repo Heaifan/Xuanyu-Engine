@@ -4,8 +4,6 @@ using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.UI.Right;
 using XuanYu.Render.Vulkan;
-using XuanYu.Runtime;
-
 namespace XuanYu.Editor.UI;
 public sealed partial class EditorWindow : Window
 {
@@ -19,6 +17,7 @@ public sealed partial class EditorWindow : Window
     private readonly RightRuntimeInspector _runtimeInspector = new();
     private ViewportBox? _nativeViewport;
     private ViewportSharedHost? _sharedViewport;
+    private bool _wasSimulating;
     public EditorWindow(Workbench wb, VkContext? vk = null)
     {
         _wb = wb;
@@ -42,17 +41,17 @@ public sealed partial class EditorWindow : Window
         Control viewport = new TerrainWorkspaceToolbar(_wb, CreateViewport(vk));
         var root = new Grid { RowDefinitions = new($"78,*,{EditorContainerStyles.StatusHeight}") };
         var workspace = BuildWorkspace(viewport);
-        Grid.SetRow(workspace, 1);
-        Grid.SetRow(_statusBar, 2);
+        Grid.SetRow(workspace, 1); Grid.SetRow(_statusBar, 2);
         root.Children.Add(_topBar); root.Children.Add(workspace); root.Children.Add(_statusBar);
-        Content = root;
-        _wb.Changed += SyncUI;
+        Content = root; _wb.Changed += SyncUI;
         SyncUI();
     }
     private void RefreshRuntimeInspector() => _runtimeInspector.Refresh(_wb.Simulation, _leftPanel.RuntimeTree.SelectedId);
     private void SyncUI()
     {
         PageInfo info = _wb.Current;
+        if (_wb.IsSimulating && !_wasSimulating) _simulationLabMode = false;
+        _wasSimulating = _wb.IsSimulating;
         _topBar.Refresh();
         _statusBar.Refresh(_wb);
         bool isWorld = info.Id == PageId.World;
@@ -86,8 +85,8 @@ public sealed partial class EditorWindow : Window
             $"当前编辑场景\n实体：{_wb.Scene.Objects.Count}\n\n项目目录尚未接入。",
             "未选中项目资产。\n\n可通过 TOP 打开或保存 .xyscene 场景；项目资产管理尚未开放。"),
         PageId.Simulation => (
-            $"状态：{(_wb.IsSimulating ? "运行中" : "已停止")}\n" +
-            $"目标频率：{SimulationSession.TicksPerSecond} Hz",
+            $"状态：{(!_wb.IsSimulating ? "已停止" : _wb.Simulation.IsPaused ? "已暂停" : "运行中")}\n" +
+            $"基础频率：{_wb.Simulation.TickRate} Hz",
             "通过 TOP 开始或停止模拟。\n\n" +
             $"累计 Tick：{_wb.Simulation.TickCount}\n" +
             $"模拟时间：{_wb.Simulation.ElapsedSeconds:0.00} s\n\n" +

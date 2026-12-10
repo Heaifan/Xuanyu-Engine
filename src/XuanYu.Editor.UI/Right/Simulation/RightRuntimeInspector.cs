@@ -19,7 +19,8 @@ internal sealed class RightRuntimeInspector : RightWorkspacePanel
     {
         if (session.RunningWorld is not { } world) { Show(null); return; }
         var state = new RightInspectorSection("模拟状态", [
-            new("状态", "运行中 · 只读"), new("目标频率", $"{SimulationSession.TicksPerSecond} Hz"),
+            new("状态", session.IsPaused ? "已暂停 · 只读" : "运行中 · 只读"),
+            new("基础频率", $"{session.TickRate} Hz"), new("模拟倍速", $"{session.Speed}×"),
             new("累计 Tick", session.TickCount.ToString()), new("模拟时间", $"{session.ElapsedSeconds:0.00} s")]);
         if (selection is not Guid id || world.Find(id) is not { } entity)
         {
