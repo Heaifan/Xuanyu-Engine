@@ -42,6 +42,7 @@ public sealed partial class EditorWindow
         workspace.Children.Add(bottomSplit);
         BindBottomFold(bottom, workspace, bottomSplit);
         AttachTools(workspace, bottom, bottomSplit, center, right, leftSplit, rightSplit);
+        AttachSimulationTimeline(workspace, bottom, bottomSplit, leftSplit);
         return workspace;
     }
 
@@ -56,10 +57,10 @@ public sealed partial class EditorWindow
     private static void BindBottomFold(LogPanel bottom, Grid grid, GridSplitter splitter)
     {
         double expandedHeight = 180d;
+        RowDefinition space = grid.RowDefinitions[1];
+        RowDefinition panel = grid.RowDefinitions[2];
         bottom.FoldChanged += folded =>
         {
-            RowDefinition space = grid.RowDefinitions[1];
-            RowDefinition panel = grid.RowDefinitions[2];
             if (folded)
             {
                 expandedHeight = Math.Max(100d, panel.ActualHeight);

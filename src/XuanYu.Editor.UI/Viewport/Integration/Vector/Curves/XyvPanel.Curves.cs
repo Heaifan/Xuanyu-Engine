@@ -20,27 +20,28 @@ internal sealed partial class XyvPanel
     private readonly Dictionary<int, IReadOnlyList<XyvCurveSeries>> _curveCache = [];
     private readonly Button _soloChannel = new();
 
-    private Control BuildAnimationWorkspace(Grid body, Control scroll, Panel controls)
+    private Control BuildAnimationWorkspace(Grid body, Control scroll, Panel controls, Panel transport)
     {
         ConfigureCurveOptions(); _timelineScroll = scroll;
         Place(_animationPlot, scroll, 0); Place(_animationPlot, _curveSplit, 0, 1); Place(_animationPlot, _curveView, 0, 2);
         Place(body, _animationPlot, 1);
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, Background = EditorTheme.PanelHeaderBg };
+        var bar = EditorTimelineChrome.Commands();
         foreach (var tab in new[] { _timelineTab, _curveTab }) { StyleButton(tab); bar.Children.Add(tab); }
         ToolTip.SetTip(_timelineTab, "关键帧时间轴"); ToolTip.SetTip(_curveTab, "曲线编辑器");
         _timelineTab.Click += (_, _) => Run(() => SetCurveMode(false));
         _curveTab.Click += (_, _) => Run(() => SetCurveMode(true));
-        bar.Children.Add(_channelSearch);
+        bar.Children.Add(_channelSearch); bar.Children.Add(controls);
+        var trailing = EditorTimelineChrome.Commands();
         SetTransportIcon(_focusAnimation, "M1 5 V1 H5 M11 1 H15 V5 M15 11 V15 H11 M5 15 H1 V11 M5 5 H11 V11 H5 Z", "聚焦动画目标");
-        bar.Children.Add(_focusAnimation);
+        trailing.Children.Add(_focusAnimation);
         SetTransportIcon(_soloChannel, "M2 2 H14 V14 H2 Z M5 5 H11 V11 H5 Z", "隔离选中的通道 / 恢复（小键盘 /）");
-        _soloChannel.Click += (_, _) => Run(_animationTracks.ToggleChannelSolo); bar.Children.Add(_soloChannel);
-        bar.Children.Add(KeyTool("M1 8 Q8 0 15 8 Q8 16 1 8 Z M6 8 L8 6 10 8 8 10 Z", "显示选中通道", () => _animationTracks.SetSelectedVisible(true)));
-        bar.Children.Add(KeyTool("M1 8 Q8 0 15 8 Q8 16 1 8 Z M2 2 L14 14", "隐藏选中通道", () => _animationTracks.SetSelectedVisible(false)));
-        bar.Children.Add(controls); bar.Children.Add(_curveMaxButton);
+        _soloChannel.Click += (_, _) => Run(_animationTracks.ToggleChannelSolo); trailing.Children.Add(_soloChannel);
+        trailing.Children.Add(KeyTool("M1 8 Q8 0 15 8 Q8 16 1 8 Z M6 8 L8 6 10 8 8 10 Z", "显示选中通道", () => _animationTracks.SetSelectedVisible(true)));
+        trailing.Children.Add(KeyTool("M1 8 Q8 0 15 8 Q8 16 1 8 Z M2 2 L14 14", "隐藏选中通道", () => _animationTracks.SetSelectedVisible(false)));
+        trailing.Children.Add(_animationTime); trailing.Children.Add(_animationRange);
+        trailing.Children.Add(_animationLoop); trailing.Children.Add(_animationSpeed); trailing.Children.Add(_curveMaxButton);
         ConfigureCurveMaxButton();
-        Place(body, new ScrollViewer { Content = bar, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }, 0);
+        AttachSharedTimelineChrome(body, bar, transport, trailing);
         _channelSearch.TextChanged += (_, _) => { _animationTracks.SetSearch(_channelSearch.Text ?? ""); ScrollToChannel(); };
         _curveView.Seek += t => { PauseAnimation(); SeekAnimation(t); };
         _curveView.KeySelected += (source, time, multi) => Run(() => _animationTracks.PickCurveKey(source, time, multi));
@@ -62,9 +63,11 @@ internal sealed partial class XyvPanel
     private void SetCurveMode(bool curve)
     {
         if (_curveMode == curve && _animationMode) return;
+        ExpandSharedTimeline();
         if (_animationMode) RememberAnimationLayout();
         if (_curveMode && !curve) _curveNameWidth = _animationPlot.ColumnDefinitions[0].Width;
         _curveMode = curve; _animationTracks.SetNamesOnly(curve);
+        RefreshSharedTimelineScroll();
         var columns = _animationPlot.ColumnDefinitions;
         columns[0].MinWidth = curve ? 100 : 0; columns[2].MinWidth = curve ? 120 : 0;
         columns[0].Width = curve ? _curveNameWidth : new GridLength(1, GridUnitType.Star);
@@ -75,26 +78,5 @@ internal sealed partial class XyvPanel
         if (_animationMode) RestoreAnimationLayout();
         if (!curve) { ScrollToChannel(); return; }
         SyncCurveSelection(_animationTracks.SelectedChannel?.SourceIndex ?? -1); _curveView.Focus();
-    }
-    private void BindCurveChannels(XyvPlayback? playback)
-    {
-        _curveCache.Clear(); _curveSources = [];
-        _curveView.Bind([], playback?.Duration ?? 0);
-    }
-    private void SyncCurveSelection(int source)
-    {
-        if (!_curveMode || _playback is not { } playback) return;
-        var sources = _animationTracks.SelectedSources.Where(_animationTracks.SourceVisible).Order().ToArray();
-        if (!_curveSources.SequenceEqual(sources))
-        {
-            _curveSources = sources;
-            foreach (int i in sources)
-                if (!_curveCache.ContainsKey(i)) _curveCache[i] = playback.GetCurves(i);
-            _curveView.Bind(sources.SelectMany(i => _curveCache[i].Select((curve, component) =>
-                new XyvDisplayedCurve(i, component, curve))).ToArray(), playback.Duration);
-        }
-        _curveView.SetSelected(_animationTracks.Selection.SelectMany(pair => pair.Value.Select(k =>
-            (pair.Key, playback.Channels.First(c => c.SourceIndex == pair.Key).KeySeconds[k]))));
-        _curveView.SetPosition(_animationPosition);
     }
 }

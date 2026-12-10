@@ -10,6 +10,7 @@ public sealed partial class XyrEventQueue
 
     public long CurrentTick { get; private set; }
     public int Count => _entries.Count;
+    public long Revision { get; private set; }
 
     public XyrEventQueue(XyrEventBus bus)
     {
@@ -23,9 +24,11 @@ public sealed partial class XyrEventQueue
         ArgumentNullException.ThrowIfNull(data);
         var id = checked(++_lastId);
         var info = new XyrScheduledEvent(id, dueTick, sourceId, typeof(T));
-        var entry = new Entry(info, tick => _bus.Publish(tick, sourceId, data));
+        var entry = new Entry(info, tick => _bus.Publish(tick, sourceId, data),
+            () => System.Text.Json.JsonSerializer.Serialize(data));
         _entries.Add(id, entry);
         _order.Add((dueTick, id));
+        Revision++;
         return id;
     }
 
@@ -63,6 +66,7 @@ public sealed partial class XyrEventQueue
             Remove(entry);
             CurrentTick = next.Tick;
             entry.Dispatch(next.Tick);
+            _dispatched?.Add(entry.Info);
         }
     }
 
@@ -72,5 +76,5 @@ public sealed partial class XyrEventQueue
             throw new ArgumentOutOfRangeException(nameof(tick), "事件时间不可早于当前模拟 Tick。");
     }
 
-    private sealed record Entry(XyrScheduledEvent Info, Action<long> Dispatch);
+    internal sealed record Entry(XyrScheduledEvent Info, Action<long> Dispatch, Func<string> Describe);
 }

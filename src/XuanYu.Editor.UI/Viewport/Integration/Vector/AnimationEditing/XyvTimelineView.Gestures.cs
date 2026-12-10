@@ -1,7 +1,5 @@
 using Avalonia;
 using Avalonia.Input;
-using Avalonia.Media;
-using System.Globalization;
 
 namespace XuanYu.Editor.UI;
 
@@ -13,6 +11,8 @@ internal sealed partial class XyvTimelineView
     {
         base.OnPointerPressed(e);
         if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed) { RequestKeyMenu(e.GetPosition(this)); e.Handled = true; return; }
+        if (!_namesOnly && e.GetCurrentPoint(this).Properties.IsMiddleButtonPressed && e.GetPosition(this).X >= Names)
+        { _middlePan = true; _middleX = e.GetPosition(this).X; e.Pointer.Capture(this); e.Handled = true; return; }
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
         Focus(); var p = e.GetPosition(this);
         if (!_namesOnly && p.X >= Names && p.Y >= HeaderBottom && e.KeyModifiers.HasFlag(KeyModifiers.Control))
@@ -59,12 +59,15 @@ internal sealed partial class XyvTimelineView
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e); var p = e.GetPosition(this);
+        if (_middlePan) { SetTimeWindow(_viewStart + (_middleX - p.X) / Span * _viewDuration, _viewDuration); _middleX = p.X; e.Handled = true; return; }
         if (_scrubbing || _dragging) UpdateEdgeGesture(p.X, e.KeyModifiers);
         if (_boxing) { _boxEnd = p; InvalidateVisual(); }
     }
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
-        base.OnPointerReleased(e); if (!_scrubbing && !_dragging && !_boxing) return;
+        base.OnPointerReleased(e);
+        if (_middlePan) { ResetGesture(); e.Pointer.Capture(null); e.Handled = true; return; }
+        if (!_scrubbing && !_dragging && !_boxing) return;
         var p = e.GetPosition(this);
         if (_scrubbing || _dragging) UpdateEdgeGesture(p.X, e.KeyModifiers);
         double delta = _dragging && _edgeDragStarted ? _dragDelta : 0;
@@ -87,13 +90,5 @@ internal sealed partial class XyvTimelineView
         }
         if (_keys.Count > 0) _selected = _keys.Min(k => k.Row);
         NotifySelection();
-    }
-    private void DrawHeadTime(DrawingContext context, double head, double seconds)
-    {
-        string value = seconds.ToString("0.000", CultureInfo.InvariantCulture) + "s";
-        var text = new FormattedText(value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Font, 11, EditorTheme.PanelBg);
-        double x = Math.Clamp(head - text.Width / 2 - 4, Names, Math.Max(Names, Bounds.Width - text.Width - 8));
-        context.DrawRectangle(HeadBrush, null, new Rect(x, _scrollY + 1, text.Width + 8, 16), 3, 3);
-        context.DrawText(text, new Point(x + 4, _scrollY + 1));
     }
 }

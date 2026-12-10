@@ -12,6 +12,7 @@ internal sealed partial class SimulationMenu
     private readonly Workbench _wb;
     private readonly DispatcherTimer _timer;
     private readonly Stopwatch _clock = new();
+    internal event Action? FrameAdvanced;
 
     public SimulationMenu(Window owner, Workbench wb)
     {
@@ -40,13 +41,17 @@ internal sealed partial class SimulationMenu
 
     public void Start()
     {
+        long target = TimelineCursor?.Invoke() ?? 0;
+        _seekTarget = target > 0 ? target : null;
         _wb.StartSimulation();
+        if (_seekTarget is long tick) LogSeek(tick);
         _clock.Restart();
         _timer.Start();
     }
 
     public void Stop()
     {
+        _seekTarget = null;
         _timer.Stop();
         _clock.Reset();
         _wb.StopSimulation();
@@ -54,23 +59,30 @@ internal sealed partial class SimulationMenu
 
     private void FlushFrame()
     {
-        if (!_wb.IsSimulating) { _timer.Stop(); _clock.Reset(); return; }
+        if (!_wb.IsSimulating) { _seekTarget = null; _timer.Stop(); _clock.Reset(); return; }
+        if (_seekTarget is long target) { FlushSeekFrame(target); return; }
         TimeSpan elapsed = _clock.Elapsed;
         _clock.Restart();
         _wb.AdvanceSimulationFrame(elapsed);
+        FrameAdvanced?.Invoke();
     }
 
     public void TogglePause()
     {
-        FlushFrame();
-        _wb.SetSimulationPaused(!_wb.Simulation.IsPaused);
+        if (_wb.Simulation.IsPaused) ResumeFromTimeline();
+        else PauseForTimelineSeek();
     }
 
-    public void Step() => _wb.StepSimulationOnce();
+    public void Step()
+    {
+        if (TimelineCursor is { } cursor && cursor() != _wb.Simulation.TickCount)
+        { _wb.Log.Write("[XYR/时间轴] 请先播放至目标，或跟随当前时间后单步。"); return; }
+        _wb.StepSimulationOnce();
+    }
 
     public void SetSpeed(decimal value)
     {
-        FlushFrame();
+        if (_seekTarget is null) FlushFrame();
         _wb.SetSimulationSpeed(value);
     }
 }

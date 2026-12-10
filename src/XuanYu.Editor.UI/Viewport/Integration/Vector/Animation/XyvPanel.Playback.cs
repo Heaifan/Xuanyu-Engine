@@ -14,6 +14,7 @@ internal sealed partial class XyvPanel
     private void EnterAnimation(bool reset = true)
     {
         PauseAnimation(); _playback = _document.CreatePlayback();
+        _animationRange.Text = FormattableString.Invariant($"范围 0.000–{_playback.Duration:0.000} s");
         _animationTracks.Bind(_playback, _document, reset);
         BindCurveChannels(_playback);
         ShowAnimationChannel(null);
@@ -34,11 +35,12 @@ internal sealed partial class XyvPanel
     {
         if (SourceDirty || _playback is not { TrackCount: > 0 } playback || _animationTimer.IsEnabled) return;
         if (_animationPosition >= playback.Duration && !SeekAnimation(0)) return;
-        _animationClock.Restart(); _animationTimer.Start(); UpdateAnimationProperties();
+        FollowAnimationPlayback();
+        _animationClock.Restart(); _animationTimer.Start(); RefreshAnimationTransport(); UpdateAnimationProperties();
     }
     private void PauseAnimation()
     {
-        _animationTimer.Stop(); _animationClock.Reset();
+        _animationTimer.Stop(); _animationClock.Reset(); RefreshAnimationTransport();
         if (_playback is not null) UpdateAnimationProperties();
     }
     private void AdvanceAnimation()
@@ -52,7 +54,12 @@ internal sealed partial class XyvPanel
             if (_animationLoop.IsChecked == true) next %= playback.Duration;
             else { next = playback.Duration; PauseAnimation(); }
         }
-        SeekAnimation(next);
+        if (SeekAnimation(next)) FollowAnimationPlayback();
+    }
+    private void FollowAnimationPlayback()
+    {
+        _animationTracks.FollowPlayback(_animationPosition);
+        if (_curveMode) _curveView.FollowPlayback(_animationPosition);
     }
     private bool SeekAnimation(double seconds)
     {
@@ -66,7 +73,7 @@ internal sealed partial class XyvPanel
             _animationTracks.SetPosition(seconds);
             _curveView.SetPosition(seconds);
             UpdateAnimationProperties();
-            _animationTime.Content = FormattableString.Invariant($"{seconds:0.000} / {playback.Duration:0.000} s");
+            _animationTime.Content = FormattableString.Invariant($"{seconds:0.000} s");
             if (!SourceDirty) _status.Text = $"XYV · 动画预览 · {seconds:0.000}s · 可求值 {playback.TrackCount}/{_document.Animations.Count}";
             return true;
         }

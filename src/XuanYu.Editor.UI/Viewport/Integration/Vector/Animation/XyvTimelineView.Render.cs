@@ -9,10 +9,7 @@ internal sealed partial class XyvTimelineView
     private static readonly Pen Line = new(EditorTheme.Border, 1);
     private static readonly IBrush HeadBrush = EditorTheme.Accent;
     private static readonly Pen Playhead = new(HeadBrush, 1.5);
-    private static readonly IBrush SelectedLane = EditorTheme.AccentSoft;
     private static readonly IBrush TrackFill = EditorTheme.Border;
-    private static readonly IBrush GroupFill = EditorTheme.PanelHeaderBg;
-    private static readonly IBrush LaneFill = EditorTheme.TabIdle;
     private static readonly IBrush TimeFill = EditorTheme.InputBg;
     private static readonly IBrush SummaryFill = EditorTheme.TextSub;
     private static readonly IBrush KeyFill = EditorTheme.TextSub;
@@ -45,8 +42,7 @@ internal sealed partial class XyvTimelineView
         {
             var row = _rows[i]; double y = Header + i * Lane;
             bool selected = !row.IsGroup && (row.ChannelIndex == _selected || _nameSelection.Contains(row.ChannelIndex) || _keys.Any(k => k.Row == row.ChannelIndex));
-            var brush = selected ? SelectedLane : row.IsGroup ? GroupFill : LaneFill;
-            context.DrawRectangle(brush, null, new Rect(4, y, Names - 8, Lane));
+            DrawTrackRow(context, new Rect(0, y, Bounds.Width, Lane), row.IsGroup, i % 2 == 0, selected);
             if (selected) context.FillRectangle(EditorTheme.Accent, new Rect(4, y + 2, 2, Lane - 4));
             using (context.PushClip(new Rect(4, y, Names - EyeWidth - 8, Lane))) DrawName(context, row, y);
             DrawEye(context, row, y);

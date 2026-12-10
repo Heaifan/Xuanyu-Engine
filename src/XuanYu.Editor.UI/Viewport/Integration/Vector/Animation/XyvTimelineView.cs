@@ -5,9 +5,9 @@ using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed partial class XyvTimelineView : Control
+internal sealed partial class XyvTimelineView : EditorTimelineSurface
 {
-    private const double Header = 30, Lane = 22, TimelineNames = 225, Pad = 16;
+    private const double Header = TimeHeaderHeight, Lane = EditorTimelineChrome.TrackHeight, TimelineNames = EditorTimelineChrome.TrackWidth, Pad = 12;
     private double Names => _namesOnly ? Math.Max(1, Bounds.Width) : TimelineNames;
     private const double KeyRadius = 8, SummaryRadius = 7, KeyHitRadius = KeyRadius + 3;
     private double _scrollY;
@@ -74,5 +74,5 @@ internal sealed partial class XyvTimelineView : Control
     private double Y(int row) => Header + row * Lane + Lane / 2;
     protected override void OnKeyDown(KeyEventArgs e) { base.OnKeyDown(e); EditKeyDown?.Invoke(e); }
     private void ResetGesture()
-    { _edgeTimer.Stop(); _scrubbing = _dragging = _boxing = false; _dragDelta = 0; InvalidateVisual(); }
+    { _edgeTimer.Stop(); _scrubbing = _dragging = _boxing = _middlePan = false; _dragDelta = 0; InvalidateVisual(); }
 }

@@ -29,6 +29,7 @@ public sealed partial class Workbench
     {
         ViewportCamera? editorCamera = ActiveCamera;
         Simulation.Start();
+        Simulation.EnableHistory(600);
         _simulationReturnPage = CurrentId;
         RuntimeSelectedId = null;
         _runtimeCamera = editorCamera?.Copy();

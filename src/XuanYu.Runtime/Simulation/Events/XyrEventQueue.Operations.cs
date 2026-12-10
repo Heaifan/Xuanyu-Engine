@@ -29,6 +29,7 @@ public sealed partial class XyrEventQueue
         _order.Remove((entry.Info.DueTick, id));
         _entries[id] = entry with { Info = entry.Info with { DueTick = dueTick } };
         _order.Add((dueTick, id));
+        Revision++;
         return true;
     }
 
@@ -36,5 +37,6 @@ public sealed partial class XyrEventQueue
     {
         _order.Remove((entry.Info.DueTick, entry.Info.Id));
         _entries.Remove(entry.Info.Id);
+        Revision++;
     }
 }

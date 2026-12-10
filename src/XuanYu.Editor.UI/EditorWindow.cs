@@ -59,6 +59,7 @@ public sealed partial class EditorWindow : Window
         bool runtime = _wb.IsSimulating && (isWorld || info.Id == PageId.Simulation);
         if (!IsSimulationLabView) LeaveXylView();
         SetToolsLayout(info.Id == PageId.Tools);
+        RefreshSimulationTimeline();
         var (leftDetail, rightDetail) = WorkspaceDetails(info);
         _leftPanel.SetPage(info, leftDetail, IsSimulationLabView);
         if (IsSimulationLabView && _simulationLabHost.Content is XylPanel lab) lab.SetResourceDock(_leftPanel.ResourceDock);

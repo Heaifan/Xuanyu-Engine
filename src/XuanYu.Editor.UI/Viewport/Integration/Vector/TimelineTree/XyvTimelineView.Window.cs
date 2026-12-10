@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Input;
 using Avalonia.Media;
 using System.Globalization;
+using XuanYu.Editor.Timeline;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
@@ -9,15 +10,25 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XyvTimelineView
 {
     private double _viewStart, _viewDuration = 1;
+    private bool _middlePan;
+    private double _middleX;
+    public event Action? TimeWindowChanged;
+    public (double Start, double Span, double Extent) TimeWindow => (_viewStart, _viewDuration, _duration);
+    public void ScrollTime(double fraction) => SetTimeWindow((_duration - _viewDuration) * fraction, _viewDuration);
     public void RevealTime(double seconds)
     { if (seconds < _viewStart || seconds > _viewStart + _viewDuration) SetTimeWindow(seconds - _viewDuration / 2, _viewDuration); }
+    public void FollowPlayback(double seconds)
+    {
+        double start = EditorTimelineFollow.CenteredStart(seconds, _viewDuration, _duration - _viewDuration);
+        if (start != _viewStart) SetTimeWindow(start, _viewDuration);
+    }
     public void FitTime() => SetTimeWindow(0, _duration);
     public void ZoomTime(double factor) => ZoomAt(factor, Time(Names + Pad + Span / 2), .5);
     private void SetTimeWindow(double start, double duration)
     {
         _viewDuration = Math.Clamp(duration, _duration / 256, _duration);
         _viewStart = Math.Clamp(start, 0, _duration - _viewDuration);
-        InvalidateVisual();
+        InvalidateVisual(); TimeWindowChanged?.Invoke();
     }
     private void ZoomAt(double factor, double anchor, double fraction)
     {
@@ -28,15 +39,14 @@ internal sealed partial class XyvTimelineView
     {
         base.OnPointerWheelChanged(e);
         double x = e.GetPosition(this).X;
-        if (x < Names || _dragging || _boxing || _scrubbing) return;
-        if (e.KeyModifiers.HasFlag(KeyModifiers.Control))
+        if (_namesOnly || x < Names || _dragging || _boxing || _scrubbing || _middlePan) return;
+        if (!e.KeyModifiers.HasFlag(KeyModifiers.Shift))
         {
             double fraction = Math.Clamp((x - Names - Pad) / Span, 0, 1);
             ZoomAt(Math.Pow(.8, e.Delta.Y), _viewStart + fraction * _viewDuration, fraction);
         }
         else if (e.KeyModifiers.HasFlag(KeyModifiers.Shift))
             SetTimeWindow(_viewStart - e.Delta.Y * _viewDuration * .15, _viewDuration);
-        else return;
         e.Handled = true;
     }
     private IEnumerable<double> RulerTimes() => XyvTimeInput.Ticks(_viewStart, _viewDuration, Span);
@@ -44,35 +54,21 @@ internal sealed partial class XyvTimelineView
         _viewDuration / Span, RulerTimes(), _channels.SelectMany((c, row) =>
             TrackVisible(row) ? c.KeySeconds.Where((t, key) => t >= _viewStart && t <= _viewStart + _viewDuration &&
                 (!moving || !_keys.Contains((row, key)))) : Enumerable.Empty<double>()));
+    private Rect TimeHeader => new(Names, _scrollY, Math.Max(0, Bounds.Width - Names), Header);
     private void DrawRuler(DrawingContext context)
     {
-        foreach (double t in RulerTimes())
-        {
-            double x = X(t);
-            context.DrawLine(Line, new Point(x, HeaderBottom), new Point(x, Math.Max(HeaderBottom, Bounds.Height)));
-        }
+        var lane = new Rect(Names, HeaderBottom, Math.Max(0, Bounds.Width - Names),
+            Math.Max(0, Bounds.Height - HeaderBottom));
+        DrawTimeGrid(context, lane, RulerTimes().Select(X));
     }
-    private void DrawRulerHeader(DrawingContext context)
-    {
-        context.FillRectangle(EditorTheme.PanelBg, new Rect(Names, _scrollY, Math.Max(0, Bounds.Width - Names), Header));
-        foreach (double t in RulerTimes())
-        {
-            var text = MakeText(t.ToString("0.######", CultureInfo.InvariantCulture) + "s", 12);
-            double x = Math.Clamp(X(t) - text.Width / 2, Names, Math.Max(Names, Bounds.Width - text.Width - 2));
-            context.DrawText(text, new Point(x, _scrollY + 5));
-        }
-    }
+    private void DrawRulerHeader(DrawingContext context) => DrawTimeHeader(context, TimeHeader,
+        RulerTimes().Select(t => (X(t), t.ToString("0.######", CultureInfo.InvariantCulture) + "s")),
+        EditorTimeRuler.MinorTicks(_viewStart, _viewDuration, Span).Select(X));
     private void DrawPlayhead(DrawingContext context)
     {
         double seconds = _dragging ? _dragAnchor + _dragDelta : _position;
         if (seconds < _viewStart || seconds > _viewStart + _viewDuration) return;
-        double head = X(seconds);
-        context.DrawLine(Playhead, new Point(head, HeaderBottom - 8), new Point(head, Bounds.Height));
-        var marker = new StreamGeometry();
-        using (var g = marker.Open())
-        { g.BeginFigure(new Point(head - 5, HeaderBottom - 9), true); g.LineTo(new Point(head + 5, HeaderBottom - 9));
-          g.LineTo(new Point(head, HeaderBottom)); g.EndFigure(true); }
-        context.DrawGeometry(HeadBrush, null, marker);
-        DrawHeadTime(context, head, seconds);
+        DrawTimeCursor(context, TimeHeader, Bounds.Height, X(seconds),
+            seconds.ToString("0.000", CultureInfo.InvariantCulture) + "s");
     }
 }

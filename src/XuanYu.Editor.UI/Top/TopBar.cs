@@ -19,6 +19,7 @@ public sealed class TopBar : Border
     };
     private readonly TopToolRow _tools;
     private readonly SceneFileCommands _scene;
+    internal SimulationMenu Simulation { get; }
 
     public TopBar(Workbench wb, Window owner, Action createCube, Action? createUnit = null)
     {
@@ -42,7 +43,7 @@ public sealed class TopBar : Border
                 wb.Log.Write($"[XYA/退出] 场景保存失败，已取消退出：{error.Message}");
             }
         };
-        var simulation = new SimulationMenu(owner, wb);
+        var simulation = Simulation = new SimulationMenu(owner, wb);
         var menu = TopMenuBar.Create(owner, wb, scene, simulation);
         menu.HorizontalAlignment = HorizontalAlignment.Left;
         var left = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left,

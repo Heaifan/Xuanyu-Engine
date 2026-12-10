@@ -21,6 +21,19 @@ public sealed partial class Workbench
         RefreshSimulationSecond(before);
     }
 
+    public long AdvanceSimulationToward(long target, int maxTicks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(target);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxTicks);
+        if (!Simulation.IsRunning || Simulation.IsPaused) return 0;
+        long before = Simulation.TickCount;
+        int count = (int)Math.Min(maxTicks, Math.Max(0L, target - before));
+        for (int i = 0; i < count; i++) Simulation.Step();
+        if (count > 0 && Simulation.TickCount == target) Changed?.Invoke();
+        else RefreshSimulationSecond(before);
+        return Simulation.TickCount - before;
+    }
+
     public void SetSimulationPaused(bool paused)
     {
         Simulation.SetPaused(paused);

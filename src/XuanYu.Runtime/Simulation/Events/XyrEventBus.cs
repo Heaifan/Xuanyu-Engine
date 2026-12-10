@@ -7,6 +7,8 @@ public sealed class XyrEventBus
     private bool _dispatching;
 
     public long LastSequence { get; private set; }
+    internal long SubscriptionRevision { get; private set; }
+    internal void RestoreSequence(long sequence) => LastSequence = sequence;
 
     public IDisposable Subscribe<T>(Action<XyrEvent<T>> handler) where T : notnull
     {
@@ -20,7 +22,12 @@ public sealed class XyrEventBus
         var handlers = (List<Action<XyrEvent<T>>>)entry;
         Action<XyrEvent<T>> subscription = value => handler(value);
         handlers.Add(subscription);
-        return new XyrEventSubscription(() => handlers.Remove(subscription));
+        SubscriptionRevision++;
+        return new XyrEventSubscription(() =>
+        {
+            handlers.Remove(subscription);
+            SubscriptionRevision++;
+        });
     }
 
     public XyrEvent<T> Publish<T>(long tick, Guid? sourceId, T data) where T : notnull

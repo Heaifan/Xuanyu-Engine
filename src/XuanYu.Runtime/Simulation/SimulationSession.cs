@@ -49,6 +49,7 @@ public sealed partial class SimulationSession
     {
         RequireWorld();
         RunningWorld = null;
+        _history = null;
         IsPaused = false;
         _eventQueue = null;
         _eventBus = null;

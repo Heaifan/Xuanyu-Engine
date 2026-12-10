@@ -19,6 +19,7 @@ public sealed partial class SimulationSession
         var queue = EventQueue;
         try
         {
+            CaptureHistory(world);
             // 当前边界的预约必须在 TickCount 增加前执行，包括 Tick 0。
             queue.AdvanceTo(TickCount);
             TickCount++;

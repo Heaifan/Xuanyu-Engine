@@ -16,7 +16,7 @@ internal sealed partial class XyvPanel
         bar.Children.Add(KeyTool("M3 7 H13 V9 H3 Z", "删除关键帧 Delete", DeleteKeys));
         bar.Children.Add(KeyTool("M2 2 H10 V4 H4 V10 H2 Z M6 6 H14 V14 H6 Z", "复制关键帧 Ctrl+C", CopyKeys));
         bar.Children.Add(KeyTool("M3 3 H6 V1 H10 V3 H13 V15 H3 Z M5 6 V13 H11 V6 Z", "粘贴关键帧 Ctrl+V", PasteKeys));
-        bar.Children.Add(_animationTime); return bar;
+        return bar;
     }
     private Button KeyTool(string path, string tip, Action action)
     {

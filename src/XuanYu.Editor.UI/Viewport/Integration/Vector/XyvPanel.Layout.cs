@@ -43,6 +43,7 @@ internal sealed partial class XyvPanel
     }
     private void SetMode(bool animation)
     {
+        ExpandSharedTimeline();
         if (animation && !_animationMode) { _vectorInspectorWidth = _inspectorColumn.Width; _inspectorColumn.Width = new GridLength(260); }
         if (_animationMode && !animation) { RememberAnimationLayout(); ExitAnimation(); _inspectorColumn.Width = _vectorInspectorWidth; }
         _leftMode.Content = (Control?)_graphicsDock ?? _library;
