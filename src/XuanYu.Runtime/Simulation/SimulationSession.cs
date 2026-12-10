@@ -44,6 +44,7 @@ public sealed partial class SimulationSession
         _eventBus = new XyrEventBus();
         _eventQueue = new XyrEventQueue(_eventBus);
         _random = new XyrRandomService(seed ?? XyrRandomService.GenerateSeed());
+        BindEventMechanisms();
     }
 
     public void Step() => ExecuteTick(RequireWorld());
@@ -51,6 +52,7 @@ public sealed partial class SimulationSession
     public void Stop()
     {
         RequireWorld();
+        UnbindEventMechanisms();
         RunningWorld = null;
         _history = null;
         IsPaused = false;

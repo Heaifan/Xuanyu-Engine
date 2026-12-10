@@ -14,11 +14,13 @@ internal sealed partial class SimulationMenu
         var step = new MenuItem { Header = "单步推进" };
         var speed = new MenuItem { ItemsSource = SpeedOptions.Select(CreateSpeedItem).ToArray() };
         var seed = new MenuItem();
+        var trace = new MenuItem();
         start.Click += (_, _) => Start();
         stop.Click += (_, _) => Stop();
         pause.Click += (_, _) => TogglePause();
         step.Click += (_, _) => Step();
         seed.Click += async (_, _) => await OpenRandomSeedAsync();
+        trace.Click += (_, _) => _wb.SetSimulationMechanismTracing(!_wb.SimulationMechanismTracing);
         void Refresh()
         {
             bool running = _wb.IsSimulating;
@@ -30,11 +32,12 @@ internal sealed partial class SimulationMenu
             seed.IsVisible = running || _wb.Project.Current is not null;
             seed.Header = running ? "查看本次随机种子" :
                 _wb.SimulationSeed is ulong value ? $"随机种子（{value}）" : "随机种子（自动）";
+            trace.Header = _wb.SimulationMechanismTracing ? "关闭机制执行追踪" : "开启机制执行追踪";
         }
         _wb.Changed += Refresh;
         _wb.Project.Changed += Refresh;
         Refresh();
-        return [start, seed, pause, step, speed, stop];
+        return [start, seed, trace, pause, step, speed, stop];
     }
 
     private MenuItem CreateSpeedItem(decimal value)

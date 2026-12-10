@@ -36,6 +36,7 @@ public sealed partial class Workbench
         }
         else Scene = PreviewSeed.Create(managedAssetProjectRoot ?? Environment.CurrentDirectory);
         Simulation = new SimulationSession(World);
+        Simulation.MechanismExecuted += TraceMechanismExecution;
         Scene.Changed += () => Changed?.Invoke();
         Scene.ContentChanged += MarkProjectSceneDirty;
         Scene.Restored += RebindRestoredLocalTerrain;
