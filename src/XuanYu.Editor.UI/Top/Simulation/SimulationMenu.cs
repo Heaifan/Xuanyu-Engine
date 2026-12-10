@@ -10,6 +10,7 @@ namespace XuanYu.Editor.UI.Top.Simulation;
 internal sealed partial class SimulationMenu
 {
     private readonly Workbench _wb;
+    private readonly Window _owner;
     private readonly DispatcherTimer _timer;
     private readonly Stopwatch _clock = new();
     internal event Action? FrameAdvanced;
@@ -17,6 +18,7 @@ internal sealed partial class SimulationMenu
     public SimulationMenu(Window owner, Workbench wb)
     {
         _wb = wb;
+        _owner = owner;
         _timer = new DispatcherTimer
         {
             Interval = TimeSpan.FromSeconds(1d / Workbench.RuntimeFrameRate)

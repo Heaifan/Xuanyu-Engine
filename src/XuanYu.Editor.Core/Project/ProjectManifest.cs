@@ -8,6 +8,8 @@ public sealed record ProjectManifest(int Version, Guid Id, string Name)
     public Guid? ActiveSceneId { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public XylWorkspaceState? XylWorkspace { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ulong? SimulationSeed { get; init; }
 }
 
 public sealed record XyaProject(string RootPath, ProjectManifest Manifest)

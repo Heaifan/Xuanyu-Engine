@@ -28,7 +28,7 @@ public sealed partial class Workbench
     public void StartSimulation()
     {
         ViewportCamera? editorCamera = ActiveCamera;
-        Simulation.Start();
+        Simulation.Start(SimulationSeed);
         Simulation.EnableHistory(600);
         _simulationReturnPage = CurrentId;
         RuntimeSelectedId = null;
@@ -37,6 +37,7 @@ public sealed partial class Workbench
         ResetCameraKeys();
         _runtimeBridge = CreateRuntimeBridge();
         Log.Write($"模拟开始：已建立独立 World 副本，目标 {Simulation.TickRate} Hz");
+        Log.Write($"[XYR/随机] 本次实际种子：{Simulation.Random.Seed}（{(SimulationSeed.HasValue ? "固定" : "自动")}）");
         NavigateSimulationPage(PageId.Simulation);
     }
 
@@ -72,7 +73,6 @@ public sealed partial class Workbench
     }
 
     private void ResetCameraKeys() => _heldCameraKeys = GameCameraKey.None;
-
     private void TickRuntimeCamera(double seconds)
     {
         if (!CanNavigateRuntimeCamera) return;

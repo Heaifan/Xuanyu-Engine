@@ -24,10 +24,11 @@ internal sealed class XyrScheduler
         else _entries.Insert(index, entry);
     }
 
-    public void Execute(WorldScene world, long tick, int tickRate)
+    public void Execute(WorldScene world, long tick, int tickRate, XyrRandomService random)
     {
         foreach (var entry in _entries)
             if (tick % entry.PeriodTicks == 0)
-                entry.Execute(new XyrTickContext(world, tick, entry.PeriodTicks, tickRate));
+                entry.Execute(new XyrTickContext(world, tick, entry.PeriodTicks, tickRate,
+                    new XyrRandomStream(random, "mechanism/" + entry.Id)));
     }
 }

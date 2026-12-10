@@ -24,7 +24,7 @@ public sealed partial class SimulationSession
             queue.AdvanceTo(TickCount);
             TickCount++;
             queue.AdvanceTo(TickCount);
-            _scheduler.Execute(world, TickCount, TickRate);
+            _scheduler.Execute(world, TickCount, TickRate, Random);
             // 周期机制可能新增零延迟预约；本 Tick 结束前分发。
             queue.AdvanceTo(TickCount);
         }

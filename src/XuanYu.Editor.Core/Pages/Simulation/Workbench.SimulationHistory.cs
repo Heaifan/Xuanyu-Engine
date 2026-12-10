@@ -12,7 +12,7 @@ public sealed partial class Workbench
             return false;
         }
         SelectRuntimeEntity(RuntimeSelectedId);
-        Log.Write($"[XYR/时间轴] 已恢复历史世界、事件队列及序号：Tick {before} -> {tick}");
+        Log.Write($"[XYR/时间轴] 已恢复历史世界、事件队列、序号及随机状态：Tick {before} -> {tick}");
         Changed?.Invoke();
         return true;
     }

@@ -13,10 +13,12 @@ internal sealed partial class SimulationMenu
         var pause = new MenuItem { Header = "暂停模拟" };
         var step = new MenuItem { Header = "单步推进" };
         var speed = new MenuItem { ItemsSource = SpeedOptions.Select(CreateSpeedItem).ToArray() };
+        var seed = new MenuItem();
         start.Click += (_, _) => Start();
         stop.Click += (_, _) => Stop();
         pause.Click += (_, _) => TogglePause();
         step.Click += (_, _) => Step();
+        seed.Click += async (_, _) => await OpenRandomSeedAsync();
         void Refresh()
         {
             bool running = _wb.IsSimulating;
@@ -25,10 +27,14 @@ internal sealed partial class SimulationMenu
             step.IsVisible = running && _wb.Simulation.IsPaused;
             pause.Header = _wb.Simulation.IsPaused ? "恢复模拟" : "暂停模拟";
             speed.Header = $"模拟倍速（{_wb.Simulation.Speed}×）";
+            seed.IsVisible = running || _wb.Project.Current is not null;
+            seed.Header = running ? "查看本次随机种子" :
+                _wb.SimulationSeed is ulong value ? $"随机种子（{value}）" : "随机种子（自动）";
         }
         _wb.Changed += Refresh;
+        _wb.Project.Changed += Refresh;
         Refresh();
-        return [start, pause, step, speed, stop];
+        return [start, seed, pause, step, speed, stop];
     }
 
     private MenuItem CreateSpeedItem(decimal value)

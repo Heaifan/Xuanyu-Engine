@@ -29,7 +29,9 @@ public sealed partial class SimulationSession
         _scheduler.Register(id, periodTicks, order, execute);
     }
 
-    public void Start()
+    public void Start() => Start(null);
+
+    public void Start(ulong? seed)
     {
         if (IsRunning)
             throw new InvalidOperationException("模拟已经启动。");
@@ -41,6 +43,7 @@ public sealed partial class SimulationSession
         Fault = null;
         _eventBus = new XyrEventBus();
         _eventQueue = new XyrEventQueue(_eventBus);
+        _random = new XyrRandomService(seed ?? XyrRandomService.GenerateSeed());
     }
 
     public void Step() => ExecuteTick(RequireWorld());
@@ -53,6 +56,7 @@ public sealed partial class SimulationSession
         IsPaused = false;
         _eventQueue = null;
         _eventBus = null;
+        _random = null;
     }
 
     private WorldScene RequireWorld() => RunningWorld ??

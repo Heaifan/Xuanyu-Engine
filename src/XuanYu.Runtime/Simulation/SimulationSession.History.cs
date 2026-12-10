@@ -5,7 +5,7 @@ namespace XuanYu.Runtime;
 public sealed partial class SimulationSession
 {
     private sealed record HistoryFrame(long Tick, WorldScene World, XyrEventQueue.Checkpoint Queue,
-        long Sequence, long SubscriptionRevision);
+        long Sequence, long SubscriptionRevision, XyrRandomState RandomState);
     private LinkedList<HistoryFrame>? _history;
     private int _historyCapacity;
     public long? OldestHistoryTick => _history?.First is { } first &&
@@ -28,7 +28,7 @@ public sealed partial class SimulationSession
         long revision = EventBus.SubscriptionRevision;
         if (history.Last is { } last && last.Value.SubscriptionRevision != revision) history.Clear();
         var frame = new HistoryFrame(TickCount, world.Clone(), EventQueue.CaptureCheckpoint(),
-            EventBus.LastSequence, revision);
+            EventBus.LastSequence, revision, Random.CaptureState());
         history.AddLast(frame);
         if (history.Count > _historyCapacity) history.RemoveFirst();
         var first = history.First!.Value;
@@ -46,6 +46,7 @@ public sealed partial class SimulationSession
         RunningWorld!.RestoreRuntimeSnapshot(frame.World);
         EventQueue.RestoreCheckpoint(frame.Queue);
         EventBus.RestoreSequence(frame.Sequence);
+        Random.RestoreState(frame.RandomState);
         TickCount = frame.Tick;
         // 目标是完整 Tick 边界，旧墙钟累计量不能带入新的运行分支。
         _pendingTickUnits = 0m;
