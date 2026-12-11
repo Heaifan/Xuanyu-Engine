@@ -19,7 +19,7 @@ internal static class XylFunctions
             throw new XylException($"函数 {call.Name} 需要 {count} 个参数。", call.Position);
     }
 
-    private static double Calculate(XylCall call, double a, double b, double c) => call.Name switch
+    internal static double Calculate(XylCall call, double a, double b, double c) => call.Name switch
     {
         "abs" => Math.Abs(a),
         "min" => Math.Min(a, b),

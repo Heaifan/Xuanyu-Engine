@@ -9,15 +9,17 @@ public static class XyrWorkflowPreview
         Run(draft, registry, null);
 
     public static XyrMechanismExecution Run(XyrWorkflowDraft draft, XyrWorkflowRegistry registry,
-        XyrWorkflowTrace? trace)
+        XyrWorkflowTrace? trace) => Run(draft, registry, trace, null);
+
+    public static XyrMechanismExecution Run(XyrWorkflowDraft draft, XyrWorkflowRegistry registry,
+        XyrWorkflowTrace? trace, Action<XyrWorkflowExecutionMode>? prepared)
     {
-        var program = XyrWorkflowCompiler.Compile(draft.Steps, registry);
         var session = new SimulationSession(new WorldScene());
         XyrMechanismExecution result = default;
         session.MechanismExecuted += execution => result = execution;
-        Func<XyrMechanismContext, XyrMechanismResult> execute = trace is null
-            ? program.Execute : context => program.ExecuteTraced(context, trace);
-        session.RegisterMechanism(new XyrMechanismDefinition("工作流试运行"), 1, 0, execute);
+        var mode = session.RegisterWorkflow(new XyrMechanismDefinition("工作流试运行"),
+            1, 0, draft.Steps, registry, trace);
+        prepared?.Invoke(mode);
         session.Start(42);
         try
         {

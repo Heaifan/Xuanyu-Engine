@@ -50,13 +50,7 @@ internal readonly struct XylEvaluator(IReadOnlyDictionary<string, XylValue> vari
         if (node.Operator == XylTokenKind.Or)
             return XylValue.FromBoolean(left.RequireBoolean(position) || Evaluate(node.Right).RequireBoolean(position));
         if (node.Operator is XylTokenKind.Equal or XylTokenKind.NotEqual)
-        {
-            XylValue right = Evaluate(node.Right);
-            if (left.IsBoolean != right.IsBoolean)
-                throw new XylException("相等比较要求相同类型。", position);
-            bool equal = left.Equals(right);
-            return XylValue.FromBoolean(node.Operator == XylTokenKind.Equal ? equal : !equal);
-        }
+            return EvaluateEquality(node.Operator, left, Evaluate(node.Right), position);
         double a = left.RequireNumber(position);
         double b = Evaluate(node.Right).RequireNumber(position);
         return EvaluateNumbers(node.Operator, a, b, position);
@@ -87,6 +81,15 @@ internal readonly struct XylEvaluator(IReadOnlyDictionary<string, XylValue> vari
         return Evaluate(call.Arguments[condition ? 1 : 2]);
     }
 
-    private static double NonZero(double value, int position) => value == 0
+    internal static XylValue EvaluateEquality(XylTokenKind op, XylValue left,
+        XylValue right, int position)
+    {
+        if (left.IsBoolean != right.IsBoolean)
+            throw new XylException("相等比较要求相同类型。", position);
+        bool equal = left.Equals(right);
+        return XylValue.FromBoolean(op == XylTokenKind.Equal ? equal : !equal);
+    }
+
+    internal static double NonZero(double value, int position) => value == 0
         ? throw new XylException("除数不能为零。", position) : value;
 }

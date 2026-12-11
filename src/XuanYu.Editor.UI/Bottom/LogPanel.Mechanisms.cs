@@ -19,7 +19,7 @@ public sealed partial class LogPanel
     private readonly Button _mechanismTab = new() { Content = "机制调试" },
         _probeTab = new() { Content = "运行探针" };
     private Control? _mechanismContent, _mechanismToolbar;
-    private Action? _runMechanism, _debugMechanism;
+    private Action? _runMechanism, _debugMechanism, _fastMechanism;
     private bool _mechanismWorkspace, _mechanismSelected, _mechanismPresented;
     internal event Action? MechanismDiagnosticsOpened;
 
@@ -37,9 +37,12 @@ public sealed partial class LogPanel
         _probeTab.Click += (_, _) => SelectDebugMode(false);
         _launchTools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
         var run = new Button(); EditorToolStyles.Configure(run, "试运行", "M4 2L14 8L4 14Z");
+        var fast = new Button(); EditorToolStyles.Configure(fast, "高速运行", "M9 1L3 9H8L7 15L13 7H8Z");
+        ToolTip.SetTip(fast, "无逐指令追踪；使用编译执行器，非内置积木使用解释器。");
         var debug = new Button(); EditorToolStyles.Configure(debug, "调试", "M5 3H11V13H5Z M2 6H5 M11 6H14 M2 10H5 M11 10H14 M8 1V3");
         run.Click += (_, _) => _runMechanism?.Invoke(); debug.Click += (_, _) => _debugMechanism?.Invoke();
-        _launchTools.Children.Add(run); _launchTools.Children.Add(debug);
+        fast.Click += (_, _) => _fastMechanism?.Invoke();
+        _launchTools.Children.Add(run); _launchTools.Children.Add(fast); _launchTools.Children.Add(debug);
         _debugHeader.Children.Add(tabs); Grid.SetColumn(_launchTools, 1); _debugHeader.Children.Add(_launchTools);
         Grid.SetColumn(_diagnosticToolbar, 2); _debugHeader.Children.Add(_diagnosticToolbar);
         var root = _debugWorkspace = new Grid { RowDefinitions = new("Auto,*") };
@@ -48,8 +51,8 @@ public sealed partial class LogPanel
         return root;
     }
 
-    internal void BindMechanismCommands(Action run, Action debug)
-    { _runMechanism = run; _debugMechanism = debug; }
+    internal void BindMechanismCommands(Action run, Action debug, Action fast)
+    { _runMechanism = run; _debugMechanism = debug; _fastMechanism = fast; }
 
     internal void SetMechanismWorkspace(bool active)
     {
@@ -57,7 +60,7 @@ public sealed partial class LogPanel
         if (!active)
         {
             _mechanismContent = _mechanismToolbar = null; _mechanismPresented = false;
-            _runMechanism = _debugMechanism = null;
+            _runMechanism = _debugMechanism = _fastMechanism = null;
         }
         _mechanismSelected = active;
         if (_debugWorkspace is not null) SelectDebugMode(active);
@@ -88,7 +91,7 @@ public sealed partial class LogPanel
         EditorToolStyles.Paint(_probeTab, !_mechanismSelected);
         _diagnosticToolbar.Content = _mechanismSelected ? _mechanismToolbar : null;
         _debugContent.Content = _mechanismSelected
-            ? _mechanismContent ?? EditorInspectorStyles.Empty("点击试运行或调试，查看真实执行记录。")
+            ? _mechanismContent ?? EditorInspectorStyles.Empty("点击试运行、高速运行或调试。")
             : _debugView;
     }
 }

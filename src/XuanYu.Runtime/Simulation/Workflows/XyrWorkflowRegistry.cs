@@ -3,6 +3,7 @@ namespace XuanYu.Runtime;
 public sealed class XyrWorkflowRegistry
 {
     private readonly Dictionary<string, XyrWorkflowInstruction> _instructions = new(StringComparer.Ordinal);
+    internal bool HasDefaultInstructions { get; private set; }
     public IReadOnlyCollection<XyrWorkflowInstruction> Instructions => _instructions.Values;
 
     public void Register(XyrWorkflowInstruction instruction) =>
@@ -30,6 +31,7 @@ public sealed class XyrWorkflowRegistry
             [new("name", "输出名称", XyrWorkflowParameterKind.Name),
              new("value", "值", XyrWorkflowParameterKind.Expression)], false,
             (frame, args) => frame.SetOutput(args.Name("name"), args.Evaluate("value", frame))));
+        registry.HasDefaultInstructions = true;
         return registry;
     }
 }

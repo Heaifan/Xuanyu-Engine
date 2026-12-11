@@ -26,11 +26,13 @@ internal sealed partial class XyrWorkflowPanel
 
     internal void ClearDiagnostics()
     {
-        if (_diagnostics is not { } pane) return;
-        _diagnostics = null;
-        if (pane.IsRunning) _log("[XYR/工作流] 调试会话已释放，请求在指令边界停止。");
-        pane.Abandon();
-        SetDebugLocation(null);
+        if (_diagnostics is { } pane)
+        {
+            _diagnostics = null;
+            if (pane.IsRunning) _log("[XYR/工作流] 调试会话已释放，请求在指令边界停止。");
+            pane.Abandon();
+            SetDebugLocation(null);
+        }
         _bottom.SetMechanismContent(null);
     }
 }

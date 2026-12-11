@@ -34,7 +34,7 @@ public sealed partial class EditorWindow
         if (_workflowHost.Content is not XyrWorkflowPanel panel)
         { panel = new XyrWorkflowPanel(_wb.Project.Resources!, _leftPanel.ProjectPanel, text => _wb.Log.Write(text), _workspaceLog); _workflowHost.Content = panel; }
         _topBar.SetWorkflowContent(panel.Toolbar);
-        _workspaceLog.BindMechanismCommands(panel.RunDiagnosticPreview, panel.RunDiagnosticDebug);
+        _workspaceLog.BindMechanismCommands(panel.RunDiagnosticPreview, panel.RunDiagnosticDebug, panel.RunDiagnosticFast);
         _wb.SetGameCameraKey(GameCameraKey.None, false); _workflowMode = true;
         _wb.Log.Write("[XYR/导航] 进入机制工作流编辑视图。");
         if (_wb.CurrentId == PageId.Simulation) SyncUI(); else _wb.SwitchTo(PageId.Simulation);
