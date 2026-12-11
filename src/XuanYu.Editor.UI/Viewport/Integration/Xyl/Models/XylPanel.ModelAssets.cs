@@ -80,7 +80,7 @@ internal sealed partial class XylPanel
         { FinishModelSave(_modelSession.Save(resources)); return; }
         var commands = _modelCommands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var name = new TextBox { Text = _document.Model.Definition.Name + (copy ? "_副本" : "") };
-        commands.ShowPrompt(copy ? "另存为旧版模型" : "保存旧版模型", "保存至 Simulation/Models（.xylmodel）",
+        commands.ShowPrompt(copy ? "另存为旧版模型" : "保存旧版模型", "保存至 Simulation/Models（.xymdl）",
             name, "保存", () =>
             {
                 RequireValidSource();

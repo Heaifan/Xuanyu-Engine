@@ -5,8 +5,8 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources
 {
-    public const string XylModelExtension = ".xylmodel";
-    public const string XylCompositeModelExtension = ".xylcomposite";
+    public const string XylModelExtension = ".xymdl";
+    public const string XylCompositeModelExtension = ".xycmp";
 
     public IReadOnlyList<string> XylModelFiles() => ProjectCatalog.Read(Project).Descendants()
         .Where(n => ProjectResourceTypes.IsXylModel(n.Kind)).Select(n => n.Path).ToArray();
@@ -52,7 +52,7 @@ public sealed partial class ProjectResources
 
     private string CreateModelFile(string name, string extension, string source)
     {
-        name = name.Trim();
+        name = ProjectFileFormats.CanonicalName(name.Trim());
         if (name.Length == 0 || name.Equals(extension, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("请输入模型资产文件名。", nameof(name));
         if (!name.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) name += extension;

@@ -11,13 +11,13 @@ public static class ProjectResourceTypes
     public static ProjectResourceKind Classify(string name, bool directory)
     {
         if (directory) return ProjectResourceKind.Directory;
-        if (name.Equals(ProjectContext.ManifestFileName, StringComparison.OrdinalIgnoreCase))
+        if (ProjectFileFormats.IsManifestName(name))
             return ProjectResourceKind.ProjectManifest;
-        return Path.GetExtension(name).ToLowerInvariant() switch
+        return ProjectFileFormats.CanonicalExtension(name) switch
         {
             ".asset-id" => ProjectResourceKind.IdentityMetadata,
             ".svg" => ProjectResourceKind.Vector,
-            ".xyscene" => ProjectResourceKind.Scene,
+            ProjectFileFormats.SceneExtension => ProjectResourceKind.Scene,
             ".json" => ProjectResourceKind.Json,
             ProjectResources.XylObjectExtension => ProjectResourceKind.XylObject,
             ProjectResources.XylModelExtension => ProjectResourceKind.XylModel,

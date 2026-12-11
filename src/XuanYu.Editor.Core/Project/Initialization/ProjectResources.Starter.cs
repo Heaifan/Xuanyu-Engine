@@ -7,7 +7,7 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources
 {
-    public const string StarterSceneName = "Default.xyscene";
+    public const string StarterSceneName = "Default.xyscn";
     public const string StarterTerrainName = "Terrain_01.xymap";
 
     public int AppendStarterResources(string? libraryRoot)
@@ -18,7 +18,9 @@ public sealed partial class ProjectResources
         string world = EnsureStarterFolder(Project.RootPath, "World");
         string terrain = EnsureStarterFolder(Project.RootPath, "Terrain");
         EnsureStarterFolder(Project.RootPath, "Entities"); EnsureStarterFolder(Project.RootPath, "Simulation");
-        WriteStarterScene(Path.Combine(world, StarterSceneName), Path.Combine(terrain, StarterTerrainName));
+        string scene = Path.Combine(world, StarterSceneName);
+        string legacy = Path.ChangeExtension(scene, ProjectFileFormats.LegacySceneExtension);
+        WriteStarterScene(!File.Exists(scene) && File.Exists(legacy) ? legacy : scene, Path.Combine(terrain, StarterTerrainName));
         foreach (var entry in plan) CopyLegacyGraphic(entry);
         RefreshCatalog();
         return plan.Count;

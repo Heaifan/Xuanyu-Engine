@@ -32,7 +32,7 @@ internal static class ProjectResourcePaths
             name.IndexOfAny(['/', '\\', ':', '*', '?', '"', '<', '>', '|']) >= 0 ||
             name.Equals(".git", StringComparison.OrdinalIgnoreCase) ||
             name.EndsWith(AssetIdentityFile.Suffix, StringComparison.OrdinalIgnoreCase) ||
-            name.Equals(ProjectContext.ManifestFileName, StringComparison.OrdinalIgnoreCase))
+            ProjectFileFormats.IsManifestName(name))
             throw new ArgumentException("请输入合法目录名称。", nameof(name));
         return name;
     }

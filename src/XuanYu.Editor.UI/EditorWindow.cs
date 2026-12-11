@@ -84,7 +84,7 @@ public sealed partial class EditorWindow : Window
     {
         PageId.Project => (
             $"当前编辑场景\n实体：{_wb.Scene.Objects.Count}\n\n项目目录尚未接入。",
-            "未选中项目资产。\n\n可通过 TOP 打开或保存 .xyscene 场景；项目资产管理尚未开放。"),
+            "未选中项目资产。\n\n可通过 TOP 打开或保存 .xyscn 场景；项目资产管理尚未开放。"),
         PageId.Simulation => (
             $"状态：{(!_wb.IsSimulating ? "已停止" : _wb.Simulation.IsPaused ? "已暂停" : "运行中")}\n" +
             $"基础频率：{_wb.Simulation.TickRate} Hz",

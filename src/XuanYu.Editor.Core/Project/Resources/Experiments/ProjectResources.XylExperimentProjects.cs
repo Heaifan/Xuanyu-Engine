@@ -8,7 +8,7 @@ public sealed partial class ProjectResources
     private string CreateExperimentProject(string name, XylExperimentAsset asset, bool rebind,
         string? report = null, string? csv = null, string? svg = null)
     {
-        name = name.Trim();
+        name = ProjectFileFormats.CanonicalName(name.Trim());
         if (name.EndsWith(XylExperimentExtension, StringComparison.OrdinalIgnoreCase))
             name = name[..^XylExperimentExtension.Length];
         name = ProjectResourcePaths.FolderName(name);

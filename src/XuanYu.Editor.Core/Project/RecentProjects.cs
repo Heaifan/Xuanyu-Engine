@@ -64,7 +64,7 @@ public sealed class RecentProjects(string filePath)
         if (!Directory.Exists(volume)) return false;
         try
         {
-            _ = File.GetAttributes(Path.Combine(rootPath, ProjectContext.ManifestFileName));
+            _ = File.GetAttributes(ProjectFileFormats.ManifestPath(rootPath));
             return false;
         }
         catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException)

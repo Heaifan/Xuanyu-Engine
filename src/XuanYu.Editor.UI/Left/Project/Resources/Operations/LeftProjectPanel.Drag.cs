@@ -21,7 +21,7 @@ internal sealed partial class LeftProjectPanel
     internal string? ExperimentObjectDragPath(IDataTransfer data) => _dragToken is not null &&
         ReferenceEquals(_dragResources, Context.Resources) && _dragNode is { } node &&
         IsExperimentObject(node) && data.TryGetText() == _dragToken ? node.Path : null;
-    private static bool IsExperimentObject(ProjectFileNode node) => !node.IsDirectory && Path.GetExtension(node.Path).Equals(".xylobj", StringComparison.OrdinalIgnoreCase);
+    private static bool IsExperimentObject(ProjectFileNode node) => node.Kind == ProjectResourceKind.XylObject;
     private void BindResourceHeader(Control header, ProjectFileNode node)
     {
         header.PointerPressed += (_, e) =>

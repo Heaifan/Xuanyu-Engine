@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using XuanYu.Editor.Xya;
 using Avalonia;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -29,15 +30,15 @@ internal static class LeftSvgIcon
         };
     }
     public static string ForFileName(string name) =>
-        System.IO.Path.GetExtension(name).ToLowerInvariant() switch
+        ProjectFileFormats.CanonicalExtension(name) switch
         {
             ".cs" or ".csproj" or ".axaml" or ".xml" => "Types/code",
-            ".xylobj" => "Types/xyl-object",
-            ".xylmodel" or ".xyrworkflow" => "Types/code",
-            ".xylcomposite" => "Types/model",
-            ".xylexperiment" => "Types/data",
+            ".xyobj" => "Types/xyl-object",
+            ".xymdl" or ".xyrwf" => "Types/code",
+            ".xycmp" => "Types/model",
+            ".xyexp" => "Types/data",
             ".json" or ".yaml" or ".yml" or ".dem" or ".tif" => "Types/data",
-            ".xyscene" or ".xyproject" => "Nodes/scene",
+            ".xyscn" or ".xyprj" => "Nodes/scene",
             ".png" or ".jpg" or ".jpeg" or ".webp" or ".svg" => "Types/image",
             ".glb" or ".gltf" or ".obj" or ".fbx" or ".stl" => "Types/model",
             _ => "Nodes/file"

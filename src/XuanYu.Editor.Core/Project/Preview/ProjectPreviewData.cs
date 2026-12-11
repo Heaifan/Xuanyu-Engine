@@ -21,7 +21,7 @@ public static class ProjectPreviewData
         ProjectResourceKind.Text or ProjectResourceKind.IdentityMetadata => ProjectPreviewKind.Text,
         ProjectResourceKind.ProjectManifest => ProjectPreviewKind.Manifest,
         _ when Path.GetExtension(node.Name).Equals(".xymap", StringComparison.OrdinalIgnoreCase) => ProjectPreviewKind.Terrain,
-        _ when Path.GetExtension(node.Name).Equals(".xyproject", StringComparison.OrdinalIgnoreCase) => ProjectPreviewKind.Json,
+        _ when ProjectFileFormats.CanonicalExtension(node.Name) == ".xyprj" => ProjectPreviewKind.Json,
         _ => ProjectPreviewKind.Other
     };
 

@@ -6,11 +6,11 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources
 {
-    public const string XyrWorkflowExtension = ".xyrworkflow";
+    public const string XyrWorkflowExtension = ".xyrwf";
 
     public string CreateXyrWorkflow(string name, IReadOnlyList<XyrWorkflowStep> steps)
     {
-        name = name.Trim();
+        name = ProjectFileFormats.CanonicalName(name.Trim());
         if (!name.EndsWith(XyrWorkflowExtension, StringComparison.OrdinalIgnoreCase))
             name += XyrWorkflowExtension;
         if (name.Equals(XyrWorkflowExtension, StringComparison.OrdinalIgnoreCase))

@@ -18,14 +18,14 @@ public sealed class test_XYL02DR03A03
         string path = resources.CreateXylExperiment("Run", new(session.State, XylExperimentLayout.Default, result, before));
         var project = Path.GetDirectoryName(Path.GetDirectoryName(path)!)!;
         Assert.True(Directory.Exists(Path.Combine(project, "Objects")));
-        Assert.Single(Directory.GetFiles(Path.Combine(project, "Objects"), "*.xylobj"));
-        Assert.Equal(2, Directory.GetFiles(Path.Combine(project, "Models"), "*.xylmodel").Length);
+        Assert.Single(Directory.GetFiles(Path.Combine(project, "Objects"), "*.xyobj"));
+        Assert.Equal(2, Directory.GetFiles(Path.Combine(project, "Models"), "*.xymdl").Length);
         var reopened = resources.OpenXylExperiment(path).Asset;
         Assert.Equal(77, reopened.Configuration.Seed); Assert.Equal(42, reopened.ResultConfiguration!.Seed);
         Assert.Equal(8d, Assert.Single(reopened.Result!.Samples).Outputs!["y"].AsNumber());
         var restored = new XylExperimentSession(); restored.RestoreConfiguration(reopened.Configuration);
         restored.AcceptResult(reopened.ResultConfiguration, reopened.Result); Assert.True(restored.ResultIsStale);
-        var modelPath = Directory.GetFiles(Path.Combine(project, "Models"), "*Root.xylmodel").Single();
+        var modelPath = Directory.GetFiles(Path.Combine(project, "Models"), "*Root.xymdl").Single();
         Assert.Equal(6d, resources.OpenXylModel(modelPath).Model.Evaluate()["y"].AsNumber());
     }
 

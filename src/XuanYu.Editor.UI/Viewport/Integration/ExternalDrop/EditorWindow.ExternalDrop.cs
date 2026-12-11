@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.Xyv;
+using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI;
 
@@ -60,13 +61,13 @@ public sealed partial class EditorWindow
     private void RouteDroppedFiles(string[] paths, DragEventArgs e)
     {
         if (paths.Length == 0) return;
-        if (paths.Any(p => Extension(p) == ".xyscene"))
+        if (paths.Any(p => ProjectFileFormats.CanonicalExtension(p) == ProjectFileFormats.SceneExtension))
         {
-            if (paths.Length != 1) throw new InvalidOperationException("一次只能打开一个场景，请单独拖入 .xyscene。");
+            if (paths.Length != 1) throw new InvalidOperationException("一次只能打开一个场景，请单独拖入 .xyscn。");
             _wb.OpenProjectScene(paths[0]); return;
         }
         if (_wb.Project.Resources is not { } resources) throw new InvalidOperationException("请先新建或打开项目，再拖入 SVG / JSON。");
-        if (paths.Any(p => Extension(p) is not (".svg" or ".json"))) throw new InvalidOperationException("仅支持 SVG、JSON 与 XYSCENE 文件。");
+        if (paths.Any(p => Extension(p) is not (".svg" or ".json"))) throw new InvalidOperationException("仅支持 SVG、JSON 与 XYSCN 文件。");
         bool tools = _wb.CurrentId == PageId.Tools;
         var svg = paths.Where(p => Extension(p) == ".svg").ToArray();
         bool store = svg.Length != 0 && tools && _xyv.IsGraphicDockDrop(e);

@@ -36,7 +36,7 @@ internal sealed partial class LeftProjectPanel
                 }, button);
             return Task.CompletedTask;
         });
-        menu.Items.Add(edit); menu.Items.Add(remove);
+        menu.Items.Add(edit); menu.Items.Add(MigrationMenu(entry, button)); menu.Items.Add(remove);
         menu.Items.Add(LeftMenuStyle.Divider()); menu.Items.Add(delete);
         button.ContextMenu = menu;
     }

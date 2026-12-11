@@ -8,7 +8,7 @@ public sealed partial class ProjectResources
 {
     private static bool IsXylExperimentProject(string path)
     {
-        string extension = Path.GetExtension(path).ToLowerInvariant();
+        string extension = ProjectFileFormats.CanonicalExtension(path);
         if (extension == XylExperimentExtension) return true;
         if (extension is not (".zip" or ".json")) return false;
         try
@@ -43,6 +43,7 @@ public sealed partial class ProjectResources
         if (root.GetProperty("format").GetString() != "XYLabProject" || root.GetProperty("version").GetInt32() != 1)
             throw new InvalidDataException("不支持的 XYLab ZIP 工程协议。");
         var asset = XylExperimentAssetJson.Deserialize(ReadExperimentEntry(archive, "Experiments/Experiment.xylexperiment") ??
+            ReadExperimentEntry(archive, "Experiments/Experiment.xyexp") ??
             throw new InvalidDataException("缺少实验工程配置与结果。"));
         return CreateExperimentProject(name, asset, rebind: true,
             ReadExperimentEntry(archive, "Reports/report.html"), ReadExperimentEntry(archive, "Reports/raw.csv"),

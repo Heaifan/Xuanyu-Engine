@@ -8,7 +8,7 @@ public sealed partial class ProjectContext
     {
         RequireClosed();
         string root = Path.GetFullPath(directory);
-        return new XyaProject(root, ReadManifest(Path.Combine(root, ManifestFileName)));
+        return new XyaProject(root, ReadManifest(ProjectFileFormats.ManifestPath(root)));
     }
 
     public XyaProject EditClosedProject(string directory, string name, string description)

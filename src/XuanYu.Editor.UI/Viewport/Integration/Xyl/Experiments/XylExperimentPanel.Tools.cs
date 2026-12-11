@@ -66,7 +66,7 @@ internal sealed partial class XylExperimentPanel
     {
         if (_commands?.SelectedNode is not { } node) throw new InvalidOperationException("请在 LEFT 选择对象或模型。");
         bool model = ProjectResourceTypes.IsXylModel(node.Kind);
-        if (!model && (node.IsDirectory || !Path.GetExtension(node.Path).Equals(".xylobj", StringComparison.OrdinalIgnoreCase)))
+        if (!model && node.Kind != ProjectResourceKind.XylObject)
             throw new InvalidOperationException("请选择 XYL 对象或模型资产。");
         AddMaterial(node.Path, model);
     }
@@ -82,19 +82,6 @@ internal sealed partial class XylExperimentPanel
         RevealWorkspaceMaterials(); string name = Path.GetFileNameWithoutExtension(path), kind = model ? "模型" : "对象";
         bool duplicate = ReferenceEquals(before, _session.State);
         SetOperationNotice(duplicate ? $"{kind}已存在：{name} · 未重复导入" : $"{kind}导入成功：{name}", neutral: duplicate);
-    }
-    private void WireDrop()
-    {
-        DragDrop.SetAllowDrop(this, true);
-        DragDrop.AddDragOverHandler(this, (_, e) =>
-        { e.DragEffects = _commands?.MathModelDragPath(e.DataTransfer) is not null || _commands?.ExperimentObjectDragPath(e.DataTransfer) is not null ? DragDropEffects.Copy : DragDropEffects.None; e.Handled = true; });
-        DragDrop.AddDropHandler(this, (_, e) =>
-        {
-            e.Handled = true; e.DragEffects = DragDropEffects.None;
-            Run(() => { if (_localModelEditor is not null) return; if (_commands?.MathModelDragPath(e.DataTransfer) is { } m) AddMaterial(m, true);
-                else if (_commands?.ExperimentObjectDragPath(e.DataTransfer) is { } o) AddMaterial(o, false); else return;
-                e.DragEffects = DragDropEffects.Copy; });
-        });
     }
     private void Preview()
     {

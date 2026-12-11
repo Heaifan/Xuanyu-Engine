@@ -17,7 +17,7 @@ internal sealed partial class LeftProjectPanel
     }
     private async Task OpenAsync()
     {
-        string? path = await PickFolderAsync("选择包含 project.xyproject 的目录");
+        string? path = await PickFolderAsync("选择包含 project.xyprj（兼容旧 project.xyproject） 的目录");
         if (path is not null) await OpenPathAsync(path);
     }
     private Task OpenPathAsync(string path)

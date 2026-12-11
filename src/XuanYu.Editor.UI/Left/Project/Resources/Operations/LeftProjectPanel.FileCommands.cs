@@ -43,8 +43,8 @@ internal sealed partial class LeftProjectPanel
     private Task NewResourceAsync(ProjectFileNode? target)
     {
         var resources = RequireResources(); string parent = TargetDirectory(target);
-        var name = new TextBox { Text = _scope == ProjectResourceScope.Workflow ? "新建机制.xyrworkflow" : "New.json" };
-        ShowPrompt("新建文件", "输入文件名（TXT、MD、JSON、SVG、XYRWORKFLOW）", name, "创建", () =>
+        var name = new TextBox { Text = _scope == ProjectResourceScope.Workflow ? "新建机制.xyrwf" : "New.json" };
+        ShowPrompt("新建文件", "输入文件名（TXT、MD、JSON、SVG、XYRWF）", name, "创建", () =>
             ApplyFileOperation(resources, () => resources.CreateFile(parent, name.Text ?? "")));
         return Task.CompletedTask;
     }
@@ -54,7 +54,7 @@ internal sealed partial class LeftProjectPanel
         RequireFileManager(); var resources = RequireResources(); var node = OperationNodes(target).Single();
         bool xyl = node.Kind == ProjectResourceKind.XylObject;
         var name = new TextBox { Text = xyl ? Path.GetFileNameWithoutExtension(node.Name) : node.Name };
-        ShowPrompt("重命名", xyl ? "对象名称与文件名同步，保留 .xylobj 扩展名及 GUID。" : "文件重命名保留原资源身份；请保留正确的扩展名。", name, "确定", () =>
+        ShowPrompt("重命名", xyl ? "对象名称与文件名同步，保留 .xyobj 扩展名及 GUID。" : "文件重命名保留原资源身份；请保留正确的扩展名。", name, "确定", () =>
         {
             RequireFileManager();
             ApplyFileOperation(resources, () => name.Text == node.Name ? node.Path : resources.Rename(node.Path, name.Text ?? ""));

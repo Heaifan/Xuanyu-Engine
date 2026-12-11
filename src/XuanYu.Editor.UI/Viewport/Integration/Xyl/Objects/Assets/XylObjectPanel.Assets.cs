@@ -57,7 +57,7 @@ internal sealed partial class XylObjectPanel
         var assets = RequireAssets();
         var commands = _assetCommands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var name = new TextBox { Text = _objects.Get(id).Name + (copy ? "_副本" : "") };
-        commands.ShowPrompt(copy ? "另存为独立对象" : "保存对象资产", "保存至 Simulation/Objects（.xylobj）",
+        commands.ShowPrompt(copy ? "另存为独立对象" : "保存对象资产", "保存至 Simulation/Objects（.xyobj）",
             name, "保存", () =>
             {
                 if (!ReferenceEquals(_assets, assets)) throw new InvalidOperationException("当前项目已改变。");

@@ -13,8 +13,8 @@ internal sealed class NasademOverviewDiskCache(string directory)
             $"{source.Length}:{source.LastWriteTimeUtc.Ticks}");
         string folder = Folder(entry);
         string marker = Path.Combine(folder, "source.stamp");
-        string far = Path.Combine(folder, $"{entry.Info.TileId}.s60.xyheight");
-        string middle = Path.Combine(folder, $"{entry.Info.TileId}.s12.xyheight");
+        string far = Path.Combine(folder, $"{entry.Info.TileId}.s60.xyhgt");
+        string middle = Path.Combine(folder, $"{entry.Info.TileId}.s12.xyhgt");
         if (File.Exists(marker) && File.ReadAllText(marker) == stamp &&
             File.Exists(far) && File.Exists(middle))
         {
@@ -32,7 +32,7 @@ internal sealed class NasademOverviewDiskCache(string directory)
     }
 
     public NasademOverviewGrid ReadMiddle(NasademCatalogEntry entry) =>
-        NasademOverviewFile.Read(Path.Combine(Folder(entry), $"{entry.Info.TileId}.s12.xyheight"),
+        NasademOverviewFile.Read(Path.Combine(Folder(entry), $"{entry.Info.TileId}.s12.xyhgt"),
             entry.Info, NasademOverviewLevel.Middle);
 
     private string Folder(NasademCatalogEntry entry) => Path.Combine(directory, "v1",

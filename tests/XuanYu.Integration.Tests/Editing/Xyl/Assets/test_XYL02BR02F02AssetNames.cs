@@ -37,7 +37,7 @@ public sealed class test_XYL02BR02F02AssetNames
         string path = assets.Save(id, "First"); Guid asset = resources.ReadIdentity(path)!.Value;
         doc.Rename(id, "Second"); Assert.True(File.Exists(path));
         string next = assets.Save(id);
-        Assert.Equal("Second.xylobj", Path.GetFileName(next)); Assert.False(File.Exists(path));
+        Assert.Equal("Second.xyobj", Path.GetFileName(next)); Assert.False(File.Exists(path));
         Assert.Equal(asset, resources.ReadIdentity(next));
         var actual = XylExperimentJson.DeserializeObject(File.ReadAllText(next));
         Assert.Equal("Second", actual.Name); Assert.Equal(id, actual.Id); Assert.Equal(prop, actual.Properties.Single().Id);

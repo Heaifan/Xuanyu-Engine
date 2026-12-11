@@ -35,7 +35,7 @@ public sealed class test_XYL02CR02AModelSession
         session.Document.ApplyDefinition(new("Copy", [], [new("y", "7")]));
         string copy = session.Save(resources, "Copy"); Guid copyId = session.AssetId!.Value;
         Assert.NotEqual(firstId, copyId);
-        string moved = resources.Rename(copy, "Moved.xylmodel");
+        string moved = resources.Rename(copy, "Moved.xymdl");
         Assert.Equal(moved, session.Save(resources)); Assert.Equal(copyId, resources.ReadIdentity(moved));
         Assert.Equal(0d, resources.OpenXylModel(first).Model.Evaluate()["y"].AsNumber());
         Assert.Equal(7d, resources.OpenXylModel(moved).Model.Evaluate()["y"].AsNumber());

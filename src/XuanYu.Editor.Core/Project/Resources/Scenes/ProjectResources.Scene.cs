@@ -18,6 +18,8 @@ public sealed partial class ProjectResources
         if (Project.Manifest.ActiveSceneId is Guid id) return ResolveScene(id);
         string starter = Path.Combine(Project.RootPath, "World", StarterSceneName);
         if (File.Exists(starter)) return RequireScene(starter);
+        string legacy = Path.ChangeExtension(starter, ProjectFileFormats.LegacySceneExtension);
+        if (File.Exists(legacy)) return RequireScene(legacy);
         var existing = RefreshCatalog().Descendants().FirstOrDefault(n => n.Kind == ProjectResourceKind.Scene);
         if (existing is not null) return existing.Path;
         AppendStarterResources(null);
@@ -34,7 +36,7 @@ public sealed partial class ProjectResources
 
     public Guid SaveScene(PreviewScene scene, string path, bool create)
     {
-        string full = Path.GetFullPath(path, Project.RootPath);
+        string full = Path.GetFullPath(create ? ProjectFileFormats.CanonicalName(path) : path, Project.RootPath);
         string file = create ? Destination(Path.GetDirectoryName(full)!, Path.GetFileName(full)) : RequireScene(full);
         RequireSceneExtension(file);
         if (create) RequireVacant(file);
@@ -60,7 +62,7 @@ public sealed partial class ProjectResources
 
     private static void RequireSceneExtension(string path)
     {
-        if (!Path.GetExtension(path).Equals(".xyscene", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("请选择 .xyscene 场景资源。");
+        if (ProjectFileFormats.CanonicalExtension(path) != ProjectFileFormats.SceneExtension)
+            throw new ArgumentException("请选择 .xyscn 场景资源。");
     }
 }

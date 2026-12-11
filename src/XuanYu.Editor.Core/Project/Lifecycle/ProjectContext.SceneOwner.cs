@@ -5,12 +5,12 @@ public sealed partial class ProjectContext
     internal static (string Root, string Path) LocateScene(string path)
     {
         string file = Path.GetFullPath(path);
-        if (!Path.GetExtension(file).Equals(".xyscene", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("请选择 .xyscene 场景资源。", nameof(path));
+        if (ProjectFileFormats.CanonicalExtension(file) != ProjectFileFormats.SceneExtension)
+            throw new ArgumentException("请选择 .xyscn 场景资源。", nameof(path));
         if (!File.Exists(file)) throw new FileNotFoundException("场景文件不存在。", file);
         for (string? root = Path.GetDirectoryName(file); root is not null; root = Path.GetDirectoryName(root))
         {
-            string manifest = Path.Combine(root, ManifestFileName);
+            string manifest = ProjectFileFormats.ManifestPath(root);
             if (!File.Exists(manifest)) continue;
             _ = ReadManifest(manifest);
             return (root, ProjectResourcePaths.Existing(root, file, false));

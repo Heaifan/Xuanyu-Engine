@@ -14,7 +14,7 @@ public sealed class test_XYA02B02BR02R01 : IDisposable
         var item = wb.Scene.CreateLogicEntity();
         string folder = Path.Combine(wb.Project.Current!.RootPath, "World", "Nested");
         Directory.CreateDirectory(folder);
-        string path = Path.Combine(folder, "Target.xyscene");
+        string path = Path.Combine(folder, "Target.xyscn");
         wb.SaveProjectSceneAs(path); wb.CloseProject();
         return (path, item.Id);
     }

@@ -41,7 +41,7 @@ public sealed class test_XYL02DR03A02
         Assert.Equal(file, resources.UpdateXylExperiment(id, new(restored.State, layout)));
         Assert.Equal(id, resources.ReadIdentity(file));
         Assert.Equal(90, resources.OpenXylExperiment(file).Asset.Configuration.Seed);
-        string moved = resources.Rename(file, "Renamed.xylexperiment");
+        string moved = resources.Rename(file, "Renamed.xyexp");
         Assert.Equal(id, resources.ReadIdentity(moved));
         Assert.Equal(moved, resources.UpdateXylExperiment(id, new(restored.State, layout)));
         string copy = resources.CreateXylExperiment("Copy", new(restored.State, layout));

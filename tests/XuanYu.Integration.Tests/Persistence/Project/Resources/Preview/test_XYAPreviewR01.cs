@@ -8,8 +8,10 @@ public sealed class test_XYAPreviewR01
 {
     [Theory]
     [InlineData("One.xylobj", ProjectPreviewKind.Object)]
+    [InlineData("One.xyobj", ProjectPreviewKind.Object)]
     [InlineData("Data.json", ProjectPreviewKind.Json)]
     [InlineData("Default.xyscene", ProjectPreviewKind.Scene)]
+    [InlineData("Default.xyscn", ProjectPreviewKind.Scene)]
     [InlineData("Terrain.xymap", ProjectPreviewKind.Terrain)]
     [InlineData("Terrain.XYMAP", ProjectPreviewKind.Terrain)]
     [InlineData("Circle.svg", ProjectPreviewKind.Vector)]
@@ -22,6 +24,7 @@ public sealed class test_XYAPreviewR01
     [InlineData("Data.hgt", ProjectPreviewKind.Other)]
     [InlineData("Data.bin", ProjectPreviewKind.Other)]
     [InlineData("project.xyproject", ProjectPreviewKind.Manifest)]
+    [InlineData("project.xyprj", ProjectPreviewKind.Manifest)]
     public void FileKindRoutesToSupportedPreview(string name, ProjectPreviewKind expected)
     {
         var node = new ProjectFileNode(name, name, false, 0, []);

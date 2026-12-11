@@ -15,7 +15,7 @@ public sealed class test_XYL02BR02F01AssetLifecycle
         Guid id = doc.AddObject(), property = doc.AddProperty(id);
         string path = assets.Save(id, "First"); Guid asset = resources.ReadIdentity(path)!.Value;
         string renamed = resources.Rename(path, "Renamed");
-        Assert.Equal("Renamed.xylobj", Path.GetFileName(renamed));
+        Assert.Equal("Renamed.xyobj", Path.GetFileName(renamed));
         Assert.Equal(asset, resources.ReadIdentity(renamed)); Assert.False(File.Exists(path));
         Assert.Throws<ArgumentException>(() => resources.Rename(renamed, "Renamed.txt"));
         string moved = resources.Move(renamed, resources.CreateDirectory(temp.Root, "Other"));

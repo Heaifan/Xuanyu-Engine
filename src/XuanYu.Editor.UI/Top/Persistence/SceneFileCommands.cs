@@ -7,7 +7,8 @@ namespace XuanYu.Editor.UI.Top.Persistence;
 
 internal sealed class SceneFileCommands(Window owner, Workbench wb)
 {
-    private static readonly FilePickerFileType FileType = new("玄域场景") { Patterns = ["*.xyscene"] };
+    private static readonly FilePickerFileType FileType = new("玄域场景") { Patterns = ["*.xyscn", "*.xyscene"] };
+    private static readonly FilePickerFileType SaveType = new("玄域场景") { Patterns = ["*.xyscn"] };
     public Task OpenAsync() => RunAsync(OpenCoreAsync, "打开");
     public Task SaveAsync() => RunAsync(() => { wb.SaveProjectScene(); return Task.CompletedTask; }, "保存");
     public Task SaveAsAsync() => RunAsync(SaveAsCoreAsync, "另存为");
@@ -15,7 +16,7 @@ internal sealed class SceneFileCommands(Window owner, Workbench wb)
     private async Task OpenCoreAsync()
     {
         var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        { Title = "打开 .xyscene 场景（自动绑定所属项目）", AllowMultiple = false, FileTypeFilter = [FileType],
+        { Title = "打开 .xyscn 场景（自动绑定所属项目）", AllowMultiple = false, FileTypeFilter = [FileType],
             SuggestedStartLocation = await StartFolderAsync() });
         if (files.Count == 0) return;
         wb.OpenProjectScene(LocalPath(files[0]));
@@ -25,8 +26,8 @@ internal sealed class SceneFileCommands(Window owner, Workbench wb)
     {
         if (wb.Project.Current is null) throw new InvalidOperationException("请先打开项目。");
         var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-        { Title = "保存 .xyscene 场景", SuggestedFileName = "Scene.xyscene", DefaultExtension = "xyscene",
-            FileTypeChoices = [FileType], ShowOverwritePrompt = true, SuggestedStartLocation = await StartFolderAsync() });
+        { Title = "保存 .xyscn 场景", SuggestedFileName = "Scene.xyscn", DefaultExtension = "xyscn",
+            FileTypeChoices = [SaveType], ShowOverwritePrompt = true, SuggestedStartLocation = await StartFolderAsync() });
         if (file is not null) wb.SaveProjectSceneAs(LocalPath(file));
     }
 

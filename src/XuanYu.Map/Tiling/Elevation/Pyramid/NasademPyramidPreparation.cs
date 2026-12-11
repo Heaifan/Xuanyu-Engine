@@ -10,8 +10,8 @@ public static class NasademPyramidPreparation
             tile.WestLongitude != entry.Info.WestLongitude)
             throw new InvalidDataException($"源 HGT 坐标已变更：{entry.Path}");
         Directory.CreateDirectory(outputDirectory);
-        string far = Path.Combine(outputDirectory, $"{tile.TileId}.s60.xyheight");
-        string middle = Path.Combine(outputDirectory, $"{tile.TileId}.s12.xyheight");
+        string far = Path.Combine(outputDirectory, $"{tile.TileId}.s60.xyhgt");
+        string middle = Path.Combine(outputDirectory, $"{tile.TileId}.s12.xyhgt");
         NasademOverviewFile.Write(far,
             NasademOverviewBuilder.Build(tile, NasademOverviewLevel.Far));
         NasademOverviewFile.Write(middle,

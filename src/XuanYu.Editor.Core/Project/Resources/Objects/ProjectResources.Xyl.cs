@@ -5,13 +5,13 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources
 {
-    public const string XylObjectExtension = ".xylobj";
+    public const string XylObjectExtension = ".xyobj";
     public IReadOnlyList<string> XylObjectFiles() => ProjectCatalog.Read(Project).Descendants()
         .Where(n => n.Kind == ProjectResourceKind.XylObject).Select(n => n.Path).ToArray();
 
     public string CreateXylObject(string name, XylExperimentObject item)
     {
-        name = name.Trim();
+        name = ProjectFileFormats.CanonicalName(name.Trim());
         if (name.Length == 0 || name.Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("请输入对象资产文件名。", nameof(name));
         if (!name.EndsWith(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) name += XylObjectExtension;
@@ -39,7 +39,7 @@ public sealed partial class ProjectResources
         if (paths.Length != 1) throw new InvalidOperationException("对象资产已删除、格式已更改或身份重复，请另存为。");
         string path = ResourcePath(paths[0]);
         string name = ProjectResourcePaths.FolderName(item.Name);
-        string target = Destination(Path.GetDirectoryName(path)!, name + XylObjectExtension);
+        string target = Destination(Path.GetDirectoryName(path)!, name + Path.GetExtension(path));
         string source = XylExperimentJson.SerializeObject(item with { Name = name });
         if (SamePath(path, target))
         {

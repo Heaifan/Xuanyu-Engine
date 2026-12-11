@@ -44,7 +44,7 @@ internal sealed partial class XylMathPanel
         if (!copy && _session.AssetId is not null) { FinishSave(_session.Save(resources)); return; }
         var commands = _commands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var name = new TextBox { Text = _session.Definition.Name + (copy ? "_副本" : "") };
-        commands.ShowPrompt(copy ? "另存为模型" : "保存模型", "保存至 Simulation/Models（.xylmodel）",
+        commands.ShowPrompt(copy ? "另存为模型" : "保存模型", "保存至 Simulation/Models（.xymdl）",
             name, "保存", () => Run(() => { RequireSource(); FinishSave(_session.Save(resources, name.Text ?? "")); }), this);
     }
     private void FinishSave(string path)

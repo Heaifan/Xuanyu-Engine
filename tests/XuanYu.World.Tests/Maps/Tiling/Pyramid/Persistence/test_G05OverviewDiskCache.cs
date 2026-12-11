@@ -28,7 +28,7 @@ public sealed class test_G05OverviewDiskCache
             Assert.Equal(1234d, warm.CoarseFor(10).Sample(24.5, 121.5));
             Assert.Equal(0L, warm.Residency.LoadCount);
             string far = Assert.Single(Directory.EnumerateFiles(cache,
-                "*.s60.xyheight", SearchOption.AllDirectories));
+                "*.s60.xyhgt", SearchOption.AllDirectories));
             using (var stream = File.OpenWrite(far)) stream.SetLength(20);
             var repaired = Open(zip, cache);
             Assert.Equal(0, repaired.OverviewCacheHits);

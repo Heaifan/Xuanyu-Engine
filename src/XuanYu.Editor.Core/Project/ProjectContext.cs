@@ -4,7 +4,7 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectContext
 {
-    public const string ManifestFileName = "project.xyproject";
+    public const string ManifestFileName = "project.xyprj";
     private const int CurrentVersion = 1;
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -37,7 +37,7 @@ public sealed partial class ProjectContext
     {
         RequireClosed();
         string root = Path.GetFullPath(directory);
-        string path = Path.Combine(root, ManifestFileName);
+        string path = ProjectFileFormats.ManifestPath(root);
         var manifest = ReadManifest(path);
         return Activate(new XyaProject(root, manifest));
     }

@@ -49,15 +49,15 @@ public sealed partial class ProjectResources
         var report = InspectReferences();
         if (!Directory.Exists(source) && Project.Manifest.ActiveSceneId is Guid active &&
             report.Find(active) is { } scene && SamePath(source, scene) &&
-            !Path.GetExtension(target).Equals(".xyscene", StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("活动场景必须保留 .xyscene 扩展名。");
+            ProjectFileFormats.CanonicalExtension(target) != ProjectFileFormats.SceneExtension)
+            throw new InvalidOperationException("活动场景必须保留 .xyscn 扩展名。");
         var link = report.References.FirstOrDefault(r => r.LegacyPath &&
             ((r.TargetPath is { } path && Inside(source, path)) ||
              (Inside(source, r.SourcePath) && (Directory.Exists(source) ||
                 !SamePath(Path.GetDirectoryName(source)!, Path.GetDirectoryName(target)!)))));
         if (link is not null)
             throw new InvalidOperationException($"旧场景使用 SVG 路径引用：{link.SourcePath}。请先转换为 GUID 引用再移动。");
-        if (!Directory.Exists(source) && !Path.GetExtension(source).Equals(Path.GetExtension(target), StringComparison.OrdinalIgnoreCase) &&
+        if (!Directory.Exists(source) && ProjectFileFormats.CanonicalExtension(source) != ProjectFileFormats.CanonicalExtension(target) &&
             report.References.Any(r => r.TargetPath is { } path && SamePath(source, path)))
             throw new InvalidOperationException("被引用资源不能改变文件格式。");
     }

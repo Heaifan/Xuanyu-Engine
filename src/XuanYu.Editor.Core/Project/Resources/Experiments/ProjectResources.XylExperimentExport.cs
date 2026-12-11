@@ -33,7 +33,15 @@ public sealed partial class ProjectResources
         WriteArchiveText(archive, "Reports/summary.svg", XylExperimentReport.SvgSummary(asset));
         _ = WriteExperimentMaterialSources(asset.Configuration, (folder, name, material) =>
         {
-            string path = folder + "/" + name;
+            // ZIP v1 是交换协议，内部文件名继续兼容旧版读取器。
+            string extension = Path.GetExtension(name) switch
+            {
+                XylObjectExtension => ".xylobj",
+                XylModelExtension => ".xylmodel",
+                XylCompositeModelExtension => ".xylcomposite",
+                var value => value
+            };
+            string path = folder + "/" + Path.ChangeExtension(name, extension);
             Guid id = Guid.NewGuid();
             WriteArchiveText(archive, path, material);
             WriteArchiveText(archive, path + AssetIdentityFile.Suffix, id.ToString("D"));

@@ -15,7 +15,7 @@ internal sealed partial class XylExperimentPanel
             var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
                 Title = "导入 XYLab 实验工程", AllowMultiple = false,
-                FileTypeFilter = [new FilePickerFileType("XYLab 工程") { Patterns = ["*.zip", "*.json", "*.xylexperiment"] }]
+                FileTypeFilter = [new FilePickerFileType("XYLab 工程") { Patterns = ["*.zip", "*.json", "*.xyexp", "*.xylexperiment"] }]
             });
             if (files.Count == 0) return;
             string source = files[0].TryGetLocalPath() ?? throw new NotSupportedException("仅支持本地文件。");

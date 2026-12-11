@@ -5,7 +5,7 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources
 {
-    public const string XylExperimentExtension = ".xylexperiment";
+    public const string XylExperimentExtension = ".xyexp";
 
     public IReadOnlyList<string> XylExperimentFiles() => ProjectCatalog.Read(Project).Descendants()
         .Where(n => n.Kind == ProjectResourceKind.XylExperiment).Select(n => n.Path).ToArray();

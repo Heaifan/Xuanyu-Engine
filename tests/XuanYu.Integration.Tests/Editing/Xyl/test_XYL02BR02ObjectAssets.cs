@@ -16,7 +16,7 @@ public sealed class test_XYL02BR02ObjectAssets
         var id = doc.AddObject(); var property = doc.AddProperty(id); doc.SetValue(id, property, "12.5");
         string path = assets.Save(id, "First"); Guid assetId = resources.ReadIdentity(path)!.Value;
         Assert.Equal(assetId, assets.AssetId(id)); Assert.True(assets.IsSaved(doc.Get(id)));
-        string moved = resources.Move(path, resources.CreateDirectory(temp.Root, "Other"), "Renamed.xylobj");
+        string moved = resources.Move(path, resources.CreateDirectory(temp.Root, "Other"), "Renamed.xyobj");
         Assert.Contains(moved, ProjectWorkspaceScope.VisiblePaths(resources.RefreshCatalog(), ProjectResourceScope.Simulation));
         doc.SetValue(id, property, "20"); Assert.False(assets.IsSaved(doc.Get(id)));
         Assert.Equal(moved, assets.Save(id)); Assert.Equal(assetId, resources.ReadIdentity(moved));

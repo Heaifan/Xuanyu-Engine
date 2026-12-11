@@ -6,7 +6,7 @@ public sealed partial class ProjectResources
 {
     public string CreateFile(string parent, string name)
     {
-        string target = Destination(parent, name);
+        string target = Destination(parent, ProjectFileFormats.CanonicalName(name.Trim()));
         RequireVacant(target);
         string content = Path.GetExtension(target).ToLowerInvariant() switch
         {
@@ -14,7 +14,7 @@ public sealed partial class ProjectResources
             ".json" => "{}",
             XyrWorkflowExtension => XuanYu.Editor.Xyr.XyrWorkflowJson.Serialize([]),
             ".svg" => "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"/>",
-            _ => throw new ArgumentException("新建支持 TXT、MD、JSON、SVG、XYRWORKFLOW；专业资源请使用对应编辑器。")
+            _ => throw new ArgumentException("新建支持 TXT、MD、JSON、SVG、XYRWF；专业资源请使用对应编辑器。")
         };
         WriteFile(target, output => output.Write(Encoding.UTF8.GetBytes(content)), true);
         return target;
@@ -26,7 +26,7 @@ public sealed partial class ProjectResources
         if (!File.Exists(path) || (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
             throw new IOException("导入需要存在的普通文件。");
         if (IsXylExperimentProject(path)) return ImportXylExperimentProject(path);
-        string target = Destination(parent, Path.GetFileName(path));
+        string target = Destination(parent, ProjectFileFormats.CanonicalName(Path.GetFileName(path)));
         RequireTransfer(path, target);
         CopyFile(path, target, true);
         return target;

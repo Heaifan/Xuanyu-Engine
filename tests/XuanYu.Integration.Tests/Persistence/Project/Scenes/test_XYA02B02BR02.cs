@@ -25,7 +25,7 @@ public sealed class test_XYA02B02BR02 : IDisposable
         Guid parent = deployment.Instances[0].Guid, child = deployment.Instances[1].Guid;
         wb.World.SetXysValue(child, "cmp.data", "property.n", 99);
         wb.Scene.Rename(child, "修改后"); wb.Scene.SetVisible(child, false);
-        string path = Path.Combine(_root, "World", "Experiment.xyscene");
+        string path = Path.Combine(_root, "World", "Experiment.xyscn");
         wb.SaveProjectSceneAs(path);
         Guid scene = wb.ActiveSceneId!.Value;
         wb.World.SetXysValue(child, "cmp.data", "property.n", 123);
@@ -45,12 +45,12 @@ public sealed class test_XYA02B02BR02 : IDisposable
         string first = wb.ActiveScenePath!; Guid id = wb.ActiveSceneId!.Value;
         var resources = wb.Project.Resources!;
         var item = wb.Scene.CreateLogicEntity();
-        string other = Path.Combine(_root, "World", "Other.xyscene");
+        string other = Path.Combine(_root, "World", "Other.xyscn");
         wb.SaveProjectSceneAs(other);
         wb.OpenProjectScene(first);
         Assert.Null(wb.World.Find(item.Id));
         Assert.Equal(id, wb.ActiveSceneId);
-        string moved = resources.Rename(first, "Moved.xyscene");
+        string moved = resources.Rename(first, "Moved.xyscn");
         var second = wb.Scene.CreateLogicEntity();
         Assert.Throws<InvalidOperationException>(() => resources.Delete(moved));
         wb.OpenProjectScene(other); Assert.NotNull(wb.World.Find(item.Id)); Assert.Null(wb.World.Find(second.Id));
