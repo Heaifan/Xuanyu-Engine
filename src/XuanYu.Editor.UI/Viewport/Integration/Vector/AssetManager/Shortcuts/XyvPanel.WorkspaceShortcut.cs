@@ -33,7 +33,8 @@ internal sealed partial class XyvPanel
             ColumnDefinitions = new("120,120,120"), RowDefinitions = new("44,44,44"),
             Background = Brushes.Transparent };
         Button[] choices = [HubChoice(grid, 0, "XYV", 1, 0, activeMode), HubChoice(grid, 1, "XYA", 0, 1, activeMode),
-            HubChoice(grid, 2, "XYS", 1, 2, activeMode), HubChoice(grid, 3, "XYL", 2, 1, activeMode)];
+            HubChoice(grid, 2, "XYS", 1, 2, activeMode), HubChoice(grid, 3, "XYL", 2, 1, activeMode),
+            HubChoice(grid, 4, "XYR", 1, 1, activeMode)];
         grid.AddHandler(KeyDownEvent, (_, e) => HandleWorkspaceMenuKey(e), RoutingStrategies.Tunnel);
         grid.PointerPressed += (_, e) => { if (ReferenceEquals(e.Source, grid)) { e.Handled = true; CloseWorkspaceMenu(); } };
         var previous = TopLevel.GetTopLevel(anchor)?.FocusManager?.GetFocusedElement();
@@ -75,7 +76,8 @@ internal sealed partial class XyvPanel
         int mode = e.Key switch
         {
             Key.D1 or Key.NumPad1 => 0, Key.D2 or Key.NumPad2 => 1,
-            Key.D3 or Key.NumPad3 => 2, Key.D4 or Key.NumPad4 => 3, _ => -1
+            Key.D3 or Key.NumPad3 => 2, Key.D4 or Key.NumPad4 => 3,
+            Key.D5 or Key.NumPad5 => 4, _ => -1
         };
         if (mode >= 0) { e.Handled = true; SelectWorkspaceShortcut(mode); }
         else if (e.Key is Key.Tab or Key.Escape) { e.Handled = true; CloseWorkspaceMenu(); }

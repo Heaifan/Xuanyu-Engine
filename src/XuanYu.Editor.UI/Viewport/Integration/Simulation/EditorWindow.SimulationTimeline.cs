@@ -29,7 +29,7 @@ public sealed partial class EditorWindow
 
     private void RefreshSimulationTimeline()
     {
-        bool shown = _wb.CurrentId == PageId.Simulation && !IsSimulationLabView;
+        bool shown = _wb.CurrentId == PageId.Simulation && !IsSimulationLabView && !IsWorkflowView;
         if (shown != _timelineShown)
         {
             RememberTimelineHeight();

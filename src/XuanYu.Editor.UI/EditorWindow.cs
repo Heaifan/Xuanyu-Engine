@@ -61,7 +61,7 @@ public sealed partial class EditorWindow : Window
         SetToolsLayout(info.Id == PageId.Tools);
         RefreshSimulationTimeline();
         var (leftDetail, rightDetail) = WorkspaceDetails(info);
-        _leftPanel.SetPage(info, leftDetail, IsSimulationLabView);
+        _leftPanel.SetPage(info, leftDetail, IsSimulationLabView, IsWorkflowView);
         if (IsSimulationLabView && _simulationLabHost.Content is XylPanel lab) lab.SetResourceDock(_leftPanel.ResourceDock);
         _leftPanel.IsEnabled = runtime || !_wb.IsSimulating || (!isWorld && !isTerrain);
         _inspector.IsEnabled = !_wb.IsSimulating;

@@ -43,8 +43,8 @@ internal sealed partial class LeftProjectPanel
     private Task NewResourceAsync(ProjectFileNode? target)
     {
         var resources = RequireResources(); string parent = TargetDirectory(target);
-        var name = new TextBox { Text = "New.json" };
-        ShowPrompt("新建文件", "输入文件名（TXT、MD、JSON、SVG）", name, "创建", () =>
+        var name = new TextBox { Text = _scope == ProjectResourceScope.Workflow ? "新建机制.xyrworkflow" : "New.json" };
+        ShowPrompt("新建文件", "输入文件名（TXT、MD、JSON、SVG、XYRWORKFLOW）", name, "创建", () =>
             ApplyFileOperation(resources, () => resources.CreateFile(parent, name.Text ?? "")));
         return Task.CompletedTask;
     }

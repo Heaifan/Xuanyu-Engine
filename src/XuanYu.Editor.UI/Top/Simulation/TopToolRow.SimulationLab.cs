@@ -51,7 +51,8 @@ internal sealed partial class TopToolRow
         bool simulation = _wb.CurrentId == PageId.Simulation;
         bool open = _wb.Project.Current is not null;
         _simulationLabTools.IsVisible = simulation && open && _simulationLabActive;
-        _simulation.IsVisible = simulation && !_simulationLabTools.IsVisible;
+        RefreshWorkflowVisibility();
+        _simulation.IsVisible = simulation && !_simulationLabTools.IsVisible && !_workflowTools.IsVisible;
         if (_openSimulationLab is { } entry) entry.IsVisible = open;
     }
 }

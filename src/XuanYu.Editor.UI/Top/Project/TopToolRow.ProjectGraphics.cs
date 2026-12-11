@@ -57,7 +57,7 @@ internal sealed partial class TopToolRow
     internal static ComboBox CreateProfessionalSelector(int selectedIndex)
     {
         var selector = new ComboBox { MinWidth = 164, Height = EditorControlStyles.Height,
-            ItemsSource = new[] { "XYV 矢量动画", "XYA 资产管理", "XYS 实体编辑", "XYL 数学实验" },
+            ItemsSource = new[] { "XYV 矢量动画", "XYA 资产管理", "XYS 实体编辑", "XYL 数学实验", "XYR 机制编程" },
             SelectedIndex = selectedIndex };
         selector.ItemTemplate = new FuncDataTemplate<string>((name, _) => ToolBrandIcon.Row(name ?? ""));
         ToolTip.SetTip(selector, "切换专业工具");

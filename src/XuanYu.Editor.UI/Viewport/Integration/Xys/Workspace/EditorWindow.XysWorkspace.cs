@@ -57,26 +57,42 @@ public sealed partial class EditorWindow
             _worldEntityMode = false;
         if (_wb.CurrentId != PageId.Simulation || _wb.Project.Current is null)
             _simulationLabMode = false;
-        bool entity = IsWorldEntityView, lab = IsSimulationLabView, full = tools || entity || lab;
+        if (_wb.CurrentId != PageId.Simulation || _wb.Project.Current is null || _wb.IsSimulating)
+            _workflowMode = false;
+        bool workflow = IsWorkflowView;
+        bool entity = IsWorldEntityView, lab = IsSimulationLabView, full = tools || entity || lab || workflow;
         bool entityChanged = _worldEntityHost.IsVisible != entity;
+        bool wasWorkflow = _workflowHost.IsVisible;
+        if (wasWorkflow && !workflow)
+        { ReleaseWorkflowDiagnostics(); _workspaceLog.SetFolded(_workflowPreviousLogFold); }
+        if (_professionalLayout != full || workflow != wasWorkflow)
+        {
+            foreach (var control in new Control[] { _workspaceLog, _workspaceLogSplit })
+            {
+                Grid.SetColumn(control, full && !workflow ? 0 : 2);
+                Grid.SetColumnSpan(control, full && !workflow ? 5 : 3);
+            }
+        }
         if (_professionalLayout != full)
         {
             if (full) _normalLogFold = _workspaceLog.IsFolded;
             else _toolsLogFold = _workspaceLog.IsFolded;
             foreach (var control in _normalToolsLayout) control.IsVisible = !full;
-            foreach (var control in new Control[] { _workspaceLog, _workspaceLogSplit })
-            {
-                Grid.SetColumn(control, full ? 0 : 2);
-                Grid.SetColumnSpan(control, full ? 5 : 3);
-            }
             _workspaceLog.SetFolded(full ? _toolsLogFold : _normalLogFold);
             _professionalLayout = full;
+        }
+        if (workflow && !wasWorkflow)
+        {
+            _workflowPreviousLogFold = _workspaceLog.IsFolded;
+            _workspaceLog.SetFolded(false); _workspaceLog.SetMechanismWorkspace(true);
         }
         _xyv.IsVisible = tools;
         _worldEntityHost.IsVisible = entity;
         _simulationLabHost.IsVisible = lab;
+        _workflowHost.IsVisible = workflow;
         _topBar.SetWorldEntityActive(entity);
         _topBar.SetSimulationLabActive(lab);
+        _topBar.SetWorkflowActive(workflow);
         UpdateResourceDock(tools);
         if (entityChanged) WorldEntityViewChanged?.Invoke();
     }

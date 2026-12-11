@@ -27,7 +27,7 @@ internal sealed partial class TopToolRow : Border
         BuildProject(scene); BuildWorld(createCube, createUnit); BuildTerrain();
         BuildSimulation(simulation); BuildTools();
         var panels = new Grid();
-        foreach (var panel in new[] { _project, _world, _terrain, _simulation, _tools, _worldEntityTools, _simulationLabTools })
+        foreach (var panel in new[] { _project, _world, _terrain, _simulation, _tools, _worldEntityTools, _simulationLabTools, _workflowTools })
             panels.Children.Add(panel);
         Child = new ScrollViewer
         {

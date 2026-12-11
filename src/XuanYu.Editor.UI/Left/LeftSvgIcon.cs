@@ -33,7 +33,7 @@ internal static class LeftSvgIcon
         {
             ".cs" or ".csproj" or ".axaml" or ".xml" => "Types/code",
             ".xylobj" => "Types/xyl-object",
-            ".xylmodel" => "Types/code",
+            ".xylmodel" or ".xyrworkflow" => "Types/code",
             ".xylcomposite" => "Types/model",
             ".xylexperiment" => "Types/data",
             ".json" or ".yaml" or ".yml" or ".dem" or ".tif" => "Types/data",

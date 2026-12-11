@@ -24,7 +24,7 @@ internal sealed partial class LeftProjectPanel
     }
 
     private bool CanOpenToolResource(ProjectFileNode node) => !node.IsDirectory && !_wb.IsSimulating &&
-        Context.Resources is { } resources && (node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment ||
+        Context.Resources is { } resources && (node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow ||
         resources.Graphics.Contains(node.Path) && node.Kind == ProjectResourceKind.Vector || node.Kind == ProjectResourceKind.Json && resources.IsEntityPackageFile(node.Path));
 
     internal void RefreshToolTree(string? target)
@@ -64,6 +64,14 @@ internal sealed partial class LeftProjectPanel
         IncludeWorldSearch();
         ApplyGraphicsFilter();
         expandAll |= _resourceSearch.Trim().Length > 0;
+        if (_scope == ProjectResourceScope.Workflow && _resourceSearch.Trim().Length == 0)
+        {
+            if (expandAll)
+                foreach (var node in snapshot.Descendants().Where(n => n.IsDirectory &&
+                    (n.Path == Path.Combine(snapshot.Path, "Simulation") || n.Path == Path.Combine(snapshot.Path, "Simulation", "Mechanisms"))))
+                    expanded.Add(node.Path);
+            expanded.Add(snapshot.Path); expandAll = false;
+        }
         var root = BuildNode(snapshot, 0, [], true, expanded, expandAll);
         _projectTree.Items.Add(root);
         _projectTree.SelectedItem = _worldTree && !scopeChanged && entity is Guid id && _entityNodes.TryGetValue(id, out var entityItem)
@@ -76,7 +84,7 @@ internal sealed partial class LeftProjectPanel
         string? name = _scope switch
         {
             ProjectResourceScope.World => "World", ProjectResourceScope.Terrain => "Terrain",
-            ProjectResourceScope.Simulation => "Simulation", ProjectResourceScope.Graphics => "Graphics",
+            ProjectResourceScope.Simulation or ProjectResourceScope.Workflow => "Simulation", ProjectResourceScope.Graphics => "Graphics",
             ProjectResourceScope.Entities => "Entities", _ => null
         };
         return name is null ? root : root.Items.OfType<TreeViewItem>().FirstOrDefault(item =>

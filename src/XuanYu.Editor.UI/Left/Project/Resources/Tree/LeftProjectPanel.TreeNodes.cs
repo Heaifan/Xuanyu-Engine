@@ -16,6 +16,8 @@ internal sealed partial class LeftProjectPanel
         bool activeScene = IsActiveSceneNode(node);
         var item = new TreeViewItem { Header = node.IsDirectory ? EditorNativeTreeLayout.Caption(node.Name, depth == 0) : GraphicFileCaption(node),
             Tag = node, IsExpanded = (node.Children.Count > 0 || activeScene) && (expandAll || expanded.Contains(node.Path) || (activeScene && !_previousSceneNodes.Contains(node.Path))) };
+        // 自定义引导线已负责缩进；禁用该资源树的 Fluent 原生缩进。
+        item.Resources["TreeViewItemIndent"] = 0d;
         _nodes.Add(node.Path, item);
         if (!node.IsDirectory)
             item.AddHandler(InputElement.PointerPressedEvent, (_, e) =>

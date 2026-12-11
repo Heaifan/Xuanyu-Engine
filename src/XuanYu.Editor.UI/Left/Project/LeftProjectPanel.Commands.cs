@@ -31,7 +31,7 @@ internal sealed partial class LeftProjectPanel
         if (Context.Current is null) return Task.CompletedTask;
         bool dirty = XylPendingEdits?.Invoke() == true;
         string message = "当前世界场景将保存。请先保存需要保留的 SVG 与 XYS 草稿。";
-        if (dirty) message += "\nXYL 有未保存对象或源码草稿。取消后可返回保存；继续关闭将丢弃未保存修改。";
+        if (dirty) message += "\nXYL 或 XYR 有未保存修改。取消后可返回保存；继续关闭将丢弃未保存修改。";
         ShowPrompt("关闭项目", message, null, dirty ? "放弃并关闭" : "关闭", () =>
         {
             string path = Context.Current!.RootPath;

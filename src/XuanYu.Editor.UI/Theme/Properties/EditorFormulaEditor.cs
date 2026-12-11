@@ -13,23 +13,25 @@ internal sealed partial class EditorFormulaEditor : StackPanel
     private readonly ContentControl _preview = new();
     private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.Wrap };
     private readonly IReadOnlyDictionary<string, XylValue> _variables;
-    private readonly bool _boolean;
+    private readonly bool? _boolean;
+    private readonly bool _deferMissingValues;
     private readonly IReadOnlyList<string> _variableNames;
     private readonly Func<string, XylValue>? _evaluate;
     private readonly IReadOnlySet<string>? _modelNames;
-    public EditorFormulaEditor(string expression, IReadOnlyDictionary<string, XylValue> variables, bool boolean,
+    public EditorFormulaEditor(string expression, IReadOnlyDictionary<string, XylValue> variables, bool? boolean,
         Func<string, XylValue>? evaluate = null, IReadOnlySet<string>? modelNames = null,
-        IReadOnlyList<string>? variableNames = null)
+        IReadOnlyList<string>? variableNames = null, bool deferMissingValues = false)
     {
         _variables = variables; _boolean = boolean; _evaluate = evaluate; _modelNames = modelNames;
         _variableNames = variableNames ?? variables.Keys.ToArray();
+        _deferMissingValues = deferMissingValues;
         Spacing = 8; Width = 720;
         _expression.Text = expression; _expression.FontFamily = new FontFamily("Microsoft YaHei");
         Children.Add(BuildEditorLayout());
         var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8 };
         _feedback.VerticalAlignment = VerticalAlignment.Center;
         EditorPropertyChoices.Place(result, _feedback, 0);
-        EditorPropertyChoices.Place(result, EditorPropertyChoices.Button("检查 / 试算", "使用当前模型试算", Preview), 1);
+        EditorPropertyChoices.Place(result, EditorPropertyChoices.Button("检查 / 试算", _deferMissingValues ? "检查变量引用，已有值时试算" : "使用当前模型试算", Preview), 1);
         Children.Add(new Border { Child = result, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(8),
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius });
         _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); };
@@ -50,13 +52,24 @@ internal sealed partial class EditorFormulaEditor : StackPanel
         catch (XylException error) { _preview.Content = null; Error(error, source); return; }
         try
         {
+            if (_deferMissingValues && AwaitRuntimeValues(source)) return;
             var result = _evaluate is null ? XylExpression.Parse(source).Evaluate(_variables) : _evaluate(source);
-            if (result.IsBoolean != _boolean) throw new XylException("计算结果与输出类型不匹配。", -1);
+            if (_boolean is bool expected && result.IsBoolean != expected) throw new XylException("计算结果与输出类型不匹配。", -1);
             _feedback.Text = "试算结果：" + (result.IsBoolean ? (result.AsBoolean() ? "true" : "false") : result.AsNumber().ToString("R", System.Globalization.CultureInfo.InvariantCulture));
             _feedback.Foreground = EditorTheme.TextMain;
         }
         catch (XylException error) { Error(error, source); }
         catch (XylModelException error) { _feedback.Text = error.Message; _feedback.Foreground = EditorTheme.Error; }
+    }
+    private bool AwaitRuntimeValues(string source)
+    {
+        var names = XylExpressionDependencies.Read(source);
+        var missing = names.Where(n => !_variableNames.Contains(n, StringComparer.Ordinal) && !_variables.ContainsKey(n)).ToArray();
+        if (missing.Length > 0) throw new XylException("未定义变量：" + string.Join("、", missing), -1);
+        if (names.All(_variables.ContainsKey)) return false;
+        _feedback.Text = "语法与变量引用检查通过；等待运行态求值。";
+        _feedback.Foreground = EditorTheme.TextMain;
+        return true;
     }
     private void Error(XylException error, string source)
     {

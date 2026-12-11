@@ -21,7 +21,8 @@ internal sealed partial class ProjectWorkspaceCenter
         Control body;
         try
         {
-            body = node.Kind == ProjectResourceKind.XylCompositeModel ? XylCompositePreview(node) :
+            body = node.Kind == ProjectResourceKind.XyrWorkflow ? PreviewCode("机制 JSON 源码", ProjectPreviewData.ReadText(node.Path)) :
+                node.Kind == ProjectResourceKind.XylCompositeModel ? XylCompositePreview(node) :
                 node.Kind == ProjectResourceKind.XylModel ? XylModelPreview(node) : kind switch
             {
                 ProjectPreviewKind.Object => XylObjectPreview(node),

@@ -1,6 +1,6 @@
 namespace XuanYu.Core.Xyl;
 
-internal sealed class XylEvaluator(IReadOnlyDictionary<string, XylValue> variables,
+internal readonly struct XylEvaluator(IReadOnlyDictionary<string, XylValue> variables,
     List<XylTraceEntry>? trace = null, IReadOnlyDictionary<string, IXylExecutableModel>? models = null)
 {
     public XylValue Evaluate(XylNode node)

@@ -2,7 +2,7 @@ using XuanYu.Editor.Pages;
 
 namespace XuanYu.Editor.Xya;
 
-public enum ProjectResourceScope { All, World, Terrain, Simulation, Graphics, Entities }
+public enum ProjectResourceScope { All, World, Terrain, Simulation, Graphics, Entities, Workflow }
 
 public static class ProjectWorkspaceScope
 {
@@ -19,8 +19,25 @@ public static class ProjectWorkspaceScope
     {
         var result = new HashSet<string>(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
         result.Add(root.Path);
+        if (scope == ProjectResourceScope.Workflow)
+        {
+            foreach (var child in root.Children) IncludeWorkflow(child, false, true, result);
+            return result;
+        }
         foreach (var child in root.Children) Include(child, scope, Branch(child.Name), result);
         return result;
+    }
+
+    private static bool IncludeWorkflow(ProjectFileNode node, bool mechanismFolder, bool topLevel, HashSet<string> paths)
+    {
+        bool simulation = topLevel && node.IsDirectory && node.Name.Equals("Simulation", StringComparison.OrdinalIgnoreCase);
+        mechanismFolder |= node.IsDirectory && node.Name.Equals("Mechanisms", StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(Path.GetFileName(Path.GetDirectoryName(node.Path)), "Simulation", StringComparison.OrdinalIgnoreCase);
+        bool included = node.IsDirectory ? mechanismFolder || simulation : node.Kind == ProjectResourceKind.XyrWorkflow;
+        foreach (var child in node.Children)
+            if (IncludeWorkflow(child, mechanismFolder, false, paths)) included = true;
+        if (included) paths.Add(node.Path);
+        return included;
     }
 
     private static ProjectResourceScope Branch(string name) => name.ToLowerInvariant() switch
@@ -49,7 +66,7 @@ public static class ProjectWorkspaceScope
                 ProjectResourceScope.World => node.Kind == ProjectResourceKind.Scene,
                 ProjectResourceScope.Terrain => node.Kind == ProjectResourceKind.Elevation,
                 ProjectResourceScope.Graphics => node.Kind == ProjectResourceKind.Vector,
-                ProjectResourceScope.Simulation => node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylExperiment || ProjectResourceTypes.IsXylModel(node.Kind),
+                ProjectResourceScope.Simulation => node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow || ProjectResourceTypes.IsXylModel(node.Kind),
                 _ => false
             };
         if (included) paths.Add(node.Path);

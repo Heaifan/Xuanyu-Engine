@@ -40,6 +40,7 @@ public sealed partial class EditorWindow
         }
         if (mode == 2) { OpenWorldEntityView(); return; }
         if (mode == 3) { OpenSimulationLabView(); return; }
+        if (mode == 4) { OpenWorkflowView(); return; }
         _wb.SwitchTo(PageId.Tools);
         _xyv.SelectToolWorkspace(mode);
     }
@@ -47,7 +48,6 @@ public sealed partial class EditorWindow
     internal LeftProjectPanel ProjectCommands => _leftPanel.ProjectPanel;
 
     private ProjectWorkspaceInspector _projectInspector = null!;
-
     private Control BuildProjectRight()
     {
         _projectInspector = new ProjectWorkspaceInspector(_wb, ProjectCommands);

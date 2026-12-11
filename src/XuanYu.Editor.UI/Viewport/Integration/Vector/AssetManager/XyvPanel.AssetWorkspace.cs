@@ -35,6 +35,9 @@ internal sealed partial class XyvPanel
                 case 1: NavigateProjectWorkspace(); break;
                 case 2: ShowEntityWorkspace(); break;
                 case 3: ShowLabWorkspace(); break;
+                case 4:
+                    if (_workspaceMode == 0) { PrepareSourceEdit(); if (_animationMode) PauseAnimation(); }
+                    NavigateToolRequested?.Invoke(4); break;
             }
         });
         if (_toolMode.SelectedIndex != _workspaceMode) _toolMode.SelectedIndex = _workspaceMode;

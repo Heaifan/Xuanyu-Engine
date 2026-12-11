@@ -12,8 +12,9 @@ public sealed partial class ProjectResources
         {
             ".txt" or ".md" => "",
             ".json" => "{}",
+            XyrWorkflowExtension => XuanYu.Editor.Xyr.XyrWorkflowJson.Serialize([]),
             ".svg" => "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"/>",
-            _ => throw new ArgumentException("新建支持 TXT、MD、JSON、SVG；专业资源请使用对应编辑器。")
+            _ => throw new ArgumentException("新建支持 TXT、MD、JSON、SVG、XYRWORKFLOW；专业资源请使用对应编辑器。")
         };
         WriteFile(target, output => output.Write(Encoding.UTF8.GetBytes(content)), true);
         return target;

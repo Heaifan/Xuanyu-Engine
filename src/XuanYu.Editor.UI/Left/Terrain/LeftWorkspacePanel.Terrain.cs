@@ -52,7 +52,7 @@ internal sealed partial class LeftWorkspacePanel
         _sections.Children.Clear();
     }
 
-    public void SetPage(PageInfo info, string detail, bool externalDock = false)
+    public void SetPage(PageInfo info, string detail, bool externalDock = false, bool resourceOnly = false)
     {
         bool project = info.Id == PageId.Project;
         bool world = info.Id == PageId.World, terrain = info.Id == PageId.Terrain;
@@ -60,7 +60,7 @@ internal sealed partial class LeftWorkspacePanel
         if (runtime || !_workbench.IsSimulating)
             RuntimeTree.Refresh(runtime ? _workbench.Simulation.RunningWorld : null, _workbench.Scene.SelectedId);
         bool unified = world && !runtime && _workbench.Project.Current is not null;
-        bool split = (!world || runtime) && !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
+        bool split = !resourceOnly && (!world || runtime) && !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
         _headerLabel.Text = runtime ? $"运行态实体 · {RuntimeTree.EntityCount}" : world ? "场景树" : info.LeftTitle;
         _scroll.ContextMenu = runtime ? null : world ? _sceneMenu : terrain ? _terrainMenu : null;
         _infoDetail.Text = detail;
@@ -71,11 +71,11 @@ internal sealed partial class LeftWorkspacePanel
         _projectPanel!.SetWorldTree(unified);
         _dock.SetRuntimeBrowsing(runtime);
         if (info.Id == PageId.Tools) return;
-        var scope = ProjectWorkspaceScope.ForPage(info.Id);
+        var scope = resourceOnly && info.Id == PageId.Simulation ? ProjectResourceScope.Workflow : ProjectWorkspaceScope.ForPage(info.Id);
         _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch
-        { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => "模拟资源浏览器" }, project);
+        { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => resourceOnly ? "机制资源浏览器" : "模拟资源浏览器" }, project);
         if (externalDock) { ReleaseResourceDock(); return; }
-        Control target = project || unified ? _dock : split ? _sections : _professional;
+        Control target = project || unified || resourceOnly ? _dock : split ? _sections : _professional;
         if (ReferenceEquals(Child, target)) return;
         Child = null; _sections.Children.Clear();
         if (split)

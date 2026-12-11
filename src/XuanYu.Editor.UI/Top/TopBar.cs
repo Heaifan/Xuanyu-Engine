@@ -71,6 +71,9 @@ public sealed class TopBar : Border
     internal void BindSimulationLab(Action open, Action close, Action<int> navigate) => _tools.BindSimulationLab(open, close, navigate);
     internal void SetSimulationLabContent(Control? content) => _tools.SetSimulationLabContent(content);
     internal void SetSimulationLabActive(bool active) => _tools.SetSimulationLabActive(active);
+    internal void BindWorkflow(Action open, Action close, Action<int> navigate) => _tools.BindWorkflow(open, close, navigate);
+    internal void SetWorkflowContent(Control? content) => _tools.SetWorkflowContent(content);
+    internal void SetWorkflowActive(bool active) => _tools.SetWorkflowActive(active);
     internal void SetToolsContent(Control content) => _tools.SetToolsContent(content);
     public void Refresh() { _pages.Refresh(); _tools.Refresh(); }
 }

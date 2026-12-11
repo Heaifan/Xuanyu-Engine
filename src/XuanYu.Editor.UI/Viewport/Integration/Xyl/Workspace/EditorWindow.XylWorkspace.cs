@@ -23,7 +23,7 @@ public sealed partial class EditorWindow
         workspace.Children.Add(_simulationLabHost);
         _topBar.BindSimulationLab(OpenSimulationLabView, CloseSimulationLabView, NavigateProfessionalTool);
         _leftPanel.ProjectPanel.ProjectDialogOwner = this;
-        _leftPanel.ProjectPanel.XylPendingEdits = HasXylPendingEdits;
+        _leftPanel.ProjectPanel.XylPendingEdits = HasProfessionalPendingEdits;
         _leftPanel.ProjectPanel.CloseWithXylDiscard = CloseWithXylDiscard;
         _wb.BeforeProjectClose += PrepareXylProjectClose;
     }
@@ -37,6 +37,7 @@ public sealed partial class EditorWindow
         _simulationLabHost.Content = panel;
         _topBar.SetSimulationLabContent(panel.Toolbar);
         _wb.SetGameCameraKey(GameCameraKey.None, false);
+        _workflowMode = false;
         _simulationLabMode = true;
         _wb.Log.Write("[XYL/导航] 进入模拟数学实验视图。");
         if (_wb.CurrentId == PageId.Simulation) SyncUI();

@@ -12,6 +12,7 @@ public sealed partial class EditorWindow
         ReleaseSimulationLabDock();
     }
     private bool HasXylPendingEdits() => _simulationLabHost.Content is XylPanel panel && panel.HasPendingObjectEdits;
+    private bool HasProfessionalPendingEdits() => HasXylPendingEdits() || HasWorkflowPendingEdits();
     private void CloseWithXylDiscard(Action close)
     {
         _discardXyl = true;
@@ -19,17 +20,17 @@ public sealed partial class EditorWindow
     }
     private void PrepareXylProjectClose()
     {
-        if (!_discardXyl && HasXylPendingEdits())
-            throw new InvalidOperationException("XYL 存在未保存修改，请先保存，或从项目菜单确认放弃并关闭。");
+        if (!_discardXyl && HasProfessionalPendingEdits())
+            throw new InvalidOperationException("XYL 或 XYR 存在未保存修改，请先保存，或从项目菜单确认放弃并关闭。");
         if (_simulationLabHost.Content is XylPanel panel) panel.SaveWorkspaceState(required: true);
     }
     private void GuardXylWindowClose(object? sender, WindowClosingEventArgs e)
     {
         if (_exitXylApproved) return;
-        if (_simulationLabHost.Content is not XylPanel panel) return;
-        if (!HasXylPendingEdits())
+        var panel = _simulationLabHost.Content as XylPanel;
+        if (!HasProfessionalPendingEdits())
         {
-            try { panel.SaveWorkspaceState(required: true); }
+            try { panel?.SaveWorkspaceState(required: true); }
             catch (Exception error)
             {
                 e.Cancel = true;
@@ -38,10 +39,10 @@ public sealed partial class EditorWindow
             return;
         }
         e.Cancel = true;
-        _leftPanel.ProjectPanel.ShowPrompt("退出编辑器", "XYL 有未保存对象、模型或实验配置。取消后可返回保存。",
+        _leftPanel.ProjectPanel.ShowPrompt("退出编辑器", "XYL 或 XYR 有未保存修改。取消后可返回保存。",
             null, "放弃并退出", () =>
             {
-                panel.SaveWorkspaceState(required: true); _exitXylApproved = true;
+                panel?.SaveWorkspaceState(required: true); _exitXylApproved = true;
                 Dispatcher.UIThread.Post(Close);
             }, this);
     }

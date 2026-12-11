@@ -13,7 +13,7 @@ public sealed partial class EditorWindow
     private Control[] _normalToolsLayout = [];
     private LogPanel _workspaceLog = null!;
     private GridSplitter _workspaceLogSplit = null!, _resourceDockSplit = null!;
-    private bool _normalLogFold, _toolsLogFold = true;
+    private bool _normalLogFold, _toolsLogFold = true, _workflowPreviousLogFold;
     private bool _resourceInspectorActive;
     private PageId? _resourcePage;
 
@@ -24,10 +24,11 @@ public sealed partial class EditorWindow
         _workspaceLog = bottom; _workspaceLogSplit = bottomSplit; _resourceDockSplit = leftSplit;
         AttachWorldEntityView(workspace);
         AttachSimulationLabView(workspace);
+        AttachWorkflowView(workspace);
         BindToolPanel(workspace); BindExternalFileDrop();
         _leftPanel.ProjectPanel.ToolResourceOpenRequested += path =>
         {
-            if (TryOpenXylObject(path)) return;
+            if (TryOpenWorkflow(path) || TryOpenXylObject(path)) return;
             if (Path.GetExtension(path).Equals(".svg", StringComparison.OrdinalIgnoreCase)) _wb.SwitchTo(PageId.Tools);
             _xyv.OpenProjectToolResource(path);
         };
@@ -38,9 +39,14 @@ public sealed partial class EditorWindow
         _wb.Project.Changed += () => { BindToolPanel(workspace); SyncUI(); };
         AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (_wb.Project.Current is null || _leftPanel.ResourceDock.IsKeyboardFocusWithin) return;
+            if (_wb.Project.Current is null || e.Handled) return;
+            if (IsWorkflowView && e.Key == Key.S && e.KeyModifiers == KeyModifiers.Control &&
+                _workflowHost.Content is XyrWorkflowPanel workflowPanel)
+            { workflowPanel.SaveAsset(); e.Handled = true; return; }
+            if (_leftPanel.ResourceDock.IsKeyboardFocusWithin) return;
             if (IsWorldEntityView) _xyv.HandleWorkspaceShortcut(e, _topBar, 2);
             else if (IsSimulationLabView) _xyv.HandleWorkspaceShortcut(e, _topBar, 3);
+            else if (IsWorkflowView) _xyv.HandleWorkspaceShortcut(e, _topBar, 4);
             else if (_wb.CurrentId == PageId.Project) _xyv.HandleWorkspaceShortcut(e, _topBar);
             else if (_xyv.IsVisible) _xyv.HandleWorkspaceShortcut(e);
         }, RoutingStrategies.Tunnel);
@@ -50,6 +56,7 @@ public sealed partial class EditorWindow
         if (ReferenceEquals(_xyv.ProjectStorage, _wb.Project.Resources) && workspace.Children.Contains(_xyv)) return;
         ClearWorldEntityView();
         ClearSimulationLabView();
+        ClearWorkflowView();
         bool visible = _xyv.IsVisible;
         var next = new XyvPanel(_wb.Project.Resources) { IsVisible = visible, Focusable = true };
         _xyv.EndProject(); workspace.Children.Remove(_xyv);

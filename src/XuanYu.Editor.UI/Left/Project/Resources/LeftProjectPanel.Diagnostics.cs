@@ -11,6 +11,11 @@ internal sealed partial class LeftProjectPanel
     {
         // 修改后代的 IsExpanded 也会同步触发属性变更；整棵子树只遍历一次。
         if (_changingExpansion) return;
+        if (_scope == ProjectResourceScope.Workflow)
+        {
+            item.IsExpanded = expanded;
+            return;
+        }
         _changingExpansion = true;
         try { ApplyBranchExpansion(item, expanded); }
         finally { _changingExpansion = false; }

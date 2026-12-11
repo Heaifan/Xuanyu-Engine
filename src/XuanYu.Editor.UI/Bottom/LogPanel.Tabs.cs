@@ -22,7 +22,7 @@ public sealed partial class LogPanel
         _body.Content = tab switch
         {
             "性能" => _performanceView,
-            "调试" => _debugView,
+            "调试" => DebugWorkspace(),
             _ => _list
         };
         if (textTab) RebuildRows();
