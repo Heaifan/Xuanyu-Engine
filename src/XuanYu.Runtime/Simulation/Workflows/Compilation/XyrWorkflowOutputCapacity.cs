@@ -2,30 +2,51 @@ namespace XuanYu.Runtime;
 
 internal static class XyrWorkflowOutputCapacity
 {
-    internal static int? Determine(IReadOnlyList<XyrWorkflowStep> steps)
+    internal static (int? Exact, int Initial) Determine(IReadOnlyList<XyrWorkflowStep> steps)
     {
-        HashSet<string>? names = null;
-        return TryCollect(steps, ref names) ? names?.Count ?? 0 : null;
+        if (!TryCollect(steps, out var names, out bool exact)) return (null, 0);
+        int count = names?.Count ?? 0;
+        return (exact ? count : null, count);
     }
 
-    private static bool TryCollect(IReadOnlyList<XyrWorkflowStep>? steps, ref HashSet<string>? names)
+    private static bool TryCollect(IReadOnlyList<XyrWorkflowStep>? steps,
+        out HashSet<string>? names, out bool exact)
     {
+        names = null;
+        exact = true;
         if (steps is null) return true;
         foreach (var step in steps)
         {
-            if (step.InstructionId == "output")
-                (names ??= new(StringComparer.Ordinal)).Add(step.Arguments["name"]);
-            else if (step.InstructionId == "if")
+            switch (step.InstructionId)
             {
-                HashSet<string>? yes = null, no = null;
-                if (!TryCollect(step.Then, ref yes) || !TryCollect(step.Else, ref no)) return false;
-                if (yes is null && no is null) continue;
-                // 只接受两条分支保证同一键集合的情形；不假定动态分支命中。
-                if (yes is null || no is null || !yes.SetEquals(no)) return false;
-                if (names is null) names = yes;
-                else names.UnionWith(yes);
+                case "set":
+                    break;
+                case "output":
+                    (names ??= new(StringComparer.Ordinal)).Add(step.Arguments["name"]);
+                    break;
+                case "if":
+                    if (!TryCollect(step.Then, out var yes, out bool yesExact) ||
+                        !TryCollect(step.Else, out var no, out bool noExact)) return false;
+                    MergeBranch(yes, no, yesExact && noExact, ref names, ref exact);
+                    break;
+                default:
+                    // 扩展积木未声明输出行为时，不推导容量或移交所有权。
+                    return false;
             }
         }
         return true;
+    }
+
+    private static void MergeBranch(HashSet<string>? yes, HashSet<string>? no, bool bothExact,
+        ref HashSet<string>? names, ref bool exact)
+    {
+        bool same = yes is null ? no is null : no is not null && yes.SetEquals(no);
+        exact &= bothExact && same;
+        // 顺序执行取并集，分支只保留两侧都保证写入的键。
+        if (yes is null || no is null) return;
+        if (!same) yes.IntersectWith(no);
+        if (yes.Count == 0) return;
+        if (names is null) names = yes;
+        else names.UnionWith(yes);
     }
 }
