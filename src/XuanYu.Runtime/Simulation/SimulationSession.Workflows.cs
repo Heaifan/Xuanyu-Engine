@@ -17,26 +17,20 @@ public sealed partial class SimulationSession
         if (trace is not null)
         {
             RegisterMechanism(definition, periodTicks, order, context => interpreted.ExecuteTraced(context, trace));
+            LastWorkflowFallbackReason = null;
             return XyrWorkflowExecutionMode.Traced;
         }
-        if (!registry.HasDefaultInstructions || !SupportsCompilation(steps))
+        var compiled = XyrCompiledWorkflowCompiler.TryCompileValidated(steps, interpreted, registry, true, out var fallback);
+        if (compiled is null)
         {
+            LastWorkflowFallbackReason = fallback;
             RegisterMechanism(definition, periodTicks, order, interpreted.Execute);
             return XyrWorkflowExecutionMode.Interpreted;
         }
-        var compiled = XyrCompiledWorkflowCompiler.CompileValidated(steps, interpreted, true);
+        LastWorkflowFallbackReason = null;
         RegisterMechanism(definition, periodTicks, order, compiled.Execute);
         return XyrWorkflowExecutionMode.Compiled;
     }
 
-    private static bool SupportsCompilation(IReadOnlyList<XyrWorkflowStep> steps)
-    {
-        foreach (var step in steps)
-        {
-            if (step.InstructionId is not ("set" or "if" or "output")) return false;
-            if (step.Then is { } yes && !SupportsCompilation(yes)) return false;
-            if (step.Else is { } no && !SupportsCompilation(no)) return false;
-        }
-        return true;
-    }
+    public string? LastWorkflowFallbackReason { get; private set; }
 }

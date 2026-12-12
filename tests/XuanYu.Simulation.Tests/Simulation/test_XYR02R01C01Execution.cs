@@ -62,7 +62,7 @@ public sealed class test_XYR02R01C01Execution
         session.RegisterMechanism(new XyrMechanismDefinition("扩展"), 1, 0, program.Execute);
         session.Start(42); session.Step();
         Assert.Equal(10d, Assert.Single(results).Result.Outputs["result"].AsNumber());
-        Assert.Equal(4, registry.Instructions.Count);
+        Assert.Equal(5, registry.Instructions.Count);
     }
 
     private static XyrWorkflowStep Step(string type, string name, string value) =>

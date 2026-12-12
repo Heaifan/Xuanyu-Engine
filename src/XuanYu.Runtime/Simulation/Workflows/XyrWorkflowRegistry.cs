@@ -1,3 +1,6 @@
+using System.Linq.Expressions;
+using XuanYu.Core.Xyl;
+
 namespace XuanYu.Runtime;
 
 public sealed class XyrWorkflowRegistry
@@ -12,6 +15,8 @@ public sealed class XyrWorkflowRegistry
     public XyrWorkflowInstruction Get(string id) =>
         _instructions.TryGetValue(id, out var instruction) ? instruction :
             throw new ArgumentException($"未知工作流指令：{id}", nameof(id));
+
+    private static XylValue Absolute(XylValue value) => XylValue.FromNumber(Math.Abs(value.AsNumber()));
 
     public static XyrWorkflowRegistry CreateDefault()
     {
@@ -31,6 +36,14 @@ public sealed class XyrWorkflowRegistry
             [new("name", "输出名称", XyrWorkflowParameterKind.Name),
              new("value", "值", XyrWorkflowParameterKind.Expression)], false,
             (frame, args) => frame.SetOutput(args.Name("name"), args.Evaluate("value", frame))));
+        registry.Register(new("math.abs", "绝对值", "数学",
+            [new("name", "结果变量", XyrWorkflowParameterKind.Name),
+             new("value", "数值", XyrWorkflowParameterKind.Expression)], false,
+            (frame, args) => frame.SetVariable(args.Name("name"), Absolute(args.Evaluate("value", frame))))
+        {
+            Compile = (step, context) => context.SetVariable(step.Arguments["name"],
+                Expression.Call(((Func<XylValue, XylValue>)Absolute).Method, context.Evaluate(step.Arguments["value"])))
+        });
         registry.HasDefaultInstructions = true;
         return registry;
     }

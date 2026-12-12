@@ -13,4 +13,8 @@ public sealed record XyrWorkflowInstruction(
     string Id, string DisplayName, string Category,
     IReadOnlyList<XyrWorkflowParameter> Parameters,
     bool HasBranches,
-    Action<XyrWorkflowFrame, XyrWorkflowArguments> Execute);
+    Action<XyrWorkflowFrame, XyrWorkflowArguments> Execute)
+{
+    public string Description { get; init; } = "";
+    public Func<XyrWorkflowStep, XyrWorkflowCompileContext, System.Linq.Expressions.Expression>? Compile { get; init; }
+}
