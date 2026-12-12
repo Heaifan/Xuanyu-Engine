@@ -22,25 +22,36 @@ public sealed class XyrWorkflowRegistry
     {
         var registry = new XyrWorkflowRegistry();
         registry.Register(new("set", "设置变量", "变量与数据",
-            [new("name", "变量名称", XyrWorkflowParameterKind.Name),
-             new("value", "值", XyrWorkflowParameterKind.Expression)], false,
-            (frame, args) => frame.SetVariable(args.Name("name"), args.Evaluate("value", frame))));
+            [new("name", "变量名称", XyrWorkflowParameterKind.Name)
+                { DefaultValue = "x", Help = "写入工作流变量，供后续步骤引用。" },
+             new("value", "值 / 表达式", XyrWorkflowParameterKind.Expression)
+                { DefaultValue = "0", Help = "输入 XYL 表达式，可引用前面已赋值的变量。" }], false,
+            (frame, args) => frame.SetVariable(args.Name("name"), args.Evaluate("value", frame)))
+        { EditorKind = XyrWorkflowEditorKind.Variable, Description = "将表达式结果写入工作流变量，供后续步骤引用。" });
         registry.Register(new("if", "条件判断", "流程控制",
-            [new("condition", "条件", XyrWorkflowParameterKind.Expression)], true,
+            [new("condition", "条件", XyrWorkflowParameterKind.Expression)
+                { DefaultValue = "true", Help = "输入返回布尔值的 XYL 条件。", ExpectedBoolean = true }], true,
             (frame, args) =>
             {
                 if (args.Evaluate("condition", frame).AsBoolean()) args.RunThen(frame);
                 else args.RunElse(frame);
-            }));
+            })
+        { EditorKind = XyrWorkflowEditorKind.Condition, Description = "根据布尔条件执行成立或否则分支。" });
         registry.Register(new("output", "输出结果", "输出与诊断",
-            [new("name", "输出名称", XyrWorkflowParameterKind.Name),
-             new("value", "值", XyrWorkflowParameterKind.Expression)], false,
-            (frame, args) => frame.SetOutput(args.Name("name"), args.Evaluate("value", frame))));
+            [new("name", "输出名称", XyrWorkflowParameterKind.Name)
+                { DefaultValue = "result", Help = "调用方读取结果时使用的名称。" },
+             new("value", "值 / 表达式", XyrWorkflowParameterKind.Expression)
+                { DefaultValue = "0", Help = "输入要输出的 XYL 表达式。" }], false,
+            (frame, args) => frame.SetOutput(args.Name("name"), args.Evaluate("value", frame)))
+        { EditorKind = XyrWorkflowEditorKind.Output, Description = "将表达式结果写入指定名称的输出，供调用方读取。" });
         registry.Register(new("math.abs", "绝对值", "数学",
-            [new("name", "结果变量", XyrWorkflowParameterKind.Name),
-             new("value", "数值", XyrWorkflowParameterKind.Expression)], false,
+            [new("name", "结果变量", XyrWorkflowParameterKind.Name)
+                { DefaultValue = "absResult", Help = "保存绝对值的变量名。" },
+             new("value", "数值表达式", XyrWorkflowParameterKind.Expression)
+                { DefaultValue = "0", Help = "输入数值表达式，不接受布尔值。", ExpectedBoolean = false }], false,
             (frame, args) => frame.SetVariable(args.Name("name"), Absolute(args.Evaluate("value", frame))))
         {
+            EditorKind = XyrWorkflowEditorKind.Absolute, Description = "计算数值表达式的绝对值，写入结果变量。",
             Compile = (step, context) => context.SetVariable(step.Arguments["name"],
                 Expression.Call(((Func<XylValue, XylValue>)Absolute).Method, context.Evaluate(step.Arguments["value"])))
         });

@@ -14,6 +14,7 @@ internal sealed partial class XyrWorkflowPanel
     private static readonly IBrush WorkflowRowBorder = new SolidColorBrush(Color.Parse("#B9C4D1"));
     private static readonly Geometry VariableIcon = Geometry.Parse("M9 3H2V14H13V8 M7 10L8 7L13 2L15 4L10 9Z"),
         BranchIcon = Geometry.Parse("M8 1L13 5L8 9L3 5Z M8 9V12 M3 15V12H13V15"), OutputIcon = Geometry.Parse("M7 2H2V14H7 M6 8H15 M11 4L15 8L11 12"),
+        AbsoluteIcon = Geometry.Parse("M2 1V15 M14 1V15 M5 5L11 11 M5 11L11 5"),
         GenericIcon = Geometry.Parse("M2 2H14V14H2Z M5 8H11");
     private static Control WorkflowGlyph(string geometry, double size = 12) => new Path
     {
@@ -37,27 +38,20 @@ internal sealed partial class XyrWorkflowPanel
         return canvas;
     }
     private IBrush InstructionColor(string id) => _registry.Get(id).Category switch
-    { "变量与数据" => VariableColor, "流程控制" => BranchColor, "输出与诊断" => OutputColor, _ => EditorTheme.TextSub };
+    { "变量与数据" or "数学" => VariableColor, "流程控制" => BranchColor, "输出与诊断" => OutputColor, _ => EditorTheme.TextSub };
     private Control InstructionIcon(string id) => new Path
     {
-        Data = id switch { "set" => VariableIcon, "if" => BranchIcon, "output" => OutputIcon, _ => GenericIcon },
+        Data = _registry.Get(id).EditorKind switch
+        {
+            XyrWorkflowEditorKind.Variable => VariableIcon, XyrWorkflowEditorKind.Condition => BranchIcon,
+            XyrWorkflowEditorKind.Output => OutputIcon, XyrWorkflowEditorKind.Absolute => AbsoluteIcon, _ => GenericIcon
+        },
         Stroke = InstructionColor(id), StrokeThickness = 1.5, Stretch = Stretch.Uniform,
         Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
         IsHitTestVisible = false
     };
-    private static string InstructionDescription(string id) => id switch
-    {
-        "set" => "将表达式求值后写入工作流变量。变量可被后续指令引用。",
-        "if" => "根据布尔表达式选择成立或否则分支，只执行其中一个分支。",
-        "output" => "将表达式结果写入指定名称的输出，供调用方读取。",
-        _ => "按指令定义填写参数。"
-    };
-    private static string Summary(XyrWorkflowStep step, XyrWorkflowInstruction instruction) => step.InstructionId switch
-    {
-        "set" or "output" => $"{step.Arguments["name"]} = {step.Arguments["value"]}",
-        "if" => step.Arguments["condition"],
-        _ => string.Join(" · ", instruction.Parameters.Select(p => step.Arguments[p.Id]))
-    };
+    private static string Summary(XyrWorkflowStep step, XyrWorkflowInstruction instruction) =>
+        string.Join(" · ", instruction.Parameters.Select(p => step.Arguments[p.Id]));
     private static TextBlock Text(string value) => new() { Text = value, Foreground = EditorTheme.TextMain,
         FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
     private static TextBlock Hint(string value) => new() { Text = value, Foreground = EditorTheme.TextSub,

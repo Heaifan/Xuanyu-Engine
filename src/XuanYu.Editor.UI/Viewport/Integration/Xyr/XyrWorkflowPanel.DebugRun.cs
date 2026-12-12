@@ -34,7 +34,11 @@ internal sealed partial class XyrWorkflowPanel
             _panel.Notice("开始调试：独立空世界，固定种子 42，首条指令前暂停。");
             try
             {
-                var execution = await Task.Run(() => XyrWorkflowPreview.Run(_snapshot, _panel._registry, trace));
+                var execution = await Task.Run(() => XyrWorkflowPreview.Run(_snapshot, _panel._registry, trace, null,
+                    label => Dispatcher.UIThread.Post(() =>
+                    {
+                        if (_panel.IsCurrentDiagnostic(this)) _panel.Notice(label);
+                    })));
                 if (_panel.IsCurrentDiagnostic(this))
                     foreach (var pair in execution.Result.Outputs)
                         _panel.Notice($"输出：{pair.Key} = {TraceValue(pair.Value)}");

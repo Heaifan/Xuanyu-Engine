@@ -7,7 +7,14 @@ public enum XyrWorkflowParameterKind
 }
 
 public sealed record XyrWorkflowParameter(
-    string Id, string DisplayName, XyrWorkflowParameterKind Kind);
+    string Id, string DisplayName, XyrWorkflowParameterKind Kind)
+{
+    public string Help { get; init; } = "";
+    public string DefaultValue { get; init; } = Kind == XyrWorkflowParameterKind.Name ? "x" : "0";
+    public bool? ExpectedBoolean { get; init; }
+}
+
+public enum XyrWorkflowEditorKind { Generic, Variable, Condition, Output, Absolute }
 
 public sealed record XyrWorkflowInstruction(
     string Id, string DisplayName, string Category,
@@ -15,6 +22,8 @@ public sealed record XyrWorkflowInstruction(
     bool HasBranches,
     Action<XyrWorkflowFrame, XyrWorkflowArguments> Execute)
 {
+    public XyrWorkflowEditorKind EditorKind { get; init; }
+    public bool WritesVariable => EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute;
     public string Description { get; init; } = "";
     public Func<XyrWorkflowStep, XyrWorkflowCompileContext, System.Linq.Expressions.Expression>? Compile { get; init; }
 }

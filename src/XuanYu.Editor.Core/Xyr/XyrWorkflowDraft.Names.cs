@@ -4,6 +4,9 @@ namespace XuanYu.Editor.Xyr;
 
 public sealed partial class XyrWorkflowDraft
 {
+    private static readonly HashSet<string> Writers = XyrWorkflowRegistry.CreateDefault().Instructions
+        .Where(i => i.WritesVariable).Select(i => i.Id).ToHashSet(StringComparer.Ordinal);
+
     public IReadOnlyList<string> AssignedNames(string instructionId)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
@@ -22,7 +25,8 @@ public sealed partial class XyrWorkflowDraft
     {
         foreach (var step in steps)
         {
-            AddName(step, kind, names);
+            if (step.InstructionId == kind || (Writers.Contains(kind) && Writers.Contains(step.InstructionId)))
+                AddName(step, names);
             CollectNames(step.Then ?? [], kind, names);
             CollectNames(step.Else ?? [], kind, names);
         }
@@ -33,7 +37,7 @@ public sealed partial class XyrWorkflowDraft
         foreach (var step in steps)
         {
             if (step.Id == before) return true;
-            AddName(step, "set", names);
+            if (Writers.Contains(step.InstructionId)) AddName(step, names);
             if (step.Then is null) continue;
             var yes = new HashSet<string>(names, StringComparer.Ordinal);
             var no = new HashSet<string>(names, StringComparer.Ordinal);
@@ -46,9 +50,9 @@ public sealed partial class XyrWorkflowDraft
         return false;
     }
 
-    private static void AddName(XyrWorkflowStep step, string kind, HashSet<string> names)
+    private static void AddName(XyrWorkflowStep step, HashSet<string> names)
     {
-        if (step.InstructionId == kind && step.Arguments.TryGetValue("name", out var name) &&
+        if (step.Arguments.TryGetValue("name", out var name) &&
             !string.IsNullOrWhiteSpace(name)) names.Add(name);
     }
 }

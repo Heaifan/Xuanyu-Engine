@@ -16,19 +16,23 @@ internal sealed partial class XyrWorkflowPanel
     private Control BuildAssignment(XyrWorkflowStep step, int line, Border row)
     {
         var fields = new Grid { ColumnDefinitions = new("2*,12,26,3*"), ColumnSpacing = 3 };
+        var instruction = _registry.Get(step.InstructionId);
+        var expression = instruction.Parameters.Single(p => p.Id == "value");
         var name = InlineBox(step.Arguments["name"]);
         var value = InlineBox(step.Arguments["value"]);
+        ToolTip.SetTip(value, expression.Help);
+        ToolTip.SetTip(name, instruction.Parameters.Single(p => p.Id == "name").Help);
         void SaveName() => CommitInline(step.Id, "name", name.Text ?? "");
         void SaveValue() => CommitInline(step.Id, "value", value.Text ?? "");
         WireInline(name, step, line, row, SaveName);
         WireInline(value, step, line, row, SaveValue);
         var names = XyrWorkflowChoice.Build(name, () => _draft.AssignedNames(step.InstructionId), SaveName,
-            step.InstructionId == "set" ? "＋ 新建变量" : "＋ 新建输出名称");
+            instruction.WritesVariable ? "＋ 新建变量" : "＋ 新建输出名称");
         fields.Children.Add(names); Place(fields, Text("="), 1);
         Place(fields, FormulaButton(() =>
         {
             Select(step.Id, line, row, false);
-            OpenFormula(step.Id, value.Text ?? "", false, source => { value.Text = source; SaveValue(); });
+            OpenFormula(step.Id, value.Text ?? "", expression.ExpectedBoolean, source => { value.Text = source; SaveValue(); });
         }), 2);
         Place(fields, XyrWorkflowChoice.Build(value, () => _draft.AvailableVariables(step.Id), SaveValue), 3);
         return fields;

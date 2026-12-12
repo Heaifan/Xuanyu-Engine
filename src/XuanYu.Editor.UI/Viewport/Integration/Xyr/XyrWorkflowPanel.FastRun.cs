@@ -18,11 +18,10 @@ internal sealed partial class XyrWorkflowPanel
         Notice("开始高速运行：独立空世界，固定种子 42，推进 1 Tick；不生成指令追踪。");
         try
         {
-            var execution = XyrWorkflowPreview.Run(_draft, _registry, null, mode =>
+            var execution = XyrWorkflowPreview.Run(_draft, _registry, null, null, label =>
             {
-                string label = mode == XyrWorkflowExecutionMode.Compiled ? "分段编译" : "解释执行（自定义指令）";
-                Notice("[B04/F02] 执行模式：" + label);
-                body.Children.Add(Hint("执行模式：" + label));
+                Notice(label);
+                body.Children.Add(Hint(label));
             });
             body.Children.Add(Hint($"运行完成：Tick {execution.Tick}，{execution.Result.Outputs.Count} 项输出。"));
             body.Children.Add(ValueRow("类型", "名称", "执行前", "执行后", false, true));
