@@ -3,8 +3,9 @@ using XuanYu.Core.Xyl;
 
 namespace XuanYu.Runtime;
 
-internal sealed class XyrCompiledWorkflowBuilder(bool partition)
+internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry)
 {
+    internal XyrCompiledWorkflowBuilder(bool partition) : this(partition, XyrWorkflowRegistry.CreateDefault()) { }
     private const int BlockDepth = 4;
     private readonly Dictionary<string, int> _indices = new(StringComparer.Ordinal);
     private readonly List<string> _names = [];
@@ -12,8 +13,7 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
     private Dictionary<string, ParameterExpression>? _activeLocals;
     private List<ParameterExpression>? _declaredLocals;
     internal ParameterExpression Slots { get; } = Expression.Parameter(typeof(XyrVariableSlots), "slots");
-    internal ParameterExpression Outputs { get; } = Expression.Parameter(
-        typeof(Dictionary<string, XylValue>), "outputs");
+    internal ParameterExpression Outputs { get; } = Expression.Parameter(typeof(Dictionary<string, XylValue>), "outputs");
 
     internal XyrVariableSlotLayout CreateLayout() => new(_names);
 
@@ -52,7 +52,8 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
             Expression.Constant(step.Arguments["name"]), _activeLocals?.Count > 0
                 ? XyrCompiledExpression.BuildLocalOutput(step.Arguments["value"], Read)
                 : BuildFormula(step.Arguments["value"])),
-        _ => throw new NotSupportedException($"不支持编译的工作流指令：{step.InstructionId}")
+        _ => registry.Get(step.InstructionId).Compile!(step,
+            new(BuildFormula, (name, value) => BuildWrite(IndexOf(name), value)))
     };
 
     private Expression BuildSet(string name, string source)
@@ -79,7 +80,6 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
 
     private Expression BuildFormula(string source) =>
         XylExpressionCompiler.Build(XylExpression.Parse(source), Read);
-
     private Expression BuildWrite(int index, Expression value) =>
         Expression.Call(Slots, nameof(XyrVariableSlots.Write), null, Expression.Constant(index), value);
 

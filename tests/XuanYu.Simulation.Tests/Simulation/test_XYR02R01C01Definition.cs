@@ -9,7 +9,7 @@ public sealed class test_XYR02R01C01Definition
     public void Registry_ExposesInstructionMetadata()
     {
         var registry = XyrWorkflowRegistry.CreateDefault();
-        Assert.Equal(3, registry.Instructions.Count);
+        Assert.Equal(4, registry.Instructions.Count);
         Assert.True(registry.Get("if").HasBranches);
         Assert.Equal(XyrWorkflowParameterKind.Expression, Assert.Single(registry.Get("if").Parameters).Kind);
         Assert.False(registry.Get("set").HasBranches);
