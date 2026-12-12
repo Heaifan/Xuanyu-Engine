@@ -9,7 +9,7 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
     private readonly Dictionary<string, int> _indices = new(StringComparer.Ordinal);
     private readonly List<string> _names = [];
     private bool _linear;
-    private Dictionary<int, ParameterExpression>? _activeLocals;
+    private Dictionary<string, ParameterExpression>? _activeLocals;
     private List<ParameterExpression>? _declaredLocals;
     internal ParameterExpression Slots { get; } = Expression.Parameter(typeof(XyrVariableSlots), "slots");
     internal ParameterExpression Outputs { get; } = Expression.Parameter(
@@ -55,35 +55,37 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
 
     private Expression BuildSet(string name, string source)
     {
-        int index = IndexOf(name);
+        // 分支和跨段沿用原有目标槽登记顺序。
+        if (!_linear) return BuildWrite(IndexOf(name), BuildFormula(source));
         var value = BuildFormula(source);
-        if (_linear && XyrCompiledExpression.KnownNumber(value) is { } number)
+        if (XyrCompiledExpression.KnownNumber(value) is { } number)
         {
-            _activeLocals ??= [];
-            if (!_activeLocals.TryGetValue(index, out var local))
+            // 数值局部变量仅在实际需要槽读写时登记到帧。
+            _activeLocals ??= new(StringComparer.Ordinal);
+            if (!_activeLocals.TryGetValue(name, out var local))
             {
                 local = Expression.Variable(typeof(double), name);
-                _activeLocals.Add(index, local);
+                _activeLocals.Add(name, local);
                 (_declaredLocals ??= []).Add(local);
             }
             return Expression.Assign(local, number);
         }
         // 右侧完成编译后再取消左侧已知类型，确保 x = f(x) 仍读旧值。
-        _activeLocals?.Remove(index);
-        return Expression.Call(Slots, nameof(XyrVariableSlots.Write), null, Expression.Constant(index), value);
+        _activeLocals?.Remove(name);
+        return BuildWrite(IndexOf(name), value);
     }
 
     private Expression BuildFormula(string source) =>
         XylExpressionCompiler.Build(XylExpression.Parse(source), Read);
 
-    private Expression Read(string name, int position)
-    {
-        int index = IndexOf(name);
-        return _activeLocals is not null && _activeLocals.TryGetValue(index, out var local)
+    private Expression BuildWrite(int index, Expression value) =>
+        Expression.Call(Slots, nameof(XyrVariableSlots.Write), null, Expression.Constant(index), value);
+
+    private Expression Read(string name, int position) =>
+        _activeLocals is not null && _activeLocals.TryGetValue(name, out var local)
             ? Expression.Call(typeof(XylValue), nameof(XylValue.FromNumber), null, local)
             : Expression.Call(Slots, nameof(XyrVariableSlots.Read), null,
-                Expression.Constant(index), Expression.Constant(position));
-    }
+                Expression.Constant(IndexOf(name)), Expression.Constant(position));
 
     private int IndexOf(string name)
     {
