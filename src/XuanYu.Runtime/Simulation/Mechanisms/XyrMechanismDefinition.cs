@@ -5,6 +5,7 @@ namespace XuanYu.Runtime;
 
 public sealed class XyrMechanismDefinition
 {
+    private readonly Dictionary<string, XylValue> _inputs;
     public string Id { get; }
     public IReadOnlyDictionary<string, XylValue> Inputs { get; }
 
@@ -21,6 +22,9 @@ public sealed class XyrMechanismDefinition
                 values.Add(name, value);
             }
         }
-        Inputs = new ReadOnlyDictionary<string, XylValue>(values);
+        _inputs = values;
+        Inputs = new ReadOnlyDictionary<string, XylValue>(_inputs);
     }
+    // 仅内部编译路径使用；定义的输入副本构造后不再写入。
+    internal Dictionary<string, XylValue>.Enumerator GetInputEnumerator() => _inputs.GetEnumerator();
 }

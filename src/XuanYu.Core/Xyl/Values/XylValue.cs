@@ -25,6 +25,10 @@ public readonly record struct XylValue
         return new XylValue(value, false, false);
     }
 
+    internal static double RequireFiniteNumber(double value, int position) => double.IsFinite(value)
+        ? value
+        : throw new XylException("数值必须为有限数。", position);
+
     internal double RequireNumber(int position) => IsBoolean
         ? throw new XylException("需要数值，不能使用布尔值。", position)
         : _number;
