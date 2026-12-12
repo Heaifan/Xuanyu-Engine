@@ -25,6 +25,7 @@ public static class XyrCompiledWorkflowCompiler
         var body = builder.BuildBlock(steps);
         var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>>>(
             body, builder.Slots, builder.Outputs).Compile();
-        return new XyrCompiledWorkflowProgram(builder.CreateLayout(), run, interpreted);
+        return new XyrCompiledWorkflowProgram(builder.CreateLayout(), run, interpreted,
+            XyrWorkflowOutputCapacity.Determine(steps));
     }
 }

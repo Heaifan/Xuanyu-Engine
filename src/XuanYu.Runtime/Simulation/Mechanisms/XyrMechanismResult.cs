@@ -9,10 +9,14 @@ public sealed class XyrMechanismResult
     public IReadOnlyDictionary<string, XylValue> Outputs { get; }
 
     public XyrMechanismResult(IReadOnlyDictionary<string, XylValue> outputs)
-    {
-        Outputs = new ReadOnlyDictionary<string, XylValue>(
-            new Dictionary<string, XylValue>(outputs, StringComparer.Ordinal));
-    }
+        : this(new ReadOnlyDictionary<string, XylValue>(
+            new Dictionary<string, XylValue>(outputs, StringComparer.Ordinal))) { }
+
+    private XyrMechanismResult(ReadOnlyDictionary<string, XylValue> snapshot) => Outputs = snapshot;
+
+    // 只接收本次执行中创建、调用方不再写入的字典。
+    internal static XyrMechanismResult TakeOwnedOutputs(Dictionary<string, XylValue> outputs) =>
+        new(new ReadOnlyDictionary<string, XylValue>(outputs));
 }
 
 public readonly record struct XyrMechanismExecution(
