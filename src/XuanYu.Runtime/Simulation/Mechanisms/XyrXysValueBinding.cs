@@ -23,19 +23,28 @@ public sealed class XyrXysValueBinding
 
     public XylValue Read(WorldScene world, Guid entity)
     {
+        if (_type == TypeCode.Double)
+            return XylValue.FromNumber(world.GetXysValue<double>(entity, _component.Schema.Id, _field.Id));
+
         object value = world.ReadXysField(entity, _component, _field)!;
         return _type == TypeCode.Boolean ? XylValue.FromBoolean((bool)value) :
             XylValue.FromNumber(Convert.ToDouble(value));
     }
 
-    public void Write(WorldScene world, Guid entity, XylValue value) =>
+    public void Write(WorldScene world, Guid entity, XylValue value)
+    {
+        if (_type == TypeCode.Double)
+        {
+            world.SetXysValue(entity, _component.Schema.Id, _field.Id, value.AsNumber());
+            return;
+        }
         world.WriteXysField(entity, _component, _field, ConvertValue(value));
+    }
 
     private object ConvertValue(XylValue value)
     {
         if (_type == TypeCode.Boolean) return value.AsBoolean();
         double number = value.AsNumber();
-        if (_type == TypeCode.Double) return number;
         if (_type == TypeCode.Single)
         {
             float single = (float)number;
