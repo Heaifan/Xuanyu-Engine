@@ -21,9 +21,7 @@ public sealed partial class XyrWorkflowDraft
 
     public XyrWorkflowStep Insert(XyrWorkflowSlot slot, XyrWorkflowInstruction instruction)
     {
-        var args = instruction.Parameters.ToDictionary(p => p.Id, p => p.Kind == XyrWorkflowParameterKind.Name
-            ? p.Id == "name" && instruction.Id == "output" ? "result" : "x"
-            : p.Id == "condition" ? "true" : "0", StringComparer.Ordinal);
+        var args = instruction.Parameters.ToDictionary(p => p.Id, p => p.DefaultValue, StringComparer.Ordinal);
         var step = new XyrWorkflowStep(instruction.Id, Freeze(args),
             instruction.HasBranches ? [] : null, instruction.HasBranches ? [] : null);
         Commit(InsertInto(Steps, slot, step));

@@ -29,15 +29,16 @@ internal sealed partial class XyrWorkflowPanel
             var box = new TextBox { Text = step.Arguments[parameter.Id], Height = 28 };
             _firstInspectorField ??= box; fields.Add(parameter.Id, box);
             bool expression = parameter.Kind == XyrWorkflowParameterKind.Expression;
-            bool condition = instruction.Id == "if" && parameter.Id == "condition";
+            bool condition = parameter.ExpectedBoolean == true;
             Control value = expression ? InspectorExpression(box, id, condition, () =>
-            { OpenFormula(id, box.Text ?? "", condition, result => { box.Text = result; Apply(); }); }, async () =>
+            { OpenFormula(id, box.Text ?? "", parameter.ExpectedBoolean, result => { box.Text = result; Apply(); }); }, async () =>
             {
                 var result = await OpenConditionDialog(box.Text ?? "", _selectedLine, id);
                 if (result is not null) { box.Text = result; Run(Apply); }
             }) : XyrWorkflowChoice.Build(box, () => _draft.AssignedNames(step.InstructionId), () => Run(Apply),
-                step.InstructionId == "set" ? "＋ 新建变量" : "＋ 新建输出名称");
-            parameters.Children.Add(InspectorField(expression ? "值 / 表达式" : parameter.DisplayName, value));
+                instruction.WritesVariable ? "＋ 新建变量" : "＋ 新建输出名称");
+            ToolTip.SetTip(box, parameter.Help + " 默认值为 " + parameter.DefaultValue);
+            parameters.Children.Add(InspectorField(parameter.DisplayName, value));
         }
         _commentField = comment; parameters.Children.Add(InspectorField("注释", comment));
         void Apply()
@@ -52,7 +53,7 @@ internal sealed partial class XyrWorkflowPanel
         { if (e.Key == Key.Enter) { e.Handled = true; Run(Apply); } };
         parameters.Children.Add(Hint("Enter 或应用确认；注释不参与计算。"));
         _inspector.Children.Add(InspectorGroup("参数", parameters));
-        var description = new TextBlock { Text = InstructionDescription(instruction.Id), Foreground = EditorTheme.TextSub,
+        var description = new TextBlock { Text = instruction.Description, Foreground = EditorTheme.TextSub,
             TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(8, 5) };
         _inspector.Children.Add(InspectorGroup("说明", description));
     }
@@ -67,7 +68,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private Control InspectorExpression(TextBox box, Guid id, bool condition, Action formula, Func<Task> configure)
     {
-        box.PlaceholderText = "XYL 表达式"; ToolTip.SetTip(box, "支持常量、变量及 XYL 表达式");
+        box.PlaceholderText = "XYL 表达式";
         var row = new Grid { ColumnDefinitions = new("26,*"), ColumnSpacing = 4 };
         row.Children.Add(FormulaButton(formula));
         Place(row, XyrWorkflowChoice.Build(box, () => _draft.AvailableVariables(id), () => { }), 1);

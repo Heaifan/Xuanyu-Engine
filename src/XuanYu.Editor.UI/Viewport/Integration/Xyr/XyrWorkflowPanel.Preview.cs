@@ -15,7 +15,7 @@ internal sealed partial class XyrWorkflowPanel
         string summary;
         try
         {
-            var execution = XyrWorkflowPreview.Run(_draft, _registry, trace);
+            var execution = XyrWorkflowPreview.Run(_draft, _registry, trace, null, label => Notice(label));
             foreach (var pair in execution.Result.Outputs)
                 Notice($"输出：{pair.Key} = {TraceValue(pair.Value)}");
             summary = $"试运行完成：Tick {execution.Tick}，{execution.Result.Outputs.Count} 项输出；未修改项目世界。";

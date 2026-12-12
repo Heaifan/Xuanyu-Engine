@@ -35,7 +35,7 @@ internal sealed partial class XyrWorkflowPanel
                     Margin = new Thickness(0, 2, 0, 0), Padding = new Thickness(7, 3), Child = content };
                 row.PointerEntered += (_, _) => { row.Background = EditorTheme.Hover; row.BorderBrush = InstructionColor(instruction.Id); };
                 row.PointerExited += (_, _) => { row.Background = EditorTheme.PanelBg; row.BorderBrush = WorkflowRowBorder; };
-                ToolTip.SetTip(row, InstructionDescription(instruction.Id) + "；拖动或双击添加。");
+                ToolTip.SetTip(row, instruction.Description + "；拖动或双击添加。");
                 row.DoubleTapped += (_, _) => Run(() => Insert(instruction, Target()));
                 WireDrag(row, instruction.Id, null); _palette.Children.Add(row);
             }
