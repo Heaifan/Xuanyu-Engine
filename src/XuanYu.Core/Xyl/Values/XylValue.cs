@@ -18,8 +18,12 @@ public readonly record struct XylValue
     public double AsNumber() => RequireNumber(-1);
     public bool AsBoolean() => RequireBoolean(-1);
 
-    internal static XylValue NumberAt(double value, int position) =>
-        new(RequireFiniteNumber(value, position), false, false);
+    internal static XylValue NumberAt(double value, int position)
+    {
+        if (!double.IsFinite(value))
+            throw new XylException("数值必须为有限数。", position);
+        return new XylValue(value, false, false);
+    }
 
     internal static double RequireFiniteNumber(double value, int position) => double.IsFinite(value)
         ? value
