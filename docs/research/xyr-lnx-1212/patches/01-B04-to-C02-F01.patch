@@ -1,0 +1,199 @@
+diff --git a/src/XuanYu.Runtime/Simulation/Mechanisms/XyrMechanismResult.cs b/src/XuanYu.Runtime/Simulation/Mechanisms/XyrMechanismResult.cs
+index 8aa93b1..871f354 100644
+--- a/src/XuanYu.Runtime/Simulation/Mechanisms/XyrMechanismResult.cs
++++ b/src/XuanYu.Runtime/Simulation/Mechanisms/XyrMechanismResult.cs
+@@ -9,10 +9,14 @@ public sealed class XyrMechanismResult
+     public IReadOnlyDictionary<string, XylValue> Outputs { get; }
+ 
+     public XyrMechanismResult(IReadOnlyDictionary<string, XylValue> outputs)
+-    {
+-        Outputs = new ReadOnlyDictionary<string, XylValue>(
+-            new Dictionary<string, XylValue>(outputs, StringComparer.Ordinal));
+-    }
++        : this(new ReadOnlyDictionary<string, XylValue>(
++            new Dictionary<string, XylValue>(outputs, StringComparer.Ordinal))) { }
++
++    private XyrMechanismResult(ReadOnlyDictionary<string, XylValue> snapshot) => Outputs = snapshot;
++
++    // 只接收本次执行中创建、调用方不再写入的字典。
++    internal static XyrMechanismResult TakeOwnedOutputs(Dictionary<string, XylValue> outputs) =>
++        new(new ReadOnlyDictionary<string, XylValue>(outputs));
+ }
+ 
+ public readonly record struct XyrMechanismExecution(
+diff --git a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowCompiler.cs b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowCompiler.cs
+index ddb2637..630e4bb 100644
+--- a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowCompiler.cs
++++ b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowCompiler.cs
+@@ -25,6 +25,7 @@ public static class XyrCompiledWorkflowCompiler
+         var body = builder.BuildBlock(steps);
+         var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>>>(
+             body, builder.Slots, builder.Outputs).Compile();
+-        return new XyrCompiledWorkflowProgram(builder.CreateLayout(), run, interpreted);
++        return new XyrCompiledWorkflowProgram(builder.CreateLayout(), run, interpreted,
++            XyrWorkflowOutputCapacity.Determine(steps));
+     }
+ }
+\ No newline at end of file
+diff --git a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowProgram.cs b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowProgram.cs
+index b0e465f..4b1d9d8 100644
+--- a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowProgram.cs
++++ b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowProgram.cs
+@@ -7,22 +7,26 @@ public sealed class XyrCompiledWorkflowProgram
+     private readonly XyrVariableSlotLayout _layout;
+     private readonly Action<XyrVariableSlots, Dictionary<string, XylValue>> _run;
+     private readonly XyrWorkflowProgram _interpreted;
++    private readonly int? _outputCapacity;
+ 
+     internal XyrCompiledWorkflowProgram(XyrVariableSlotLayout layout,
+         Action<XyrVariableSlots, Dictionary<string, XylValue>> run,
+-        XyrWorkflowProgram interpreted)
++        XyrWorkflowProgram interpreted, int? outputCapacity)
+     {
+         _layout = layout;
+         _run = run;
+         _interpreted = interpreted;
++        _outputCapacity = outputCapacity;
+     }
+ 
+     public XyrMechanismResult Execute(XyrMechanismContext context)
+     {
+         var slots = _layout.Bind(context.Inputs);
+-        var outputs = new Dictionary<string, XylValue>(StringComparer.Ordinal);
++        bool hasExactCapacity = _outputCapacity is int;
++        var outputs = new Dictionary<string, XylValue>(_outputCapacity ?? 0, StringComparer.Ordinal);
+         _run(slots, outputs);
+-        return new XyrMechanismResult(outputs);
++        // 无法证明固定输出键集合时，保留原有按实际输出数量快照的行为。
++        return hasExactCapacity ? XyrMechanismResult.TakeOwnedOutputs(outputs) : new XyrMechanismResult(outputs);
+     }
+ 
+     public XyrMechanismResult ExecuteTraced(XyrMechanismContext context, XyrWorkflowTrace trace) =>
+diff --git a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrWorkflowOutputCapacity.cs b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrWorkflowOutputCapacity.cs
+new file mode 100644
+index 0000000..d272e5c
+--- /dev/null
++++ b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrWorkflowOutputCapacity.cs
+@@ -0,0 +1,31 @@
++namespace XuanYu.Runtime;
++
++internal static class XyrWorkflowOutputCapacity
++{
++    internal static int? Determine(IReadOnlyList<XyrWorkflowStep> steps)
++    {
++        HashSet<string>? names = null;
++        return TryCollect(steps, ref names) ? names?.Count ?? 0 : null;
++    }
++
++    private static bool TryCollect(IReadOnlyList<XyrWorkflowStep>? steps, ref HashSet<string>? names)
++    {
++        if (steps is null) return true;
++        foreach (var step in steps)
++        {
++            if (step.InstructionId == "output")
++                (names ??= new(StringComparer.Ordinal)).Add(step.Arguments["name"]);
++            else if (step.InstructionId == "if")
++            {
++                HashSet<string>? yes = null, no = null;
++                if (!TryCollect(step.Then, ref yes) || !TryCollect(step.Else, ref no)) return false;
++                if (yes is null && no is null) continue;
++                // 只接受两条分支保证同一键集合的情形；不假定动态分支命中。
++                if (yes is null || no is null || !yes.SetEquals(no)) return false;
++                if (names is null) names = yes;
++                else names.UnionWith(yes);
++            }
++        }
++        return true;
++    }
++}
+diff --git a/tests/XuanYu.Simulation.Tests/Simulation/test_XyrOutputCapacity.cs b/tests/XuanYu.Simulation.Tests/Simulation/test_XyrOutputCapacity.cs
+new file mode 100644
+index 0000000..1f7245c
+--- /dev/null
++++ b/tests/XuanYu.Simulation.Tests/Simulation/test_XyrOutputCapacity.cs
+@@ -0,0 +1,85 @@
++using XuanYu.Core.Xyl;
++using XuanYu.Runtime;
++using XuanYu.World;
++using Xunit;
++
++namespace XuanYu.Simulation.Tests;
++
++public sealed class test_XyrOutputCapacity
++{
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public void FixedBranchKeysKeepRuntimeOrderPrecisionAndHistory(bool split)
++    {
++        XyrWorkflowStep[] steps =
++        [
++            Branch([Output("A", "input+0.25"), Output("a", "false"), Output("A", "-0")],
++                [Output("a", "true"), Output("A", "input/3")]),
++        ];
++        var compiled = Compile(steps, split);
++        var first = compiled.Execute(Context(7));
++        var second = compiled.Execute(Context(-2));
++        Assert.Equal(new[] { "A", "a" }, first.Outputs.Keys);
++        Assert.Equal(new[] { "a", "A" }, second.Outputs.Keys);
++        Assert.Equal(long.MinValue, BitConverter.DoubleToInt64Bits(first.Outputs["A"].AsNumber()));
++        Assert.False(first.Outputs["a"].AsBoolean());
++        Assert.True(second.Outputs["a"].AsBoolean());
++        Assert.Equal(BitConverter.DoubleToInt64Bits(-2d / 3),
++            BitConverter.DoubleToInt64Bits(second.Outputs["A"].AsNumber()));
++        var dictionary = Assert.IsAssignableFrom<IDictionary<string, XylValue>>(first.Outputs);
++        Assert.Throws<NotSupportedException>(() => dictionary["A"] = XylValue.FromNumber(100));
++        Assert.Equal(first.Outputs.ToArray(),
++            compiled.ExecuteTraced(Context(7), new XyrWorkflowTrace()).Outputs.ToArray());
++    }
++
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public void VariableBranchKeysKeepSparseAndDenseOutputsIndependent(bool split)
++    {
++        var optional = Enumerable.Range(1, 100).Select(i => Output($"optional{i}", "10/input")).ToArray();
++        XyrWorkflowStep[] steps = [Output("base", "input"), Branch(optional, [])];
++        var compiled = Compile(steps, split);
++        var sparse = compiled.Execute(Context(0));
++        var dense = compiled.Execute(Context(2));
++        Assert.Equal(new[] { "base" }, sparse.Outputs.Keys);
++        Assert.Equal(new[] { "base" }.Concat(Enumerable.Range(1, 100).Select(i => $"optional{i}")),
++            dense.Outputs.Keys);
++        Assert.Equal(5d, dense.Outputs["optional100"].AsNumber());
++        Assert.Equal(0d, sparse.Outputs["base"].AsNumber());
++        Assert.Equal(sparse.Outputs.ToArray(),
++            compiled.ExecuteTraced(Context(0), new XyrWorkflowTrace()).Outputs.ToArray());
++    }
++
++    [Fact]
++    public void PublicResultStillCopiesCallerOwnedDictionary()
++    {
++        var original = new Dictionary<string, XylValue> { ["A"] = XylValue.FromNumber(5) };
++        var result = new XyrMechanismResult(original);
++        original["A"] = XylValue.FromNumber(6);
++        Assert.Equal(5d, result.Outputs["A"].AsNumber());
++        Assert.False(result.Outputs.ContainsKey("a"));
++    }
++
++    private static XyrCompiledWorkflowProgram Compile(XyrWorkflowStep[] steps, bool split) =>
++        split ? XyrCompiledWorkflowCompiler.CompilePartitioned(steps) :
++            XyrCompiledWorkflowCompiler.Compile(steps);
++
++    private static XyrWorkflowStep Output(string name, string source) =>
++        new("output", new Dictionary<string, string> { ["name"] = name, ["value"] = source });
++
++    private static XyrWorkflowStep Branch(XyrWorkflowStep[] then, XyrWorkflowStep[] otherwise) =>
++        new("if", new Dictionary<string, string> { ["condition"] = "input>0" }, then, otherwise);
++
++    private static XyrMechanismContext Context(double input)
++    {
++        var definition = new XyrMechanismDefinition("XYR输出容量", new Dictionary<string, XylValue>
++        {
++            ["input"] = XylValue.FromNumber(input)
++        });
++        var bus = new XyrEventBus();
++        return new(definition, new WorldScene(), 1, 30, 1,
++            new XyrRandomService(42).GetStream("capacity"), bus, new XyrEventQueue(bus));
++    }
++}

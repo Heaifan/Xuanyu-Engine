@@ -1,0 +1,251 @@
+diff --git a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledExpression.cs b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledExpression.cs
+index 7d0452c..4c9536d 100644
+--- a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledExpression.cs
++++ b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledExpression.cs
+@@ -36,6 +36,35 @@ public static class XyrCompiledExpression
+         return Expression.Call(typeof(XylValue), "RequireFiniteNumber", null, operand, boxed.Arguments[1]);
+     }
+ 
++    internal static Expression BuildLocalOutput(string source, Func<string, int, Expression> read)
++    {
++        bool onlyLocals = true, usedLocal = false;
++        var value = XylExpressionCompiler.Build(XylExpression.Parse(source), (name, position) =>
++        {
++            var item = read(name, position);
++            if (item is MethodCallExpression call && call.Method.DeclaringType == typeof(XylValue) &&
++                call.Method.Name == nameof(XylValue.FromNumber) && call.Arguments[0] is ParameterExpression)
++                usedLocal = true;
++            else
++                onlyLocals = false;
++            return item;
++        });
++        return onlyLocals && usedLocal ? LowerLocalOutput(value) : value;
++    }
++
++    private static Expression LowerLocalOutput(Expression value)
++    {
++        if (value is not MethodCallExpression boxed || boxed.Method.DeclaringType != typeof(XylValue) ||
++            boxed.Method.Name != "NumberAt") return value;
++        // 保留原输出包装及位置；除法只降级分子，除数零值检查留在原位置。
++        if (boxed.Arguments[0] is BinaryExpression { NodeType: ExpressionType.Divide } divide)
++            return boxed.Update(null, [divide.Update(Unbox(divide.Left), divide.Conversion, divide.Right),
++                boxed.Arguments[1]]);
++        return KnownNumber(value) is MethodCallExpression guard
++            ? boxed.Update(null, [guard.Arguments[0], boxed.Arguments[1]])
++            : value;
++    }
++
+     private static Expression Unbox(Expression value) => value is MethodCallExpression
+         { Method.Name: "RequireNumber", Object: { } boxed } ? KnownNumber(boxed) ?? value : value;
+ }
+\ No newline at end of file
+diff --git a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowBuilder.cs b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowBuilder.cs
+index 81871e4..c2e9a4d 100644
+--- a/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowBuilder.cs
++++ b/src/XuanYu.Runtime/Simulation/Workflows/Compilation/XyrCompiledWorkflowBuilder.cs
+@@ -49,7 +49,9 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
+             Expression.Call(BuildFormula(step.Arguments["condition"]), nameof(XylValue.AsBoolean), null),
+             BuildBranch(step.Then ?? [], depth + 1), BuildBranch(step.Else ?? [], depth + 1)),
+         "output" => Expression.Call(Outputs, "set_Item", null,
+-            Expression.Constant(step.Arguments["name"]), BuildFormula(step.Arguments["value"])),
++            Expression.Constant(step.Arguments["name"]), _activeLocals?.Count > 0
++                ? XyrCompiledExpression.BuildLocalOutput(step.Arguments["value"], Read)
++                : BuildFormula(step.Arguments["value"])),
+         _ => throw new NotSupportedException($"不支持编译的工作流指令：{step.InstructionId}")
+     };
+ 
+diff --git a/tests/XuanYu.Simulation.Tests/Simulation/test_XyrNumericOutputReduction.cs b/tests/XuanYu.Simulation.Tests/Simulation/test_XyrNumericOutputReduction.cs
+new file mode 100644
+index 0000000..a45b0be
+--- /dev/null
++++ b/tests/XuanYu.Simulation.Tests/Simulation/test_XyrNumericOutputReduction.cs
+@@ -0,0 +1,97 @@
++using System.Linq.Expressions;
++using System.Reflection;
++using XuanYu.Core.Xyl;
++using XuanYu.Runtime;
++using XuanYu.World;
++using Xunit;
++namespace XuanYu.Simulation.Tests;
++public sealed class test_XyrNumericOutputReduction
++{
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public void ActualIndependentOutputAvoidsIntermediateWrapping(bool split)
++    {
++        var shape = OutputShape(Independent(), split);
++        Assert.Equal(1, shape.NumberAt);
++        Assert.Equal(100, shape.Finite);
++        Assert.Equal(1, shape.NonZero);
++        var dynamic = OutputShape([Step("set","x","1"), Step("output","result","(x+input)/100")], split);
++        Assert.Equal(0, dynamic.Finite);
++        Assert.Equal(2, dynamic.NumberAt);
++        var outputOnly = OutputShape([Step("output","result","input+1")], split);
++        Assert.Equal((1,0), (outputOnly.NumberAt,outputOnly.Finite));
++    }
++    [Theory]
++    [InlineData("(0+x+x)/0", double.MaxValue)]
++    [InlineData("(0+x)/0", 2d)]
++    [InlineData("(0+x+missing)/0", 2d)]
++    public void OutputKeepsFirstErrorAndPosition(string formula, double input)
++    {
++        XyrWorkflowStep[] steps = [Step("set","x","input*1"), Step("output","result",formula)];
++        var ctx=Context(input,0);
++        var reference=XyrWorkflowCompiler.Compile(steps,XyrWorkflowRegistry.CreateDefault());
++        var expected=Assert.Throws<XylException>(()=>reference.Execute(ctx));
++        foreach(var program in new[]{XyrCompiledWorkflowCompiler.Compile(steps),
++                     XyrCompiledWorkflowCompiler.CompilePartitioned(steps)})
++        {
++            var actual=Assert.Throws<XylException>(()=>program.Execute(ctx));
++            Assert.Equal((expected.Message,expected.Position,expected.GetLocation(formula)),
++                (actual.Message,actual.Position,actual.GetLocation(formula)));
++        }
++    }
++    [Fact]
++    public void OutputKeepsNegativeZeroAndShortCircuit()
++    {
++        XyrWorkflowStep[] steps=[Step("set","x","-input"),Step("output","result","x/1"),
++            Step("output","flag","false && missing>0")];
++        foreach(var program in new[]{XyrCompiledWorkflowCompiler.Compile(steps),
++                     XyrCompiledWorkflowCompiler.CompilePartitioned(steps)})
++        {
++            var result=program.Execute(Context(0,0));
++            Assert.Equal(long.MinValue,BitConverter.DoubleToInt64Bits(result.Outputs["result"].AsNumber()));
++            Assert.False(result.Outputs["flag"].AsBoolean());
++        }
++    }
++    internal static XyrWorkflowStep[] Independent()
++    {
++        var steps=new List<XyrWorkflowStep>{Step("set","v","input+jitter")};
++        for (int i=0;i<100;i++)
++            steps.Add(Step("set",$"v{i}",FormattableString.Invariant($"v*0.9990234375+{(i+1)/65536d:G17}")));
++        steps.Add(Step("output","result","(0+"+string.Join("+",Enumerable.Range(0,100).Select(i=>$"v{i}"))+")/100"));
++        return steps.ToArray();
++    }
++    internal static XyrWorkflowStep Step(string id,string name,string value)=>
++        new(id,new Dictionary<string,string>{["name"]=name,["value"]=value});
++
++    internal static XyrMechanismContext Context(double input,double jitter)
++    {
++        var bus=new XyrEventBus();
++        return new(new("C09",new Dictionary<string,XylValue>{
++            ["input"]=XylValue.FromNumber(input), ["jitter"]=XylValue.FromNumber(jitter)}),
++            new WorldScene(),1,30,1,new XyrRandomService(42).GetStream("C09"),bus,new XyrEventQueue(bus));
++    }
++    private static Calls OutputShape(XyrWorkflowStep[] steps,bool split)
++    {
++        var type=typeof(XyrCompiledWorkflowProgram).Assembly.GetType("XuanYu.Runtime.XyrCompiledWorkflowBuilder")!;
++        var builder=Activator.CreateInstance(type,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
++            null,[split],null)!;
++        var block=(BlockExpression)type.GetMethod("BuildBlock",BindingFlags.Instance|BindingFlags.NonPublic)!
++            .Invoke(builder,[steps,0])!;
++        var output=(MethodCallExpression)block.Expressions[^2];
++        var result=new Calls();
++        result.Visit(output.Arguments[1]);
++        return result;
++    }
++    private sealed class Calls : ExpressionVisitor
++    {
++        internal int NumberAt,Finite,NonZero;
++        protected override Expression VisitMethodCall(MethodCallExpression node)
++        {
++            if(node.Method.Name=="NumberAt") NumberAt++;
++            if(node.Method.Name=="RequireFiniteNumber") Finite++;
++            if(node.Method.Name=="NonZero") NonZero++;
++            return base.VisitMethodCall(node);
++        }
++    }
++}
+diff --git a/tests/XuanYu.Simulation.Tests/Simulation/test_XyrNumericOutputReplay.cs b/tests/XuanYu.Simulation.Tests/Simulation/test_XyrNumericOutputReplay.cs
+new file mode 100644
+index 0000000..75817d6
+--- /dev/null
++++ b/tests/XuanYu.Simulation.Tests/Simulation/test_XyrNumericOutputReplay.cs
+@@ -0,0 +1,86 @@
++using XuanYu.Core.Xyl;
++using XuanYu.Runtime;
++using XuanYu.World;
++using Xunit;
++using W=XuanYu.Simulation.Tests.test_XyrNumericOutputReduction;
++
++namespace XuanYu.Simulation.Tests;
++
++public sealed class test_XyrNumericOutputReplay
++{
++    [Fact]
++    public void OriginalIndependentGraphMatchesAllModesAndSeededReplay()
++    {
++        var steps=W.Independent();
++        var registry=XyrWorkflowRegistry.CreateDefault();
++        var baseline=XyrWorkflowCompiler.Compile(steps,registry);
++        var whole=XyrCompiledWorkflowCompiler.Compile(steps);
++        var split=XyrCompiledWorkflowCompiler.CompilePartitioned(steps);
++        foreach(double input in new[]{-90d,-0d,0d,2d,3.12d,1e10,1e20,1e150})
++        {
++            var context=W.Context(input,0.125);
++            long bits=Bits(baseline.Execute(context));
++            Assert.Equal(bits,Bits(whole.Execute(context)));
++            Assert.Equal(bits,Bits(split.Execute(context)));
++            Assert.Equal(bits,Bits(split.ExecuteTraced(context,new XyrWorkflowTrace())));
++        }
++        var hits=new List<Guid>();
++        var trace=new XyrWorkflowTrace(new XyrWorkflowDebugger([steps[^1].Id],(_,entry)=>{
++            hits.Add(entry.StepId);
++            return XyrWorkflowDebugCommand.Continue;
++        }));
++        Assert.Equal(Replay(steps,null),Replay(steps,trace));
++        Assert.Equal(10,hits.Count(id=>id==steps[^1].Id));
++        Assert.Equal(10*steps.Length,trace.Entries.Count);
++    }
++
++    [Fact]
++    public void OutputKeepsNumericOrderAndDynamicReassignment()
++    {
++        var input=W.Context(1e16,0);
++        XyrWorkflowStep[] cancellation=[W.Step("set","x","input*1"), W.Step("output","result","(x+1)-x")];
++        XyrWorkflowStep[] dynamic=[W.Step("set","x","input*1"),W.Step("set","x","false"),
++            W.Step("set","y","input+1"),W.Step("output","result","x+y")];
++        var reference=XyrWorkflowCompiler.Compile(dynamic,XyrWorkflowRegistry.CreateDefault());
++        var error=Assert.Throws<XylException>(()=>reference.Execute(input));
++        foreach (bool split in new[]{false,true})
++        {
++            var c=split?XyrCompiledWorkflowCompiler.CompilePartitioned(cancellation)
++                :XyrCompiledWorkflowCompiler.Compile(cancellation);
++            Assert.Equal(0L,Bits(c.Execute(input)));
++            var d=split?XyrCompiledWorkflowCompiler.CompilePartitioned(dynamic)
++                :XyrCompiledWorkflowCompiler.Compile(dynamic);
++            var actual=Assert.Throws<XylException>(()=>d.Execute(input));
++            Assert.Equal((error.Message,error.Position),(actual.Message,actual.Position));
++        }
++    }
++
++    private static (long Tick,ulong Random,long Bits)[] Replay(XyrWorkflowStep[] steps,XyrWorkflowTrace? trace)
++    {
++        var session=new SimulationSession(new WorldScene());
++        ulong draw=0;
++        var seen=new List<(long,ulong,long)>();
++        session.RegisterMechanism("独立随机",1,0,ctx=>draw=ctx.Random.NextUInt64());
++        session.MechanismExecuted+=x=>seen.Add((x.Tick,draw,Bits(x.Result)));
++        var mode=session.RegisterWorkflow(W.Context(3.12,0.125).Definition,1,1,steps,
++            XyrWorkflowRegistry.CreateDefault(),trace);
++        Assert.Equal(trace is null?XyrWorkflowExecutionMode.Compiled:XyrWorkflowExecutionMode.Traced,mode);
++        session.Start(42); session.EnableHistory(12);
++        try
++        {
++            for(int i=0;i<6;i++) session.Step();
++            var expected=seen.ToArray();
++            Assert.Equal(6,expected.Length);
++            session.SetPaused(true);
++            Assert.True(session.TryRestoreHistory(2));
++            seen.Clear(); session.SetPaused(false);
++            for(int i=0;i<4;i++) session.Step();
++            Assert.Equal(expected[2..],seen.ToArray());
++            return expected;
++        }
++        finally { session.Stop(); }
++    }
++
++    private static long Bits(XyrMechanismResult result) =>
++        BitConverter.DoubleToInt64Bits(result.Outputs["result"].AsNumber());
++}
