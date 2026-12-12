@@ -32,13 +32,26 @@ public static class ProjectFileFormats
     public static string ManifestPath(string root)
     {
         string current = Path.Combine(root, ProjectContext.ManifestFileName);
-        string legacy = Path.Combine(root, LegacyManifestFileName);
-        try { _ = File.GetAttributes(current); return current; }
-        catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException)
+        return ExistingExactPath(current) ?? FindManifestVariant(root, ProjectContext.ManifestFileName) ??
+            ExistingExactPath(Path.Combine(root, LegacyManifestFileName)) ??
+            FindManifestVariant(root, LegacyManifestFileName) ?? current;
+    }
+
+    internal static string? FindManifestVariant(string root, string name)
+    {
+        try
         {
-            try { _ = File.GetAttributes(legacy); return legacy; }
-            catch (Exception missing) when (missing is FileNotFoundException or DirectoryNotFoundException)
-            { return current; }
+            var matches = Directory.EnumerateFileSystemEntries(root)
+                .Where(path => Path.GetFileName(path).Equals(name, StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+            if (matches.Length > 1) throw new IOException($"项目清单存在大小写冲突：{name}");
+            return matches.FirstOrDefault();
         }
+        catch (DirectoryNotFoundException) { return null; }
+    }
+
+    private static string? ExistingExactPath(string path)
+    {
+        try { _ = File.GetAttributes(path); return path; }
+        catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException) { return null; }
     }
 }
