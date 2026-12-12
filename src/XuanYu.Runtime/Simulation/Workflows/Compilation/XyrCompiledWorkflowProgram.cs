@@ -21,7 +21,7 @@ public sealed class XyrCompiledWorkflowProgram
 
     public XyrMechanismResult Execute(XyrMechanismContext context)
     {
-        var slots = _layout.Bind(context.Inputs);
+        var slots = _layout.BindDefinition(context.Definition);
         bool hasExactCapacity = _outputCapacity is int;
         var outputs = new Dictionary<string, XylValue>(_outputCapacity ?? 0, StringComparer.Ordinal);
         _run(slots, outputs);

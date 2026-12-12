@@ -32,4 +32,16 @@ public sealed class XyrVariableSlotLayout
                 slots.Write(index, value);
         return slots;
     }
+    internal XyrVariableSlots BindDefinition(XyrMechanismDefinition definition)
+    {
+        var inputs = definition.GetInputEnumerator();
+        var slots = new XyrVariableSlots(this);
+        while (inputs.MoveNext())
+        {
+            var (name, value) = inputs.Current;
+            if (_indices.TryGetValue(name, out int index))
+                slots.Write(index, value);
+        }
+        return slots;
+    }
 }
