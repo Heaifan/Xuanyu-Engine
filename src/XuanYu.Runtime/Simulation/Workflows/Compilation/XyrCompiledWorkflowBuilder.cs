@@ -49,7 +49,9 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition)
             Expression.Call(BuildFormula(step.Arguments["condition"]), nameof(XylValue.AsBoolean), null),
             BuildBranch(step.Then ?? [], depth + 1), BuildBranch(step.Else ?? [], depth + 1)),
         "output" => Expression.Call(Outputs, "set_Item", null,
-            Expression.Constant(step.Arguments["name"]), BuildFormula(step.Arguments["value"])),
+            Expression.Constant(step.Arguments["name"]), _activeLocals?.Count > 0
+                ? XyrCompiledExpression.BuildLocalOutput(step.Arguments["value"], Read)
+                : BuildFormula(step.Arguments["value"])),
         _ => throw new NotSupportedException($"不支持编译的工作流指令：{step.InstructionId}")
     };
 
