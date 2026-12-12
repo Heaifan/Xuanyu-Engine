@@ -7,12 +7,15 @@ namespace XuanYu.Simulation.Tests;
 
 public sealed class test_XyrLinearNumericReplay
 {
-    [Fact]
-    public void EligibleWorkflowPreservesTraceBreakpointsAndSeededHistoryReplay()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void EligibleWorkflowPreservesTraceBreakpointsAndSeededHistoryReplay(bool native)
     {
         XyrWorkflowStep[] steps = [Step("set","x","input+3"), Step("set","x","x*x"), Step("output","y","x-1")];
+        if (native) steps = [..steps[..2], Step("math.abs", "x", "-x"), steps[2]];
         var hits = new List<Guid>();
-        var debugger = new XyrWorkflowDebugger([steps[2].Id], (_, entry) =>
+        var debugger = new XyrWorkflowDebugger([steps[^1].Id], (_, entry) =>
         {
             hits.Add(entry.StepId);
             return XyrWorkflowDebugCommand.Continue;
@@ -23,8 +26,8 @@ public sealed class test_XyrLinearNumericReplay
         Assert.Equal(compiled.Output, traced.Output);
         Assert.Equal(compiled.Draws, traced.Draws);
         Assert.All(compiled.Output, x => Assert.Equal(BitConverter.DoubleToInt64Bits(24d), x.Bits));
-        Assert.Equal(10, hits.Count(id => id == steps[2].Id));
-        Assert.Equal(30, trace.Entries.Count);
+        Assert.Equal(10, hits.Count(id => id == steps[^1].Id));
+        Assert.Equal(steps.Length * 10, trace.Entries.Count);
     }
 
     private static ((long Tick,long Bits)[] Output, (long Tick,ulong Word)[] Draws) Sequence(

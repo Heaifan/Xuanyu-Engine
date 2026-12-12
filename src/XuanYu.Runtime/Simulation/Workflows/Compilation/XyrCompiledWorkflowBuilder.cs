@@ -3,7 +3,7 @@ using XuanYu.Core.Xyl;
 
 namespace XuanYu.Runtime;
 
-internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry)
+internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry)
 {
     internal XyrCompiledWorkflowBuilder(bool partition) : this(partition, XyrWorkflowRegistry.CreateDefault()) { }
     private const int BlockDepth = 4;
@@ -16,11 +16,10 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegi
     internal ParameterExpression Outputs { get; } = Expression.Parameter(typeof(Dictionary<string, XylValue>), "outputs");
 
     internal XyrVariableSlotLayout CreateLayout() => new(_names);
-
     internal Expression BuildBlock(IReadOnlyList<XyrWorkflowStep> steps, int depth = 0)
     {
         // 不在分支、分段委托或外部机制边界之间传播局部数值。
-        _linear = steps.All(step => step.InstructionId is "set" or "output");
+        _linear = steps.All(step => step.InstructionId != "if");
         return BuildScopedBlock(steps, depth);
     }
 
@@ -52,8 +51,7 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegi
             Expression.Constant(step.Arguments["name"]), _activeLocals?.Count > 0
                 ? XyrCompiledExpression.BuildLocalOutput(step.Arguments["value"], Read)
                 : BuildFormula(step.Arguments["value"])),
-        _ => registry.Get(step.InstructionId).Compile!(step,
-            new(BuildFormula, (name, value) => BuildWrite(IndexOf(name), value)))
+        _ => BuildNativeStep(step)
     };
 
     private Expression BuildSet(string name, string source)
@@ -86,9 +84,10 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegi
     private Expression Read(string name, int position) =>
         _activeLocals is not null && _activeLocals.TryGetValue(name, out var local)
             ? Expression.Call(typeof(XylValue), nameof(XylValue.FromNumber), null, local)
-            : Expression.Call(Slots, nameof(XyrVariableSlots.Read), null,
-                Expression.Constant(IndexOf(name)), Expression.Constant(position));
+            : ReadSlot(name, position);
 
+    private Expression ReadSlot(string name, int position) => Expression.Call(Slots, nameof(XyrVariableSlots.Read), null,
+        Expression.Constant(IndexOf(name)), Expression.Constant(position));
     private int IndexOf(string name)
     {
         if (_indices.TryGetValue(name, out int index)) return index;
