@@ -24,6 +24,7 @@ public static class XyrModelInstruction
                 ? (parameter.DefaultValue.AsBoolean() ? "true" : "false")
                 : parameter.DefaultValue.AsNumber().ToString("R", CultureInfo.InvariantCulture),
             ExpectedBoolean = parameter.DefaultValue.IsBoolean,
+            MatchingInputName = parameter.Name,
             Help = $"输入参数：{parameter.Description} 单位：{parameter.Unit}"
         };
 
@@ -31,6 +32,7 @@ public static class XyrModelInstruction
         new("out." + port.Name, port.Name, XyrWorkflowParameterKind.Name)
         {
             DefaultValue = port.Name,
+            VariableTarget = true,
             Help = $"输出绑定至工作流变量；类型：{(port.IsBoolean ? "布尔" : "数值")}。{port.Description} 单位：{port.Unit}"
         };
 

@@ -70,7 +70,7 @@ internal sealed partial class XyrWorkflowPanel
         var name = Text(instruction.DisplayName); name.FontWeight = FontWeight.SemiBold; name.TextTrimming = TextTrimming.CharacterEllipsis; Place(row, name, 4); WireDrag(name, null, step.Id);
         var border = new Border { Child = row, Height = 36, BorderThickness = new Thickness(1), Padding = new Thickness(7, 3), CornerRadius = new CornerRadius(3) };
         if (instruction.EditorKind == XyrWorkflowEditorKind.Condition) Place(row, BuildCondition(step, line, border), 5);
-        else if (instruction.WritesVariable || instruction.EditorKind == XyrWorkflowEditorKind.Output) Place(row, BuildAssignment(step, line, border), 5);
+        else if (instruction.EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute or XyrWorkflowEditorKind.Output) Place(row, BuildAssignment(step, line, border), 5);
         else
         {
             var summary = Text(Summary(step, instruction)); summary.TextTrimming = TextTrimming.CharacterEllipsis; Place(row, summary, 5);

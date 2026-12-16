@@ -21,12 +21,14 @@ public sealed partial class XyrWorkflowDraft
 
     public XyrWorkflowStep Insert(XyrWorkflowSlot slot, XyrWorkflowInstruction instruction)
     {
-        var args = instruction.Parameters.ToDictionary(p => p.Id, p => p.DefaultValue, StringComparer.Ordinal);
-        var step = new XyrWorkflowStep(instruction.Id, Freeze(args),
-            instruction.HasBranches ? [] : null, instruction.HasBranches ? [] : null);
+        var step = CreateStep(instruction);
         Commit(InsertInto(Steps, slot, step));
         return step;
     }
+
+    private static XyrWorkflowStep CreateStep(XyrWorkflowInstruction instruction) =>
+        new(instruction.Id, Freeze(instruction.Parameters.ToDictionary(p => p.Id, p => p.DefaultValue,
+            StringComparer.Ordinal)), instruction.HasBranches ? [] : null, instruction.HasBranches ? [] : null);
 
     public XyrWorkflowStep Paste(XyrWorkflowStep source, XyrWorkflowSlot slot)
     {

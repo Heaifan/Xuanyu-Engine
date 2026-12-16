@@ -22,6 +22,7 @@ public static class XyrInstructionCatalog
             parameters = i.Parameters.Select(p => new
             {
                 p.Id, p.DisplayName, p.Kind, p.Help, p.DefaultValue,
+                variableTarget = i.IsVariableTarget(p), p.MatchingInputName,
                 expectedType = p.Kind == XyrWorkflowParameterKind.Name ? "identifier" :
                     p.ExpectedBoolean switch { true => "boolean", false => "number", null => "number|boolean" }
             })

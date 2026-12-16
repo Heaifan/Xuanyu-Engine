@@ -12,6 +12,8 @@ public sealed record XyrWorkflowParameter(
     public string Help { get; init; } = "";
     public string DefaultValue { get; init; } = Kind == XyrWorkflowParameterKind.Name ? "x" : "0";
     public bool? ExpectedBoolean { get; init; }
+    public bool VariableTarget { get; init; }
+    public string? MatchingInputName { get; init; }
 }
 
 public enum XyrWorkflowEditorKind { Generic, Variable, Condition, Output, Absolute }
@@ -23,7 +25,9 @@ public sealed record XyrWorkflowInstruction(
     Action<XyrWorkflowFrame, XyrWorkflowArguments> Execute)
 {
     public XyrWorkflowEditorKind EditorKind { get; init; }
-    public bool WritesVariable => EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute;
+    public bool WritesVariable => Parameters.Any(IsVariableTarget);
+    public bool IsVariableTarget(XyrWorkflowParameter parameter) => parameter.VariableTarget ||
+        (parameter.Id == "name" && (EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute));
     public string Description { get; init; } = "";
     public Func<XyrWorkflowStep, XyrWorkflowCompileContext, System.Linq.Expressions.Expression>? Compile { get; init; }
 }
