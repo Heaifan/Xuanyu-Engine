@@ -3,7 +3,7 @@ using XuanYu.Core.Xyl;
 
 namespace XuanYu.Runtime;
 
-internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry)
+internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry)
 {
     internal XyrCompiledWorkflowBuilder(bool partition) : this(partition, XyrWorkflowRegistry.CreateDefault()) { }
     private const int BlockDepth = 4;
@@ -20,7 +20,7 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegi
     internal Expression BuildBlock(IReadOnlyList<XyrWorkflowStep> steps, int depth = 0)
     {
         // 不在分支、分段委托或外部机制边界之间传播局部数值。
-        _linear = steps.All(step => step.InstructionId is "set" or "output");
+        _linear = !steps.Any(step => step.InstructionId == "if");
         return BuildScopedBlock(steps, depth);
     }
 
@@ -52,8 +52,7 @@ internal sealed class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegi
             Expression.Constant(step.Arguments["name"]), _activeLocals?.Count > 0
                 ? XyrCompiledExpression.BuildLocalOutput(step.Arguments["value"], Read)
                 : BuildFormula(step.Arguments["value"])),
-        _ => registry.Get(step.InstructionId).Compile!(step,
-            new(BuildFormula, (name, value) => BuildWrite(IndexOf(name), value)))
+        _ => BuildNative(step)
     };
 
     private Expression BuildSet(string name, string source)
