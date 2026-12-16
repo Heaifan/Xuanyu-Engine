@@ -31,6 +31,8 @@ public static class XyrWorkflowCompiler
             throw new ArgumentException($"工作流步骤标识为空或重复：{step.Id}");
         var instruction = registry.Get(step.InstructionId);
         var args = CompileArguments(step, instruction, registry, ids);
+        if (instruction.Prepare is { } prepare)
+            instruction = instruction with { Execute = prepare(args) };
         Guid id = step.Id;
         return frame =>
         {
