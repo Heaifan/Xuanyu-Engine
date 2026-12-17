@@ -32,8 +32,7 @@ public sealed class test_XYR02S03B01ModelInstruction
         var result = XyrWorkflowPreview.Run(draft, registry, null, null, text => mode = text);
         Assert.Equal(12d, result.Result.Outputs["answer"].AsNumber());
         Assert.True(result.Result.Outputs["flag"].AsBoolean());
-        Assert.Contains("解释执行", mode);
-        Assert.Contains(instruction.Id, mode);
+        Assert.Equal("执行模式：分段编译", mode);
         var trace = new XyrWorkflowTrace();
         XyrWorkflowPreview.Run(draft, registry, trace);
         var entry = Assert.Single(trace.Entries, e => e.InstructionId == instruction.Id);
