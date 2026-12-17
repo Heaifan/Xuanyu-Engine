@@ -6,12 +6,14 @@ public sealed class XyrWorkflowCompileContext
 {
     private readonly Func<string, Expression> _evaluate;
     private readonly Func<string, Expression, Expression> _write;
+    internal Expression World { get; }
 
     internal XyrWorkflowCompileContext(Func<string, Expression> evaluate,
-        Func<string, Expression, Expression> write)
+        Func<string, Expression, Expression> write, Expression world)
     {
         _evaluate = evaluate;
         _write = write;
+        World = world;
     }
 
     public Expression Evaluate(string source) => _evaluate(source);

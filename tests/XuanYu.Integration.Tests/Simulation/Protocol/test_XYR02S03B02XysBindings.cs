@@ -8,7 +8,7 @@ using Xunit;
 
 namespace XuanYu.World.Tests;
 
-public sealed class test_XYR02S03B02XysBindings
+public sealed partial class test_XYR02S03B02XysBindings
 {
     private const string Source = """
         {"format":"XYS","version":"0.2.0","types":[],"properties":[
@@ -50,8 +50,8 @@ public sealed class test_XYR02S03B02XysBindings
         var session = new SimulationSession(world); var results = new List<XyrMechanismExecution>();
         session.MechanismExecuted += results.Add; var trace = traced ? new XyrWorkflowTrace() : null;
         var mode = session.RegisterWorkflow(new("增长"), 1, 0, draft.Steps, registry, trace);
-        Assert.Equal(traced ? XyrWorkflowExecutionMode.Traced : XyrWorkflowExecutionMode.Interpreted, mode);
-        if (!traced) Assert.Contains("未提供编译发射器", session.LastWorkflowFallbackReason!);
+        Assert.Equal(traced ? XyrWorkflowExecutionMode.Traced : XyrWorkflowExecutionMode.Compiled, mode);
+        Assert.Null(session.LastWorkflowFallbackReason);
         session.Start(42); session.Step(); session.Step();
         Assert.Equal(new[] { 13d, 16d }, results.Select(r => r.Result.Outputs["result"].AsNumber()));
         var running = session.RunningWorld!;

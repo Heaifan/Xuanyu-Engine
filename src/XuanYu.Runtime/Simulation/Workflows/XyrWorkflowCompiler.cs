@@ -7,17 +7,19 @@ public static class XyrWorkflowCompiler
     public static XyrWorkflowProgram Compile(IReadOnlyList<XyrWorkflowStep> steps,
         XyrWorkflowRegistry registry)
     {
-        var run = CompileBlock(steps, registry, []);
+        var prepared = new Dictionary<Guid, XyrWorkflowInstruction>();
+        var run = CompileBlock(steps, registry, [], prepared);
         int localCapacity = steps.Where(step => step.InstructionId == "set")
             .Select(step => step.Arguments.GetValueOrDefault("name"))
             .OfType<string>().Distinct(StringComparer.Ordinal).Count();
-        return new(run, localCapacity);
+        return new(run, localCapacity, prepared);
     }
 
     private static Action<XyrWorkflowFrame> CompileBlock(IReadOnlyList<XyrWorkflowStep> steps,
-        XyrWorkflowRegistry registry, HashSet<Guid> ids)
+        XyrWorkflowRegistry registry, HashSet<Guid> ids,
+        Dictionary<Guid, XyrWorkflowInstruction> prepared)
     {
-        var actions = steps.Select(step => CompileStep(step, registry, ids)).ToArray();
+        var actions = steps.Select(step => CompileStep(step, registry, ids, prepared)).ToArray();
         return frame =>
         {
             foreach (var action in actions) action(frame);
@@ -25,14 +27,19 @@ public static class XyrWorkflowCompiler
     }
 
     private static Action<XyrWorkflowFrame> CompileStep(XyrWorkflowStep step,
-        XyrWorkflowRegistry registry, HashSet<Guid> ids)
+        XyrWorkflowRegistry registry, HashSet<Guid> ids,
+        Dictionary<Guid, XyrWorkflowInstruction> prepared)
     {
         if (step.Id == Guid.Empty || !ids.Add(step.Id))
             throw new ArgumentException($"工作流步骤标识为空或重复：{step.Id}");
         var instruction = registry.Get(step.InstructionId);
-        var args = CompileArguments(step, instruction, registry, ids);
+        var args = CompileArguments(step, instruction, registry, ids, prepared);
         if (instruction.Prepare is { } prepare)
-            instruction = instruction with { Execute = prepare(args) };
+        {
+            var binding = prepare(args);
+            instruction = instruction with { Execute = binding.Execute, Compile = binding.Compile, Prepare = null };
+            prepared.Add(step.Id, instruction);
+        }
         Guid id = step.Id;
         return frame =>
         {
@@ -42,7 +49,8 @@ public static class XyrWorkflowCompiler
     }
 
     private static XyrWorkflowArguments CompileArguments(XyrWorkflowStep step,
-        XyrWorkflowInstruction instruction, XyrWorkflowRegistry registry, HashSet<Guid> ids)
+        XyrWorkflowInstruction instruction, XyrWorkflowRegistry registry, HashSet<Guid> ids,
+        Dictionary<Guid, XyrWorkflowInstruction> prepared)
     {
         if (step.Arguments.Count != instruction.Parameters.Count)
             throw new ArgumentException($"指令参数数量不匹配：{instruction.DisplayName}");
@@ -57,7 +65,7 @@ public static class XyrWorkflowCompiler
             if (parameter.Kind == XyrWorkflowParameterKind.Name) names.Add(parameter.Id, value);
             else expressions.Add(parameter.Id, XylExpression.Parse(value));
         }
-        return new(names, expressions, CompileBlock(step.Then ?? [], registry, ids),
-            CompileBlock(step.Else ?? [], registry, ids));
+        return new(names, expressions, CompileBlock(step.Then ?? [], registry, ids, prepared),
+            CompileBlock(step.Else ?? [], registry, ids, prepared));
     }
 }

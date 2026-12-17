@@ -28,7 +28,11 @@ public sealed record XyrWorkflowInstruction(
     public bool WritesVariable => Parameters.Any(IsVariableTarget);
     public bool IsVariableTarget(XyrWorkflowParameter parameter) => parameter.VariableTarget ||
         (parameter.Id == "name" && (EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute));
-    internal Func<XyrWorkflowArguments, Action<XyrWorkflowFrame, XyrWorkflowArguments>>? Prepare { get; init; }
+    internal Func<XyrWorkflowArguments, XyrPreparedWorkflowInstruction>? Prepare { get; init; }
     public string Description { get; init; } = "";
     public Func<XyrWorkflowStep, XyrWorkflowCompileContext, System.Linq.Expressions.Expression>? Compile { get; init; }
 }
+
+internal sealed record XyrPreparedWorkflowInstruction(
+    Action<XyrWorkflowFrame, XyrWorkflowArguments> Execute,
+    Func<XyrWorkflowStep, XyrWorkflowCompileContext, System.Linq.Expressions.Expression> Compile);

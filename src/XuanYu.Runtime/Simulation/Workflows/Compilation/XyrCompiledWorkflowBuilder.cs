@@ -1,9 +1,11 @@
 using System.Linq.Expressions;
 using XuanYu.Core.Xyl;
+using XuanYu.World;
 
 namespace XuanYu.Runtime;
 
-internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry)
+internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWorkflowRegistry registry,
+    IReadOnlyDictionary<Guid, XyrWorkflowInstruction>? prepared = null)
 {
     internal XyrCompiledWorkflowBuilder(bool partition) : this(partition, XyrWorkflowRegistry.CreateDefault()) { }
     private const int BlockDepth = 4;
@@ -12,11 +14,11 @@ internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWork
     private bool _linear;
     private Dictionary<string, ParameterExpression>? _activeLocals;
     private List<ParameterExpression>? _declaredLocals;
+    internal ParameterExpression World { get; } = Expression.Parameter(typeof(WorldScene), "world");
     internal ParameterExpression Slots { get; } = Expression.Parameter(typeof(XyrVariableSlots), "slots");
     internal ParameterExpression Outputs { get; } = Expression.Parameter(typeof(Dictionary<string, XylValue>), "outputs");
 
     internal XyrVariableSlotLayout CreateLayout() => new(_names);
-
     internal Expression BuildBlock(IReadOnlyList<XyrWorkflowStep> steps, int depth = 0)
     {
         // 不在分支、分段委托或外部机制边界之间传播局部数值。
@@ -37,9 +39,9 @@ internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWork
             return BuildScopedBlock(steps, depth);
 
         // 分段委托共享同一次执行的变量槽位与输出，不创建新执行帧。
-        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>>>(
-            BuildScopedBlock(steps, 0), Slots, Outputs).Compile();
-        return Expression.Invoke(Expression.Constant(run), Slots, Outputs);
+        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>, WorldScene>>(
+            BuildScopedBlock(steps, 0), Slots, Outputs, World).Compile();
+        return Expression.Invoke(Expression.Constant(run), Slots, Outputs, World);
     }
 
     private Expression BuildStep(XyrWorkflowStep step, int depth) => step.InstructionId switch
@@ -87,7 +89,6 @@ internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWork
             ? Expression.Call(typeof(XylValue), nameof(XylValue.FromNumber), null, local)
             : Expression.Call(Slots, nameof(XyrVariableSlots.Read), null,
                 Expression.Constant(IndexOf(name)), Expression.Constant(position));
-
     private int IndexOf(string name)
     {
         if (_indices.TryGetValue(name, out int index)) return index;

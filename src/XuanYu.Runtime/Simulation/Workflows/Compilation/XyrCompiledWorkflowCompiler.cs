@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using XuanYu.Core.Xyl;
+using XuanYu.World;
 
 namespace XuanYu.Runtime;
 
@@ -28,17 +29,18 @@ public static class XyrCompiledWorkflowCompiler
     internal static XyrCompiledWorkflowProgram? TryCompileValidated(IReadOnlyList<XyrWorkflowStep> steps,
         XyrWorkflowProgram interpreted, XyrWorkflowRegistry registry, bool partition, out string? reason)
     {
-        reason = UnsupportedStep(steps, registry);
+        reason = UnsupportedStep(steps, registry, interpreted.PreparedInstructions);
         if (reason is not null) return null;
-        var builder = new XyrCompiledWorkflowBuilder(partition, registry);
+        var builder = new XyrCompiledWorkflowBuilder(partition, registry, interpreted.PreparedInstructions);
         var body = builder.BuildBlock(steps);
-        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>>>(
-            body, builder.Slots, builder.Outputs).Compile();
+        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>, WorldScene>>(
+            body, builder.Slots, builder.Outputs, builder.World).Compile();
         return new XyrCompiledWorkflowProgram(builder.CreateLayout(), run, interpreted,
             XyrWorkflowOutputCapacity.Determine(steps));
     }
 
-    private static string? UnsupportedStep(IReadOnlyList<XyrWorkflowStep> steps, XyrWorkflowRegistry registry)
+    private static string? UnsupportedStep(IReadOnlyList<XyrWorkflowStep> steps, XyrWorkflowRegistry registry,
+        IReadOnlyDictionary<Guid, XyrWorkflowInstruction> prepared)
     {
         foreach (var step in steps)
         {
@@ -49,14 +51,14 @@ public static class XyrCompiledWorkflowCompiler
             }
             else
             {
-                var instruction = registry.Get(step.InstructionId);
+                var instruction = prepared.GetValueOrDefault(step.Id) ?? registry.Get(step.InstructionId);
                 if (instruction.HasBranches)
                     return $"步骤 {step.Id} 的 {instruction.Id} 使用未支持编译的自定义分支。";
                 if (instruction.Compile is null)
                     return $"步骤 {step.Id} 的 {instruction.Id} 未提供编译发射器。";
             }
-            if (step.Then is { } yes && UnsupportedStep(yes, registry) is { } a) return a;
-            if (step.Else is { } no && UnsupportedStep(no, registry) is { } b) return b;
+            if (step.Then is { } yes && UnsupportedStep(yes, registry, prepared) is { } a) return a;
+            if (step.Else is { } no && UnsupportedStep(no, registry, prepared) is { } b) return b;
         }
         return null;
     }
