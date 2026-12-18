@@ -36,7 +36,20 @@ using Xunit;
 namespace Fixture;
 public sealed class Contract
 {
-    [Fact] public void Pass() { }
+    [Fact] public void Pass()
+    {
+        var temp = System.IO.Path.TrimEndingDirectorySeparator(System.IO.Path.GetTempPath());
+        Assert.Equal(System.Environment.GetEnvironmentVariable("TEMP"), temp);
+        Assert.Equal(System.Environment.GetEnvironmentVariable("TMP"), temp);
+        Assert.Equal(System.Environment.GetEnvironmentVariable("TMPDIR"), temp);
+        var parent = System.IO.Directory.GetParent(temp)!;
+        Assert.Equal(System.OperatingSystem.IsWindows() ? "case-sensitive" : "normal", parent.Name);
+        Assert.Equal("temp", parent.Parent!.Name);
+        Assert.Equal("XYT", parent.Parent.Parent!.Name);
+        Assert.Equal("artifacts", parent.Parent.Parent.Parent!.Name);
+        System.IO.File.WriteAllText(System.IO.Path.Combine(temp, "CaseProbe"), "A");
+        Assert.False(System.IO.File.Exists(System.IO.Path.Combine(temp, "caseprobe")));
+    }
     [Fact] public void Fail() => throw new System.InvalidOperationException("fixture failure");
     [Fact(Skip = "fixture")] public void Skip() { }
 }
@@ -48,6 +61,7 @@ $code = Invoke-XytDotnet @('new', 'sln', '--name', 'XuanYuEngine', '--format', '
 if ($code -ne 0) { throw 'Fixture solution creation failed.' }
 $code = Invoke-XytDotnet @('sln', (Join-Path $fixture 'XuanYuEngine.sln'), 'add', $project) (Join-Path $fixture 'add.log')
 if ($code -ne 0) { throw 'Fixture solution add failed.' }
+$previous = @{ TEMP = $env:TEMP; TMP = $env:TMP; TMPDIR = $env:TMPDIR }
 $pass = Invoke-Fixture 'Pass'
 Assert-Run ($pass.Status -eq 'PASS' -and $pass.Jobs[0].Trx.Counters.passed -eq 1) 'Real passing test'
 $fail = Invoke-Fixture 'Fail'
@@ -65,4 +79,7 @@ Assert-Run ($empty.Status -eq 'FAIL' -and $empty.BuildExitCode -eq 0 -and $empty
 Add-Content -Encoding utf8 -LiteralPath $source -Value 'this is not valid C#;'
 $broken = Invoke-Fixture 'Pass'
 Assert-Run ($broken.Status -eq 'FAIL' -and $broken.BuildExitCode -ne 0 -and $broken.Jobs.Count -eq 0) 'Build failure stops tests'
-Write-Host "[XYT-D02] 6/6 PASS | Evidence: $fixture"
+foreach ($name in $previous.Keys) {
+    Assert-Run ([Environment]::GetEnvironmentVariable($name) -eq $previous[$name]) "Restored $name"
+}
+Write-Host "[XYT-D02] 9/9 PASS | Evidence: $fixture"
