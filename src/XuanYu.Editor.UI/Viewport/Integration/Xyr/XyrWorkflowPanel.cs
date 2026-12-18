@@ -6,13 +6,14 @@ using XuanYu.Editor.Xyr;
 using XuanYu.Editor.Xya;
 using XuanYu.Editor.UI.Left;
 using XuanYu.Runtime;
+using XuanYu.World;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyrWorkflowPanel : UserControl
 {
     private XyrWorkflowDraft _draft => _active.Draft;
-    private readonly XyrWorkflowRegistry _registry = XyrWorkflowRegistry.CreateDefault();
+    private XyrWorkflowRegistry _registry;
     private readonly StackPanel _palette = new() { Spacing = 2, Margin = new Thickness(8, 0) },
         _rows = new() { Spacing = 4, Focusable = true, Margin = new Thickness(8, 4, 8, 8) };
     private readonly StackPanel _inspector = EditorInspectorStyles.CreateBody();
@@ -33,9 +34,16 @@ internal sealed partial class XyrWorkflowPanel : UserControl
     private readonly Action<string> _log;
     private readonly LogPanel _bottom;
 
-    internal XyrWorkflowPanel(ProjectResources resources, LeftProjectPanel assets, Action<string> log, LogPanel bottom)
+    private readonly Func<WorldScene> _world;
+    private readonly Func<IEnumerable<(Guid Id, string Name)>> _entities;
+
+    internal XyrWorkflowPanel(ProjectResources resources, LeftProjectPanel assets, Action<string> log, LogPanel bottom,
+        Func<WorldScene> world, Func<IEnumerable<(Guid Id, string Name)>> entities)
     {
         _resources = resources; _assets = assets; _log = log; _bottom = bottom;
+        _world = world; _entities = entities;
+        _registry = BuildProjectRegistry();
+        _active.Draft.Registry = _registry;
         _documents.Add(_active);
         Toolbar = BuildToolbar(); Content = BuildLayout();
         _search.TextChanged += (_, _) => RefreshPalette();

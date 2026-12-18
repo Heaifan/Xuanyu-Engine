@@ -20,11 +20,12 @@ internal sealed partial class EditorCanvas2D : Grid
     private Point _last;
     internal event Action? ViewChanged;
     internal double ZoomPercent => _camera.Scale * 100;
+    internal bool DotGrid { get; init; }
 
     public EditorCanvas2D()
     {
         ClipToBounds = true; Focusable = true; Background = EditorTheme.PanelBg;
-        _grid = new GridDrawing(_camera) { IsHitTestVisible = false };
+        _grid = new GridDrawing(this) { IsHitTestVisible = false };
         Children.Add(_grid);
         _links = new EditorCanvasLinks(this) { IsHitTestVisible = false };
         Children.Add(_links);
@@ -83,16 +84,5 @@ internal sealed partial class EditorCanvas2D : Grid
         _layer.RenderTransformOrigin = new RelativePoint(0, 0, RelativeUnit.Relative);
         _layer.RenderTransform = new MatrixTransform(new Matrix(_camera.Scale, 0, 0, _camera.Scale, origin.X, origin.Y));
         _grid.InvalidateVisual(); _links.InvalidateVisual(); ViewChanged?.Invoke();
-    }
-    // Panel.Render 已密封；将网格绘制放在节点层下方的普通 Control。
-    private sealed class GridDrawing(XyvCamera2D camera) : Control
-    {
-        public override void Render(DrawingContext context)
-        {
-            base.Render(context);
-            if (Bounds.Width <= 0 || Bounds.Height <= 0) return;
-            var plot = new Rect(Bounds.Size);
-            using (context.PushClip(plot)) EditorCanvasGrid.Draw(context, plot, camera);
-        }
     }
 }

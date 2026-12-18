@@ -8,7 +8,14 @@ public static class XyrWorkflowCompiler
         XyrWorkflowRegistry registry)
     {
         var prepared = new Dictionary<Guid, XyrWorkflowInstruction>();
-        var run = CompileBlock(steps, registry, [], prepared);
+        var ids = new HashSet<Guid>();
+        if (XyrPeriodicTrigger.Read(steps) is not null)
+        {
+            registry.Get(XyrPeriodicTrigger.InstructionId);
+            ids.Add(steps[0].Id);
+            steps = XyrPeriodicTrigger.Body(steps);
+        }
+        var run = CompileBlock(steps, registry, ids, prepared);
         int localCapacity = steps.Where(step => step.InstructionId == "set")
             .Select(step => step.Arguments.GetValueOrDefault("name"))
             .OfType<string>().Distinct(StringComparer.Ordinal).Count();
@@ -32,6 +39,8 @@ public static class XyrWorkflowCompiler
     {
         if (step.Id == Guid.Empty || !ids.Add(step.Id))
             throw new ArgumentException($"工作流步骤标识为空或重复：{step.Id}");
+        if (step.InstructionId == XyrPeriodicTrigger.InstructionId)
+            throw new ArgumentException("周期触发只能位于工作流顶层首位，且只能出现一次。");
         var instruction = registry.Get(step.InstructionId);
         var args = CompileArguments(step, instruction, registry, ids, prepared);
         if (instruction.Prepare is { } prepare)

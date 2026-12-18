@@ -21,7 +21,11 @@ internal sealed partial class EditorCanvas2D
         {
             if (pointer != e.Pointer) return;
             var p = ToDocument(e.GetPosition(this)) - offset;
-            if (snap()) p = new Point(Math.Round(p.X / 20) * 20, Math.Round(p.Y / 20) * 20);
+            if (snap())
+            {
+                double step = DotGrid ? DotGridStep : 20;
+                p = new Point(Math.Round(p.X / step) * step, Math.Round(p.Y / step) * step);
+            }
             MoveItem(card, p); moved(p); e.Handled = true;
         };
         header.PointerReleased += (_, e) =>

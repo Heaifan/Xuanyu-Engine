@@ -17,6 +17,7 @@ public static class XyrModelInstruction
             (frame, args) => Execute(model, inputs, outputs, frame, args))
         {
             Description = "调用 XYL 模型，将计算结果写入工作流变量。",
+            ModelInfo = XyrModelPresentation.Create(assetId, model),
             Compile = (step, context) => Emit(model, inputs, outputs, step, context)
         };
     }

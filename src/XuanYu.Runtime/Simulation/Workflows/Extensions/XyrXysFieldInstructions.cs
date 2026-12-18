@@ -6,14 +6,21 @@ namespace XuanYu.Runtime;
 public static class XyrXysFieldInstructions
 {
     public static void Register(XyrWorkflowRegistry registry, XysPackage package)
+        => Register(registry, package.Components);
+
+    public static void Register(XyrWorkflowRegistry registry, IReadOnlyDictionary<string, XysComponent> components)
     {
         registry.Register(Create("xys.read", "读取实体字段", new("name", "结果变量", XyrWorkflowParameterKind.Name)
         { DefaultValue = "x", VariableTarget = true, Help = "保存读取结果的工作流变量名。" },
-            args => PrepareRead(args, package)));
+            args => PrepareRead(args, components)) with { XysComponents = components });
         registry.Register(Create("xys.write", "写入实体字段", new("value", "值 / 表达式", XyrWorkflowParameterKind.Expression)
         { Help = "使用工作流变量或 XYL 表达式计算要写入的值。" },
-            args => PrepareWrite(args, package)));
+            args => PrepareWrite(args, components)) with { XysComponents = components });
     }
+
+    public static bool IsFieldInstruction(string id) => id is "xys.read" or "xys.write";
+    public static bool UsesFields(IReadOnlyList<XyrWorkflowStep> steps) => steps.Any(step =>
+        IsFieldInstruction(step.InstructionId) || UsesFields(step.Then ?? []) || UsesFields(step.Else ?? []));
 
     private static XyrWorkflowInstruction Create(string id, string title, XyrWorkflowParameter value,
         Func<XyrWorkflowArguments, XyrPreparedWorkflowInstruction> prepare) =>
@@ -27,9 +34,9 @@ public static class XyrXysFieldInstructions
             false, (frame, args) => prepare(args).Execute(frame, args))
         { Prepare = prepare, Description = "通过明确的 XYS 实体及字段绑定访问运行世界。" };
 
-    private static XyrPreparedWorkflowInstruction PrepareRead(XyrWorkflowArguments args, XysPackage package)
+    private static XyrPreparedWorkflowInstruction PrepareRead(XyrWorkflowArguments args, IReadOnlyDictionary<string, XysComponent> components)
     {
-        var (entity, binding) = Resolve(package, args);
+        var (entity, binding) = Resolve(components, args);
         string name = args.Name("name");
         return new(
             (frame, _) => frame.SetVariable(name, frame.Context.ReadValue(entity, binding)),
@@ -38,21 +45,21 @@ public static class XyrXysFieldInstructions
                     context.World, Expression.Constant(entity))));
     }
 
-    private static XyrPreparedWorkflowInstruction PrepareWrite(XyrWorkflowArguments args, XysPackage package)
+    private static XyrPreparedWorkflowInstruction PrepareWrite(XyrWorkflowArguments args, IReadOnlyDictionary<string, XysComponent> components)
     {
-        var (entity, binding) = Resolve(package, args);
+        var (entity, binding) = Resolve(components, args);
         return new(
             (frame, runtimeArgs) => frame.Context.WriteValue(entity, binding, runtimeArgs.Evaluate("value", frame)),
             (step, context) => Expression.Call(Expression.Constant(binding), nameof(XyrXysValueBinding.Write), null,
                 context.World, Expression.Constant(entity), context.Evaluate(step.Arguments["value"])));
     }
 
-    private static (Guid Entity, XyrXysValueBinding Binding) Resolve(XysPackage package, XyrWorkflowArguments args)
+    private static (Guid Entity, XyrXysValueBinding Binding) Resolve(IReadOnlyDictionary<string, XysComponent> components, XyrWorkflowArguments args)
     {
         if (!Guid.TryParse(args.Name("entity"), out var entity) || entity == Guid.Empty)
             throw new ArgumentException("实体 GUID 无效或为空。");
         string componentId = args.Name("component"), fieldId = args.Name("field");
-        if (!package.Components.TryGetValue(componentId, out var component))
+        if (!components.TryGetValue(componentId, out var component))
             throw new ArgumentException($"未知 XYS 组件：{componentId}");
         if (!component.Fields.ContainsKey(fieldId))
             throw new ArgumentException($"未知 XYS 属性：{componentId}/{fieldId}");

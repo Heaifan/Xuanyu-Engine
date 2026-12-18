@@ -8,10 +8,13 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorSelectionStyles
 {
+    internal const double SelectorHeight = 24, ItemHeight = 26, DropDownHeight = 260;
+    internal static readonly CornerRadius SelectorRadius = new(3);
+
     public static void Install(Application app)
     {
         var r = app.Resources;
-        r["ComboBoxMinHeight"] = EditorControlStyles.Height;
+        r["ComboBoxMinHeight"] = SelectorHeight;
         r["ComboBoxPadding"] = EditorControlStyles.Padding;
         r["ComboBoxBackground"] = EditorTheme.InputBg;
         r["ComboBoxBackgroundPointerOver"] = EditorTheme.Hover;
@@ -42,10 +45,11 @@ public static class EditorSelectionStyles
         app.Styles.Add(new Style(s => s.OfType<ComboBox>())
         {
             Setters = {
-                new Setter(ComboBox.MinHeightProperty, EditorControlStyles.Height),
+                new Setter(ComboBox.MinHeightProperty, SelectorHeight),
+                new Setter(ComboBox.MaxDropDownHeightProperty, DropDownHeight),
                 new Setter(ComboBox.FontSizeProperty, EditorControlStyles.FontSize),
                 new Setter(ComboBox.PaddingProperty, EditorControlStyles.Padding),
-                new Setter(ComboBox.CornerRadiusProperty, EditorControlStyles.Radius),
+                new Setter(ComboBox.CornerRadiusProperty, SelectorRadius),
                 new Setter(ComboBox.BorderThicknessProperty, new Thickness(1)),
                 new Setter(ComboBox.VerticalContentAlignmentProperty, VerticalAlignment.Center)
             }
@@ -53,7 +57,7 @@ public static class EditorSelectionStyles
         app.Styles.Add(new Style(s => s.OfType<ComboBoxItem>())
         {
             Setters = {
-                new Setter(ComboBoxItem.MinHeightProperty, 24d),
+                new Setter(ComboBoxItem.MinHeightProperty, ItemHeight),
                 new Setter(ComboBoxItem.FontSizeProperty, 13d),
                 new Setter(ComboBoxItem.PaddingProperty, new Thickness(8, 0)),
                 new Setter(ComboBoxItem.VerticalContentAlignmentProperty, VerticalAlignment.Center)
@@ -69,12 +73,12 @@ public static class EditorSelectionStyles
 
     internal static void ApplyCombo(ComboBox combo)
     {
-        combo.Height = EditorControlStyles.Height;
-        combo.MinHeight = EditorControlStyles.Height;
+        combo.Height = SelectorHeight;
+        combo.MinHeight = SelectorHeight;
         combo.MinWidth = 0;
         combo.FontSize = EditorControlStyles.FontSize;
         combo.Padding = EditorControlStyles.Padding;
-        combo.CornerRadius = EditorControlStyles.Radius;
+        combo.CornerRadius = SelectorRadius;
         combo.Background = EditorTheme.InputBg;
         combo.Foreground = EditorTheme.TextMain;
         combo.BorderBrush = EditorTheme.Border;

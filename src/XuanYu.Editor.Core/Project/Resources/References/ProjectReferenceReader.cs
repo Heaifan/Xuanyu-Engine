@@ -1,5 +1,6 @@
 using System.Text.Json;
 using XuanYu.Core.Xyl;
+using XuanYu.Editor.Xyr;
 using XuanYu.Editor.Xyv;
 using XuanYu.World.Xys;
 
@@ -16,8 +17,13 @@ internal static class ProjectReferenceReader
         ProjectResourceKind.XylModel => ReadMath(node.Path),
         ProjectResourceKind.XylCompositeModel => XylCompositeJson.DeserializeDefinition(File.ReadAllText(node.Path))
             .Steps.Where(step => step.InlineFormula is null).Select(step => ById(node.Path, step.ModelId)).Distinct().ToArray(),
+        ProjectResourceKind.XyrWorkflow => ReadWorkflow(node.Path),
         _ => []
     };
+
+    private static ProjectReference[] ReadWorkflow(string path) => ProjectResources
+        .ReferencedXyrModels(XyrWorkflowJson.ReadDraft(File.ReadAllText(path)))
+        .Distinct().Select(id => ById(path, id)).ToArray();
 
     private static ProjectReference[] ReadMath(string path)
     {

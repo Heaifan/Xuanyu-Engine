@@ -1,8 +1,8 @@
 param([string]$Base = 'HEAD', [switch]$Full, [switch]$Run, [switch]$Gpu)
 
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'xyt-changes.ps1')
-. (Join-Path $PSScriptRoot 'xyt-routes.ps1')
+. (Join-Path $PSScriptRoot 'Routing/Changes/xyt-changes.ps1')
+. (Join-Path $PSScriptRoot 'Routing/Planning/xyt-routes.ps1')
 $root = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path -LiteralPath (Join-Path $root 'XuanYuEngine.sln'))) {
     throw 'XYT must be located in the XuanYuEngine repository.'
@@ -23,8 +23,8 @@ if ($issues.Count -gt 0) {
 if ($plan.SelfTestRequired) {
     try {
         & (Join-Path $PSScriptRoot 'xyt.selftest.ps1')
-        & (Join-Path $PSScriptRoot 'Routing/xyt-routes.selftest.ps1')
-        & (Join-Path $PSScriptRoot 'Execution/xyt-run.selftest.ps1')
+        & (Join-Path $PSScriptRoot 'Routing/Tests/xyt-routes.selftest.ps1')
+        & (Join-Path $PSScriptRoot 'Execution/Tests/xyt-run.selftest.ps1')
     } catch {
         [pscustomobject]@{ Status = 'FAIL'; Reason = $_.Exception.Message; Plan = $plan } | ConvertTo-Json -Depth 8
         exit 1
@@ -35,7 +35,7 @@ if ($plan.Jobs.Count -eq 0) {
     [pscustomobject]@{ Status = $status; Plan = $plan } | ConvertTo-Json -Depth 8
     exit 0
 }
-. (Join-Path $PSScriptRoot 'Execution/xyt-run.ps1')
+. (Join-Path $PSScriptRoot 'Execution/Runner/xyt-run.ps1')
 $result = Invoke-XytExecution -Root $root -Plan $plan
 $result | ConvertTo-Json -Depth 8
 if ($result.Status -ne 'PASS') { exit 1 }

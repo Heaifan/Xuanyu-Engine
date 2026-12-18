@@ -1,0 +1,20 @@
+{
+  "SourceExtensions": [".cs", ".axaml", ".xaml", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".py", ".ps1", ".sh", ".bash", ".bat", ".cmd", ".glsl", ".vert", ".frag", ".comp", ".geom", ".tesc", ".tese", ".hlsl", ".fx", ".metal"],
+  "EngineeringRoots": [
+    { "Path": ".", "Name": "XuanYuEngine shell entry", "Kind": "shell", "RootEntries": ["run.bat"] },
+    { "Path": "XYT", "Name": "XYT PowerShell tooling", "Kind": "powershell", "RootEntries": ["xyt.ps1", "xyt.selftest.ps1"] }
+  ],
+  "DotnetRootEntries": [
+    { "Path": "src/XuanYu.Core", "RootEntries": ["CoreAssemblyMarker.cs"] },
+    { "Path": "src/XuanYu.Editor", "RootEntries": ["Program.cs", "EditorApp.cs"] },
+    { "Path": "src/XuanYu.Render", "RootEntries": ["RenderAssemblyMarker.cs"] },
+    { "Path": "src/XuanYu.World", "RootEntries": ["WorldAssemblyMarker.cs"] },
+    { "Path": "XYT/Governance/Engine/Roslyn", "RootEntries": ["Program.cs"] }
+  ],
+  "ExtensionOwners": {
+    ".cs": ["dotnet"], ".axaml": ["dotnet"], ".xaml": ["dotnet"],
+    ".glsl": ["dotnet"], ".vert": ["dotnet"], ".frag": ["dotnet"], ".comp": ["dotnet"],
+    ".geom": ["dotnet"], ".tesc": ["dotnet"], ".tese": ["dotnet"], ".hlsl": ["dotnet"], ".fx": ["dotnet"], ".metal": ["dotnet"],
+    ".ps1": ["dotnet", "powershell"], ".bat": ["shell"], ".cmd": ["shell"]
+  },
+  "Exclusions": []}

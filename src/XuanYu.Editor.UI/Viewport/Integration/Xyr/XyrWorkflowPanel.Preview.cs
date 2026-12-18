@@ -10,12 +10,12 @@ internal sealed partial class XyrWorkflowPanel
     private void RunDraft()
     {
         RequireDiagnosticIdle();
-        Notice("开始试运行：独立空世界，固定种子 42，推进 1 Tick。");
+        Notice("开始试运行：隔离世界（字段指令使用当前项目场景快照），固定种子 42，推进 1 Tick。");
         var trace = new XyrWorkflowTrace();
         string summary;
         try
         {
-            var execution = XyrWorkflowPreview.Run(_draft, _registry, trace, null, label => Notice(label));
+            var execution = XyrWorkflowPreview.Run(_draft, _registry, trace, null, label => Notice(label), _world());
             foreach (var pair in execution.Result.Outputs)
                 Notice($"输出：{pair.Key} = {TraceValue(pair.Value)}");
             summary = $"试运行完成：Tick {execution.Tick}，{execution.Result.Outputs.Count} 项输出；未修改项目世界。";

@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'xyt-changes.ps1')
-. (Join-Path $PSScriptRoot 'xyt-routes.ps1')
+. (Join-Path $PSScriptRoot 'Routing/Changes/xyt-changes.ps1')
+. (Join-Path $PSScriptRoot 'Routing/Planning/xyt-routes.ps1')
 
 function Assert-Xyt($Condition, [string]$Name) {
     if (-not $Condition) { throw "FAIL | $Name" }

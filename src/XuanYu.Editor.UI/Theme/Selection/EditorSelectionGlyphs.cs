@@ -12,7 +12,7 @@ internal static class EditorSelectionGlyphs
 {
     private const string Down = "M0 2 L0.8 1.2 L4 4.4 L7.2 1.2 L8 2 L4 6 Z";
     private const string Right = "M2 0 L1.2 0.8 L4.4 4 L1.2 7.2 L2 8 L6 4 Z";
-    private const double DropDownSize = 9;
+    private const double DropDownSize = 12;
 
     internal static PathIcon CreateDropDownIcon() => new()
     {

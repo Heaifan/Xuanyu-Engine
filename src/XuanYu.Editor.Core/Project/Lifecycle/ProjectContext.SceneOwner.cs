@@ -10,7 +10,9 @@ public sealed partial class ProjectContext
         if (!File.Exists(file)) throw new FileNotFoundException("场景文件不存在。", file);
         for (string? root = Path.GetDirectoryName(file); root is not null; root = Path.GetDirectoryName(root))
         {
-            string manifest = ProjectFileFormats.ManifestPath(root);
+            string manifest;
+            try { manifest = ProjectFileFormats.ManifestPath(root); }
+            catch (UnauthorizedAccessException) { continue; }
             if (!File.Exists(manifest)) continue;
             _ = ReadManifest(manifest);
             return (root, ProjectResourcePaths.Existing(root, file, false));

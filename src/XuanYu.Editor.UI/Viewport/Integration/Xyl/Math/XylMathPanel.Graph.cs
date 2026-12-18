@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylMathPanel
 {
-    private readonly EditorCanvas2D _graphCanvas = new() { SpreadConnections = true, BackgroundContextMenu = true };
+    private readonly EditorCanvas2D _graphCanvas = new() { SpreadConnections = true, BackgroundContextMenu = true, DotGrid = true };
     private readonly ContentControl _centerView = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch,
         VerticalContentAlignment = VerticalAlignment.Stretch };
     private Control _tableView = null!, _graphView = null!;
@@ -65,17 +65,23 @@ internal sealed partial class XylMathPanel
         if (!_graph.Nodes.Any(n => KeyOf(n) == _graphSelection)) _graphSelection = null;
         if (!_showGraph) return;
         _cards.Clear(); _wirePorts.Clear(); _wireModels.Clear();
-        var items = new List<(Control Item, Rect Area)>();
-        var nextY = new[] { 30d, 30d, 30d };
+        var measured = new List<(XylMathGraphNode Node, Border Card, Size Size, int Column)>();
+        var widths = new double[3];
         foreach (var node in _graph.Nodes)
         {
             int column = node.Kind == XylMathNodeKind.Input ? 0 : node.Kind == XylMathNodeKind.Output ? 2 : 1;
-            var fallback = new Point(30 + column * 255, nextY[column]);
-            if (!_positions.TryGetValue(KeyOf(node), out var point)) _positions[KeyOf(node)] = point = fallback;
-            var reference = ResolveWireModel(node);
-            _wirePorts[node] = XylMathWiring.Ports(node, reference);
+            _wirePorts[node] = XylMathWiring.Ports(node, ResolveWireModel(node));
             var card = BuildGraphCard(node); _cards.Add(node, card);
             var size = GraphCardSize(node, _wirePorts[node].Count);
+            widths[column] = Math.Max(widths[column], size.Width); measured.Add((node, card, size, column));
+        }
+        var items = new List<(Control Item, Rect Area)>();
+        var nextY = new[] { 30d, 30d, 30d };
+        var x = new[] { 30d, 30 + widths[0] + 76, 30 + widths[0] + widths[1] + 152 };
+        foreach (var (node, card, size, column) in measured)
+        {
+            var fallback = new Point(x[column], nextY[column]);
+            if (!_positions.TryGetValue(KeyOf(node), out var point)) _positions[KeyOf(node)] = point = fallback;
             items.Add((card, new Rect(point, size))); nextY[column] += size.Height + 24;
         }
         _graphCanvas.SetItems(items); RefreshGraphLinks(); PaintGraphSelection();

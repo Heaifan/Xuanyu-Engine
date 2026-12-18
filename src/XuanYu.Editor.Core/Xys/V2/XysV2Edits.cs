@@ -18,6 +18,18 @@ public static class XysV2Edits
         var reference = new JsonObject { ["ref"] = property };
         component["properties"]!.AsArray().Add(reference); return reference;
     }
+    public static void CreateAndAttachComponent(JsonObject root, string templateId, JsonObject component)
+    {
+        var template = XysResourceEdits.Resource(root, "templates", templateId);
+        root["components"]!.AsArray().Add(component.DeepClone());
+        XysTemplateEdits.Attach(template, XysResourceEdits.Id(component));
+    }
+    public static void CreateAndAttachProperty(JsonObject root, string componentId, JsonObject property)
+    {
+        var component = XysResourceEdits.Resource(root, "components", componentId);
+        root["properties"]!.AsArray().Add(property.DeepClone());
+        AddProperty(component, XysResourceEdits.Id(property));
+    }
     public static JsonObject PropertyUse(JsonObject component, string property) =>
         XysTemplateEdits.Use(component["properties"]!.AsArray(), property);
     public static void SetPropertyDefault(JsonObject component, string property, JsonNode? value, bool reset)

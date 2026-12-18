@@ -15,11 +15,15 @@ public sealed class XyrXysValueBinding
         _component = component;
         _field = component.Fields[fieldId];
         _type = Type.GetTypeCode(_field.Type.ValueType);
-        if (_type is not (TypeCode.Boolean or TypeCode.SByte or TypeCode.Byte or
-            TypeCode.Int16 or TypeCode.UInt16 or TypeCode.Int32 or TypeCode.UInt32 or
-            TypeCode.Single or TypeCode.Double))
+        if (!IsSupported(_type))
             throw new NotSupportedException($"属性 {_field.Id} 无法无损映射至 XYL 数值类型。");
     }
+
+    public static bool IsSupported(XysField field) => IsSupported(Type.GetTypeCode(field.Type.ValueType));
+
+    private static bool IsSupported(TypeCode type) => type is
+        TypeCode.Boolean or TypeCode.SByte or TypeCode.Byte or TypeCode.Int16 or TypeCode.UInt16 or
+        TypeCode.Int32 or TypeCode.UInt32 or TypeCode.Single or TypeCode.Double;
 
     public XylValue Read(WorldScene world, Guid entity)
     {

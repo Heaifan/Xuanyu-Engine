@@ -45,23 +45,25 @@ internal sealed partial class XysPanel
     private static MenuItem Menu(string title, Action action)
     { var menu = new MenuItem { Header = title }; menu.Click += (_, _) => action(); return menu; }
     private void NewResource() => NewResource(_section);
-    private void NewResource(string section, bool composite = false) => Run(() =>
+    private void NewResource(string section, bool composite = false, Action<JsonObject>? save = null, string? note = null) => Run(() =>
     {
         RequireValidSource(); if (_mode == 4 && _resource.Length > 0) { Status("请切换至定义或组合结构。"); return; }
         if (section == "properties")
         {
-            if (_section != "properties") SelectMode(0);
-            ShowEntryForm(XysV2Edits.NewProperty(), "property", true); return;
+            if (save is null && _section != "properties") SelectMode(0);
+            ShowEntryForm(XysV2Edits.NewProperty(), "property", true, save, note); return;
         }
         var name = new TextBox { Text = section switch { "types" => "新类型", "components" => "新组件", "templates" => composite ? "新复合模板" : "新基础模板", _ => throw new InvalidOperationException("未知资源类别。") }, MinWidth = 230 };
         var kind = new ComboBox { ItemsSource = new[] { "枚举（Enum）", "结构体（Struct）" }, SelectedIndex = 0 };
         var body = new StackPanel { Spacing = 5, Children = { Hint("名称"), name } };
         if (section == "types") { body.Children.Add(Hint("类型种类")); body.Children.Add(kind); }
         if (composite) body.Children.Add(Hint("创建后进入组合结构，添加首个成员后自动归入复合模板目录。"));
-        ShowForm(section == "types" ? "新建自定义值类型" : composite ? "新建复合模板" : "新建资源", body, () =>
+        if (note is not null) body.Children.Add(Hint(note));
+        ShowForm(section == "types" ? "新建自定义值类型" : section == "components" ? "新建组件" : composite ? "新建复合模板" : "新建资源", body, () =>
         {
             var node = section == "components" ? XysV2Edits.NewComponent(name.Text ?? "") :
                 XysResourceEdits.Create(section, name.Text ?? "", kind.SelectedIndex == 0 ? "enum" : "struct");
+            if (save is not null) { save(node); return; }
             _document.Edit(root => root[section]!.AsArray().Add(node));
             _section = section; _mode = section == "types" ? 0 : section == "components" ? 1 : composite ? 3 : 2;
             _resource = XysResourceEdits.Id(node); _field = _v2Field = ""; Refresh(true); AutoSave();

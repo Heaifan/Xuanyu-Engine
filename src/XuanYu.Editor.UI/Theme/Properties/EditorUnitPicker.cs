@@ -21,11 +21,15 @@ internal sealed class EditorUnitPicker : StackPanel
     private readonly TextBox _value;
     public string Value => _value.Text ?? "";
     internal event Action? ConfirmRequested;
-    public EditorUnitPicker(string current)
+    public EditorUnitPicker(string current, IEnumerable<string>? modelUnits = null)
     {
         Width = 520; Spacing = 8;
         _value = new TextBox { Text = current, PlaceholderText = "空白表示无单位" };
-        var categories = new[] { "全部" }.Concat(Units.Select(u => u.Category).Distinct()).ToArray();
+        var custom = (modelUnits ?? []).Append(current).Where(u => !string.IsNullOrWhiteSpace(u))
+            .Distinct(StringComparer.Ordinal).Where(u => !Units.Any(b => b.Symbol == u))
+            .Select(u => (Category: "当前模型", Symbol: u, Name: u));
+        var available = custom.Concat(Units).ToArray();
+        var categories = new[] { "全部" }.Concat(available.Select(u => u.Category).Distinct()).ToArray();
         var category = new ListBox { ItemsSource = categories, SelectedIndex = 0, Height = 234 };
         var search = new TextBox { PlaceholderText = "搜索单位名称或符号" };
         var rows = new ListBox { Height = 234 };
@@ -40,7 +44,7 @@ internal sealed class EditorUnitPicker : StackPanel
         void Refresh()
         {
             rows.Items.Clear(); string query = (search.Text ?? "").Trim();
-            foreach (var unit in Units.Where(u => (category.SelectedIndex <= 0 || u.Category == categories[category.SelectedIndex]) &&
+            foreach (var unit in available.Where(u => (category.SelectedIndex <= 0 || u.Category == categories[category.SelectedIndex]) &&
                 (u.Name.Contains(query, StringComparison.OrdinalIgnoreCase) || u.Symbol.Contains(query, StringComparison.OrdinalIgnoreCase))))
             {
                 var item = new ListBoxItem { Tag = unit.Symbol, Content = UnitLine(unit.Name,
