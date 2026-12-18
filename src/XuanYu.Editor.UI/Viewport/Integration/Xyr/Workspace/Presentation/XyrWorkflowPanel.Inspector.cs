@@ -17,7 +17,7 @@ internal sealed partial class XyrWorkflowPanel
         var step = _draft.Find(id).Step; var instruction = _registry.Get(step.InstructionId);
         var heading = new Grid { ColumnDefinitions = new("22,*,Auto"), ColumnSpacing = 6, Height = 28 };
         heading.Children.Add(InstructionIcon(instruction.Id));
-        var title = Text(instruction.DisplayName); if (instruction.ModelInfo is not null || instruction.XysComponents is not null) title.Foreground = InstructionColor(instruction.Id); title.FontWeight = FontWeight.SemiBold; Place(heading, title, 1);
+        var title = Text(instruction.DisplayName); if (instruction.ModelInfo is not null || instruction.XysComponents is not null || instruction.Category == XyrTimeEventInstructions.Category) title.Foreground = InstructionColor(instruction.Id); title.FontWeight = FontWeight.SemiBold; Place(heading, title, 1);
         var code = Text($"{_selectedLine:D2} / {(instruction.Category == "数学模型" ? "XYL" : instruction.Id)}");
         ToolTip.SetTip(code, instruction.Id); code.Foreground = EditorTheme.TextSub; code.FontSize = 11;
         Place(heading, code, 2);
@@ -35,7 +35,7 @@ internal sealed partial class XyrWorkflowPanel
             _firstInspectorField ??= box; fields.Add(parameter.Id, box);
             bool expression = parameter.Kind == XyrWorkflowParameterKind.Expression;
             bool condition = parameter.ExpectedBoolean == true;
-            Control value = expression ? InspectorExpression(box, id, condition, () =>
+            Control value = instruction.Category == XyrTimeEventInstructions.Category && !expression && !instruction.IsVariableTarget(parameter) ? box : expression ? InspectorExpression(box, id, condition, () =>
             { OpenFormula(id, box.Text ?? "", parameter.ExpectedBoolean, result => { box.Text = result; Apply(); }); }, async () =>
             {
                 var result = await OpenConditionDialog(box.Text ?? "", _selectedLine, id);

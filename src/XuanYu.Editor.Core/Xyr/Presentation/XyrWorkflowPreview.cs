@@ -26,8 +26,17 @@ public static class XyrWorkflowPreview
         var session = new SimulationSession(fields ? world ?? throw new InvalidOperationException("字段试运行需要项目场景。") : new WorldScene());
         XyrMechanismExecution result = default;
         session.MechanismExecuted += execution => result = execution;
-        var mode = session.RegisterWorkflow(new XyrMechanismDefinition("工作流试运行"),
-            1, 0, draft.Steps, registry, trace);
+        var definition = new XyrMechanismDefinition("工作流试运行");
+        var entry = XyrEventTrigger.Read(draft.Steps);
+        var mode = entry is null ? session.RegisterWorkflow(definition, 1, 0, draft.Steps, registry, trace)
+            : session.RegisterEventWorkflow(definition, draft.Steps, registry, trace);
+        if (entry is not null)
+        {
+            using var json = System.Text.Json.JsonDocument.Parse("{}");
+            var data = new XyrWorkflowEvent(entry.EventType, json.RootElement.Clone());
+            session.RegisterMechanism("试运行事件", 1, 0, tick => session.EventBus.Publish(tick.Tick, null, data));
+            display?.Invoke("事件试运行：隔离会话在 Tick 1 发布匹配类型的空载荷事件。");
+        }
         prepared?.Invoke(mode);
         display?.Invoke("执行模式：" + (mode switch
         {

@@ -44,6 +44,19 @@ public sealed partial class ProjectResources
         return file;
     }
 
+    public (IReadOnlyList<XyrWorkflowStep> Steps, XyrWorkflowRegistry Registry) LoadEnabledMechanism(Guid id)
+        => LoadEnabledMechanism(id, out _);
+
+    internal (IReadOnlyList<XyrWorkflowStep> Steps, XyrWorkflowRegistry Registry) LoadEnabledMechanism(Guid id, out string path)
+    {
+        path = InspectReferences().Find(id)
+            ?? throw new InvalidDataException($"启用机制资产已丢失或身份不唯一：{id:D}");
+        if (ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.XyrWorkflow)
+            throw new InvalidDataException($"启用资产不是机制：{id:D}");
+        var steps = XyrWorkflowJson.ReadDraft(File.ReadAllText(ResourcePath(path)));
+        return (steps, CreateXyrRegistryForWorkflow(steps));
+    }
+
     // 资产读写只加载实际引用的模型，避免无关损坏模型阻断已有机制。
     private XyrWorkflowRegistry CreateXyrRegistryForWorkflow(IReadOnlyList<XyrWorkflowStep> steps)
     {

@@ -7,12 +7,14 @@ public sealed class XyrWorkflowCompileContext
     private readonly Func<string, Expression> _evaluate;
     private readonly Func<string, Expression, Expression> _write;
     internal Expression World { get; }
+    internal Expression Mechanism { get; }
 
     internal XyrWorkflowCompileContext(Func<string, Expression> evaluate,
-        Func<string, Expression, Expression> write, Expression world)
+        Func<string, Expression, Expression> write, Expression world, Expression mechanism)
     {
         _evaluate = evaluate;
         _write = write;
+        Mechanism = mechanism;
         World = world;
     }
 

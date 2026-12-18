@@ -11,10 +11,16 @@ internal sealed partial class LeftProjectPanel
     internal ContextMenu BuildResourceMenu(ProjectFileNode? target = null)
     {
         MenuItem Item(string title, Func<Task> action) => ProjectMenuItem(title, () => RunAsync(action));
-        var open = Item("在专业工具中打开", () =>
+        var open = ProjectMenuItem("在专业工具中打开", () =>
         {
-            var node = target ?? SelectedNode;
-            if (node is not null && CanOpenToolResource(node)) ToolResourceOpenRequested?.Invoke(node.Path);
+            if ((target ?? SelectedNode) is { } node) OpenCurrentToolNode(node.Path);
+            return Task.CompletedTask;
+        });
+        var mechanism = Item("启用机制", () =>
+        {
+            var node = (target ?? SelectedNode)!;
+            _wb.SetMechanismEnabled(node.Path, !_wb.IsMechanismEnabled(node.Path));
+            ShowProjectTree(RequireResources().Project, true); RevealOperationResult(node.Path);
             return Task.CompletedTask;
         });
         var openScene = Item("加载场景", () => OpenSceneResourceAsync((target ?? SelectedNode)!));
@@ -35,7 +41,7 @@ internal sealed partial class LeftProjectPanel
         { if ((target ?? SelectedNode) is { } node) LocateInManager(node.Path); return Task.CompletedTask; });
         var append = Item("追加初始化资源…", AppendStarterAsync);
         var menu = new ContextMenu();
-        foreach (var entry in new object[] { open, openScene, saveScene, create, file, import, importDirectory, append, new Separator(),
+        foreach (var entry in new object[] { open, mechanism, openScene, saveScene, create, file, import, importDirectory, append, new Separator(),
             rename, cut, copy, paste, move, export, exportExperiment, delete, locate, new Separator(),
             ProjectMenuItem("刷新资源", RefreshProjectAsync), ProjectMenuItem("打开项目目录", ShowProjectDirectoryAsync),
             ProjectMenuItem("关闭项目", CloseProjectAsync) }) menu.Items.Add(entry);
@@ -51,7 +57,9 @@ internal sealed partial class LeftProjectPanel
             if (mixed) valid = single = false;
             var selected = target ?? SelectedNode;
             bool manage = active && CanManageFiles;
-            open.IsVisible = active && single && selected is { } node && CanOpenToolResource(node);
+            open.IsVisible = single && selected is { } node && CanOpenToolResource(node);
+            mechanism.IsVisible = manage && single && selected?.Kind == ProjectResourceKind.XyrWorkflow;
+            if (mechanism.IsVisible) mechanism.Header = _wb.IsMechanismEnabled(selected!.Path) ? "停用机制" : "启用机制";
             openScene.IsVisible = active && _worldTree && single && selected?.Kind == ProjectResourceKind.Scene;
             saveScene.IsVisible = active && _worldTree && single && selected is not null && IsActiveSceneNode(selected);
             create.IsVisible = file.IsVisible = import.IsVisible = importDirectory.IsVisible = append.IsVisible = active && !mixed;

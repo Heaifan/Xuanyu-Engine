@@ -66,11 +66,11 @@ internal sealed partial class XyrWorkflowPanel
         var marker = BuildBreakpointMarker(step.Id); Place(row, marker, 0); Place(row, grip, 1); WireDrag(grip, null, step.Id);
         var index = Text(line.ToString("D2")); index.Foreground = EditorTheme.TextMuted; Place(row, index, 2);
         Place(row, InstructionIcon(step.InstructionId), 3);
-        var name = Text(instruction.DisplayName); name.FontSize = 12; if (instruction.ModelInfo is not null || instruction.XysComponents is not null) name.Foreground = InstructionColor(instruction.Id); name.FontWeight = FontWeight.SemiBold; name.TextTrimming = TextTrimming.CharacterEllipsis; Place(row, name, 4); WireDrag(name, null, step.Id);
+        var name = Text(instruction.DisplayName); name.FontSize = 12; if (instruction.ModelInfo is not null || instruction.XysComponents is not null || instruction.Category == XyrTimeEventInstructions.Category) name.Foreground = InstructionColor(instruction.Id); name.FontWeight = FontWeight.SemiBold; name.TextTrimming = TextTrimming.CharacterEllipsis; Place(row, name, 4); WireDrag(name, null, step.Id);
         var border = new Border { Child = row, Height = 30, BorderThickness = new Thickness(1), Padding = new Thickness(7, 2), CornerRadius = new CornerRadius(3) };
         if (instruction.EditorKind == XyrWorkflowEditorKind.Condition) Place(row, BuildCondition(step, line, border), 5);
         else if (instruction.EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute or XyrWorkflowEditorKind.Output) Place(row, BuildAssignment(step, line, border), 5);
-        else if (instruction.ModelInfo is null && instruction.XysComponents is null)
+        else if (instruction.ModelInfo is null && instruction.XysComponents is null && instruction.Category != XyrTimeEventInstructions.Category)
         {
             var summary = Text(Summary(step, instruction)); summary.TextTrimming = TextTrimming.CharacterEllipsis; Place(row, summary, 5);
         }
@@ -83,7 +83,7 @@ internal sealed partial class XyrWorkflowPanel
         AttachRowMenu(row, border, step, instruction.HasBranches, line);
         WireDrop(border, y => y < border.Bounds.Height / 2 ? slot : slot with { Index = slot.Index + 1 });
         if (instruction.XysComponents is not null) return BuildXysRow(row, border, step, instruction, depth);
-        return instruction.ModelInfo is null ? border : BuildModelRow(row, border, step, instruction, depth);
+        return instruction.Category == XyrTimeEventInstructions.Category ? BuildTimeEventRow(row, border, step, instruction, depth) : instruction.ModelInfo is null ? border : BuildModelRow(row, border, step, instruction, depth);
     }
     private static void PaintRow(Border border, bool active)
     { border.Background = active ? EditorTheme.AccentSoft : EditorTheme.PanelBg; border.BorderBrush = active ? EditorTheme.Accent : WorkflowRowBorder; }

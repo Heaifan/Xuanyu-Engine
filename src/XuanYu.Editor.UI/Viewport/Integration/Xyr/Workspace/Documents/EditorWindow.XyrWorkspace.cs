@@ -12,7 +12,7 @@ public sealed partial class EditorWindow
         HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
     private bool _workflowMode;
     internal bool IsWorkflowView => _workflowMode && _wb.CurrentId == PageId.Simulation &&
-        !_wb.IsSimulating && _wb.Project.Current is not null;
+        _wb.Project.Current is not null;
 
     private void AttachWorkflowView(Grid workspace)
     {
@@ -28,8 +28,8 @@ public sealed partial class EditorWindow
     }
     private void OpenWorkflowView()
     {
-        if (_wb.IsSimulating || _wb.Project.Current is null)
-        { _wb.Log.Write("[XYR/导航] 请先打开项目并停止模拟。"); return; }
+        if (_wb.Project.Current is null)
+        { _wb.Log.Write("[XYR/导航] 请先打开项目。"); return; }
         _simulationLabMode = false;
         if (_workflowHost.Content is not XyrWorkflowPanel panel)
         { panel = new XyrWorkflowPanel(_wb.Project.Resources!, _leftPanel.ProjectPanel, text => _wb.Log.Write(text), _workspaceLog,
@@ -54,8 +54,8 @@ public sealed partial class EditorWindow
     {
         if (ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.XyrWorkflow)
             return false;
-        if (_wb.IsSimulating || _wb.Project.Current is null)
-        { _wb.Log.Write("[XYR/导航] 请先打开项目并停止模拟。"); return true; }
+        if (_wb.Project.Current is null)
+        { _wb.Log.Write("[XYR/导航] 请先打开项目。"); return true; }
         OpenWorkflowView();
         if (_workflowHost.Content is XyrWorkflowPanel panel) panel.OpenAsset(path);
         return true;

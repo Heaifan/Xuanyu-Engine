@@ -23,7 +23,8 @@ internal sealed partial class LeftProjectPanel
         ResourceSelectionChanged?.Invoke();
     }
 
-    private bool CanOpenToolResource(ProjectFileNode node) => !node.IsDirectory && !_wb.IsSimulating &&
+    private bool CanOpenToolResource(ProjectFileNode node) => !node.IsDirectory &&
+        (!_wb.IsSimulating || node.Kind == ProjectResourceKind.XyrWorkflow) &&
         Context.Resources is { } resources && (node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow ||
         resources.Graphics.Contains(node.Path) && node.Kind == ProjectResourceKind.Vector || node.Kind == ProjectResourceKind.Json && resources.IsEntityPackageFile(node.Path));
 

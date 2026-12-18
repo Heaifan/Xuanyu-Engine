@@ -57,7 +57,7 @@ public sealed partial class EditorWindow
             _worldEntityMode = false;
         if (_wb.CurrentId != PageId.Simulation || _wb.Project.Current is null)
             _simulationLabMode = false;
-        if (_wb.CurrentId != PageId.Simulation || _wb.Project.Current is null || _wb.IsSimulating)
+        if (_wb.CurrentId != PageId.Simulation || _wb.Project.Current is null)
             _workflowMode = false;
         bool workflow = IsWorkflowView;
         bool entity = IsWorldEntityView, lab = IsSimulationLabView, full = tools || entity || lab || workflow;

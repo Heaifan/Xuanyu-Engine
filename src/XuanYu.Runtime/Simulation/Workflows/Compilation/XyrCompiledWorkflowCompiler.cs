@@ -1,6 +1,5 @@
 using System.Linq.Expressions;
 using XuanYu.Core.Xyl;
-using XuanYu.World;
 
 namespace XuanYu.Runtime;
 
@@ -29,13 +28,13 @@ public static class XyrCompiledWorkflowCompiler
     internal static XyrCompiledWorkflowProgram? TryCompileValidated(IReadOnlyList<XyrWorkflowStep> steps,
         XyrWorkflowProgram interpreted, XyrWorkflowRegistry registry, bool partition, out string? reason)
     {
-        steps = XyrPeriodicTrigger.Body(steps);
+        steps = XyrEventTrigger.Body(steps);
         reason = UnsupportedStep(steps, registry, interpreted.PreparedInstructions);
         if (reason is not null) return null;
         var builder = new XyrCompiledWorkflowBuilder(partition, registry, interpreted.PreparedInstructions);
         var body = builder.BuildBlock(steps);
-        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>, WorldScene>>(
-            body, builder.Slots, builder.Outputs, builder.World).Compile();
+        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>, XyrMechanismContext>>(
+            body, builder.Slots, builder.Outputs, builder.Mechanism).Compile();
         return new XyrCompiledWorkflowProgram(builder.CreateLayout(), run, interpreted,
             XyrWorkflowOutputCapacity.Determine(steps));
     }

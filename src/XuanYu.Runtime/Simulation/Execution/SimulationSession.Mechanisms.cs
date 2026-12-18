@@ -19,6 +19,8 @@ public sealed partial class SimulationSession
         Func<XyrMechanismContext, XyrMechanismResult> execute)
     {
         var result = execute(context);
-        MechanismExecuted?.Invoke(new XyrMechanismExecution(context.Definition.Id, context.Tick, result));
+        var execution = new XyrMechanismExecution(context.Definition.Id, context.Tick, result);
+        RecordMechanismExecution(execution);
+        MechanismExecuted?.Invoke(execution);
     }
 }

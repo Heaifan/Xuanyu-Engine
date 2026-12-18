@@ -34,7 +34,7 @@ internal sealed partial class TopToolRow
     internal void SetWorkflowActive(bool active) { _workflowActive = active; RefreshSimulationLabVisibility(); }
     private void RefreshWorkflowVisibility()
     {
-        bool ready = _wb.CurrentId == PageId.Simulation && _wb.Project.Current is not null && !_wb.IsSimulating;
+        bool ready = _wb.CurrentId == PageId.Simulation && _wb.Project.Current is not null;
         _workflowTools.IsVisible = ready && _workflowActive;
         if (_openWorkflow is { } entry) entry.IsVisible = ready;
     }

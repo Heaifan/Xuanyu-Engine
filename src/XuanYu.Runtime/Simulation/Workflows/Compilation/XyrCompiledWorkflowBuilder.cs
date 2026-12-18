@@ -1,6 +1,5 @@
 using System.Linq.Expressions;
 using XuanYu.Core.Xyl;
-using XuanYu.World;
 
 namespace XuanYu.Runtime;
 
@@ -14,7 +13,8 @@ internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWork
     private bool _linear;
     private Dictionary<string, ParameterExpression>? _activeLocals;
     private List<ParameterExpression>? _declaredLocals;
-    internal ParameterExpression World { get; } = Expression.Parameter(typeof(WorldScene), "world");
+    internal ParameterExpression Mechanism { get; } = Expression.Parameter(typeof(XyrMechanismContext), "mechanism");
+    internal Expression World => Expression.Property(Mechanism, nameof(XyrMechanismContext.World));
     internal ParameterExpression Slots { get; } = Expression.Parameter(typeof(XyrVariableSlots), "slots");
     internal ParameterExpression Outputs { get; } = Expression.Parameter(typeof(Dictionary<string, XylValue>), "outputs");
 
@@ -39,9 +39,9 @@ internal sealed partial class XyrCompiledWorkflowBuilder(bool partition, XyrWork
             return BuildScopedBlock(steps, depth);
 
         // 分段委托共享同一次执行的变量槽位与输出，不创建新执行帧。
-        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>, WorldScene>>(
-            BuildScopedBlock(steps, 0), Slots, Outputs, World).Compile();
-        return Expression.Invoke(Expression.Constant(run), Slots, Outputs, World);
+        var run = Expression.Lambda<Action<XyrVariableSlots, Dictionary<string, XylValue>, XyrMechanismContext>>(
+            BuildScopedBlock(steps, 0), Slots, Outputs, Mechanism).Compile();
+        return Expression.Invoke(Expression.Constant(run), Slots, Outputs, Mechanism);
     }
 
     private Expression BuildStep(XyrWorkflowStep step, int depth) => step.InstructionId switch

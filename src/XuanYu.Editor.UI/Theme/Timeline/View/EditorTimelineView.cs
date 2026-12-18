@@ -52,10 +52,13 @@ internal sealed partial class EditorTimelineView : EditorTimelineSurface
         base.OnPointerPressed(e);
         var point = e.GetCurrentPoint(this);
         if (point.Position.X < Names && point.Properties.IsLeftButtonPressed &&
-            point.Position.Y >= TimeHeaderHeight && point.Position.Y < TimeHeaderHeight + EditorTimelineChrome.TrackHeight)
-        { _tracksExpanded = !_tracksExpanded; Notify(); e.Handled = true; return; }
+            point.Position.Y >= TimeHeaderHeight && RowAt(point.Position.Y) == 0)
+        { _tracksExpanded = !_tracksExpanded; _trackOffset = 0; Notify(); e.Handled = true; return; }
+        if (point.Position.X < Names && point.Properties.IsLeftButtonPressed &&
+            point.Position.Y >= TimeHeaderHeight && _tracksExpanded && RowAt(point.Position.Y) == 4)
+        { _mechanismsExpanded = !_mechanismsExpanded; _trackOffset = Math.Min(_trackOffset, MaxTrackOffset); Notify(); e.Handled = true; return; }
         if (point.Position.X < Names || (!point.Properties.IsLeftButtonPressed && !point.Properties.IsMiddleButtonPressed)) return;
-        if (point.Properties.IsLeftButtonPressed && TryPickEvents(point.Position))
+        if (point.Properties.IsLeftButtonPressed && (TryPickMechanism(point.Position, e.ClickCount) || TryPickEvents(point.Position)))
         { e.Handled = true; return; }
         Focus(); _lastX = point.Position.X;
         _panning = point.Properties.IsMiddleButtonPressed; _scrubbing = !_panning;
@@ -86,7 +89,8 @@ internal sealed partial class EditorTimelineView : EditorTimelineSurface
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
-        if (_scrubbing || _panning || e.Delta.Y == 0 || e.GetPosition(this).X < Names) return;
+        if (_scrubbing || _panning || e.Delta.Y == 0) return;
+        if (e.GetPosition(this).X < Names) { ScrollTracks(e.Delta.Y); e.Handled = true; return; }
         if (e.KeyModifiers.HasFlag(KeyModifiers.Shift)) _window.Pan(-e.Delta.Y * .15);
         else _window.Zoom(Math.Pow(.8, e.Delta.Y), Fraction(e.GetPosition(this).X));
         Notify(); e.Handled = true;

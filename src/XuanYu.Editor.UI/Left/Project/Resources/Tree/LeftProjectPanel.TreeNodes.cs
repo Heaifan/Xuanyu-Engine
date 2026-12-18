@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
@@ -19,6 +20,16 @@ internal sealed partial class LeftProjectPanel
         // 自定义引导线已负责缩进；禁用该资源树的 Fluent 原生缩进。
         item.Resources["TreeViewItemIndent"] = 0d;
         _nodes.Add(node.Path, item);
+        if (node.Kind == ProjectResourceKind.XyrWorkflow)
+            item.ContextRequested += (_, e) =>
+            {
+                if (e.Handled || !_wb.IsSimulating || !CanOpenToolResource(node)) return;
+                if (e.Source is not Control source ||
+                    !ReferenceEquals(new[] { source }.Concat(source.GetVisualAncestors().OfType<Control>())
+                        .OfType<TreeViewItem>().FirstOrDefault(), item)) return;
+                e.Handled = true;
+                BuildResourceMenu(node).Open(item);
+            };
         if (!node.IsDirectory)
             item.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
             {
@@ -31,7 +42,15 @@ internal sealed partial class LeftProjectPanel
         if (item.Header is Control header)
         {
             ToolTip.SetTip(header, node.Name); BindResourceHeader(header, node); BindSceneHeader(header, node, activeScene);
-            if (header is Grid grid && grid.Children.OfType<TextBlock>().FirstOrDefault() is { } title) title.TextTrimming = TextTrimming.None;
+            if (header is Grid grid && grid.Children.OfType<TextBlock>().FirstOrDefault() is { } title)
+            {
+                title.TextTrimming = TextTrimming.None;
+                if (node.Kind == ProjectResourceKind.XyrWorkflow && _wb.IsMechanismEnabled(node.Path))
+                {
+                    title.Text = node.Name + " · 已启用";
+                    title.Foreground = new SolidColorBrush(Color.Parse("#C58A32"));
+                }
+            }
         }
         bool[] next = depth == 0 ? [] : [..guides, !last];
         var children = node.Children.Where(child => _visiblePaths.Contains(child.Path)).ToArray();

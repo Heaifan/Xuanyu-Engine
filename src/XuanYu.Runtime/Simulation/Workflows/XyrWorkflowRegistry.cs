@@ -55,13 +55,7 @@ public sealed class XyrWorkflowRegistry
             Compile = (step, context) => context.SetVariable(step.Arguments["name"],
                 Expression.Call(((Func<XylValue, XylValue>)Absolute).Method, context.Evaluate(step.Arguments["value"])))
         });
-        registry.Register(new(XyrPeriodicTrigger.InstructionId, "周期触发", "触发",
-            [new("periodTicks", "执行周期", XyrWorkflowParameterKind.Name)
-                { DefaultValue = "1", Help = "正整数 Tick，模拟启动时确定。" },
-             new("order", "执行顺序", XyrWorkflowParameterKind.Name)
-                { DefaultValue = "0", Help = "整数，数值较小的机制先执行。" }], false,
-            (_, _) => throw new InvalidOperationException("周期触发是入口声明，不能作为业务指令执行。"))
-        { Description = "声明机制的周期和执行顺序。" });
+        XyrTimeEventInstructions.Register(registry);
         registry.HasDefaultInstructions = true;
         return registry;
     }

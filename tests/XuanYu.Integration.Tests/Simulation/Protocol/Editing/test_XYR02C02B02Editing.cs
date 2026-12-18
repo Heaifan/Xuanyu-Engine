@@ -22,8 +22,8 @@ public sealed class test_XYR02C02B02Editing
         {
             var def = _registry.Get(item.GetProperty("id").GetString()!);
             Assert.False(string.IsNullOrWhiteSpace(def.Description));
-            int index = def.Category == "触发" ? 0 : _draft.Steps.Count;
-            var step = _draft.Insert(XyrWorkflowSlot.Root(index), def);
+            var draft = new XyrWorkflowDraft();
+            var step = draft.Insert(XyrWorkflowSlot.Root(0), def);
             foreach (var p in item.GetProperty("parameters").EnumerateArray())
             {
                 Assert.False(string.IsNullOrWhiteSpace(p.GetProperty("help").GetString()));
@@ -31,8 +31,13 @@ public sealed class test_XYR02C02B02Editing
             }
         }
         Assert.False(_registry.Get("math.abs").Parameters.Single(p => p.Id == "value").ExpectedBoolean);
-        Assert.Equal("触发", _registry.Get(_draft.Steps[0].InstructionId).Category);
-        XyrWorkflowPreview.Run(_draft, _registry);
+        foreach (string id in new[] { "trigger.periodic", "trigger.event" })
+        {
+            var draft = new XyrWorkflowDraft();
+            draft.Insert(XyrWorkflowSlot.Root(0), _registry.Get(id));
+            draft.Insert(XyrWorkflowSlot.Root(1), _registry.Get("output"));
+            XyrWorkflowPreview.Run(draft, _registry);
+        }
         Export("instructions.json", catalog);
     }
 

@@ -10,7 +10,7 @@ internal sealed partial class XyrCompiledWorkflowBuilder
         var instruction = prepared?.GetValueOrDefault(step.Id) ?? registry.Get(step.InstructionId);
         var emit = instruction.Compile!;
         if (_activeLocals is not { Count: > 0 } locals)
-            return emit(step, new(BuildFormula, (name, value) => BuildWrite(IndexOf(name), value), World));
+            return emit(step, new(BuildFormula, (name, value) => BuildWrite(IndexOf(name), value), World, Mechanism));
 
         // 发射器可先构造读表达式再安排写入。按实际写集处理同名局部，不能依赖构造顺序。
         var reads = new Dictionary<Expression, (string Name, int Position)>();
@@ -27,7 +27,7 @@ internal sealed partial class XyrCompiledWorkflowBuilder
             return BuildWrite(IndexOf(name), value);
         }
         var body = emit(step, new(source => XylExpressionCompiler.Build(XylExpression.Parse(source), ReadNative),
-            WriteNative, World));
+            WriteNative, World, Mechanism));
         if (writes.Count == 0) return body;
 
         // 即使写入是有条件的，未写入路径也必须能从槽中读到进入步骤前的值。

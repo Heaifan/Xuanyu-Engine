@@ -24,6 +24,8 @@ internal sealed class XyrScheduler
         else _entries.Insert(index, entry);
     }
 
+    public void Remove(string id) => _entries.RemoveAll(entry => entry.Id == id);
+
     public void Execute(WorldScene world, long tick, int tickRate, XyrRandomService random)
     {
         foreach (var entry in _entries)

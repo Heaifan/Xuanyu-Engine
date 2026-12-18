@@ -55,10 +55,12 @@ public sealed partial class SimulationSession
         UnbindEventMechanisms();
         RunningWorld = null;
         _history = null;
+        _mechanismHistory = null;
         IsPaused = false;
         _eventQueue = null;
         _eventBus = null;
         _random = null;
+        ClearRunWorkflows();
     }
 
     private WorldScene RequireWorld() => RunningWorld ??

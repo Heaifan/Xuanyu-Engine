@@ -8,7 +8,7 @@ internal sealed partial class EditorTimelineView
 {
     private long? _historyStart;
     private IReadOnlyList<XyrScheduledEvent> _historyEvents = [];
-    private double HistoryY => TimeHeaderHeight + 3.5 * Track;
+    private double HistoryY => RowTop(3) + Track / 2;
 
     public void SetHistoryStart(long? tick)
     {

@@ -28,7 +28,7 @@ public sealed partial class Workbench
     public void StartSimulation()
     {
         ViewportCamera? editorCamera = ActiveCamera;
-        Simulation.Start(SimulationSeed);
+        StartProjectSimulation();
         Simulation.EnableHistory(600);
         _simulationReturnPage = CurrentId;
         RuntimeSelectedId = null;
@@ -44,7 +44,7 @@ public sealed partial class Workbench
     public void StopSimulation()
     {
         double seconds = Simulation.ElapsedSeconds;
-        Simulation.Stop();
+        Simulation.Stop(); _runMechanismTracks.Clear();
         RuntimeSelectedId = null;
         _runtimeBridge = null;
         _runtimeCamera = null;

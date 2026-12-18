@@ -47,6 +47,7 @@ internal sealed partial class SimulationTimelinePanel : Border
         _view.SeekStarted += menu.PauseForTimelineSeek;
         menu.TimelineCursor = () => _view.Window.CursorTick;
         _view.EventsPicked += OpenEventDetails;
+        _view.MechanismsPicked += OpenMechanismDetails;
         Refresh();
     }
 
@@ -82,6 +83,7 @@ internal sealed partial class SimulationTimelinePanel : Border
         bool eventsChanged = _events.Refresh(_wb.Simulation);
         _binding.Window.SetContentEnd(_events.LastDueTick);
         if (eventsChanged || reset) RefreshEvents(reset);
+        _view.SetMechanisms(_wb.RunMechanismTracks, session.MechanismHistory);
         _view.SetHistoryStart(session.OldestHistoryTick);
         if (changed || eventsChanged || reset) _view.BindWindow(_binding.Window);
     }

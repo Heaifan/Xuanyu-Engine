@@ -56,6 +56,29 @@ public sealed partial class Workbench
         }
     }
 
+    private void StartProjectSimulation()
+    {
+        RequireProjectEdit();
+        _runMechanismTracks.Clear();
+        try
+        {
+            if (Project.Resources is { } resources)
+                foreach (Guid id in Project.Current!.Manifest.EnabledMechanismIds ?? [])
+                {
+                    var (steps, registry) = resources.LoadEnabledMechanism(id, out string path);
+                    RegisterTimelineMechanism(path, id, steps, registry);
+                }
+            Simulation.Start(SimulationSeed);
+        }
+        catch
+        {
+            if (Simulation.IsRunning) Simulation.Stop();
+            else Simulation.ClearRunWorkflows();
+            _runMechanismTracks.Clear();
+            throw;
+        }
+    }
+
     private void RequireProjectEdit()
     { if (IsSimulating) throw new InvalidOperationException("请先停止模拟。"); }
 

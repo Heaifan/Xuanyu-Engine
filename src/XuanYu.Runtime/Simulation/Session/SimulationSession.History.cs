@@ -5,9 +5,31 @@ namespace XuanYu.Runtime;
 public sealed partial class SimulationSession
 {
     private sealed record HistoryFrame(long Tick, WorldScene World, XyrEventQueue.Checkpoint Queue,
-        long Sequence, long SubscriptionRevision, XyrRandomState RandomState);
+        long Sequence, long SubscriptionRevision, XyrRandomState RandomState, long MechanismSequence);
     private LinkedList<HistoryFrame>? _history;
     private int _historyCapacity;
+    private LinkedList<(long Sequence, XyrMechanismExecution Execution)>? _mechanismHistory;
+    private long _mechanismSequence;
+    public IEnumerable<XyrMechanismExecution> MechanismHistory =>
+        _mechanismHistory?.Select(entry => entry.Execution) ?? Enumerable.Empty<XyrMechanismExecution>();
+
+    private void RecordMechanismExecution(XyrMechanismExecution execution)
+    {
+        if (_mechanismHistory is { } records) records.AddLast((++_mechanismSequence, execution));
+    }
+
+    private void TrimMechanismHistory(long oldestTick)
+    {
+        while (_mechanismHistory?.First is { } first && first.Value.Execution.Tick < oldestTick)
+            _mechanismHistory.RemoveFirst();
+    }
+
+    private void RestoreMechanismHistory(long sequence)
+    {
+        while (_mechanismHistory?.Last is { } last && last.Value.Sequence > sequence)
+            _mechanismHistory.RemoveLast();
+        _mechanismSequence = sequence;
+    }
     public long? OldestHistoryTick => _history?.First is { } first &&
         first.Value.SubscriptionRevision == EventBus.SubscriptionRevision ? first.Value.Tick : null;
 
@@ -19,6 +41,8 @@ public sealed partial class SimulationSession
         if (_history is not null) throw new InvalidOperationException("历史记录已启用。");
         _historyCapacity = capacity;
         _history = new();
+        _mechanismHistory = new();
+        _mechanismSequence = 0;
         EventQueue.EnableHistory();
     }
 
@@ -28,11 +52,12 @@ public sealed partial class SimulationSession
         long revision = EventBus.SubscriptionRevision;
         if (history.Last is { } last && last.Value.SubscriptionRevision != revision) history.Clear();
         var frame = new HistoryFrame(TickCount, world.Clone(), EventQueue.CaptureCheckpoint(),
-            EventBus.LastSequence, revision, Random.CaptureState());
+            EventBus.LastSequence, revision, Random.CaptureState(), _mechanismSequence);
         history.AddLast(frame);
         if (history.Count > _historyCapacity) history.RemoveFirst();
         var first = history.First!.Value;
         EventQueue.TrimDispatched(first.Queue.DispatchCount, first.Tick);
+        TrimMechanismHistory(first.Tick);
     }
 
     public bool TryRestoreHistory(long tick)
@@ -47,6 +72,7 @@ public sealed partial class SimulationSession
         EventQueue.RestoreCheckpoint(frame.Queue);
         EventBus.RestoreSequence(frame.Sequence);
         Random.RestoreState(frame.RandomState);
+        RestoreMechanismHistory(frame.MechanismSequence);
         TickCount = frame.Tick;
         // 目标是完整 Tick 边界，旧墙钟累计量不能带入新的运行分支。
         _pendingTickUnits = 0m;

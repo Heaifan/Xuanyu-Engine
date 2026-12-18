@@ -11,6 +11,7 @@ internal sealed partial class XyrWorkflowPanel
 {
     private static readonly IBrush VariableColor = new SolidColorBrush(Color.Parse("#2868B2")),
         BranchColor = new SolidColorBrush(Color.Parse("#BA8B36")), OutputColor = new SolidColorBrush(Color.Parse("#258B66"));
+    private static readonly IBrush TimeEventColor = new SolidColorBrush(Color.Parse("#C58A32"));
     private static readonly IBrush ModelColor = new SolidColorBrush(Color.Parse("#8056AE"));
     private static readonly IBrush WorkflowRowBorder = new SolidColorBrush(Color.Parse("#B9C4D1"));
     private static readonly Geometry VariableIcon = Geometry.Parse("M9 3H2V14H13V8 M7 10L8 7L13 2L15 4L10 9Z"),
@@ -42,10 +43,10 @@ internal sealed partial class XyrWorkflowPanel
         return canvas;
     }
     private IBrush InstructionColor(string id) => _registry.Get(id).Category switch
-    { "变量与数据" or "数学" => VariableColor, "流程控制" => BranchColor, "输出与诊断" or "实体数据" => OutputColor, "数学模型" => ModelColor, _ => EditorTheme.TextSub };
+    { "变量与数据" or "数学" => VariableColor, "流程控制" => BranchColor, "输出与诊断" or "实体数据" => OutputColor, "数学模型" => ModelColor, XyrTimeEventInstructions.Category => TimeEventColor, _ => EditorTheme.TextSub };
     private Control InstructionIcon(string id) => new Path
     {
-        Data = id == "xys.read" ? XysReadIcon : id == "xys.write" ? XysWriteIcon :
+        Data = _registry.Get(id).Category == XyrTimeEventInstructions.Category ? TimeEventIcon(id) : id == "xys.read" ? XysReadIcon : id == "xys.write" ? XysWriteIcon :
             _registry.Get(id).ModelInfo is not null ? ModelIcon : _registry.Get(id).EditorKind switch
         {
             XyrWorkflowEditorKind.Variable => VariableIcon, XyrWorkflowEditorKind.Condition => BranchIcon,

@@ -9,9 +9,10 @@ public sealed class test_XYR02R01C01Definition
     public void Registry_ExposesInstructionMetadata()
     {
         var registry = XyrWorkflowRegistry.CreateDefault();
-        Assert.Equal(new[] { "if", "math.abs", "output", "set",
-            registry.Instructions.Single(i => i.Category == "触发").Id }.OrderBy(id => id, StringComparer.Ordinal),
+        Assert.Equal(new[] { "event.cancel", "event.publish", "event.schedule", "if", "math.abs",
+            "output", "set", "time.delta", "time.now", "trigger.event", "trigger.periodic" },
             registry.Instructions.Select(i => i.Id).OrderBy(id => id, StringComparer.Ordinal));
+        Assert.Equal(7, registry.Instructions.Count(i => i.Category == XyrTimeEventInstructions.Category));
         Assert.True(registry.Get("if").HasBranches);
         Assert.Equal(XyrWorkflowParameterKind.Expression, Assert.Single(registry.Get("if").Parameters).Kind);
         Assert.False(registry.Get("set").HasBranches);

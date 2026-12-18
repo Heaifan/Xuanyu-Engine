@@ -25,13 +25,13 @@ internal sealed partial class EditorTimelineView
         _window.Locate(item.DueTick); Notify();
     }
 
-    private double EventY => TimeHeaderHeight + 2.5 * Track;
+    private double EventY => RowTop(2) + Track / 2;
     private IEnumerable<XyrScheduledEvent> InView() => _events.Where(item =>
         item.DueTick >= _window.Start && item.DueTick <= _window.Start + _window.Span);
 
     private bool TryPickEvents(Point point)
     {
-        if (!_tracksExpanded || Math.Abs(point.Y - EventY) > Track / 2) return false;
+        if (point.Y < TimeHeaderHeight || !_tracksExpanded || Math.Abs(point.Y - EventY) > Track / 2) return false;
         var hits = InView().Where(item => Math.Abs(X(item.DueTick) - point.X) <= 8).ToArray();
         if (hits.Length == 0) return false;
         LocateEvent(hits[0]); EventsPicked?.Invoke(hits);
@@ -40,7 +40,7 @@ internal sealed partial class EditorTimelineView
 
     private void DrawEventMarkers(DrawingContext context, Rect lane)
     {
-        if (!_tracksExpanded || EventY + 7 > Bounds.Height) return;
+        if (!_tracksExpanded || EventY + 7 < TimeHeaderHeight || EventY - 7 > Bounds.Height) return;
         using (context.PushClip(lane))
         {
             if (_events.Count == 0)
