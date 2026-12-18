@@ -7,6 +7,15 @@ $root = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path -LiteralPath (Join-Path $root 'XuanYuEngine.sln'))) {
     throw 'XYT must be located in the XuanYuEngine repository.'
 }
+if ($Run) {
+    Write-Host '========== XYE 工程治理门禁 ==========' -ForegroundColor Cyan
+    & (Join-Path $PSScriptRoot 'Governance/Engine/Run.ps1') -Root $root -Mode Full
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host '[FAIL] 治理门禁未通过，停止验收' -ForegroundColor Red
+        exit 1
+    }
+    Write-Host '[PASS] 工程治理检查通过' -ForegroundColor Green
+}
 $changes = Get-XytChanges -Root $root -Base $Base
 $plan = Get-XytPlan -Changes $changes -Full:$Full
 if (-not $Run -or $plan.Status -eq 'BLOCKED') {
