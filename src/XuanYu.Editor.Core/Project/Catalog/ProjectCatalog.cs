@@ -20,7 +20,11 @@ public static class ProjectCatalog
             if (entry is DirectoryInfo child) children.Add(ReadDirectory(child, child.Name));
             else if (ProjectResourceTypes.Classify(entry.Name, false) == ProjectResourceKind.IdentityMetadata)
                 metadataBytes += ((FileInfo)entry).Length;
-            else children.Add(new ProjectFileNode(entry.FullName, entry.Name, false, ((FileInfo)entry).Length, []));
+            else children.Add(new ProjectFileNode(entry.FullName, entry.Name, false, ((FileInfo)entry).Length, [])
+            {
+                IsXysPackage = ProjectResourceTypes.Classify(entry.Name, false) == ProjectResourceKind.Json &&
+                    ProjectFileNode.HasXysFormat(entry.FullName)
+            });
         }
         return new ProjectFileNode(directory.FullName, name, true,
             metadataBytes + children.Sum(node => node.Bytes), children);

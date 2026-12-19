@@ -60,10 +60,12 @@ public static class ProjectWorkspaceScope
                 if (Include(child, scope, branch, paths)) included = true;
             if (branch == ProjectResourceScope.All && node.Children.Count == 0) included = true;
         }
+        else if (scope == ProjectResourceScope.Entities)
+            included = node.IsXysPackage;
         else if (!included)
             included = scope switch
             {
-                ProjectResourceScope.World => node.Kind == ProjectResourceKind.Scene,
+                ProjectResourceScope.World => node.Kind == ProjectResourceKind.Scene || node.IsXysPackage,
                 ProjectResourceScope.Terrain => node.Kind == ProjectResourceKind.Elevation,
                 ProjectResourceScope.Graphics => node.Kind == ProjectResourceKind.Vector,
                 ProjectResourceScope.Simulation => node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow || ProjectResourceTypes.IsXylModel(node.Kind),

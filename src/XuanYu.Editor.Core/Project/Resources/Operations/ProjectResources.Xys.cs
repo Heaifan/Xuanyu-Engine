@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.Json;
 using XuanYu.Editor.Xys;
 using XuanYu.World.Xys;
 
@@ -10,22 +9,21 @@ public sealed partial class ProjectResources
     private string EntityRoot => Path.Combine(Project.RootPath, "Entities");
 
     private IEnumerable<string> EntityJsonFiles() => ProjectCatalog.Read(Project).Descendants()
-        .Where(node => node.Kind == ProjectResourceKind.Json && Inside(EntityRoot, node.Path)).Select(node => node.Path);
+        .Where(node => node.Kind == ProjectResourceKind.Json).Select(node => node.Path);
 
-    public IReadOnlyList<string> EntityPackageFiles() => EntityJsonFiles().Where(IsEntityPackageFile)
+    public IReadOnlyList<string> EntityPackageFiles() => ProjectCatalog.Read(Project).Descendants()
+        .Where(node => node.IsXysPackage).Select(node => node.Path)
         .OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
 
     public bool IsEntityPackageFile(string path)
     {
-        if (!Inside(EntityRoot, path) || ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.Json)
+        if (!Inside(Project.RootPath, path) || ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.Json)
             return false;
         try
         {
-            using var json = JsonDocument.Parse(File.ReadAllText(path));
-            return json.RootElement.ValueKind == JsonValueKind.Object && json.RootElement.TryGetProperty("format", out var format) &&
-                format.ValueKind == JsonValueKind.String && format.GetString() == "XYS";
+            return ProjectFileNode.HasXysFormat(ResourcePath(path));
         }
-        catch (Exception error) when (error is JsonException or IOException or UnauthorizedAccessException) { return false; }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { return false; }
     }
 
     public string? DefaultEntityPackage()
@@ -67,7 +65,7 @@ public sealed partial class ProjectResources
     public string UpdateEntityPackage(Guid id, XysEditDocument document)
     {
         var matches = EntityJsonFiles().Where(path => ReadRegistered(path) == id).Take(2).ToArray();
-        if (matches.Length != 1) throw new InvalidOperationException("实体资源已删除、移出 Entities 或身份重复，请另存为。");
+        if (matches.Length != 1) throw new InvalidOperationException("实体资源已删除、移出项目 或身份重复，请另存为。");
         string path = ResourcePath(matches[0]);
         document.Save(path);
         return path;
@@ -75,7 +73,7 @@ public sealed partial class ProjectResources
 
     private void RequireEntityPackage(string path)
     {
-        if (!Inside(EntityRoot, path) || ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.Json)
-            throw new ArgumentException("请选择当前项目 Entities 内的 JSON 资源。");
+        if (ProjectResourceTypes.Classify(Path.GetFileName(path), false) != ProjectResourceKind.Json)
+            throw new ArgumentException("请选择当前项目内的 JSON 资源。");
     }
 }

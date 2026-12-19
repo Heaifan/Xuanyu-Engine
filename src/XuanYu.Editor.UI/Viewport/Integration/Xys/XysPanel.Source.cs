@@ -8,6 +8,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XysPanel
 {
     internal ProjectResources? ProjectStorage { get; set; }
+    internal Action? ResourcePackageCreated { get; set; }
     private Guid? _packageId;
     private ProjectResources RequireProjectStorage() => ProjectStorage ?? throw new InvalidOperationException("请先打开项目。");
 
@@ -77,6 +78,7 @@ internal sealed partial class XysPanel
                     string path = current.CreateEntityPackage(name.Text ?? "", _document);
                     _packageId = current.ReadIdentity(path)!.Value; _path = path;
                     RefreshPackageCaption(); Status("已保存项目资源：" + path);
+                    ResourcePackageCreated?.Invoke();
                 });
                 return;
             }

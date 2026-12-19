@@ -28,6 +28,7 @@ public sealed partial class EditorWindow
         if (_wb.IsSimulating || _wb.Project.Current is null)
         { _wb.Log.Write("[XYS/导航] 请先打开项目并停止模拟。"); return; }
         var panel = _xyv.GetWorldEntityWorkspace();
+        panel.ResourcePackageCreated = () => { _ = ProjectCommands.RefreshProjectAsync(); };
         _worldEntityHost.Content = panel;
         _topBar.SetWorldEntityContent(panel.Toolbar);
         _worldEntityMode = true;

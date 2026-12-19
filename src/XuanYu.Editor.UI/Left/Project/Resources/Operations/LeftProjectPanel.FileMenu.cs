@@ -29,7 +29,7 @@ internal sealed partial class LeftProjectPanel
         var file = Item("新建文件", () => NewResourceAsync(target));
         var import = Item("导入文件", () => ImportResourcesAsync(target));
         var importDirectory = Item("导入文件夹", () => ImportDirectoryAsync(target));
-        var rename = Item("重命名文件    F2", () => RenameResourceAsync(target));
+        var rename = Item("重命名    F2", () => RenameResourceAsync(target));
         var cut = Item("剪切    Ctrl+X", () => CopyResourcesAsync(target, true));
         var copy = Item("复制    Ctrl+C", () => CopyResourcesAsync(target, false));
         var paste = Item("粘贴    Ctrl+V", () => PasteResourcesAsync(target));
@@ -40,11 +40,13 @@ internal sealed partial class LeftProjectPanel
         var locate = Item("在资源管理器中定位", () =>
         { if ((target ?? SelectedNode) is { } node) LocateInManager(node.Path); return Task.CompletedTask; });
         var append = Item("追加初始化资源…", AppendStarterAsync);
-        var menu = new ContextMenu();
-        foreach (var entry in new object[] { open, mechanism, openScene, saveScene, create, file, import, importDirectory, append, new Separator(),
-            rename, cut, copy, paste, move, export, exportExperiment, delete, locate, new Separator(),
-            ProjectMenuItem("刷新资源", RefreshProjectAsync), ProjectMenuItem("打开项目目录", ShowProjectDirectoryAsync),
-            ProjectMenuItem("关闭项目", CloseProjectAsync) }) menu.Items.Add(entry);
+        var creation = ResourceMenuGroup("新建与导入", create, file, import, importDirectory, append);
+        var operations = ResourceMenuGroup("更多资源操作", move, export, exportExperiment, locate);
+        var project = ResourceMenuGroup("项目操作", ProjectMenuItem("刷新资源", RefreshProjectAsync),
+            ProjectMenuItem("打开项目目录", ShowProjectDirectoryAsync), ProjectMenuItem("关闭项目", CloseProjectAsync));
+        var menu = new ContextMenu { Placement = Avalonia.Controls.PlacementMode.RightEdgeAlignedTop };
+        foreach (var entry in new object[] { open, mechanism, openScene, saveScene, creation,
+            rename, cut, copy, paste, operations, delete, project }) menu.Items.Add(entry);
         MenuItem? createEntity = target is not null && IsActiveSceneNode(target) ? _sceneCommands.CreateUnifiedCreateItem() : null;
         if (createEntity is not null) menu.Items.Insert(0, createEntity);
         menu.Opening += (_, _) =>
@@ -69,27 +71,18 @@ internal sealed partial class LeftProjectPanel
             exportExperiment.IsVisible = manage && single && selected?.Kind == ProjectResourceKind.XylExperiment;
             paste.IsVisible = active && !mixed && _resourceClipboard.Count > 0 && (!_cutResources || manage);
             locate.IsVisible = active && _wb.CurrentId != PageId.Project && single;
+            creation.IsVisible = creation.Items.OfType<MenuItem>().Any(i => i.IsVisible);
+            operations.IsVisible = operations.Items.OfType<MenuItem>().Any(i => i.IsVisible);
+            project.IsVisible = active;
+            if (createEntity is not null) createEntity.IsVisible = active;
         };
         return menu;
     }
 
-    private async void ResourceKeyDown(object? sender, KeyEventArgs e)
+    private static MenuItem ResourceMenuGroup(string title, params MenuItem[] items)
     {
-        if (e.Handled || _wb.IsSimulating || Context.Resources is null || e.Source is TextBox) return;
-        if (_worldTree && SelectedWorldEntity is not null) { HandleWorldEntityKey(e); return; }
-        if (_worldTree && _projectTree.SelectedItems?.OfType<TreeViewItem>().Any(i => i.Tag is PreviewObject) == true) return;
-        if (_worldTree && e.Key == Key.A && e.KeyModifiers == KeyModifiers.Shift && SelectedNode is { } node && IsActiveSceneNode(node))
-        { var menu = _sceneCommands.CreateSceneMenu(); menu.Open(_projectTree); e.Handled = true; return; }
-        Func<Task>? action = (e.Key, e.KeyModifiers) switch
-        {
-            (Key.F2, KeyModifiers.None) => () => RenameResourceAsync(null),
-            (Key.Delete, KeyModifiers.None) => () => DeleteResourcesAsync(null),
-            (Key.C, KeyModifiers.Control) => () => CopyResourcesAsync(null, false),
-            (Key.X, KeyModifiers.Control) => () => CopyResourcesAsync(null, true),
-            (Key.V, KeyModifiers.Control) => () => PasteResourcesAsync(null),
-            _ => null
-        };
-        if (action is null) return;
-        e.Handled = true; await RunAsync(action);
+        var group = new MenuItem { Header = title };
+        foreach (var item in items) group.Items.Add(item);
+        return group;
     }
 }

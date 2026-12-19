@@ -86,9 +86,9 @@ public sealed partial class EditorWindow : Window
             $"当前编辑场景\n实体：{_wb.Scene.Objects.Count}\n\n项目目录尚未接入。",
             "未选中项目资产。\n\n可通过 TOP 打开或保存 .xyscn 场景；项目资产管理尚未开放。"),
         PageId.Simulation => (
+            "请先打开项目。",
             $"状态：{(!_wb.IsSimulating ? "已停止" : _wb.Simulation.IsPaused ? "已暂停" : "运行中")}\n" +
-            $"基础频率：{_wb.Simulation.TickRate} Hz",
-            "通过 TOP 开始或停止模拟。\n\n" +
+            $"基础频率：{_wb.Simulation.TickRate} Hz\n\n" +
             $"累计 Tick：{_wb.Simulation.TickCount}\n" +
             $"模拟时间：{_wb.Simulation.ElapsedSeconds:0.00} s\n\n" +
             $"运行态实体：{_wb.Simulation.RunningWorld?.Entities.Count ?? 0}"),

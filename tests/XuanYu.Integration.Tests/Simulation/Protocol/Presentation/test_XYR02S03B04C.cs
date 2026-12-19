@@ -8,7 +8,7 @@ using Xunit;
 
 namespace XuanYu.World.Tests;
 
-public sealed class test_XYR02S03B04C
+public sealed partial class test_XYR02S03B04C
 {
     private const string Source = """
         {"format":"XYS","version":"0.2.0","types":[],"properties":[
@@ -43,7 +43,16 @@ public sealed class test_XYR02S03B04C
             Field("xys.read", entity, "property.amount", "name", "after"),
             new("output", new Dictionary<string, string> { ["name"] = "result", ["value"] = "after" })]);
         string path = resources.CreateXyrWorkflow("Rule", draft.Steps);
+        Guid workflowId = resources.ReadIdentity(path)!.Value;
+        Guid packageId = resources.ReadIdentity(packagePath)!.Value;
+        string moved = resources.Move(packagePath, resources.CreateDirectory(temp.Root, "Supply"));
+        Assert.False(File.Exists(packagePath));
+        project.Close(); project.Open(temp.Root); resources = project.Resources!;
+        Assert.Equal(packageId, resources.ReadIdentity(moved));
+        Assert.Equal(moved, Assert.Single(resources.EntityPackageFiles()));
+        registry = resources.CreateXyrWorkflowRegistry(); draft.Registry = registry;
         var opened = resources.OpenXyrWorkflow(path);
+        Assert.Equal(workflowId, opened.AssetId);
         draft.Load(opened.Steps); draft.ApplySource(XyrWorkflowJson.Serialize(draft.Steps, registry));
         Assert.Equal(path, resources.UpdateXyrWorkflow(opened.AssetId, draft.Steps));
         XyrWorkflowExecutionMode mode = default;
@@ -52,32 +61,14 @@ public sealed class test_XYR02S03B04C
         Assert.Equal(traced ? XyrWorkflowExecutionMode.Traced : XyrWorkflowExecutionMode.Compiled, mode);
         Assert.Equal(13d, result.Result.Outputs["result"].AsNumber());
         Assert.Equal(10d, world.GetXysValue<double>(entity, "cmp.data", "property.amount"));
-    }
-
-    [Fact]
-    public void CatalogUsesActualSchemaAndRejectsAmbiguousComponents()
-    {
-        using var temp = new TestAssetProject(); var project = new ProjectContext();
-        project.Create(temp.Root, "Project"); var resources = project.Resources!;
-        AddPackage(resources, "one.json"); var registry = resources.CreateXyrWorkflowRegistry();
-        var fields = registry.Get("xys.read").XysComponents!["cmp.data"].Fields;
-        Assert.True(XyrXysValueBinding.IsSupported(fields["property.amount"]));
-        Assert.True(XyrXysValueBinding.IsSupported(fields["property.flag"]));
-        Assert.False(XyrXysValueBinding.IsSupported(fields["property.large"]));
-        var world = new WorldScene();
-        Guid entity = Assert.Single(world.DeployXys(XysPackage.Parse(Source), "tpl.item", default).Instances).Guid;
-        var catalog = registry.Get("xys.read").XysComponents!;
-        var component = Assert.Single(XyrXysFieldSelection.Components(world, entity, catalog));
-        Assert.Equal(new[] { "property.amount", "property.flag" },
-            XyrXysFieldSelection.Fields(component, catalog).Select(f => f.Id));
-        Assert.Throws<NotSupportedException>(() => resources.CreateXyrWorkflow("Invalid",
-            [Field("xys.read", Guid.NewGuid(), "property.large", "name", "x")]));
-        AddPackage(resources, "two.json"); var messages = new List<string>();
-        var duplicate = resources.CreateXyrWorkflowRegistry(messages.Add);
-        Assert.DoesNotContain(duplicate.Instructions, i => i.Id == "xys.read");
-        Assert.Contains(messages, m => m.Contains("cmp.data", StringComparison.Ordinal));
-        Assert.Throws<ArgumentException>(() => resources.CreateXyrWorkflow("Ambiguous",
-            [Field("xys.read", Guid.NewGuid(), "property.amount", "name", "x")]));
+        var loaded = resources.LoadEnabledMechanism(workflowId);
+        var session = new SimulationSession(world);
+        Assert.Equal(mode, session.RegisterWorkflow(new("增长"), 1, 0, loaded.Steps, loaded.Registry,
+            traced ? new XyrWorkflowTrace() : null));
+        session.Start(42); session.Step(); session.Step();
+        Assert.Equal(16d, session.RunningWorld!.GetXysValue<double>(entity, "cmp.data", "property.amount"));
+        Assert.Equal(10d, world.GetXysValue<double>(entity, "cmp.data", "property.amount"));
+        session.Stop();
     }
 
     private static string AddPackage(ProjectResources resources, string name)

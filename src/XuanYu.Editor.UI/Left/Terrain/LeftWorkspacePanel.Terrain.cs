@@ -32,6 +32,7 @@ internal sealed partial class LeftWorkspacePanel
         _professional = Child!;
         _dock = new ProjectResourceDock(_projectPanel);
         _sections = new Grid { RowDefinitions = new("*,6,*") };
+        BuildRuntimeTabs();
         _dock.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
         {
             if (_workbench.IsSimulating) return;
@@ -48,8 +49,9 @@ internal sealed partial class LeftWorkspacePanel
 
     internal void ReleaseResourceDock()
     {
-        if (ReferenceEquals(Child, _dock) || ReferenceEquals(Child, _sections)) Child = null;
+        if (ReferenceEquals(Child, _dock) || ReferenceEquals(Child, _sections) || ReferenceEquals(Child, _runtimeTabs)) Child = null;
         _sections.Children.Clear();
+        ReleaseRuntimeTabs();
     }
 
     public void SetPage(PageInfo info, string detail, bool externalDock = false, bool resourceOnly = false)
@@ -60,7 +62,8 @@ internal sealed partial class LeftWorkspacePanel
         if (runtime || !_workbench.IsSimulating)
             RuntimeTree.Refresh(runtime ? _workbench.Simulation.RunningWorld : null, _workbench.Scene.SelectedId);
         bool unified = world && !runtime && _workbench.Project.Current is not null;
-        bool split = !resourceOnly && (!world || runtime) && !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
+        bool simulationDock = info.Id == PageId.Simulation && _workbench.Project.Current is not null;
+        bool split = !simulationDock && !resourceOnly && (!world || runtime) && !project && info.Id != PageId.Tools && _workbench.Project.Current is not null;
         _headerLabel.Text = runtime ? $"运行态实体 · {RuntimeTree.EntityCount}" : world ? "场景树" : info.LeftTitle;
         _scroll.ContextMenu = runtime ? null : world ? _sceneMenu : terrain ? _terrainMenu : null;
         _infoDetail.Text = detail;
@@ -75,10 +78,12 @@ internal sealed partial class LeftWorkspacePanel
         _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch
         { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => resourceOnly ? "机制资源浏览器" : "模拟资源浏览器" }, project);
         if (externalDock) { ReleaseResourceDock(); return; }
-        Control target = project || unified || resourceOnly ? _dock : split ? _sections : _professional;
+        bool tabs = simulationDock && runtime && !resourceOnly;
+        Control target = tabs ? _runtimeTabs : project || unified || resourceOnly || simulationDock ? _dock : split ? _sections : _professional;
         if (ReferenceEquals(Child, target)) return;
-        Child = null; _sections.Children.Clear();
-        if (split)
+        Child = null; _sections.Children.Clear(); ReleaseRuntimeTabs();
+        if (tabs) AttachRuntimeTabs();
+        else if (split)
         {
             Grid.SetRow(_dock, 0); Grid.SetRow(_professional, 2);
             var divider = new GridSplitter { ResizeDirection = GridResizeDirection.Rows,

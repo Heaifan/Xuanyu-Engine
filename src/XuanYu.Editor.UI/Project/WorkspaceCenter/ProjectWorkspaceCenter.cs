@@ -42,8 +42,16 @@ internal sealed partial class ProjectWorkspaceCenter : Border
         bool graphic = project is not null && root is not null && node is { IsDirectory: false } &&
             ProjectPreviewData.Kind(node) is (ProjectPreviewKind.Vector or ProjectPreviewKind.Image);
         // 图形页必须在有限高度内布局，普通资源页仍可纵向滚动。
-        Child = graphic ? new Border { Child = content, Padding = new Thickness(12), ClipToBounds = true } :
-            new ScrollViewer { Content = content, Padding = new Thickness(12) };
+        if (graphic)
+            Child = new Border { Child = content, Padding = new Thickness(12), ClipToBounds = true };
+        else
+        {
+            var scroll = new ScrollViewer { Content = content, Padding = new Thickness(12),
+                Background = Brushes.Transparent };
+            if (project is not null && node is { IsDirectory: true })
+                scroll.ContextRequested += (_, e) => _commands.OpenBrowserBlankMenu(scroll, e, node);
+            Child = scroll;
+        }
     }
 
     private Control Breadcrumb(ProjectFileNode root, ProjectFileNode node)

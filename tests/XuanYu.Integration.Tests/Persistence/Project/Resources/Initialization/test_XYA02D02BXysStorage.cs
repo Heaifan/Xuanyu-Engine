@@ -47,16 +47,27 @@ public sealed class test_XYA02D02BXysStorage
     }
 
     [Fact]
-    public void DeletedOrMovedPackageIsNotRecreatedByAutoSave()
+    public void MovedPackageRetainsIdentityAndDeletedPackageIsNotRecreated()
     {
         using var temp = new TestAssetProject(); var context = new ProjectContext();
         context.Create(temp.Root, "Project"); var resources = context.Resources!;
         var doc = new XysEditDocument(); string path = resources.CreateEntityPackage("One", doc);
         Guid id = resources.ReadIdentity(path)!.Value;
-        string folder = resources.CreateDirectory(temp.Root, "Other");
+        string folder = resources.CreateDirectory(temp.Root, "Supply");
         string moved = resources.Move(path, folder);
-        Assert.Throws<InvalidOperationException>(() => resources.UpdateEntityPackage(id, doc));
         Assert.False(File.Exists(path)); Assert.True(File.Exists(moved));
+        Assert.Equal(id, resources.ReadIdentity(moved));
+        Assert.Equal(moved, Assert.Single(resources.EntityPackageFiles()));
+        Assert.True(resources.IsEntityPackageFile(moved));
+        Assert.Equal(moved, resources.DefaultEntityPackage());
+        Assert.Equal(moved, resources.UpdateEntityPackage(id, doc));
+        var reopened = new XysEditDocument();
+        Assert.Equal(id, resources.OpenEntityPackage(moved, reopened));
+        Assert.Equal(doc.Source, reopened.Source);
+        resources.Delete(moved);
+        Assert.Throws<InvalidOperationException>(() => resources.UpdateEntityPackage(id, doc));
+        Assert.False(File.Exists(path)); Assert.False(File.Exists(moved));
+        Assert.Empty(resources.EntityPackageFiles());
     }
 
     [Fact]

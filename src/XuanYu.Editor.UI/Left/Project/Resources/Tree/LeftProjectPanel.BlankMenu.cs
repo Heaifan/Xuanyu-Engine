@@ -17,7 +17,7 @@ internal sealed partial class LeftProjectPanel
         if (source is not Control control) return false;
         return !new[] { control }.Concat(control.GetVisualAncestors().OfType<Control>())
             .TakeWhile(c => !ReferenceEquals(c, anchor))
-            .Any(c => c is TreeViewItem or ScrollBar or Thumb or Button or TextBox or ComboBox);
+            .Any(c => c is TreeViewItem or ScrollBar or Thumb or Button or TextBox or ComboBox or CheckBox);
     }
 
     internal void OpenBlankWorldCreateMenu(object? sender, PointerPressedEventArgs e)
@@ -39,8 +39,22 @@ internal sealed partial class LeftProjectPanel
         var target = SelectedNode is { IsDirectory: true } selected ? selected :
             _scope == ProjectResourceScope.All ? root : root.Children.FirstOrDefault(n =>
                 n.IsDirectory && n.Name.Equals(_scope.ToString(), StringComparison.OrdinalIgnoreCase)) ?? root;
-        var menu = CanCreateInWorld ? _sceneCommands.CreateBlankSceneMenu() : new ContextMenu();
-        if (CanCreateInWorld) menu.Items.Add(new Separator());
+        ShowBlankResourceMenu(anchor, target, CanCreateInWorld);
+    }
+
+    internal void OpenBrowserBlankMenu(Control anchor, ContextRequestedEventArgs e, ProjectFileNode target)
+    {
+        if (e.Handled || !e.TryGetPosition(anchor, out _) ||
+            !IsBlankResourceSource(anchor, e.Source)) return;
+        e.Handled = true;
+        if (Context.Resources is null || _wb.IsSimulating) return;
+        ShowBlankResourceMenu(anchor, target, false);
+    }
+
+    private void ShowBlankResourceMenu(Control anchor, ProjectFileNode target, bool includeWorld)
+    {
+        var menu = includeWorld ? _sceneCommands.CreateBlankSceneMenu() : new ContextMenu();
+        if (includeWorld) menu.Items.Add(new Separator());
         MenuItem Item(string title, Func<Task> action) => ProjectMenuItem(title, () => RunAsync(action));
         menu.Items.Add(Item("新建文件夹", () => CreateFolderAsync(target)));
         menu.Items.Add(Item("新建文件", () => NewResourceAsync(target)));

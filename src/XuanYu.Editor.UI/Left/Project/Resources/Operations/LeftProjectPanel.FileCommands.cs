@@ -49,19 +49,6 @@ internal sealed partial class LeftProjectPanel
         return Task.CompletedTask;
     }
 
-    private Task RenameResourceAsync(ProjectFileNode? target)
-    {
-        RequireFileManager(); var resources = RequireResources(); var node = OperationNodes(target).Single();
-        bool xyl = node.Kind == ProjectResourceKind.XylObject;
-        var name = new TextBox { Text = xyl ? Path.GetFileNameWithoutExtension(node.Name) : node.Name };
-        ShowPrompt("重命名", xyl ? "对象名称与文件名同步，保留 .xyobj 扩展名及 GUID。" : "文件重命名保留原资源身份；请保留正确的扩展名。", name, "确定", () =>
-        {
-            RequireFileManager();
-            ApplyFileOperation(resources, () => name.Text == node.Name ? node.Path : resources.Rename(node.Path, name.Text ?? ""));
-        });
-        return Task.CompletedTask;
-    }
-
     private Task DeleteResourcesAsync(ProjectFileNode? target)
     {
         RequireFileManager(); var resources = RequireResources(); var nodes = OperationNodes(target);

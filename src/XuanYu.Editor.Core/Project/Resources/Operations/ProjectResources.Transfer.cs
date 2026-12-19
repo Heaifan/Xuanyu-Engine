@@ -5,7 +5,9 @@ public sealed partial class ProjectResources
     public string Rename(string source, string name)
     {
         string path = EntryPath(source);
-        return Move(path, Path.GetDirectoryName(path)!, name);
+        string next = ProtectedRenameName(path, name);
+        if (next == Path.GetFileName(path)) return path;
+        return Move(path, Path.GetDirectoryName(path)!, next);
     }
 
     public string Move(string source, string parent, string? name = null)
