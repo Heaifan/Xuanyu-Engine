@@ -7,10 +7,13 @@ function Assert-Run($Condition, [string]$Name) {
     Write-Host "PASS | $Name"
 }
 
-function Invoke-Fixture([string]$Method) {
+function Invoke-Fixture([string]$Method, [switch]$Blocked) {
     $plan = [pscustomobject]@{
         Status = 'READY'; Full = $false; Base = 'fixture'; Head = 'fixture'
-        Jobs = @([pscustomobject]@{ Project = 'Integration'; Filter = "FullyQualifiedName=Fixture.Contract.$Method" })
+        PartitionedJobs = @([pscustomobject]@{ Project = 'Integration'; Group = 'CPU'; Requirements = @(); Filter = "FullyQualifiedName=Fixture.Contract.$Method" })
+    }
+    if ($Blocked) {
+        $plan.PartitionedJobs = @([pscustomobject]@{ Project = 'Integration'; Group = 'GPU'; Requirements = @('GPU'); Filter = 'FullyQualifiedName=Fixture.Contract.Pass' }) + $plan.PartitionedJobs
     }
     Invoke-XytExecution -Root $fixture -Plan $plan
 }
@@ -76,10 +79,14 @@ Assert-Run ($skip.Status -eq 'FAIL' -and $skip.BuildExitCode -eq 0 -and $skip.Jo
     $skipTrx.ResultRows -eq 1 -and $skipTrx.Skipped -eq 1) 'Real skipped test'
 $empty = Invoke-Fixture 'Missing'
 Assert-Run ($empty.Status -eq 'FAIL' -and $empty.BuildExitCode -eq 0 -and $empty.Jobs.Count -eq 1 -and $empty.Jobs[0].Status -eq 'FAIL') 'No matching test'
+$blocked = Invoke-Fixture 'Pass' -Blocked
+Assert-Run ($blocked.Status -eq 'BLOCKED' -and $blocked.Jobs[0].Status -eq 'BLOCKED' -and $blocked.Jobs[1].Status -eq 'PASS') 'Blocked does not stop CPU'
+$mixed = Invoke-Fixture 'Fail' -Blocked
+Assert-Run ($mixed.Status -eq 'FAIL' -and $mixed.Jobs[0].Status -eq 'BLOCKED' -and $mixed.Jobs[1].Status -eq 'FAIL') 'FAIL outranks BLOCKED'
 Add-Content -Encoding utf8 -LiteralPath $source -Value 'this is not valid C#;'
 $broken = Invoke-Fixture 'Pass'
 Assert-Run ($broken.Status -eq 'FAIL' -and $broken.BuildExitCode -ne 0 -and $broken.Jobs.Count -eq 0) 'Build failure stops tests'
 foreach ($name in $previous.Keys) {
     Assert-Run ([Environment]::GetEnvironmentVariable($name) -eq $previous[$name]) "Restored $name"
 }
-Write-Host "[XYT-D02] 9/9 PASS | Evidence: $fixture"
+Write-Host "[XYT-D02] 11/11 PASS | Evidence: $fixture"

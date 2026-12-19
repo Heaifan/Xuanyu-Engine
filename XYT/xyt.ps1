@@ -23,12 +23,6 @@ if (-not $Run -or $plan.Status -eq 'BLOCKED') {
     if ($plan.Status -eq 'BLOCKED') { exit 2 }
     exit 0
 }
-$issues = @(Get-XytPrerequisiteIssues -Requirements $plan.Requirements -Gpu:$Gpu)
-if ($issues.Count -gt 0) {
-    [pscustomobject]@{ Status = 'BLOCKED'; Reason = 'Specialist prerequisites'; Issues = $issues; Plan = $plan } |
-        ConvertTo-Json -Depth 8
-    exit 2
-}
 if ($plan.SelfTestRequired) {
     try {
         & (Join-Path $PSScriptRoot 'xyt.selftest.ps1')
@@ -45,7 +39,8 @@ if ($plan.Jobs.Count -eq 0) {
     exit 0
 }
 . (Join-Path $PSScriptRoot 'Execution/Runner/xyt-run.ps1')
-$result = Invoke-XytExecution -Root $root -Plan $plan
+$result = Invoke-XytExecution -Root $root -Plan $plan -Gpu:$Gpu
 $result | ConvertTo-Json -Depth 8
+if ($result.Status -eq 'BLOCKED') { exit 2 }
 if ($result.Status -ne 'PASS') { exit 1 }
 exit 0

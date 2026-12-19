@@ -42,4 +42,56 @@ try {
     [Environment]::SetEnvironmentVariable($envName, $null)
     Assert-Route (@(Get-XytPrerequisiteIssues @($envName)).Count -eq 1) 'Missing real-data path blocks'
 } finally { [Environment]::SetEnvironmentVariable($envName, $previous) }
-Write-Host '[XYT-D03] 15/15 PASS'
+$cases = @{
+    'Persistence/Project/Resources/Access/Scope/test_XYA02D01R01Scope.cs' = 'test_XYA02D01R01Scope'
+    'Persistence/Project/Resources/Initialization/test_XYA02D02BXysStorage.cs' = 'test_XYA02D02BXysStorage'
+    'Simulation/Protocol/Presentation/test_XYR02S03B04C.cs' = 'test_XYR02S03B04C'
+    'Simulation/Protocol/Presentation/test_XYR02S03B04C.Catalog.cs' = 'test_XYR02S03B04C'
+}
+foreach ($case in ($cases.Keys | Sort-Object)) {
+    $plan = New-RoutePlan @("tests/XuanYu.Integration.Tests/$case")
+    $want = 'FullyQualifiedName~XuanYu.World.Tests.' + $cases[$case] + '.'
+    Assert-Route ($plan.Jobs.Count -eq 1 -and $plan.Jobs[0].Project -eq 'Integration' -and $plan.Jobs[0].Filter -eq $want) "Integration type: $case"
+}
+$pair = @($cases.Keys | Where-Object { $_ -like '*test_XYR02S03B04C*' } | ForEach-Object { "tests/XuanYu.Integration.Tests/$_" })
+$plan = New-RoutePlan $pair
+Assert-Route ($plan.Jobs.Count -eq 1 -and $plan.Jobs[0].Filter -eq 'FullyQualifiedName~XuanYu.World.Tests.test_XYR02S03B04C.') 'Partial type deduplication'
+$plan = New-RoutePlan @('tests/XuanYu.Integration.Tests/UnknownFixture.cs')
+Assert-Route ($plan.Jobs.Count -eq 1 -and $plan.Jobs[0].Project -eq 'Integration' -and $plan.Jobs[0].Filter -eq '') 'Unknown test file fallback'
+$plan = New-RoutePlan @('tests/XuanYu.World.Tests/Maps/Tiling/Unified/Seams3D/G07SeamCoverage.cs')
+Assert-Route ($plan.Jobs.Count -eq 2 -and $plan.Jobs.Project -contains 'Render') 'Linked seam fixture'
+$catalogPaths = @(
+    'src/XuanYu.Editor.Core/Project/Catalog/ProjectCatalog.cs'
+    'src/XuanYu.Editor.Core/Project/Catalog/ProjectFileNode.cs'
+    'src/XuanYu.Editor.Core/Project/Catalog/Scope/ProjectWorkspaceScope.cs'
+    'src/XuanYu.Editor.Core/Project/Catalog/Search/ProjectResourceSearch.cs'
+)
+$want = 'FullyQualifiedName~test_XYA|FullyQualifiedName~test_XYL|FullyQualifiedName~test_XYR|FullyQualifiedName~test_XYS|FullyQualifiedName~test_XYV'
+foreach ($path in $catalogPaths) {
+    $plan = New-RoutePlan @($path)
+    $integration = $plan.Jobs | Where-Object Project -eq 'Integration'
+    Assert-Route ($plan.Status -eq 'READY' -and $plan.Jobs.Count -eq 3 -and $integration.Filter -eq $want -and $plan.Jobs[0].Filter -eq '' -and $plan.Jobs[1].Filter -eq '' -and $plan.Requirements.Count -eq 5) "XYA catalog consumers: $path"
+}
+$plan = New-RoutePlan @($catalogPaths[0], 'src/XuanYu.Editor.Core/Pages/Workbench.cs')
+Assert-Route (($plan.Jobs | Where-Object Project -eq 'Integration').Filter -eq '') 'Catalog plus broad scope wins'
+$plan = New-RoutePlan @($catalogPaths[0]) -Full
+Assert-Route ($plan.Jobs.Count -eq 6 -and @($plan.Jobs | Where-Object Filter).Count -eq 0) 'Catalog explicit full unchanged'
+$plan = New-RoutePlan @('src/XuanYu.Editor.Core/Project/Resources/Operations/ProjectResources.Files.cs')
+Assert-Route ($plan.Jobs.Count -eq 3 -and ($plan.Jobs | Where-Object Project -eq 'Integration').Filter -eq '') 'Other project resources conservative fallback'
+$xysPaths = @(
+    'src/XuanYu.Editor.Core/Project/Resources/Operations/ProjectResources.Xys.cs'
+    'src/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysWorkspace.cs'
+    'src/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Source.cs'
+)
+$want = 'FullyQualifiedName~test_XYA|FullyQualifiedName~test_XYL|FullyQualifiedName~test_XYR|FullyQualifiedName~test_XYS|FullyQualifiedName~test_XYV'
+foreach ($path in $xysPaths) {
+    $plan = New-RoutePlan @($path)
+    Assert-Route ($plan.Status -eq 'READY' -and $plan.Jobs.Count -eq 3 -and ($plan.Jobs | Where-Object Project -eq 'Integration').Filter -eq $want -and ($plan.Jobs | Where-Object Project -eq 'World').Filter -eq '' -and ($plan.Jobs | Where-Object Project -eq 'Render').Filter -eq '' -and $plan.Requirements.Count -eq 5) "XYS consumers: $path"
+}
+$plan = New-RoutePlan @($xysPaths[0], $catalogPaths[0])
+Assert-Route (($plan.Jobs | Where-Object Project -eq 'Integration').Filter -eq $want) 'XYS catalog union'
+$plan = New-RoutePlan @($xysPaths[1], 'src/XuanYu.Editor.Core/Pages/Workbench.cs')
+Assert-Route (($plan.Jobs | Where-Object Project -eq 'Integration').Filter -eq '') 'XYS broad scope wins'
+$plan = New-RoutePlan @($xysPaths[1]) -Full
+Assert-Route ($plan.Jobs.Count -eq 6 -and @($plan.Jobs | Where-Object Filter).Count -eq 0) 'XYS full unchanged'
+Write-Host '[XYT-D03] 35/35 PASS'

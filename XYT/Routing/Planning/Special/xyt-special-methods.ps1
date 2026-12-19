@@ -1,0 +1,64 @@
+function Get-XytSpecialMethods {
+    $rows = @"
+Render|GPU|XuanYu.World.Tests.Maps.test_E602E01AGpuGeoid.RealGpuSessionUploadsGeoidWithoutChangingHeightColor
+Render|GPU|XuanYu.World.Tests.Maps.test_E602E02RelativeGpu.ActualTerrainShaderUsesDoubleRenderOrigin
+Render|GPU|XuanYu.World.Tests.Maps.test_G07GpuTerrainDraw.AllEdgeMasksDrawHeightColorsAndReuseTheSamePage
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07GpuTerrainDraw.RealNasademPageDrawsWithoutCpuVertexMesh
+Render|GPU|XuanYu.World.Tests.Maps.test_G07ViewportClip.FormalRenderPassClipsOutsideImportedCoverage
+Render|GPU|XuanYu.World.Tests.Maps.test_G07ViewportPipeline.FormalRenderPassSharesDepthBetweenTerrainAndSceneMeshes
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07GpuLodFlow.CrossHgtRefineCoarsenAndRefineWithoutHoles
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07GpuLodFlow.InsufficientCapacityKeepsCommittedRootWithoutPartialUploads
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07ViewportDatasetFlow.MultiRootGpuCoverageRefinesWithoutLosingImportedArea
+Render|GPU|XuanYu.World.Tests.Maps.test_G07NormalGpu.ProductionSessionUploadsGeographicNormalsAndShaderUsesThem
+Render|GPU|XuanYu.World.Tests.Maps.test_G07PoolPressure.RealPoolKeepsProtectedPagesWhileFilling512Slots
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07SessionPressure.MultiRootNearCapacityCanMoveBetweenRegionsAndBack
+Render|GPU|XuanYu.World.Tests.Maps.test_G07AdaptiveGrid.RealShaderFadesDenseGridAndKeepsPageResident
+Render|GPU|XuanYu.World.Tests.Maps.test_G07SurfaceOverlays.OverlayTogglesChangePixelsWithoutReuploadingHeight
+Render|GPU|XuanYu.World.Tests.Maps.test_G07SurfaceOverlays.GeographicGrid_ExtendsBeyondOldTwelveCellWindow
+Render|GPU|XuanYu.World.Tests.Maps.test_G07VisualStyle.PaletteHillshadeAndWaterUseTheProductionPoolShader
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07GpuCoordinates.RealGpuPositionsMatchCpuForRealTerrainPage
+Render|GPU|XuanYu.World.Tests.Maps.test_G07GpuFeatures.ContextEnablesFloat64OnlyWhenPhysicalDeviceSupportsIt
+Render|G07|XuanYu.World.Tests.Maps.test_G07IndexedMesh.RealPageBuildsSharedIndexedMeshWithOriginalHeights
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07JointSeamGpu.MixedLodCoverageDrawsWithoutHolesAndRestoresPixels
+Render|GPU|XuanYu.World.Tests.Maps.test_G07GpuPagePool.BatchReuseAndEvictionPreserveNeighborPixels
+Render|G07+GPU|XuanYu.World.Tests.Maps.test_G07GpuRealPagePool.AdjacentRealPagesRespectBatchLimitAndShareOneDrawPass
+Render|GPU|XuanYu.World.Tests.test_VkContext.Vulkan13_ShouldCreateAndReleaseGpuResources
+World|G06|XuanYu.World.Tests.Maps.test_G06RawGeometry.RealHgt_VisibleL13ImprovesWithoutChangingTopologyOrEdges
+World|G07|XuanYu.World.Tests.Maps.test_G07Error.FoldedEdgeErrorBoundsRealMidpointDeviation
+World|G07|XuanYu.World.Tests.Maps.test_G07ErrorVersion.ErrorRejectsPageFromDifferentDatasetEvenWithSameLabel
+World|G07|XuanYu.World.Tests.Maps.test_G07RealRootError.RootErrorAndBoundsUseAllRealFineSamples
+World|G07|XuanYu.World.Tests.Maps.test_G07ViewportDataset.FullCatalogInitialCoverageAndBlockedRefinement
+World|G07|XuanYu.World.Tests.Maps.test_G07RealCoverageFlow.RootRemainsUntilFourRealChildPagesAreReady
+World|G07|XuanYu.World.Tests.Maps.test_G07LodRetry.TransientReadFailureCanRecoverWithoutReplacingCommittedParent
+World|G07|XuanYu.World.Tests.Maps.test_G07LodSession.NonblockingSelectionWaitsForCpuAndGpuReadiness
+World|G07|XuanYu.World.Tests.Maps.test_G07LodMetric.MetricBindsActualPageMaskAndCameraDistance
+World|G07|XuanYu.World.Tests.Maps.test_G07MetricVersion.OldMetricCannotDescribeNewVersionPage
+World|G07|XuanYu.World.Tests.Maps.test_G07Bounds.RawSurfaceBoundsProvideConservativeCameraDistance
+World|G07|XuanYu.World.Tests.Maps.test_G07SourceSeam.ConflictingSharedEdgeIsCountedAndReportsMaximumDifference
+World|G07|XuanYu.World.Tests.Maps.test_G07OccupiedPageBudget.OccupiedPagesRejectImpossibleRequestAndReleaseAllowsRetry
+World|G07|XuanYu.World.Tests.Maps.test_G07ReferenceEviction.RawTileReloadedForMetricCanBeEvictedAfterPinEnds
+World|G07|XuanYu.World.Tests.Maps.test_G07PageBudget.PageWhoseSourcesCannotFitFailsRatherThanWaitingForever
+World|G07|XuanYu.World.Tests.Maps.test_G07PageEviction.NewPageEvictsUnusedRawTileWhenBudgetIsFull
+World|G07|XuanYu.World.Tests.Maps.test_G07PageLoading.DirectCache_RejectsMissingDataAndReclaimsEveryCycle
+World|G07|XuanYu.World.Tests.Maps.test_G07PageLoading.Request_ReusesPinnedPageAndProtectsItsBudgetAfterRawEviction
+World|G07|XuanYu.World.Tests.Maps.test_G07PageQueue.PageQueueRejectsExcessWhileFirstAwaitsBudget
+World|G07-North|XuanYu.World.Tests.Maps.test_G07QueueLimit.PendingQueueHasExplicitLimitWithoutBlockingCaller
+World|G07|XuanYu.World.Tests.Maps.test_G07Ownership.ResidentLeaseBlocksReleaseAndPageSurvivesEviction
+World|G07|XuanYu.World.Tests.Maps.test_G07Residency.WaitingRequestResumesAfterExplicitReleaseAndAccountsPages
+World|G07|XuanYu.World.Tests.Maps.test_G07Streaming.RepeatedRequestsShareOneLoadAndRespectBudget
+World|G07|XuanYu.World.Tests.Maps.test_G07Streaming.InsufficientBudgetDoesNotLoadOrInventData
+World|G07|XuanYu.World.Tests.Maps.test_G07StreamingFailure.FailedLoadReleasesReservationAndCanBeRetried
+World|G07|XuanYu.World.Tests.Maps.test_G07ReloadVersion.SameVersionRejectsChangedSourceAfterEviction
+World|G07|XuanYu.World.Tests.Maps.test_G07VersionSwitch.VersionCannotAdvanceWhileOldPageIsResident
+World|G07|XuanYu.World.Tests.Maps.test_G07HeightPage.Page_PreservesExactGlobalGridAndSourceStatus
+World|G07|XuanYu.World.Tests.Maps.test_G07SampleAllocation.RepeatedIntegerSamplingDoesNotAllocatePerSample
+World|G07|XuanYu.World.Tests.Maps.test_G07SampleStates.SharedEdge_WaitsForPrioritySource_AndNeverChangesWithArrivalOrder
+World|G07|XuanYu.World.Tests.Maps.test_G07Version.ReplacingAnAlreadyPublishedTileRequiresNewSourceVersion
+World|G07|XuanYu.World.Tests.Maps.test_G07JointSeams.SharedEdgesAndCornersAgreeBeforeAndAfterMixedLodChanges
+World|G07|XuanYu.World.Tests.Maps.test_G07RealSeam3D.FineEdgeMatchesCoarseEdgeNearRealHgtBoundary
+"@
+    foreach ($row in ($rows -split '\r?\n')) {
+        $project, $group, $method = $row -split '\|', 3
+        [pscustomobject]@{ Project = $project; Group = $group; Method = $method }
+    }
+}

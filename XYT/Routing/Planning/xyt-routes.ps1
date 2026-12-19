@@ -1,6 +1,7 @@
 . (Join-Path $PSScriptRoot 'xyt-scope.ps1')
 . (Join-Path $PSScriptRoot 'xyt-retired.ps1')
 . (Join-Path $PSScriptRoot 'xyt-requirements.ps1')
+. (Join-Path $PSScriptRoot 'Special/xyt-special-plan.ps1')
 
 function Get-XytPlan {
     param($Changes, [switch]$Full)
@@ -37,6 +38,7 @@ function Get-XytPlan {
         Mode = 'PLAN_ONLY'; Status = $status; Full = [bool]$Full
         Base = $Changes.Base; Head = $Changes.Head; Files = @($Changes.Files)
         Jobs = $jobs; Documentation = $docs; ToolFiles = $tool
+        PartitionedJobs = @(Get-XytPartitionedJobs $jobs)
         SelfTestRequired = ($tool.Count -gt 0); Unmapped = $unknown
         RetirementsToReview = $review; ApprovedRetirements = $confirmed
         Deleted = @($Changes.Deleted); Routes = $reasons

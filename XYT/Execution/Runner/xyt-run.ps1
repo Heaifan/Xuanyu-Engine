@@ -1,5 +1,7 @@
 . (Join-Path $PSScriptRoot 'xyt-trx.ps1')
 . (Join-Path $PSScriptRoot 'xyt-temp.ps1')
+. (Join-Path $PSScriptRoot 'xyt-job.ps1')
+. (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'Routing/Planning/xyt-requirements.ps1')
 
 function Invoke-XytDotnet {
     param([string[]]$Arguments, [string]$Log, [switch]$CaseSensitive)
@@ -13,8 +15,8 @@ function Invoke-XytDotnet {
 }
 
 function Invoke-XytExecution {
-    param([string]$Root, $Plan)
-    if ($Plan.Status -ne 'READY' -or $Plan.Jobs.Count -eq 0) {
+    param([string]$Root, $Plan, [switch]$Gpu)
+    if ($Plan.Status -ne 'READY' -or $Plan.PartitionedJobs.Count -eq 0) {
         throw 'Execution requires a nonempty READY plan.'
     }
     $folder = Join-Path $Root ('artifacts/XYT/run-' + [guid]::NewGuid().ToString('N'))
@@ -28,23 +30,15 @@ function Invoke-XytExecution {
     try {
         $result.BuildExitCode = Invoke-XytDotnet @('build', 'XuanYuEngine.sln', '-c', 'Release', '-warnaserror', '--disable-build-servers') (Join-Path $folder 'build.log')
         if ($result.BuildExitCode -ne 0) { throw 'Release build failed; tests not started.' }
-        foreach ($job in $Plan.Jobs) {
-            $name = $job.Project
-            $project = "tests/XuanYu.$name.Tests/XuanYu.$name.Tests.csproj"
-            $jobFolder = Join-Path $folder (('{0:D2}-' -f ($result.Jobs.Count + 1)) + $name)
-            New-Item -ItemType Directory -Path $jobFolder | Out-Null
-            $arguments = @('test', $project, '-c', 'Release', '--no-build', '--no-restore', '--disable-build-servers',
-                '--results-directory', $jobFolder, '--logger', 'trx;LogFileName=result.trx')
-            if ($job.Filter) { $arguments += @('--filter', $job.Filter) }
-            if ($name -eq 'Render') { $arguments += @('--', 'xUnit.ParallelizeTestCollections=false') }
-            $record = [pscustomobject]@{ Project = $name; Filter = $job.Filter; ExitCode = $null; Trx = $null; Status = 'FAIL' }
-            $result.Jobs += $record
-            $record.ExitCode = Invoke-XytDotnet $arguments (Join-Path $jobFolder 'test.log') -CaseSensitive:($name -eq 'Integration')
-            $record.Trx = Read-XytTrx (Join-Path $jobFolder 'result.trx')
-            if ($record.ExitCode -ne 0 -or -not $record.Trx.Valid) { throw "Test evidence failed: $name" }
-            $record.Status = 'PASS'
+        foreach ($job in $Plan.PartitionedJobs) {
+            $jobFolder = Join-Path $folder (('{0:D2}-' -f ($result.Jobs.Count + 1)) + $job.Project + '-' + $job.Group)
+            $hasSpecial = @($Plan.PartitionedJobs | Where-Object { $_.Project -eq $job.Project -and $_.Group -ne 'CPU' }).Count -gt 0
+            $result.Jobs += Invoke-XytJob -Job $job -Folder $jobFolder -Gpu:$Gpu -CheckEmpty:($hasSpecial -and $job.Group -eq 'CPU' -and $job.Project -in @('World','Render'))
         }
-        $result.Status = 'PASS'
+        if ($result.Jobs.Status -contains 'FAIL') { $result.Reason = 'Test evidence failed.' }
+        elseif ($result.Jobs.Status -contains 'BLOCKED') { $result.Status = 'BLOCKED'; $result.Reason = 'Specialist prerequisites.' }
+        elseif ($result.Jobs.Status -contains 'PASS') { $result.Status = 'PASS' }
+        else { $result.Reason = 'No executed passing jobs.' }
     } catch {
         $result.Reason = $_.Exception.Message
     } finally {
