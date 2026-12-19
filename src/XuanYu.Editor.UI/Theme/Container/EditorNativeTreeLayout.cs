@@ -40,14 +40,21 @@ internal static class EditorNativeTreeLayout
         };
     }
 
-    internal static Control Caption(string label, bool root)
+    internal static Control Caption(string label, bool root, XuanYu.Editor.Xya.FolderSystem? system = null)
     {
-        var icon = LeftSvgIcon.Create("Nodes/folder");
+        var icon = LeftSvgIcon.CreateBoundFolder(system);
         var title = new TextBlock { Text = label, FontSize = EditorControlStyles.FontSize,
             FontWeight = root ? FontWeight.SemiBold : FontWeight.Normal,
             TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         var grid = new Grid { ColumnDefinitions = new("21,*"), Children = { icon } };
         Grid.SetColumn(title, 1); grid.Children.Add(title);
+        if (system is { } value)
+        {
+            grid.ColumnDefinitions = new("21,*,Auto");
+            var tag = new TextBlock { Text = value.ToString().ToUpperInvariant(), Foreground = ToolBrandIcon.FolderColor(system),
+                FontSize = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
+            Grid.SetColumn(tag, 2); grid.Children.Add(tag);
+        }
         return grid;
     }
 }

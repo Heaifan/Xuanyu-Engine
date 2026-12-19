@@ -29,6 +29,7 @@ internal sealed partial class LeftProjectPanel
         var file = Item("新建文件", () => NewResourceAsync(target));
         var import = Item("导入文件", () => ImportResourcesAsync(target));
         var importDirectory = Item("导入文件夹", () => ImportDirectoryAsync(target));
+        var binding = Item("系统绑定…", () => EditFolderBindingAsync((target ?? SelectedNode)!));
         var rename = Item("重命名    F2", () => RenameResourceAsync(target));
         var cut = Item("剪切    Ctrl+X", () => CopyResourcesAsync(target, true));
         var copy = Item("复制    Ctrl+C", () => CopyResourcesAsync(target, false));
@@ -46,7 +47,7 @@ internal sealed partial class LeftProjectPanel
             ProjectMenuItem("打开项目目录", ShowProjectDirectoryAsync), ProjectMenuItem("关闭项目", CloseProjectAsync));
         var menu = new ContextMenu { Placement = Avalonia.Controls.PlacementMode.RightEdgeAlignedTop };
         foreach (var entry in new object[] { open, mechanism, openScene, saveScene, creation,
-            rename, cut, copy, paste, operations, delete, project }) menu.Items.Add(entry);
+            binding, rename, cut, copy, paste, operations, delete, project }) menu.Items.Add(entry);
         MenuItem? createEntity = target is not null && IsActiveSceneNode(target) ? _sceneCommands.CreateUnifiedCreateItem() : null;
         if (createEntity is not null) menu.Items.Insert(0, createEntity);
         menu.Opening += (_, _) =>
@@ -65,6 +66,8 @@ internal sealed partial class LeftProjectPanel
             openScene.IsVisible = active && _worldTree && single && selected?.Kind == ProjectResourceKind.Scene;
             saveScene.IsVisible = active && _worldTree && single && selected is not null && IsActiveSceneNode(selected);
             create.IsVisible = file.IsVisible = import.IsVisible = importDirectory.IsVisible = append.IsVisible = active && !mixed;
+            binding.IsVisible = manage && single && selected is { IsDirectory: true } &&
+                Path.GetRelativePath(RequireResources().Project.RootPath, selected.Path) != ".";
             rename.IsVisible = manage && single;
             cut.IsVisible = move.IsVisible = delete.IsVisible = manage && valid;
             copy.IsVisible = export.IsVisible = active && valid;

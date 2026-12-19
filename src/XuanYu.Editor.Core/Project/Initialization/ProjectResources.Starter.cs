@@ -13,17 +13,37 @@ public sealed partial class ProjectResources
     public int AppendStarterResources(string? libraryRoot)
     {
         List<LegacyGraphic> plan = libraryRoot is null ? [] : PlanLegacyGraphics(libraryRoot);
-        string graphics = EnsureStarterFolder(Project.RootPath, "Graphics");
+        string graphics = EnsureBoundStarterFolder("Graphics", FolderSystem.Xyv);
         EnsureStarterFolder(graphics, "Elements"); EnsureStarterFolder(graphics, "Composites");
         string world = EnsureStarterFolder(Project.RootPath, "World");
         string terrain = EnsureStarterFolder(Project.RootPath, "Terrain");
-        EnsureStarterFolder(Project.RootPath, "Entities"); EnsureStarterFolder(Project.RootPath, "Simulation");
+        EnsureBoundStarterFolder("Entities", FolderSystem.Xys);
+        EnsureBoundStarterFolder("Simulation", FolderSystem.Xyr);
+        EnsureBoundStarterFolder("Lab", FolderSystem.Xyl);
         string scene = Path.Combine(world, StarterSceneName);
         string legacy = Path.ChangeExtension(scene, ProjectFileFormats.LegacySceneExtension);
         WriteStarterScene(!File.Exists(scene) && File.Exists(legacy) ? legacy : scene, Path.Combine(terrain, StarterTerrainName));
         foreach (var entry in plan) CopyLegacyGraphic(entry);
         RefreshCatalog();
         return plan.Count;
+    }
+
+    internal void InitializeDefaultFolderBindings()
+    {
+        foreach (var (name, system) in new[] { ("Entities", FolderSystem.Xys), ("Graphics", FolderSystem.Xyv),
+            ("Lab", FolderSystem.Xyl), ("Simulation", FolderSystem.Xyr) })
+        {
+            string path = EnsureStarterFolder(Project.RootPath, name);
+            if (FolderBindingFile.Read(path) is null) FolderBindingFile.Write(path, system);
+        }
+    }
+
+    private string EnsureBoundStarterFolder(string name, FolderSystem system)
+    {
+        bool exists = Directory.Exists(Path.Combine(Project.RootPath, name));
+        string path = EnsureStarterFolder(Project.RootPath, name);
+        if (!exists) FolderBindingFile.Write(path, system);
+        return path;
     }
 
     private static string EnsureStarterFolder(string parent, string name)

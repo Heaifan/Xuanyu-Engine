@@ -29,6 +29,13 @@ internal static class LeftSvgIcon
             IsHitTestVisible = false
         };
     }
+    internal static SvgPath CreateBoundFolder(FolderSystem? system, int size = 16)
+    {
+        var icon = Create("Nodes/folder", size);
+        icon.Fill = icon.Stroke = ToolBrandIcon.FolderColor(system);
+        return icon;
+    }
+
     public static string ForFileName(string name) =>
         ProjectFileFormats.CanonicalExtension(name) switch
         {

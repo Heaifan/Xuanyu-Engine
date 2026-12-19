@@ -50,6 +50,13 @@ internal sealed partial class ProjectWorkspaceInspector : Border
         _body.Children.Add(basic);
         if (node.IsDirectory)
         {
+            if (!isRoot)
+            {
+                var binding = new RightPropertyGroup("系统绑定");
+                binding.AddText("绑定方式", node.ExplicitFolderBinding?.ToString().ToUpperInvariant() ?? "继承父目录");
+                binding.AddText("有效系统", _wb.Project.Resources!.ResolveFolderBinding(node.Path)?.ToString().ToUpperInvariant() ?? "未绑定");
+                _body.Children.Add(binding);
+            }
             var stats = new RightPropertyGroup("目录统计");
             stats.AddText("文件数量", node.FileCount.ToString());
             stats.AddText("子目录", (node.DirectoryCount - 1).ToString()); _body.Children.Add(stats);

@@ -27,6 +27,24 @@ public sealed class test_XYA02D02AStarter
     }
 
     [Fact]
+    public void StarterBindingsPreserveExistingChoices()
+    {
+        using var temp = new TestAssetProject(); var context = new ProjectContext();
+        context.Create(temp.Root, "Starter", r => r.AppendStarterResources(null));
+        var resources = context.Resources!;
+        string lab = Path.Combine(temp.Root, "Lab");
+        Assert.Equal(FolderSystem.Xyl, resources.ReadFolderBinding(lab));
+        Assert.Equal(FolderSystem.Xys, resources.ReadFolderBinding(Path.Combine(temp.Root, "Entities")));
+        Assert.Equal(FolderSystem.Xyv, resources.ReadFolderBinding(Path.Combine(temp.Root, "Graphics")));
+        Assert.Equal(FolderSystem.Xyr, resources.ReadFolderBinding(Path.Combine(temp.Root, "Simulation")));
+        resources.SetFolderBinding(lab, null);
+        resources.AppendStarterResources(null);
+        Assert.Null(resources.ReadFolderBinding(lab));
+        context.Close(); context.Open(temp.Root);
+        Assert.Null(context.Resources!.ReadFolderBinding(lab));
+    }
+
+    [Fact]
     public void LegacyGraphicsAppendPreservesReferencesAndSource()
     {
         using var source = new TestAssetProject(); using var target = new TestAssetProject();

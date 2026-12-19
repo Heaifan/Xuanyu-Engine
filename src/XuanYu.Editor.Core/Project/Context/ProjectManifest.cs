@@ -4,6 +4,8 @@ namespace XuanYu.Editor.Xya;
 
 public sealed record ProjectManifest(int Version, Guid Id, string Name)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool DefaultFolderBindingsInitialized { get; init; }
     public string Description { get; init; } = "";
     public Guid? ActiveSceneId { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

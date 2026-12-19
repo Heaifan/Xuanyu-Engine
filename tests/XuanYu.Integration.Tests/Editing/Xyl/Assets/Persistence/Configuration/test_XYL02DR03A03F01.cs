@@ -39,6 +39,6 @@ public sealed class test_XYL02DR03A03F01
             writer.Write("""{"format":"XYLabProject","version":99}""");
         Assert.Throws<InvalidDataException>(() => resources.ImportFile(zip, parent));
         Assert.False(File.Exists(Path.Combine(parent, "Unsupported.zip")));
-        Assert.False(Directory.Exists(Path.Combine(parent, "Simulation", "Experiments", "Unsupported")));
+        Assert.False(Directory.Exists(Path.Combine(parent, "Lab", "Experiments", "Unsupported")));
     }
 }

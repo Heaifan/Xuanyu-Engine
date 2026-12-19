@@ -4,6 +4,15 @@ namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectContext
 {
+    private static XyaProject InitializeDefaultFolderBindings(XyaProject project)
+    {
+        if (project.Manifest.DefaultFolderBindingsInitialized) return project;
+        new ProjectResources(project).InitializeDefaultFolderBindings();
+        var updated = project with { Manifest = project.Manifest with { DefaultFolderBindingsInitialized = true } };
+        WriteManifest(updated);
+        return updated;
+    }
+
     public XyaProject ReadClosedProject(string directory)
     {
         RequireClosed();

@@ -56,8 +56,8 @@ public sealed partial class ProjectResources
         if (name.Length == 0 || name.Equals(extension, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("请输入模型资产文件名。", nameof(name));
         if (!name.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) name += extension;
-        string simulation = EnsureStarterFolder(Project.RootPath, "Simulation");
-        string folder = EnsureStarterFolder(simulation, "Models");
+        string lab = EnsureBoundStarterFolder("Lab", FolderSystem.Xyl);
+        string folder = EnsureStarterFolder(lab, "Models");
         string target = Destination(folder, name);
         RequireVacant(target);
         if (syncMathName) source = XylRenamedMathSource(source, target) ?? source;

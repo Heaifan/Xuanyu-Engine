@@ -71,13 +71,24 @@ public sealed partial class ProjectResources
         Directory.CreateDirectory(target);
         try
         {
+            CopyFolderBinding(source, target);
             foreach (var entry in entries)
             {
                 string next = Path.Combine(target, Path.GetRelativePath(source, entry.Path));
-                if (entry.Directory) Directory.CreateDirectory(next);
+                if (entry.Directory)
+                {
+                    Directory.CreateDirectory(next);
+                    CopyFolderBinding(entry.Path, next);
+                }
                 else CopyFile(entry.Path, register ? ProjectFileFormats.CanonicalName(next) : next, register);
             }
         }
         catch { Directory.Delete(target, true); throw; }
+    }
+
+    private static void CopyFolderBinding(string source, string target)
+    {
+        string metadata = Path.Combine(source, FolderBindingFile.Name);
+        if (File.Exists(metadata)) File.Copy(metadata, Path.Combine(target, FolderBindingFile.Name));
     }
 }

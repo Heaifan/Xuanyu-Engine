@@ -62,7 +62,7 @@ internal sealed partial class ProjectWorkspaceCenter
                 _wb.Log.Write($"[XYA/预览] {node.Name}：{failure}");
             }
         }
-        visual ??= LeftSvgIcon.Create(node.IsDirectory ? "Nodes/folder" : LeftSvgIcon.ForFileName(node.Name), 32);
+        visual ??= node.IsDirectory ? LeftSvgIcon.CreateBoundFolder(_wb.Project.Resources!.ResolveFolderBinding(node.Path), 32) : LeftSvgIcon.Create(LeftSvgIcon.ForFileName(node.Name), 32);
         var border = new Border { Width = width, Height = height, Background = EditorTheme.PanelHeaderBg,
             CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(4), Child = visual };
         if (failure is not null) ToolTip.SetTip(border, $"{node.Name}：{failure}");

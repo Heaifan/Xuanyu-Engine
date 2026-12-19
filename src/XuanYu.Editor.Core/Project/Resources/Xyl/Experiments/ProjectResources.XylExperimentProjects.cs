@@ -12,8 +12,8 @@ public sealed partial class ProjectResources
         if (name.EndsWith(XylExperimentExtension, StringComparison.OrdinalIgnoreCase))
             name = name[..^XylExperimentExtension.Length];
         name = ProjectResourcePaths.FolderName(name);
-        string simulation = EnsureStarterFolder(Project.RootPath, "Simulation");
-        string projects = EnsureStarterFolder(simulation, "Experiments");
+        string lab = EnsureBoundStarterFolder("Lab", FolderSystem.Xyl);
+        string projects = EnsureStarterFolder(lab, "Experiments");
         string project = Destination(projects, name);
         RequireVacant(project);
         Directory.CreateDirectory(project);

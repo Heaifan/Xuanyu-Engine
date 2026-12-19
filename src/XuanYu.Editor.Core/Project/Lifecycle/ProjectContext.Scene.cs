@@ -20,6 +20,13 @@ public sealed partial class ProjectContext
 
     private void UpdateManifest(XyaProject updated)
     {
+        WriteManifest(updated);
+        Current = updated;
+        Resources!.UpdateProjectManifest(updated);
+    }
+
+    private static void WriteManifest(XyaProject updated)
+    {
         string temporary = Path.Combine(updated.RootPath, $".{Guid.NewGuid():N}.tmp");
         try
         {
@@ -27,7 +34,5 @@ public sealed partial class ProjectContext
             File.Move(temporary, updated.ManifestPath, overwrite: true);
         }
         finally { if (File.Exists(temporary)) File.Delete(temporary); }
-        Current = updated;
-        Resources!.UpdateProjectManifest(updated);
     }
 }

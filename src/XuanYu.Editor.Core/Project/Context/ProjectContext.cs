@@ -25,12 +25,13 @@ public sealed partial class ProjectContext
         if (Directory.Exists(root) && Directory.EnumerateFileSystemEntries(root).Any())
             throw new IOException("请使用空目录创建项目。");
 
-        var project = new XyaProject(root, new ProjectManifest(CurrentVersion, Guid.NewGuid(), name));
+        var project = new XyaProject(root, new ProjectManifest(CurrentVersion, Guid.NewGuid(), name)
+        { DefaultFolderBindingsInitialized = initialize is null });
         Directory.CreateDirectory(root);
         using (var file = new FileStream(project.ManifestPath, FileMode.CreateNew, FileAccess.Write))
             JsonSerializer.Serialize(file, project.Manifest, Options);
         initialize?.Invoke(new ProjectResources(project));
-        return Activate(project);
+        return Activate(initialize is null ? project : InitializeDefaultFolderBindings(project));
     }
 
     public XyaProject Open(string directory)
@@ -39,7 +40,7 @@ public sealed partial class ProjectContext
         string root = Path.GetFullPath(directory);
         string path = ProjectFileFormats.ManifestPath(root);
         var manifest = ReadManifest(path);
-        return Activate(new XyaProject(root, manifest));
+        return Activate(InitializeDefaultFolderBindings(new XyaProject(root, manifest)));
     }
 
     public void Close()

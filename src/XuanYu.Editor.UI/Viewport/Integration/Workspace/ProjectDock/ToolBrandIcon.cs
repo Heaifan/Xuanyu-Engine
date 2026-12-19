@@ -18,6 +18,12 @@ internal sealed class ToolBrandIcon(int index) : Control
         new SolidColorBrush(Color.Parse("#BA8B36")), new SolidColorBrush(Color.Parse("#258B66")),
         new SolidColorBrush(Color.Parse("#2868B2")), new SolidColorBrush(Color.Parse("#8260AC"))];
 
+    internal static IBrush FolderColor(XuanYu.Editor.Xya.FolderSystem? system) => Colors[system switch
+    {
+        XuanYu.Editor.Xya.FolderSystem.Xyv => 0, XuanYu.Editor.Xya.FolderSystem.Xys => 2,
+        XuanYu.Editor.Xya.FolderSystem.Xyl => 3, XuanYu.Editor.Xya.FolderSystem.Xyr => 4, _ => 1
+    }];
+
     internal static Control Row(string name)
     {
         int i = name.StartsWith("XYV", StringComparison.Ordinal) ? 0 :

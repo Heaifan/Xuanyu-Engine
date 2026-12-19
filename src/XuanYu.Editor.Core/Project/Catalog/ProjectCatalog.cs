@@ -18,7 +18,8 @@ public static class ProjectCatalog
         foreach (var entry in entries)
         {
             if (entry is DirectoryInfo child) children.Add(ReadDirectory(child, child.Name));
-            else if (ProjectResourceTypes.Classify(entry.Name, false) == ProjectResourceKind.IdentityMetadata)
+            else if (entry.Name == FolderBindingFile.Name ||
+                ProjectResourceTypes.Classify(entry.Name, false) == ProjectResourceKind.IdentityMetadata)
                 metadataBytes += ((FileInfo)entry).Length;
             else children.Add(new ProjectFileNode(entry.FullName, entry.Name, false, ((FileInfo)entry).Length, [])
             {
@@ -27,6 +28,7 @@ public static class ProjectCatalog
             });
         }
         return new ProjectFileNode(directory.FullName, name, true,
-            metadataBytes + children.Sum(node => node.Bytes), children);
+            metadataBytes + children.Sum(node => node.Bytes), children)
+        { ExplicitFolderBinding = FolderBindingFile.Read(directory.FullName) };
     }
 }

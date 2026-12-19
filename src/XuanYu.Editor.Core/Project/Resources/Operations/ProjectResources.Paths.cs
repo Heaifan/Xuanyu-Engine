@@ -49,6 +49,11 @@ public sealed partial class ProjectResources
             if ((entry.Attributes & FileAttributes.ReparsePoint) != 0 ||
                 entry.Name.Equals(".git", StringComparison.OrdinalIgnoreCase))
                 throw new IOException($"目录包含受保护入口：{entry.FullName}");
+            if (entry is FileInfo && entry.Name == FolderBindingFile.Name)
+            {
+                _ = FolderBindingFile.Read(source);
+                continue;
+            }
             if (entry is FileInfo && entry.Name.EndsWith(AssetIdentityFile.Suffix, StringComparison.OrdinalIgnoreCase))
             {
                 string owner = entry.FullName[..^AssetIdentityFile.Suffix.Length];

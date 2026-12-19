@@ -7,6 +7,7 @@ public sealed record ProjectFileNode(string Path, string Name, bool IsDirectory,
 {
     public ProjectResourceKind Kind => ProjectResourceTypes.Classify(Name, IsDirectory);
     public bool IsXysPackage { get; init; }
+    public FolderSystem? ExplicitFolderBinding { get; init; }
 
     internal static bool HasXysFormat(string path)
     {

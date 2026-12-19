@@ -24,18 +24,5 @@ function Get-XytPartitionedJobs {
         [pscustomobject]@{ Project = $job.Project; Reason = $job.Reason
             Group = 'CPU'; Requirements = @()
             Filter = $cpu }
-        foreach ($group in ($entries | Group-Object Group)) {
-            $requirements = switch ($group.Name) {
-                'G06' { 'XYE_G06_R04_HGT' }
-                'G07' { 'XYE_G07_WEST'; 'XYE_G07_EAST' }
-                'G07-North' { 'XYE_G07_WEST'; 'XYE_G07_EAST'; 'G07_NORTH_FILE' }
-                'GPU' { 'GPU' }
-                'G07+GPU' { 'XYE_G07_WEST'; 'XYE_G07_EAST'; 'GPU' }
-                default { throw "Unknown specialist group: $($group.Name)" }
-            }
-            [pscustomobject]@{ Project = $job.Project; Reason = $job.Reason
-                Group = $group.Name; Requirements = @($requirements)
-                Filter = (($group.Group | ForEach-Object { 'FullyQualifiedName=' + $_.Method }) -join '|') }
-        }
     }
 }

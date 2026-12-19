@@ -15,8 +15,8 @@ public sealed partial class ProjectResources
         if (name.Length == 0 || name.Equals(XylObjectExtension, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("请输入对象资产文件名。", nameof(name));
         if (!name.EndsWith(XylObjectExtension, StringComparison.OrdinalIgnoreCase)) name += XylObjectExtension;
-        string simulation = EnsureStarterFolder(Project.RootPath, "Simulation");
-        string folder = EnsureStarterFolder(simulation, "Objects");
+        string lab = EnsureBoundStarterFolder("Lab", FolderSystem.Xyl);
+        string folder = EnsureStarterFolder(lab, "Objects");
         string target = Destination(folder, name);
         RequireVacant(target);
         string source = XylExperimentJson.SerializeObject(item with { Name = Path.GetFileNameWithoutExtension(target) });

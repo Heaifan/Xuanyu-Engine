@@ -13,7 +13,7 @@ function Invoke-Fixture([string]$Method, [switch]$Blocked) {
         PartitionedJobs = @([pscustomobject]@{ Project = 'Integration'; Group = 'CPU'; Requirements = @(); Filter = "FullyQualifiedName=Fixture.Contract.$Method" })
     }
     if ($Blocked) {
-        $plan.PartitionedJobs = @([pscustomobject]@{ Project = 'Integration'; Group = 'GPU'; Requirements = @('GPU'); Filter = 'FullyQualifiedName=Fixture.Contract.Pass' }) + $plan.PartitionedJobs
+        $plan.PartitionedJobs = @([pscustomobject]@{ Project = 'Integration'; Group = 'UnsupportedFixture'; Requirements = @('UnsupportedFixture'); Filter = 'FullyQualifiedName=Fixture.Contract.Pass' }) + $plan.PartitionedJobs
     }
     Invoke-XytExecution -Root $fixture -Plan $plan
 }

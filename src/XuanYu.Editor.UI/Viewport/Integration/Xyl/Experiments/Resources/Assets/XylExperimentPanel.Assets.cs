@@ -52,7 +52,7 @@ internal sealed partial class XylExperimentPanel
         string name = _experimentAssetId is Guid current && resources.InspectReferences().Find(current) is string path
             ? Path.GetFileNameWithoutExtension(path) + "_副本" : "新实验";
         var field = new TextBox { Text = name };
-        commands.ShowPrompt(copy ? "另存为实验工程" : "保存实验工程", "保存配置、布局与运行结果至 Simulation/Experiments 下的独立工程。", field,
+        commands.ShowPrompt(copy ? "另存为实验工程" : "保存实验工程", "保存配置、布局与运行结果至 Lab/Experiments 下的独立工程。", field,
             "保存", () =>
             {
                 RequireExperimentIdle(); ApplySettings();
