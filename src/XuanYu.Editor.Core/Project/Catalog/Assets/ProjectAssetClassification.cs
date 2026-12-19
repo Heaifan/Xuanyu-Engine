@@ -1,3 +1,5 @@
+using XuanYu.World.Xys;
+
 namespace XuanYu.Editor.Xya;
 
 internal static class ProjectAssetClassification
@@ -6,6 +8,7 @@ internal static class ProjectAssetClassification
     {
         ProjectResourceKind.Json when node.IsXysPackage => ProjectAssetKind.XysPackage,
         ProjectResourceKind.Json => ProjectAssetKind.Json,
+        ProjectResourceKind.XysAsset => ClassifyXys(node.Path),
         ProjectResourceKind.XylObject => ProjectAssetKind.XylObject,
         ProjectResourceKind.XylModel => ProjectAssetKind.XylModel,
         ProjectResourceKind.XylCompositeModel => ProjectAssetKind.XylCompositeModel,
@@ -18,4 +21,22 @@ internal static class ProjectAssetClassification
         ProjectResourceKind.Text => ProjectAssetKind.Text,
         _ => ProjectAssetKind.Other
     };
+    private static ProjectAssetKind ClassifyXys(string path)
+    {
+        try
+        {
+            return XysAssetDocument.Load(path).Kind switch
+            {
+                "valueType" => ProjectAssetKind.XysValueType,
+                "property" => ProjectAssetKind.XysProperty,
+                "component" => ProjectAssetKind.XysComponent,
+                "template" => ProjectAssetKind.XysTemplate,
+                _ => ProjectAssetKind.Other
+            };
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            return ProjectAssetKind.Other;
+        }
+    }
 }

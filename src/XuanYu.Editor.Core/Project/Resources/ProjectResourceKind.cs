@@ -3,7 +3,7 @@ namespace XuanYu.Editor.Xya;
 public enum ProjectResourceKind
 {
     Directory, ProjectManifest, IdentityMetadata, Vector, Scene, Json, Image, Elevation, Text, Other, XylObject,
-    XylModel, XylCompositeModel, XylExperiment, XyrWorkflow
+    XylModel, XylCompositeModel, XylExperiment, XyrWorkflow, XysAsset
 }
 
 public static class ProjectResourceTypes
@@ -19,6 +19,7 @@ public static class ProjectResourceTypes
             ".svg" => ProjectResourceKind.Vector,
             ProjectFileFormats.SceneExtension => ProjectResourceKind.Scene,
             ".json" => ProjectResourceKind.Json,
+            XuanYu.World.Xys.XysAssetDocument.Extension => ProjectResourceKind.XysAsset,
             ProjectResources.XylObjectExtension => ProjectResourceKind.XylObject,
             ProjectResources.XylModelExtension => ProjectResourceKind.XylModel,
             ProjectResources.XylCompositeModelExtension => ProjectResourceKind.XylCompositeModel,
@@ -45,6 +46,7 @@ public static class ProjectResourceTypes
         ProjectResourceKind.Vector => "矢量资源",
         ProjectResourceKind.Scene => "场景资源",
         ProjectResourceKind.Json => "JSON 数据",
+        ProjectResourceKind.XysAsset => "XYS 独立资产",
         ProjectResourceKind.XylObject => "XYL 对象",
         ProjectResourceKind.XylModel => "XYL 基础模型",
         ProjectResourceKind.XylCompositeModel => "XYL 复合模型",
