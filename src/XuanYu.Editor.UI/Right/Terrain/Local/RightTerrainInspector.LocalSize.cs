@@ -11,9 +11,9 @@ internal sealed partial class RightTerrainInspector
     private void AddLocalSizeControls()
     {
         TerrainHeightField field = _wb.TerrainMap.HeightField;
-        TextBox width = AddNumberInput("宽度 X(m)", field.WidthMeters);
-        TextBox length = AddNumberInput("长度 Y(m)", field.LengthMeters);
-        TextBox spacing = AddNumberInput("目标间距(m)", field.SpacingMeters);
+        TextBox width = AddNumberInput("宽度 X", field.WidthMeters);
+        TextBox length = AddNumberInput("长度 Y", field.LengthMeters);
+        TextBox spacing = AddNumberInput("目标间距", field.SpacingMeters);
         var estimate = new TextBlock
         {
             FontSize = 11, Foreground = EditorTheme.TextSub,
@@ -50,17 +50,10 @@ internal sealed partial class RightTerrainInspector
             Text = value.ToString("0.###", CultureInfo.InvariantCulture),
             FontSize = 11, Height = 27
         };
-        var row = new Grid
-        {
-            ColumnDefinitions = new("85,*"), MinHeight = 31
-        };
-        row.Children.Add(new TextBlock
-        {
-            Text = label, FontSize = 11, Foreground = EditorTheme.TextSub,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-        });
-        Grid.SetColumn(input, 1);
-        row.Children.Add(input);
+        var row = EditorInspectorRows.Create(label);
+        var editor = EditorNumericInput.Wrap(input, 0.1m, "m");
+        Grid.SetColumn(editor, 1);
+        row.Children.Add(editor);
         _rows.Children.Add(row);
         return input;
     }

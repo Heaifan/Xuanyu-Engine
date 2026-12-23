@@ -28,8 +28,8 @@ internal sealed partial class XyvPanel
         form.Children.Add(InspectorField("填充",_fill)); form.Children.Add(InspectorField("描边",_stroke));
         _fill.Click += (_,_)=>Run(()=>OpenPaintPalette(_fill,"fill"));
         _stroke.Click += (_,_)=>Run(()=>OpenPaintPalette(_stroke,"stroke"));
-        form.Children.Add(InspectorField("线宽",_lineWidth));
-        form.Children.Add(InspectorField("不透明度 (%)",_opacity));
+        form.Children.Add(InspectorField("线宽",NumericInspectorInput(_lineWidth,ApplyInspectorWidth,0.1m)));
+        form.Children.Add(InspectorField("不透明度",NumericInspectorInput(_opacity,ApplyInspectorOpacity,1m,"%")));
         WireInspectorNumber(_lineWidth,ApplyInspectorWidth);
         WireInspectorNumber(_opacity,ApplyInspectorOpacity);
         paint.AddControl(form); paint.AddControl(BuildInstanceControls());

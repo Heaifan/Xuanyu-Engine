@@ -17,12 +17,12 @@ internal sealed partial class XyvPanel
     {
         var form = RightRepresentationEditor.FormBody();
         form.Children.Add(Hint("位置 · 文档轴心"));
-        string[] labels = ["X","Y","旋转 (°)","缩放 X","缩放 Y"];
+        string[] labels = ["X","Y","旋转","缩放 X","缩放 Y"];
         for (int i=0;i<labels.Length;i++)
         {
             var field = (XyvTransformField)i;
             var input = _transformNumbers[i];
-            form.Children.Add(InspectorField(labels[i],input));
+            form.Children.Add(InspectorField(labels[i], NumericInspectorInput(input, value => ApplyInspectorTransform(field, value), i == 2 ? 1m : 0.1m, i == 2 ? "°" : "")));
             WireInspectorNumber(input,value=>ApplyInspectorTransform(field,value));
         }
         ToolTip.SetTip(_transformNumbers[2],"局部 SVG 矩阵角度；以当前轴心旋转。");
@@ -32,6 +32,14 @@ internal sealed partial class XyvPanel
         var body = new StackPanel { Children = { _noTransform,_transformFields } };
         return body;
     }
+
+    private Control NumericInspectorInput(TextBox input, Action<float> apply, decimal step, string unit = "") =>
+        EditorNumericInput.Wrap(input, step, unit, () => Run(() =>
+        {
+            if (!TransformNumber.TryParse(input.Text, out float value))
+                throw new InvalidOperationException("请输入有效数字。");
+            apply(value);
+        }));
 
     private void WireInspectorNumber(TextBox input,Action<float> apply)
     {
