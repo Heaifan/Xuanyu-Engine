@@ -35,6 +35,7 @@ internal static class TopWindowChrome
     {
         var button = new Button { Content = content };
         EditorControlStyles.ApplyButton(button);
+        EditorGhostButtonStyle.Apply(button);
         button.Width = button.MinWidth = 32;
         button.Height = button.MinHeight = 28;
         button.Padding = new Thickness(0);
