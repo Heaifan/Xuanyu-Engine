@@ -55,11 +55,11 @@ internal sealed partial class XyvLayerList
     }
     private static Button RowAction(string title, string path, Action action)
     {
-        var icon = new Path { Data=StreamGeometry.Parse(path), Width=14, Height=14, Stroke=EditorTheme.TextSub,
+        var icon = new Path { Data=StreamGeometry.Parse(path), Width=14, Height=14, Stroke=EditorButtonPalette.Foreground,
             StrokeThickness=1.2, Stretch=Stretch.Uniform, Fill=Brushes.Transparent };
         var button = new Button { Content = icon };
         TopToolRow.StyleButton(button); button.MinWidth=0; button.MinHeight=0; button.Height=22;
-        button.Padding=new Thickness(1); button.Background=Brushes.Transparent; button.BorderBrush=Brushes.Transparent;
+        button.Padding=new Thickness(1); EditorGhostButtonStyle.Apply(button);
         button.HorizontalContentAlignment=HorizontalAlignment.Center; button.VerticalContentAlignment=VerticalAlignment.Center;
         ToolTip.SetTip(button,title); Avalonia.Automation.AutomationProperties.SetName(button,title);
         button.Click+=(_,_)=>action(); return button;
