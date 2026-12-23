@@ -84,9 +84,14 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control InspectorGroup(string title, Control body)
     {
-        var heading = EditorInspectorStyles.Heading(title, true);
-        heading.Click += (_, _) => { body.IsVisible = !body.IsVisible;
-            heading.Content = EditorContainerLayout.FoldCaption(title, body.IsVisible); };
+        var arrow = EditorInspectorStyles.Arrow();
+        EditorInspectorStyles.SetArrow(arrow, body.IsVisible);
+        var heading = EditorInspectorStyles.Heading(title, arrow);
+        heading.Click += (_, _) =>
+        {
+            body.IsVisible = !body.IsVisible;
+            EditorInspectorStyles.SetArrow(arrow, body.IsVisible);
+        };
         return new StackPanel { Children = { heading, body } };
     }
 }
