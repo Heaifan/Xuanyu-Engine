@@ -24,10 +24,10 @@ internal sealed partial class TopToolRow
         strip.Children.Add(previous); strip.Children.Add(scroll); strip.Children.Add(next);
         scroll.ScrollChanged += (_, _) =>
         {
-            double available = scroll.Viewport.Width + (previous.IsVisible ? 52 : 0);
+            double available = strip.Bounds.Width;
             bool overflow = scroll.Extent.Width > available + 0.5;
-            previous.IsVisible = next.IsVisible = overflow;
-            previous.IsEnabled = scroll.Offset.X > 0.5;
+            previous.IsVisible = overflow && scroll.Offset.X > 0.5;
+            next.IsVisible = overflow;
             next.IsEnabled = scroll.Offset.X + scroll.Viewport.Width < scroll.Extent.Width - 0.5;
         };
         return strip;
