@@ -83,6 +83,6 @@ internal sealed partial class XysPanel
     private void DeleteResource(string section, string id) => Run(() =>
     {
         RequireValidSource(); ShowForm("删除资源", Hint("删除后将校验所有现有引用；若仍被依赖，请先移除引用。"), () =>
-        { _document.Edit(root => XysResourceEdits.Remove(root[section]!.AsArray(), id)); Refresh(true); AutoSave(); });
+        { _document.Edit(root => XysResourceEdits.Remove(root[section]!.AsArray(), id)); Refresh(true); AutoSave(); }, dangerous: true);
     });
 }
