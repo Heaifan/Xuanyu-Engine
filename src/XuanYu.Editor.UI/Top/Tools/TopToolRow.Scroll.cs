@@ -12,7 +12,9 @@ internal sealed partial class TopToolRow
         foreach (var button in new[] { previous, next })
         {
             StyleButton(button); button.Height = button.MinHeight = 30;
-            button.Width = 26; button.Padding = new Thickness(2, 0); button.IsVisible = false;
+            button.Width = button.MinWidth = 26;
+            button.FontSize = 20; button.Padding = new Thickness(0);
+            button.IsVisible = false;
         }
         ToolTip.SetTip(previous, "向左滚动工具栏"); ToolTip.SetTip(next, "向右滚动工具栏");
         previous.Click += (_, _) => scroll.Offset = new Vector(Math.Max(0, scroll.Offset.X - 160), 0);
