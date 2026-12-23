@@ -60,6 +60,6 @@ internal sealed partial class XylPanel
     private static void PaintNodeIcon(Button button, bool active)
     {
         TopToolRow.Paint(button, active);
-        ((Path)button.Content!).Stroke = active ? EditorTheme.Accent : EditorTheme.TextMain;
+        ((Path)button.Content!).Stroke = button.Foreground;
     }
 }
