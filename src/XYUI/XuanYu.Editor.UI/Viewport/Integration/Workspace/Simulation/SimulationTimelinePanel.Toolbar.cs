@@ -73,6 +73,7 @@ internal sealed partial class SimulationTimelinePanel
         var message = new TextBlock { Text = "输入 12s、Tick N、hh:mm:ss 或 d.hh:mm:ss", Foreground = EditorTheme.TextSub };
         var confirm = new Button { Content = "定位", HorizontalAlignment = HorizontalAlignment.Right };
         EditorControlStyles.ApplyButton(confirm);
+        EditorPrimaryButtonStyle.Apply(confirm);
         var dialog = new CenteredEditorDialog { Title = "定位模拟时间", Content = new StackPanel
             { Spacing = 6, Children = { message, input, confirm } } };
         void Apply()

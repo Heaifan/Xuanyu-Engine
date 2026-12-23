@@ -20,6 +20,7 @@ internal sealed partial class SimulationTimelinePanel
         var source = new TextBox { Text = _events.SourceFilter, PlaceholderText = "来源实体 GUID（包含）" };
         var apply = new Button { Content = "应用" };
         var clear = new Button { Content = "清空" };
+        EditorPrimaryButtonStyle.Apply(apply);
         var dialog = new CenteredEditorDialog { Title = "筛选预约事件", Content = new StackPanel
             { Spacing = 6, Children = { type, source, apply, clear } } };
         void Set(string t, string s)
