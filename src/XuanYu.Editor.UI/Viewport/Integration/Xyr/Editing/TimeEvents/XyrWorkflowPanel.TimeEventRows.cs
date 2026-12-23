@@ -52,6 +52,7 @@ internal sealed partial class XyrWorkflowPanel
             () => _draft.AvailableVariables(step.Id);
         Control value = output || expression ? XyrWorkflowChoice.Build(box, choices, () => Run(commit),
             output ? "＋ 新建变量" : null) : box;
+        value = NumericTimeEventPort(instruction, port, box, value, () => Run(commit));
         Control? formula = expression ? FormulaButton(() => OpenFormula(step.Id, box.Text ?? "", port.ExpectedBoolean,
             source => { box.Text = source; Run(commit); }), 24) : null;
         if (port.Id is "periodTicks" or "delayTicks") value = BuildTickConversion(box, value, commit);
