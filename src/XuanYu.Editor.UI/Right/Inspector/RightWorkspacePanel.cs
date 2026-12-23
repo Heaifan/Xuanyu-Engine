@@ -19,6 +19,15 @@ public class RightWorkspacePanel : Border
         BorderThickness = new Thickness(1);
         CornerRadius = EditorControlStyles.Radius;
         var heading = WorkspacePanelHeader.Create("属性检查器");
+        var title = heading.Child!;
+        var actions = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 4 };
+        heading.Child = null;
+        actions.Children.Add(title);
+        var expand = CreateFoldAction("全部展开", true);
+        var collapse = CreateFoldAction("全部折叠", false);
+        Grid.SetColumn(expand, 1); Grid.SetColumn(collapse, 2);
+        actions.Children.Add(expand); actions.Children.Add(collapse);
+        heading.Child = actions;
         var scroll = EditorInspectorStyles.Scroll(_body);
         var root = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(heading, Dock.Top);
@@ -56,6 +65,18 @@ public class RightWorkspacePanel : Border
         }
         if (beforeDisplay is not null) _body.Children.Add(beforeDisplay);
         if (displayEditor is null) AddDisplay(snapshot, setVisible, null);
+    }
+
+    private Button CreateFoldAction(string title, bool expanded)
+    {
+        var button = new Button { Content = title };
+        EditorControlStyles.ApplyButton(button);
+        button.Click += (_, _) =>
+        {
+            foreach (var group in _body.Children.OfType<RightPropertyGroup>())
+                group.SetExpanded(expanded);
+        };
+        return button;
     }
 
     protected void ShowBasicProperties() => _entityTabs?.SelectBasic();
