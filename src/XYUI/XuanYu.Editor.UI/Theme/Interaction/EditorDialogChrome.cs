@@ -68,14 +68,14 @@ internal static class EditorDialogChrome
             row.Children.Add(cancel);
         }
         EditorControlStyles.ApplyButton(primary); primary.MinWidth = Math.Max(64, primary.MinWidth);
-        primary.Focusable = true; primary.Background = EditorTheme.Accent;
-        primary.Foreground = EditorTheme.PanelBg; primary.BorderBrush = EditorTheme.Accent;
-        primary.Resources["ButtonBackgroundPointerOver"] = EditorTheme.Accent;
-        primary.Resources["ButtonBackgroundPressed"] = EditorTheme.Accent;
-        primary.Resources["ButtonForegroundPointerOver"] = EditorTheme.PanelBg;
-        primary.Resources["ButtonForegroundPressed"] = EditorTheme.PanelBg;
-        primary.Resources["ButtonBorderBrushPointerOver"] = EditorTheme.Accent;
-        primary.Resources["ButtonBorderBrushPressed"] = EditorTheme.Accent;
+        primary.Focusable = true; primary.Background = EditorButtonPalette.Primary;
+        primary.Foreground = EditorButtonPalette.PrimaryForeground; primary.BorderBrush = EditorButtonPalette.Primary;
+        primary.Resources["ButtonBackgroundPointerOver"] = EditorButtonPalette.PrimaryHover;
+        primary.Resources["ButtonBackgroundPressed"] = EditorButtonPalette.PrimaryPressed;
+        primary.Resources["ButtonForegroundPointerOver"] = EditorButtonPalette.PrimaryForeground;
+        primary.Resources["ButtonForegroundPressed"] = EditorButtonPalette.PrimaryForeground;
+        primary.Resources["ButtonBorderBrushPointerOver"] = EditorButtonPalette.PrimaryHover;
+        primary.Resources["ButtonBorderBrushPressed"] = EditorButtonPalette.PrimaryPressed;
         row.Children.Add(primary);
         return row;
     }

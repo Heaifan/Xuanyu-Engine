@@ -22,6 +22,7 @@ public static class EditorTheme
 
     public static void Configure(bool dark)
     {
+        EditorButtonPalette.Configure(dark);
         Set(WindowBg, dark ? "#1B1E23" : "#F2F4F7");
         Set(PanelBg, dark ? "#24282E" : "#FFFFFF");
         Set(PanelHeaderBg, dark ? "#24282E" : "#F2F4F7");

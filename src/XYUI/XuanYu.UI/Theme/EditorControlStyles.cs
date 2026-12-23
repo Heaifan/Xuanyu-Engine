@@ -15,15 +15,17 @@ public static class EditorControlStyles
     public static void Install(Application app)
     {
         var r = app.Resources;
-        r["ButtonBackground"] = EditorTheme.TabIdle;
-        r["ButtonForeground"] = EditorTheme.TextMain;
-        r["ButtonBorderBrush"] = EditorTheme.Border;
-        r["ButtonBackgroundPointerOver"] = EditorTheme.Hover;
-        r["ButtonBackgroundPressed"] = EditorTheme.Pressed;
-        r["ButtonForegroundPointerOver"] = EditorTheme.TextMain;
-        r["ButtonForegroundPressed"] = EditorTheme.TextMain;
-        r["ButtonBorderBrushPointerOver"] = EditorTheme.Border;
-        r["ButtonBorderBrushPressed"] = EditorTheme.Border;
+        r["ButtonBackground"] = EditorButtonPalette.Normal;
+        r["ButtonForeground"] = EditorButtonPalette.Foreground;
+        r["ButtonBorderBrush"] = EditorButtonPalette.Border;
+        r["ButtonBackgroundPointerOver"] = EditorButtonPalette.Hover;
+        r["ButtonBackgroundPressed"] = EditorButtonPalette.Pressed;
+        r["ButtonForegroundPointerOver"] = EditorButtonPalette.Foreground;
+        r["ButtonForegroundPressed"] = EditorButtonPalette.Foreground;
+        r["ButtonBorderBrushPointerOver"] = EditorButtonPalette.Border;
+        r["ButtonBorderBrushPressed"] = EditorButtonPalette.Border;
+        r["ButtonBackgroundDisabled"] = EditorButtonPalette.Disabled;
+        r["ButtonForegroundDisabled"] = EditorButtonPalette.DisabledForeground;
         r["TextControlBackground"] = EditorTheme.InputBg;
         r["TextControlBackgroundPointerOver"] = EditorTheme.InputBg;
         r["TextControlBackgroundFocused"] = EditorTheme.InputBg;
@@ -70,7 +72,7 @@ public static class EditorControlStyles
         });
     }
 
-    internal static void ApplyButton(Button button)
+    public static void ApplyButton(Button button)
     {
         button.FontSize = FontSize;
         button.Height = Height;

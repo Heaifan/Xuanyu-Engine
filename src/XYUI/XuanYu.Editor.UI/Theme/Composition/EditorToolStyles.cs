@@ -48,16 +48,19 @@ public static class EditorToolStyles
         button.Focusable = false;
         button.Resources["ButtonBackgroundDisabled"] = Brushes.Transparent;
         button.Resources["ButtonBorderBrushDisabled"] = Brushes.Transparent;
-        button.Resources["ButtonForegroundDisabled"] = EditorTheme.TextMuted;
+        button.Resources["ButtonForegroundDisabled"] = EditorButtonPalette.DisabledForeground;
         Paint(button, false);
     }
 
     public static void Paint(Button button, bool active)
     {
-        button.Background = active ? EditorTheme.AccentSoft : EditorTheme.TabIdle;
-        button.Foreground = active ? EditorTheme.Accent : EditorTheme.TextMain;
-        button.BorderBrush = active ? EditorTheme.Accent : EditorTheme.Border;
-        button.Resources["ButtonBackgroundPointerOver"] = active ? EditorTheme.AccentSoft : EditorTheme.Hover;
+        button.Background = active ? EditorButtonPalette.Selected : EditorButtonPalette.Tool;
+        button.Foreground = active ? EditorButtonPalette.SelectedForeground : EditorButtonPalette.Foreground;
+        button.BorderBrush = active ? EditorButtonPalette.SelectedForeground : EditorButtonPalette.Border;
+        button.Resources["ButtonBackgroundPointerOver"] = active ? EditorButtonPalette.SelectedHover : EditorButtonPalette.Hover;
+        button.Resources["ButtonBackgroundPressed"] = active ? EditorButtonPalette.SelectedPressed : EditorButtonPalette.Pressed;
+        button.Resources["ButtonForegroundPressed"] = button.Foreground;
+        button.Resources["ButtonBorderBrushPressed"] = button.BorderBrush;
         button.Resources["ButtonForegroundPointerOver"] = button.Foreground;
         button.Resources["ButtonBorderBrushPointerOver"] = button.BorderBrush;
         if (!button.Classes.Contains("top-command")) return;
