@@ -22,13 +22,6 @@ internal sealed partial class LeftTerrainPanel : StackPanel
     {
         _wb = wb;
         Spacing = 0;
-        Children.Add(new TextBlock
-        {
-            Text = "场景结构", FontFamily = new FontFamily("Microsoft YaHei UI"),
-            FontWeight = FontWeight.SemiBold, FontSize = 11,
-            Foreground = EditorTheme.TextSub,
-            Margin = new Thickness(4, 8, 0, 4)
-        });
         _mapText.VerticalAlignment = VerticalAlignment.Center;
         _demText.VerticalAlignment = VerticalAlignment.Center;
         _chevron = LeftSvgIcon.Create("Controls/chevron-down", 12);
@@ -50,13 +43,10 @@ internal sealed partial class LeftTerrainPanel : StackPanel
         _demText.Text = name.Length > 27
             ? $"{name[..12]}…{name[^14..]}" : name;
         ToolTip.SetTip(_demRow, _wb.TerrainMultiSourceLabel ?? _wb.TerrainSourcePath ?? name);
-        _mapRow.Background = !_wb.TerrainSelected ? SelectedBrush :
-            _mapRow.IsPointerOver ? HoverBrush : Brushes.Transparent;
-        _demRow.Background = _wb.TerrainSelected ? SelectedBrush :
-            _demRow.IsPointerOver ? HoverBrush : Brushes.Transparent;
+        EditorNativeTreeLayout.PaintRow(_mapRow, !_wb.TerrainSelected);
+        EditorNativeTreeLayout.PaintRow(_demRow, _wb.TerrainSelected);
         _mapText.Foreground = !_wb.TerrainSelected ? EditorTheme.Accent : EditorTheme.TextMain;
         _demText.Foreground = _wb.TerrainSelected ? EditorTheme.Accent : EditorTheme.TextMain;
-        _demRow.IsVisible = _expanded && _wb.TerrainDemEntries.Count == 0;
-        _chevronRotation.Angle = _expanded ? 0 : -90;
+        FilterRows();
     }
 }

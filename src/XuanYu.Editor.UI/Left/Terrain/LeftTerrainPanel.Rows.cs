@@ -7,9 +7,6 @@ namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftTerrainPanel
 {
-    private static readonly IBrush SelectedBrush = new SolidColorBrush(Color.Parse("#E7F1FD"));
-    private static readonly IBrush HoverBrush = new SolidColorBrush(Color.Parse("#F6F9FC"));
-
     private Border BuildMapRow()
     {
         var grid = new Grid { ColumnDefinitions = new("Auto,17,21,*") };
@@ -37,7 +34,7 @@ internal sealed partial class LeftTerrainPanel
         grid.Children.Add(new LeftTreeGuide(depth, [], last, leaf));
         Control expander = arrow ?? new Border { Width = 5 };
         Grid.SetColumn(expander, 1); grid.Children.Add(expander);
-        Control icon = LeftSvgIcon.Create(iconKey, 16);
+        Control icon = iconKey == "Nodes/folder" ? LeftSvgIcon.CreateBoundFolder(null) : LeftSvgIcon.Create(iconKey);
         Grid.SetColumn(icon, 2); grid.Children.Add(icon);
         text.FontFamily = new FontFamily("Microsoft YaHei UI");
         text.VerticalAlignment = VerticalAlignment.Center;
@@ -50,7 +47,7 @@ internal sealed partial class LeftTerrainPanel
     {
         var row = new Border
         {
-            Height = 28, ClipToBounds = true, Padding = new Thickness(0),
+            Height = EditorContainerStyles.TreeRowHeight, ClipToBounds = true, Padding = new Thickness(0),
             Background = Brushes.Transparent, Child = content, ContextMenu = CreateTerrainMenu()
         };
         row.PointerPressed += (_, e) =>

@@ -11,30 +11,20 @@ internal sealed partial class ResourceBrowserTree
         if (_query.Length == 0) Remember(_roots);
         _query = query; _roots = roots.ToList();
         foreach (var root in _roots) ApplyState(root, query.Length > 0);
-        if (path is not null && !Flatten(_roots).Any(n => n.Key == _selection))
+        if (query.Length == 0 && path is not null && !Flatten(_roots).Any(n => n.Key == _selection))
             SelectFile(path, false);
         else Render();
-    }
-
-    private void Remember(IEnumerable<Node> nodes)
-    {
-        foreach (var node in nodes)
-        {
-            if (node.Children.Count > 0) _folds[node.Key] = node.Expanded;
-            Remember(node.Children);
-        }
-    }
-
-    private void ApplyState(Node node, bool searching)
-    {
-        if (node.Children.Count > 0)
-            node.Expanded = searching || _folds.GetValueOrDefault(node.Key, node.Expanded);
-        foreach (var child in node.Children) ApplyState(child, searching);
     }
 
     private void Render()
     {
         Children.Clear(); _selectedRow = null; _selectedTarget = null;
+        if (_roots.Count == 0)
+        {
+            var empty = WorkspacePanelHeader.CreateLabel(_query.Length == 0 ? "暂无资源" : "未找到匹配的资源");
+            empty.Margin = new Avalonia.Thickness(10, 6);
+            Children.Add(empty);
+        }
         for (int i = 0; i < _roots.Count; i++) AddNode(_roots[i], 0, [], i == _roots.Count - 1);
     }
 
@@ -48,19 +38,18 @@ internal sealed partial class ResourceBrowserTree
             _selectedRow = row; _selectedTarget = node.Target; Focus();
             _selectedRow?.SetSelected(true);
         };
-        row.ExpandToggled += () => { node.Expanded = !node.Expanded; _folds[node.Key] = node.Expanded; Render(); };
+        row.ExpandToggled += () => { node.Expanded = !node.Expanded; Render(); };
         row.RowDoubleTapped += () =>
         {
             if (node.Path is not null) _open(node.Path);
-            else ExpandAll(node);
-            Render();
+            else { ExpandAll(node); Render(); }
         };
         if (node.Target is { } target && ResourceMenuFactory is not null)
         { row.ContextMenu = ResourceMenuFactory(target); BindResourceRow?.Invoke(row, target); }
         Children.Add(row);
         if (!node.Expanded) return;
         for (int i = 0; i < node.Children.Count; i++)
-            AddNode(node.Children[i], depth + 1, [..guides, !last], i == node.Children.Count - 1);
+            AddNode(node.Children[i], depth + 1, depth == 0 ? [] : [..guides, !last], i == node.Children.Count - 1);
     }
 
     private static void ExpandAll(Node node)

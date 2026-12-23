@@ -24,14 +24,13 @@ internal sealed partial class XylPanel
     {
         var objects = _experimentObjectCopy ?? _objectPanel;
         _workspaceColumns.Children[0].IsVisible = _workspaceColumns.Children[1].IsVisible = true;
-        _workspaceColumns.ColumnDefinitions[0].MinWidth = 150;
         _workspaceColumns.ColumnDefinitions[0].Width = new GridLength(objects.LeftWidth);
         _workspaceColumns.ColumnDefinitions[1].Width = new GridLength(6);
     }
     private void CaptureWorkspaceWidths()
     {
         var objects = _experimentObjectCopy ?? _objectPanel;
-        if (IsVisible && _workspaceColumns.ColumnDefinitions[0].ActualWidth >= 150)
+        if (IsVisible && _workspaceColumns.ColumnDefinitions[0].ActualWidth >= 180)
             objects.LeftWidth = _workspaceColumns.ColumnDefinitions[0].ActualWidth;
         if (_mode == 0) objects.CaptureRightWidth();
     }

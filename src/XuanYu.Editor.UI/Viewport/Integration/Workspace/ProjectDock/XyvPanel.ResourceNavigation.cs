@@ -15,7 +15,7 @@ internal sealed partial class XyvPanel
     }
     private void SelectGraphicTile(string path)
     {
-        if (_graphicsDock is { ShowingThumbnails: true } && _graphicsTree is { } tree) tree.SelectGraphicThumbnail(path);
+        if (_graphicsDock is { ShowingThumbnails: true } && _graphicsTree is { } tree) tree.SelectBrowserFile(path);
         else LocateGraphicResource(path);
     }
     private void RevealGraphicAsset(string path)

@@ -62,7 +62,7 @@ internal sealed partial class XylResourceBrowser : Grid
         _page = page; _switching = true;
         try { _search.Text = _queries[page]; } finally { _switching = false; }
         _scroll.Content = _trees[page]; Paint(); Render();
-        if (selected is { IsDirectory: false }) _trees[page].SelectFile(selected.Path, false);
+        if (selected is { IsDirectory: false }) _trees[page].SelectFile(selected.Path, true);
     }
 
     private void Paint()

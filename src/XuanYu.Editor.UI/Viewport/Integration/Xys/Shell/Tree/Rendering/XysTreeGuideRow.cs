@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI;
 
@@ -14,30 +15,27 @@ internal sealed class ResourceBrowserTreeRow : Border
 
     internal ResourceBrowserTreeRow(ResourceBrowserTree.Node node, int depth, bool[] guides, bool last, bool selected)
     {
-        Tag = node.Key; Height = 24; Padding = new Thickness(0);
+        Tag = node.Key;
+        Height = EditorContainerStyles.TreeRowHeight;
         SetSelected(selected);
-        var cells = new Grid { ColumnDefinitions = new($"Auto,12,18,*"), Height = 24 };
-        var guide = new GuideLines(depth, guides, last, node.Children.Count > 0, node.Expanded) { IsHitTestVisible = false };
-        Grid.SetColumnSpan(guide, 4); cells.Children.Add(guide);
-        Place(cells, new Border { Width = depth * 5 + 5 }, 0);
-        if (node.Children.Count > 0)
+        bool leaf = node.Children.Count == 0;
+        var cells = new Grid { ColumnDefinitions = new(leaf ? "Auto,5,*" : "Auto,17,*"),
+            Children = { new LeftTreeGuide(depth, guides, last, leaf) } };
+        if (!leaf)
         {
-            var expander = new Button { Width = 12, Height = 24, MinWidth = 0, MinHeight = 0,
+            var expander = new Button { MinWidth = 0, MinHeight = 0, Width = 17, Height = Height,
                 Padding = new Thickness(0), Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                Content = new TextBlock { Text = "›", FontSize = 12,
-                    RenderTransform = node.Expanded ? new RotateTransform(90) : null,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+                Content = LeftSvgIcon.Create(node.Expanded ? "Controls/chevron-down" : "Controls/chevron-right", 12) };
             expander.Resources["ButtonBackgroundPointerOver"] = Brushes.Transparent;
             expander.Click += (_, e) => { ExpandToggled?.Invoke(); e.Handled = true; };
-            Place(cells, expander, 1);
+            Grid.SetColumn(expander, 1); cells.Children.Add(expander);
         }
-        Place(cells, node.File is null ? LeftSvgIcon.Create("Nodes/folder") : LeftSvgIcon.CreateFile(node.File), 2);
-        var label = new TextBlock { Text = node.Label, FontSize = 12, VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis };
-        ToolTip.SetTip(label, node.Tip.Length == 0 ? node.Label : node.Tip);
-        Place(cells, label, 3); Child = cells;
-        PointerEntered += (_, _) => PaintBackground();
-        PointerExited += (_, _) => PaintBackground();
+        var caption = node.Target is { IsDirectory: true }
+            ? EditorNativeTreeLayout.Caption(node.Label, depth == 0, node.Binding) : AssetCaption(node);
+        ToolTip.SetTip(caption, node.Tip.Length == 0 ? node.Label : node.Tip);
+        Grid.SetColumn(caption, 2); cells.Children.Add(caption); Child = cells;
+        PointerEntered += (_, _) => SetSelected(_selected);
+        PointerExited += (_, _) => SetSelected(_selected);
         PointerPressed += (_, _) => Selected?.Invoke();
         AddHandler(InputElement.DoubleTappedEvent, (_, e) => { RowDoubleTapped?.Invoke(); e.Handled = true; });
     }
@@ -45,33 +43,35 @@ internal sealed class ResourceBrowserTreeRow : Border
     internal void SetSelected(bool selected)
     {
         _selected = selected;
-        PaintBackground();
+        EditorNativeTreeLayout.PaintRow(this, selected);
     }
 
-    private void PaintBackground() => Background = _selected ? EditorTheme.AccentSoft :
-        IsPointerOver ? EditorTheme.Hover : Brushes.Transparent;
-
-    private static void Place(Grid grid, Control control, int column)
-    { Grid.SetColumn(control, column); grid.Children.Add(control); }
-    private sealed class GuideLines(int depth, bool[] guides, bool last, bool hasChildren, bool expanded) : Control
+    private static Control AssetCaption(ResourceBrowserTree.Node node)
     {
-        public override void Render(DrawingContext context)
+        var icon = node.File is { } file ? LeftSvgIcon.CreateFile(file) : CategoryIcon(node.Key);
+        var label = new TextBlock { Text = node.Label, FontSize = EditorControlStyles.FontSize,
+            FontWeight = node.File is null ? FontWeight.SemiBold : FontWeight.Normal,
+            VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        Grid.SetColumn(label, 1);
+        return new Grid { ColumnDefinitions = new("21,*"), Children = { icon, label } };
+    }
+
+    private static Control CategoryIcon(string key)
+    {
+        var (path, color) = key switch
         {
-            var pen = new Pen(EditorTheme.Border, 1);
-            double center = Bounds.Height / 2;
-            double x = depth * 5 + 11;
-            // Root siblings have no visible parent; ancestor trunks belong to their parent column.
-            for (int i = 1; i < guides.Length; i++)
-                if (guides[i])
-                    context.DrawLine(pen, new Point(i * 5 + 6, 0), new Point(i * 5 + 6, Bounds.Height));
-            if (depth > 0)
-            {
-                double parentX = x - 5;
-                context.DrawLine(pen, new Point(parentX, 0), new Point(parentX, last ? center : Bounds.Height));
-                context.DrawLine(pen, new Point(parentX, center), new Point(hasChildren ? x - 3 : x + 6, center));
-            }
-            if (hasChildren && expanded)
-                context.DrawLine(pen, new Point(x, center + 5), new Point(x, Bounds.Height));
-        }
+            "property" or "valueType" => ("Types/tag", "#6479BA"),
+            "component" or "XyrWorkflow" => ("Types/blocks", "#C58A32"),
+            "template" or "base" or "composite" or "XysAsset" => ("Types/box", "#0D9488"),
+            "objects" or "XylObject" => ("Types/xyl-object", "#2868B2"),
+            "models" or "XylModel" or "XylCompositeModel" => ("Types/model", "#2868B2"),
+            "experiments" or "XylExperiment" => ("Types/data", "#2868B2"),
+            "Vector" or "Image" => ("Types/image", "#CE462C"),
+            "Scene" => ("Nodes/scene", "#6479BA"),
+            _ => ("Nodes/file", "#58738D")
+        };
+        var icon = LeftSvgIcon.Create(path);
+        icon.Stroke = new SolidColorBrush(Color.Parse(color));
+        return icon;
     }
 }

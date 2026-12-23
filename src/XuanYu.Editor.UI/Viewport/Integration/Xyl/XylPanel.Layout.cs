@@ -33,8 +33,8 @@ internal sealed partial class XylPanel
     private Control BuildLayout()
     {
         var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
-        _workspaceColumns = new Grid { ColumnDefinitions = new("242,6,*") };
-        _workspaceColumns.ColumnDefinitions[0].MinWidth = 150;
+        _workspaceColumns = new Grid { ColumnDefinitions = new("260,6,*") };
+        _workspaceColumns.ColumnDefinitions[0].MinWidth = 180;
         _workspaceColumns.ColumnDefinitions[2].MinWidth = 300;
         _workspace.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _workspace.VerticalContentAlignment = VerticalAlignment.Stretch;

@@ -13,6 +13,11 @@ internal static class EditorNativeTreeLayout
     {
         bool leaf = item.Items.Count == 0;
         item.MinHeight = EditorContainerStyles.TreeRowHeight;
+        item.Resources["TreeViewItemIndent"] = 0d;
+        item.Resources["TreeViewItemBackgroundPointerOver"] = EditorTheme.Hover;
+        item.Resources["TreeViewItemBackgroundSelected"] = EditorTheme.AccentSoft;
+        item.Resources["TreeViewItemBackgroundSelectedPointerOver"] = EditorTheme.AccentSoft;
+        item.Resources["TreeViewItemForegroundSelected"] = EditorTheme.TextMain;
         item.Padding = new Thickness(0);
         item.BorderThickness = new Thickness(2, 0, 0, 0);
         item.Resources["TreeViewItemBorderBrush"] = Brushes.Transparent;
@@ -36,6 +41,7 @@ internal static class EditorNativeTreeLayout
             Grid.SetColumn(presenter, 2);
             presenter.VerticalAlignment = VerticalAlignment.Center;
             presenter.HorizontalAlignment = HorizontalAlignment.Stretch;
+            presenter.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             header.Children.Add(new LeftTreeGuide(depth, continuations, isLast, leaf));
         };
     }
@@ -51,10 +57,19 @@ internal static class EditorNativeTreeLayout
         if (system is { } value)
         {
             grid.ColumnDefinitions = new("21,*,Auto");
-            var tag = new TextBlock { Text = value.ToString().ToUpperInvariant(), Foreground = ToolBrandIcon.FolderColor(system),
-                FontSize = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
+            var tag = new Border { Background = EditorTheme.PanelHeaderBg, CornerRadius = new CornerRadius(3),
+                Padding = new Thickness(4, 1), Margin = new Thickness(4, 0), VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock { Text = value.ToString().ToUpperInvariant(), FontSize = 10,
+                    FontWeight = FontWeight.SemiBold, Foreground = ToolBrandIcon.FolderColor(system) } };
             Grid.SetColumn(tag, 2); grid.Children.Add(tag);
         }
         return grid;
+    }
+
+    internal static void PaintRow(Border row, bool selected)
+    {
+        row.BorderThickness = new Thickness(2, 0, 0, 0);
+        row.BorderBrush = selected ? EditorTheme.Accent : Brushes.Transparent;
+        row.Background = selected ? EditorTheme.AccentSoft : row.IsPointerOver ? EditorTheme.Hover : Brushes.Transparent;
     }
 }

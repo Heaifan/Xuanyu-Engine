@@ -8,10 +8,12 @@ internal sealed partial class LeftProjectPanel
 {
     internal bool IsLocatingToolResource { get; private set; }
     internal Action<string>? XylBrowserLocation { get; set; }
+    internal event Action? ProjectPageRequested;
 
     internal void LocateInManager(string path)
     {
         _wb.SwitchTo(PageId.Project);
+        ProjectPageRequested?.Invoke();
         if (_resourceSearch.Length > 0) { SetResourceSearch(""); ClearSearchRequested?.Invoke(); }
         SetScope(ProjectResourceScope.All);
         LocateToolResource(path);

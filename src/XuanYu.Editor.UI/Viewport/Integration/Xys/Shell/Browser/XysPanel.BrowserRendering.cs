@@ -16,8 +16,7 @@ internal sealed partial class XysPanel
         else
         {
             var visible = ProjectBranches(entries, projectMatches);
-            var root = _projectTree!.ProjectNode(catalog.Root, visible, node => query.Length == 0 &&
-                node.Path != catalog.Root.Path && _browserStorage!.ResolveFolderBinding(node.Path) == FolderSystem.Xys, ProjectOrder) ??
+            var root = _projectTree!.ProjectNode(catalog.Root, visible, FolderSystem.Xys, query, ProjectOrder) ??
                 new ResourceBrowserTree.Node(catalog.Root.Path, catalog.Root.Name, null, null, "", []) { Target = catalog.Root };
             root.Expanded = true; _projectTree.Replace([root], query);
         }

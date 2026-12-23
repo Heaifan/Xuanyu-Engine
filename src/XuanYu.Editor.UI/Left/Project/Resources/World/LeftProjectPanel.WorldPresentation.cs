@@ -13,7 +13,10 @@ internal sealed partial class LeftProjectPanel
         { title.Text = SceneNodeTitle(node.Name); title.Foreground = EditorTheme.Accent; }
         if (_nodes.TryGetValue(node.Path, out var item)) item.ContextMenu = BuildResourceMenu(node);
         header.DoubleTapped += async (_, e) =>
-        { e.Handled = true; await RunAsync(() => OpenSceneResourceAsync(node)); };
+        {
+            e.Handled = true;
+            if (!_wb.IsSimulating) await RunAsync(() => OpenSceneResourceAsync(node));
+        };
     }
 
     private string SceneNodeTitle(string name) => name + (_wb.ProjectSceneDirty ? " *" : "") + " · 已加载";

@@ -56,13 +56,13 @@ internal sealed partial class LeftProjectPanel
 
     private void RenderSnapshot(ProjectFileNode snapshot, bool scopeChanged = false)
     {
-        var expanded = _nodes.Where(p => p.Value.IsExpanded).Select(p => p.Key).ToHashSet(_nodes.Comparer);
+        var expanded = SavedExpansion(snapshot, scopeChanged);
         bool expandAll = scopeChanged || Snapshot is null || !_nodes.Comparer.Equals(Snapshot.Path, snapshot.Path);
         string? selected = SelectedNode?.Path; Guid? entity = SelectedWorldEntity?.Id;
-        RememberEntityExpansion();
         _previousSceneNodes = _nodes.Where(p => p.Value.Tag is ProjectFileNode n && n.Kind == ProjectResourceKind.Scene && p.Value.Items.Count > 0).Select(p => p.Key).ToHashSet(_nodes.Comparer);
         _projectTree.Items.Clear(); _nodes.Clear(); _entityNodes.Clear(); Snapshot = snapshot;
-        _visiblePaths = ProjectResourceSearch.VisiblePaths(snapshot, _scope, _resourceSearch);
+        _visiblePaths = _worldTree ? ProjectResourceSearch.ScenePaths(snapshot, _resourceSearch)
+            : ProjectResourceSearch.VisiblePaths(snapshot, _scope, _resourceSearch);
         IncludeWorldSearch();
         ApplyGraphicsFilter();
         expandAll |= _resourceSearch.Trim().Length > 0;
@@ -80,6 +80,7 @@ internal sealed partial class LeftProjectPanel
         }
         var root = BuildNode(snapshot, 0, [], true, expanded, expandAll);
         _projectTree.Items.Add(root);
+        CountVisibleResources();
         _projectTree.SelectedItem = _worldTree && !scopeChanged && entity is Guid id && _entityNodes.TryGetValue(id, out var entityItem)
             ? entityItem : !scopeChanged && selected is not null && _nodes.TryGetValue(selected, out var item)
             ? item : PreferredFolder(root);

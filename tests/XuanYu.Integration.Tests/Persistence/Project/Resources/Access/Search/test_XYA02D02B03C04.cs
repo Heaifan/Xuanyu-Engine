@@ -6,6 +6,38 @@ namespace XuanYu.World.Tests;
 public sealed class test_XYA02D02B03C04
 {
     [Fact]
+    public void SceneTreeKeepsBothSameNamedScenesAndOnlyTheirAncestors()
+    {
+        string path = Path.GetFullPath("SceneProject");
+        ProjectFileNode FileNode(string folder, string name) => new(Path.Combine(path, folder, name), name, false, 0, []);
+        var first = FileNode("World", "base.xyscn");
+        var second = FileNode("Supply", "base.xyscn");
+        var old = FileNode("Supply", "legacy.xyscene");
+        var world = new ProjectFileNode(Path.Combine(path, "World"), "World", true, 0, [first, FileNode("World", "icon.svg")]);
+        var supply = new ProjectFileNode(Path.Combine(path, "Supply"), "Supply", true, 0, [second, old]);
+        var root = new ProjectFileNode(path, "Project", true, 0, [world, supply, FileNode("", "base.xys")]);
+        Assert.True(ProjectResourceSearch.ScenePaths(root).SetEquals(
+            [path, world.Path, supply.Path, first.Path, second.Path, old.Path]));
+        Assert.Equal(path, Assert.Single(ProjectResourceSearch.ScenePaths(root with { Children = [] })));
+        Assert.Equal(path, Assert.Single(ProjectResourceSearch.ScenePaths(root, "icon")));
+        Assert.True(ProjectResourceSearch.ScenePaths(root, " LEGACY ").SetEquals([path, supply.Path, old.Path]));
+    }
+
+    [Theory]
+    [InlineData(ProjectResourceScope.Workflow, FolderSystem.Xyr)]
+    [InlineData(ProjectResourceScope.Graphics, FolderSystem.Xyv)]
+    public void ProfessionalBrowserKeepsBoundBusinessFoldersWithNoAssets(ProjectResourceScope scope, FolderSystem binding)
+    {
+        string path = Path.GetFullPath("Project");
+        string group = Path.Combine(path, "业务");
+        var helper = new ProjectFileNode(Path.Combine(group, "补给"), "补给", true, 0, []);
+        var folder = new ProjectFileNode(group, "业务", true, 0, [helper]) { ExplicitFolderBinding = binding };
+        var root = new ProjectFileNode(path, "Project", true, 0, [folder]);
+        Assert.True(ProjectResourceSearch.VisiblePaths(root, scope, "补给").SetEquals([path, group, helper.Path]));
+        Assert.Single(ProjectResourceSearch.VisiblePaths(root, scope, "射击"));
+    }
+
+    [Fact]
     public void SearchKeepsAncestorsAndRespectsWorkspaceScope()
     {
         string path = Path.Combine(Path.GetTempPath(), "xye-search");

@@ -20,8 +20,7 @@ internal sealed partial class XylResourceBrowser
             var visible = matches.Select(n => n.Path).ToHashSet(StringComparer.Ordinal);
             var branches = catalog.ProjectBranches(visible.Contains).ToDictionary(b => b.Path,
                 b => Dependency(b, b.Path, all), StringComparer.Ordinal);
-            var root = tree.ProjectNode(catalog.Root, branches,
-                n => query.Length == 0 && _resources.ResolveFolderBinding(n.Path) == FolderSystem.Xyl, n => n.IsDirectory ? -1 : 4)
+            var root = tree.ProjectNode(catalog.Root, branches, FolderSystem.Xyl, query, n => n.IsDirectory ? -1 : 4)
                 ?? new ResourceBrowserTree.Node(catalog.Root.Path, catalog.Root.Name, null, null, "", []) { Target = catalog.Root };
             root.Expanded = true; tree.Replace([root], query);
         }

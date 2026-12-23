@@ -7,7 +7,7 @@ public sealed partial class EditorWindow
 {
     private ColumnDefinition? _leftPanelColumn, _rightPanelColumn;
     private GridSplitter? _leftPanelSplitter, _rightPanelSplitter;
-    private double _leftPanelWidth = 236, _rightPanelWidth = 248;
+    private double _leftPanelWidth = 260, _rightPanelWidth = 248;
     private bool _leftPanelCollapsed, _rightPanelCollapsed;
 
     private void ToggleSidePanel(bool left)
@@ -25,7 +25,7 @@ public sealed partial class EditorWindow
         else _rightPanelCollapsed = collapsed;
         var splitter = left ? _leftPanelSplitter : _rightPanelSplitter;
         var width = left ? _leftPanelWidth : _rightPanelWidth;
-        var minimum = left ? 170d : 190d;
+        var minimum = left ? 180d : 190d;
         column.MinWidth = collapsed ? 0 : minimum;
         column.Width = new GridLength(collapsed ? 0 : Math.Max(width, minimum));
         if (splitter is not null) splitter.IsVisible = !collapsed;

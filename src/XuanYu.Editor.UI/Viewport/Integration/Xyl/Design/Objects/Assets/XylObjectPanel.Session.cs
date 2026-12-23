@@ -7,7 +7,7 @@ internal sealed partial class XylObjectPanel
 {
     private ProjectContext? _context;
     private bool _restoring;
-    internal double LeftWidth { get; set; } = 242;
+    internal double LeftWidth { get; set; } = 260;
     internal Action? ViewChanged { get; set; }
     internal Action? BeforeViewChanged { get; set; }
     internal bool HasPendingEdits => _sourceDraft || (_json.Text ?? "") != _acceptedSource ||
@@ -27,7 +27,7 @@ internal sealed partial class XylObjectPanel
             var selected = objects.FirstOrDefault(o => _assets!.AssetId(o.Id) == state?.Selected) ?? objects.FirstOrDefault();
             _selected = selected?.Id;
             _property = selected?.Properties.FirstOrDefault(p => p.Id == state?.Property)?.Id;
-            LeftWidth = Math.Clamp(state?.LeftWidth ?? 242, 150, 480);
+            LeftWidth = Math.Clamp(state?.LeftWidth ?? 260, 180, 480);
             _rightWidth = Math.Clamp(state?.RightWidth ?? 330, 220, 600);
             SetViewMode(state is { ViewMode: >= 0 and <= 2 } ? state.ViewMode : 0);
             RenderRows(); Inspect(); SyncObjectSource();

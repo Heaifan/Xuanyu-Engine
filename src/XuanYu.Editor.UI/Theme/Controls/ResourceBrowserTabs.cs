@@ -21,28 +21,19 @@ internal sealed class ResourceBrowserTabs : Grid
             int index = i;
             var button = new Button { Content = labels[i] };
             EditorControlStyles.ApplyButton(button);
-            button.Height = button.MinHeight = 28; button.MinWidth = 0; button.Padding = new Thickness(6, 0);
+            button.Height = button.MinHeight = 26; button.MinWidth = 0; button.Padding = new Thickness(2, 0);
+            button.HorizontalContentAlignment = HorizontalAlignment.Center;
+            button.FontSize = 12;
             button.CornerRadius = new CornerRadius(0); button.BorderThickness = new Thickness(0, 0, 0, 2);
             button.HorizontalAlignment = HorizontalAlignment.Stretch;
             button.Click += (_, _) => _select(index);
             _buttons[i] = button; Grid.SetColumn(button, i); Children.Add(button);
         }
-        SetVisibleCount(labels.Count);
+        Select(0);
     }
 
     internal Button[] Buttons => _buttons;
     internal Button this[int index] => _buttons[index];
-
-    internal void SetVisibleCount(int count)
-    {
-        count = Math.Clamp(count, 1, _buttons.Length);
-        for (int i = 0; i < _buttons.Length; i++)
-        {
-            bool visible = i < count;
-            ColumnDefinitions[i].Width = visible ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
-            _buttons[i].IsVisible = visible;
-        }
-    }
 
     internal void Select(int index)
     {

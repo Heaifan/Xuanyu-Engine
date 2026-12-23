@@ -44,9 +44,6 @@ internal sealed partial class LeftTerrainPanel
             _expanded = true;
             for (int i = 0; i < entries.Count; i++) AddTileRow(entries[i], i == entries.Count - 1);
         }
-        _dataset.IsVisible = _expanded && entries.Count > 0;
-        _tiles.IsVisible = _folderExpanded;
-        _folderRotation.Angle = _folderExpanded ? 0 : -90;
         _folderText.Text = $"NASADEM 数据集（{entries.Count} 片）";
         SetDatasetRow(_folderRow, _folderText, _wb.TerrainSelected && _wb.SelectedTerrainDem is null);
         foreach (var item in _tileRows)
@@ -65,7 +62,7 @@ internal sealed partial class LeftTerrainPanel
 
     private static void SetDatasetRow(Border row, TextBlock text, bool selected)
     {
-        row.Background = selected ? SelectedBrush : row.IsPointerOver ? HoverBrush : Brushes.Transparent;
+        EditorNativeTreeLayout.PaintRow(row, selected);
         text.Foreground = selected ? EditorTheme.Accent : EditorTheme.TextMain;
     }
 }

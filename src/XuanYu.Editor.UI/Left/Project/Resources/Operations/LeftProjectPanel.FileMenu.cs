@@ -67,7 +67,7 @@ internal sealed partial class LeftProjectPanel
             open.IsVisible = single && selected is { } node && CanOpenToolResource(node);
             mechanism.IsVisible = manage && single && selected?.Kind == ProjectResourceKind.XyrWorkflow;
             if (mechanism.IsVisible) mechanism.Header = _wb.IsMechanismEnabled(selected!.Path) ? "停用机制" : "启用机制";
-            openScene.IsVisible = active && _worldTree && single && selected?.Kind == ProjectResourceKind.Scene;
+            openScene.IsVisible = active && _wb.CurrentId == PageId.World && single && selected?.Kind == ProjectResourceKind.Scene;
             saveScene.IsVisible = active && _worldTree && single && selected is not null && IsActiveSceneNode(selected);
             create.IsVisible = file.IsVisible = import.IsVisible = importDirectory.IsVisible = append.IsVisible = active && !mixed;
             binding.IsVisible = manage && single && selected is { IsDirectory: true } &&

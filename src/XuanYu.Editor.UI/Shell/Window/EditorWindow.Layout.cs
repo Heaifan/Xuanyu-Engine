@@ -13,11 +13,11 @@ public sealed partial class EditorWindow
         Control right = BuildProjectRight();
         var workspace = new Grid
         {
-            ColumnDefinitions = new("236,6,*,6,248"),
+            ColumnDefinitions = new("260,6,*,6,248"),
             RowDefinitions = new("*,6,180"),
             Margin = new Thickness(4)
         };
-        workspace.ColumnDefinitions[0].MinWidth = 170;
+        workspace.ColumnDefinitions[0].MinWidth = 180;
         workspace.ColumnDefinitions[2].MinWidth = 320;
         workspace.ColumnDefinitions[4].MinWidth = 190;
         _leftPanelColumn = workspace.ColumnDefinitions[0];

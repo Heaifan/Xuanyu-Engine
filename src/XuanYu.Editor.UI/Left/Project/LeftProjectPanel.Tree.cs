@@ -45,7 +45,7 @@ internal sealed partial class LeftProjectPanel
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            _projectTree.Items.Clear(); _nodes.Clear(); _entityNodes.Clear(); Snapshot = null;
+            _projectTree.Items.Clear(); _nodes.Clear(); _entityNodes.Clear(); Snapshot = null; CountVisibleResources();
             _status.Text = $"资源读取失败：{error.Message}";
             _wb.Log.Write($"[XYA/目录] {_status.Text}");
         }
@@ -57,7 +57,7 @@ internal sealed partial class LeftProjectPanel
     private void ClearProjectTree()
     {
         _building = true;
-        try { _projectTree.Items.Clear(); _nodes.Clear(); _entityNodes.Clear(); Snapshot = null; }
+        try { _projectTree.Items.Clear(); _nodes.Clear(); _entityNodes.Clear(); Snapshot = null; CountVisibleResources(); }
         finally { _building = false; }
         ResourceSelectionChanged?.Invoke();
     }

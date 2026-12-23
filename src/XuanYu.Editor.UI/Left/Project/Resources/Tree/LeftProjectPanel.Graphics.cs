@@ -53,7 +53,7 @@ internal sealed partial class LeftProjectPanel
         catch (Exception error) { ToolTip.SetTip(row, error.Message); }
         return row;
     }
-    internal void SelectGraphicThumbnail(string path)
+    internal void SelectBrowserFile(string path)
     {
         if (!_nodes.TryGetValue(path, out var item) || item.Tag is not ProjectFileNode node) return;
         IsLocatingToolResource = true;

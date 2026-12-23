@@ -12,10 +12,12 @@ namespace XuanYu.Editor.UI.Left;
 internal sealed partial class LeftProjectPanel
 {
 
-    private TreeViewItem BuildNode(ProjectFileNode node, int depth, bool[] guides, bool last, HashSet<string> expanded, bool expandAll)
+    private TreeViewItem BuildNode(ProjectFileNode node, int depth, bool[] guides, bool last, HashSet<string> expanded,
+        bool expandAll, FolderSystem? inherited = null)
     {
         bool activeScene = IsActiveSceneNode(node);
-        var item = new TreeViewItem { Header = node.IsDirectory ? EditorNativeTreeLayout.Caption(node.Name, depth == 0, depth == 0 ? null : _wb.Project.Resources!.ResolveFolderBinding(node.Path)) : GraphicFileCaption(node),
+        var binding = node.ExplicitFolderBinding ?? inherited;
+        var item = new TreeViewItem { Header = node.IsDirectory ? EditorNativeTreeLayout.Caption(node.Name, depth == 0, binding) : GraphicFileCaption(node),
             Tag = node, IsExpanded = (node.Children.Count > 0 || activeScene) && (expandAll || expanded.Contains(node.Path) || (activeScene && !_previousSceneNodes.Contains(node.Path))) };
         // 自定义引导线已负责缩进；禁用该资源树的 Fluent 原生缩进。
         item.Resources["TreeViewItemIndent"] = 0d;
@@ -41,10 +43,10 @@ internal sealed partial class LeftProjectPanel
             }, RoutingStrategies.Tunnel, true);
         if (item.Header is Control header)
         {
-            ToolTip.SetTip(header, node.Name); BindResourceHeader(header, node); BindSceneHeader(header, node, activeScene);
+            ToolTip.SetTip(header, node.Path); BindResourceHeader(header, node); BindSceneHeader(header, node, activeScene);
             if (header is Grid grid && grid.Children.OfType<TextBlock>().FirstOrDefault() is { } title)
             {
-                title.TextTrimming = TextTrimming.None;
+                title.TextTrimming = TextTrimming.CharacterEllipsis;
                 if (node.Kind == ProjectResourceKind.XyrWorkflow && _wb.IsMechanismEnabled(node.Path))
                 {
                     title.Text = node.Name + " · 已启用";
@@ -55,7 +57,7 @@ internal sealed partial class LeftProjectPanel
         bool[] next = depth == 0 ? [] : [..guides, !last];
         var children = node.Children.Where(child => _visiblePaths.Contains(child.Path)).ToArray();
         for (int i = 0; i < children.Length; i++)
-            item.Items.Add(BuildNode(children[i], depth + 1, next, i == children.Length - 1, expanded, expandAll));
+            item.Items.Add(BuildNode(children[i], depth + 1, next, i == children.Length - 1, expanded, expandAll, binding));
         if (activeScene) AddWorldEntities(item, depth + 1, next);
         if (item.Items.Count == 0) item.IsExpanded = false;
         EditorNativeTreeLayout.Apply(item, depth, guides, last);

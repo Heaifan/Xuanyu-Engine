@@ -36,13 +36,15 @@ internal sealed partial class XysPanel
 
     private void SelectBrowser(bool library)
     {
+        var selected = (_libraryPage ? _assetTree : _projectTree)?.SelectedTarget;
         _browserQueries[_libraryPage ? 1 : 0] = _search.Text ?? "";
         _libraryPage = library; _switchingBrowser = true;
         try { _search.Text = _browserQueries[library ? 1 : 0]; }
         finally { _switchingBrowser = false; }
         RefreshResourceView();
         var tree = library ? _assetTree : _projectTree;
-        if (HasIndependentAsset && _path is not null) tree?.SelectFile(_path, false);
+        if (selected is { IsDirectory: false }) tree?.SelectFile(selected.Path, true);
+        else if (HasIndependentAsset && _path is not null) tree?.SelectFile(_path, false);
     }
 
     private void ReloadResourceBrowser() => Run(() =>
@@ -66,7 +68,7 @@ internal sealed partial class XysPanel
         if (_switchingBrowser) return;
         RefreshResources();
         if (_browserCatalog is not null)
-            RenderBrowser(_search.Text ?? "");
+            RenderBrowser((_search.Text ?? "").Trim());
         UpdateBrowserVisibility();
     }
 

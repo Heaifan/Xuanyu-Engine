@@ -5,7 +5,7 @@ using XuanYu.World;
 
 namespace XuanYu.Editor.UI.Left;
 
-internal sealed class RuntimeEntityTree : TreeView
+internal sealed partial class RuntimeEntityTree : TreeView
 {
     protected override Type StyleKeyOverride => typeof(TreeView);
     private readonly record struct Node(Guid Id, string Name, Guid? Parent, bool Visible);
@@ -21,6 +21,7 @@ internal sealed class RuntimeEntityTree : TreeView
             new Node(e.Id, e.Name, world.GetOrganizationParent(e.Id), e.IsVisible)).ToArray();
         bool sameWorld = ReferenceEquals(_world, world);
         if (sameWorld && _shape.SequenceEqual(shape)) return;
+        if (!sameWorld) _beforeSearch.Clear();
         Guid? selected = sameWorld ? SelectedId : initialSelection;
         Dictionary<Guid, bool> expanded = sameWorld ? _rows.ToDictionary(p => p.Key, p => p.Value.IsExpanded) : [];
         _world = world;
@@ -31,6 +32,7 @@ internal sealed class RuntimeEntityTree : TreeView
         var roots = groups[null].ToArray();
         for (int i = 0; i < roots.Length; i++)
             Items.Add(Build(roots[i], groups, expanded, 0, [], i == roots.Length - 1));
+        if (_query.Length > 0) Search(_query);
         SelectedItem = selected is Guid id && _rows.TryGetValue(id, out var row) ? row : null;
     }
 
@@ -58,7 +60,7 @@ internal sealed class RuntimeEntityTree : TreeView
             IsExpanded = expanded.GetValueOrDefault(node.Id, true) };
         _rows.Add(node.Id, row);
         var children = groups[node.Id].ToArray();
-        bool[] next = [..guides, !last];
+        bool[] next = depth == 0 ? [] : [..guides, !last];
         for (int i = 0; i < children.Length; i++)
             row.Items.Add(Build(children[i], groups, expanded, depth + 1, next, i == children.Length - 1));
         EditorNativeTreeLayout.Apply(row, depth, guides, last);

@@ -33,10 +33,16 @@ internal static class ViewportOverlayProbe
         nativeHost.AttachedToVisualTree += (_, _) =>
             Dispatcher.UIThread.Post(() =>
             {
-                popup.IsOpen = true;
+                popup.IsOpen = nativeHost.IsEffectivelyVisible;
                 _ = ProbeAsync(layout);
             }, DispatcherPriority.Loaded);
 
+        // 原生浮窗不会随父工作区隐藏，项目页首次打开时会挡住资源浏览器。
+        layout.LayoutUpdated += (_, _) =>
+        {
+            if (popup.IsOpen != nativeHost.IsEffectivelyVisible)
+                popup.IsOpen = nativeHost.IsEffectivelyVisible;
+        };
         nativeHost.DetachedFromVisualTree += (_, _) =>
             popup.IsOpen = false;
 

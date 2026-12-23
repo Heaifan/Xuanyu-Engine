@@ -1,58 +1,56 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Layout;
-using Avalonia.Media;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class ProjectResourceDock
 {
-    private readonly ScrollViewer _libraryScroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, IsVisible = false };
-    private readonly StackPanel _libraryRows = new() { Spacing = 1, Margin = new Thickness(4, 2) };
+    private readonly ScrollViewer _libraryScroll = new() { IsVisible = false };
+    private ResourceBrowserTree _libraryTree = null!;
+    private int _assetCount;
 
-    private void RefreshLibrary(ProjectResourceScope scope)
+    private void BindLibrary()
     {
-        _libraryRows.Children.Clear(); _libraryScroll.Content = _libraryRows;
-        var nodes = _commands.Snapshot?.Descendants().Where(n => !n.IsDirectory && IncludeAsset(n.Kind, scope)).OrderBy(n => n.Name, StringComparer.OrdinalIgnoreCase).ToArray() ?? [];
-        foreach (var node in nodes) _libraryRows.Children.Add(BuildAssetRow(node));
-        bool hasLibrary = nodes.Length > 0;
-        _browserTabs.SetVisibleCount(hasLibrary ? 2 : 1);
-        if (!hasLibrary) SelectLibraryPage(0);
-        else if (_browserTabs[1].IsVisible) SelectLibraryPage(_browserTabs[1].IsVisible && _libraryScroll.IsVisible ? 1 : 0);
+        _libraryTree = new ResourceBrowserTree(_commands.OpenLibraryFile);
+        _libraryScroll.Content = _libraryTree;
+        _libraryTree.ResourceMenuFactory = node =>
+        {
+            var menu = _commands.BuildResourceMenu(node, _commands.OpenLibraryFile, true);
+            var locate = new MenuItem { Header = "在项目中定位" };
+            locate.Click += (_, _) => { SelectLibraryPage(0); _commands.LocateToolResource(node.Path); };
+            menu.Items.Insert(0, locate);
+            return menu;
+        };
+        _libraryTree.BindResourceRow = (row, target) =>
+        {
+            _commands.BindBrowserRow(row, target);
+            row.PointerPressed += (_, _) => _commands.SelectBrowserFile(target.Path);
+        };
+        _commands.BindBrowserDragSurface(_libraryTree);
+        _libraryTree.KeyDown += async (_, e) => await _commands.HandleBrowserResourceKey(_libraryTree.SelectedTarget, e);
     }
 
-    private void SelectLibraryPage(int page)
+    private void RefreshLibrary(string query)
     {
-        bool asset = page == 1 && _browserTabs[1].IsVisible;
-        bool graphicAsset = asset && _graphicContent.Content is not null && (_scope is ProjectResourceScope.Graphics or ProjectResourceScope.Xyv);
-        _browserTabs.Select(asset ? 1 : 0); _treeScroll.IsVisible = !asset;
-        _libraryScroll.IsVisible = asset && !graphicAsset; _graphicContent.IsVisible = graphicAsset;
-        if (graphicAsset) _refreshGraphics?.Invoke();
+        var snapshot = _commands.Snapshot;
+        var entries = snapshot?.Descendants().Where(n => IncludeAsset(n) &&
+            (n.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+             Path.GetRelativePath(snapshot.Path, n.Path).Contains(query, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(n => n.Name, StringComparer.OrdinalIgnoreCase).ToArray() ?? [];
+        _assetCount = entries.Length;
+        var roots = entries.GroupBy(n => n.Kind).OrderBy(g => g.Key).Select(group =>
+        {
+            var root = _libraryTree.FolderNode(group.Key.ToString(), $"{ProjectResourceTypes.Label(group.Key)} ({group.Count()})");
+            foreach (var node in group) root.Children.Add(_libraryTree.FileNode(node, node.Name, node.Path));
+            return root;
+        });
+        _libraryTree.Replace(roots, query);
     }
 
-    private static bool IncludeAsset(ProjectResourceKind kind, ProjectResourceScope scope) => scope switch
+    private bool IncludeAsset(ProjectFileNode node) => _scope switch
     {
-        ProjectResourceScope.Xys or ProjectResourceScope.Entities => kind == ProjectResourceKind.XysAsset,
-        ProjectResourceScope.Xyl => kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment,
-        ProjectResourceScope.Xyr or ProjectResourceScope.Workflow => kind == ProjectResourceKind.XyrWorkflow,
-        ProjectResourceScope.Xyv or ProjectResourceScope.Graphics => kind == ProjectResourceKind.Vector,
-        ProjectResourceScope.Simulation => kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow,
-        ProjectResourceScope.All => kind is ProjectResourceKind.XysAsset or ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow or ProjectResourceKind.Vector,
-        _ => false
+        ProjectResourceScope.Workflow => node.Kind == ProjectResourceKind.XyrWorkflow,
+        ProjectResourceScope.Graphics => node.Kind == ProjectResourceKind.Vector && _commands.GraphicPathVisible(node.Path),
+        _ => ProjectResourceTypes.CanRegister(node.Kind)
     };
-
-    private Border BuildAssetRow(ProjectFileNode node)
-    {
-        var title = new TextBlock { Text = node.Name, FontSize = 12, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
-        var type = new TextBlock { Text = node.Kind.ToString(), FontSize = 10, Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0) };
-        var cells = new Grid { ColumnDefinitions = new("21,*,Auto"), Height = 26, Children = { LeftSvgIcon.CreateFile(node) } };
-        Grid.SetColumn(title, 1); cells.Children.Add(title); Grid.SetColumn(type, 2); cells.Children.Add(type);
-        var row = new Border { Background = Brushes.Transparent, Padding = new Thickness(2, 0), Child = cells };
-        ToolTip.SetTip(row, node.Path); row.PointerEntered += (_, _) => row.Background = EditorTheme.Hover; row.PointerExited += (_, _) => row.Background = Brushes.Transparent;
-        row.PointerPressed += (_, e) => { if (!e.GetCurrentPoint(row).Properties.IsLeftButtonPressed) return; if (e.ClickCount == 2) _commands.OpenToolResource(node.Path); else _commands.LocateToolResource(node.Path); };
-        return row;
-    }
 }

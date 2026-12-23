@@ -12,6 +12,7 @@ internal sealed partial class ProjectResourceDock
     private Button _treeView = null!, _tileView = null!;
     private ComboBox? _graphicMotion;
     private Action? _refreshGraphics;
+    private bool _tiles;
     internal bool ShowingThumbnails => _graphicContent.IsVisible;
 
     private void BuildGraphicControls()
@@ -19,7 +20,8 @@ internal sealed partial class ProjectResourceDock
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         _treeView = new Button { Content = "树形" }; _tileView = new Button { Content = "缩略图" };
         TopToolRow.StyleButton(_treeView); TopToolRow.StyleButton(_tileView);
-        _treeView.Click += (_, _) => ShowGraphicThumbnails(false); _tileView.Click += (_, _) => ShowGraphicThumbnails(true);
+        _treeView.Click += (_, _) => SwitchGraphicView(false);
+        _tileView.Click += (_, _) => SwitchGraphicView(true);
         row.Children.Add(_treeView); row.Children.Add(_tileView); _graphicControls.Children.Add(row);
     }
 
@@ -31,14 +33,23 @@ internal sealed partial class ProjectResourceDock
     }
 
     private bool? MotionFilter => _graphicMotion?.SelectedIndex switch { 0 => false, 1 => true, _ => null };
-    private void OnGraphicMotionChanged(object? sender, SelectionChangedEventArgs e) => _commands.ConfigureGraphicsTree(true, MotionFilter);
+    private void OnGraphicMotionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        _commands.ConfigureGraphicsTree(true, MotionFilter);
+        if (Library) Search();
+    }
 
     internal void ShowGraphicThumbnails(bool show)
     {
-        if (_browserTabs[1].IsVisible) { SelectLibraryPage(show ? 1 : 0); if (show) _refreshGraphics?.Invoke(); return; }
-        _graphicContent.IsVisible = show && _graphicContent.Content is not null; _treeScroll.IsVisible = !_graphicContent.IsVisible;
-        TopToolRow.Paint(_treeView, !_graphicContent.IsVisible); TopToolRow.Paint(_tileView, _graphicContent.IsVisible);
-        if (_graphicContent.IsVisible) _refreshGraphics?.Invoke();
+        if (show) SwitchGraphicView(true);
+        else SelectLibraryPage(0);
+    }
+
+    private void SwitchGraphicView(bool tiles)
+    {
+        _tiles = tiles;
+        if (_page == 0) SelectLibraryPage(1);
+        else { _queries[1] = _search.Text ?? ""; ShowPage(); }
     }
 
     internal void DetachGraphics()
