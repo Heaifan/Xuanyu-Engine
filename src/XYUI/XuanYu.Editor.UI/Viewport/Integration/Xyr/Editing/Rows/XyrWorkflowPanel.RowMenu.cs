@@ -32,8 +32,7 @@ internal sealed partial class XyrWorkflowPanel
             var button = new Button { Content = glyph }; TopToolRow.StyleButton(button);
             button.Padding = new Thickness(0); button.MinWidth = 0;
             button.Height = button.MinHeight = 22; button.HorizontalAlignment = HorizontalAlignment.Stretch;
-            button.Background = Avalonia.Media.Brushes.Transparent; button.BorderBrush = Avalonia.Media.Brushes.Transparent;
-            button.Resources["ButtonBorderBrushPointerOver"] = EditorTheme.Border;
+            EditorGhostButtonStyle.Apply(button);
             ToolTip.SetTip(button, tip); button.Click += (_, _) => Run(action); Place(row, button, column); return button;
         }
         if (hasBranches) Small(WorkflowGlyph(_collapsed.Contains(step.Id) ? "M6 3L11 8L6 13" : "M3 6L8 11L13 6", 16), "展开或折叠分支", Toggle, 7);

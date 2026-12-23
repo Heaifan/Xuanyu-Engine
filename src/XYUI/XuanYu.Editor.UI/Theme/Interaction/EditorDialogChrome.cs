@@ -35,12 +35,11 @@ internal static class EditorDialogChrome
         };
         var button = new Button { Content = new Path { Data = StreamGeometry.Parse("M2 2 L10 10 M10 2 L2 10"),
             Width = 12, Height = 12, Stretch = Stretch.Uniform, StrokeThickness = 1.3,
-            Stroke = EditorTheme.TextSub }, Width = 28, MinWidth = 28, Height = 28, MinHeight = 28,
+            Stroke = EditorButtonPalette.Foreground }, Width = 28, MinWidth = 28, Height = 28, MinHeight = 28,
             Padding = new Thickness(0), Background = Brushes.Transparent, BorderThickness = new Thickness(0),
             HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
-        button.Resources["ButtonBackgroundPointerOver"] = EditorTheme.Hover;
-        button.Resources["ButtonBackgroundPressed"] = EditorTheme.Pressed;
+        EditorGhostButtonStyle.Apply(button);
         ToolTip.SetTip(button, "关闭");
         Avalonia.Automation.AutomationProperties.SetName(button, "关闭");
         button.Click += (_, _) => close();
