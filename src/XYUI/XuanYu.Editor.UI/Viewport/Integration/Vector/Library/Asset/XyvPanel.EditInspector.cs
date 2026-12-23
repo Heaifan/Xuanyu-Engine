@@ -44,8 +44,9 @@ internal sealed partial class XyvPanel
     private Button IconAction(string label,string geometry,Action action)
     {
         var icon=new Path { Data=StreamGeometry.Parse(geometry),Width=14,Height=14,
-            Stroke=EditorTheme.TextSub,StrokeThickness=1.4,Stretch=Stretch.Uniform };
+            StrokeThickness=1.4,Stretch=Stretch.Uniform };
         var button=new Button { Content=icon }; StyleButton(button);
+        icon.Bind(Path.StrokeProperty, new Avalonia.Data.Binding(nameof(Button.Foreground)) { Source = button });
         button.Padding=new Thickness(1); button.Height=23; button.MinWidth=0; button.MinHeight=0;
         button.Margin=new Thickness(0); button.HorizontalAlignment=HorizontalAlignment.Stretch;
         button.HorizontalContentAlignment=HorizontalAlignment.Center;
