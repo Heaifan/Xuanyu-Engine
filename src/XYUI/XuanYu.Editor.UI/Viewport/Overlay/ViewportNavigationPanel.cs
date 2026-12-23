@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
 using XuanYu.Editor.Camera;
 using XuanYu.Editor.Pages;
 
@@ -76,9 +75,9 @@ internal sealed partial class ViewportNavigationPanel : StackPanel
             VerticalContentAlignment = VerticalAlignment.Center,
             Padding = new Thickness(0),
             CornerRadius = new CornerRadius(6),
-            Background = new SolidColorBrush(Color.Parse("#EFF3F7"), 0.88),
             BorderThickness = new Thickness(0)
         };
+        EditorViewportButtonStyle.Apply(button);
         ToolTip.SetTip(button, tip);
         return button;
     }

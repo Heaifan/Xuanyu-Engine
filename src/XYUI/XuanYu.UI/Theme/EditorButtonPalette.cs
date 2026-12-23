@@ -16,6 +16,7 @@ public static class EditorButtonPalette
     public static readonly IBrush Disabled = Make("#F2F4F7");
     public static readonly IBrush DisabledForeground = Make("#A5ADB8");
     public static readonly IBrush Tool = Make("#FFFFFF");
+    public static readonly IBrush Overlay = new SolidColorBrush(Color.Parse("#FFFFFF"), 0.88);
     public static readonly IBrush Selected = Make("#E5F0FD");
     public static readonly IBrush SelectedHover = Make("#D6E8FC");
     public static readonly IBrush SelectedPressed = Make("#C6DFFA");
@@ -46,6 +47,7 @@ public static class EditorButtonPalette
         Set(Disabled, dark ? "#292D33" : "#F2F4F7");
         Set(DisabledForeground, dark ? "#707985" : "#A5ADB8");
         Set(Tool, dark ? "#24282E" : "#FFFFFF");
+        Set(Overlay, dark ? "#24282E" : "#FFFFFF");
         Set(Selected, dark ? "#253E59" : "#E5F0FD");
         Set(SelectedHover, dark ? "#304E6D" : "#D6E8FC");
         Set(SelectedPressed, dark ? "#395C7E" : "#C6DFFA");

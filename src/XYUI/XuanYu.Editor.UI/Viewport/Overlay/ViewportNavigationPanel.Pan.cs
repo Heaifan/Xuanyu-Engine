@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Media;
 
 namespace XuanYu.Editor.UI;
 
@@ -62,9 +61,7 @@ internal sealed partial class ViewportNavigationPanel
     {
         if (!_panMode && Camera() is null && GeoCamera() is null) return;
         _panMode = !_panMode;
-        _panButton.Background = _panMode
-            ? new SolidColorBrush(Color.Parse("#C9DEF3"))
-            : new SolidColorBrush(Color.Parse("#EFF3F7"), 0.88);
+        EditorViewportButtonStyle.Paint(_panButton, _panMode);
         ToolTip.SetTip(_panButton, _panMode
             ? "平移模式开启：视口左键拖动；点击手掌退出"
             : "按住手掌拖动平移；点击切换左键平移模式");
