@@ -36,7 +36,9 @@ internal sealed partial class XysPanel
     {
         var button = Command("", action, tip); button.Width = 28; button.Padding = new Thickness(4,0);
         if (compact) CompactCommand(button, 4);
-        button.Content = CommandGlyph(geometry, compact, button.Foreground); return button;
+        button.Content = CommandGlyph(geometry, compact, button.Foreground);
+        EditorToolStyles.TrackGlyph(button);
+        return button;
     }
     private static Button LabeledCommand(string label, string geometry, Action action, bool compact = false)
     {
@@ -45,6 +47,7 @@ internal sealed partial class XysPanel
         var text = new TextBlock { Text = label, Foreground = button.Foreground, VerticalAlignment = VerticalAlignment.Center, FontSize = compact ? 12 : 13 };
         button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = compact ? 4 : 6,
             Children = { icon, text } };
+        EditorToolStyles.TrackGlyph(button);
         return button;
     }
     private Control BuildFileCommands()

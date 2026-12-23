@@ -68,7 +68,7 @@ internal sealed partial class XylPanel
         if (!HasPendingModelEdits) { action(); return; }
         var commands = _modelCommands ?? throw new InvalidOperationException("请先打开项目。");
         commands.ShowPrompt("切换模型", "当前模型存在未保存修改，是否放弃？", null, "放弃并切换",
-            () => Run(action), this);
+            () => Run(action), this, dangerous: true);
     }
 
     private void SaveModel(bool copy = false)

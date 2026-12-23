@@ -49,8 +49,8 @@ internal sealed partial class XylPanel
         var icon = new Path { Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16,
             StrokeThickness = 1.3, Stretch = Stretch.Uniform,
             Fill = Brushes.Transparent, IsHitTestVisible = false };
-        icon.Bind(Path.StrokeProperty, new Avalonia.Data.Binding(nameof(Button.Foreground)) { Source = button });
         button.Content = icon;
+        EditorToolStyles.TrackGlyph(button);
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;
     }
     private static Button NodeToggle(string tip, string geometry, Action action, Func<bool> active)

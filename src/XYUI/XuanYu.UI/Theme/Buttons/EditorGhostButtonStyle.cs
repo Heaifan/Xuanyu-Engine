@@ -7,6 +7,7 @@ public static class EditorGhostButtonStyle
 {
     public static void Apply(Button button)
     {
+        if (button.Content is Control) EditorToolStyles.TrackGlyph(button);
         button.Background = Brushes.Transparent;
         button.BorderBrush = Brushes.Transparent;
         button.Foreground = EditorButtonPalette.Foreground;

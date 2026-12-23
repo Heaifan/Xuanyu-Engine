@@ -33,7 +33,7 @@ internal sealed partial class LeftProjectPanel
                     Context.DeleteClosedProject(project.RootPath);
                     ForgetRecent(project.RootPath);
                     _wb.Log.Write($"[XYA/项目] 已删除目录：{project.RootPath}");
-                }, button);
+                }, button, dangerous: true);
             return Task.CompletedTask;
         });
         menu.Items.Add(edit); menu.Items.Add(MigrationMenu(entry, button)); menu.Items.Add(remove);

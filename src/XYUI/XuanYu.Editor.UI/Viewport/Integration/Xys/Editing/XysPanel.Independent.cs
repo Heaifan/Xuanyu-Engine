@@ -37,7 +37,7 @@ internal sealed partial class XysPanel
             commands.LocateToolResource(path); afterOpen?.Invoke();
         }
         if (HasIndependentPendingEdits)
-            commands.ShowPrompt("切换资产", "当前资产有未保存修改。", null, "放弃并切换", () => Run(Open), this);
+            commands.ShowPrompt("切换资产", "当前资产有未保存修改。", null, "放弃并切换", () => Run(Open), this, dangerous: true);
         else Open();
     });
 

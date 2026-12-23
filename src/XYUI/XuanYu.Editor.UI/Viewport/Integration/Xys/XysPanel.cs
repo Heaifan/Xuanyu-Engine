@@ -59,9 +59,6 @@ internal sealed partial class XysPanel : Border
         for (int i = 0; i < _modes.Length; i++)
         {
             TopToolRow.Paint(_modes[i], i == Math.Min(2, _mode));
-            var content = (StackPanel)_modes[i].Content!;
-            ((Avalonia.Controls.Shapes.Path)content.Children[0]).Stroke = _modes[i].Foreground;
-            ((TextBlock)content.Children[1]).Foreground = _modes[i].Foreground;
         }
         if (source) { var previous = _sourceIndex; SyncSource(); NavigateSource(previous); }
         if (HasIndependentAsset) { Status(IndependentCaption()); return; }

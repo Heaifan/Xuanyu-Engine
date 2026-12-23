@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using XuanYu.Editor.Pages;
 
@@ -40,11 +39,6 @@ internal sealed partial class TopToolRow
         _grid = Add(_terrain, "网格", () => _wb.SetTerrainGridEnabled(!_wb.TerrainGridEnabled));
         _contours = Add(_terrain, "等高线", () => _wb.SetTerrainContoursEnabled(!_wb.TerrainContoursEnabled));
         _shade = Add(_terrain, "晕渲", () => _wb.SetTerrainHillshadeEnabled(!_wb.TerrainHillshadeEnabled));
-        foreach (var button in _terrain.Children.OfType<Button>())
-        {
-            button.Resources["ButtonBackgroundDisabled"] = EditorTheme.TabIdle;
-            button.Resources["ButtonBorderBrushDisabled"] = EditorTheme.Border;
-        }
     }
 
     private void AddGroup(TerrainToolGroup group, string label)

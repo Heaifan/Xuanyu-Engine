@@ -72,7 +72,7 @@ internal sealed partial class XyrWorkflowPanel
         if (ReferenceEquals(document, _active)) PrepareDocumentSwitch();
         if (!document.IsDirty) { RemoveDocument(document); return; }
         _assets.ShowPrompt("关闭机制", "「" + DocumentName(document) + "」有未保存修改。取消可返回保存。",
-            null, "放弃并关闭", () => RemoveDocument(document), this);
+            null, "放弃并关闭", () => RemoveDocument(document), this, dangerous: true);
     }
     private void RemoveDocument(XyrWorkflowDocument document)
     {

@@ -44,6 +44,6 @@ public sealed partial class EditorWindow
             {
                 panel?.SaveWorkspaceState(required: true); _exitXylApproved = true;
                 Dispatcher.UIThread.Post(Close);
-            }, this);
+            }, this, dangerous: true);
     }
 }

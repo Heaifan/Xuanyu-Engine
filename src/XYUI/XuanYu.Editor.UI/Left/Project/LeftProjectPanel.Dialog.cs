@@ -20,6 +20,7 @@ internal sealed partial class LeftProjectPanel
         EditorControlStyles.ApplyButton(cancel);
         EditorControlStyles.ApplyButton(confirm);
         if (dangerous) EditorDangerButtonStyle.Apply(confirm);
+        else EditorPrimaryButtonStyle.Apply(confirm);
         var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         footer.Children.Add(cancel); footer.Children.Add(confirm);
         var dialog = new CenteredEditorDialog { Title = title, Content = content, Footer = footer };

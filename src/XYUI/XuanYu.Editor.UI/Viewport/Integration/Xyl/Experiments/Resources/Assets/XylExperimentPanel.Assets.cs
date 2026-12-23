@@ -18,7 +18,7 @@ internal sealed partial class XylExperimentPanel
         RequireExperimentIdle();
         if (!HasPendingEdits) { action(); return; }
         var commands = _commands ?? throw new InvalidOperationException("请先打开项目。");
-        commands.ShowPrompt("切换实验", "当前实验存在未保存修改，是否放弃并切换？", null, "放弃并切换", () => Run(action), this);
+        commands.ShowPrompt("切换实验", "当前实验存在未保存修改，是否放弃并切换？", null, "放弃并切换", () => Run(action), this, dangerous: true);
     }
 
     internal void OpenExperiment(string path, Action opened) => Run(() =>

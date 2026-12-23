@@ -62,7 +62,7 @@ internal sealed partial class XylObjectPanel
         if (unloading && _assets?.IsLinked(id) == true && _assets.IsSaved(_objects.Get(id)) == false)
         {
             _assetCommands!.ShowPrompt("移出对象", "对象有未保存修改。移出将丢弃修改，磁盘文件不变。", null,
-                "移出", () => RemoveSelectedCore(id, null), this);
+                "移出", () => RemoveSelectedCore(id, null), this, dangerous: true);
             return;
         }
         RemoveSelectedCore(id, _property);

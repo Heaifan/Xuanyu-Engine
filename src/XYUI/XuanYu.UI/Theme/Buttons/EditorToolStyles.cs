@@ -10,9 +10,8 @@ public static class EditorToolStyles
 {
     public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false)
     {
-        button.Classes.Remove("top-command");
         ApplyButton(button);
-        button.Classes.Add("top-command");
+        if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 30 : 28;
         button.Padding = new Thickness(6, 0);
@@ -38,6 +37,7 @@ public static class EditorToolStyles
         button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
+        TrackGlyph(button);
         ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);
     }
@@ -63,11 +63,36 @@ public static class EditorToolStyles
         button.Resources["ButtonBorderBrushPressed"] = button.BorderBrush;
         button.Resources["ButtonForegroundPointerOver"] = button.Foreground;
         button.Resources["ButtonBorderBrushPointerOver"] = button.BorderBrush;
-        if (!button.Classes.Contains("top-command")) return;
-        var panel = (StackPanel)button.Content!;
-        var glyph = panel.Children[0];
-        var icon = glyph is Grid frame ? (Path)frame.Children[0] : (Path)glyph;
-        icon.Stroke = button.Foreground;
-        ((TextBlock)panel.Children[1]).Foreground = button.Foreground;
+    }
+
+    public static void TrackGlyph(Button button)
+    {
+        button.PropertyChanged -= OnGlyphChanged;
+        button.PropertyChanged += OnGlyphChanged;
+        PaintGlyph(button);
+    }
+
+    private static void OnGlyphChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == Button.ForegroundProperty || e.Property == Button.IsEffectivelyEnabledProperty ||
+            e.Property == Button.ContentProperty)
+            PaintGlyph((Button)sender!);
+    }
+
+    private static void PaintGlyph(Button button)
+    {
+        var brush = button.IsEffectivelyEnabled ? button.Foreground : EditorButtonPalette.DisabledForeground;
+        var glyph = button.Content;
+        if (glyph is StackPanel panel && panel.Children.Count == 2 && panel.Children[1] is TextBlock text)
+        {
+            text.Foreground = brush;
+            glyph = panel.Children[0];
+        }
+        if (glyph is Grid frame && frame.Children.Count == 1) glyph = frame.Children[0];
+        if (glyph is Path icon) icon.Stroke = brush;
+        else if (glyph is Border bar) bar.Background = brush;
+        else if (glyph is Canvas dots)
+            foreach (var child in dots.Children)
+                if (child is Avalonia.Controls.Shapes.Ellipse dot) dot.Fill = brush;
     }
 }

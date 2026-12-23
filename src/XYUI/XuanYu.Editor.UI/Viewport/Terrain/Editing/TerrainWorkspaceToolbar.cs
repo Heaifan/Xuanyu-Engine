@@ -49,14 +49,7 @@ internal sealed partial class TerrainWorkspaceToolbar : Grid
         foreach (var (group, button, selected) in _toolButtons)
         {
             button.IsVisible = group == active;
-            Paint(button, group == active && selected());
+            EditorToolStyles.Paint(button, group == active && selected());
         }
-    }
-
-    private static void Paint(Button button, bool active)
-    {
-        EditorToolStyles.Paint(button, active);
-        if (button.Content is Avalonia.Controls.Shapes.Path icon)
-            icon.Stroke = button.Foreground;
     }
 }

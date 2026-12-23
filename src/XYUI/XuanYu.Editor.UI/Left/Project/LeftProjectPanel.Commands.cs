@@ -38,7 +38,7 @@ internal sealed partial class LeftProjectPanel
             if (dirty && CloseWithXylDiscard is { } close) close(_wb.CloseProject);
             else _wb.CloseProject();
             _wb.Log.Write($"[XYA/项目] 已关闭：{path}");
-        }, ProjectDialogOwner ?? (Control)this);
+        }, ProjectDialogOwner ?? (Control)this, dangerous: dirty);
         return Task.CompletedTask;
     }
     private async Task<string?> PickFolderAsync(string title)

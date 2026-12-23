@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Data;
 
 namespace XuanYu.Editor.UI;
 
@@ -10,8 +9,7 @@ public static class EditorViewportButtonStyle
         Paint(button, false);
         button.Resources["ButtonBackgroundDisabled"] = EditorButtonPalette.Disabled;
         button.Resources["ButtonForegroundDisabled"] = EditorButtonPalette.DisabledForeground;
-        if (button.Content is Avalonia.Controls.Shapes.Path icon)
-            icon.Bind(Avalonia.Controls.Shapes.Path.StrokeProperty, new Binding(nameof(Button.Foreground)) { Source = button });
+        EditorToolStyles.TrackGlyph(button);
     }
 
     public static void Paint(Button button, bool active)

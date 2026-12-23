@@ -6,6 +6,7 @@ namespace XuanYu.Editor.UI;
 
 public sealed partial class TileMonitorWindow
 {
+    private bool _showingPause;
     private readonly Button _record = IconButton("Transport/record", "开始录制");
     private readonly Button _previous = IconButton("Transport/previous", "上一帧");
     private readonly Button _next = IconButton("Transport/next", "下一帧");
@@ -21,17 +22,11 @@ public sealed partial class TileMonitorWindow
         var button = new Button();
         EditorToolStyles.ApplyButton(button);
         button.Padding = new Thickness(7, 3); button.MinWidth = 32;
-        SetIcon(button, name);
+        button.Focusable = true;
+        button.Content = TileMonitorSvgIcons.Create(name);
+        EditorToolStyles.TrackGlyph(button);
         ToolTip.SetTip(button, hint);
         return button;
-    }
-
-    private static void SetIcon(Button button, string name)
-    {
-        var icon = (Avalonia.Controls.Shapes.Path)TileMonitorSvgIcons.Create(name);
-        icon.Bind(Avalonia.Controls.Shapes.Path.StrokeProperty,
-            new Avalonia.Data.Binding(nameof(Button.Foreground)) { Source = button });
-        button.Content = icon;
     }
 
     private Control BuildTimelineControls()
@@ -90,10 +85,12 @@ public sealed partial class TileMonitorWindow
         _export.IsEnabled = count > 0;
         _record.IsEnabled = _history is not null;
         bool recording = _history?.IsRecording == true;
-        EditorToolStyles.Paint(_record, recording);
-        SetIcon(_record, recording ? "Transport/pause" : "Transport/record");
-        ToolTip.SetTip(_record, recording ? "暂停录制" : "开始录制");
         _positionText.Text = count > 0
             ? $"{_cursor + 1} / {count} · {(recording ? "录制中" : "已暂停")}" : "0 / 0";
+        if (_showingPause == recording) return;
+        _showingPause = recording;
+        EditorToolStyles.Paint(_record, recording);
+        _record.Content = TileMonitorSvgIcons.Create(recording ? "Transport/pause" : "Transport/record");
+        ToolTip.SetTip(_record, recording ? "暂停录制" : "开始录制");
     }
 }

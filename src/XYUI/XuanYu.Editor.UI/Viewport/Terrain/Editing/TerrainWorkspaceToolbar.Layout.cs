@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Editor.Pages;
 using SvgPath = Avalonia.Controls.Shapes.Path;
@@ -40,11 +39,9 @@ internal sealed partial class TerrainWorkspaceToolbar
         var icon = new SvgPath { Width = 18, Height = 18, Stretch = Stretch.Uniform,
             Stroke = EditorTheme.TextSub, StrokeThickness = 1.7, Fill = Brushes.Transparent,
             Data = PathGeometry.Parse(path) };
-        var button = new Button { Width = 32, Height = 32, Padding = new Thickness(0),
-            Content = icon, Focusable = false, BorderThickness = new Thickness(0),
-            HorizontalContentAlignment = HorizontalAlignment.Center,
-            VerticalContentAlignment = VerticalAlignment.Center };
+        var button = new Button { Content = icon };
         EditorToolStyles.ApplyButton(button);
+        EditorToolStyles.TrackGlyph(button);
         button.Width = button.Height = button.MinHeight = 32;
         button.Padding = new Thickness(0);
         button.BorderThickness = new Thickness(0);
