@@ -42,8 +42,10 @@ internal sealed partial class XysPanel
             return choice;
         }
         bool plain = type == "String";
-        return MemberInput(plain ? value?.GetValue<string>() ?? "" : value?.ToJsonString() ?? "null", text =>
-            SetTemplateValue(component, fieldId, plain ? JsonValue.Create(text) : JsonNode.Parse(text), false, member));
+        void Apply(string text) => SetTemplateValue(component, fieldId, plain ? JsonValue.Create(text) : JsonNode.Parse(text), false, member);
+        var input = MemberInput(plain ? value?.GetValue<string>() ?? "" : value?.ToJsonString() ?? "null", Apply);
+        return EditorNumericSteps.Typed(input, type, field["unit"]?.GetValue<string>() ?? "",
+            () => Run(() => Apply(input.Text ?? "")));
     }
     private void SetTemplateValue(string component, string field, JsonNode? value, bool reset, bool member) => Commit(root =>
     {
