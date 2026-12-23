@@ -1,4 +1,5 @@
 using System.Numerics;
+using Avalonia;
 using Avalonia.Controls;
 using XuanYu.Editor.UI.Left;
 using XuanYu.World;
@@ -21,26 +22,24 @@ internal sealed class RightTransformEditor : StackPanel
             (key, size) => LeftSvgIcon.Create(key, size));
 
         if (initial.Spatial.Space == SpatialSpace.Local)
-        {
-            group.AddSubheading("位置");
-            AddNumber("X", initial.Position.X, v => SetPosition(0, v));
-            AddNumber("Y", initial.Position.Y, v => SetPosition(1, v));
-            AddNumber("Z", initial.Position.Z, v => SetPosition(2, v));
-        }
-
-        group.AddSubheading("旋转（°）");
-        AddNumber("X", _degrees.X, v => SetRotation(0, v), 1f);
-        AddNumber("Y", _degrees.Y, v => SetRotation(1, v), 1f);
-        AddNumber("Z", _degrees.Z, v => SetRotation(2, v), 1f);
-
-        group.AddSubheading("缩放");
-        AddNumber("X", initial.Scale.X, v => SetScale(0, v));
-        AddNumber("Y", initial.Scale.Y, v => SetScale(1, v));
-        AddNumber("Z", initial.Scale.Z, v => SetScale(2, v));
+            group.AddControl(VectorRow("位置", initial.Position, SetPosition, 0.1f, scrub));
+        group.AddControl(VectorRow("旋转（°）", _degrees, SetRotation, 1f, scrub));
+        group.AddControl(VectorRow("缩放", initial.Scale, SetScale, 0.1f, scrub));
         Children.Add(group);
+    }
 
-        void AddNumber(string name, float value, Action<float> changed, float step = 0.1f) =>
-            group.AddControl(new RightNumberField(name, value, step, changed, scrub));
+    private static Grid VectorRow(string title, Vector3 value,
+        Action<int, float> changed, float step, Action<bool>? scrub)
+    {
+        var row = EditorInspectorRows.Create(title, 74, 26, margin: new Thickness(8, 0));
+        var axes = new Grid { ColumnDefinitions = new("*,*,*"), ColumnSpacing = 4 };
+        var x = new RightNumberField("X", value.X, step, v => changed(0, v), scrub, compact: true);
+        var y = new RightNumberField("Y", value.Y, step, v => changed(1, v), scrub, compact: true);
+        var z = new RightNumberField("Z", value.Z, step, v => changed(2, v), scrub, compact: true);
+        Grid.SetColumn(y, 1); Grid.SetColumn(z, 2);
+        axes.Children.Add(x); axes.Children.Add(y); axes.Children.Add(z);
+        Grid.SetColumn(axes, 1); row.Children.Add(axes);
+        return row;
     }
 
     private void SetPosition(int axis, float number)

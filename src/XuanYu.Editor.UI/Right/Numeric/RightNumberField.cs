@@ -22,15 +22,15 @@ internal sealed partial class RightNumberField : Grid
     private bool _editing;
 
     public RightNumberField(string axis, float initial,
-        float step, Action<float> changed, Action<bool>? scrub = null, bool wide = false)
+        float step, Action<float> changed, Action<bool>? scrub = null, bool wide = false, string unit = "", bool compact = false)
     {
         _value = initial;
         _step = step;
         _changed = changed;
         _scrub = scrub;
         Height = EditorControlStyles.Height;
-        Margin = new Thickness(8, 0);
-        ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : "22,*");
+        Margin = compact ? new Thickness(0) : new Thickness(8, 0);
+        ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : compact ? "16,*" : "22,*");
         ColumnSpacing = 4;
         var label = new TextBlock
         {
@@ -76,7 +76,7 @@ internal sealed partial class RightNumberField : Grid
             }
         });
         ToolTip.SetTip(_surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
-        var stepper = CreateStepper();
+        var stepper = compact ? (Control)_surface : CreateStepper(unit);
         Grid.SetColumn(stepper, 1);
         Children.Add(label);
         Children.Add(stepper);
