@@ -46,9 +46,11 @@ internal sealed partial class XylPanel
     {
         var button = EditorPropertyChoices.Button("", tip, action);
         button.Width = 28; button.Padding = new Thickness(4, 0);
-        button.Content = new Path { Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16,
-            Stroke = EditorTheme.TextMain, StrokeThickness = 1.3, Stretch = Stretch.Uniform,
+        var icon = new Path { Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16,
+            StrokeThickness = 1.3, Stretch = Stretch.Uniform,
             Fill = Brushes.Transparent, IsHitTestVisible = false };
+        icon.Bind(Path.StrokeProperty, new Avalonia.Data.Binding(nameof(Button.Foreground)) { Source = button });
+        button.Content = icon;
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;
     }
     private static Button NodeToggle(string tip, string geometry, Action action, Func<bool> active)
@@ -60,6 +62,5 @@ internal sealed partial class XylPanel
     private static void PaintNodeIcon(Button button, bool active)
     {
         TopToolRow.Paint(button, active);
-        ((Path)button.Content!).Stroke = button.Foreground;
     }
 }

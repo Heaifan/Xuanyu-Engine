@@ -42,7 +42,7 @@ public static class EditorToolStyles
         Avalonia.Automation.AutomationProperties.SetName(button, label);
     }
 
-    internal static void ApplyButton(Button button)
+    public static void ApplyButton(Button button)
     {
         EditorControlStyles.ApplyButton(button);
         button.Focusable = false;

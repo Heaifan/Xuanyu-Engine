@@ -46,7 +46,9 @@ internal static class ResourceBrowserLayout
         var button = new Button(); EditorToolStyles.ApplyButton(button);
         button.Width = 24; button.MinWidth = 0; button.Height = button.MinHeight = 24;
         button.Padding = new Thickness(4, 0);
-        button.Content = Glyph(geometry); ToolTip.SetTip(button, label);
+        var icon = Glyph(geometry);
+        icon.Bind(Path.StrokeProperty, new Avalonia.Data.Binding(nameof(Button.Foreground)) { Source = button });
+        button.Content = icon; ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);
         button.Click += (_, _) => action(); return button;
     }
