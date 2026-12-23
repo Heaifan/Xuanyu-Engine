@@ -11,9 +11,9 @@ public sealed class RightObjectHeader : Border
     public RightObjectHeader(
         RightInspectorSnapshot info, Func<string, int, Control>? iconFactory = null)
     {
-        Height = 40;
+        Height = 44;
         Padding = new Thickness(8, 3);
-        var glyph = iconFactory?.Invoke(info.IconKey, 12) ?? MakeFallbackIcon();
+        var glyph = iconFactory?.Invoke(info.IconKey, 16) ?? MakeFallbackIcon();
         glyph.HorizontalAlignment = HorizontalAlignment.Center;
         glyph.VerticalAlignment = VerticalAlignment.Center;
         var icon = new Border

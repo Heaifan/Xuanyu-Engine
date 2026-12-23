@@ -76,9 +76,10 @@ internal sealed partial class RightNumberField : Grid
             }
         });
         ToolTip.SetTip(_surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
-        Grid.SetColumn(_surface, 1);
+        var stepper = CreateStepper();
+        Grid.SetColumn(stepper, 1);
         Children.Add(label);
-        Children.Add(_surface);
+        Children.Add(stepper);
         WireInput();
     }
 }
