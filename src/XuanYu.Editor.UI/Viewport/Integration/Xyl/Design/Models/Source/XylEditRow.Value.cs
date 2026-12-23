@@ -36,6 +36,7 @@ internal sealed partial class XylEditRow
         {
             if (_changingType || _output || !IsBoolean) return;
             _value.Text = _booleanValue.SelectedIndex == 1 ? "true" : "false";
+            if (_confirmFields) changed();
         };
     }
 }

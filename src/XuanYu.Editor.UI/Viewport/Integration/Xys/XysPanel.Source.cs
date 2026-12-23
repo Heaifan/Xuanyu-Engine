@@ -14,7 +14,7 @@ internal sealed partial class XysPanel
 
     internal void EndProject()
     {
-        _timer.Stop(); ProjectStorage = null; _packageId = null; _path = null;
+        ResetIndependentProject(); _timer.Stop(); ProjectStorage = null; _packageId = null; _path = null;
     }
 
     private Task OpenAsync()
@@ -22,7 +22,7 @@ internal sealed partial class XysPanel
         Run(() =>
         {
             RequireValidSource(); var resources = RequireProjectStorage();
-            if (_packageId is null && _document.CanUndo) { Status("当前资源尚未保存，请先保存或使用批量导入。"); return; }
+            if (!HasIndependentAsset && _packageId is null && _document.CanUndo) { Status("当前资源尚未保存，请先保存或使用批量导入。"); return; }
             var files = resources.EntityPackageFiles();
             if (files.Count == 0) { Status("当前项目 Entities 内没有 XYS 资源包，请先创建或导入。"); return; }
             var choice = new ComboBox { ItemsSource = files.Select(path => Path.GetRelativePath(resources.Project.RootPath, path)).ToArray(),
@@ -39,7 +39,7 @@ internal sealed partial class XysPanel
 
     internal void OpenDefaultProjectPackage()
     {
-        if (ProjectStorage is not { } resources || _packageId is not null || _document.CanUndo || _document.CanRedo || _draft) return;
+        if (HasIndependentAsset || ProjectStorage is not { } resources || _packageId is not null || _document.CanUndo || _document.CanRedo || _draft) return;
         Run(() =>
         {
             if (resources.DefaultEntityPackage() is { } path) OpenProjectPackage(path);
@@ -49,7 +49,7 @@ internal sealed partial class XysPanel
 
     private void OpenProjectPackage(string path)
     {
-        RequireValidSource(); var current = RequireProjectStorage();
+        RequireValidSource(); LeaveIndependentForPackage(); var current = RequireProjectStorage();
         if (_packageId is null && _document.CanUndo) throw new InvalidOperationException("当前资源尚未保存，请先保存或使用批量导入。");
         _packageId = current.OpenEntityPackage(path, _document); _path = path;
         _resource = _field = _v2Field = _sourcePropertyKey = "";
@@ -68,7 +68,9 @@ internal sealed partial class XysPanel
     {
         Run(() =>
         {
-            RequireValidSource(); var resources = RequireProjectStorage();
+            if (!FlushSource()) return;
+            if (HasIndependentAsset) { SaveIndependent(choose); return; }
+            var resources = RequireProjectStorage();
             if (choose || _packageId is null)
             {
                 var name = new TextBox { Text = "entities.json", MinWidth = 240 };
@@ -82,16 +84,16 @@ internal sealed partial class XysPanel
                 });
                 return;
             }
-            _path = resources.UpdateEntityPackage(_packageId.Value, _document);
-            RefreshPackageCaption(); Status("已保存项目资源：" + _path);
+            SaveBoundPackage(resources, _packageId.Value);
         });
         return Task.CompletedTask;
     }
 
     private void AutoSave()
     {
+        if (HasIndependentAsset) { RequireValidSource(); SaveIndependent(false); return; }
         if (_packageId is not { } id) return;
-        try { _path = RequireProjectStorage().UpdateEntityPackage(id, _document); RefreshPackageCaption(); Status("已自动保存：" + _path); }
+        try { SaveBoundPackage(RequireProjectStorage(), id); Status("已自动保存：" + _path); }
         catch (Exception e) { Status("自动保存失败：" + e.Message); }
     }
 }

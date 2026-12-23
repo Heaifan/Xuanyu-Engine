@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Path = Avalonia.Controls.Shapes.Path;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Top.Persistence;
 using XuanYu.Editor.UI.Top.Simulation;
@@ -15,26 +14,31 @@ internal sealed partial class TopToolRow : Border
     private readonly Workbench _wb;
     private readonly StackPanel _project = MakePanel(), _world = MakePanel(),
         _terrain = MakePanel(), _simulation = MakePanel(), _tools = MakePanel();
+    private readonly StackPanel _globalSimulation = MakePanel();
 
-    public TopToolRow(Workbench wb, SceneFileCommands scene, SimulationMenu simulation,
-        Action createCube, Action? createUnit = null)
+    public TopToolRow(Workbench wb, SceneFileCommands scene, SimulationMenu simulation)
     {
         _wb = wb;
         Background = EditorTheme.PanelHeaderBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(0, 1, 0, 0);
         Padding = new Thickness(8, 2);
-        BuildProject(scene); BuildWorld(createCube, createUnit); BuildTerrain();
+        BuildProject(scene); BuildWorld(); BuildTerrain();
         BuildSimulation(simulation); BuildTools();
-        var panels = new Grid();
+        var panels = new Grid { ClipToBounds = true };
         foreach (var panel in new[] { _project, _world, _terrain, _simulation, _tools, _worldEntityTools, _simulationLabTools, _workflowTools })
             panels.Children.Add(panel);
-        Child = new ScrollViewer
+        var scroll = new ScrollViewer
         {
             Content = panels, ClipToBounds = true,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
+        var strip = CreateScrollableStrip(scroll);
+        var row = new Grid { ColumnDefinitions = new("*,Auto"), Children = { strip } };
+        Grid.SetColumn(_globalSimulation, 1);
+        row.Children.Add(_globalSimulation); Child = row;
+        wb.Project.Changed += RefreshSimulationTimeControls;
     }
 
     public void Refresh()
@@ -53,7 +57,7 @@ internal sealed partial class TopToolRow : Border
     private static Button Add(StackPanel panel, string label, Action? action = null)
     {
         var button = new Button();
-        ConfigureCompactTool(button, label);
+        ConfigureCompactTool(button, label, toolbar: true);
         if (action is not null) button.Click += (_, _) => action();
         panel.Children.Add(button);
         return button;
@@ -71,17 +75,5 @@ internal sealed partial class TopToolRow : Border
     private static void AddUnavailable(StackPanel panel, params string[] labels) { foreach (string label in labels) Add(panel, label).IsVisible = false; }
     private static void Divide(StackPanel panel) => panel.Children.Add(EditorContainerLayout.Divider());
 
-    internal static void Paint(Button button, bool active)
-    {
-        button.Background = active ? EditorTheme.AccentSoft : EditorTheme.TabIdle;
-        button.Foreground = active ? EditorTheme.Accent : EditorTheme.TextMain;
-        button.BorderBrush = active ? EditorTheme.Accent : EditorTheme.Border;
-        button.Resources["ButtonBackgroundPointerOver"] = active ? EditorTheme.AccentSoft : EditorTheme.Hover;
-        button.Resources["ButtonForegroundPointerOver"] = button.Foreground;
-        button.Resources["ButtonBorderBrushPointerOver"] = button.BorderBrush;
-        if (!button.Classes.Contains("top-command")) return;
-        var panel = (StackPanel)button.Content!;
-        ((Path)panel.Children[0]).Stroke = button.Foreground;
-        ((TextBlock)panel.Children[1]).Foreground = button.Foreground;
-    }
+    internal static void Paint(Button button, bool active) => EditorToolStyles.Paint(button, active);
 }

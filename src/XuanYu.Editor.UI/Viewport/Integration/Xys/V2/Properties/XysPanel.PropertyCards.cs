@@ -19,7 +19,6 @@ internal sealed partial class XysPanel
         }
         var name = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         name.Children.Add(PropertyText(ResourceName(property), 20, EditorTheme.TextMain, true));
-        name.Children.Add(PropertyText(_resource, 11, EditorTheme.TextSub));
         var meta = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right };
         meta.Children.Add(PropertyText(DisplayJson(property["type"]), 12, EditorTheme.Accent));
         meta.Children.Add(PropertyText($"{count} 个组件引用", 11, EditorTheme.TextSub));

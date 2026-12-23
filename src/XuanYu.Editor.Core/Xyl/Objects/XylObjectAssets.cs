@@ -3,7 +3,7 @@ using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.Xyl;
 
-public sealed class XylObjectAssets(ProjectResources resources, XylObjectEditDocument document)
+public sealed partial class XylObjectAssets(ProjectResources resources, XylObjectEditDocument document)
 {
     private readonly Dictionary<Guid, (Guid AssetId, string SavedSource)> _links = [];
     public bool IsLinked(Guid id) => _links.ContainsKey(id);
@@ -54,14 +54,20 @@ public sealed class XylObjectAssets(ProjectResources resources, XylObjectEditDoc
             path = resources.CreateXylObject(name ?? item.Name, item);
             document.Rename(id, Path.GetFileNameWithoutExtension(path));
             Link(document.Get(id), resources.ReadIdentity(path)!.Value);
+            document.ClearHistory();
         }
-        document.ClearHistory(); return path;
+        return path;
     }
 
     public (Guid ObjectId, string Path) SaveAs(Guid id, string name)
     {
         var original = document.Get(id);
-        var copy = original with { Id = Guid.NewGuid(), Name = name.Trim(),
+        if (original.XysTemplateId.HasValue && AssetId(id) is Guid assetId)
+        {
+            string sourcePath = resources.XylObjectFiles().Single(p => resources.ReadIdentity(p) == assetId);
+            original = resources.OpenXylObject(sourcePath).Object;
+        }
+        var copy = original with { Id = Guid.NewGuid(), Name = name.Trim(), XysTemplateId = null,
             Properties = original.Properties.Select(p => p with { Id = Guid.NewGuid() }).ToArray() };
         string path = resources.CreateXylObject(name, copy);
         document.AddDefinition(copy with { Name = Path.GetFileNameWithoutExtension(path) });
@@ -72,27 +78,4 @@ public sealed class XylObjectAssets(ProjectResources resources, XylObjectEditDoc
     private void Link(XylExperimentObject item, Guid assetId) =>
         _links[item.Id] = (assetId, XylExperimentJson.SerializeObject(item));
 
-    public bool Reconcile()
-    {
-        if (_links.Count == 0) return false;
-        var loaded = document.Objects.Select(o => o.Id).ToHashSet();
-        var paths = resources.XylObjectFiles().Select(path => (Path: path, Id: resources.ReadIdentity(path)))
-            .Where(pair => pair.Id.HasValue).ToLookup(pair => pair.Id!.Value, pair => pair.Path);
-        bool changed = false;
-        foreach (var (id, link) in _links.ToArray())
-        {
-            if (!loaded.Contains(id)) { _links.Remove(id); document.ClearHistory(); continue; }
-            var matches = paths[link.AssetId].Take(2).ToArray();
-            if (matches.Length == 0) { Unload(id); changed = true; continue; }
-            if (matches.Length != 1) continue;
-            var saved = XylExperimentJson.DeserializeObject(link.SavedSource);
-            string name = Path.GetFileNameWithoutExtension(matches[0]);
-            if (name == saved.Name) continue;
-            document.Rename(id, name);
-            Link(saved with { Name = name }, link.AssetId);
-            changed = true;
-        }
-        if (changed) document.ClearHistory();
-        return changed;
-    }
 }

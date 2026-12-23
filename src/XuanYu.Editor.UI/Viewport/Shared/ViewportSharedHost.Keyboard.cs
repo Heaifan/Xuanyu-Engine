@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Input;
 using XuanYu.Editor.Camera;
 
@@ -7,23 +8,25 @@ public sealed partial class ViewportSharedHost
 {
     private void OnViewportKeyDown(object? sender, KeyEventArgs e)
     {
+        if (ShortcutBlocked(e)) return;
         if (TryHandleG07TransformKey(e) || TryHandleBrushKey(e))
         {
             e.Handled = true;
             return;
         }
-        if (e.Key == Key.Home)
+        if (MatchesShortcut("view.fit", e))
         {
             OnCameraShortcut(ViewportCameraShortcut.Home);
             e.Handled = true;
         }
-        else if (e.Key == Key.F && !_wb.IsSimulating)
+        else if (MatchesShortcut("view.focus", e) && !_wb.IsSimulating)
         {
             OnCameraShortcut(ViewportCameraShortcut.FocusSelection);
             e.Handled = true;
         }
         else
         {
+            if (e.KeyModifiers != KeyModifiers.None) return;
             GameCameraKey key = MapGameKey(e.Key);
             if (key == GameCameraKey.None) return;
             _wb.SetGameCameraKey(key, true);

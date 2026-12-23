@@ -29,6 +29,7 @@ public sealed partial class ProjectResources
         if (paths.Length == 0) return;
         bool Selected(string path) => paths.Any(root => Inside(root, path));
         var report = InspectReferences();
+        RequireIndependentXysDeletion(paths, report);
         if (Project.Manifest.ActiveSceneId is Guid active && report.Find(active) is { } scene && Selected(scene))
             throw new InvalidOperationException("当前场景正在使用，请先切换至其他场景再删除。");
         if (SceneAssetInUse is { } inUse && report.Identities.Any(p => p.Value.Any(Selected) && inUse(p.Key)))

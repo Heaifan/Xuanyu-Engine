@@ -6,7 +6,8 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylMathPanel
 {
-    private bool HasPendingNames => _rowNames.Any(p => p.Key.Identifier != p.Value);
+    private bool HasPendingNames => _rowNames.Keys.Any(r => r.HasPendingFields) ||
+        (_mathName.Text ?? "") != _session.Definition.Name || (_mathDescription.Text ?? "") != _session.Definition.Description;
     private void AddRow(bool formula)
     {
         RequireSource(); var model = _session.Definition;
@@ -28,7 +29,7 @@ internal sealed partial class XylMathPanel
     private void ApplyTable()
     {
         if (_syncing || _invalid) return;
-        if (!_formDraft && (_source.Text ?? "") != _snapshot) { FlushSource(); return; }
+        if (!_formDraft && (_source.Text ?? "") != _snapshot) return;
         try
         {
             var rows = _inputs.Concat(_formulas).ToArray();
@@ -44,9 +45,10 @@ internal sealed partial class XylMathPanel
             _syncing = true;
             try
             {
-                foreach (var row in rows) { _rowNames[row] = row.Identifier; row.AcceptName(); }
+                foreach (var row in rows) _rowNames[row] = row.Identifier;
                 if (renames.Count > 0)
                     foreach (var row in _formulas) row.SetExpression(_session.Definition.Formulas.Single(f => f.Name == row.Identifier).Expression);
+                foreach (var row in rows) row.AcceptName();
             }
             finally { _syncing = false; }
             SyncTableSource(changed);
@@ -69,7 +71,7 @@ internal sealed partial class XylMathPanel
         }
         finally { _syncing = false; }
         if (changed || recovered) ClearResults();
-        RefreshGraph(); IndexSource(); RestoreRowSelection(); UpdatePosition(); Feedback("JSON 已同步", false);
+        RefreshGraph(); IndexSource(); RestoreRowSelection(); UpdatePosition(); ReportModelSave();
     }
     private void RefreshOutputs()
     {

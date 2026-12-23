@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using XuanYu.Editor.Preview;
@@ -69,9 +70,9 @@ internal sealed partial class LeftProjectPanel
     private bool HandleWorldEntityKey(KeyEventArgs e)
     {
         if (!_worldTree || SelectedWorldEntity is not { } obj) return false;
-        if (e.Key == Key.F2 && e.KeyModifiers == KeyModifiers.None) { e.Handled = true; RenameWorldEntity(obj); }
-        else if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Shift) { e.Handled = true; _wb.Scene.CopyEntity(obj.Id); }
-        else if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None) { e.Handled = true; DeleteWorldInstance(obj); }
+        if (MatchesShortcut("edit.rename", e)) { e.Handled = true; RenameWorldEntity(obj); }
+        else if (MatchesShortcut("edit.duplicate", e)) { e.Handled = true; _wb.Scene.CopyEntity(obj.Id); }
+        else if (MatchesShortcut("edit.delete", e)) { e.Handled = true; DeleteWorldInstance(obj); }
         else if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Shift && _entityNodes.TryGetValue(obj.Id, out var row))
         { e.Handled = true; row.ContextMenu?.Open(row); }
         else return false;

@@ -21,7 +21,7 @@ internal sealed partial class XylMathPanel
         {
             Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", newModel);
             Tool("保存模型 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => Save(false));
-            Tool("另存为 Ctrl+Shift+S", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => Save(true));
+            Tool("另存为", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => Save(true));
         }
         Tool("放弃无效草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
         Tool("撤销", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => History(false));
@@ -31,7 +31,7 @@ internal sealed partial class XylMathPanel
         _tableMode = GraphButton("表格", () => SwitchGraph(false));
         _graphMode = GraphButton("节点", () => SwitchGraph(true));
         tools.Children.Add(_tableMode); tools.Children.Add(_graphMode);
-        TopToolRow.Paint(_tableMode, true); return tools;
+        TopToolRow.Paint(_tableMode, true); tools.Children.Add(BuildMathViewModes()); return tools;
     }
     private void Save(bool copy)
     {
@@ -40,7 +40,7 @@ internal sealed partial class XylMathPanel
             if (copy) throw new InvalidOperationException("实验副本不另存为资产，请使用应用并返回。");
             ApplyExperimentCopy(); return;
         }
-        RequireSource(); var resources = ResourcesOfModel;
+        FlushSource(); RequireSource(); var resources = ResourcesOfModel;
         if (!copy && _session.AssetId is not null) { FinishSave(_session.Save(resources)); return; }
         var commands = _commands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var name = new TextBox { Text = _session.Definition.Name + (copy ? "_副本" : "") };
@@ -63,5 +63,13 @@ internal sealed partial class XylMathPanel
         ShowResults(trace);
         RefreshGraph();
         _status("计算通过");
+    }
+
+    internal void SaveCurrentAsset() => Run(() => Save(false));
+    internal void SaveBoundAsset(List<string> issues)
+    {
+        if (!HasPendingEdits) return;
+        if (_session.AssetId is null) { issues.Add("XYL 数学模型尚未绑定资产。"); return; }
+        Save(false);
     }
 }

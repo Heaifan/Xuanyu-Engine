@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -71,7 +72,7 @@ internal sealed partial class XyvPanel
         Place(body, actions, 0); Place(body, EditorCodeStyles.Wrap(_layerSource, _layerSourceHint), 1); Place(body, _layerSourceHint, 2);
         _layerSource.AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (e.Key != Key.S || e.KeyModifiers != KeyModifiers.Control) return;
+            if (!IsSaveShortcut(e)) return;
             e.Handled = true; Run(SaveSourceLayer);
         }, RoutingStrategies.Tunnel);
         return Frame(body);

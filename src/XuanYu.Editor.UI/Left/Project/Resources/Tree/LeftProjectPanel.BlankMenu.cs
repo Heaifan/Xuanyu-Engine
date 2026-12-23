@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -58,11 +59,13 @@ internal sealed partial class LeftProjectPanel
         MenuItem Item(string title, Func<Task> action) => ProjectMenuItem(title, () => RunAsync(action));
         menu.Items.Add(Item("新建文件夹", () => CreateFolderAsync(target)));
         menu.Items.Add(Item("新建文件", () => NewResourceAsync(target)));
+        if (CanCreateXys(target)) menu.Items.Add(XysCreationMenu(target));
+        if (CanCreateXyl(target)) menu.Items.Add(XylCreationMenu(() => target));
         menu.Items.Add(new Separator());
         menu.Items.Add(Item("导入文件", () => ImportResourcesAsync(target)));
         menu.Items.Add(Item("导入文件夹", () => ImportDirectoryAsync(target)));
         if (_resourceClipboard.Count > 0 && (!_cutResources || CanManageFiles))
-            menu.Items.Add(Item("粘贴    Ctrl+V", () => PasteResourcesAsync(target)));
+            menu.Items.Add(Item(ShortcutHint("粘贴", "edit.paste"), () => PasteResourcesAsync(target)));
         menu.Items.Add(new Separator());
         menu.Items.Add(ProjectMenuItem("刷新资源", RefreshProjectAsync));
         menu.Items.Add(ProjectMenuItem("打开项目目录", ShowProjectDirectoryAsync));

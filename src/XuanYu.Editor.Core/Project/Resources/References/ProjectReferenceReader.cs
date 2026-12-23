@@ -6,7 +6,7 @@ using XuanYu.World.Xys;
 
 namespace XuanYu.Editor.Xya;
 
-internal static class ProjectReferenceReader
+internal static partial class ProjectReferenceReader
 {
     public static ProjectReference[] Read(ProjectFileNode node) => node.Kind switch
     {
@@ -14,6 +14,7 @@ internal static class ProjectReferenceReader
             .Select(id => ById(node.Path, id)).ToArray(),
         ProjectResourceKind.Json => ReadXys(node.Path),
         ProjectResourceKind.Scene => ReadScene(node.Path),
+        ProjectResourceKind.XylObject => ReadXylObject(node.Path),
         ProjectResourceKind.XylModel => ReadMath(node.Path),
         ProjectResourceKind.XylCompositeModel => XylCompositeJson.DeserializeDefinition(File.ReadAllText(node.Path))
             .Steps.Where(step => step.InlineFormula is null).Select(step => ById(node.Path, step.ModelId)).Distinct().ToArray(),
@@ -24,6 +25,10 @@ internal static class ProjectReferenceReader
     private static ProjectReference[] ReadWorkflow(string path) => ProjectResources
         .ReferencedXyrModels(XyrWorkflowJson.ReadDraft(File.ReadAllText(path)))
         .Distinct().Select(id => ById(path, id)).ToArray();
+
+    private static ProjectReference[] ReadXylObject(string path) =>
+        XylExperimentJson.DeserializeObject(File.ReadAllText(path)).XysTemplateId is Guid id
+            ? [ById(path, id) with { ExpectedKind = ProjectResourceKind.XysAsset }] : [];
 
     private static ProjectReference[] ReadMath(string path)
     {

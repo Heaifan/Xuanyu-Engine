@@ -15,7 +15,7 @@ internal sealed partial class XysPanel
     }
     private void InspectEntityRoot(XysTemplate definition)
     {
-        _inspector.Children.Add(EntityInspectorHead(definition.Name, "实体模板 · " + definition.Id, definition));
+        _inspector.Children.Add(EntityInspectorHead(definition.Name, "实体模板", definition));
         var body = EntityInspectorCard("实体根节点", "entity.root");
         body.Children.Add(PropertyFormRow("名称", MemberInput(definition.Name, text => Commit(r => Template(r)["name"] = text)), 74, 12));
         body.Children.Add(PropertyFormRow("资源 ID", ReadOnlyValue(definition.Id), 74, 12));
@@ -29,7 +29,7 @@ internal sealed partial class XysPanel
         string component = use.Component.Schema.Id;
         if (_v2Field.Length == 0)
         {
-            _inspector.Children.Add(ComponentInspectorHead(use.Component.Name, "组件引用 · " + component, "Types/data"));
+            _inspector.Children.Add(ComponentInspectorHead(use.Component.Name, "组件引用", "Types/data"));
             var body = EntityInspectorCard("组件信息", "entity.component");
             body.Children.Add(PropertyFormRow("组件名称", ReadOnlyValue(use.Component.Name), 74, 12));
             body.Children.Add(PropertyFormRow("组件 ID", ReadOnlyValue(component), 74, 12));
@@ -41,7 +41,7 @@ internal sealed partial class XysPanel
         string id = _v2Field;
         var (field, inherited, value, overridden) = V2FieldValues(root, template, null, component, id);
         bool structured = EntityCustomType(root, field)?["fields"] is JsonArray;
-        _inspector.Children.Add(ComponentInspectorHead(ResourceName(field), (structured ? "结构体属性 · " : "实体属性 · ") + id, "Nodes/file"));
+        _inspector.Children.Add(ComponentInspectorHead(ResourceName(field), structured ? "结构体属性" : "实体属性", "Nodes/file"));
         var form = EntityInspectorCard(structured ? "成员字段" : "当前模板属性", "entity.field");
         if (!structured) form.Children.Add(PropertyFormRow("数据类型", ReadOnlyValue(DisplayJson(field["type"])), 74, 12));
         if (!structured) form.Children.Add(PropertyFormRow("继承值", ReadOnlyValue(EntityValueText(root, field, inherited)), 74, 12));

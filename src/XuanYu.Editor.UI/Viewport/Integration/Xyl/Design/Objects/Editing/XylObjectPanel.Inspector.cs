@@ -21,12 +21,24 @@ internal sealed partial class XylObjectPanel
         _itemName = Detail(); _parentName = Detail(); _itemType = Detail(); _itemId = Detail();
         _itemValue = Detail(); _itemUnit = Detail(); _itemCount = Detail();
         _itemName.FontSize = 16; _itemName.FontWeight = FontWeight.SemiBold;
-        _inspector.Children.Add(new Border { Padding = new Thickness(8), Background = EditorTheme.PanelHeaderBg,
+        _inspector.Children.Add(new Border { Padding = new Thickness(8), Background = EditorTheme.PanelBg,
             Child = new StackPanel { Spacing = 3, Children = { _itemName, _itemType } } });
         _inspector.Children.Add(Group("对象信息", property is null ? Row("属性数量", _itemCount) : Row("所属对象", _parentName)));
-        if (property is not null)
+        if (property is not null && Bound(id))
             _inspector.Children.Add(Group("属性值", Row("数值", _itemValue), Row("单位", _itemUnit)));
         string text = property is { } key ? _objects.GetProperty(id, key).Description : _objects.Get(id).Description;
+        if (Bound(id))
+        {
+            var source = _objects.Get(id).XysTemplateId!.Value;
+            var asset = _context!.Resources!.ResolveAsset(source);
+            var locate = new Button { Content = "定位 XYS 来源", IsEnabled = asset is not null };
+            TopToolRow.StyleButton(locate);
+            locate.Click += (_, _) => Run(() => _assetCommands?.LocateToolResource(asset!.SourcePath));
+            _inspector.Children.Add(Group("XYS 来源", DetailText(source.ToString("D")),
+                DetailText(asset?.SourcePath ?? "来源资产缺失"), DetailText(text), locate));
+            _inspector.Children.Add(Group("资源身份", _itemId)); UpdateDetails(); return;
+        }
+        _inspector.Children.Add(EditableFields(id, property));
         var description = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 84 };
         var apply = new Button { Content = "应用描述" }; TopToolRow.StyleButton(apply);
         void CommitDescription()
@@ -36,7 +48,7 @@ internal sealed partial class XylObjectPanel
             if (value == current) return;
             if (property is { } prop) _objects.EditProperty(id, prop, p => p with { Description = value });
             else _objects.Describe(id, value);
-            ObjectChanged(); LocateObjectField(id, property, "description"); _status("描述已更新。");
+            ObjectChanged(id); LocateObjectField(id, property, "description"); _status("描述已更新。");
         }
         _commitDescription = CommitDescription;
         _descriptionPending = () => (description.Text ?? "") != (property is Guid p
@@ -71,13 +83,6 @@ internal sealed partial class XylObjectPanel
     {
         var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
         foreach (var field in fields) body.Children.Add(field);
-        var heading = EditorInspectorStyles.Heading(title, true);
-        bool expanded = true;
-        heading.Click += (_, _) =>
-        {
-            expanded = !expanded; body.IsVisible = expanded;
-            heading.Content = EditorContainerLayout.FoldCaption(title, expanded);
-        };
-        return new StackPanel { Children = { heading, body } };
+        return EditorContainerLayout.Section(title, body);
     }
 }

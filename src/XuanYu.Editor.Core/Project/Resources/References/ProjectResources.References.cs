@@ -9,6 +9,11 @@ public sealed partial class ProjectResources
         ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
     public ProjectReferenceReport ReferenceReport { get; private set; } = ProjectReferenceReport.Empty;
     public ProjectReferenceReport InspectReferences() => BuildReferenceReport(ProjectCatalog.Read(Project));
+    public (ProjectFileNode Root, ProjectReferenceReport References) InspectResourceCatalog()
+    {
+        var root = ProjectCatalog.Read(Project);
+        return (root, BuildReferenceReport(root));
+    }
 
     private ProjectReferenceReport BuildReferenceReport(ProjectFileNode root)
     {
@@ -16,6 +21,7 @@ public sealed partial class ProjectResources
         var byPath = nodes.ToDictionary(n => n.Path, ResourcePathComparer);
         var identities = new Dictionary<Guid, List<string>>();
         var issues = new List<ProjectReferenceIssue>(); var links = new List<ProjectReference>();
+        var sources = new List<ProjectReference>();
         foreach (var node in nodes)
         {
             try
@@ -26,7 +32,12 @@ public sealed partial class ProjectResources
             }
             catch (Exception error) when (ReferenceReadError(error))
             { issues.Add(new(ProjectReferenceIssueKind.Identity, node.Path, error.Message)); }
-            try { links.AddRange(ProjectReferenceReader.Read(node)); }
+            try
+            {
+                if (node.Kind == ProjectResourceKind.XylExperiment)
+                    sources.AddRange(ProjectReferenceReader.ReadExperimentSources(node.Path));
+                else links.AddRange(ProjectReferenceReader.Read(node));
+            }
             catch (Exception error) when (ReferenceReadError(error))
             { issues.Add(new(ProjectReferenceIssueKind.Read, node.Path, error.Message)); }
         }
@@ -34,20 +45,21 @@ public sealed partial class ProjectResources
             foreach (string path in pair.Value)
                 issues.Add(new(ProjectReferenceIssueKind.Identity, path, $"重复 GUID：{pair.Key:D}"));
         var resolved = links.Select(link => ResolveReference(link, identities, byPath, issues)).ToArray();
+        var provenance = sources.Select(link => ResolveReference(link, identities, byPath, issues, true)).ToArray();
         var used = resolved.Where(r => r.TargetPath is not null).Select(r => r.TargetPath!).ToHashSet(ResourcePathComparer);
         var unused = identities.Where(p => p.Value.Count == 1).Select(p => p.Value[0]).Where(p => !used.Contains(p)).ToArray();
         return new(resolved, issues.AsReadOnly(), unused, identities.ToDictionary(p => p.Key,
-            p => (IReadOnlyList<string>)p.Value.AsReadOnly()));
+            p => (IReadOnlyList<string>)p.Value.AsReadOnly())) { ExperimentSources = provenance };
     }
 
     private ProjectReference ResolveReference(ProjectReference link, Dictionary<Guid, List<string>> identities,
-        Dictionary<string, ProjectFileNode> nodes, List<ProjectReferenceIssue> issues)
+        Dictionary<string, ProjectFileNode> nodes, List<ProjectReferenceIssue> issues, bool sourceOnly = false)
     {
         string? path = link.TargetPath;
         if (link.TargetId is Guid id)
         {
             if (!identities.TryGetValue(id, out var paths))
-                return Issue(ProjectReferenceIssueKind.Missing, $"缺少引用资源 GUID：{id:D}");
+                return sourceOnly ? link : Issue(ProjectReferenceIssueKind.Missing, $"缺少引用资源 GUID：{id:D}");
             if (paths.Count != 1)
                 return Issue(ProjectReferenceIssueKind.Ambiguous, $"引用 GUID 不唯一：{id:D}");
             path = paths[0];
@@ -58,9 +70,17 @@ public sealed partial class ProjectResources
         link = link with { TargetPath = target.Path };
         var sourceKind = nodes[link.SourcePath].Kind;
         bool model = ProjectResourceTypes.IsXylModel(sourceKind) || sourceKind == ProjectResourceKind.XyrWorkflow;
-        bool valid = model ? ProjectResourceTypes.IsXylModel(target.Kind) : target.Kind == ProjectResourceKind.Vector;
+        bool valid = link.ExpectedKind switch
+        {
+            ProjectResourceKind.XysAsset => target.Kind == ProjectResourceKind.XysAsset &&
+                ProjectAssetClassification.Classify(target) == ProjectAssetKind.XysTemplate,
+            ProjectResourceKind.XylObject => target.Kind == ProjectResourceKind.XylObject,
+            ProjectResourceKind.XylModel => ProjectResourceTypes.IsXylModel(target.Kind),
+            _ => model ? ProjectResourceTypes.IsXylModel(target.Kind) : target.Kind == ProjectResourceKind.Vector
+        };
         return valid ? link : Issue(ProjectReferenceIssueKind.WrongType,
-            $"引用目标不是 {(model ? "XYL 模型" : "SVG")}：{target.Path}");
+            link.ExpectedKind is null ? $"引用目标不是 {(model ? "XYL 模型" : "SVG")}：{target.Path}" :
+                $"引用目标资产类型不正确：{target.Path}");
 
         ProjectReference Issue(ProjectReferenceIssueKind kind, string message)
         { issues.Add(new(kind, link.SourcePath, message)); return link; }

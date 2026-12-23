@@ -1,3 +1,5 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
+using Avalonia.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -33,7 +35,7 @@ internal sealed partial class XyrWorkflowPanel
             TopToolRow.StyleButton(tab); tab.Focusable = false; tab.Click += (_, _) => Run(() => SwitchDocument(document));
             var close = new Button { Content = WorkflowGlyph("M4 4L12 12 M12 4L4 12") };
             EditorToolStyles.ApplyButton(close); close.Width = 24; close.MinWidth = 0; close.Padding = new Thickness(0);
-            ToolTip.SetTip(close, "关闭机制（不删除资产）"); close.Click += (_, _) => Run(() => CloseDocument(document));
+            ToolTip.SetTip(close, ShortcutHint("关闭机制页签（不删除资产）", "workspace.closeDocument")); close.Click += (_, _) => Run(() => CloseDocument(document));
             var group = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 0 };
             group.Children.Add(EditorNavigationLayout.DocumentTab(tab, ReferenceEquals(document, _active)));
             group.Children.Add(close); _documentTabs.Children.Add(group);
@@ -59,6 +61,11 @@ internal sealed partial class XyrWorkflowPanel
         _sourceSteps = null; RestoreDocumentSource(); RefreshEditor();
         if (document.PendingSource is not null) ShowRight(1);
         if (document.Path is { } path && File.Exists(path)) _assets.LocateToolResource(path);
+    }
+    internal void HandleCloseDocumentKey(object? sender, KeyEventArgs e)
+    {
+        if (ShortcutBlocked(e) || !MatchesShortcut("workspace.closeDocument", e)) return;
+        e.Handled = true; Run(() => CloseDocument(_active));
     }
     private void CloseDocument(XyrWorkflowDocument document)
     {

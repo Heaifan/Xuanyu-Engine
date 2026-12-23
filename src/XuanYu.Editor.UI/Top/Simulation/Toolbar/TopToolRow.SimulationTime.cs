@@ -20,14 +20,14 @@ internal sealed partial class TopToolRow
 
     private void BuildSimulationTimeControls(SimulationMenu simulation)
     {
-        _start = Add(_simulation, "开始", simulation.Start);
-        _pauseSimulation = Add(_simulation, "暂停", simulation.TogglePause);
-        ConfigureCompactTool(_pauseSimulation, "暂停", "M5 2V14 M11 2V14");
-        _resumeSimulation = Add(_simulation, "恢复", simulation.TogglePause);
-        ConfigureCompactTool(_resumeSimulation, "恢复", "M4 2L13 8L4 14Z");
-        _stop = Add(_simulation, "停止", simulation.Stop);
-        _stepSimulation = Add(_simulation, "单步", simulation.Step);
-        ConfigureCompactTool(_stepSimulation, "单步", "M3 2L11 8L3 14Z M13 2V14");
+        _start = Add(_globalSimulation, "开始", simulation.Start);
+        _pauseSimulation = Add(_globalSimulation, "暂停", simulation.TogglePause);
+        ConfigureCompactTool(_pauseSimulation, "暂停", "M5 2V14 M11 2V14", toolbar: true);
+        _resumeSimulation = Add(_globalSimulation, "恢复", simulation.TogglePause);
+        ConfigureCompactTool(_resumeSimulation, "恢复", "M4 2L13 8L4 14Z", toolbar: true);
+        _stop = Add(_globalSimulation, "停止", simulation.Stop);
+        _stepSimulation = Add(_globalSimulation, "单步", simulation.Step);
+        ConfigureCompactTool(_stepSimulation, "单步", "M3 2L11 8L3 14Z M13 2V14", toolbar: true);
         _simulationSpeed.ItemsSource = SimulationMenu.SpeedOptions.Select(value => $"{value}×").ToArray();
         ToolTip.SetTip(_simulationSpeed, "模拟倍速");
         _simulationSpeed.SelectionChanged += (_, _) =>
@@ -37,8 +37,8 @@ internal sealed partial class TopToolRow
             decimal value = SimulationMenu.SpeedOptions[index];
             if (_wb.Simulation.Speed != value) simulation.SetSpeed(value);
         };
-        _simulation.Children.Add(_simulationSpeed);
-        _simulation.Children.Add(_simulationTime);
+        _globalSimulation.Children.Add(_simulationSpeed);
+        _globalSimulation.Children.Add(_simulationTime);
         RefreshSimulationTimeControls();
     }
 
@@ -46,10 +46,14 @@ internal sealed partial class TopToolRow
     {
         var session = _wb.Simulation;
         bool running = session.IsRunning, paused = running && session.IsPaused;
-        _start.IsVisible = !running;
-        _pauseSimulation.IsVisible = running && !paused;
-        _resumeSimulation.IsVisible = _stepSimulation.IsVisible = paused;
-        _stop.IsVisible = _simulationSpeed.IsVisible = _simulationTime.IsVisible = running;
+        bool ready = !_wb.RequireProjectForWorkspace || _wb.Project.Current is not null;
+        _start.IsVisible = !paused;
+        _start.IsEnabled = ready && !running;
+        _resumeSimulation.IsVisible = paused;
+        _pauseSimulation.IsEnabled = running && !paused;
+        _stop.IsEnabled = running;
+        _stepSimulation.IsEnabled = paused;
+        _simulationSpeed.IsVisible = _simulationTime.IsVisible = running;
         int index = Array.IndexOf(SimulationMenu.SpeedOptions, session.Speed);
         if (_simulationSpeed.SelectedIndex != index) _simulationSpeed.SelectedIndex = index;
         long seconds = session.TickCount / session.TickRate;

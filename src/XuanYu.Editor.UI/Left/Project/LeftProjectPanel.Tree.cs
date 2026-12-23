@@ -8,7 +8,7 @@ internal sealed partial class LeftProjectPanel
 {
     private readonly Dictionary<string, TreeViewItem> _nodes = new(OperatingSystem.IsWindows()
         ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-    private bool _building;
+    private bool _building, _folderExpansionAttached;
     internal ProjectFileNode? Snapshot { get; private set; }
     internal ProjectFileNode? SelectedNode => (_projectTree.SelectedItem as TreeViewItem)?.Tag as ProjectFileNode;
     internal event Action? ResourceSelectionChanged;
@@ -27,6 +27,18 @@ internal sealed partial class LeftProjectPanel
             var resources = Context.Resources!;
             var snapshot = register ? resources.RefreshCatalog() : ProjectCatalog.Read(project);
             RenderSnapshot(snapshot);
+            if (!_folderExpansionAttached)
+            {
+                _projectTree.DoubleTapped += (_, _) =>
+                {
+                    if (_projectTree.SelectedItem is not TreeViewItem
+                        { Tag: ProjectFileNode { IsDirectory: true } } folder) return;
+                    _building = true;
+                    try { SetBranchExpansion(folder, true); }
+                    finally { _building = false; }
+                };
+                _folderExpansionAttached = true;
+            }
             _status.Text = resources.IdentityIssues.Count == 0 ? "" : $"资源身份异常：{resources.IdentityIssues.Count} 项（详见日志）";
             foreach (string issue in resources.IdentityIssues) _wb.Log.Write($"[XYA/身份] {issue}");
             LogReferenceReport(resources.ReferenceReport);

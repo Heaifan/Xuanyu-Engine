@@ -19,7 +19,8 @@ internal sealed partial class XylMathPanel
     private void SelectRow(XylEditRow row, string collection, string field)
     {
         if (_syncing || _revealing) return;
-        _selectedRow = row; _selectedField = field; PaintRows();
+        bool changed = _selectedRow != row; _selectedRow = row; _selectedField = field; PaintRows();
+        if (changed) UpdateMathInspector();
         SelectGraphSymbol(row.Identifier, collection == "inputs");
         if (!SourceReady || _sourceIndex is null) return;
         string key = field == "defaultValue" ? "value" : field;
@@ -36,14 +37,15 @@ internal sealed partial class XylMathPanel
     {
         if (_revealing || !SourceReady || !_source.IsKeyboardFocusWithin || _sourceIndex is null) return;
         var range = _sourceIndex.At(_source.CaretIndex);
-        if (range is null || range.Path.Length < 2) { _selectedRow = null; PaintRows(); SetGraphSelection(null, false); return; }
+        if (range is null || range.Path.Length < 2) { _selectedRow = null; PaintRows(); UpdateMathInspector(); SetGraphSelection(null, false); return; }
         var path = range.Path;
         var rows = path[0] == "inputs" ? _inputs : path[0] == "formulas" ? _formulas : null;
         _selectedRow = rows?.FirstOrDefault(r => r.Identifier == path[1]);
         _selectedField = path.Length > 2 ? path[2] == "value" ? "defaultValue" : path[2] : path[0] == "inputs" ? "defaultValue" : "expression";
-        PaintRows();
+        PaintRows(); UpdateMathInspector();
         SelectGraphPath(path, range.Scalar);
-        if (!_showGraph && _selectedRow is { } selected) Dispatcher.UIThread.Post(() => selected.BringIntoView(), DispatcherPriority.Loaded);
+        if (!_showGraph && _selectedRow is { } selected) { SetSection(_inputs.Contains(selected) ? 0 : 1); }
+        if (!_showGraph && _selectedRow is { } selectedRow) Dispatcher.UIThread.Post(() => selectedRow.BringIntoView(), DispatcherPriority.Loaded);
     }
     private void PaintRows()
     {

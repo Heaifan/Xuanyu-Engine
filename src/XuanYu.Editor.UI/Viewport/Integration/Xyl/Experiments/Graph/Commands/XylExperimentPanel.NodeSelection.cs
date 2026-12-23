@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -70,11 +71,11 @@ internal sealed partial class XylExperimentPanel
 
     private bool HandleNodeSelectionKeys(KeyEventArgs e)
     {
-        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Control) SelectAllNodes();
-        else if (e.Key == Key.C && e.KeyModifiers == KeyModifiers.Control) Run(CopySelectedNodes);
-        else if (e.Key == Key.V && e.KeyModifiers == KeyModifiers.Control) Run(PasteNodes);
-        else if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Shift) Run(DuplicateSelectedNodes);
-        else if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None &&
+        if (MatchesShortcut("edit.selectAll", e)) SelectAllNodes();
+        else if (MatchesShortcut("edit.copy", e)) Run(CopySelectedNodes);
+        else if (MatchesShortcut("edit.paste", e)) Run(PasteNodes);
+        else if (MatchesShortcut("edit.duplicate", e)) Run(DuplicateSelectedNodes);
+        else if (MatchesShortcut("edit.delete", e) &&
             _nodeCanvas.SelectedConnection < 0 && _selectedNodes.Count > 0) Run(DeleteSelectedNodes);
         else if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None)
         { _selectedNodes.Clear(); _nodeCanvas.SelectConnection(-1); PaintNodeSelection(); ShowNodeSelection(); }

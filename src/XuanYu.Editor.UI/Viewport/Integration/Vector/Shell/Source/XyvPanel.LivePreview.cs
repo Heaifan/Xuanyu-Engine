@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -25,12 +26,7 @@ internal sealed partial class XyvPanel
         };
         _source.AddHandler(KeyDownEvent, (_,e)=>
         {
-            if(e.Key==Key.S && e.KeyModifiers==KeyModifiers.Control)
-            { ApplySource(); e.Handled=true; return; }
-            // 未提交的源码草稿仍由文本框处理局部撤销；已提交内容使用文档历史。
-            if (!SourceDirty && (e.KeyModifiers == KeyModifiers.Control && (e.Key is Key.Z or Key.Y) ||
-                e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift) && e.Key == Key.Z))
-            { e.Handled = true; RunHistory(e.Key == Key.Y || e.KeyModifiers.HasFlag(KeyModifiers.Shift)); }
+            if (IsSaveShortcut(e)) { ApplySource(); e.Handled = true; }
         },RoutingStrategies.Tunnel);
     }
 

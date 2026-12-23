@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 
@@ -12,13 +13,13 @@ internal sealed partial class XylExperimentPanel
         _nodeCanvas.ConnectionDeleteRequested += () => Run(DeleteSelectedNodeWire);
         _nodeCanvas.KeyDown += (_, e) =>
         {
-            if (e.Handled) return;
+            if (ShortcutBlocked(e)) return;
             if (e.Key == Key.Escape && _nodeWirePointer is not null)
             { CancelNodeWire(); e.Handled = true; return; }
             if (HandleNodeSelectionKeys(e)) return;
-            if ((e.KeyModifiers & KeyModifiers.Control) == 0 || e.Key is not (Key.Z or Key.Y)) return;
+            if (!MatchesShortcut("edit.undo", e) && !IsRedoShortcut(e)) return;
             e.Handled = true;
-            Run(() => Edit(() => _session.History(e.Key == Key.Y || (e.KeyModifiers & KeyModifiers.Shift) != 0)));
+            Run(() => Edit(() => _session.History(IsRedoShortcut(e))));
         };
     }
 

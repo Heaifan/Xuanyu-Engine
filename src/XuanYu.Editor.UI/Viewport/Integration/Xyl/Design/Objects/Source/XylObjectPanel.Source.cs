@@ -13,28 +13,37 @@ internal sealed partial class XylObjectPanel
 
     private int _viewMode = 1;
     private double _rightWidth = 330;
-    private ContentControl _rightContent = null!;
     private Control _inspectorView = null!, _sourceView = null!;
+    private Grid _editorArea = null!;
+    private GridSplitter _sourceSplit = null!;
     private Control BuildRight()
     {
         _inspectorView = XylWorkspaceVisuals.Pane("属性检查器", "Types/xyl-object", EditorInspectorStyles.Scroll(_inspector), XylExperimentPalette.Object);
+        return _inspectorView;
+    }
+    private Control BuildEditorArea(Control table)
+    {
+        _editorArea = new Grid { ColumnDefinitions = new("*") };
         _sourceView = XylWorkspaceVisuals.Pane("JSON 源码 · 对象集合", "Types/code", BuildObjectSource(), XylExperimentPalette.Object);
-        _rightContent = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            VerticalContentAlignment = VerticalAlignment.Stretch };
-        return _rightContent;
+        _sourceSplit = new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
+            ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true, Background = EditorTheme.Border };
+        _editorArea.Children.Add(table);
+        return _editorArea;
     }
     internal int ViewMode => _viewMode;
     private void SetViewMode(int mode)
     {
         if (!_restoring) BeforeViewChanged?.Invoke();
         _viewMode = mode;
-        bool sourceOnly = mode == 2;
-        Children[0].IsVisible = Children[1].IsVisible = !sourceOnly;
-        ColumnDefinitions[0].MinWidth = sourceOnly ? 0 : 340;
-        ColumnDefinitions[0].Width = sourceOnly ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-        ColumnDefinitions[1].Width = new GridLength(sourceOnly ? 0 : 6);
-        ColumnDefinitions[2].Width = sourceOnly ? new GridLength(1, GridUnitType.Star) : new GridLength(_rightWidth);
-        _rightContent.Content = mode == 0 ? _inspectorView : _sourceView;
+        ColumnDefinitions[2].Width = new GridLength(_rightWidth);
+        _editorArea.Children[0].IsVisible = mode != 2;
+        _sourceSplit.IsVisible = mode != 0;
+        _sourceView.IsVisible = mode != 0;
+        ColumnDefinitions[0].Width = mode == 2 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        ColumnDefinitions[1].Width = new GridLength(mode == 2 ? 0 : 6);
+        Children[3].IsVisible = mode != 2;
+        ColumnDefinitions[3].Width = new GridLength(mode != 0 ? 6 : 0);
+        ColumnDefinitions[4].Width = mode == 0 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
         for (int i = 0; i < _viewButtons.Length; i++) TopToolRow.Paint(_viewButtons[i], i == mode);
         ViewChanged?.Invoke();
     }

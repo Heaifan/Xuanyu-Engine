@@ -22,7 +22,7 @@ public sealed partial class ViewportSharedHost
         if (!_wb.CanPreviewTerrainBrush) return false;
         if (_sculptPointer is not null) return true;
         if (TryTerrainToolKey(e)) return true;
-        if (e.Key != Key.F) return false;
+        if (e.Key != Key.F || (e.KeyModifiers & ~(KeyModifiers.Shift | KeyModifiers.Alt)) != KeyModifiers.None) return false;
         if (_wb.IsTerrainMountainTool && e.KeyModifiers.HasFlag(KeyModifiers.Shift) &&
             !e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return true;
         if (_sculptPointer is not null || _dragging || _panMode ||

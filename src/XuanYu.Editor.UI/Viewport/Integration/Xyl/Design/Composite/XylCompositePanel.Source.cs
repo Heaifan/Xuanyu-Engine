@@ -14,8 +14,8 @@ internal sealed partial class XylCompositePanel
     private bool _sync, _invalid, _revealing;
     private JsonSourceIndex? _index;
     private Control BuildSource() => new EditorJsonSourceView(_source, _feedback, _position, "复合模型 JSON",
-        () => Run(() => { RequireSource(); Refresh(true); }), () => Refresh(true), _status);
-    private void WireSource() => EditorJsonSourceView.BindLive(_source, _timer,
+        () => Run(() => { Flush(); RequireSource(); Refresh(true); }), () => Refresh(true), _status);
+    private void WireSource() => EditorJsonSourceView.BindConfirmed(_source, _timer,
         () =>
         {
             if (_sync) return false;
@@ -23,7 +23,7 @@ internal sealed partial class XylCompositePanel
             _rows.IsEnabled = !pending;
             if (!pending && _invalid) Refresh(false);
             return pending;
-        }, Flush, SourcePosition);
+        }, () => Run(Flush), SourcePosition);
     private void Flush()
     {
         _timer.Stop(); if (_sync) return;
@@ -35,7 +35,7 @@ internal sealed partial class XylCompositePanel
         Refresh(false);
     }
     private void RequireSource()
-    { Flush(); if (_invalid) throw new InvalidOperationException("请先修复或放弃 JSON 草稿。"); }
+    { if (_invalid || (_source.Text ?? "") != _snapshot) throw new InvalidOperationException("请先 Ctrl+Enter 确认或放弃 JSON 草稿。"); }
     private void Refresh(bool canonical)
     {
         _timer.Stop(); _sync = true;
@@ -47,7 +47,7 @@ internal sealed partial class XylCompositePanel
             Feedback("已同步 · " + Definition.Name, false);
         }
         finally { _sync = false; }
-        SourcePosition();
+        SourcePosition(); AutoSaveComposite();
     }
     private void Feedback(string text, bool error)
     { _feedback.Text = text; _feedback.Foreground = error ? EditorTheme.Error : EditorTheme.TextSub; _status(text); }

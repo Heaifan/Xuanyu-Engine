@@ -5,27 +5,21 @@ using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Left;
 using XuanYu.Editor.UI.Top.Persistence;
 using XuanYu.Editor.UI.Top.Simulation;
-using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
 
 public sealed class TopBar : Border
 {
     private readonly TopPageTabs _pages;
-    private readonly TextBlock _status = new()
-    {
-        Text = "XYE / EDITOR", Foreground = EditorTheme.TextMuted, FontSize = 11,
-        VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right
-    };
     private readonly TopToolRow _tools;
     private readonly SceneFileCommands _scene;
     internal SimulationMenu Simulation { get; }
 
-    public TopBar(Workbench wb, Window owner, Action createCube, Action? createUnit = null)
+    public TopBar(Workbench wb, Window owner)
     {
         Background = EditorTheme.PanelBg; BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(0, 0, 0, 1);
-        var first = new Grid { ColumnDefinitions = new("*,Auto,*"), Margin = new Thickness(6, 0) };
+        var first = new Grid { ColumnDefinitions = new("Auto,*,Auto"), Margin = new Thickness(6, 0) };
         var scene = _scene = new SceneFileCommands(owner, wb);
         owner.Closing += (_, e) =>
         {
@@ -49,11 +43,13 @@ public sealed class TopBar : Border
         var left = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center, Spacing = 6, Children = { EditorBrand.CreateImage(24), menu } };
         _pages = new TopPageTabs(wb);
+        owner.KeyDown += _pages.HandleKeyDown;
         Grid.SetColumn(_pages, 1);
-        Grid.SetColumn(_status, 2);
-        first.Children.Add(left); first.Children.Add(_pages); first.Children.Add(_status);
-        _tools = new TopToolRow(wb, scene, simulation, createCube, createUnit);
-        var root = new Grid { RowDefinitions = new("38,40") };
+        var windowCommands = TopWindowChrome.Create(owner, first);
+        Grid.SetColumn(windowCommands, 2);
+        first.Children.Add(left); first.Children.Add(_pages); first.Children.Add(windowCommands);
+        _tools = new TopToolRow(wb, scene, simulation);
+        var root = new Grid { RowDefinitions = new("36,36") };
         Grid.SetRow(_tools, 1); root.Children.Add(first); root.Children.Add(_tools); Child = root;
         Refresh();
     }
@@ -63,8 +59,7 @@ public sealed class TopBar : Border
         commands.OpenSceneAsync = _scene.OpenAsync;
         _tools.BindProject(commands);
     }
-    internal void BindProjectGraphics(LeftProjectPanel commands, Action<SymbolDocumentKind, string> createSymbol,
-        Action<int> navigate) => _tools.BindProjectGraphics(commands, createSymbol, navigate);
+    internal void BindProjectGraphics(Action<int> navigate) => _tools.BindProjectGraphics(navigate);
     internal void BindWorldEntity(Action open, Action close, Action<int> navigate) => _tools.BindWorldEntity(open, close, navigate);
     internal void SetWorldEntityContent(Control? content) => _tools.SetWorldEntityContent(content);
     internal void SetWorldEntityActive(bool active) => _tools.SetWorldEntityActive(active);

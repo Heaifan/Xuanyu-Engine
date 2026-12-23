@@ -16,7 +16,9 @@ internal sealed partial class XylPanel
     private bool _mathActive = true;
     private bool HasPendingModelEdits => _mathActive ? _mathPanel.HasPendingEdits :
         _compositeActive ? _compositePanel.HasPendingEdits : _formDraft || _sourceInvalid ||
-        (_source.Text ?? "") != _sourceSnapshot || _modelSession.IsDirty;
+        (_source.Text ?? "") != _sourceSnapshot || _modelSession.IsDirty ||
+        (_name.Text ?? "") != _document.Model.Definition.Name || (_description.Text ?? "") != _document.Model.Definition.Description ||
+        _parameterRows.Concat(_outputRows).Any(r => r.HasPendingFields);
     private ProjectResources ModelResources => _modelResources ?? throw new InvalidOperationException("请先打开项目。");
 
     private void BindModelAssets(ProjectContext context, LeftProjectPanel commands)
@@ -58,8 +60,6 @@ internal sealed partial class XylPanel
         SwitchWorkspace(1); _modelCommands?.LocateToolResource(path);
         Status("已打开模型：" + Path.GetFileName(path));
     }
-    private void NewUnifiedModel() => ConfirmModelSwitch(() =>
-    { _mathPanel.New(); _mathActive = true; ResetLegacyModel(); SwitchWorkspace(1); });
     private void ResetLegacyModel()
     { LeaveComposite(); _modelSession.New(XylEditDocument.Blank()); _modelSelection = null; Refresh(true); }
 
@@ -73,7 +73,7 @@ internal sealed partial class XylPanel
 
     private void SaveModel(bool copy = false)
     {
-        RequireValidSource();
+        FlushModelSource(); RequireValidSource();
         if (_formDraft) ApplyForm();
         var resources = ModelResources;
         if (!copy && _modelSession.AssetId is not null)

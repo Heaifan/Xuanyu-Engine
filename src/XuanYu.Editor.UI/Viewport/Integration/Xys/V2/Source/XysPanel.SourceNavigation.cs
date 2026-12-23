@@ -18,7 +18,7 @@ internal sealed partial class XysPanel
     private void NavigateSource(JsonSourceIndex? previous)
     {
         if (_draft || _syncing || _resource.Length == 0 || _sourceIndex is not { } index) return;
-        var path = index.Item([_section], _resource);
+        string[]? path = HasIndependentAsset ? ["definition"] : index.Item([_section], _resource);
         if (path is null) return;
         string collection = _section switch
         {
@@ -30,7 +30,8 @@ internal sealed partial class XysPanel
         if (_mode == 2 && _v2Field.Length > 0 && index.Find([..path, "values", _v2Field]) is not null)
             path = [..path, "values", _v2Field];
         var changed = previous is null ? null : index.Changed(previous, path);
-        if (_section == "properties" && changed is { Path.Length: >= 3 }) _sourcePropertyKey = changed.Path[2];
+        int keyIndex = HasIndependentAsset ? 1 : 2;
+        if (_section == "properties" && changed is not null && changed.Path.Length > keyIndex) _sourcePropertyKey = changed.Path[keyIndex];
         var range = changed ?? index.Find([..path, "id"]) ?? index.Find([..path, "ref"]) ?? index.Find(path);
         if (range is null) return;
         RevealSourceRange(range);
@@ -41,6 +42,12 @@ internal sealed partial class XysPanel
         if (_locatingSource || _draft || _syncing || !_source.IsKeyboardFocusWithin || _source.Text != _sourceSnapshot ||
             _sourceIndex is not { } index || index.At(_source.CaretIndex) is not { } range) return;
         string[] path = range.Path;
+        if (HasIndependentAsset)
+        {
+            if (_section == "properties" && path.Length >= 2 && path[0] == "definition")
+            { _sourcePropertyKey = path[1]; PaintSourceProperty(true); }
+            return;
+        }
         if (path.Length < 2 || path[0] is not ("types" or "properties" or "components" or "templates")) return;
         string section = path[0], resource = index.Identity(path[..2]) ?? "";
         if (resource.Length == 0) return;

@@ -54,7 +54,7 @@ internal sealed partial class SimulationTimelinePanel : Border
     private void SetFoldIcon() => EditorTimelineChrome.Icon(_fold,
         IsFolded ? "展开时间轴" : "折叠时间轴", Geometry.Parse(EditorTimelineChrome.FoldGlyph(IsFolded)));
 
-    private void ToggleFold()
+    internal void ToggleFold()
     {
         IsFolded = !IsFolded; SetFoldIcon();
         _content.IsVisible = !IsFolded;

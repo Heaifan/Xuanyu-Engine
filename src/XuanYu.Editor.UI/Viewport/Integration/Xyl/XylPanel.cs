@@ -29,17 +29,27 @@ internal sealed partial class XylPanel : Border
         _compositePanel = new(Status, ShowModelEditor, NewUnifiedModel);
         _modelTools = BuildToolbar(); Toolbar = BuildWorkspaceToolbar();
         Child = BuildLayout();
-        _name.TextChanged += (_, _) => { if (_name.Text != _document.Model.Definition.Name) MarkForm(); };
-        _description.TextChanged += (_, _) => { if (_description.Text != _document.Model.Definition.Description) MarkForm(); };
+        WireLegacyCommit(_name); WireLegacyCommit(_description);
         WireModelSource();
-        AddHandler(KeyDownEvent, OnKeys, RoutingStrategies.Tunnel);
+        AddHandler(KeyDownEvent, OnKeys, RoutingStrategies.Bubble);
         Refresh(true); SwitchWorkspace(0);
     }
+    private XylResourceBrowser? _browser;
     internal void SetResourceDock(Control? dock)
     {
         _resourceDock.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
         _resourceDock.VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Stretch;
-        if (!ReferenceEquals(_resourceDock.Content, dock)) _resourceDock.Content = dock;
+        if (dock is not Left.ProjectResourceDock resourceDock || _modelResources is null)
+        { _browser?.Suspend(); _resourceDock.Content = null; return; }
+        _browser ??= new XylResourceBrowser(_modelResources, resourceDock.Commands, Status, RequireCleanFileOperation);
+        _browser.Resume();
+        if (!ReferenceEquals(_resourceDock.Content, _browser)) _resourceDock.Content = _browser;
+    }
+    private void RequireCleanFileOperation()
+    {
+        if (!HasPendingObjectEdits) return;
+        const string message = "XYL 有未保存编辑或实验正在运行，请先保存或结束编辑。";
+        Status(message); throw new InvalidOperationException(message);
     }
     internal void BindObjectAssets(XuanYu.Editor.Xya.ProjectContext context, Left.LeftProjectPanel commands)
     { BindModelAssets(context, commands); if (_objectPanel.BindAssets(context, commands)) UpdateWorkspaceColumns(); }
@@ -53,7 +63,7 @@ internal sealed partial class XylPanel : Border
     { if (GuardExperimentCopy()) return; SwitchWorkspace(0); _objectPanel.OpenAsset(path); }
     internal void OpenExperimentAsset(string path)
     { if (GuardExperimentCopy()) return; Experiment.OpenExperiment(path, () => SwitchWorkspace(2)); }
-    internal void EndObjectSession() { _objectPanel.EndAssetSession(); EndModelSession(); }
+    internal void EndObjectSession() { _browser?.End(); _browser = null; _objectPanel.EndAssetSession(); EndModelSession(); }
     private void Status(string text) => _status.Text = "XYL · " + text;
     private void Run(Action action)
     {

@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 
@@ -19,6 +20,8 @@ public sealed partial class EditorWindow
         workspace.ColumnDefinitions[0].MinWidth = 170;
         workspace.ColumnDefinitions[2].MinWidth = 320;
         workspace.ColumnDefinitions[4].MinWidth = 190;
+        _leftPanelColumn = workspace.ColumnDefinitions[0];
+        _rightPanelColumn = workspace.ColumnDefinitions[4];
         workspace.RowDefinitions[0].MinHeight = 160;
         workspace.RowDefinitions[2].MinHeight = 100;
         Grid.SetColumn(_leftPanel, 0); Grid.SetRowSpan(_leftPanel, 3);
@@ -31,6 +34,8 @@ public sealed partial class EditorWindow
         var bottomSplit = MakeSplitter(GridResizeDirection.Rows);
         Grid.SetColumn(leftSplit, 1); Grid.SetRowSpan(leftSplit, 3);
         Grid.SetColumn(rightSplit, 3);
+        _leftPanelSplitter = leftSplit;
+        _rightPanelSplitter = rightSplit;
         Grid.SetColumn(bottomSplit, 2); Grid.SetRow(bottomSplit, 1);
         Grid.SetColumnSpan(bottomSplit, 3);
         workspace.Children.Add(_leftPanel);
@@ -43,6 +48,18 @@ public sealed partial class EditorWindow
         BindBottomFold(bottom, workspace, bottomSplit);
         AttachTools(workspace, bottom, bottomSplit, center, right, leftSplit, rightSplit);
         AttachSimulationTimeline(workspace, bottom, bottomSplit, leftSplit);
+        KeyDown += (_, e) =>
+        {
+            if (ShortcutBlocked(e)) return;
+            if (MatchesShortcut("layout.maximize", e)) { e.Handled = true; ToggleWorkspaceMaximize(workspace); return; }
+            if (WorkspaceMaximized && (MatchesShortcut("layout.left", e) || MatchesShortcut("layout.right", e) || MatchesShortcut("layout.bottom", e))) { e.Handled = true; return; }
+            if (MatchesShortcut("layout.left", e)) { e.Handled = true; ToggleSidePanel(true); return; }
+            if (MatchesShortcut("layout.right", e)) { e.Handled = true; ToggleSidePanel(false); return; }
+            if (!MatchesShortcut("layout.bottom", e)) return;
+            e.Handled = true;
+            if (_timelineShown) _timelinePanel.ToggleFold();
+            else _workspaceLog.SetFolded(!_workspaceLog.IsFolded);
+        };
         return workspace;
     }
 

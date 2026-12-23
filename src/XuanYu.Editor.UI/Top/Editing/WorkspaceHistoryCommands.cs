@@ -1,7 +1,8 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using XuanYu.Editor.Pages;
+using XuanYu.Editor.UI.Top.Shortcuts;
 
 namespace XuanYu.Editor.UI;
 
@@ -10,8 +11,8 @@ internal sealed class WorkspaceHistoryCommands
     private readonly Workbench _wb;
     private XyvPanel? _xyv;
     private readonly Window _owner;
-    private readonly MenuItem _undo = new() { InputGesture = new KeyGesture(Key.Z, KeyModifiers.Control) };
-    private readonly MenuItem _redo = new() { InputGesture = new KeyGesture(Key.Y, KeyModifiers.Control) };
+    private readonly MenuItem _undo = new();
+    private readonly MenuItem _redo = new();
     private bool EntityEditor => _owner is EditorWindow { IsWorldEntityView: true };
 
     public WorkspaceHistoryCommands(Window owner, Workbench wb)
@@ -25,8 +26,8 @@ internal sealed class WorkspaceHistoryCommands
         }
         _undo.Click += (_, _) => Run(false); _redo.Click += (_, _) => Run(true);
         owner.KeyDown += OnKeyDown;
-        owner.AddHandler(InputElement.KeyDownEvent, OnToolsKeyDown, RoutingStrategies.Tunnel);
-        wb.Changed += Refresh; Refresh();
+        ShortcutPreferences.Shared.Changed += Refresh; wb.Changed += Refresh;
+        owner.Closed += (_, _) => ShortcutPreferences.Shared.Changed -= Refresh; Refresh();
     }
 
     private void BindVector(XyvPanel panel)
@@ -65,25 +66,19 @@ internal sealed class WorkspaceHistoryCommands
             PageId.World => EntityEditor ? "（请使用 XYS 工具栏）" : "实体编辑",
             PageId.Terrain => "地形", PageId.Tools => "矢量编辑", _ => ""
         };
-        _undo.Header = "撤销" + suffix; _redo.Header = "重做" + suffix;
+        _undo.Header = $"撤销 {ShortcutPreferences.Shared.Get("edit.undo")}" + suffix;
+        _redo.Header = $"重做 {ShortcutPreferences.Shared.Get("edit.redo")}" + suffix;
         _undo.IsEnabled = CanRun(false); _redo.IsEnabled = CanRun(true);
-    }
-    private void OnToolsKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Handled || _wb.CurrentId != PageId.Tools || _xyv is not { IsVectorTool: true } ||
-            e.Source is TextBox || _owner.FocusManager?.GetFocusedElement() is TextBox) return;
-        RouteHistory(e);
     }
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Handled || e.Source is TextBox || _wb.IsSimulating || EntityEditor || _wb.CurrentId is not (PageId.World or PageId.Terrain)) return;
+        if (ShortcutBlocked(e)) return;
         RouteHistory(e);
     }
     private void RouteHistory(KeyEventArgs e)
     {
-        bool undo = e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control;
-        bool redo = (e.Key == Key.Y && e.KeyModifiers == KeyModifiers.Control) ||
-            (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift));
+        bool undo = ShortcutPreferences.Shared.Matches("edit.undo", e);
+        bool redo = IsRedoShortcut(e);
         if (!undo && !redo || !CanRun(redo)) return;
         Run(redo); e.Handled = true;
     }

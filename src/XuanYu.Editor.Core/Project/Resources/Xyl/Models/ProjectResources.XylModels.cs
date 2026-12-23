@@ -11,14 +11,14 @@ public sealed partial class ProjectResources
     public IReadOnlyList<string> XylModelFiles() => ProjectCatalog.Read(Project).Descendants()
         .Where(n => ProjectResourceTypes.IsXylModel(n.Kind)).Select(n => n.Path).ToArray();
 
-    public string CreateXylModel(string name, XylModelDefinition definition) => CreateModelFile(name,
-        XylModelExtension, XylModelJson.Serialize(XylCompiledModel.Compile(definition)));
+    public string CreateXylModel(string name, XylModelDefinition definition, string? parent = null) => CreateModelFile(name,
+        XylModelExtension, XylModelJson.Serialize(XylCompiledModel.Compile(definition)), parent: parent);
 
-    public string CreateXylCompositeModel(string name, XylCompositeDefinition definition)
+    public string CreateXylCompositeModel(string name, XylCompositeDefinition definition, string? parent = null)
     {
         var loader = new XylAssetLoader(this);
         var model = loader.CompileComposite(definition);
-        return CreateModelFile(name, XylCompositeModelExtension, XylCompositeJson.Serialize(model));
+        return CreateModelFile(name, XylCompositeModelExtension, XylCompositeJson.Serialize(model), parent: parent);
     }
 
     public (Guid AssetId, IXylExecutableModel Model) OpenXylModel(string path)
@@ -50,14 +50,13 @@ public sealed partial class ProjectResources
         return file;
     }
 
-    private string CreateModelFile(string name, string extension, string source, bool syncMathName = false)
+    private string CreateModelFile(string name, string extension, string source, bool syncMathName = false, string? parent = null)
     {
         name = ProjectFileFormats.CanonicalName(name.Trim());
         if (name.Length == 0 || name.Equals(extension, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("请输入模型资产文件名。", nameof(name));
         if (!name.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) name += extension;
-        string lab = EnsureBoundStarterFolder("Lab", FolderSystem.Xyl);
-        string folder = EnsureStarterFolder(lab, "Models");
+        string folder = parent ?? EnsureStarterFolder(EnsureBoundStarterFolder("Lab", FolderSystem.Xyl), "Models");
         string target = Destination(folder, name);
         RequireVacant(target);
         if (syncMathName) source = XylRenamedMathSource(source, target) ?? source;

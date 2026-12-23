@@ -7,6 +7,7 @@ namespace XuanYu.Editor.UI.Left;
 internal sealed partial class LeftProjectPanel
 {
     internal bool IsLocatingToolResource { get; private set; }
+    internal Action<string>? XylBrowserLocation { get; set; }
 
     internal void LocateInManager(string path)
     {
@@ -19,6 +20,7 @@ internal sealed partial class LeftProjectPanel
     internal void LocateToolResource(string path)
     {
         path = Path.GetFullPath(path);
+        XylBrowserLocation?.Invoke(path);
         IsLocatingToolResource = true;
         try
         {

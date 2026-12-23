@@ -10,7 +10,7 @@ using Avalonia.Threading;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed class EditorJsonSourceView : Grid
+internal sealed partial class EditorJsonSourceView : Grid
 {
     public EditorJsonSourceView(TextBox source, TextBlock feedback, TextBlock position,
         string caption, Action format, Action discard, Action<string> report)
@@ -20,7 +20,7 @@ internal sealed class EditorJsonSourceView : Grid
         Place(bar, new TextBlock { Text = caption, FontSize = 12, Foreground = EditorTheme.TextSub,
             VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis }, 0);
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
-        tools.Children.Add(Icon("格式化 JSON", "M5 2 L2 5 V7 L1 8 2 9 V11 L5 14 M11 2 L14 5 V7 L15 8 14 9 V11 L11 14", format));
+        tools.Children.Add(Icon("确认并格式化 JSON", "M5 2 L2 5 V7 L1 8 2 9 V11 L5 14 M11 2 L14 5 V7 L15 8 14 9 V11 L11 14", format));
         var copy = Icon("复制 JSON", "M5 5 H14 V14 H5 Z M2 11 V2 H11", null);
         copy.Click += async (_, _) =>
         {

@@ -21,30 +21,28 @@ internal static class XylWorkspaceVisuals
         var panel = new Grid { RowDefinitions = new("Auto,*"), ClipToBounds = true };
         panel.Children.Add(Header(title, icon, colors, action));
         Grid.SetRow(body, 1); panel.Children.Add(body);
-        return new Border { Child = panel, Background = EditorTheme.PanelBg, BorderBrush = colors.Border,
+        return new Border { Child = panel, Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, ClipToBounds = true };
     }
 
     internal static Control Header(string title, string icon,
         (IBrush Accent, IBrush Header, IBrush Border) colors, Control? action = null)
     {
-        var grid = new Grid { ColumnDefinitions = new("4,18,*,Auto"), ColumnSpacing = 7, Margin = new Thickness(8, 4) };
-        grid.Children.Add(new Border { Background = colors.Accent, Width = 3, Height = 16,
-            CornerRadius = new CornerRadius(2), VerticalAlignment = VerticalAlignment.Center });
-        Put(grid, LeftSvgIcon.Create(icon, 16), 1);
-        Put(grid, new TextBlock { Text = title, Foreground = colors.Accent, FontSize = 13,
-            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center }, 2);
-        if (action is not null) Put(grid, action, 3);
-        return new Border { Background = colors.Header, Child = grid, BorderBrush = colors.Border,
+        var grid = new Grid { ColumnDefinitions = new("18,*,Auto"), ColumnSpacing = 7, Margin = new Thickness(8, 4) };
+        Put(grid, LeftSvgIcon.Create(icon, 16), 0);
+        Put(grid, new TextBlock { Text = title, Foreground = EditorTheme.TextMain, FontSize = 13,
+            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center }, 1);
+        if (action is not null) Put(grid, action, 2);
+        return new Border { Background = EditorTheme.PanelHeaderBg, Child = grid, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 
     internal static Control SourceFrame(Control source, (IBrush Accent, IBrush Header, IBrush Border) colors)
     {
-        var grid = new Grid { RowDefinitions = new("3,*"), ClipToBounds = true };
-        grid.Children.Add(new Border { Background = colors.Accent });
+        var grid = new Grid { RowDefinitions = new("0,*"), ClipToBounds = true };
+        grid.Children.Add(new Border { Background = EditorTheme.Border });
         Grid.SetRow(source, 1); grid.Children.Add(source);
-        return new Border { Child = grid, BorderBrush = colors.Border, BorderThickness = new Thickness(1),
+        return new Border { Child = grid, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
             CornerRadius = EditorControlStyles.Radius, ClipToBounds = true };
     }
 

@@ -9,14 +9,14 @@ internal sealed partial class XylPanel
 {
     private void RequireClean()
     {
-        FlushModelSource();
+        RequireValidSource();
         if (_sourceInvalid || _formDraft)
             throw new InvalidOperationException("请先修复或放弃当前草稿。");
     }
     private void MarkForm()
     {
         if (_syncing || _sourceInvalid) return;
-        if ((_source.Text ?? "") != _sourceSnapshot) { FlushModelSource(); return; }
+        if ((_source.Text ?? "") != _sourceSnapshot) return;
         _formDraft = true; _source.IsReadOnly = true;
         try { ApplyForm(); }
         catch (Exception error) { _modelResult.Text = "表格草稿无效；请修复后计算。"; ModelSourceFeedback("表格草稿无效：" + error.Message, true); }
@@ -40,7 +40,7 @@ internal sealed partial class XylPanel
         IndexModelSource(); RefreshModelViews();
         if (!source && _source.IsKeyboardFocusWithin) SelectModelFromSource();
         else RestoreModelSelection();
-        ModelSourceFeedback("模型已同步 · " + _document.Model.Definition.Name, false);
+        ReportLegacySave();
     }
     private void SetFormReadOnly(bool value)
     {

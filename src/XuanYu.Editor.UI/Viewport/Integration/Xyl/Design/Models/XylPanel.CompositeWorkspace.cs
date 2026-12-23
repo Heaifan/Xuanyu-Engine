@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Input;
 using XuanYu.Editor.Xyl;
 
@@ -24,15 +25,22 @@ internal sealed partial class XylPanel
     }
     private void OnKeys(object? sender, KeyEventArgs e)
     {
-        if ((e.KeyModifiers & KeyModifiers.Control) == 0) return;
-        if (_mode == 2 && e.Key == Key.S)
-        { e.Handled = true; Experiment.SaveExperiment((e.KeyModifiers & KeyModifiers.Shift) != 0); return; }
+        if (e.Handled) return;
+        bool save = IsSaveShortcut(e);
+        if (!save && (ShortcutBlocked(e) || _browser?.IsKeyboardFocusWithin == true)) return;
+        if (_mode == 2)
+        {
+            if (save) { e.Handled = true; Experiment.SaveExperiment(false); }
+            else if (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e))
+            { e.Handled = true; Experiment.ExperimentHistory(IsRedoShortcut(e)); }
+            return;
+        }
         if (_mode != 1) return;
         if (_experimentModelCopy is { } copy) { copy.HandleKeys(e); return; }
         if (_mathActive) { _mathPanel.HandleKeys(e); return; }
         if (_compositeActive) { _compositePanel.HandleKeys(e); return; }
-        if (e.Key == Key.S) { e.Handled = true; Run(() => SaveModel((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Z) { e.Handled = true; Run(() => History((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Y) { e.Handled = true; Run(() => History(true)); }
+        if (save) { e.Handled = true; Run(() => SaveModel(false)); }
+        else if (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e))
+        { e.Handled = true; Run(() => History(IsRedoShortcut(e))); }
     }
 }

@@ -21,12 +21,15 @@ internal sealed partial class XylObjectPanel
         {
             Tool("保存 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", SaveSelected);
             Tool("另存为", "M2 2 H11 L14 5 V14 H2 Z M5 5 H10 M5 8 H9 M9 14 L14 9", SaveSelectedAs);
-            Tool("新建对象", "M3 3 H13 V13 H3 Z M8 5 V11 M5 8 H11", AddObject);
+            var create = new Button { Content = "新建对象 ▾" }; TopToolRow.StyleButton(create);
+            var independent = new MenuItem { Header = "新建独立对象" };
+            var linked = new MenuItem { Header = "绑定 XYS 对象" };
+            independent.Click += (_, _) => Run(AddObject); linked.Click += (_, _) => Run(AddBoundObject);
+            var choices = new ContextMenu(); choices.Items.Add(independent); choices.Items.Add(linked);
+            create.Click += (_, _) => choices.Open(create); bar.Children.Add(create);
         }
         Tool("添加属性", "M8 2 V14 M2 8 H14", AddProperty);
         Tool(_experimentCopy ? "删除属性" : "移出 / 删除属性", "M3 4 H13 M5 4 V14 H11 V4 M6 2 H10", RemoveSelectedForMode);
-        Tool("全部展开", "M3 3 L8 8 L13 3 M3 8 L8 13 L13 8", () => ExpandAll(true));
-        Tool("全部折叠", "M3 8 L8 3 L13 8 M3 13 L8 8 L13 13", () => ExpandAll(false));
         Tool("撤销 Ctrl+Z", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => ObjectHistory(false));
         Tool("重做 Ctrl+Y", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => ObjectHistory(true));
         bar.Children.Add(EditorContainerLayout.Divider());
@@ -45,6 +48,6 @@ internal sealed partial class XylObjectPanel
         _commitField?.Invoke();
         var before = _objects.Objects.Select(o => o.Id).ToHashSet();
         if (!(redo ? _objects.Redo() : _objects.Undo())) return;
-        RefreshObjectSourceRows(before); SyncObjectSource(); PersistWorkspace();
+        RefreshObjectSourceRows(before); SaveConfirmedObjects(); SyncObjectSource(); PersistWorkspace();
     }
 }

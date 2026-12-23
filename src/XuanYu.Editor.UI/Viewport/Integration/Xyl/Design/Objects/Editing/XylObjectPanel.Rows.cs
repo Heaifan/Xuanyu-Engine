@@ -16,57 +16,40 @@ internal sealed partial class XylObjectPanel
         _rendering = true;
         try
         {
-            _commitField = null; _fieldPending = null; _rows.Children.Clear(); _rowViews.Clear();
+            _commitField = null; _fieldPending = null; _rows.Children.Clear(); _rowViews.Clear(); _objectHeader.Children.Clear();
             string search = _search.Text ?? "";
             RefreshAssetSummary();
-            foreach (var obj in _objects.Objects)
+            foreach (var obj in _objects.Objects.Where(o => o.Id == _selected))
             {
+                ObjectRow(obj);
+                if (Bound(obj.Id)) { RenderBoundRows(obj.Id); continue; }
                 bool match = obj.Name.Contains(search, StringComparison.OrdinalIgnoreCase);
                 var properties = obj.Properties.Where(p => match || p.Name.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (!match && properties.Length == 0) continue;
-                bool open = _expanded.Contains(obj.Id) || search.Length > 0;
-                ObjectRow(obj, open);
-                if (open) for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i], i == properties.Length - 1);
+                for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i]);
             }
-            _empty.IsVisible = _rowViews.Count == 0; _empty.Content = _empty.IsVisible ? EmptyObjects(search) : null;
+            _empty.IsVisible = _selected is null || _rows.Children.Count == 0; _empty.Content = _empty.IsVisible ? (_selected is null ? EmptyObjects(search) : Caption(search.Length > 0 ? "没有匹配属性" : "暂无属性 · 使用上方添加属性")) : null;
             PaintRows(); }
         finally { _rendering = false; }
     }
-    private void ObjectRow(XylExperimentObject obj, bool open)
+    private void ObjectRow(XylExperimentObject obj)
     {
-        var grid = Cells(); var name = new Grid { ColumnDefinitions = new("24,18,*") };
-        var arrow = new Button { Content = LeftSvgIcon.Create(open ? "Controls/chevron-down" : "Controls/chevron-right", 12),
-            Padding = new Thickness(0), Height = 28, MinWidth = 0, Background = Brushes.Transparent, BorderThickness = new Thickness(0) };
-        arrow.Click += (_, _) => { Select(obj.Id, null); Toggle(obj.Id); };
-        name.Children.Add(arrow); Cell(name, LeftSvgIcon.Create("Types/xyl-object", 14), 1);
+        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("0,24,*") };
+        Cell(name, LeftSvgIcon.Create("Types/xyl-object", 14), 1);
         var field = Field(obj.Id, null, "name", () => _objects.Get(obj.Id).Name, text => _objects.Rename(obj.Id, text), true);
-        field.Foreground = XylExperimentPalette.Object.Accent; Cell(name, field, 2);
+        field.IsReadOnly = Bound(obj.Id);
+        field.FontSize = 18; field.Foreground = EditorTheme.TextMain; Cell(name, field, 2);
         Cell(grid, name, 0); Cell(grid, Caption($"{obj.Properties.Count} 项"), 1);
-        Cell(grid, Caption("对象"), 3); Append(grid, obj.Id, null);
+        Cell(grid, Caption(Bound(obj.Id) ? "XYS 绑定" : "独立对象"), 2);
+        _objectHeader.Children.Add(new Border { Child = grid, Padding = new Thickness(8), Background = EditorTheme.PanelBg, ContextMenu = ObjectMenu(obj.Id, null) });
     }
-    private void PropertyRow(Guid id, XylExperimentProperty property, bool last)
+    private void PropertyRow(Guid id, XylExperimentProperty property)
     {
         Guid key = property.Id; XylExperimentProperty Current() => _objects.GetProperty(id, key);
-        var grid = Cells(); var name = new Grid { ColumnDefinitions = new("Auto,*") };
-        name.Children.Add(new LeftTreeGuide(1, [], last, true));
-        Cell(name, Field(id, key, "name", () => Current().Name, text => _objects.EditProperty(id, key, p => p with { Name = text })), 1);
-        Cell(grid, name, 0); var value = Field(id, key, "value", () => XylEditRow.FormatValue(Current().Value), text => _objects.SetValue(id, key, text));
+        var grid = Cells();
+        Cell(grid, Caption(property.Name), 0); var value = Field(id, key, "value", () => XylEditRow.FormatValue(Current().Value), text => _objects.SetValue(id, key, text));
         Cell(grid, value, 1); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 2);
-        var type = new ComboBox { ItemsSource = new[] { "float64", "boolean" }, SelectedIndex = property.Value.IsBoolean ? 1 : 0 };
-        EditorSelectionStyles.ApplyCombo(type); type.GotFocus += (_, _) => Select(id, key, "value");
-        type.AddHandler(PointerPressedEvent, (_, _) => Select(id, key, "value"), RoutingStrategies.Tunnel);
-        type.SelectionChanged += (_, _) =>
-        {
-            if (_rendering || type.SelectedIndex < 0 || Current().Value.IsBoolean == (type.SelectedIndex == 1)) return;
-            try
-            {
-                RequireObjectClean(); _objects.SetType(id, key, type.SelectedIndex == 1);
-                value.Text = XylEditRow.FormatValue(Current().Value); ObjectChanged(); LocateObjectField(id, key, "value");
-                _status("类型已更新，数值已初始化。");
-            }
-            catch (Exception error) { type.SelectedIndex = Current().Value.IsBoolean ? 1 : 0; _status(error.Message); }
-        };
-        Cell(grid, type, 3); Append(grid, id, key);
+        Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 3); Append(grid, id, key);
     }
     private void Append(Grid grid, Guid id, Guid? property)
     {
@@ -94,6 +77,7 @@ internal sealed partial class XylObjectPanel
         if (_rendering) return;
         if (_selected == id && _property == property) { LocateObjectSource(field); return; }
         if (!_sourceDraft) _commitDescription?.Invoke();
-        _selected = id; _property = property; PaintRows(); Inspect(); LocateObjectSource(field); PersistWorkspace();
+        bool switched = _selected != id; _selected = id; _property = property;
+        if (switched) RenderRows(); else PaintRows(); Inspect(); LocateObjectSource(field); PersistWorkspace();
     }
 }

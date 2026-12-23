@@ -13,7 +13,7 @@ internal sealed partial class XysPanel
     {
         var source = _document.Package.Templates[member.TemplateId];
         var node = Member(root);
-        _inspector.Children.Add(EntityInspectorHead(member.Name, "成员引用 · " + member.Id, source));
+        _inspector.Children.Add(EntityInspectorHead(member.Name, "成员引用", source));
         var info = EntityInspectorCard("引用信息", "assembly.reference");
         info.Children.Add(PropertyFormRow("成员名称", MemberInput(member.Name, text => Commit(r => Member(r)["name"] = text)), 74, 12));
         info.Children.Add(PropertyFormRow("来源模板", ReadOnlyValue(source.Name), 74, 12));
@@ -85,7 +85,7 @@ internal sealed partial class XysPanel
     private void InspectNestedMember(XysTemplate owner, XysMember member)
     {
         _inspector.Children.Clear(); var source = _document.Package.Templates[member.TemplateId];
-        _inspector.Children.Add(EntityInspectorHead(member.Name, "只读成员引用 · " + member.Id, source));
+        _inspector.Children.Add(EntityInspectorHead(member.Name, "只读成员引用", source));
         var info = EntityInspectorCard("引用信息", "assembly.nested");
         info.Children.Add(PropertyFormRow("所属模板", ReadOnlyValue(owner.Name), 74, 12));
         info.Children.Add(PropertyFormRow("来源模板", ReadOnlyValue(source.Name), 74, 12));

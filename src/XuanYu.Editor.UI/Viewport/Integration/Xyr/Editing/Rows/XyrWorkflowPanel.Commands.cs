@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -69,14 +70,14 @@ internal sealed partial class XyrWorkflowPanel
     private void Change(Action action) { action(); _insertion = null; RefreshEditor(); }
     private void HandleKeys(object? sender, KeyEventArgs e)
     {
-        if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox) return;
-        bool ctrl = (e.KeyModifiers & KeyModifiers.Control) != 0;
-        Action? action = e.Key switch
-        {
-            Key.Delete when !ctrl => DeleteSelected, Key.C when ctrl => CopySelected,
-            Key.V when ctrl => Paste, Key.Z when ctrl => UndoDraft,
-            Key.Y when ctrl => RedoDraft, _ => null
-        };
+        if (ShortcutBlocked(e)) return;
+        if (MatchesShortcut("edit.search", e)) { _search.Focus(); _search.SelectAll(); e.Handled = true; return; }
+        Action? action = null;
+        if (MatchesShortcut("edit.delete", e)) action = DeleteSelected;
+        else if (MatchesShortcut("edit.copy", e)) action = CopySelected;
+        else if (MatchesShortcut("edit.paste", e)) action = Paste;
+        else if (MatchesShortcut("edit.undo", e)) action = UndoDraft;
+        else if (IsRedoShortcut(e)) action = RedoDraft;
         if (action is null) return;
         Run(() => { RequireSourceClean(); action(); }); e.Handled = true;
     }

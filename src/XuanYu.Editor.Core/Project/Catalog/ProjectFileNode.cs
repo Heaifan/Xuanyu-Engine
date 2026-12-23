@@ -6,6 +6,7 @@ public sealed record ProjectFileNode(string Path, string Name, bool IsDirectory,
     long Bytes, IReadOnlyList<ProjectFileNode> Children)
 {
     public ProjectResourceKind Kind => ProjectResourceTypes.Classify(Name, IsDirectory);
+    public ProjectAssetKind AssetKind => ProjectAssetClassification.Classify(this);
     public bool IsXysPackage { get; init; }
     public FolderSystem? ExplicitFolderBinding { get; init; }
 

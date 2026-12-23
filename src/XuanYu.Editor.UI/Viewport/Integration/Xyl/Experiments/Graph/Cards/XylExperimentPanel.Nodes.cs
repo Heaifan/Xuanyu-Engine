@@ -27,7 +27,7 @@ internal sealed partial class XylExperimentPanel
         tools.Children.Add(ButtonFor("+", () => _nodeCanvas.ZoomBy(1.2)));
         tools.Children.Add(ButtonFor("1:1", _nodeCanvas.ResetZoom));
         tools.Children.Add(ButtonFor("适应", _nodeCanvas.FitAll));
-        tools.Children.Add(ButtonFor("自动布局", () => { _nodePositions.Clear(); RefreshNodes(); _nodeCanvas.ResetViewAtOrigin(); }));
+        tools.Children.Add(ButtonFor("自动布局", () => { _nodePositions.Clear(); RefreshNodes(); _nodeCanvas.ResetViewAtOrigin(); AutoSaveExperiment(); }));
         AddNodeToggle(tools, "网格", _nodeCanvas.ToggleGrid, () => _nodeCanvas.GridVisible);
         AddNodeToggle(tools, "吸附", () => _nodeSnap = !_nodeSnap, () => _nodeSnap);
         AddNodeToggle(tools, "导航", () => nav.IsVisible = !nav.IsVisible, () => nav.IsVisible);
@@ -65,7 +65,7 @@ internal sealed partial class XylExperimentPanel
                 Dispatcher.UIThread.Post(() => { if (_showNodes && _nodesOpened) _nodeCanvas.ResetViewAtOrigin(); }, DispatcherPriority.Loaded);
             }
         }
-        _status(value ? "实验工作区 · 网格视图" : "实验工作区 · 表格视图");
+        _status(value ? "实验工作区 · 网格视图" : "实验工作区 · 表格视图"); AutoSaveExperiment();
     }
 
     private void ResetNodes()

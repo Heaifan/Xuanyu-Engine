@@ -12,7 +12,7 @@ internal sealed partial class XylMathPanel
         if (!SourceReady || _sourceIndex is null) return;
         if (node.Kind == XylMathNodeKind.Output)
         {
-            _selectedRow = null; _selectedField = null; PaintRows();
+            _selectedRow = null; _selectedField = null; PaintRows(); UpdateMathInspector();
             int index = _session.Definition.Outputs.ToList().IndexOf(node.Name);
             if (_sourceIndex.Find("outputs", index.ToString(System.Globalization.CultureInfo.InvariantCulture)) is { } range) Reveal(range);
             return;
@@ -48,7 +48,7 @@ internal sealed partial class XylMathPanel
         var node = _graph.Nodes.FirstOrDefault(n => KeyOf(n) == _graphSelection);
         _selectedRow = node is null || node.Kind == XylMathNodeKind.Output ? null : GraphRow(node);
         _selectedField = _selectedRow is null ? null : field ?? (node!.Kind == XylMathNodeKind.Input ? "defaultValue" : "expression");
-        PaintRows();
+        PaintRows(); UpdateMathInspector();
     }
     private void SetGraphSelection((XylMathNodeKind, string)? key, bool reveal)
     {

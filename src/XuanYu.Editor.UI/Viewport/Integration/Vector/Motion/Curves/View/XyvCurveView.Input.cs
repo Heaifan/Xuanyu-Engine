@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Input;
 using Avalonia.Threading;
@@ -91,10 +92,9 @@ internal sealed partial class XyvCurveView
     }
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        base.OnKeyDown(e);
+        base.OnKeyDown(e); if (e.Handled) return;
         if (_splineDrag is not null || _batchDrag is not null || _keyDrag is not null)
-        { if (e.Key == Key.Escape) { EndCurveGesture(); e.Handled = true; } else e.Handled = true; return; }
-        if (e.Key != Key.Home || _curveScrub || _pan is not null) return;
-        Fit(); e.Handled = true;
-    }
+        { if (e.Key == Key.Escape) EndCurveGesture(); e.Handled = true; return; }
+        if (!MatchesShortcut("view.fit", e) || _curveScrub || _pan is not null) return;
+        Fit(); e.Handled = true; }
 }

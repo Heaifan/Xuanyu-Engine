@@ -40,7 +40,7 @@ internal sealed partial class XysPanel
     private void ChooseComponent(HashSet<string> excluded, Action<string> apply, Action? create = null)
     {
         var entries = _document.Package.Components.Where(p => !excluded.Contains(p.Key))
-            .Select(p => (Id: p.Key, Label: p.Value.Name + " · " + p.Key)).ToArray();
+            .Select(p => (Id: p.Key, Label: p.Value.Name)).ToArray();
         ChooseContextResource("选择组件", entries, apply, create, "＋ 新建组件…",
             "没有可添加的组件，请先创建组件定义。");
     }
@@ -50,7 +50,7 @@ internal sealed partial class XysPanel
         var member = adding ? null : Member(Root);
         var templates = _document.Package.Templates.Values.Where(t => t.Id != _resource).ToArray();
         if (templates.Length == 0) { Status("请先创建其他模板。"); return; }
-        var choice = new ComboBox { ItemsSource = templates.Select(t => t.Name + " · " + t.Id).ToArray(), SelectedIndex = adding ? 0 : Array.FindIndex(templates, t => t.Id == member!["template"]!.GetValue<string>()) };
+        var choice = ReferenceChoiceBox(templates.Select(t => (t.Id, t.Name)).ToArray(), adding ? 0 : Array.FindIndex(templates, t => t.Id == member!["template"]!.GetValue<string>()));
         var name = new TextBox { Text = adding ? templates[0].Name : ResourceName(member!), MinWidth = 280 };
         var count = new TextBox { Text = "1" };
         var body = new StackPanel { Spacing = 4 }; AddInput(body, "来源模板", choice); AddInput(body, "成员名称", name);

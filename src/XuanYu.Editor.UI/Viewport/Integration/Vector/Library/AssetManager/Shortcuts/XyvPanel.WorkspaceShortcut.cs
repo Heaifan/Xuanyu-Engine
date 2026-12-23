@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -16,9 +17,9 @@ internal sealed partial class XyvPanel
 
     internal void HandleWorkspaceShortcut(KeyEventArgs e, Control? projectAnchor = null, int anchorMode = 1)
     {
-        if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
+        if (ShortcutBlocked(e)) return;
         if (_workspaceMenu is { IsOpen: true }) { HandleWorkspaceMenuKey(e); return; }
-        if (e.Key != Key.Tab) return;
+        if (!MatchesShortcut("workspace.hub", e)) return;
         Control anchor = projectAnchor ?? this;
         var focus = TopLevel.GetTopLevel(anchor)?.FocusManager?.GetFocusedElement();
         if (focus is TextBox or NumericUpDown or ComboBox) return;
@@ -72,7 +73,9 @@ internal sealed partial class XyvPanel
 
     private void HandleWorkspaceMenuKey(KeyEventArgs e)
     {
-        if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
+        if (e.Handled) return;
+        if (MatchesShortcut("workspace.hub", e) || e.Key == Key.Escape) { e.Handled = true; CloseWorkspaceMenu(); return; }
+        if (e.KeyModifiers != KeyModifiers.None) return;
         int mode = e.Key switch
         {
             Key.D1 or Key.NumPad1 => 0, Key.D2 or Key.NumPad2 => 1,
@@ -80,7 +83,6 @@ internal sealed partial class XyvPanel
             Key.D5 or Key.NumPad5 => 4, _ => -1
         };
         if (mode >= 0) { e.Handled = true; SelectWorkspaceShortcut(mode); }
-        else if (e.Key is Key.Tab or Key.Escape) { e.Handled = true; CloseWorkspaceMenu(); }
     }
 
     private void CloseWorkspaceMenu()

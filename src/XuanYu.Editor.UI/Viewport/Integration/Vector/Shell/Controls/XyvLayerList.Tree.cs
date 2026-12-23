@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -48,23 +49,22 @@ internal sealed partial class XyvLayerList
                 if(node.IsExpanded) AddChildren(item.Index,[..continuation,!last]);
             }
         }
-        AddChildren(-1,[]); PaintSelection();
-    }
+        AddChildren(-1,[]); PaintSelection(); }
     private void OnLayerKeyDown(object? sender, KeyEventArgs e)
     {
-        if(e.Source is TextBox || e.Source is Control c && c.GetVisualAncestors().OfType<TextBox>().Any()) return;
-        if(_items.Count>0 && e.Key is Key.Up or Key.Down)
+        if (ShortcutBlocked(e)) return;
+        if(_items.Count>0 && e.KeyModifiers == KeyModifiers.None && e.Key is (Key.Up or Key.Down))
         {
             int[] rows=_items.Keys.ToArray();
             int i=Math.Clamp(Array.IndexOf(rows,SelectedIndex)+(e.Key==Key.Up?-1:1),0,rows.Length-1);
             Select(rows[i]); _items[rows[i]].Focus(); e.Handled=true; return;
         }
-        if (e.Key == Key.Divide && e.KeyModifiers == KeyModifiers.None)
+        if (MatchesShortcut("xyv.solo", e))
         { SoloRequested?.Invoke(); e.Handled = true; return; }
-        if(SelectedIndex>=0 && e.KeyModifiers==KeyModifiers.None)
+        if(SelectedIndex>=0)
         {
-            if(e.Key==Key.F2) { RenameRequested?.Invoke(); e.Handled=true; return; }
-            if(e.Key==Key.Delete) { DeleteRequested?.Invoke(); e.Handled=true; return; }
+            if(MatchesShortcut("edit.rename", e)) { RenameRequested?.Invoke(); e.Handled=true; return; }
+            if(MatchesShortcut("edit.delete", e)) { DeleteRequested?.Invoke(); e.Handled=true; return; }
         }
     }
     private ContextMenu CreateMenu(int index)
@@ -76,9 +76,9 @@ internal sealed partial class XyvLayerList
             item.Click+=(_,_)=> { if(!_selected.Contains(index)) Select(index); action(); };
             menu.Items.Add(item);
         }
-        Add("复制 Ctrl+C",()=>LayerCopyRequested?.Invoke()); Add("剪切 Ctrl+X",()=>LayerCutRequested?.Invoke());
-        Add("粘贴 Ctrl+V",()=>LayerPasteRequested?.Invoke()); Add("复制副本 Shift+D",()=>LayerDuplicateRequested?.Invoke());
-        Add("重命名",()=>RenameRequested?.Invoke()); Add("显示/隐藏",()=>VisibilityRequested?.Invoke());
+        Add(ShortcutHint("复制", "edit.copy"),()=>LayerCopyRequested?.Invoke()); Add(ShortcutHint("剪切", "edit.cut"),()=>LayerCutRequested?.Invoke());
+        Add(ShortcutHint("粘贴", "edit.paste"),()=>LayerPasteRequested?.Invoke()); Add(ShortcutHint("复制副本", "edit.duplicate"),()=>LayerDuplicateRequested?.Invoke());
+        Add(ShortcutHint("重命名", "edit.rename"),()=>RenameRequested?.Invoke()); Add("显示/隐藏",()=>VisibilityRequested?.Invoke());
         Add("置于顶层",()=>MoveRequested?.Invoke(int.MaxValue)); Add("置于底层",()=>MoveRequested?.Invoke(int.MinValue));
         Add("上移一层",()=>MoveRequested?.Invoke(1)); Add("下移一层",()=>MoveRequested?.Invoke(-1));
         Add("组合",()=>GroupRequested?.Invoke()); Add("拆组",()=>UngroupRequested?.Invoke());
@@ -90,7 +90,7 @@ internal sealed partial class XyvLayerList
         }
         if (_document?.CanReleaseClip(index) == true) Add("解除所在裁剪约束",()=>ReleaseClipRequested?.Invoke());
         Add("导出为资产",()=>LayerExportRequested?.Invoke());
-        Add("删除",()=>DeleteRequested?.Invoke()); return menu;
+        Add(ShortcutHint("删除", "edit.delete"),()=>DeleteRequested?.Invoke()); return menu;
     }
     private static string LayerLabel(string kind)=>kind switch
     {

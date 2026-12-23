@@ -72,7 +72,7 @@ internal sealed partial class XylObjectPanel
             var item = new MenuItem { Header = name };
             item.Click += (_, _) => { Select(id, property); Run(action); }; menu.Items.Add(item);
         }
-        Add("添加属性", AddProperty);
+        if (!Bound(id)) Add("添加属性", AddProperty);
         if (_experimentCopy)
         {
             Add("应用并返回", ApplyExperimentCopy);
@@ -81,7 +81,7 @@ internal sealed partial class XylObjectPanel
         else
         {
             Add("保存对象", SaveSelected); Add("另存为", SaveSelectedAs);
-            Add(property is null ? "移出工作台" : "删除属性", RemoveSelected);
+            if (property is null || !Bound(id)) Add(property is null ? "移出工作台" : "删除属性", RemoveSelected);
         }
         return menu;
     }

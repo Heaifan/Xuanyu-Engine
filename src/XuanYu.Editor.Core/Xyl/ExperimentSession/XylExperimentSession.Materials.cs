@@ -15,7 +15,7 @@ public sealed partial class XylExperimentSession
         if (State.Objects.Any(o => o.AssetId == assetId)) return;
         if (State.Objects.Any(o => o.Object.Id == item.Id))
             throw new InvalidOperationException("实验中已存在相同对象 GUID。");
-        var objects = new XylExperimentObjects(); objects.Add(item);
+        var objects = new XylExperimentObjects(); objects.Add(item with { XysTemplateId = null });
         Commit(State with { Objects = [..State.Objects, new(assetId, objects.Get(item.Id))] });
     }
     public void AddModel(ProjectResources resources, string path)

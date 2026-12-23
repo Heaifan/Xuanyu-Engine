@@ -29,7 +29,7 @@ internal sealed partial class TopToolRow
         };
         _worldEntityTools.Children.Add(selector);
         var back = new Button();
-        EditorToolStyles.Configure(back, "返回世界视口", "M6 2L1 7L6 12 M1 7H14", "世界视口");
+        EditorToolStyles.Configure(back, "返回世界视口", "M6 2L1 7L6 12 M1 7H14", "世界视口", toolbar: true);
         back.Click += (_, _) => close();
         _worldEntityTools.Children.Add(back);
         Divide(_worldEntityTools);

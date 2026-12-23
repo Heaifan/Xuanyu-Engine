@@ -7,9 +7,10 @@ public static partial class XylExperimentJson
 {
     private static XylExperimentObject ReadObject(JsonElement item, string path)
     {
-        CheckObject(item, path, "id", "name", "description", "properties");
+        CheckObject(item, path, "id", "name", "description", "properties", "xysTemplateId");
         return new XylExperimentObject(ReadId(item, "id", path), ReadString(item, "name", path),
-            ReadArray(item, "properties", ReadProperty, path), ReadString(item, "description", path, optional: true));
+            ReadArray(item, "properties", ReadProperty, path), ReadString(item, "description", path, optional: true))
+        { XysTemplateId = item.TryGetProperty("xysTemplateId", out _) ? ReadId(item, "xysTemplateId", path) : null };
     }
 
     private static XylExperimentProperty ReadProperty(JsonElement item, string path)

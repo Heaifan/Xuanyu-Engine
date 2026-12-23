@@ -43,7 +43,7 @@ public static partial class XylExperimentConfigurationJson
     private static object WriteObject(XylExperimentObjectMaterial item) => new
     {
         assetId = item.AssetId,
-        source = JsonSerializer.Deserialize<JsonElement>(XylExperimentJson.SerializeObject(item.Object))
+        source = JsonSerializer.Deserialize<JsonElement>(XylExperimentJson.SerializeObject(item.Object with { XysTemplateId = null }))
     };
 
     private static object WriteModel(XylExperimentModelEntry item) => new

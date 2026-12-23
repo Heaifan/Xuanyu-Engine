@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Input;
 
@@ -38,16 +39,17 @@ internal sealed partial class XylExperimentResultPlot
 
     private void OnPlotKey(object? sender, KeyEventArgs e)
     {
-        if (!_hasValues) return;
+        if (ShortcutBlocked(e) || !_hasValues) return;
         if (e.Key == Key.Escape)
         {
             if (_drag is not null) { _x = _startX; _y = _startY; EndDrag(); }
             _pinned = _hover = null; InvalidateVisual(); e.Handled = true; return;
         }
-        if (_drag is not null) return;
+        if (_drag is not null) { e.Handled = true; return; }
+        if (MatchesShortcut("view.fit", e)) { ResetView(); _hover = null; InvalidateVisual(); e.Handled = true; return; }
+        if (e.KeyModifiers != KeyModifiers.None) return;
         switch (e.Key)
         {
-            case Key.Home: ResetView(); break;
             case Key.Add: case Key.OemPlus: ZoomCenter(1 / 1.2); break;
             case Key.Subtract: case Key.OemMinus: ZoomCenter(1.2); break;
             case Key.Left: _x = _x.Pan(-0.15); break;

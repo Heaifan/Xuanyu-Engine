@@ -29,7 +29,7 @@ internal sealed partial class XylObjectPanel
     }
     internal void OpenAsset(string path) => Run(() =>
     {
-        ApplyObjectSource(); RequireObjectClean(); _commitField?.Invoke(); _commitDescription?.Invoke();
+        RequireObjectClean(); _commitField?.Invoke(); _commitDescription?.Invoke();
         Guid id = RequireAssets().Open(path);
         _expanded.Add(id); _search.Text = ""; RenderRows();
         Select(id, null); Inspect(); SyncObjectSource();
@@ -86,4 +86,6 @@ internal sealed partial class XylObjectPanel
         int saved = _objects.Objects.Count(o => _assets?.IsSaved(o) == true);
         _summary.Text = $"{total} 个对象 · {_objects.Objects.Sum(o => o.Properties.Count)} 个属性 · 已保存 {saved} · 已修改 {linked - saved} · 未保存 {total - linked}";
     }
+
+    internal void SaveCurrentAsset() => Run(() => { if (_experimentCopy) ApplyExperimentCopy(); else SaveSelected(); });
 }

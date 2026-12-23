@@ -41,7 +41,7 @@ internal sealed partial class XysPanel
         glyph.Stroke = EditorTheme.Accent; glyph.Width = glyph.Height = 20;
         var icon = new Border { Width = 40, Height = 40, CornerRadius = EditorControlStyles.Radius, Background = EditorTheme.AccentSoft, Child = glyph };
         var name = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center, Children = {
-            PropertyText(ResourceName(type), 20, EditorTheme.TextMain, true), PropertyText(_resource, 11, EditorTheme.TextSub) } };
+            PropertyText(ResourceName(type), 20, EditorTheme.TextMain, true) } };
         var meta = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center, Children = {
             PropertyText(isEnum ? "枚举（Enum）" : "结构体（Struct）", 12, EditorTheme.Accent),
             PropertyText($"{count} 个{(isEnum ? "成员" : "字段")}", 11, EditorTheme.TextSub) } };

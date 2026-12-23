@@ -74,9 +74,10 @@ internal sealed partial class LeftWorkspacePanel
         _projectPanel!.SetWorldTree(unified);
         _dock.SetRuntimeBrowsing(runtime);
         if (info.Id == PageId.Tools) return;
-        var scope = resourceOnly && info.Id == PageId.Simulation ? ProjectResourceScope.Workflow : ProjectWorkspaceScope.ForPage(info.Id);
+        var scope = externalDock && info.Id == PageId.Simulation ? ProjectResourceScope.Xyl :
+            resourceOnly && info.Id == PageId.Simulation ? ProjectResourceScope.Workflow : ProjectWorkspaceScope.ForPage(info.Id);
         _dock.SetWorkspace(scope, project ? "项目资源管理器" : info.Id switch
-        { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => resourceOnly ? "机制资源浏览器" : "模拟资源浏览器" }, project);
+        { PageId.World => "世界资源浏览器", PageId.Terrain => "地形资源浏览器", _ => externalDock ? "XYL 资源浏览器" : resourceOnly ? "机制资源浏览器" : "模拟资源浏览器" }, project);
         if (externalDock) { ReleaseResourceDock(); return; }
         bool tabs = simulationDock && runtime && !resourceOnly;
         Control target = tabs ? _runtimeTabs : project || unified || resourceOnly || simulationDock ? _dock : split ? _sections : _professional;

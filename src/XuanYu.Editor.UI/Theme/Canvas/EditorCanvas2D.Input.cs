@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 
@@ -56,9 +57,9 @@ internal sealed partial class EditorCanvas2D
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
-        if (e.Key == Key.Home) { FitAll(); e.Handled = true; }
-        else if (e.Key == Key.Delete && SelectedConnection >= 0)
+        if (ShortcutBlocked(e)) return;
+        if (MatchesShortcut("view.fit", e)) { FitAll(); e.Handled = true; }
+        else if (MatchesShortcut("edit.delete", e) && SelectedConnection >= 0)
         { ConnectionDeleteRequested?.Invoke(); e.Handled = true; }
     }
     private void SetConnectionTip(string? tip)

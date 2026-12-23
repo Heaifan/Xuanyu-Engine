@@ -1,4 +1,3 @@
-using System.Text;
 using XuanYu.Editor.Xyl;
 
 namespace XuanYu.Editor.Xya;
@@ -10,9 +9,17 @@ public sealed partial class ProjectResources
     public IReadOnlyList<string> XylExperimentFiles() => ProjectCatalog.Read(Project).Descendants()
         .Where(n => n.Kind == ProjectResourceKind.XylExperiment).Select(n => n.Path).ToArray();
 
-    public string CreateXylExperiment(string name, XylExperimentAsset asset)
+    public string CreateXylExperiment(string name, XylExperimentAsset asset, string? parent = null)
     {
-        return CreateExperimentProject(name, asset, rebind: false);
+        name = ProjectFileFormats.CanonicalName(name.Trim());
+        if (name.EndsWith(XylExperimentExtension, StringComparison.OrdinalIgnoreCase))
+            name = name[..^XylExperimentExtension.Length];
+        name = ProjectResourcePaths.FolderName(name);
+        string directory = parent ?? EnsureStarterFolder(EnsureBoundStarterFolder("Lab", FolderSystem.Xyl), "Experiments");
+        string path = Destination(directory, name + XylExperimentExtension);
+        RequireVacant(path);
+        WriteExperimentText(path, XylExperimentAssetJson.Serialize(asset));
+        return path;
     }
 
     public (Guid AssetId, XylExperimentAsset Asset) OpenXylExperiment(string path)

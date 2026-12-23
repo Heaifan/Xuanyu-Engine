@@ -7,7 +7,7 @@ public sealed partial class ProjectResources
     private static string XylRenamedSource(string path, string target)
     {
         var item = XylExperimentJson.DeserializeObject(File.ReadAllText(path));
-        return XylExperimentJson.SerializeObject(item with { Name = Path.GetFileNameWithoutExtension(target) });
+        return SerializeXylAsset(item with { Name = Path.GetFileNameWithoutExtension(target) });
     }
 
     private static string? XylRenamedMathSource(string source, string target)

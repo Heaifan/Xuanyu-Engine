@@ -35,9 +35,9 @@ public sealed partial class EditorWindow
         _wb.Log.Write("[XYS/导航] 进入世界实体模板编辑视图。");
         if (_wb.CurrentId == PageId.World) SyncUI();
         else _wb.SwitchTo(PageId.World);
-        panel.OpenDefaultProjectPackage();
+        if (!panel.HasIndependentAsset) panel.OpenDefaultProjectPackage();
+        panel.BindResourceBrowser(_wb.Project.Resources!, next => TryOpenXysAsset(next), ProjectCommands);
     }
-
     private void CloseWorldEntityView()
     {
         _worldEntityMode = false;

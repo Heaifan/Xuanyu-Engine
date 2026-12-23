@@ -8,7 +8,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class TopToolRow
 {
-    private Button _createCube = null!, _createUnit = null!, _worldGrid = null!, _sky = null!;
+    private Button _worldGrid = null!, _sky = null!;
     private Button _select = null!, _translate = null!, _rotate = null!, _scale = null!, _ground = null!;
     private Button _start = null!, _stop = null!;
     private Button _openScene = null!, _saveScene = null!;
@@ -37,7 +37,7 @@ internal sealed partial class TopToolRow
 
     private Button ProjectButton(string label, string compact, string geometry, Func<Task> action)
     {
-        var button = new Button(); EditorToolStyles.Configure(button, label, geometry, compact);
+        var button = new Button(); EditorToolStyles.Configure(button, label, geometry, compact, toolbar: true);
         button.Click += async (_, _) => await action(); _project.Children.Add(button); return button;
     }
 
@@ -48,10 +48,8 @@ internal sealed partial class TopToolRow
         foreach (var button in _projectOpen) button.IsVisible = edit && open;
     }
 
-    private void BuildWorld(Action createCube, Action? createUnit)
+    private void BuildWorld()
     {
-        _createCube = Add(_world, "创建立方体", createCube);
-        _createUnit = Add(_world, "创建单位", createUnit); _createUnit.IsVisible = createUnit is not null;
         _select = Add(_world, "选择", () => _wb.SetG07TranslateMode(false));
         _translate = Add(_world, "平移", () => _wb.SetG07TranslateMode(true));
         _rotate = Add(_world, "旋转", () => _wb.SetG07GizmoMode(GeoGizmoMode.Rotate));
@@ -59,23 +57,18 @@ internal sealed partial class TopToolRow
         _ground = Add(_world, "贴地移动", _wb.ToggleG07GroundTranslation);
         AddUnavailable(_world, "编组"); Divide(_world);
         _worldGrid = Add(_world, "网格", () => _wb.SetWorldGridEnabled(!_wb.WorldGridEnabled));
-        _sky = Add(_world, "天空", () => _wb.SetSkyEnabled(!_wb.SkyEnabled)); BuildWorldZoc();
+        _sky = Add(_world, "天空", () => _wb.SetSkyEnabled(!_wb.SkyEnabled));
     }
 
     private void BuildSimulation(SimulationMenu simulation)
     {
-        AddUnavailable(_simulation, "初始化");
         BuildSimulationTimeControls(simulation);
-        Divide(_simulation); AddUnavailable(_simulation, "实体", "事件", "记录", "回放"); BuildSimulationZoc();
     }
 
     private void BuildTools() => AddUnavailable(_tools, "XYLab", "渲染", "性能", "诊断", "设置");
 
     private void RefreshWorkspaces()
     {
-        string cubeLabel = _wb.IsGeoTerrainPreview ? "创建全球立方体（200m）" : "创建立方体";
-        ToolTip.SetTip(_createCube, cubeLabel); Avalonia.Automation.AutomationProperties.SetName(_createCube, cubeLabel);
-        _createCube.IsEnabled = _createUnit.IsEnabled = !_wb.IsSimulating;
         bool edit = !_wb.IsSimulating, geo = _wb.IsGeoTerrainPreview && edit;
         _select.IsEnabled = _translate.IsEnabled = _rotate.IsEnabled = _scale.IsEnabled = edit;
         _ground.IsEnabled = geo && _wb.G07TranslateMode;
@@ -86,6 +79,6 @@ internal sealed partial class TopToolRow
         _openScene.IsEnabled = _saveScene.IsEnabled = edit;
         RefreshSimulationTimeControls();
         Paint(_worldGrid, _wb.WorldGridEnabled); Paint(_sky, _wb.SkyEnabled);
-        RefreshProjectButtons(); RefreshZocButtons();
+        RefreshProjectButtons();
     }
 }

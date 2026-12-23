@@ -21,12 +21,6 @@ internal sealed partial class XylExperimentPanel
         commands.ShowPrompt("切换实验", "当前实验存在未保存修改，是否放弃并切换？", null, "放弃并切换", () => Run(action), this);
     }
 
-    private void NewExperiment() => ConfirmExperimentSwitch(() =>
-    {
-        _session.Reset(); ResetExperimentPresentation(); Refresh(); MarkExperimentSaved(null);
-        SetOperationNotice("新建实验 · 尚未保存", neutral: true);
-    });
-
     internal void OpenExperiment(string path, Action opened) => Run(() =>
     {
         var resources = _resources ?? throw new InvalidOperationException("请先打开项目。");
@@ -45,14 +39,14 @@ internal sealed partial class XylExperimentPanel
         ApplySettings();
         if (!copy && _experimentAssetId is Guid id)
         {
-            FinishExperimentSave(resources.UpdateXylExperiment(id, SnapshotExperiment()));
+            SaveExistingExperiment(resources, id);
             return;
         }
         var commands = _commands ?? throw new InvalidOperationException("请先打开项目。");
         string name = _experimentAssetId is Guid current && resources.InspectReferences().Find(current) is string path
             ? Path.GetFileNameWithoutExtension(path) + "_副本" : "新实验";
         var field = new TextBox { Text = name };
-        commands.ShowPrompt(copy ? "另存为实验工程" : "保存实验工程", "保存配置、布局与运行结果至 Lab/Experiments 下的独立工程。", field,
+        commands.ShowPrompt(copy ? "另存为实验资产" : "保存实验资产", "保存配置、材料快照、布局与运行结果至 Lab/Experiments 下的单个实验文件。", field,
             "保存", () =>
             {
                 RequireExperimentIdle(); ApplySettings();
@@ -64,6 +58,7 @@ internal sealed partial class XylExperimentPanel
 
     private void LoadExperimentAsset(Guid id, XylExperimentAsset asset, string path)
     {
+        _experimentAssetId = null;
         _session.RestoreConfiguration(asset.Configuration);
         ResetExperimentPresentation();
         _history.Restore(asset);
@@ -78,7 +73,7 @@ internal sealed partial class XylExperimentPanel
     {
         MarkExperimentSaved(_resources!.ReadIdentity(path)!.Value);
         _commands?.RefreshToolTree(path); _commands?.LocateToolResource(path);
-        SetOperationNotice("已保存实验工程：" + Path.GetFileNameWithoutExtension(path) +
+        SetOperationNotice("已保存实验资产：" + Path.GetFileNameWithoutExtension(path) +
             (_session.Result is { } result ? $" · {result.Samples.Count} 个样本" : " · 尚未运行"));
     }
 
@@ -89,4 +84,15 @@ internal sealed partial class XylExperimentPanel
         _collapsedMaterials.Clear(); _inputExpanded.Clear(); _inputObjects.Clear();
         _advancedSettings.IsVisible = false; ResetNodes();
     }
+
+    internal void SaveBoundAsset(List<string> issues)
+    {
+        if (!HasPendingEdits) return;
+        RequireExperimentIdle();
+        if (_experimentAssetId is not Guid id) { issues.Add("XYL 实验尚未绑定资产。"); return; }
+        ApplySettings();
+        SaveExistingExperiment(_resources!, id);
+    }
+    private void SaveExistingExperiment(ProjectResources resources, Guid id) =>
+        FinishExperimentSave(resources.UpdateXylExperiment(id, SnapshotExperiment()));
 }

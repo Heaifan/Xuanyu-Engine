@@ -1,3 +1,5 @@
+using XuanYu.World.Xys;
+
 namespace XuanYu.Editor.Xya;
 
 public sealed partial class ProjectResources
@@ -22,6 +24,7 @@ public sealed partial class ProjectResources
         {
             XylObjectExtension => XylRenamedSource(path, target),
             XylModelExtension => XylRenamedMathSource(File.ReadAllText(path), target),
+            XysAssetDocument.Extension => XysRenamedSource(path, target),
             _ => null
         } : null;
         return MoveEntry(path, target, sourceJson);
@@ -53,7 +56,7 @@ public sealed partial class ProjectResources
             next = TypedMoveName(path, next);
         string target = Destination(parent, File.Exists(path) ? ProjectFileFormats.CanonicalName(next) : next);
         RequireTransfer(path, target);
-        CopyEntry(path, target, true);
+        CopyEntry(path, target, true, true);
         return target;
     }
 
@@ -64,9 +67,9 @@ public sealed partial class ProjectResources
         if (ReadRegistered(path) is null) AssetIdentityFile.Create(path);
     }
 
-    private static void CopyEntry(string source, string target, bool register)
+    private static void CopyEntry(string source, string target, bool register, bool newDefinition = false)
     {
-        if (!Directory.Exists(source)) { CopyFile(source, target, register); return; }
+        if (!Directory.Exists(source)) { CopyEntryFile(source, target, register, newDefinition); return; }
         var entries = InspectTree(source).ToArray();
         Directory.CreateDirectory(target);
         try
@@ -80,7 +83,7 @@ public sealed partial class ProjectResources
                     Directory.CreateDirectory(next);
                     CopyFolderBinding(entry.Path, next);
                 }
-                else CopyFile(entry.Path, register ? ProjectFileFormats.CanonicalName(next) : next, register);
+                else CopyEntryFile(entry.Path, register ? ProjectFileFormats.CanonicalName(next) : next, register, newDefinition);
             }
         }
         catch { Directory.Delete(target, true); throw; }

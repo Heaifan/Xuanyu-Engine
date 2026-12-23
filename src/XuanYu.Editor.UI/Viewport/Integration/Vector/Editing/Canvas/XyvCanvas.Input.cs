@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Input;
 using XuanYu.Editor.Xyv;
@@ -76,16 +77,17 @@ internal sealed partial class XyvCanvas
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
+        if (ShortcutBlocked(e)) return;
         if (TryZoomShortcut(e)) { e.Handled=true; return; }
-        if (e.KeyModifiers != KeyModifiers.None) return;
         if (_boxPointer is not null) { if (e.Key == Key.Escape) CancelBoxSelection(); e.Handled = true; return; }
-        if (SpecialKey(e.Key)) { e.Handled=true; return; }
-        if (e.Key == Key.Escape) { CancelGesture(); SetTool(XyvTool.Select); e.Handled = true; return; }
-        if (_gestureSource is not null || _panPointer is not null) return;
-        if (_editingEnabled && _selected>=0 && _tool!=XyvTool.Nodes && e.Key==Key.Delete)
+        if ((MatchesShortcut("edit.delete", e) && SpecialKey(Key.Delete)) ||
+            (e.Key != Key.Delete && e.KeyModifiers == KeyModifiers.None && SpecialKey(e.Key))) { e.Handled=true; return; }
+        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { CancelGesture(); SetTool(XyvTool.Select); e.Handled = true; return; }
+        if (_gestureSource is not null || _panPointer is not null || _pathPointer is not null) { e.Handled = true; return; }
+        if (_editingEnabled && _selected>=0 && _tool!=XyvTool.Nodes && MatchesShortcut("edit.delete", e))
         { DeleteObjectRequested?.Invoke(); e.Handled=true; return; }
-        if (e.Key == Key.Home) { FitAll(); e.Handled = true; return; }
-        if (e.Key == Key.F && _interactionDocument is { } doc && _selected >= 0 &&
+        if (MatchesShortcut("view.fit", e)) { FitAll(); e.Handled = true; return; }
+        if (MatchesShortcut("view.focus", e) && _interactionDocument is { } doc && _selected >= 0 &&
             _selected < doc.Layers.Count && doc.LayerBounds(_selected) is { } b)
         { _camera.Fit(b.Left, b.Top, Math.Max(b.Right - b.Left, 1), Math.Max(b.Bottom - b.Top, 1)); Publish(); e.Handled = true; return; }
         if (TryTransformShortcut(e)) e.Handled=true;

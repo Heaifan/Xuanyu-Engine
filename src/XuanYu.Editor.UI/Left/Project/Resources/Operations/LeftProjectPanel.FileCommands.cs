@@ -5,6 +5,7 @@ namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftProjectPanel
 {
+    internal Action? XylFileOperationGuard { get; set; }
     private bool CanManageFiles => Context.Resources is not null && !_wb.IsSimulating;
     private void RequireFileManager()
     {
@@ -25,7 +26,7 @@ internal sealed partial class LeftProjectPanel
             throw new InvalidOperationException("实体实例不是文件资源。");
         ProjectFileNode[] candidates = target is { } item ? [item] :
             _projectTree.SelectedItems?.OfType<TreeViewItem>().Select(i => i.Tag).OfType<ProjectFileNode>().ToArray() ?? [];
-        if (candidates.Length == 0 || candidates.Any(n => ReferenceEquals(n, Snapshot) ||
+        if (candidates.Length == 0 || candidates.Any(n => Path.GetRelativePath(RequireResources().Project.RootPath, n.Path) == "." ||
             n.Kind is ProjectResourceKind.ProjectManifest or ProjectResourceKind.IdentityMetadata))
             throw new InvalidOperationException("请选择普通资源或子目录，不能操作项目清单或根目录。");
         return candidates.Where(n => !candidates.Any(p => p.IsDirectory && p.Path != n.Path &&
@@ -52,9 +53,13 @@ internal sealed partial class LeftProjectPanel
     private Task DeleteResourcesAsync(ProjectFileNode? target)
     {
         RequireFileManager(); var resources = RequireResources(); var nodes = OperationNodes(target);
+        XylFileOperationGuard?.Invoke(); XysFileOperationGuard?.Invoke();
+        if (!ReferenceEquals(resources, Context.Resources)) throw new InvalidOperationException("当前项目已改变。");
+        if (resources.InspectDeletionBlock(nodes.Select(n => n.Path)) is { } block)
+        { ShowDeletionBlocked(block); return Task.CompletedTask; }
         string names = string.Join("\n", nodes.Take(5).Select(n => Path.GetRelativePath(resources.Project.RootPath, n.Path)));
         if (nodes.Length > 5) names += "\n…";
-        ShowPrompt("永久删除物理资源", $"永久删除所选 {nodes.Length} 项及其内部文件和身份文件？\n{names}\n删除前检查项目内已支持格式的引用；已打开的 XYL 对象及其未保存修改也将移除。其他格式、未保存内容尚不在保护范围。此操作不可撤销。", null, "删除", () =>
+        ShowPrompt("永久删除物理资源", $"永久删除所选 {nodes.Length} 项及其内部文件和身份文件？\n{names}\n删除前检查项目内已支持格式的引用；已打开资源及其未保存修改可能受到影响。其他格式、未保存内容尚不在保护范围。此操作不可撤销。", null, "删除", () =>
         {
             RequireFileManager();
             ApplyFileOperation(resources, () =>
@@ -70,7 +75,7 @@ internal sealed partial class LeftProjectPanel
 
     private void ApplyFileOperation(ProjectResources resources, Func<string?> action)
     {
-        RequireFileManager();
+        RequireFileManager(); XylFileOperationGuard?.Invoke(); XysFileOperationGuard?.Invoke();
         if (!ReferenceEquals(resources, Context.Resources)) throw new InvalidOperationException("当前项目已改变。");
         string? selected = null;
         try { selected = action(); if (selected is not null) _wb.Log.Write($"[XYA/资源] {selected}"); }

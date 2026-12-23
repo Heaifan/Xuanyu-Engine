@@ -15,7 +15,7 @@ internal sealed partial class XysPanel
         var refs = PropertyReferences();
         var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(ResourceName(property), 14, EditorTheme.TextMain, true));
-        labels.Children.Add(PropertyText("独立属性 · " + _resource, 11, EditorTheme.TextSub));
+        labels.Children.Add(PropertyText("独立属性", 11, EditorTheme.TextSub));
         var header = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 10, Height = 40 };
         Place(header, PropertyIcon(28), 0); Place(header, labels, 0, 1);
         _inspector.Children.Add(new Border { Child = header, Padding = new Thickness(0,0,0,10),
@@ -40,7 +40,6 @@ internal sealed partial class XysPanel
     {
         var labels = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(component.Name, 13, EditorTheme.TextMain));
-        labels.Children.Add(PropertyText(component.Schema.Id, 11, EditorTheme.TextSub));
         var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = 8 };
         Place(row, LeftSvgIcon.Create("Types/data"), 0); Place(row, labels, 0, 1);
         Place(row, LeftSvgIcon.Create("Controls/chevron-right",12), 0, 2);

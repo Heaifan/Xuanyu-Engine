@@ -25,7 +25,7 @@ internal sealed partial class LeftProjectPanel
             string path = resources.CreateDirectory(parent, name.Text ?? "");
             if (system is not null) resources.SetFolderBinding(path, system);
             _wb.Log.Write($"[XYA/目录] 已创建：{path}");
-            ShowProjectTree(resources.Project);
+            ShowProjectTree(resources.Project, true);
             RevealOperationResult(path);
         });
         return Task.CompletedTask;
@@ -43,7 +43,7 @@ internal sealed partial class LeftProjectPanel
         {
             resources.SetFolderBinding(node.Path, systems[binding.SelectedIndex]);
             _wb.Log.Write($"[XYA/目录] 已更新系统绑定：{node.Path}");
-            ShowProjectTree(resources.Project);
+            ShowProjectTree(resources.Project, true);
             RevealOperationResult(node.Path);
         });
         return Task.CompletedTask;

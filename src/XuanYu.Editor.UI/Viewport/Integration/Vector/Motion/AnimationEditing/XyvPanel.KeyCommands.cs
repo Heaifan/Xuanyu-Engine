@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -74,22 +75,26 @@ internal sealed partial class XyvPanel
     }
     private void OnTimelineKey(KeyEventArgs e)
     {
+        if (ShortcutBlocked(e)) return;
         if ((e.Key is Key.Left or Key.Right) && (e.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift))
         {
             e.Handled = true; Run(() => StepPlayhead(e.Key == Key.Right ? 1 : -1, e.KeyModifiers == KeyModifiers.Shift)); return;
         }
-        if (e.Key == Key.H && e.KeyModifiers == KeyModifiers.Alt)
-        { e.Handled = true; Run(_animationTracks.RestoreAllChannels); return; }
-        if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift))
-        { e.Handled = true; RunHistory(true); return; }
-        Action? action = e.KeyModifiers == KeyModifiers.Control ? e.Key switch
-        { Key.C => CopyKeys, Key.V => PasteKeys, Key.Z => () => RunHistory(false), Key.Y => () => RunHistory(true), _ => null } :
-            e.KeyModifiers == KeyModifiers.None ? e.Key switch
-            { Key.I => InsertKey, Key.Delete => DeleteKeys, Key.A => _animationTracks.SelectAllKeys,
-                Key.Divide => _animationTracks.ToggleChannelSolo, Key.H => () => _animationTracks.SetSelectedVisible(false),
-                Key.F or Key.Home => FitAnimationWorkspace,
-                Key.Space => () => { if (_animationTimer.IsEnabled) PauseAnimation(); else StartAnimation(); },
-                Key.Up => () => JumpKey(false), Key.Down => () => JumpKey(true), _ => null } : null;
+        Action? action = null;
+        if (MatchesShortcut("xyv.showChannels", e)) action = _animationTracks.RestoreAllChannels;
+        else if (MatchesShortcut("edit.undo", e)) action = () => RunHistory(false);
+        else if (IsRedoShortcut(e)) action = () => RunHistory(true);
+        else if (MatchesShortcut("edit.copy", e)) action = CopyKeys;
+        else if (MatchesShortcut("edit.paste", e)) action = PasteKeys;
+        else if (MatchesShortcut("xyv.insertKey", e)) action = InsertKey;
+        else if (MatchesShortcut("edit.delete", e)) action = DeleteKeys;
+        else if (MatchesShortcut("edit.selectAll", e) || e.Key == Key.A && e.KeyModifiers == KeyModifiers.None) action = _animationTracks.SelectAllKeys;
+        else if (MatchesShortcut("xyv.solo", e)) action = _animationTracks.ToggleChannelSolo;
+        else if (MatchesShortcut("xyv.hideChannel", e)) action = () => _animationTracks.SetSelectedVisible(false);
+        else if (MatchesShortcut("view.focus", e) || MatchesShortcut("view.fit", e)) action = FitAnimationWorkspace;
+        else if (MatchesShortcut("xyv.play", e)) action = () => { if (_animationTimer.IsEnabled) PauseAnimation(); else StartAnimation(); };
+        else if (e.Key == Key.Up && e.KeyModifiers == KeyModifiers.None) action = () => JumpKey(false);
+        else if (e.Key == Key.Down && e.KeyModifiers == KeyModifiers.None) action = () => JumpKey(true);
         if (action is null) return; e.Handled = true; Run(action);
     }
 }

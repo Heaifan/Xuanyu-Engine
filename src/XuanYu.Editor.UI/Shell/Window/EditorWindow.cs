@@ -23,11 +23,10 @@ public sealed partial class EditorWindow : Window
         _wb = wb;
         Title = "XuanYu Engine · Editor";
         Icon = EditorBrand.CreateWindowIcon();
-        Width = 1280; Height = 800;
-        MinWidth = 1100; MinHeight = 600;
+        Width = 1280; Height = 800; MinWidth = 1100; MinHeight = 600;
         Background = EditorTheme.WindowBg;
         Closing += GuardXylWindowClose;
-        _topBar = new TopBar(_wb, this, CreateWorldCube, CreateWorldUnit);
+        _topBar = new TopBar(_wb, this);
         _topBar.SetToolsContent(_xyv.Toolbar);
         _leftPanel = new LeftWorkspacePanel(_wb.Scene, CreateWorldCube, CreateWorldLogicEntity, CreateWorldUnit, DeployWorldXys);
         _leftPanel.BindTerrain(_wb);
@@ -39,7 +38,7 @@ public sealed partial class EditorWindow : Window
         _inspector.BindZoc(_wb);
         _leftPanel.OrganizationFocusRequested += _inspector.RevealOrganization;
         Control viewport = new TerrainWorkspaceToolbar(_wb, CreateViewport(vk));
-        var root = new Grid { RowDefinitions = new($"78,*,{EditorContainerStyles.StatusHeight}") };
+        var root = new Grid { RowDefinitions = new($"72,*,{EditorContainerStyles.StatusHeight}") };
         var workspace = BuildWorkspace(viewport);
         Grid.SetRow(workspace, 1); Grid.SetRow(_statusBar, 2);
         root.Children.Add(_topBar); root.Children.Add(workspace); root.Children.Add(_statusBar);
@@ -58,6 +57,7 @@ public sealed partial class EditorWindow : Window
         bool isTerrain = info.Id == PageId.Terrain;
         bool runtime = _wb.IsSimulating && (isWorld || info.Id == PageId.Simulation);
         if (!IsSimulationLabView) LeaveXylView();
+        RestoreMaximizeOnWorkspaceChange();
         SetToolsLayout(info.Id == PageId.Tools);
         RefreshSimulationTimeline();
         var (leftDetail, rightDetail) = WorkspaceDetails(info);

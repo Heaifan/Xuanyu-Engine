@@ -66,4 +66,22 @@ internal sealed partial class XyrWorkflowPanel
         _active.MarkSaved(id, path); RefreshAssetHeading(); _assets.RefreshToolTree(path); _assets.LocateToolResource(path);
         Notice("已保存机制：" + path);
     }
+
+    internal void SaveBoundAssets(List<string> issues, Action<string, Action> attempt)
+    {
+        FlushInline(); RequireSourceClean();
+        foreach (var document in _documents.ToArray())
+        {
+            if (!document.IsDirty) continue;
+            if (document.AssetId is not Guid id || document.PendingSource is not null)
+            { issues.Add("XYR：" + DocumentName(document) + " 尚未绑定或有未提交源码。"); continue; }
+            attempt("XYR：" + DocumentName(document), () =>
+            {
+                string path = _resources.UpdateXyrWorkflow(id, document.Draft.Steps);
+                if (ReferenceEquals(document, _active)) CompleteSave(path, id);
+                else { document.MarkSaved(id, path); _assets.RefreshToolTree(path); }
+            });
+        }
+        RefreshAssetHeading();
+    }
 }

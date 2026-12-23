@@ -37,6 +37,18 @@ internal sealed partial class LeftProjectPanel
             }
         }
         confirm.Click += (_, _) => Confirm(); bindConfirm?.Invoke(Confirm);
-        dialog.ShowAt(anchor ?? this);
+        dialog.ShowAt(anchor ?? (Control?)ProjectDialogOwner ?? this);
+    }
+    private void ShowDeletionBlocked(string message)
+    {
+        var content = new ScrollViewer { MaxHeight = 360, MaxWidth = 520,
+            Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap } };
+        var close = new Button { Content = "关闭" };
+        EditorControlStyles.ApplyButton(close);
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        footer.Children.Add(close);
+        var dialog = new CenteredEditorDialog { Title = "禁止删除资源", Content = content, Footer = footer };
+        close.Click += (_, _) => dialog.Hide();
+        dialog.ShowAt((Control?)ProjectDialogOwner ?? this);
     }
 }

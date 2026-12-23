@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -22,14 +23,15 @@ internal sealed partial class XylMathPanel : Grid
     private ProjectResources ResourcesOfModel => _resources ?? throw new InvalidOperationException("请先打开项目。");
     internal Control Toolbar { get; }
     internal Guid? AssetId => _session.AssetId;
-    internal bool HasPendingEdits => _session.IsDirty || (_source.Text ?? "") != _snapshot || _formDraft || HasPendingNames;
+    internal bool HasPendingEdits => _session.IsDirty || (_source.Text ?? "") != _snapshot || _formDraft || HasPendingNames || _inspectorPending?.Invoke() == true;
 
     internal XylMathPanel(Action<string> status, Action newModel, Action<string, Control, Action> dialog, bool experimentCopy = false)
     {
         _status = status; _dialog = dialog; _experimentCopy = experimentCopy; Toolbar = BuildTools(newModel);
         ColumnDefinitions = new("*,6,300");
         ColumnDefinitions[0].MinWidth = 260; ColumnDefinitions[2].MinWidth = 200;
-        var center = new Grid { RowDefinitions = new("*,6,196") };
+        var center = new Grid { RowDefinitions = new("*,6,112,Auto") };
+        _mathCenter = center;
         center.RowDefinitions[0].MinHeight = 120; center.RowDefinitions[2].MinHeight = 84;
         _tableView = BuildTable(); _graphView = BuildGraph();
         _centerView.Content = _tableView; center.Children.Add(_centerView);
@@ -37,10 +39,14 @@ internal sealed partial class XylMathPanel : Grid
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch, Background = EditorTheme.Border }, 1, 0);
         Place(center, BuildResults(), 2, 0);
-        Place(this, XylWorkspaceVisuals.Pane("数学模型", "Types/code", center, XylExperimentPalette.Model), 0, 0);
+        Place(this, XylWorkspaceVisuals.Pane("模型工作台", "Types/code", center, XylExperimentPalette.Model), 0, 0);
         Place(this, new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border }, 0, 1);
-        Place(this, XylWorkspaceVisuals.SourceFrame(BuildSource(), XylExperimentPalette.Model), 0, 2);
+        _mathSourceView = XylWorkspaceVisuals.SourceFrame(BuildSource(), XylExperimentPalette.Model);
+        _mathInspectorView = BuildMathInspector();
+        _mathRight = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            VerticalContentAlignment = VerticalAlignment.Stretch };
+        Place(this, _mathRight, 0, 2); SetMathView(0);
         WireSource(); Refresh(true);
     }
     internal void Bind(ProjectContext context, LeftProjectPanel commands)
@@ -58,8 +64,8 @@ internal sealed partial class XylMathPanel : Grid
     { SetRow(child, row); SetColumn(child, column); grid.Children.Add(child); }
     internal void HandleKeys(KeyEventArgs e)
     {
-        if (e.Key == Key.S) { e.Handled = true; Run(() => Save((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Z) { e.Handled = true; Run(() => History((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Y) { e.Handled = true; Run(() => History(true)); }
+        if (IsSaveShortcut(e)) { e.Handled = true; Run(() => Save(false)); }
+        else if (!ShortcutBlocked(e) && (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e)))
+        { e.Handled = true; Run(() => History(IsRedoShortcut(e))); }
     }
 }

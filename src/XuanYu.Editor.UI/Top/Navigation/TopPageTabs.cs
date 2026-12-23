@@ -1,8 +1,11 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Input;
 using Avalonia.Media;
 using XuanYu.Editor.Pages;
+using XuanYu.Editor.UI.Top.Shortcuts;
 
 namespace XuanYu.Editor.UI;
 
@@ -10,6 +13,9 @@ internal sealed class TopPageTabs : StackPanel
 {
     private readonly Workbench _wb;
     private readonly Dictionary<PageId, Button> _buttons = [];
+    private readonly ShortcutPreferences _shortcuts = ShortcutPreferences.Shared;
+    private static readonly string[] CommandIds = ["workspace.project", "workspace.world",
+        "workspace.terrain", "workspace.simulation", "workspace.tools"];
 
     public TopPageTabs(Workbench wb)
     {
@@ -31,11 +37,32 @@ internal sealed class TopPageTabs : StackPanel
             };
             var button = new Button { Content = label };
             EditorControlStyles.ApplyButton(button);
+            ToolTip.SetTip(button, label);
             PageId id = page.Id;
             button.Click += (_, _) => _wb.SwitchTo(id);
             _buttons[id] = button;
             Children.Add(button);
         }
+        _shortcuts.Changed += RefreshTips;
+        RefreshTips();
+    }
+
+    private void RefreshTips()
+    {
+        for (int i = 0; i < PageCatalog.All.Count; i++)
+        {
+            var page = PageCatalog.All[i];
+            ToolTip.SetTip(_buttons[page.Id], $"{page.Title}  {_shortcuts.Get(CommandIds[i])?.ToString() ?? "未绑定"}");
+        }
+    }
+
+    internal void HandleKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (ShortcutBlocked(e)) return;
+        int index = Array.FindIndex(CommandIds, id => _shortcuts.Matches(id, e));
+        if (index < 0) return;
+        e.Handled = true;
+        _wb.SwitchTo(PageCatalog.All[index].Id);
     }
 
     public void Refresh()

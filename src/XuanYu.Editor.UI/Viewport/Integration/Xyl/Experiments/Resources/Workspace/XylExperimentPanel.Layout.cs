@@ -16,11 +16,12 @@ internal sealed partial class XylExperimentPanel
     {
         Margin = new Thickness(6); ClipToBounds = true;
         RowDefinitions = new("Auto,2*,6,3*");
-        var materials = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 5, ClipToBounds = true };
-        Place(materials, Pane("对象材料", "Types/xyl-object", ScrollBody(_objects, true), XylExperimentPalette.Object,
+        var materials = new Grid { ColumnDefinitions = new("2*,6,3*"), ColumnSpacing = 0, ClipToBounds = true };
+        Place(materials, Pane("对象材料 · 实验副本", "Types/xyl-object", ScrollBody(_objects, true), XylExperimentPalette.Object,
             ExperimentTool("添加对象", "M8 2 V14 M2 8 H14", () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent)), 0, 0);
-        Place(materials, Pane("模型材料", "Types/code", ScrollBody(_models), XylExperimentPalette.Model,
-            ExperimentTool("添加模型", "M8 2 V14 M2 8 H14", () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent)), 0, 1);
+        Place(materials, Pane("模型材料 · 输入绑定", "Types/code", ScrollBody(_models), XylExperimentPalette.Model,
+            ExperimentTool("添加模型", "M8 2 V14 M2 8 H14", () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent)), 0, 2);
+        Place(materials, new GridSplitter { ResizeDirection = GridResizeDirection.Columns, ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border, HorizontalAlignment = HorizontalAlignment.Stretch }, 0, 1);
         _tableMaterials = materials; _nodeView = BuildNodes(); _materialView.Content = materials;
         _settingsPane = BuildSettings();
         Place(this, _settingsPane, 0, 0); Place(this, _materialView, 1, 0);

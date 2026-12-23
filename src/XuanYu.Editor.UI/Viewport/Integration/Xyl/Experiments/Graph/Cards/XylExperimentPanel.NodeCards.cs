@@ -44,6 +44,7 @@ internal sealed partial class XylExperimentPanel
             else EditObjectCopy(_session.State.Objects.Single(o => o.Object.Id == key.Id)); });
         _nodeCards.Add(key, card); items.Add((card, new Rect(position, new Size(NodeWidth, height))));
         _nodeCanvas.WireItemDrag(header, card, () => _nodeSnap, p => MoveSelectedNodes(key, p));
+        header.PointerReleased += (_, _) => AutoSaveExperiment();
         return height;
     }
 

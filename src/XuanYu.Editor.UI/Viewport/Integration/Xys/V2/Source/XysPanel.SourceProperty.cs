@@ -16,7 +16,9 @@ internal sealed partial class XysPanel
             Background = key == _sourcePropertyKey ? EditorTheme.AccentSoft : Brushes.Transparent };
         void Locate()
         {
-            if (_draft || _sourceIndex is not { } index || index.Item(["properties"], _resource) is not { } owner) return;
+            if (_draft || _sourceIndex is not { } index) return;
+            string[]? owner = HasIndependentAsset ? ["definition"] : index.Item(["properties"], _resource);
+            if (owner is null) return;
             _sourcePropertyKey = key; PaintSourceProperty();
             if (index.Find([..owner, key]) is { } range) RevealSourceRange(range);
         }

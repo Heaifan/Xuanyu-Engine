@@ -13,7 +13,7 @@ internal sealed partial class XyvPanel
     private SymbolDocumentKind _libraryKind = SymbolDocumentKind.Primitive;
     private readonly WrapPanel _localAssets = new();
     private readonly TextBlock _libraryInfo = new() { FontSize = 11, TextWrapping = TextWrapping.Wrap };
-    private sealed record AssetPageBinding(Guid Id, VectorExportRange Range, string Padding, string Custom, SymbolDocumentKind? Kind = null);
+    private sealed record AssetPageBinding(Guid Id, VectorExportRange Range, string Padding, string Custom, SymbolDocumentKind? Kind = null, string? SavedSvg = null);
     private readonly Dictionary<XyvDocument, AssetPageBinding> _assetPages = [];
 
     private void OpenLibraryAsset(string path)
@@ -27,7 +27,7 @@ internal sealed partial class XyvPanel
         OpenPage(document, Path.GetFileNameWithoutExtension(path));
         if (id is Guid asset)
         {
-            _assetPages[document] = new(asset, VectorExportRange.Canvas, "0", "");
+            _assetPages[document] = new(asset, VectorExportRange.Canvas, "0", "", SavedSvg: document.Svg);
             _symbolFolders[document] = _sharedLibrary.FolderOf(path);
         }
     }
@@ -35,12 +35,8 @@ internal sealed partial class XyvPanel
     {
         PrepareSourceEdit();
         if (!_assetPages.TryGetValue(_document, out var binding)) { ShowExport(false, true); return; }
-        string path = _sharedLibrary.Find(binding.Id) ?? throw new InvalidOperationException("原资产已删除，请另存为。");
         RefreshCompositeReferences();
-        var source = binding.Kind is { } kind ? _document.WithAssetKind(kind) : _document;
-        var output = BuildExport(source, VectorExportKind.Original, "0", binding.Range, binding.Padding, binding.Custom);
-        _sharedLibrary.Update(path, output); RefreshAssetViews();
-        _status.Text = $"已保存项目资产：{path}";
+        SaveBoundPage(_document, binding);
         CompleteXysAssetEdit(_document, binding.Id);
     }
     private Button AssetTile(string path, double size, Action open)

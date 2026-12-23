@@ -19,7 +19,6 @@ internal sealed partial class XysPanel
         }
         var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(template.Name, 20, EditorTheme.TextMain, true));
-        labels.Children.Add(PropertyText(template.Id, 11, EditorTheme.TextSub));
         var meta = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         meta.Children.Add(PropertyText(template.Members.Count == 0 ? "基础实体" : "复合实体", 12, EditorTheme.Accent));
         meta.Children.Add(PropertyText($"{template.Components.Count} 组件 · {template.Members.Count} 成员", 11, EditorTheme.TextSub));

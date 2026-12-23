@@ -36,6 +36,20 @@ internal static class LeftSvgIcon
         return icon;
     }
 
+    internal static SvgPath CreateFile(ProjectFileNode node, int size = 16)
+    {
+        var (key, color) = node.Kind == ProjectResourceKind.XysAsset ? node.AssetKind switch
+        {
+            ProjectAssetKind.XysProperty => ("Types/tag", "#6479BA"),
+            ProjectAssetKind.XysComponent => ("Types/blocks", "#C58A32"),
+            ProjectAssetKind.XysTemplate => ("Types/box", "#0D9488"),
+            _ => (ForFileName(node.Name), "")
+        } : (ForFileName(node.Name), "");
+        var icon = Create(key, size);
+        if (color.Length != 0) icon.Stroke = new SolidColorBrush(Color.Parse(color));
+        return icon;
+    }
+
     public static string ForFileName(string name) =>
         ProjectFileFormats.CanonicalExtension(name) switch
         {

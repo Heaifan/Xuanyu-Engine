@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Input;
 using XuanYu.Editor.Xyv;
 
@@ -40,9 +41,11 @@ internal sealed partial class XyvPanel
     }
     private bool TryLayerClipboard(KeyEventArgs e)
     {
-        Action? action=e.KeyModifiers==KeyModifiers.Control?e.Key switch
-        { Key.C=>()=>CopyLayers(false),Key.X=>()=>CopyLayers(true),Key.V=>()=>PasteLayers(false),_=>null }:
-            e.KeyModifiers==KeyModifiers.Shift&&e.Key==Key.D?DuplicateLayers:null;
+        Action? action = null;
+        if (MatchesShortcut("edit.copy", e)) action = () => CopyLayers(false);
+        else if (MatchesShortcut("edit.cut", e)) action = () => CopyLayers(true);
+        else if (MatchesShortcut("edit.paste", e)) action = () => PasteLayers(false);
+        else if (MatchesShortcut("edit.duplicate", e)) action = DuplicateLayers;
         if(action is null) return false;
         Run(action); return true;
     }

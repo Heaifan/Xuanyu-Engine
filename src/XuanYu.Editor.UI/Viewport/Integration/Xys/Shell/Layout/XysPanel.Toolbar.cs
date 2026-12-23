@@ -60,6 +60,6 @@ internal sealed partial class XysPanel
         return bar;
     }
     private Control BuildSource() => new EditorJsonSourceView(_source, _sourceFeedback, _sourcePosition,
-        "完整资源包", () => Run(() => { RequireValidSource(); SyncSource(); }),
+        "当前 XYS 文档", () => Run(() => { if (FlushSource()) SyncSource(); }),
         () => { SyncSource(); Refresh(false); }, Status);
 }

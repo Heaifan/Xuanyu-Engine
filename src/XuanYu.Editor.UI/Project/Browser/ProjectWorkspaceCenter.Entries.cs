@@ -26,7 +26,7 @@ internal sealed partial class ProjectWorkspaceCenter
             FontSize = EditorControlStyles.FontSize, VerticalAlignment = VerticalAlignment.Center };
         var metadata = Detail(searching ? Path.GetRelativePath(_commands.Snapshot!.Path, node.Path) :
             node.IsDirectory ? $"{node.Children.Count} 项" : SizeText(node.Bytes));
-        Control visual = _tiles ? Thumbnail(node, 96, 64) : node.IsDirectory ? LeftSvgIcon.CreateBoundFolder(_wb.Project.Resources!.ResolveFolderBinding(node.Path)) : LeftSvgIcon.Create(LeftSvgIcon.ForFileName(node.Name));
+        Control visual = node.Kind == ProjectResourceKind.XysAsset ? LeftSvgIcon.CreateFile(node, _tiles ? 48 : 16) : _tiles ? Thumbnail(node, 96, 64) : node.IsDirectory ? LeftSvgIcon.CreateBoundFolder(_wb.Project.Resources!.ResolveFolderBinding(node.Path)) : LeftSvgIcon.CreateFile(node);
         Control content;
         if (_tiles)
         {

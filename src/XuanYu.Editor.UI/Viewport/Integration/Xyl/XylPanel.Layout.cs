@@ -21,7 +21,7 @@ internal sealed partial class XylPanel
         }
         Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", NewUnifiedModel);
         Tool("保存模型 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => SaveModel());
-        Tool("另存为 Ctrl+Shift+S", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveModel(true));
+        Tool("另存为", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveModel(true));
         Tool("放弃草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
         Tool("撤销", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => History(false));
         Tool("重做", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
@@ -71,6 +71,7 @@ internal sealed partial class XylPanel
         _workspaceTools.Content = mode switch { 0 => _objectPanel.Toolbar, 1 => _mathActive ? _mathPanel.Toolbar : _compositeActive ? _compositePanel.Toolbar : _modelTools, _ => Experiment.Toolbar };
         for (int i = 0; i < _tabs.Length; i++) TopToolRow.Paint(_tabs[i], i == mode);
         UpdateWorkspaceColumns();
+        if (mode == 0) _objectPanel.RefreshBoundSources();
         Experiment.OperationNotice.IsVisible = mode == 2;
         Grid.SetColumnSpan(_status, mode == 2 ? 1 : 2);
         Status(mode switch { 0 => "对象工作区", 1 when _mathActive => "数学模型工作区", 1 when _compositeActive => "旧版复合模型工作区",

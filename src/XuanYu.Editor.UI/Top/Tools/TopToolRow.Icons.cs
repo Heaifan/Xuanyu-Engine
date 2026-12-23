@@ -4,8 +4,8 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class TopToolRow
 {
-    internal static void ConfigureCompactTool(Button button, string label, string? path = null) =>
-        EditorToolStyles.Configure(button, label, path ?? IconPath(label), CompactLabel(label));
+    internal static void ConfigureCompactTool(Button button, string label, string? path = null, bool toolbar = false) =>
+        EditorToolStyles.Configure(button, label, path ?? IconPath(label), CompactLabel(label), toolbar);
 
     private static string CompactLabel(string label) => label switch
     {
@@ -18,7 +18,7 @@ internal sealed partial class TopToolRow
         _ => label
     };
 
-    private static string IconPath(string label) => label switch
+    internal static string IconPath(string label) => label switch
     {
         "新建" or "新建元素" => "M3 1H10L14 5V15H3Z M8 6V12 M5 9H11",
         "创建立方体" => "M8 1L15 5V12L8 16L1 12V5Z M1 5L8 9L15 5 M8 9V16",

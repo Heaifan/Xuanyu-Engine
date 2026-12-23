@@ -35,7 +35,7 @@ internal sealed partial class XysPanel
             else
             {
                 _field = ""; _inspector.Children.Clear();
-                _inspector.Children.Add(EntityInspectorHead(member.Name, "\u53EA\u8BFB\u6210\u5458\u5F15\u7528 \u00B7 " + member.Id, source));
+                _inspector.Children.Add(EntityInspectorHead(member.Name, "\u53EA\u8BFB\u6210\u5458\u5F15\u7528", source));
                 var panel = InspectorSection("\u6210\u5458 \u00B7 " + member.Name);
                 panel.Children.Add(Property("\u6765\u6E90\u6A21\u677F", Hint(source.Name)));
                 panel.Children.Add(Property("\u7A33\u5B9A ID", Hint(member.Id)));

@@ -18,12 +18,12 @@ internal sealed partial class XysPanel
             string id = _field;
             var definition = XysResourceEdits.Resource(root, "properties", id);
             var use = XysV2Edits.PropertyUse(component, id);
-            _inspector.Children.Add(ComponentInspectorHead(ResourceName(definition), "属性引用 · " + id, "Nodes/file"));
+            _inspector.Children.Add(ComponentInspectorHead(ResourceName(definition), "属性引用", "Nodes/file"));
             AddComponentReferenceInspector(root, definition, use, id);
         }
         else
         {
-            _inspector.Children.Add(ComponentInspectorHead(ResourceName(component), "属性组件 · " + _resource, "Types/data"));
+            _inspector.Children.Add(ComponentInspectorHead(ResourceName(component), "属性组件", "Types/data"));
             var body = new StackPanel { Spacing = 8, Margin = new Thickness(11) };
             body.Children.Add(PropertyFormRow("名称", ReadOnlyValue(ResourceName(component)), 74, 12));
             body.Children.Add(PropertyFormRow("稳定 ID", ReadOnlyValue(_resource), 74, 12));
@@ -74,7 +74,6 @@ internal sealed partial class XysPanel
     {
         var labels = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(template.Name, 13, EditorTheme.TextMain, true));
-        labels.Children.Add(PropertyText(template.Id, 11, EditorTheme.TextSub));
         var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = 8 };
         Place(row, EntityGlyph(template, 16), 0); Place(row, labels, 0, 1);
         Place(row, LeftSvgIcon.Create("Controls/chevron-right", 12), 0, 2);

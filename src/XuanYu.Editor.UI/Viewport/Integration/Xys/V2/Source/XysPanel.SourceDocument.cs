@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
@@ -42,18 +43,35 @@ internal sealed partial class XysPanel
     }
     private void History(bool redo) => Run(() =>
     {
-        if (_draft && !FlushSource()) { if (!redo) { SyncSource(); Refresh(false); } return; }
+        if (_draft) { if (!redo) { SyncSource(); Refresh(false); } return; }
         if (redo ? _document.Redo() : _document.Undo()) FinishSourceChange(true);
     });
     private void HandleKeys(object? sender, KeyEventArgs e)
     {
-        if ((e.KeyModifiers & KeyModifiers.Control) == 0) return;
-        switch (e.Key)
+        if (IsSaveShortcut(e)) { e.Handled = true; _ = SaveAsync(false); return; }
+        if (ShortcutBlocked(e)) return;
+        if (MatchesShortcut("edit.undo", e)) { e.Handled = true; History(false); }
+        else if (IsRedoShortcut(e)) { e.Handled = true; History(true); }
+        else if (MatchesShortcut("edit.search", e)) { e.Handled = true; _search.Focus(); }
+    }
+
+    internal Task SaveCurrentAssetAsync() => SaveAsync(false);
+
+    private void SaveBoundPackage(XuanYu.Editor.Xya.ProjectResources resources, Guid id)
+    {
+        _path = resources.UpdateEntityPackage(id, _document);
+        RefreshPackageCaption(); Status("已保存项目资源：" + _path);
+    }
+
+    internal void SaveBoundAsset(List<string> issues)
+    {
+        if (!FlushSource()) { issues.Add("XYS：JSON 草稿无效。"); return; }
+        if (HasIndependentAsset)
         {
-            case Key.S: e.Handled = true; _ = SaveAsync(false); break;
-            case Key.Z: e.Handled = true; History((e.KeyModifiers & KeyModifiers.Shift) != 0); break;
-            case Key.Y: e.Handled = true; History(true); break;
-            case Key.F: e.Handled = true; _search.Focus(); break;
+            if (HasIndependentPendingEdits) SaveIndependent(false);
+            if (HasIndependentPendingEdits) issues.Add("XYS：独立资产仍有未保存修改。");
         }
+        else if (_packageId is Guid id) SaveBoundPackage(RequireProjectStorage(), id);
+        else if (_document.CanUndo) issues.Add("XYS：未命名资源包，请在 XYS 中首次保存。");
     }
 }

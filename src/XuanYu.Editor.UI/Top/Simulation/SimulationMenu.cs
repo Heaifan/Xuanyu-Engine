@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -25,7 +26,11 @@ internal sealed partial class SimulationMenu
         };
         _timer.Tick += (_, _) => FlushFrame();
         owner.Closed += (_, _) => _timer.Stop();
-        owner.KeyDown += (_, e) => RouteCameraKey(owner, e, true);
+        owner.KeyDown += (_, e) =>
+        {
+            if (!e.Handled) RouteSimulationShortcut(e);
+            if (!e.Handled) RouteCameraKey(owner, e, true);
+        };
         owner.KeyUp += (_, e) => RouteCameraKey(owner, e, false);
         owner.Deactivated += (_, _) => wb.SetGameCameraKey(GameCameraKey.None, false);
     }
@@ -33,7 +38,7 @@ internal sealed partial class SimulationMenu
     private void RouteCameraKey(Window owner, KeyEventArgs e, bool down)
     {
         if (owner is EditorWindow { IsSimulationLabView: true } ||
-            !_wb.IsSimulating || !_wb.CanNavigateRuntimeCamera || e.Source is TextBox ||
+            !_wb.IsSimulating || !_wb.CanNavigateRuntimeCamera || (down && ShortcutBlocked(e)) ||
             (down && e.KeyModifiers != KeyModifiers.None)) return;
         var key = ViewportSharedHost.MapGameKey(e.Key);
         if (key == GameCameraKey.None) return;

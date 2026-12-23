@@ -15,16 +15,19 @@ internal sealed partial class XylEditRow : Border
     private readonly Button _unitButton, _formulaButton;
     private readonly bool _output;
     private bool _changingType;
+    private readonly bool _confirmFields;
+    private readonly Action _changed;
     private string _committedName;
     public string Identifier => _name.Text ?? "";
     public string Expression => _value.Text ?? "";
     public string Unit => _unit.Text ?? "";
+    public string Description => _description.Text ?? "";
     public bool IsBoolean => _type.SelectedIndex == 1;
 
     public XylEditRow(string name, string value, string unit, string description,
         bool? booleanOutput, Action changed, Action<XylEditRow> remove, bool commitName = false)
     {
-        _output = booleanOutput.HasValue;
+        _output = booleanOutput.HasValue; _confirmFields = commitName; _changed = changed;
         var row = new Grid { ColumnDefinitions = new(Columns), ColumnSpacing = 4 };
         _committedName = name;
         _name = Field(name, commitName ? () => { } : changed); Add(row, _name, 0);
@@ -42,7 +45,7 @@ internal sealed partial class XylEditRow : Border
         ((StackPanel)button.Content!).Children[1].IsVisible = false;
         button.Width = 28; button.Height = 28; button.MinHeight = 0; button.MinWidth = 0;
         button.Padding = new Thickness(0); button.Click += (_, _) => remove(this); Add(row, button, 5);
-        Child = row; Padding = new Thickness(6, 2); BorderBrush = EditorTheme.Border;
+        Child = row; Padding = new Thickness(6, 2); BorderBrush = EditorTheme.Border; AcceptFields();
         BorderThickness = new Thickness(0, 0, 0, 1); WireType(changed);
     }
     public event Action<XylEditRow>? EditFormulaRequested, EditUnitRequested;
@@ -55,9 +58,9 @@ internal sealed partial class XylEditRow : Border
             else if (e.Key == Key.Escape) { _name.Text = _committedName; changed(); e.Handled = true; }
         };
     }
-    public void AcceptName() => _committedName = Identifier;
-    public void SetExpression(string value) => _value.Text = value;
-    public void SetUnit(string value) => _unit.Text = value;
+    public void AcceptName() { _committedName = Identifier; AcceptFields(); }
+    public void SetExpression(string value) { _value.Text = value; if (_confirmFields) _changed(); }
+    public void SetUnit(string value) { _unit.Text = value; if (_confirmFields) _changed(); }
     public XylModelTableRow Snapshot()
     {
         if (!_output && !IsBoolean && bool.TryParse(Expression, out _))
@@ -69,27 +72,14 @@ internal sealed partial class XylEditRow : Border
         _name.IsReadOnly = _value.IsReadOnly = _unit.IsReadOnly = _description.IsReadOnly = value;
         _type.IsEnabled = _booleanValue.IsEnabled = _unitButton.IsEnabled = _formulaButton.IsEnabled = !value;
     }
-    public static Control Header(bool output)
-    {
-        var row = new Grid { ColumnDefinitions = new(Columns), ColumnSpacing = 4 };
-        string[] names = ["标识符", "类型", output ? "表达式" : "默认值", "单位", "描述", ""];
-        for (int i = 0; i < names.Length; i++)
-        {
-            var caption = Caption(names[i]);
-            if (output && i == 2) caption.Margin = new Thickness(34, 0, 0, 0);
-            Add(row, caption, i);
-        }
-        return new Border { Child = row, Padding = new Thickness(6, 4), Background = EditorTheme.PanelHeaderBg,
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1) };
-    }
-    private static TextBlock Caption(string text) => new() { Text = text, FontSize = 11,
-        Foreground = EditorTheme.TextSub, Margin = new Thickness(4, 0), VerticalAlignment = VerticalAlignment.Center };
     private TextBox Field(string value, Action changed)
     {
         var box = new TextBox { Text = value, Height = 28, MinHeight = 0, MinWidth = 0,
             Padding = new Thickness(5, 2), VerticalContentAlignment = VerticalAlignment.Center };
         ToolTip.SetTip(box, value);
-        box.TextChanged += (_, _) => { ToolTip.SetTip(box, box.Text); if (!_changingType) changed(); }; return box;
+        box.TextChanged += (_, _) => { ToolTip.SetTip(box, box.Text); if (!_changingType && !_confirmFields) changed(); };
+        if (_confirmFields) WireFieldCommit(box, changed);
+        return box;
     }
     private static void Add(Grid row, Control item, int column) => EditorPropertyChoices.Place(row, item, column);
     public static string FormatValue(XylValue value) => value.IsBoolean ? (value.AsBoolean() ? "true" : "false") :

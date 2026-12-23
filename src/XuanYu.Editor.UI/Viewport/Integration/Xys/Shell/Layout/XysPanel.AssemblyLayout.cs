@@ -23,7 +23,7 @@ internal sealed partial class XysPanel
         Place(editing, main, 0); Place(editing, inspectorSplit, 0, 1); Place(editing, inspector, 0, 2);
         Place(columns, editing, 0, 2);
         var sourceSplit = Split(GridResizeDirection.Columns);
-        var source = Section("JSON 源码 · 完整资源包", BuildSource());
+        var source = Section("JSON 源码 · 当前文档", BuildSource());
         Place(columns, sourceSplit, 0, 3); Place(columns, source, 0, 4);
         var left = columns.Children.OfType<Control>().Single(c => Grid.GetColumn(c) == 0);
         var leftSplit = columns.Children.OfType<Control>().Single(c => Grid.GetColumn(c) == 1);
@@ -70,7 +70,7 @@ internal sealed partial class XysPanel
         string[] labels = ["GUI", "双栏", "源码"];
         for (int i = 0; i < labels.Length; i++)
         { int index = i; buttons[i] = Command(labels[i], () => SetMode(index)); bar.Children.Add(buttons[i]); TopToolRow.Paint(buttons[i], i == mode); }
-        Place((Grid)Toolbar, bar, 0, 2);
+        Place((Grid)((ContentControl)Toolbar).Content!, bar, 0, 2);
         _updateEditorLayout = UpdateInspector; UpdateInspector();
     }
     private void UpdateAssemblyLayout() => _updateEditorLayout?.Invoke();

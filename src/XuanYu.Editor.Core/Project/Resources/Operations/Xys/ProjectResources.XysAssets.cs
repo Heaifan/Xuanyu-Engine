@@ -1,4 +1,5 @@
 using System.Text;
+using XuanYu.Editor.Xys;
 using XuanYu.World.Xys;
 
 namespace XuanYu.Editor.Xya;
@@ -28,6 +29,20 @@ public sealed partial class ProjectResources
         if (current.Kind != document.Kind || current.Id != document.Id)
             throw new InvalidOperationException("保存不能改变资产类别或定义 ID。");
         document.Save(path);
+        return path;
+    }
+
+    public (Guid Id, XysAssetEditDocument Document) OpenXysAsset(string path)
+    {
+        string file = XysAssetPath(path);
+        var document = new XysAssetEditDocument(XysAssetDocument.Load(file));
+        return (Register(file), document);
+    }
+
+    public string SaveXysAsset(Guid id, XysAssetEditDocument document)
+    {
+        string path = UpdateXysAsset(id, document.Asset);
+        document.MarkSaved();
         return path;
     }
 

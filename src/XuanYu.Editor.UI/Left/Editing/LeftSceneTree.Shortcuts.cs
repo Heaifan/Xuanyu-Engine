@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 
@@ -7,7 +8,7 @@ internal sealed partial class LeftSceneTree
 {
     private void OnTreeKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Source is TextBox)
+        if (ShortcutBlocked(e))
             return;
 
         if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Shift)
@@ -25,17 +26,17 @@ internal sealed partial class LeftSceneTree
             !_objectRows.TryGetValue(selected, out LeftTreeRow? item))
             return;
 
-        if (e.Key == Key.F2 && e.KeyModifiers == KeyModifiers.None)
+        if (MatchesShortcut("edit.rename", e))
         {
             item.BeginRename(name => _scene.Rename(selected, name));
             e.Handled = true;
         }
-        else if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Shift)
+        else if (MatchesShortcut("edit.duplicate", e))
         {
             _scene.CopyEntity(selected);
             e.Handled = true;
         }
-        else if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None)
+        else if (MatchesShortcut("edit.delete", e))
         {
             _scene.Delete(selected);
             e.Handled = true;

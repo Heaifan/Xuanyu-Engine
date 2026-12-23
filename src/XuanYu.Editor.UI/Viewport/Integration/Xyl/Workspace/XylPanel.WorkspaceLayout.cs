@@ -7,7 +7,6 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylPanel
 {
     private Grid _workspaceColumns = null!;
-    private bool _leftHidden;
     private Control BuildWorkspaceToolbar()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
@@ -24,17 +23,15 @@ internal sealed partial class XylPanel
     private void UpdateWorkspaceColumns()
     {
         var objects = _experimentObjectCopy ?? _objectPanel;
-        bool hide = _mode == 0 && objects.ViewMode == 2;
-        _leftHidden = hide;
-        _workspaceColumns.Children[0].IsVisible = _workspaceColumns.Children[1].IsVisible = !hide;
-        _workspaceColumns.ColumnDefinitions[0].MinWidth = hide ? 0 : 150;
-        _workspaceColumns.ColumnDefinitions[0].Width = new GridLength(hide ? 0 : objects.LeftWidth);
-        _workspaceColumns.ColumnDefinitions[1].Width = new GridLength(hide ? 0 : 6);
+        _workspaceColumns.Children[0].IsVisible = _workspaceColumns.Children[1].IsVisible = true;
+        _workspaceColumns.ColumnDefinitions[0].MinWidth = 150;
+        _workspaceColumns.ColumnDefinitions[0].Width = new GridLength(objects.LeftWidth);
+        _workspaceColumns.ColumnDefinitions[1].Width = new GridLength(6);
     }
     private void CaptureWorkspaceWidths()
     {
         var objects = _experimentObjectCopy ?? _objectPanel;
-        if (IsVisible && !_leftHidden && _workspaceColumns.ColumnDefinitions[0].ActualWidth >= 150)
+        if (IsVisible && _workspaceColumns.ColumnDefinitions[0].ActualWidth >= 150)
             objects.LeftWidth = _workspaceColumns.ColumnDefinitions[0].ActualWidth;
         if (_mode == 0) objects.CaptureRightWidth();
     }

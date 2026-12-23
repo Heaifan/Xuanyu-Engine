@@ -41,18 +41,21 @@ public static partial class XylExperimentJson
         return objects;
     }
 
-    private static object WriteObject(XylExperimentObject item) => new
+    private static object WriteObject(XylExperimentObject item)
     {
-        id = item.Id,
-        name = item.Name,
-        description = item.Description,
-        properties = item.Properties.Select(p => new
+        var fields = new Dictionary<string, object?>
+        {
+            ["id"] = item.Id, ["name"] = item.Name, ["description"] = item.Description,
+            ["properties"] = item.Properties.Select(p => new
         {
             id = p.Id,
             name = p.Name,
             value = p.Value.IsBoolean ? (object)p.Value.AsBoolean() : p.Value.AsNumber(),
             unit = p.Unit,
             description = p.Description
-        })
-    };
+            })
+        };
+        if (item.XysTemplateId is Guid id) fields.Add("xysTemplateId", id);
+        return fields;
+    }
 }

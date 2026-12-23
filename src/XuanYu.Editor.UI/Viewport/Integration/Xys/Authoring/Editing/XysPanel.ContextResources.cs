@@ -9,9 +9,7 @@ internal sealed partial class XysPanel
         Action<string> apply, Action? create, string createLabel, string emptyMessage, string? note = null)
     {
         if (entries.Length == 0 && create is null) { Status(emptyMessage); return; }
-        var labels = entries.Select(e => e.Label);
-        if (create is not null) labels = labels.Append(createLabel);
-        var choice = new ComboBox { ItemsSource = labels.ToArray(), SelectedIndex = 0, MinWidth = 250 };
+        var choice = ReferenceChoiceBox(entries, 0, create is null ? null : createLabel);
         var body = new StackPanel { Spacing = 4, Children = { choice } };
         if (note is not null) body.Children.Add(Hint(note));
         bool creating = false;
@@ -34,7 +32,7 @@ internal sealed partial class XysPanel
         RequireValidSource();
         var used = _document.Package.Components[componentId].Fields.Keys.ToHashSet();
         var entries = _document.Package.Properties.Values.Where(p => !used.Contains(p.Id))
-            .Select(p => (Id: p.Id, Label: p.Name + " · " + p.Id)).ToArray();
+            .Select(p => (Id: p.Id, Label: p.Name)).ToArray();
         ChooseContextResource("添加属性引用", entries, id =>
         {
             _document.Edit(root => XysV2Edits.AddProperty(XysResourceEdits.Resource(root, "components", componentId), id));

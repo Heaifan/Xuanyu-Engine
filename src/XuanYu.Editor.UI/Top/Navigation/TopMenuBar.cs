@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Top.Persistence;
 using XuanYu.Editor.UI.Top.Simulation;
-using XuanYu.Editor.UI.Top.Terrain;
+using XuanYu.Editor.UI.Top.Shortcuts;
 
 namespace XuanYu.Editor.UI;
 
@@ -16,14 +16,18 @@ internal static class TopMenuBar
         var reset = new MenuItem { Header = "恢复窗口尺寸" };
         reset.Click += (_, _) =>
         {
+            owner.WindowState = WindowState.Normal;
             owner.Width = 1280;
             owner.Height = 800;
         };
         var history = new WorkspaceHistoryCommands(owner, wb);
-        var maps = new MenuItem { Header = "地图", ItemsSource = TerrainFileMenu.Create(owner, wb) };
+        var settings = new MenuItem { Header = "编辑器设置 · 快捷键..." };
+        settings.Click += async (_, _) => await ShortcutSettingsDialog.Show(owner);
+        var file = new MenuItem { Header = "文件" };
+        file.ItemsSource = SceneFileMenu.Create(owner, wb, scene, file);
         var run = new MenuItem { Header = "运行", ItemsSource = simulation.Create() };
         void RefreshProjectMenus()
-        { maps.IsVisible = run.IsVisible = !wb.RequireProjectForWorkspace || wb.Project.Current is not null; }
+        { run.IsEnabled = !wb.RequireProjectForWorkspace || wb.Project.Current is not null; }
         wb.Project.Changed += RefreshProjectMenus; RefreshProjectMenus();
         return new Menu
         {
@@ -31,16 +35,15 @@ internal static class TopMenuBar
             Foreground = EditorTheme.TextMain,
             ItemsSource = new MenuItem[]
             {
-                new() { Header = "文件", ItemsSource = SceneFileMenu.Create(owner, wb, scene) },
-                new() { Header = "编辑", ItemsSource = history.Create() },
-                maps,
+                file,
+                new() { Header = "编辑", ItemsSource = history.Create().Cast<Control>().Concat([new Separator(), settings]).ToArray() },
                 new()
                 {
                     Header = "视图",
                     ItemsSource = new MenuItem[]
                     {
                         reset, CreateWorkspaceMenu(wb), GeoOverlayViewMenu.Create(wb),
-                        ViewportEnvironmentViewMenu.Create(wb)
+                        ViewportEnvironmentViewMenu.Create(wb), TopToolRow.CreateZocMenu(wb)
                     }
                 },
                 run,

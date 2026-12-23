@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -56,8 +57,8 @@ internal sealed partial class XylCompositePanel : Grid
     { RequireSource(); _session.Apply(ResourcesOfModel, definition); Refresh(true); }
     internal void HandleKeys(KeyEventArgs e)
     {
-        if (e.Key == Key.S) { e.Handled = true; Run(() => Save((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Z) { e.Handled = true; Run(() => History((e.KeyModifiers & KeyModifiers.Shift) != 0)); }
-        else if (e.Key == Key.Y) { e.Handled = true; Run(() => History(true)); }
+        if (IsSaveShortcut(e)) { e.Handled = true; Run(() => Save(false)); }
+        else if (!ShortcutBlocked(e) && (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e)))
+        { e.Handled = true; Run(() => History(IsRedoShortcut(e))); }
     }
 }

@@ -15,6 +15,9 @@ internal sealed partial class XylExperimentPanel
     private XylExperimentStatisticsResult? _analysisCases, _analysisCombinations;
 
     private ScrollViewer _analysisRawBody = null!;
+    private Grid _analysisLayout = null!;
+    private readonly ContentControl _analysisHistory = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
+    private readonly ContentControl _analysisChartSettings = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
     private readonly ContentControl _analysisChartBody = new()
     {
         HorizontalContentAlignment = HorizontalAlignment.Stretch,
@@ -25,7 +28,11 @@ internal sealed partial class XylExperimentPanel
     private Control BuildAnalysisBody()
     {
         _analysisRawBody = ScrollBody(_results, true);
-        return new Grid { ClipToBounds = true, Children = { _analysisRawBody, _analysisChartBody } };
+        _analysisLayout = new Grid { ColumnDefinitions = new("178,*,0"), ColumnSpacing = 5, ClipToBounds = true };
+        Place(_analysisLayout, _analysisHistory, 0, 0);
+        Place(_analysisLayout, _analysisRawBody, 0, 1); Place(_analysisLayout, _analysisChartBody, 0, 1);
+        Place(_analysisLayout, _analysisChartSettings, 0, 2);
+        return _analysisLayout;
     }
 
     private void RenderResults()
@@ -36,6 +43,7 @@ internal sealed partial class XylExperimentPanel
         _analysisRawBody.IsVisible = !charts;
         _analysisChartBody.IsVisible = charts;
         _analysisChartBody.Content = null;
+        ResetResultSidebars();
         if (result is null || _session.ResultState is null)
         { RenderRawResults(); _resultTools.Content = HistoryButton(); return; }
         if (_analysisMode == 0) RenderRawResults();
@@ -44,7 +52,7 @@ internal sealed partial class XylExperimentPanel
         _resultTools.Content = null;
         var tools = new StackPanel { Spacing = 2 };
         var tabs = AnalysisLine();
-        string[] names = ["原始数据", "统计汇总", "统计图表"];
+        string[] names = ["样本明细", "统计汇总", "图表分析"];
         for (int i = 0; i < names.Length; i++)
         {
             int mode = i;
@@ -78,6 +86,6 @@ internal sealed partial class XylExperimentPanel
         if (_analysisMode != 2) tools.Children.Add(summary);
         if (_analysisMode == 1) RenderAnalysisTable(tools, _analysisSplit
             ? _analysisCombinations ??= XylExperimentStatistics.Calculate(result, true) : report);
-        else RenderAnalysisCharts(result, report, tools);
+        else RenderAnalysisCharts(result, report);
     }
 }

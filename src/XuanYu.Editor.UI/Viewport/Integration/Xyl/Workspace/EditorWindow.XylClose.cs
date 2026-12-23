@@ -12,7 +12,7 @@ public sealed partial class EditorWindow
         ReleaseSimulationLabDock();
     }
     private bool HasXylPendingEdits() => _simulationLabHost.Content is XylPanel panel && panel.HasPendingObjectEdits;
-    private bool HasProfessionalPendingEdits() => HasXylPendingEdits() || HasWorkflowPendingEdits();
+    private bool HasProfessionalPendingEdits() => HasXylPendingEdits() || HasWorkflowPendingEdits() || HasXysIndependentPendingEdits();
     private void CloseWithXylDiscard(Action close)
     {
         _discardXyl = true;
@@ -21,7 +21,7 @@ public sealed partial class EditorWindow
     private void PrepareXylProjectClose()
     {
         if (!_discardXyl && HasProfessionalPendingEdits())
-            throw new InvalidOperationException("XYL 或 XYR 存在未保存修改，请先保存，或从项目菜单确认放弃并关闭。");
+            throw new InvalidOperationException("XYS、XYL 或 XYR 存在未保存修改，请先保存，或从项目菜单确认放弃并关闭。");
         if (_simulationLabHost.Content is XylPanel panel) panel.SaveWorkspaceState(required: true);
     }
     private void GuardXylWindowClose(object? sender, WindowClosingEventArgs e)
@@ -39,7 +39,7 @@ public sealed partial class EditorWindow
             return;
         }
         e.Cancel = true;
-        _leftPanel.ProjectPanel.ShowPrompt("退出编辑器", "XYL 或 XYR 有未保存修改。取消后可返回保存。",
+        _leftPanel.ProjectPanel.ShowPrompt("退出编辑器", "XYS、XYL 或 XYR 有未保存修改。取消后可返回保存。",
             null, "放弃并退出", () =>
             {
                 panel?.SaveWorkspaceState(required: true); _exitXylApproved = true;

@@ -16,9 +16,14 @@ internal sealed partial class XylObjectPanel
             if (_syncingSource) return false;
             _sourceExternalChange = false;
             _sourceDraft = (_json.Text ?? "") != _acceptedSource;
-            SourceFeedback(_sourceDraft ? "正在解析 JSON…" : "JSON 已同步", false);
-            return _sourceDraft;
+            SourceFeedback(_sourceDraft ? "JSON 草稿 · Ctrl+Enter 确认" : "JSON 已同步", false);
+            return false;
         }, ApplyObjectSource, () => { UpdateObjectSourcePosition(); SelectObjectFromSource(); });
+        _json.KeyDown += (_, e) =>
+        {
+            if (e.Key == Avalonia.Input.Key.Enter && e.KeyModifiers == Avalonia.Input.KeyModifiers.Control)
+            { e.Handled = true; Run(ApplyObjectSource); }
+        };
     }
     private void ApplyObjectSource()
     {
@@ -27,12 +32,14 @@ internal sealed partial class XylObjectPanel
         if (_sourceExternalChange || !_sourceDraft || text == _acceptedSource) return;
         if (string.IsNullOrWhiteSpace(text))
         { SourceFeedback("源码为空 · 保留有效数据，请粘贴 JSON", false); return; }
+        if (_fieldPending?.Invoke() == true || _descriptionPending?.Invoke() == true)
+        { SourceFeedback("请先确认或放弃表格/检查器草稿。", true); return; }
         var previous = _objects.Objects.Select(o => o.Id).ToHashSet();
-        try { _objects.ApplySource(text); }
+        try { ConfirmObjectDefinition(text); }
         catch (Exception error) { SourceFeedback("JSON 无效，保留有效数据：" + error.Message, true); return; }
         _acceptedSource = text; _sourceDraft = false; IndexObjectSource();
         RefreshObjectSourceRows(previous);
-        SelectObjectFromSource(); PersistWorkspace(); SourceFeedback("JSON 已同步", false);
+        SelectObjectFromSource(); SaveConfirmedObjects(); SyncObjectSource(); PersistWorkspace();
     }
     private void RefreshObjectSourceRows(HashSet<Guid> previous)
     {
@@ -50,13 +57,18 @@ internal sealed partial class XylObjectPanel
             }
         }
         finally { _rendering = false; }
+        _selected ??= _objects.Objects.FirstOrDefault()?.Id;
         RenderRows(); Inspect();
     }
     private void RequireObjectClean()
     {
         if (_sourceDraft) throw new InvalidOperationException("请先完成或放弃对象 JSON 草稿。");
     }
-    private void ObjectChanged() { UpdateDetails(); SyncObjectSource(); }
+    private void ObjectChanged(Guid id, bool refreshTree = false)
+    {
+        try { SaveEditedObject(id, refreshTree); }
+        finally { UpdateDetails(); SyncObjectSource(); }
+    }
     private void SyncObjectSource()
     {
         _sourceTimer.Stop(); _syncingSource = true;
@@ -75,17 +87,4 @@ internal sealed partial class XylObjectPanel
     }
     private void SourceFeedback(string text, bool error)
     { _jsonState.Text = text; _jsonState.Foreground = error ? EditorTheme.Error : EditorTheme.TextSub; _status(text); }
-    private void ReconcileAssetFiles() => Run(() =>
-    {
-        var previous = _objects.Objects.Select(o => o.Id).ToHashSet();
-        if (_assets?.Reconcile() != true) return;
-        RefreshObjectSourceRows(previous);
-        if (_sourceDraft)
-        {
-            _sourceTimer.Stop(); _sourceExternalChange = true;
-            SourceFeedback("资产已改名或删除；源码草稿已保留，请更新或放弃后继续。", true);
-        }
-        else SyncObjectSource();
-        PersistWorkspace();
-    });
 }

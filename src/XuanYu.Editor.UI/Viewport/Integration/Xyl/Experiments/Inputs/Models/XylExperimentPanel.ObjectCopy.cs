@@ -23,7 +23,7 @@ internal sealed partial class XylExperimentPanel
         _localObjectEditor?.StopExperimentCopy();
         _localObjectEditor = null;
         _returnFromCopy();
-        if (applied) Refresh();
+        if (applied) { Refresh(); AutoSaveExperiment(); }
         SetOperationNotice((applied ? "对象副本已应用：" : "已取消对象副本编辑：") + name, neutral: !applied);
         _status(applied ? "实验对象副本已应用 · " + WorkspaceCaption : "已取消实验对象副本编辑 · " + WorkspaceCaption);
     }

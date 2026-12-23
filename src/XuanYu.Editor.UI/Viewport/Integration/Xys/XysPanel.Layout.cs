@@ -26,32 +26,30 @@ internal sealed partial class XysPanel
         var columns = new Grid { ColumnDefinitions = new("260,6,*,6,0.55*") };
         columns.ColumnDefinitions[0].MinWidth = 150; columns.ColumnDefinitions[2].MinWidth = 250;
         columns.ColumnDefinitions[4].MinWidth = 240;
-        Place(columns, Section("资源浏览器", BuildResourceArea()), 0, 0);
+        Place(columns, EditorContainerLayout.Frame(BuildResourceArea()), 0, 0);
         Place(columns, Split(GridResizeDirection.Columns), 0, 1); BuildEditorColumns(columns);
         Place(root, columns, 0); Place(root, _status, 1); return root;
     }
     private Control BuildResourceArea()
     {
-        var area = new Grid { RowDefinitions = new("Auto,*,Auto") };
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
-        tools.Children.Add(IconCommand("新建资源", "M8 2 V14 M2 8 H14", NewResource));
-        tools.Children.Add(IconCommand("打开项目资源包", "M1 4 H6 L8 6 H15 L12 14 H1 Z", () => _ = OpenAsync()));
-        tools.Children.Add(IconCommand("刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", () => Refresh(false)));
-        var search = new Grid(); _search.Padding = new Thickness(28,0,8,0); search.Children.Add(_search);
-        var glyph = ToolGlyph("M10 10 L14 14 M11 7 A4 4 0 1 1 3 7 A4 4 0 1 1 11 7");
-        glyph.HorizontalAlignment = HorizontalAlignment.Left; glyph.Margin = new Thickness(7,0,0,0); search.Children.Add(glyph);
+        var area = new Grid();
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
+        Button? create = null;
+        create = ResourceBrowserLayout.Tool("新建资源", "M8 2 V14 M2 8 H14", () => OpenBrowserCreationMenu(create!));
+        tools.Children.Add(create);
+        tools.Children.Add(ResourceBrowserLayout.Tool("打开项目资源包", "M1 4 H6 L8 6 H15 L12 14 H1 Z", () => _ = OpenAsync()));
+        tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", ReloadResourceBrowser));
         _packageCaption.Margin = new Thickness(0); _packageCaption.FontSize = 11;
         _packageCaption.TextWrapping = TextWrapping.NoWrap; _packageCaption.TextTrimming = TextTrimming.CharacterEllipsis;
-        var header = new StackPanel { Spacing = 5, Children = { tools, search, _packageCaption } };
-        Place(area, new Border { Child = header, Padding = new Thickness(8,6), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,0,0,1) }, 0);
-        _resources.Margin = new Thickness(0,6,0,0); Place(area, new ScrollViewer { Content = _resources,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto }, 1);
-        Place(area, new Border { Child = _resourceCount, Margin = new Thickness(9,0), Padding = new Thickness(0,5),
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0) }, 2); return area;
+        _resources.Margin = new Thickness(0,6,0,0);
+        var browserScroll = new ScrollViewer { Content = new StackPanel { Children = { _projectBrowser, _assetBrowser, _legacyBrowserCaption, _resources } } };
+        BindBrowserBlankMenu(browserScroll);
+        ResourceBrowserLayout.Compose(area, tools, BuildBrowserTabs(), _search, browserScroll, _resourceCount, _packageCaption);
+        return area;
     }
     private void RefreshPackageCaption()
     {
-        _packageCaption.Text = "当前资源包 · " + (_path is null ? "尚未关联文件" : Path.GetFileName(_path));
+        _packageCaption.Text = (HasIndependentAsset ? "当前独立资产 · " : "当前资源包 · ") + (_path is null ? "尚未关联文件" : Path.GetFileName(_path));
         ToolTip.SetTip(_packageCaption, _path ?? "保存后关联当前项目 Entities 资源包。");
     }
     private static Button Command(string text, Action action, string? tip = null)

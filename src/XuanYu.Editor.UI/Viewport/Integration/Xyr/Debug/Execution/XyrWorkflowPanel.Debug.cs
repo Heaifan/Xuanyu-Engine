@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -19,7 +20,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private void HandleBreakpointKey(object? sender, KeyEventArgs e)
     {
-        if (e.Key != Key.F9 || e.KeyModifiers != KeyModifiers.None) return;
+        if (ShortcutBlocked(e) || !MatchesShortcut("xyr.breakpoint", e)) return;
         e.Handled = true;
         Run(() => { if (_selected is Guid id) ToggleBreakpoint(id); else Notice("请先选择指令。"); });
     }

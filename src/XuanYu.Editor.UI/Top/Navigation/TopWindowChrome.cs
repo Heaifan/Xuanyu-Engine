@@ -1,0 +1,47 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+
+namespace XuanYu.Editor.UI;
+
+internal static class TopWindowChrome
+{
+    internal static Control Create(Window owner, Grid titleRow)
+    {
+        owner.WindowDecorations = WindowDecorations.BorderOnly;
+        titleRow.Background = Brushes.Transparent;
+        titleRow.PointerPressed += (_, e) =>
+        {
+            if (!ReferenceEquals(e.Source, titleRow) ||
+                !e.GetCurrentPoint(titleRow).Properties.IsLeftButtonPressed) return;
+            if (e.ClickCount == 2) ToggleMaximize(owner);
+            else owner.BeginMoveDrag(e);
+            e.Handled = true;
+        };
+        var minimize = Button("—", "最小化", () => owner.WindowState = WindowState.Minimized);
+        var maximize = Button("□", "最大化 / 还原", () => ToggleMaximize(owner));
+        var close = Button("×", "关闭", () => owner.Close());
+        return new StackPanel { Orientation = Orientation.Horizontal,
+            VerticalAlignment = VerticalAlignment.Center, Spacing = 2,
+            Children = { minimize, maximize, close } };
+    }
+
+    private static void ToggleMaximize(Window owner) =>
+        owner.WindowState = owner.WindowState == WindowState.Maximized
+            ? WindowState.Normal : WindowState.Maximized;
+
+    private static Button Button(string content, string label, Action action)
+    {
+        var button = new Button { Content = content };
+        EditorControlStyles.ApplyButton(button);
+        button.Width = button.MinWidth = 32;
+        button.Height = button.MinHeight = 28;
+        button.Padding = new Thickness(0);
+        button.HorizontalContentAlignment = HorizontalAlignment.Center;
+        ToolTip.SetTip(button, label);
+        Avalonia.Automation.AutomationProperties.SetName(button, label);
+        button.Click += (_, _) => action();
+        return button;
+    }
+}

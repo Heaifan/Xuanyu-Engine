@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -17,7 +18,7 @@ internal sealed partial class XylMathPanel
         _graphCanvas.ConnectionDeleteRequested += () => Run(DeleteSelectedGraphWire);
         _graphCanvas.KeyDown += (_, e) =>
         {
-            if (e.Handled || e.Key != Key.Delete || e.KeyModifiers != KeyModifiers.None || IsGraphTextInput(e.Source)) return;
+            if (ShortcutBlocked(e) || !MatchesShortcut("edit.delete", e) || IsGraphTextInput(e.Source)) return;
             if (_graphCanvas.SelectedConnection >= 0) { e.Handled = true; Run(DeleteSelectedGraphWire); }
             else if (_graph.Nodes.FirstOrDefault(n => KeyOf(n) == _graphSelection) is { } node)
             { e.Handled = true; Run(() => DeleteGraphNode(node)); }

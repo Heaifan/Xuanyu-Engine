@@ -51,6 +51,29 @@ public sealed class test_XYA030XysAssetFiles
         Assert.Throws<ArgumentException>(() => resources.UpdateXysAsset(resources.Register(ordinary), document));
     }
 
+    [Fact]
+    public void EditDocumentSaveTracksIdentityAndFailure()
+    {
+        using var temp = new TestAssetProject();
+        var context = new ProjectContext();
+        context.Create(temp.Root, "测试");
+        var resources = context.Resources!;
+        string path = resources.CreateXysAsset(temp.Root, "资产", Document("property", "property.test", "初始"));
+        var (id, doc) = resources.OpenXysAsset(path);
+        Assert.Equal(resources.ReadIdentity(path), id);
+        doc.Edit(d => d["name"] = "修改");
+        Assert.Throws<InvalidOperationException>(() => resources.SaveXysAsset(Guid.NewGuid(), doc));
+        Assert.True(doc.IsDirty);
+        Assert.Equal("初始", resources.ReadXysAsset(path).Definition.GetProperty("name").GetString());
+        Assert.Equal(path, resources.SaveXysAsset(id, doc));
+        Assert.False(doc.IsDirty);
+        var reopened = resources.OpenXysAsset(path);
+        Assert.Equal(id, reopened.Id);
+        Assert.Equal("修改", reopened.Document.Asset.Definition.GetProperty("name").GetString());
+        Assert.True(doc.Undo());
+        Assert.True(doc.IsDirty);
+    }
+
     private static XysAssetDocument Document(string kind, string id, string name) =>
         XysAssetDocument.Parse(System.Text.Json.JsonSerializer.Serialize(new
         {

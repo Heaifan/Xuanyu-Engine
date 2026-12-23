@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -28,7 +29,7 @@ public sealed partial class EditorWindow
         BindToolPanel(workspace); BindExternalFileDrop();
         _leftPanel.ProjectPanel.ToolResourceOpenRequested += path =>
         {
-            if (TryOpenWorkflow(path) || TryOpenXylObject(path)) return;
+            if (TryOpenXysAsset(path) || TryOpenWorkflow(path) || TryOpenXylObject(path)) return;
             if (Path.GetExtension(path).Equals(".svg", StringComparison.OrdinalIgnoreCase)) _wb.SwitchTo(PageId.Tools);
             _xyv.OpenProjectToolResource(path);
         };
@@ -39,10 +40,14 @@ public sealed partial class EditorWindow
         _wb.Project.Changed += () => { BindToolPanel(workspace); SyncUI(); };
         AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (_wb.Project.Current is null || e.Handled) return;
-            if (IsWorkflowView && e.Key == Key.S && e.KeyModifiers == KeyModifiers.Control &&
+            if (e.Handled || TrySaveAllShortcut(e) || _wb.Project.Current is null) return;
+            if (IsWorkflowView && IsSaveShortcut(e) &&
                 _workflowHost.Content is XyrWorkflowPanel workflowPanel)
             { workflowPanel.SaveAsset(); e.Handled = true; return; }
+            if (ShortcutBlocked(e)) return;
+            if (IsWorkflowView && _workflowHost.Content is XyrWorkflowPanel closePanel)
+                closePanel.HandleCloseDocumentKey(this, e);
+            if (e.Handled) return;
             if (_leftPanel.ResourceDock.IsKeyboardFocusWithin) return;
             if (IsWorldEntityView) _xyv.HandleWorkspaceShortcut(e, _topBar, 2);
             else if (IsSimulationLabView) _xyv.HandleWorkspaceShortcut(e, _topBar, 3);

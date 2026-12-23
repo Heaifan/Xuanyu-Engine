@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylExperimentPanel
 {
     private const int AnalysisBarsPerPage = 12;
-    private void RenderAnalysisCharts(XylExperimentResult result, XylExperimentStatisticsResult report, StackPanel tools)
+    private void RenderAnalysisCharts(XylExperimentResult result, XylExperimentStatisticsResult report)
     {
         var models = report.Groups.GroupBy(g => g.ModelId)
             .Where(g => g.Any(c => c.Numeric.Count > 0)).ToArray();
@@ -30,7 +30,7 @@ internal sealed partial class XylExperimentPanel
         string[] kinds = ["均值柱状图", "样本折线图", "散点图", "直方图", "箱线图", "双变量热力图", "相关性分析"];
         row.Children.Add(AnalysisLabel("图表"));
         row.Children.Add(AnalysisSelect(kinds, _analysisChart, i => { _analysisChart = i; _analysisChartPage = 0; RenderResults(); }));
-        tools.Children.Add(row);
+        ShowChartSettings(row);
         var groups = model.ToArray();
         AddObjectSelection(result, groups, row);
         var selected = groups.Where(g => IsObjectShown(g.ObjectId)).ToArray();

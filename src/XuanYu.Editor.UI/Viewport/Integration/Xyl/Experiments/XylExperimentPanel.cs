@@ -40,7 +40,7 @@ internal sealed partial class XylExperimentPanel : Grid
     internal void Bind(ProjectContext context, LeftProjectPanel commands)
     { if (!ReferenceEquals(_resources, context.Resources)) End(); _resources = context.Resources; _commands = commands; }
     internal void End()
-    { _running?.Cancel(); _running = null; _resources = null; _commands = null; _session.Reset(); ResetExperimentPresentation(); Refresh(); MarkExperimentSaved(null); SetOperationNotice("等待导入对象或模型", neutral: true); }
+    { _running?.Cancel(); _running = null; _experimentAssetId = null; _resources = null; _commands = null; _session.Reset(); ResetExperimentPresentation(); Refresh(); MarkExperimentSaved(null); SetOperationNotice("等待导入对象或模型", neutral: true); }
     private void Run(Action action)
     { try { action(); } catch (Exception error) { _status("实验：" + error.Message); _summary.Text = error.Message; SetOperationNotice("操作失败：" + error.Message, error: true); } }
     private void Edit(Action action)
@@ -49,7 +49,7 @@ internal sealed partial class XylExperimentPanel : Grid
             throw new InvalidOperationException("请先应用或放弃实验副本。");
         var before = _session.State;
         action(); Refresh();
-        if (!ReferenceEquals(before, _session.State)) SetOperationNotice("实验配置已更新 · 原始资产不变"); }
+        if (!ReferenceEquals(before, _session.State)) AutoSaveExperiment(); }
     private static void Place(Grid grid, Control child, int row, int column)
     { SetRow(child, row); SetColumn(child, column); grid.Children.Add(child); }
     private static Button ButtonFor(string text, Action action)

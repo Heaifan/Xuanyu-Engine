@@ -7,10 +7,10 @@ public sealed partial class ProjectResources
     public XylCompiledMathModel CompileXylMathModel(XylMathModelDefinition definition, Guid? id = null) =>
         new XylAssetLoader(this).CompileMath(definition, id);
 
-    public string CreateXylMathModel(string name, XylMathModelDefinition definition)
+    public string CreateXylMathModel(string name, XylMathModelDefinition definition, string? parent = null)
     {
         var model = CompileXylMathModel(definition);
-        return CreateModelFile(name, XylModelExtension, XylMathModelJson.Serialize(model.Definition), syncMathName: true);
+        return CreateModelFile(name, XylModelExtension, XylMathModelJson.Serialize(model.Definition), syncMathName: true, parent: parent);
     }
 
     public string UpdateXylMathModel(Guid id, XylMathModelDefinition definition)

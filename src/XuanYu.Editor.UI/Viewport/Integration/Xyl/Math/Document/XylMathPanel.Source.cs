@@ -15,8 +15,8 @@ internal sealed partial class XylMathPanel
     private bool _syncing, _invalid;
 
     private Control BuildSource() => new EditorJsonSourceView(_source, _state, _position,
-        "模型 JSON", () => Run(() => { RequireSource(); Refresh(true); }), () => Refresh(true), _status);
-    private void WireSource() => EditorJsonSourceView.BindLive(_source, _timer, () =>
+        "模型 JSON", () => Run(() => { FlushSource(); RequireSource(); Refresh(true); }), () => Refresh(true), _status);
+    private void WireSource() => EditorJsonSourceView.BindConfirmed(_source, _timer, () =>
     {
         if (_syncing || _formDraft) return false;
         // TextChanged can arrive after a programmatic source update has completed.
@@ -24,9 +24,9 @@ internal sealed partial class XylMathPanel
         {
             SetTableReadOnly(false); Feedback("JSON 已同步", false); return false;
         }
-        SetTableReadOnly(true); Feedback("正在解析 JSON…", false);
+        SetTableReadOnly(true); Feedback("JSON 草稿 · Ctrl+Enter 确认", false);
         return true;
-    }, FlushSource, UpdatePosition);
+    }, () => Run(FlushSource), UpdatePosition);
     private void FlushSource()
     {
         _timer.Stop();
@@ -49,7 +49,9 @@ internal sealed partial class XylMathPanel
     }
     private void RequireSource()
     {
-        FlushSource();
+        if ((_source.Text ?? "") != _snapshot)
+            throw new InvalidOperationException("请先 Ctrl+Enter 确认或放弃 JSON 草稿。");
+        if (_inspectorPending?.Invoke() == true) _commitInspector?.Invoke();
         if (!_invalid && HasPendingNames) ApplyTable();
         if (_invalid || _formDraft) throw new InvalidOperationException("请先修复或放弃当前草稿。");
     }
@@ -64,7 +66,7 @@ internal sealed partial class XylMathPanel
         finally { _syncing = false; }
         string? field = _selectedField;
         RefreshTable(); IndexSource(); RefreshGraph(); RestoreGraphTableSelection(field);
-        UpdatePosition(); Feedback("JSON 已同步 · " + _session.Definition.Name, false);
+        UpdatePosition(); ReportModelSave();
     }
     private void UpdatePosition()
     {

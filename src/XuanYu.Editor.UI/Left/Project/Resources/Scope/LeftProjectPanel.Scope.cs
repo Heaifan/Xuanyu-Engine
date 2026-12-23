@@ -25,7 +25,7 @@ internal sealed partial class LeftProjectPanel
 
     private bool CanOpenToolResource(ProjectFileNode node) => !node.IsDirectory &&
         (!_wb.IsSimulating || node.Kind == ProjectResourceKind.XyrWorkflow) &&
-        Context.Resources is { } resources && (node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow ||
+        Context.Resources is { } resources && (node.Kind is ProjectResourceKind.XysAsset or ProjectResourceKind.XylObject or ProjectResourceKind.XylModel or ProjectResourceKind.XylCompositeModel or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow ||
         resources.Graphics.Contains(node.Path) && node.Kind == ProjectResourceKind.Vector || node.Kind == ProjectResourceKind.Json && resources.IsEntityPackageFile(node.Path));
 
     internal void RefreshToolTree(string? target)
@@ -37,6 +37,7 @@ internal sealed partial class LeftProjectPanel
 
     private void RevealOperationResult(string path)
     {
+        XylBrowserLocation?.Invoke(path);
         if (!_nodes.ContainsKey(path)) ClearSearchRequested?.Invoke();
         if (!_nodes.ContainsKey(path)) RevealAllRequested?.Invoke();
         if (_nodes.TryGetValue(path, out var item) && item.Tag is ProjectFileNode node) SelectResource(node);

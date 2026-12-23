@@ -6,14 +6,13 @@ namespace XuanYu.Editor.Xya;
 public sealed partial class ProjectResources
 {
     private string CreateExperimentProject(string name, XylExperimentAsset asset, bool rebind,
-        string? report = null, string? csv = null, string? svg = null)
+        string? report = null, string? csv = null, string? svg = null, string? parent = null)
     {
         name = ProjectFileFormats.CanonicalName(name.Trim());
         if (name.EndsWith(XylExperimentExtension, StringComparison.OrdinalIgnoreCase))
             name = name[..^XylExperimentExtension.Length];
         name = ProjectResourcePaths.FolderName(name);
-        string lab = EnsureBoundStarterFolder("Lab", FolderSystem.Xyl);
-        string projects = EnsureStarterFolder(lab, "Experiments");
+        string projects = parent ?? EnsureStarterFolder(EnsureBoundStarterFolder("Lab", FolderSystem.Xyl), "Experiments");
         string project = Destination(projects, name);
         RequireVacant(project);
         Directory.CreateDirectory(project);

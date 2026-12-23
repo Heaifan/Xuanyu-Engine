@@ -48,7 +48,7 @@ internal sealed partial class XyvPanel
                 Guid id = _sharedLibrary.GetOrCreateId(path);
                 if (form.Scope==0 && form.Mode==VectorExportKind.Original)
                 {
-                    _assetPages[source]=new(id,form.Range,form.Padding.Text??"5",form.Custom.Text??"",form.AssetKind);
+                    _assetPages[source]=new(id,form.Range,form.Padding.Text??"5",form.Custom.Text??"",form.AssetKind,source.Svg);
                     _symbolFolders[source]=_sharedLibrary.FolderOf(path);
                 }
                 dialog.Hide(); _libraryKind=VectorAssetLibrary.FolderKind(_sharedLibrary.FolderOf(path)); _libraryFolder=_sharedLibrary.FolderOf(path); _libraryPage=0;

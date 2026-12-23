@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Input;
 using XuanYu.Editor.Xyv;
@@ -18,7 +19,7 @@ internal sealed partial class XyvCanvas
     internal bool TryZoomShortcut(KeyEventArgs e)
     {
         if (IsWorkspaceGestureActive) return false;
-        if (e.KeyModifiers == KeyModifiers.Control && e.Key == Key.D0) { ResetZoom(); return true; }
+        if (MatchesShortcut("xyv.resetZoom", e)) { ResetZoom(); return true; }
         if (e.KeyModifiers is not (KeyModifiers.None or KeyModifiers.Shift)) return false;
         double factor = e.Key switch { Key.Add or Key.OemPlus => 1.2, Key.Subtract or Key.OemMinus => 1/1.2, _ => 0 };
         if (factor == 0) return false;
@@ -48,7 +49,7 @@ internal sealed partial class XyvPanel
     {
         base.OnKeyDown(e);
         if (e.Handled || !ReferenceEquals(Child,_vectorWorkspace)) return;
-        if (Avalonia.Controls.TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is Avalonia.Controls.TextBox) return;
+        if (IsShortcutTextInput(e)) return;
         if (_layers.IsKeyboardFocusWithin || (!_animationMode && _canvas.IsKeyboardFocusWithin))
         { if (TryLayerClipboard(e)) { e.Handled=true; return; } }
         if (!_animationMode && _layers.IsKeyboardFocusWithin)

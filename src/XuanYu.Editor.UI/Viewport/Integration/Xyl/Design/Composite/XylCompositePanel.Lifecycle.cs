@@ -7,7 +7,7 @@ internal sealed partial class XylCompositePanel
 {
     private void Save(bool copy)
     {
-        RequireSource();
+        Flush(); RequireSource();
         if (!copy && _session.AssetId is not null) { FinishSave(_session.Save(ResourcesOfModel)); return; }
         var name = new TextBox { Text = Definition.Name + (copy ? "_副本" : ""), MinWidth = 260 };
         _dialog(copy ? "另存为复合模型" : "保存复合模型", name, () =>
@@ -23,6 +23,12 @@ internal sealed partial class XylCompositePanel
         RequireSource();
         if (redo ? _session.Redo() : _session.Undo()) Refresh(true);
     }
+    private void AutoSaveComposite()
+    {
+        if (_resources is null || _session.AssetId is null || !_session.IsDirty) return;
+        try { _session.Save(_resources); Feedback("已保存复合模型 · " + Definition.Name, false); }
+        catch (Exception error) { Feedback("待保存 · " + error.Message, true); }
+    }
     private void Evaluate()
     {
         RequireSource(); var trace = _session.Evaluate(ResourcesOfModel);
@@ -33,4 +39,12 @@ internal sealed partial class XylCompositePanel
     }
     private static string Format(IReadOnlyDictionary<string, XylValue> values) =>
         string.Join(" · ", values.Select(v => $"{v.Key} = {XylEditRow.FormatValue(v.Value)}"));
+
+    internal void SaveCurrentAsset() => Run(() => Save(false));
+    internal void SaveBoundAsset(List<string> issues)
+    {
+        if (!HasPendingEdits) return;
+        if (_session.AssetId is null) { issues.Add("XYL 复合模型尚未绑定资产。"); return; }
+        Save(false);
+    }
 }

@@ -15,7 +15,7 @@ internal sealed partial class XysPanel
         {
             var entry = XysResourceEdits.Find(type[Entries(type)]!.AsArray(), _field);
             _inspector.Children.Add(ComponentInspectorHead(ResourceName(entry),
-                (isEnum ? "枚举成员 · " : "结构体字段 · ") + _field, "Nodes/file"));
+                isEnum ? "枚举成员" : "结构体字段", "Nodes/file"));
             var body = new StackPanel { Spacing = 8, Margin = new Thickness(11,11,11,13) };
             body.Children.Add(PropertyFormRow(isEnum ? "成员名称" : "字段名称", JsonInput(entry["name"], "name", true), 74, 12));
             body.Children.Add(PropertyFormRow(isEnum ? "成员 ID" : "字段 ID", ReadOnlyValue(_field), 74, 12));
@@ -33,7 +33,7 @@ internal sealed partial class XysPanel
         }
         else
         {
-            _inspector.Children.Add(ComponentInspectorHead(ResourceName(type), kind + " · " + _resource, "Types/code"));
+            _inspector.Children.Add(ComponentInspectorHead(ResourceName(type), kind, "Types/code"));
         }
         var owner = new StackPanel { Spacing = 8, Margin = new Thickness(11,11,11,13) };
         owner.Children.Add(PropertyFormRow("名称", ReadOnlyValue(ResourceName(type)), 74, 12));

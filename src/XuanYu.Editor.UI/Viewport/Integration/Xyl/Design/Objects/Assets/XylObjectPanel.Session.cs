@@ -29,7 +29,7 @@ internal sealed partial class XylObjectPanel
             _property = selected?.Properties.FirstOrDefault(p => p.Id == state?.Property)?.Id;
             LeftWidth = Math.Clamp(state?.LeftWidth ?? 242, 150, 480);
             _rightWidth = Math.Clamp(state?.RightWidth ?? 330, 220, 600);
-            SetViewMode(state is { ViewMode: >= 0 and <= 2 } ? state.ViewMode : 1);
+            SetViewMode(state is { ViewMode: >= 0 and <= 2 } ? state.ViewMode : 0);
             RenderRows(); Inspect(); SyncObjectSource();
         }
         finally { _restoring = false; }
@@ -48,7 +48,18 @@ internal sealed partial class XylObjectPanel
     }
     internal void CaptureRightWidth()
     {
-        if (_viewMode != 2 && ColumnDefinitions[2].ActualWidth >= 220)
+        if (ColumnDefinitions[2].ActualWidth >= 220)
             _rightWidth = ColumnDefinitions[2].ActualWidth;
+    }
+
+    internal void SaveBoundAssets(List<string> issues, Action<string, Action> attempt)
+    {
+        ApplyObjectSource(); RequireObjectClean(); _commitField?.Invoke(); _commitDescription?.Invoke();
+        var assets = RequireAssets();
+        foreach (var item in _objects.Objects.ToArray())
+        {
+            if (!assets.IsLinked(item.Id)) { issues.Add("XYL 对象：" + item.Name + " 尚未绑定资产。"); continue; }
+            if (!assets.IsSaved(item)) attempt("XYL 对象：" + item.Name, () => FinishAssetSave(assets.Save(item.Id)));
+        }
     }
 }

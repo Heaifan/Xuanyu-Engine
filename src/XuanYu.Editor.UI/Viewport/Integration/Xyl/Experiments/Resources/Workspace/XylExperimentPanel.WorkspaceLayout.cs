@@ -34,6 +34,7 @@ internal sealed partial class XylExperimentPanel
             if (_showNodes) _graphRatio = .7; else _tableRatio = .4;
             ApplyMaterialLayout();
         }, RoutingStrategies.Tunnel);
+        _materialSplitter.PointerReleased += (_, _) => { CaptureMaterialRatio(); AutoSaveExperiment(); };
         WireWorkspaceTitle(_resultPane, WorkspaceMode.Results);
         if (_tableMaterials is Grid table)
             foreach (var pane in table.Children) WireWorkspaceTitle(pane, WorkspaceMode.Prepare);
@@ -60,7 +61,7 @@ internal sealed partial class XylExperimentPanel
         if (mode == _workspaceMode) return;
         CaptureMaterialRatio();
         _workspaceMode = mode;
-        ApplyMaterialLayout();
+        ApplyMaterialLayout(); AutoSaveExperiment();
     }
     private void CaptureMaterialRatio()
     {

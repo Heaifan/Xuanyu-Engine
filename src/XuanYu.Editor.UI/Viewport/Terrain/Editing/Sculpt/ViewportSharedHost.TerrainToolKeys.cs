@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
@@ -8,14 +9,12 @@ public sealed partial class ViewportSharedHost
 {
     private bool TryTerrainToolKey(KeyEventArgs e)
     {
-        bool ctrl = e.KeyModifiers.HasFlag(KeyModifiers.Control);
-        bool shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
-        if (ctrl && e.Key == Key.Z)
+        if (MatchesShortcut("edit.undo", e))
         {
-            if (shift) _wb.RedoTerrain(); else _wb.UndoTerrain();
+            _wb.UndoTerrain();
             return true;
         }
-        if (ctrl && e.Key == Key.Y) { _wb.RedoTerrain(); return true; }
+        if (IsRedoShortcut(e)) { _wb.RedoTerrain(); return true; }
         if (e.KeyModifiers != KeyModifiers.None) return false;
         if (e.Key == Key.D1) { _wb.SelectTerrainElevationTool(false); return true; }
         if (e.Key == Key.D2) { _wb.SelectTerrainSmoothTool(); return true; }

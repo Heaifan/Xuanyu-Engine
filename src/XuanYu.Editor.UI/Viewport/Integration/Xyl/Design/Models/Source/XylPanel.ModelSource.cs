@@ -11,12 +11,12 @@ internal sealed partial class XylPanel
     private JsonSourceIndex? _modelSourceIndex;
 
     private Control BuildModelSourceView() => new EditorJsonSourceView(_source, _modelSourceState,
-        _modelSourcePosition, "模型 JSON", () => Run(() => { RequireClean(); Refresh(true); }),
+        _modelSourcePosition, "模型 JSON", () => Run(() => { FlushModelSource(); RequireClean(); Refresh(true); }),
         () => Refresh(true), Status);
 
     private void WireModelSource()
     {
-        EditorJsonSourceView.BindLive(_source, _modelSourceTimer, () =>
+        EditorJsonSourceView.BindConfirmed(_source, _modelSourceTimer, () =>
         {
             if (_syncing || _formDraft) return false;
             if ((_source.Text ?? "") == _sourceSnapshot)
@@ -25,8 +25,8 @@ internal sealed partial class XylPanel
                 return false;
             }
             _sourceInvalid = true; SetFormReadOnly(true);
-            ModelSourceFeedback("正在解析 JSON…", false); return true;
-        }, FlushModelSource, () => { UpdateModelSourcePosition(); SelectModelFromSource(); });
+            ModelSourceFeedback("JSON 草稿 · Ctrl+Enter 确认", false); return true;
+        }, () => Run(FlushModelSource), () => { UpdateModelSourcePosition(); SelectModelFromSource(); });
         BindModelRootField(_name, "name"); BindModelRootField(_description, "description");
     }
     private void FlushModelSource()

@@ -3,14 +3,13 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylObjectPanel
 {
     private Action? _commitField;
     private Func<bool>? _fieldPending;
-    private TextBox Field(Guid id, Guid? property, string field, Func<string> current, Action<string> apply, bool bold = false)
+    private TextBox Field(Guid id, Guid? property, string field, Func<string> current, Action<string> apply, bool bold = false, bool inspector = false)
     {
         var box = new TextBox { Text = current(), MinWidth = 0, Padding = new Thickness(4, 0),
             BorderThickness = new Thickness(0), Background = Brushes.Transparent,
@@ -21,44 +20,45 @@ internal sealed partial class XylObjectPanel
         void Commit()
         {
             if (_rendering) return;
-            try
-            {
-                var text = box.Text ?? "";
-                if (text == current()) return;
-                RequireObjectClean(); apply(text); box.Text = current(); ObjectChanged(); LocateObjectField(id, property, field); _status("对象数据已更新。");
-            }
-            catch (Exception error) { box.Text = current(); _status(error.Message); }
+            var text = box.Text ?? "";
+            if (text == current()) return;
+            RequireObjectClean(); RequireEditable(id); apply(text);
+            ObjectChanged(id, field == "name" && property is null); box.Text = current();
+            if (inspector) { RenderRows(); _commitField = Commit; _fieldPending = () => (box.Text ?? "") != current(); }
+            else Inspect();
+            LocateObjectField(id, property, field); _status("对象数据已更新。");
         }
         box.GotFocus += (_, _) =>
         { Select(id, property, field); _commitField = Commit; _fieldPending = () => (box.Text ?? "") != current(); };
         box.AddHandler(PointerPressedEvent, (_, _) => Select(id, property, field), RoutingStrategies.Tunnel);
         box.LostFocus += (_, _) =>
-        { if (_commitField == (Action)Commit) { _commitField = null; _fieldPending = null; } Commit(); };
+        {
+            if (_rendering) return;
+            Run(Commit);
+            if (_commitField == (Action)Commit && box.Text == current())
+            { _commitField = null; _fieldPending = null; }
+        };
         box.KeyDown += (_, e) =>
         {
-            if (e.Key == Key.Enter) { Commit(); e.Handled = true; }
+            if (e.Key == Key.Enter) { Run(Commit); e.Handled = true; }
             else if (e.Key == Key.Escape) { box.Text = current(); e.Handled = true; }
         };
         return box;
-    }
-    private void AddObject()
-    {
-        RequireObjectClean();
-        Guid id = _objects.AddObject(); _expanded.Add(id);
-        _search.Text = ""; RenderRows(); Select(id, null); SyncObjectSource(); _status("已新建对象。");
     }
     private void AddProperty()
     {
         RequireObjectClean();
         Guid id = _selected ?? throw new InvalidOperationException("请先选择对象。");
+        RequireEditable(id);
         Guid property = _objects.AddProperty(id); _expanded.Add(id);
-        _search.Text = ""; RenderRows(); Select(id, property); SyncObjectSource(); _status("已添加属性。");
+        _search.Text = ""; RenderRows(); Select(id, property); SyncObjectSource(); SaveEditedObject(id); RefreshAssetSummary(); _status("已添加属性。");
     }
     private void RemoveSelected()
     {
         RequireObjectClean();
         Guid id = _selected ?? throw new InvalidOperationException("请先选择对象或属性。");
         bool unloading = _property is null;
+        if (!unloading) RequireEditable(id);
         if (unloading && _assets?.IsLinked(id) == true && _assets.IsSaved(_objects.Get(id)) == false)
         {
             _assetCommands!.ShowPrompt("移出对象", "对象有未保存修改。移出将丢弃修改，磁盘文件不变。", null,
@@ -77,12 +77,13 @@ internal sealed partial class XylObjectPanel
             else
             {
                 if (_assets is { } assets && assets.IsLinked(id)) assets.Unload(id); else _objects.RemoveObject(id);
-                _expanded.Remove(id); _selected = null;
+                _expanded.Remove(id); _selected = _objects.Objects.FirstOrDefault()?.Id;
             }
             _inspector.Children.Clear(); _rows.Children.Clear();
         }
         finally { _rendering = false; }
-        RenderRows(); Inspect(); SyncObjectSource(); PersistWorkspace(); _status(unloading ? "已移出工作台，磁盘资产保持不变。" : "已删除选中属性，请保存所属对象。");
+        RenderRows(); Inspect(); SyncObjectSource(); PersistWorkspace();
+        if (!unloading) { SaveEditedObject(id); RefreshAssetSummary(); } _status(unloading ? "已移出工作台，磁盘资产保持不变。" : "已删除选中属性。");
     }
     private void Toggle(Guid id)
     {

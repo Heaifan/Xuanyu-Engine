@@ -2,7 +2,7 @@ using XuanYu.Editor.Pages;
 
 namespace XuanYu.Editor.Xya;
 
-public enum ProjectResourceScope { All, World, Terrain, Simulation, Graphics, Entities, Workflow }
+public enum ProjectResourceScope { All, World, Terrain, Simulation, Graphics, Entities, Workflow, Xys, Xyv, Xyl, Xyr }
 
 public static class ProjectWorkspaceScope
 {
@@ -19,6 +19,7 @@ public static class ProjectWorkspaceScope
     {
         var result = new HashSet<string>(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
         result.Add(root.Path);
+        if (ProjectProfessionalResourceScope.TryInclude(root, scope, result)) return result;
         if (scope == ProjectResourceScope.Workflow)
         {
             foreach (var child in root.Children) IncludeWorkflow(child, false, true, result);
@@ -61,11 +62,11 @@ public static class ProjectWorkspaceScope
             if (branch == ProjectResourceScope.All && node.Children.Count == 0) included = true;
         }
         else if (scope == ProjectResourceScope.Entities)
-            included = node.IsXysPackage;
+            included = node.IsXysPackage || node.Kind == ProjectResourceKind.XysAsset;
         else if (!included)
             included = scope switch
             {
-                ProjectResourceScope.World => node.Kind == ProjectResourceKind.Scene || node.IsXysPackage,
+                ProjectResourceScope.World => node.Kind is ProjectResourceKind.Scene or ProjectResourceKind.XysAsset || node.IsXysPackage,
                 ProjectResourceScope.Terrain => node.Kind == ProjectResourceKind.Elevation,
                 ProjectResourceScope.Graphics => node.Kind == ProjectResourceKind.Vector,
                 ProjectResourceScope.Simulation => node.Kind is ProjectResourceKind.XylObject or ProjectResourceKind.XylExperiment or ProjectResourceKind.XyrWorkflow || ProjectResourceTypes.IsXylModel(node.Kind),

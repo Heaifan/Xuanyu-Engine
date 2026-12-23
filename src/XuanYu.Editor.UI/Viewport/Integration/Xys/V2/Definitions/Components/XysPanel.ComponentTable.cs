@@ -21,7 +21,6 @@ internal sealed partial class XysPanel
             Background = EditorTheme.AccentSoft, Child = PropertyGlyph("Types/data", 20) };
         var name = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         name.Children.Add(PropertyText(ResourceName(component), 20, EditorTheme.TextMain, true));
-        name.Children.Add(PropertyText(_resource, 11, EditorTheme.TextSub));
         var line = new Grid { ColumnDefinitions = new("40,*,Auto"), ColumnSpacing = 12, Height = 48 };
         Place(line, icon, 0); Place(line, name, 0, 1);
         Place(line, PropertyText($"{count} 个属性引用", 12, EditorTheme.Accent), 0, 2);

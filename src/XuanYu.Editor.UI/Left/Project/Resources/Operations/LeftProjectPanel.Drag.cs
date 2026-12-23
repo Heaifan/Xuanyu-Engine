@@ -10,6 +10,7 @@ internal sealed partial class LeftProjectPanel
     private PointerPressedEventArgs? _dragPress;
     private ProjectFileNode? _dragNode;
     private Point _dragOrigin;
+    private Control? _dragAnchor;
     private string? _dragToken;
     private ProjectResources? _dragResources;
     internal string? GraphicDragPath(IDataTransfer data) => _graphicsBrowserEnabled && _dragToken is not null &&
@@ -22,30 +23,25 @@ internal sealed partial class LeftProjectPanel
         ReferenceEquals(_dragResources, Context.Resources) && _dragNode is { } node &&
         IsExperimentObject(node) && data.TryGetText() == _dragToken ? node.Path : null;
     private static bool IsExperimentObject(ProjectFileNode node) => node.Kind == ProjectResourceKind.XylObject;
-    private void BindResourceHeader(Control header, ProjectFileNode node)
+    private void BindResourceHeader(Control header, ProjectFileNode node, bool browser = false)
     {
         header.PointerPressed += (_, e) =>
         {
             var point = e.GetCurrentPoint(header);
             if (point.Properties.IsRightButtonPressed)
             {
-                if (_nodes.TryGetValue(node.Path, out var item) && !item.IsSelected) SelectResource(node, false);
+                if (!browser && _nodes.TryGetValue(node.Path, out var item) && !item.IsSelected) SelectResource(node, false);
                 return;
             }
             _dragPress = null; _dragNode = null;
-            if (!point.Properties.IsLeftButtonPressed || ReferenceEquals(node, Snapshot) ||
+            if (!point.Properties.IsLeftButtonPressed || Context.Resources is not { } resources || Path.GetRelativePath(resources.Project.RootPath, node.Path) == "." ||
                 node.Kind == ProjectResourceKind.ProjectManifest) return;
             if (!CanManageFiles && (!_graphicsBrowserEnabled || node.Kind != ProjectResourceKind.Vector) &&
                 !ProjectResourceTypes.IsXylModel(node.Kind) && !IsExperimentObject(node)) return;
-            _dragPress = e; _dragNode = node; _dragOrigin = e.GetPosition(_projectTree);
+            _dragPress = e; _dragNode = node; _dragAnchor = header; _dragOrigin = e.GetPosition(header);
         };
         if (!node.IsDirectory) return;
-        header.Tapped += (_, e) => ExpandFolderHeader(node, e);
-        header.DoubleTapped += (_, e) =>
-        {
-            ExpandFolderHeader(node, e);
-            e.Handled = true;
-        };
+        if (!browser) BindFolderExpansion(header, node);
         DragDrop.SetAllowDrop(header, true);
         DragDrop.AddDragOverHandler(header, (_, e) =>
         {
@@ -83,9 +79,9 @@ internal sealed partial class LeftProjectPanel
     private async void ResourcePointerMoved(object? sender, PointerEventArgs e)
     {
         if (_dragPress is not { } press || _dragNode is null || _dragToken is not null) return;
-        if (!e.GetCurrentPoint(_projectTree).Properties.IsLeftButtonPressed || _wb.IsSimulating)
+        if (!e.GetCurrentPoint(_dragAnchor!).Properties.IsLeftButtonPressed || _wb.IsSimulating)
         { _dragPress = null; _dragNode = null; return; }
-        var position = e.GetPosition(_projectTree);
+        var position = e.GetPosition(_dragAnchor!);
         if (Math.Abs(position.X - _dragOrigin.X) < 6 && Math.Abs(position.Y - _dragOrigin.Y) < 6) return;
         _dragPress = null; _dragResources = Context.Resources;
         _dragToken = Guid.NewGuid().ToString("N");

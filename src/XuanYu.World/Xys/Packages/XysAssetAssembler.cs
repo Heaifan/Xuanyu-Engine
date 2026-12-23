@@ -52,7 +52,7 @@ public sealed partial class XysAssetAssembler
     }
 
     private string Reference(JsonNode? node, string kind) =>
-        Guid.TryParse(node?.GetValue<string>(), out var guid) && guid != Guid.Empty
+        _reverse ? ReverseReference(node, kind) : Guid.TryParse(node?.GetValue<string>(), out var guid) && guid != Guid.Empty
             ? Visit(guid, kind) : throw new InvalidDataException($"无效 {kind} GUID 引用：{node}");
 
     private void ConvertDefinition(string kind, JsonObject node)

@@ -10,6 +10,8 @@ internal sealed partial class ProjectWorkspaceCenter
     private Control XylObjectPreview(ProjectFileNode node)
     {
         var item = XylExperimentJson.DeserializeObject(System.IO.File.ReadAllText(node.Path));
+        if (item.XysTemplateId is Guid source)
+            return PreviewSection("XYS 绑定对象", Detail("来源 GUID：" + source.ToString("D") + "\n打开 XYL 对象工作台查看最新组件与属性。"));
         var types = item.Properties.Select(p => p.Value.IsBoolean ? "boolean" : "float64").Distinct();
         var panel = new StackPanel { Spacing = 12 };
         panel.Children.Add(PreviewStats(("对象名称", item.Name), ("属性数量", item.Properties.Count.ToString()),

@@ -32,4 +32,20 @@ public sealed class test_XYL02BR03History
         resources.Delete(path); Assert.True(assets.Reconcile()); Assert.False(doc.CanUndo);
         Assert.Empty(doc.Objects); Assert.False(File.Exists(path));
     }
+    [Fact]
+    public void SavingLinkedObjectPreservesUndoAndRedoOnDisk()
+    {
+        using var temp = new TestAssetProject(); var context = new ProjectContext();
+        context.Create(temp.Root, "History"); var resources = context.Resources!;
+        var doc = new XylObjectEditDocument(); var assets = new XylObjectAssets(resources, doc);
+        Guid id = doc.AddObject(), p = doc.AddProperty(id); string path = assets.Save(id);
+        Guid identity = assets.AssetId(id)!.Value;
+        doc.SetValue(id, p, "5"); assets.Save(id);
+        doc.SetValue(id, p, "8"); assets.Save(id);
+        Assert.True(doc.Undo()); assets.Save(id);
+        Assert.Equal(5d, resources.OpenXylObject(path).Object.Properties.Single().Value.AsNumber());
+        Assert.True(doc.Redo()); assets.Save(id);
+        Assert.Equal(8d, resources.OpenXylObject(path).Object.Properties.Single().Value.AsNumber());
+        Assert.Equal(identity, resources.ReadIdentity(path));
+    }
 }

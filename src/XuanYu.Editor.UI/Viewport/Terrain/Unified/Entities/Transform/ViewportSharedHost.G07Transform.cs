@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Input;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.Preview;
@@ -18,8 +19,10 @@ public sealed partial class ViewportSharedHost
             else if (e.Key == Key.Enter) FinishG07Drag(true);
             return true;
         }
-        if (!CanUseEntityGizmo || e.KeyModifiers != KeyModifiers.None ||
-            e.Key is not (Key.G or Key.R or Key.S or Key.B)) return false;
+        if (TryWorldToolShortcut(e)) return true;
+        if (!CanUseEntityGizmo ||
+            !(e.KeyModifiers == KeyModifiers.None && e.Key is (Key.G or Key.S or Key.B) ||
+              e.KeyModifiers == KeyModifiers.Shift && e.Key == Key.R)) return false;
         var item = _wb.Scene.Selected!;
         if (e.Key == Key.B && !item.IsGeographic) return false;
         if (e.Key == Key.B) GroundSelectedG07Entity(item.Id);
@@ -27,6 +30,17 @@ public sealed partial class ViewportSharedHost
         {
             Key.R => GeoGizmoMode.Rotate, Key.S => GeoGizmoMode.Scale, _ => GeoGizmoMode.Translate
         });
+        return true;
+    }
+
+    private bool TryWorldToolShortcut(KeyEventArgs e)
+    {
+        if (_wb.IsSimulating || _wb.CurrentId != PageId.World) return false;
+        if (MatchesShortcut("view.select", e)) _wb.SetG07TranslateMode(false);
+        else if (MatchesShortcut("view.move", e)) _wb.SetG07TranslateMode(true);
+        else if (MatchesShortcut("view.rotate", e)) _wb.SetG07GizmoMode(GeoGizmoMode.Rotate);
+        else if (MatchesShortcut("view.scale", e)) _wb.SetG07GizmoMode(GeoGizmoMode.Scale);
+        else return false;
         return true;
     }
 

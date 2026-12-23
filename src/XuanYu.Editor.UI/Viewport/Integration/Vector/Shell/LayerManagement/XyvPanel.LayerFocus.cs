@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using XuanYu.Editor.Xyv;
@@ -20,7 +21,7 @@ internal sealed partial class XyvPanel
         ConfigureTopButton(_soloVector, "隔离", "M1 8 Q8 0 15 8 Q8 16 1 8 Z M6 6 H10 V10 H6 Z");
         ToolTip.SetTip(_soloVector, "隔离选中图层 / 恢复（小键盘 /）");
         _soloVector.Click += (_, _) => ToggleLayerSolo(); bar.Children.Add(_soloVector);
-        _canvas.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Divide && e.KeyModifiers == Avalonia.Input.KeyModifiers.None) { ToggleLayerSolo(); e.Handled = true; } };
+        _canvas.KeyDown += (_, e) => { if (!ShortcutBlocked(e) && MatchesShortcut("xyv.solo", e)) { ToggleLayerSolo(); e.Handled = true; } };
     }
     private void ToggleLayerSolo()
     {

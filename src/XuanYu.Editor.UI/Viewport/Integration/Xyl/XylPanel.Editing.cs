@@ -15,14 +15,15 @@ internal sealed partial class XylPanel
             if (changed) _source.Text = _document.Source;
             _sourceSnapshot = _source.Text ?? "";
             _formDraft = false; _source.IsReadOnly = false;
+            foreach (var row in _parameterRows.Concat(_outputRows)) row.AcceptName();
         }
         finally { _syncing = false; }
         IndexModelSource(); RefreshModelViews(); RestoreModelSelection();
-        ModelSourceFeedback("模型已同步 · " + _document.Model.Definition.Name, false);
+        ReportLegacySave();
     }
     private void RequireValidSource()
     {
-        FlushModelSource();
+        if ((_source.Text ?? "") != _sourceSnapshot) throw new InvalidOperationException("请先 Ctrl+Enter 确认 JSON 草稿。");
         if (_sourceInvalid) throw new InvalidOperationException("请先修复或放弃 JSON 草稿。");
     }
     private void History(bool redo)
@@ -45,13 +46,13 @@ internal sealed partial class XylPanel
     private void AddParameter(XylModelParameter p)
     {
         var row = new XylEditRow(p.Name, XylEditRow.FormatValue(p.DefaultValue), p.Unit, p.Description, null, MarkForm,
-            r => Run(() => { RequireValidSource(); _parameterRows.Remove(r); _parameters.Children.Remove(r); MarkForm(); }));
+            r => Run(() => { RequireValidSource(); _parameterRows.Remove(r); _parameters.Children.Remove(r); MarkForm(); }), commitName: true);
         _parameterRows.Add(row); _parameters.Children.Add(row); BindModelRow(row, "parameters"); row.EditUnitRequested += EditModelUnit;
     }
     private void AddOutput(XylModelOutput o)
     {
         var row = new XylEditRow(o.Name, o.Expression, o.Unit, o.Description, o.IsBoolean, MarkForm,
-            r => Run(() => { RequireValidSource(); _outputRows.Remove(r); _outputs.Children.Remove(r); MarkForm(); }));
+            r => Run(() => { RequireValidSource(); _outputRows.Remove(r); _outputs.Children.Remove(r); MarkForm(); }), commitName: true);
         _outputRows.Add(row); _outputs.Children.Add(row); BindModelRow(row, "outputs"); row.EditUnitRequested += EditModelUnit; row.EditFormulaRequested += EditModelFormula;
     }
     private void AddDefaultParameter()

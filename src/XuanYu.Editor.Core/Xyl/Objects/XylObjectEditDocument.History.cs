@@ -18,6 +18,7 @@ public sealed partial class XylObjectEditDocument
     public bool Undo() => MoveHistory(_undo, _redo);
     public bool Redo() => MoveHistory(_redo, _undo);
     internal void AddLoadedDefinition(XylExperimentObject item) { _objects.Add(item); ClearHistory(); }
+    internal void ReplaceLoaded(XylExperimentObject item) { _objects.Replace(item); ClearHistory(); }
     public void ClearHistory() { _undo.Clear(); _redo.Clear(); }
     private bool MoveHistory(Stack<string> from, Stack<string> to)
     {

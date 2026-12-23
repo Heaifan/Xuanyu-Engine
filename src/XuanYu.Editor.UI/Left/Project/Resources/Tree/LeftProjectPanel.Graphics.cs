@@ -35,6 +35,11 @@ internal sealed partial class LeftProjectPanel
     private Control GraphicFileCaption(ProjectFileNode node)
     {
         var row = (Grid)FileCaption(node.Name);
+        if (node.Kind == ProjectResourceKind.XysAsset)
+        {
+            row.Children.RemoveAt(0);
+            row.Children.Insert(0, LeftSvgIcon.CreateFile(node));
+        }
         if (!_graphicsBrowserEnabled || node.Kind != ProjectResourceKind.Vector || Context.Resources is not { } resources ||
             !resources.Graphics.Contains(node.Path)) return row;
         try

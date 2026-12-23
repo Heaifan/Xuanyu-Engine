@@ -7,7 +7,7 @@ internal sealed partial class XylExperimentPanel
 {
     private async void Start()
     {
-        if (_localModelEditor is not null) { _status("请先应用或放弃实验模型副本。"); return; }
+        if (_localModelEditor is not null || _localObjectEditor is not null) { _status("请先应用或放弃实验副本。"); return; }
         if (_running is not null) { _status("实验正在运行。"); return; }
         XylExperimentPlan plan;
         try { ApplySettings(); plan = _session.Plan(); }
@@ -33,11 +33,11 @@ internal sealed partial class XylExperimentPanel
             _progress.Value = result.Samples.Count;
             _progressText.Text = $"{(result.Cancelled ? "已取消" : "已完成")} · {result.Samples.Count} / {result.PlannedRuns}";
             _status("实验：" + _progressText.Text); RenderResults();
-            SetOperationNotice($"已添加实验记录 · {_history.Records.Count} 条 · Ctrl+S 保存");
+            SetOperationNotice($"已添加实验记录 · {_history.Records.Count} 条");
             if (!result.Cancelled) SetWorkspaceMode(WorkspaceMode.Results);
         }
         catch (Exception e)
         { if (ReferenceEquals(_running, cancellation)) { _status("实验失败：" + e.Message); _progressText.Text = e.Message; } }
-        finally { if (ReferenceEquals(_running, cancellation)) _running = null; }
+        finally { if (ReferenceEquals(_running, cancellation)) { _running = null; AutoSaveExperiment(); } }
     }
 }
