@@ -16,20 +16,7 @@ internal sealed partial class RightTerrainInspector
 
     private void AddPair(string name, string value)
     {
-        var row = new Grid
-        {
-            ColumnDefinitions = new("74,*"), ColumnSpacing = 4,
-            MinHeight = 24
-        };
-        var label = new TextBlock
-        {
-            Text = name,
-            FontSize = 11,
-            Foreground = EditorTheme.TextSub,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-        };
-        ToolTip.SetTip(label, name);
+        var row = EditorInspectorRows.Create(name, 74, 24, fontSize: 11);
         var data = new TextBlock
         {
             Text = value,
@@ -39,7 +26,6 @@ internal sealed partial class RightTerrainInspector
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
         };
         Grid.SetColumn(data, 1);
-        row.Children.Add(label);
         row.Children.Add(data);
         _rows.Children.Add(row);
     }

@@ -65,10 +65,9 @@ internal sealed partial class XysPanel
     }
     private static Control PropertyFormRow(string label, Control input, double width, double size)
     {
-        var row = new Grid { ColumnDefinitions = new("Auto,*") };
-        row.ColumnDefinitions[0].Width = new GridLength(width); row.ColumnSpacing = 4;
-        row.MinHeight = 28; input.HorizontalAlignment = HorizontalAlignment.Stretch;
-        Place(row, PropertyText(label, size, EditorTheme.TextSub), 0); Place(row, input, 0, 1); return row;
+        var row = EditorInspectorRows.Create(label, width, 28, fontSize: size);
+        input.HorizontalAlignment = HorizontalAlignment.Stretch;
+        Place(row, input, 0, 1); return row;
     }
     private static Control ReadOnlyValue(string text) => new Border
     {

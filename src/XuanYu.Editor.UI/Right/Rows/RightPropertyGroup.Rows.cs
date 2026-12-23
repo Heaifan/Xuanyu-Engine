@@ -56,21 +56,6 @@ public sealed partial class RightPropertyGroup
         Action<float> onChanged, float step = 0.1f) =>
         _rows.Children.Add(new RightNumberField(name, value, step, onChanged));
 
-    private static Grid CreateRow(string name)
-    {
-        var grid = new Grid
-        {
-            Height = 24,
-            Margin = new Thickness(8, 0), ColumnSpacing = 4,
-            ColumnDefinitions = new ColumnDefinitions("74,*")
-        };
-        grid.Children.Add(new TextBlock
-        {
-            Text = name, Classes = { EditorDisplayStyles.HintClass },
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis
-        });
-        ToolTip.SetTip(grid.Children[0], name);
-        return grid;
-    }
+    private static Grid CreateRow(string name) =>
+        EditorInspectorRows.Create(name, 74, 24, margin: new Thickness(8, 0), fixedHeight: true);
 }

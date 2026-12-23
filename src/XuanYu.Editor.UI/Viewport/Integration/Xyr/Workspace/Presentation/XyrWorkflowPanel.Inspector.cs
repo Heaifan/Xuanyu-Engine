@@ -65,9 +65,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control InspectorField(string label, Control value)
     {
-        var row = new Grid { ColumnDefinitions = new("76,*"), ColumnSpacing = 6, MinHeight = 28 };
-        var caption = Text(label); caption.Foreground = EditorTheme.TextSub;
-        caption.TextTrimming = TextTrimming.CharacterEllipsis; row.Children.Add(caption);
+        var row = EditorInspectorRows.Create(label, 76, 28, spacing: 6);
         Place(row, value, 1); return row;
     }
 
