@@ -69,7 +69,7 @@ internal sealed partial class LeftProjectPanel
                 foreach (var node in nodes) _wb.Log.Write($"[XYA/删除] {node.Path}");
                 return null;
             });
-        });
+        }, dangerous: true);
         return Task.CompletedTask;
     }
 

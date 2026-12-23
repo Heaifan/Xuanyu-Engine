@@ -7,7 +7,8 @@ namespace XuanYu.Editor.UI.Left;
 internal sealed partial class LeftProjectPanel
 {
     internal void ShowPrompt(string title, string message, Control? input,
-        string confirmLabel, Action commit, Control? anchor = null, double maxWidth = 360, Action<Action>? bindConfirm = null)
+        string confirmLabel, Action commit, Control? anchor = null, double maxWidth = 360, Action<Action>? bindConfirm = null,
+        bool dangerous = false)
     {
         var content = new StackPanel { Spacing = 8, MaxWidth = maxWidth };
         content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
@@ -18,6 +19,7 @@ internal sealed partial class LeftProjectPanel
         var confirm = new Button { Content = confirmLabel, IsDefault = input is TextBox { AcceptsReturn: false } };
         EditorControlStyles.ApplyButton(cancel);
         EditorControlStyles.ApplyButton(confirm);
+        if (dangerous) EditorDangerButtonStyle.Apply(confirm);
         var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         footer.Children.Add(cancel); footer.Children.Add(confirm);
         var dialog = new CenteredEditorDialog { Title = title, Content = content, Footer = footer };

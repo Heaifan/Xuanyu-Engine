@@ -21,8 +21,19 @@ public static class EditorButtonPalette
     public static readonly IBrush SelectedPressed = Make("#C6DFFA");
     public static readonly IBrush SelectedForeground = Make("#176BC4");
 
+    public static readonly IBrush Danger = Make("#FFFFFF");
+    public static readonly IBrush DangerHover = Make("#FDEBED");
+    public static readonly IBrush DangerPressed = Make("#F8D5D9");
+    public static readonly IBrush DangerForeground = Make("#B42332");
+    public static readonly IBrush DangerBorder = Make("#DDB5BA");
+
     internal static void Configure(bool dark)
     {
+        Set(Danger, dark ? "#30363F" : "#FFFFFF");
+        Set(DangerHover, dark ? "#482C32" : "#FDEBED");
+        Set(DangerPressed, dark ? "#60353D" : "#F8D5D9");
+        Set(DangerForeground, dark ? "#FF929A" : "#B42332");
+        Set(DangerBorder, dark ? "#75444C" : "#DDB5BA");
         Set(Normal, dark ? "#30363F" : "#F6F7F9");
         Set(Hover, dark ? "#3A434F" : "#E9EDF2");
         Set(Pressed, dark ? "#465260" : "#DCE3EB");
