@@ -37,10 +37,15 @@ internal sealed partial class XylExperimentPanel
                 { _history.Rename(info.Id, name.Text ?? ""); NotifyHistoryChanged(); Rebuild(); })));
                 actions.Children.Add(AnalysisButton(info.Pinned ? "取消保留" : "保留", info.Pinned, () => Run(() =>
                 { _history.SetPinned(info.Id, !info.Pinned); NotifyHistoryChanged(); Rebuild(); })));
-                if (!info.Pinned) actions.Children.Add(AnalysisButton("删除", false, () =>
+                if (!info.Pinned)
+                {
+                    var delete = AnalysisButton("删除", false, () =>
                     commands.ShowPrompt("删除实验记录", $"永久删除记录：{info.Name}？确认后自动保存。", null,
                         "删除", () => { bool wasActive = _history.Active?.Info.Id == info.Id;
-                            _history.Remove(info.Id); if (wasActive) ApplyHistorySelection(); else NotifyHistoryChanged(); Rebuild(); }, list)));
+                            _history.Remove(info.Id); if (wasActive) ApplyHistorySelection(); else NotifyHistoryChanged(); Rebuild(); }, list, dangerous: true));
+                    EditorDangerButtonStyle.Apply(delete);
+                    actions.Children.Add(delete);
+                }
                 string time = info.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss") ?? "时间未知（旧版结果）";
                 string summary = $"{time} · {(result.Cancelled ? "已取消" : "完成")} {result.Samples.Count}/{result.PlannedRuns} · 失败 {result.Samples.Count(s => !s.Succeeded)} · 种子 {result.Seed}";
                 list.Children.Add(new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),

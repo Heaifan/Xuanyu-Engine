@@ -19,9 +19,7 @@ internal sealed partial class XylExperimentPanel
     {
         var button = ButtonFor(text, action); button.Margin = new Thickness(2);
         button.Padding = new Thickness(9, 3); button.MinHeight = 28;
-        if (selected) { button.Background = XylExperimentPalette.Experiment.Header;
-            button.Foreground = XylExperimentPalette.Experiment.Accent;
-            button.BorderBrush = XylExperimentPalette.Experiment.Accent; }
+        TopToolRow.Paint(button, selected);
         return button;
     }
 
