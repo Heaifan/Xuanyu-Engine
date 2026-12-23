@@ -44,14 +44,12 @@ internal sealed partial class XysPanel
     };
     private Control PropertyCard(string title, string key, StackPanel body)
     {
-        var arrow = new ContentControl { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
-        var caption = new Grid { ColumnDefinitions = new("*,Auto") };
-        Place(caption, PropertyText(title, 13, EditorTheme.TextMain, true), 0); Place(caption, arrow, 0, 1);
-        var header = new Button { Content = caption }; EditorContainerLayout.ConfigureFoldHeader(header);
+        var arrow = EditorInspectorStyles.Arrow();
+        var header = EditorInspectorStyles.Heading(title, arrow);
         void Paint()
         {
             body.IsVisible = !_collapsedInspector.Contains(key);
-            arrow.Content = LeftSvgIcon.Create(body.IsVisible ? "Controls/chevron-down" : "Controls/chevron-right", 12);
+            EditorInspectorStyles.SetArrow(arrow, body.IsVisible);
         }
         header.Click += (_, _) => { if (!_collapsedInspector.Add(key)) _collapsedInspector.Remove(key); Paint(); };
         Paint();
