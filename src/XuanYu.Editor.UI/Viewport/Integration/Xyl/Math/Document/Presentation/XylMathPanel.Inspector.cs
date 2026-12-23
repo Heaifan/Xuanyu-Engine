@@ -53,6 +53,8 @@ internal sealed partial class XylMathPanel
         }};
         if (!input) fields.Children.Add(GraphButton("公式编辑器", () => EditFormula(row)));
         fields.Children.Add(GraphButton("单位选择", () => EditUnit(row)));
-        _mathInspector.Children.Add(fields);
+        var group = new XuanYu.Editor.UI.Right.RightPropertyGroup("参数与说明");
+        group.AddControl(fields);
+        _mathInspector.Children.Add(group);
     }
 }

@@ -77,12 +77,16 @@ internal sealed partial class XylObjectPanel
         var grid = EditorInspectorRows.Create(label);
         Cell(grid, value, 1); return grid;
     }
-    private static Control Group(string title, params Control[] fields)
+    private readonly Dictionary<string, bool> _inspectorExpanded = [];
+
+    private Control Group(string title, params Control[] fields)
     {
         var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
         foreach (var field in fields) body.Children.Add(field);
         var group = new XuanYu.Editor.UI.Right.RightPropertyGroup(title);
         group.AddControl(body);
+        if (_inspectorExpanded.TryGetValue(title, out bool expanded)) group.SetExpanded(expanded);
+        group.ExpandedChanged += value => _inspectorExpanded[title] = value;
         return group;
     }
 }
