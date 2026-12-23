@@ -18,10 +18,20 @@ public sealed partial class TileMonitorWindow
 
     private static Button IconButton(string name, string hint)
     {
-        var button = new Button { Content = TileMonitorSvgIcons.Create(name),
-            Padding = new Thickness(7, 3), MinWidth = 32 };
+        var button = new Button();
+        EditorToolStyles.ApplyButton(button);
+        button.Padding = new Thickness(7, 3); button.MinWidth = 32;
+        SetIcon(button, name);
         ToolTip.SetTip(button, hint);
         return button;
+    }
+
+    private static void SetIcon(Button button, string name)
+    {
+        var icon = (Avalonia.Controls.Shapes.Path)TileMonitorSvgIcons.Create(name);
+        icon.Bind(Avalonia.Controls.Shapes.Path.StrokeProperty,
+            new Avalonia.Data.Binding(nameof(Button.Foreground)) { Source = button });
+        button.Content = icon;
     }
 
     private Control BuildTimelineControls()
@@ -80,8 +90,8 @@ public sealed partial class TileMonitorWindow
         _export.IsEnabled = count > 0;
         _record.IsEnabled = _history is not null;
         bool recording = _history?.IsRecording == true;
-        _record.Content = TileMonitorSvgIcons.Create(recording
-            ? "Transport/pause" : "Transport/record");
+        EditorToolStyles.Paint(_record, recording);
+        SetIcon(_record, recording ? "Transport/pause" : "Transport/record");
         ToolTip.SetTip(_record, recording ? "暂停录制" : "开始录制");
         _positionText.Text = count > 0
             ? $"{_cursor + 1} / {count} · {(recording ? "录制中" : "已暂停")}" : "0 / 0";
