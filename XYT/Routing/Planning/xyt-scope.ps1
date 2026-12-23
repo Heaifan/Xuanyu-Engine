@@ -18,7 +18,7 @@ function Get-XytIntegrationTestType {
 function Get-XytScope {
     param([string]$Path)
     switch -Regex ($Path) {
-        '^src/XuanYu\.Editor\.Core/Vector/.+\.cs$|^src/XuanYu\.Editor\.UI/Viewport/Integration/Vector/.+\.cs$|^tests/XuanYu\.Integration\.Tests/Editing/Vector/(?:.*/)?test_XYV[^/]*\.cs$' {
+        '^src/XuanYu\.Editor\.Core/Vector/.+\.cs$|^src/(?:XYUI/)?XuanYu\.Editor\.UI/Viewport/Integration/Vector/.+\.cs$|^tests/XuanYu\.Integration\.Tests/Editing/Vector/(?:.*/)?test_XYV[^/]*\.cs$' {
             'Integration:test_XYV'; return
         }
         '^src/XuanYu\.Editor\.Core/Preview/Terrain/Sculpt/.+\.cs$' {
@@ -41,7 +41,7 @@ function Get-XytScope {
             }
             $project; return
         }
-        '^src/XuanYu\.Editor\.Core/Project/Catalog/.+\.cs$|^src/XuanYu\.Editor\.Core/Project/Resources/Operations/ProjectResources\.Xys\.cs$|^src/XuanYu\.Editor\.UI/Viewport/Integration/Xys/.+\.cs$' {
+        '^src/XuanYu\.Editor\.Core/Project/Catalog/.+\.cs$|^src/XuanYu\.Editor\.Core/Project/Resources/Operations/ProjectResources\.Xys\.cs$|^src/(?:XYUI/)?XuanYu\.Editor\.UI/Viewport/Integration/Xys/.+\.cs$' {
             'World'; 'Render'
             'Integration:test_XYA'; 'Integration:test_XYL'; 'Integration:test_XYR'
             'Integration:test_XYS'; 'Integration:test_XYV'; return
@@ -55,7 +55,7 @@ function Get-XytScope {
         '^src/XuanYu\.(Runtime|Platform)/' {
             'World'; 'Render'; 'Simulation'; 'Integration'; return
         }
-        '^src/XuanYu\.(Render|Render\.Vulkan|Editor|Editor\.Core|Editor\.UI)/|^assets/vector/' {
+        '^src/XuanYu\.(Render|Render\.Vulkan|Editor|Editor\.Core|Editor\.UI)/|^src/XYUI/XuanYu\.(UI|Editor\.UI)/|^assets/vector/' {
             'World'; 'Render'; 'Integration'; return
         }
     }

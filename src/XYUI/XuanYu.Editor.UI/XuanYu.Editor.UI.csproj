@@ -10,10 +10,10 @@
     <PackageReference Include="Silk.NET.DXGI" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\XuanYu.Editor.Core\XuanYu.Editor.Core.csproj" />
-    <ProjectReference Include="..\XuanYu.World\XuanYu.World.csproj" />
-    <ProjectReference Include="..\XuanYu.Render\XuanYu.Render.csproj" />
-    <ProjectReference Include="..\XuanYu.Render.Vulkan\XuanYu.Render.Vulkan.csproj" />
+    <ProjectReference Include="..\..\XuanYu.Editor.Core\XuanYu.Editor.Core.csproj" />
+    <ProjectReference Include="..\..\XuanYu.World\XuanYu.World.csproj" />
+    <ProjectReference Include="..\..\XuanYu.Render\XuanYu.Render.csproj" />
+    <ProjectReference Include="..\..\XuanYu.Render.Vulkan\XuanYu.Render.Vulkan.csproj" />
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="Assets\Left\**\*.svg" />

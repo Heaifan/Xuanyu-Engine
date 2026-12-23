@@ -74,8 +74,8 @@ $plan = New-RoutePlan @('src/XuanYu.Editor.Core/Project/Resources/Operations/Pro
 Assert-Route ($plan.Jobs.Count -eq 3 -and ($plan.Jobs | Where-Object Project -eq 'Integration').Filter -eq '') 'Other project resources conservative fallback'
 $xysPaths = @(
     'src/XuanYu.Editor.Core/Project/Resources/Operations/ProjectResources.Xys.cs'
-    'src/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysWorkspace.cs'
-    'src/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Source.cs'
+    'src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysWorkspace.cs'
+    'src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Source.cs'
 )
 $want = 'FullyQualifiedName~test_XYA|FullyQualifiedName~test_XYL|FullyQualifiedName~test_XYR|FullyQualifiedName~test_XYS|FullyQualifiedName~test_XYV'
 foreach ($path in $xysPaths) {

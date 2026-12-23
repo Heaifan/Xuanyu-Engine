@@ -25,7 +25,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XuanYu.Render.Vulkan", "src
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XuanYu.Editor.Core", "src\XuanYu.Editor.Core\XuanYu.Editor.Core.csproj", "{5FC158AC-729C-4649-831C-551681D409D2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XuanYu.Editor.UI", "src\XuanYu.Editor.UI\XuanYu.Editor.UI.csproj", "{B29C5A9C-0099-450E-AD55-870B3BD92543}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XuanYu.Editor.UI", "src\XYUI\XuanYu.Editor.UI\XuanYu.Editor.UI.csproj", "{B29C5A9C-0099-450E-AD55-870B3BD92543}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XuanYu.Map", "src\XuanYu.Map\XuanYu.Map.csproj", "{F13C4402-DDAB-4E70-98F4-7C5C01AC33F0}"
 EndProject
