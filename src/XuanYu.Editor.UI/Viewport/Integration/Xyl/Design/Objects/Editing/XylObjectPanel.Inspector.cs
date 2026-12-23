@@ -74,15 +74,15 @@ internal sealed partial class XylObjectPanel
         VerticalAlignment = VerticalAlignment.Center };
     private static Control Row(string label, Control value)
     {
-        var grid = new Grid { ColumnDefinitions = new("76,*"), MinHeight = 26 };
-        grid.Children.Add(new TextBlock { Text = label, Foreground = EditorTheme.TextSub,
-            VerticalAlignment = VerticalAlignment.Center });
+        var grid = EditorInspectorRows.Create(label);
         Cell(grid, value, 1); return grid;
     }
     private static Control Group(string title, params Control[] fields)
     {
         var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
         foreach (var field in fields) body.Children.Add(field);
-        return EditorContainerLayout.Section(title, body);
+        var group = new XuanYu.Editor.UI.Right.RightPropertyGroup(title);
+        group.AddControl(body);
+        return group;
     }
 }
