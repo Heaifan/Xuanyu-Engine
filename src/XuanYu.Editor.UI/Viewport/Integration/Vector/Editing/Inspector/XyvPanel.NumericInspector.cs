@@ -34,7 +34,7 @@ internal sealed partial class XyvPanel
     }
 
     private Control NumericInspectorInput(TextBox input, Action<float> apply, decimal step, string unit = "") =>
-        EditorNumericInput.Wrap(input, step, unit, () => Run(() =>
+        EditorNumericInput.Wrap(input, direction => EditorNumericSteps.Float(input, (float)step, direction), unit, () => Run(() =>
         {
             if (!TransformNumber.TryParse(input.Text, out float value))
                 throw new InvalidOperationException("请输入有效数字。");

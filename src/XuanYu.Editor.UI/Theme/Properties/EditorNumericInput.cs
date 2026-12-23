@@ -1,4 +1,5 @@
-using System.Globalization;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -8,14 +9,14 @@ namespace XuanYu.Editor.UI;
 
 internal static class EditorNumericInput
 {
-    internal static Control Wrap(TextBox input, decimal step, string unit = "", Action? commit = null)
+    internal static Control Wrap(TextBox input, Action<double> adjust, string unit = "", Action? commit = null)
     {
         input.Height = input.MinHeight = 24;
         input.MinWidth = 0;
         input.Padding = new Thickness(3, 0);
         input.TextAlignment = TextAlignment.Right;
         var row = new Grid { ColumnDefinitions = new("18,*,Auto,18"), Height = 24 };
-        row.Children.Add(Button("−", () => Adjust(input, -step, commit)));
+        row.Children.Add(Button("−", () => Step(-1)));
         Grid.SetColumn(input, 1); row.Children.Add(input);
         if (unit.Length != 0)
         {
@@ -23,9 +24,12 @@ internal static class EditorNumericInput
                 FontSize = 11, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0) };
             Grid.SetColumn(suffix, 2); row.Children.Add(suffix);
         }
-        var plus = Button("+", () => Adjust(input, step, commit));
+        var plus = Button("+", () => Step(1));
         Grid.SetColumn(plus, 3); row.Children.Add(plus);
+        EditorNumericGesture.Attach(input, adjust, commit);
         return row;
+
+        void Step(double direction) { adjust(direction); commit?.Invoke(); }
     }
 
     private static Button Button(string text, Action click)
@@ -37,11 +41,4 @@ internal static class EditorNumericInput
         return button;
     }
 
-    private static void Adjust(TextBox input, decimal step, Action? commit)
-    {
-        if (!decimal.TryParse(input.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value))
-            return;
-        input.Text = (value + step).ToString(CultureInfo.InvariantCulture);
-        commit?.Invoke();
-    }
 }

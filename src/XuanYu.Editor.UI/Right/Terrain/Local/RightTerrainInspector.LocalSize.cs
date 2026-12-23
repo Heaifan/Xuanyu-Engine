@@ -51,7 +51,7 @@ internal sealed partial class RightTerrainInspector
             FontSize = 11, Height = 27
         };
         var row = EditorInspectorRows.Create(label);
-        var editor = EditorNumericInput.Wrap(input, 0.1m, "m");
+        var editor = EditorNumericInput.Wrap(input, direction => EditorNumericSteps.Float(input, 0.1f, direction), "m");
         Grid.SetColumn(editor, 1);
         row.Children.Add(editor);
         _rows.Children.Add(row);

@@ -6,13 +6,12 @@ internal sealed partial class RightNumberField
 {
     private void OnPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (_editing ||
-            !e.GetCurrentPoint(_surface).Properties.IsLeftButtonPressed)
+        if (!e.GetCurrentPoint(_surface).Properties.IsLeftButtonPressed)
             return;
         _pressed = true;
         _dragged = false;
         _startX = e.GetPosition(_surface).X;
-        _startValue = _value;
+        _startValue = _editing && TransformNumber.TryParse(_edit.Text, out float typed) ? typed : _value;
         e.Pointer.Capture(_surface);
         e.Handled = true;
     }
@@ -39,7 +38,8 @@ internal sealed partial class RightNumberField
         bool wasDrag = _dragged;
         FinishPointerScrub();
         if (e.Pointer.Captured == _surface) e.Pointer.Capture(null);
-        if (!wasDrag) BeginEdit();
+        if (!wasDrag && !_editing) BeginEdit();
+        else if (!wasDrag) _edit.SelectAll();
         e.Handled = true;
     }
 
