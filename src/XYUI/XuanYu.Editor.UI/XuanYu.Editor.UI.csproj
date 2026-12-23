@@ -10,6 +10,7 @@
     <PackageReference Include="Silk.NET.DXGI" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\XuanYu.UI\XuanYu.UI.csproj" />
     <ProjectReference Include="..\..\XuanYu.Editor.Core\XuanYu.Editor.Core.csproj" />
     <ProjectReference Include="..\..\XuanYu.World\XuanYu.World.csproj" />
     <ProjectReference Include="..\..\XuanYu.Render\XuanYu.Render.csproj" />
