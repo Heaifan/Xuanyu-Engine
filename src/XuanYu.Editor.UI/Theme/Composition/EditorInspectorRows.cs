@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI;
 
 internal static class EditorInspectorRows
 {
-    internal static Grid Create(string label, double labelWidth, double height,
+    internal static Grid Create(string label, double labelWidth = 80, double height = 26,
         double spacing = 4, double? fontSize = null, Thickness margin = default,
         bool fixedHeight = false)
     {

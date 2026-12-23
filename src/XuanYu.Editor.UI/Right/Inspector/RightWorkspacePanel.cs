@@ -10,7 +10,6 @@ public class RightWorkspacePanel : Border
     private readonly Dictionary<string, bool> _expanded = [];
     private readonly Func<string, int, Control>? _iconFactory;
     private readonly RightInspectorTabs? _entityTabs;
-
     public RightWorkspacePanel(Func<string, int, Control>? iconFactory = null, bool entityTabs = false)
     {
         _iconFactory = iconFactory;
@@ -18,16 +17,7 @@ public class RightWorkspacePanel : Border
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1);
         CornerRadius = EditorControlStyles.Radius;
-        var heading = WorkspacePanelHeader.Create("属性检查器");
-        var title = heading.Child!;
-        var actions = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 4 };
-        heading.Child = null;
-        actions.Children.Add(title);
-        var expand = CreateFoldAction("全部展开", true);
-        var collapse = CreateFoldAction("全部折叠", false);
-        Grid.SetColumn(expand, 1); Grid.SetColumn(collapse, 2);
-        actions.Children.Add(expand); actions.Children.Add(collapse);
-        heading.Child = actions;
+        var heading = CreateHeader();
         var scroll = EditorInspectorStyles.Scroll(_body);
         var root = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(heading, Dock.Top);
@@ -37,7 +27,6 @@ public class RightWorkspacePanel : Border
         Child = root;
         Show(null);
     }
-
     public void Show(RightInspectorSnapshot? snapshot,
         Action<bool>? setVisible = null, Control? transformEditor = null,
         RightPropertyGroup? beforeDisplay = null, Control? displayEditor = null,
@@ -66,7 +55,20 @@ public class RightWorkspacePanel : Border
         if (beforeDisplay is not null) _body.Children.Add(beforeDisplay);
         if (displayEditor is null) AddDisplay(snapshot, setVisible, null);
     }
-
+    private Border CreateHeader()
+    {
+        var heading = WorkspacePanelHeader.Create("属性检查器");
+        var title = heading.Child!;
+        var actions = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 4 };
+        heading.Child = null;
+        actions.Children.Add(title);
+        var expand = CreateFoldAction("全部展开", true);
+        var collapse = CreateFoldAction("全部折叠", false);
+        Grid.SetColumn(expand, 1); Grid.SetColumn(collapse, 2);
+        actions.Children.Add(expand); actions.Children.Add(collapse);
+        heading.Child = actions;
+        return heading;
+    }
     private Button CreateFoldAction(string title, bool expanded)
     {
         var button = new Button { Content = title };
@@ -78,9 +80,7 @@ public class RightWorkspacePanel : Border
         };
         return button;
     }
-
     protected void ShowBasicProperties() => _entityTabs?.SelectBasic();
-
     private void AddDisplay(RightInspectorSnapshot snapshot, Action<bool>? setVisible, Control? editor)
     {
         if (snapshot.Visible is not bool visible || setVisible is null) return;
@@ -89,7 +89,6 @@ public class RightWorkspacePanel : Border
         if (editor is not null) display.AddControl(editor);
         _body.Children.Add(display);
     }
-
     protected RightPropertyGroup CreateGroup(string title)
     {
         var group = new RightPropertyGroup(title, _iconFactory);
