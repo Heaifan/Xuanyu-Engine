@@ -44,6 +44,10 @@ internal sealed partial class TerrainWorkspaceToolbar
             Content = icon, Focusable = false, BorderThickness = new Thickness(0),
             HorizontalContentAlignment = HorizontalAlignment.Center,
             VerticalContentAlignment = VerticalAlignment.Center };
+        EditorToolStyles.ApplyButton(button);
+        button.Width = button.Height = button.MinHeight = 32;
+        button.Padding = new Thickness(0);
+        button.BorderThickness = new Thickness(0);
         ToolTip.SetTip(button, label);
         button.Click += (_, _) => action();
         _tools.Children.Add(button);

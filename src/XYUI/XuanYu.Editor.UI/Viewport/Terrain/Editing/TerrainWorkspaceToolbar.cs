@@ -55,8 +55,7 @@ internal sealed partial class TerrainWorkspaceToolbar : Grid
 
     private static void Paint(Button button, bool active)
     {
-        button.Background = active ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
-        button.Foreground = active ? EditorTheme.Accent : EditorTheme.TextMain;
+        EditorToolStyles.Paint(button, active);
         if (button.Content is Avalonia.Controls.Shapes.Path icon)
             icon.Stroke = button.Foreground;
     }
