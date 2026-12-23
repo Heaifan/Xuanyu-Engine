@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using Avalonia.Media;
 using XuanYu.Editor.Pages;
 using XuanYu.Editor.UI.Top.Persistence;
 using XuanYu.Editor.UI.Top.Simulation;
@@ -63,15 +62,7 @@ internal sealed partial class TopToolRow : Border
         return button;
     }
 
-    internal static void StyleButton(Button button)
-    {
-        EditorControlStyles.ApplyButton(button);
-        button.Focusable = false;
-        button.Resources["ButtonBackgroundDisabled"] = Brushes.Transparent;
-        button.Resources["ButtonBorderBrushDisabled"] = Brushes.Transparent;
-        button.Resources["ButtonForegroundDisabled"] = EditorTheme.TextMuted;
-        Paint(button, false);
-    }
+    internal static void StyleButton(Button button) => EditorToolStyles.ApplyButton(button);
     private static void AddUnavailable(StackPanel panel, params string[] labels) { foreach (string label in labels) Add(panel, label).IsVisible = false; }
     private static void Divide(StackPanel panel) => panel.Children.Add(EditorContainerLayout.Divider());
 
