@@ -1,5 +1,11 @@
 namespace XuanYu.Editor.UI;
 
+public enum EditorDensity
+{
+    Compact,
+    Standard
+}
+
 public static class EditorSpacing
 {
     public const double Xs = 4;
@@ -9,13 +15,10 @@ public static class EditorSpacing
     public const double Xl = 16;
     public const double Xxl = 20;
 
-    public const double InspectorLabelWidth = 64;
-    public const double InspectorLabelControlGap = Md;
-    public const double InspectorRowGap = Xs;
-    public const double InspectorGroupGap = Lg;
-    public const double InspectorPadding = Md;
-
-    public const double StandardInspectorRowGap = Md;
-    public const double StandardInspectorGroupGap = Xl;
-    public const double StandardInspectorPadding = Lg;
+    public static EditorDensity Density { get; set; } = EditorDensity.Compact;
+    public static double InspectorLabelWidth => Density == EditorDensity.Compact ? 64 : 80;
+    public static double InspectorLabelControlGap => Md;
+    public static double InspectorRowGap => Density == EditorDensity.Compact ? Xs : Md;
+    public static double InspectorGroupGap => Density == EditorDensity.Compact ? Lg : Xl;
+    public static double InspectorPadding => Density == EditorDensity.Compact ? Md : Lg;
 }
