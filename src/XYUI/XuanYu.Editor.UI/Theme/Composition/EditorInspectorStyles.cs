@@ -24,7 +24,8 @@ public static class EditorInspectorStyles
     public static Border Empty(string text = "未选中对象") => new()
     {
         Height = 40, Padding = new Thickness(4, 0),
-        Child = new TextBlock { Text = text, FontSize = 12, Foreground = EditorTheme.TextMuted,
+        Child = new TextBlock { Text = text, FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Secondary, Foreground = EditorTheme.TextMuted,
             TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis }
     };
@@ -49,9 +50,9 @@ public static class EditorInspectorStyles
 
     internal static Button Heading(string title, ContentControl arrow)
     {
-        var caption = new TextBlock { Text = title, FontSize = EditorControlStyles.FontSize,
-            Foreground = EditorTheme.TextMain, FontWeight = FontWeight.SemiBold,
-            VerticalAlignment = VerticalAlignment.Center,
+        var caption = new TextBlock { Text = title, FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorControlStyles.FontSize, Foreground = EditorTheme.TextMain,
+            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis };
         var heading = new Grid { ColumnDefinitions = new("14,*"), ColumnSpacing = 4,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
