@@ -16,6 +16,7 @@ internal sealed partial class TopToolRow
         var labEntry = new Button { Content = new ToolBrandIcon(3) { Width = 20, Height = 22 },
             Height = 28, MinHeight = 28, HorizontalAlignment = HorizontalAlignment.Stretch };
         StyleButton(labEntry);
+        labEntry.Height = labEntry.MinHeight = 28;
         ToolTip.SetTip(labEntry, "打开数学实验视图");
         labEntry.Click += (_, _) => open();
         _openSimulationLab = labEntry;

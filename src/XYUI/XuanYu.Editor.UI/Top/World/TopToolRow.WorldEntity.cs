@@ -16,6 +16,7 @@ internal sealed partial class TopToolRow
         var entry = new Button { Content = ToolBrandIcon.Row("XYS 实体编辑"),
             Height = 28, MinHeight = 28, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
         StyleButton(entry);
+        entry.Height = entry.MinHeight = 28;
         ToolTip.SetTip(entry, "编辑实体模板、组件与属性");
         entry.Click += (_, _) => open();
         _openWorldEntity = entry;

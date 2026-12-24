@@ -16,6 +16,7 @@ internal sealed partial class TopToolRow
         var entry = new Button { Content = new ToolBrandIcon(4) { Width = 20, Height = 22 },
             Height = 28, MinHeight = 28, HorizontalAlignment = HorizontalAlignment.Stretch };
         StyleButton(entry);
+        entry.Height = entry.MinHeight = 28;
         ToolTip.SetTip(entry, "打开机制工作流编辑视图");
         entry.Click += (_, _) => open();
         _openWorkflow = entry;
