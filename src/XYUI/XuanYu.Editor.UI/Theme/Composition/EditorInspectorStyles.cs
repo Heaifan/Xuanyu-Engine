@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorInspectorStyles
 {
-    public const double GroupGap = 6, HeaderHeight = EditorContainerStyles.HeaderHeight;
+    public const double GroupGap = EditorSpacing.InspectorGroupGap, HeaderHeight = EditorContainerStyles.HeaderHeight;
 
     public static StackPanel CreateBody() => new()
     { Spacing = GroupGap, HorizontalAlignment = HorizontalAlignment.Stretch };
