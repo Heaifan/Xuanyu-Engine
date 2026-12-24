@@ -36,7 +36,7 @@ internal sealed partial class LeftTerrainPanel
         Grid.SetColumn(expander, 1); grid.Children.Add(expander);
         Control icon = iconKey == "Nodes/folder" ? LeftSvgIcon.CreateBoundFolder(null) : LeftSvgIcon.Create(iconKey);
         Grid.SetColumn(icon, 2); grid.Children.Add(icon);
-        text.FontFamily = new FontFamily("Microsoft YaHei UI");
+        text.FontFamily = EditorFontStyles.Ui;
         text.VerticalAlignment = VerticalAlignment.Center;
         text.TextTrimming = TextTrimming.CharacterEllipsis;
         Grid.SetColumn(text, 3); grid.Children.Add(text);
