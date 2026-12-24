@@ -27,6 +27,7 @@ public static class EditorFeedbackStyles
         {
             Setters =
             {
+                new Setter(ToolTip.ShowOnDisabledProperty, true),
                 new Setter(ToolTip.PlacementProperty, PlacementMode.Custom),
                 new Setter(
                     ToolTip.CustomPopupPlacementCallbackProperty,
