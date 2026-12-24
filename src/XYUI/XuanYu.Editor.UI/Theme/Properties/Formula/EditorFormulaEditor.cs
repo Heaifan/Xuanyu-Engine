@@ -26,7 +26,7 @@ internal sealed partial class EditorFormulaEditor : StackPanel
         _variableNames = variableNames ?? variables.Keys.ToArray();
         _deferMissingValues = deferMissingValues;
         Spacing = 8; Width = 720;
-        _expression.Text = expression; _expression.FontFamily = new FontFamily("Microsoft YaHei");
+        _expression.Text = expression; _expression.FontFamily = EditorFontStyles.Ui;
         Children.Add(BuildEditorLayout());
         var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8 };
         _feedback.VerticalAlignment = VerticalAlignment.Center;
