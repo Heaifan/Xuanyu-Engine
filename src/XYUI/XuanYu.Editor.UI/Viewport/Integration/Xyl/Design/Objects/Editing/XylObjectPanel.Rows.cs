@@ -19,29 +19,32 @@ internal sealed partial class XylObjectPanel
             _commitField = null; _fieldPending = null; _rows.Children.Clear(); _rowViews.Clear(); _objectHeader.Children.Clear();
             string search = _search.Text ?? "";
             RefreshAssetSummary();
-            foreach (var obj in _objects.Objects.Where(o => o.Id == _selected))
+            foreach (var obj in _objects.Objects)
             {
                 ObjectRow(obj);
+                if (!_expanded.Contains(obj.Id) && search.Length == 0) continue;
                 if (Bound(obj.Id)) { RenderBoundRows(obj.Id); continue; }
                 bool match = obj.Name.Contains(search, StringComparison.OrdinalIgnoreCase);
                 var properties = obj.Properties.Where(p => match || p.Name.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (!match && properties.Length == 0) continue;
                 for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i]);
             }
-            _empty.IsVisible = _selected is null || _rows.Children.Count == 0; _empty.Content = _empty.IsVisible ? (_selected is null ? EmptyObjects(search) : Caption(search.Length > 0 ? "没有匹配属性" : "暂无属性 · 使用上方添加属性")) : null;
+            _empty.IsVisible = _rows.Children.Count == 0; _empty.Content = _empty.IsVisible ? (_selected is null ? EmptyObjects(search) : Caption(search.Length > 0 ? "没有匹配属性" : "暂无属性 · 使用上方添加属性")) : null;
             PaintRows(); }
         finally { _rendering = false; }
     }
     private void ObjectRow(XylExperimentObject obj)
     {
-        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("0,24,*") };
+        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("24,24,*") };
+        var fold = new Button { Content = _expanded.Contains(obj.Id) ? "⌄" : "›" }; TopToolRow.StyleButton(fold);
+        fold.Click += (_, _) => Run(() => Toggle(obj.Id)); Cell(name, fold, 0);
         Cell(name, LeftSvgIcon.Create("Types/xyl-object", 14), 1);
         var field = Field(obj.Id, null, "name", () => _objects.Get(obj.Id).Name, text => _objects.Rename(obj.Id, text), true);
         field.IsReadOnly = Bound(obj.Id);
-        field.FontSize = 18; field.Foreground = EditorTheme.TextMain; Cell(name, field, 2);
+        field.Foreground = EditorTheme.TextMain; Cell(name, field, 2);
         Cell(grid, name, 0); Cell(grid, Caption($"{obj.Properties.Count} 项"), 1);
         Cell(grid, Caption(Bound(obj.Id) ? "XYS 绑定" : "独立对象"), 2);
-        _objectHeader.Children.Add(new Border { Child = grid, Padding = new Thickness(8), Background = EditorTheme.PanelBg, ContextMenu = ObjectMenu(obj.Id, null) });
+        Append(grid, obj.Id, null);
     }
     private void PropertyRow(Guid id, XylExperimentProperty property)
     {
@@ -77,7 +80,7 @@ internal sealed partial class XylObjectPanel
         if (_rendering) return;
         if (_selected == id && _property == property) { LocateObjectSource(field); return; }
         if (!_sourceDraft) _commitDescription?.Invoke();
-        bool switched = _selected != id; _selected = id; _property = property;
-        if (switched) RenderRows(); else PaintRows(); Inspect(); LocateObjectSource(field); PersistWorkspace();
+        _selected = id; _property = property;
+        PaintRows(); Inspect(); LocateObjectSource(field); PersistWorkspace();
     }
 }
