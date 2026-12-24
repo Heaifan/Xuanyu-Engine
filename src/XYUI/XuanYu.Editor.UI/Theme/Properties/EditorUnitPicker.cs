@@ -34,7 +34,7 @@ internal sealed class EditorUnitPicker : StackPanel
         var search = new TextBox { PlaceholderText = "搜索单位名称或符号" };
         var rows = new ListBox { Height = 234 };
         var table = new StackPanel { Spacing = 3, Children = { UnitLine("单位名称", "符号", "分类", true), rows } };
-        var categoryPanel = new StackPanel { Spacing = 3, Children = { new TextBlock { Text = "分类", FontSize = 12 }, category } };
+        var categoryPanel = new StackPanel { Spacing = 3, Children = { new TextBlock { Text = "分类", FontSize = EditorFontStyles.Secondary, FontFamily = EditorFontStyles.Ui }, category } };
         var body = new Grid { ColumnDefinitions = new("104,*"), ColumnSpacing = 8 };
         EditorPropertyChoices.Place(body, categoryPanel, 0); EditorPropertyChoices.Place(body, table, 1);
         void SelectCurrent()
@@ -64,7 +64,8 @@ internal sealed class EditorUnitPicker : StackPanel
         _value.TextChanged += (_, _) => SelectCurrent();
         category.SelectionChanged += (_, _) => Refresh(); search.TextChanged += (_, _) => Refresh();
         Children.Add(search); Children.Add(body);
-        Children.Add(new TextBlock { Text = "当前选择 / 自定义单位", FontSize = 12 }); Children.Add(_value);
+        Children.Add(new TextBlock { Text = "当前选择 / 自定义单位", FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Secondary }); Children.Add(_value);
         Refresh();
     }
     private static Control UnitLine(string name, string symbol, string category, bool header)
@@ -72,7 +73,8 @@ internal sealed class EditorUnitPicker : StackPanel
         var grid = new Grid { ColumnDefinitions = new("2*,*,72"), ColumnSpacing = 5, MinHeight = 24 };
         string[] values = [name, symbol, category];
         for (int i = 0; i < values.Length; i++)
-            EditorPropertyChoices.Place(grid, new TextBlock { Text = values[i], FontSize = header ? 11 : 13,
+            EditorPropertyChoices.Place(grid, new TextBlock { Text = values[i], FontFamily = EditorFontStyles.Ui,
+                FontSize = header ? EditorFontStyles.Caption : EditorFontStyles.Body,
                 Foreground = header ? EditorTheme.TextSub : EditorTheme.TextMain, VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis }, i);
         return new Border { Child = grid, Padding = header ? new Thickness(5, 0) : new Thickness(0),
