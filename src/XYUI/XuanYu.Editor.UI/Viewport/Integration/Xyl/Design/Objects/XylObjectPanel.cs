@@ -17,7 +17,7 @@ internal sealed partial class XylObjectPanel : Grid
     private readonly StackPanel _objectHeader = new(), _rows = new(), _inspector = EditorInspectorStyles.CreateBody();
     private readonly ContentControl _empty = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
     private readonly TextBlock _summary = new() { Margin = new Thickness(8, 4), Foreground = EditorTheme.TextSub };
-    private readonly TextBox _search = new() { PlaceholderText = "搜索当前对象属性" };
+    private readonly TextBox _search = new() { PlaceholderText = "搜索对象及属性" };
     private readonly List<(Border Row, Guid Id, Guid? Property)> _rowViews = [];
     private readonly Action<string> _status;
     private Guid? _selected, _property;
@@ -27,8 +27,8 @@ internal sealed partial class XylObjectPanel : Grid
     public XylObjectPanel(Action<string> status, bool experimentCopy = false)
     {
         _status = status; _experimentCopy = experimentCopy;
-        ColumnDefinitions = new("*,6,330,0,0");
-        ColumnDefinitions[0].MinWidth = 0; ColumnDefinitions[2].MinWidth = 220;
+        ColumnDefinitions = new("*,6,*,6,260");
+        ColumnDefinitions[0].MinWidth = 0; ColumnDefinitions[4].MinWidth = 220;
         Toolbar = BuildTools();
         var body = new Grid { RowDefinitions = new("Auto,Auto,Auto,*"), ClipToBounds = true };
         var header = new StackPanel { Spacing = 4, Children = { _objectHeader, _summary } };
@@ -47,16 +47,16 @@ internal sealed partial class XylObjectPanel : Grid
         Grid.SetRow(scroll, 3); body.Children.Add(scroll);
         Grid.SetRow(_empty, 3); body.Children.Add(_empty);
         Children.Add(BuildEditorArea(XylWorkspaceVisuals.Pane("对象工作台", "Types/xyl-object", body, XylExperimentPalette.Object)));
-        Grid.SetColumn(_sourceSplit, 3); Children.Add(_sourceSplit);
-        Grid.SetColumn(_sourceView, 4); Children.Add(_sourceView);
+        Grid.SetColumn(_sourceSplit, 1); Children.Add(_sourceSplit);
+        Grid.SetColumn(_sourceView, 2); Children.Add(_sourceView);
         var split = new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext,
             ShowsPreview = true, Background = EditorTheme.Border };
         split.PointerEntered += (_, _) => split.Background = XylExperimentPalette.Object.Accent;
         split.PointerExited += (_, _) => split.Background = EditorTheme.Border;
-        Grid.SetColumn(split, 1); Children.Add(split);
+        _inspectorSplit = split; Grid.SetColumn(split, 3); Children.Add(split);
         var inspector = BuildRight();
-        Grid.SetColumn(inspector, 2); Children.Add(inspector);
+        Grid.SetColumn(inspector, 4); Children.Add(inspector);
         _search.TextChanged += (_, _) => RenderRows();
         AddHandler(KeyDownEvent, (_, e) =>
         {
@@ -67,7 +67,7 @@ internal sealed partial class XylObjectPanel : Grid
             else if (!ShortcutBlocked(e) && (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e)))
             { e.Handled = true; Run(() => ObjectHistory(IsRedoShortcut(e))); }
         }, RoutingStrategies.Tunnel);
-        RenderRows(); Inspect(); SyncObjectSource(); SetViewMode(0);
+        RenderRows(); Inspect(); SyncObjectSource(); SetViewMode(1);
     }
     private void Run(Action action)
     {
