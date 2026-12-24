@@ -21,6 +21,7 @@ internal static class EditorCodeStyles
         editor.FontFamily = Font;
         editor.FontSize = FontSize;
         editor.LineHeight = LineHeight;
+        editor.AcceptsTab = true;
         editor.Padding = new Thickness(4, 2);
         editor.MinHeight = 0;
         editor.MinWidth = 0;
