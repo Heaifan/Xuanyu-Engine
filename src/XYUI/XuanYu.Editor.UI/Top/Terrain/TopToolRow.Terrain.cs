@@ -63,13 +63,14 @@ internal sealed partial class TopToolRow
     private static void AttachTooltipHost(StackPanel panel, Button button, string tip)
     {
         var index = panel.Children.IndexOf(button);
+        panel.Children.RemoveAt(index);
+
         var host = new Border
         {
             Background = Avalonia.Media.Brushes.Transparent,
             Child = button
         };
         ToolTip.SetTip(host, tip);
-        panel.Children.RemoveAt(index);
         panel.Children.Insert(index, host);
     }
 
