@@ -27,7 +27,7 @@
 
 | ID | 分类 | 位置 | 已确认事实 | 后续处理 |
 |---|---|---|---|---|
-| I-001 | 字体/字号/尺寸 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs；Top/Tools/TopToolRow.cs | Configure(toolbar:true) 原先使用 Secondary 12 DIP、18 DIP 图标和4 DIP图文间距，与 A–F 紧凑工具按钮 8.5 DIP / 12 DIP / 2 DIP 不符；按钮高度仍为30 DIP，父工具行36 DIP且有2 DIP垂直内边距 | 已迁移 Tool / 12 DIP 图标 / 2 DIP 间距；30 DIP按钮高度暂保留，34 DIP合同尺寸与父容器可用高度冲突，需结合整行布局验收后处理 |
+| I-001 | 字体/字号/尺寸 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs；Top/Tools/TopToolRow.cs | Configure(toolbar:true) 原先使用 Secondary 12 DIP、18 DIP 图标和4 DIP图文间距，与 A–F 紧凑工具按钮 8.5 DIP / 12 DIP / 2 DIP 不符；原按钮高度30 DIP、父工具行垂直内边距2 DIP | 已迁移 Tool / 12 DIP 图标 / 2 DIP 间距；按钮高度调整为34 DIP，TopToolRow 垂直留白调整为顶部0、底部1 DIP，与1 DIP顶边框合计36 DIP；待 Release 与 GUI 验收 |
 | I-002 | 字体族 | XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs:15 | 代码编辑器字体入口原先局部定义 | 已迁移到 EditorFontStyles.Ui；代码预览独立回退序列迁移到 EditorFontStyles.Code；待构建与 GUI 验证 |
 | I-003 | 重复字体族 | Theme/Timeline/EditorTimelineSurface.cs:11；Theme/Timeline/View/EditorTimelineView.Render.cs:11 | 时间轴两处原先各自创建 Microsoft YaHei UI Typeface | 已统一引用 EditorFontStyles.Ui，字号统一引用 Caption；待构建与 GUI 验证 |
 | I-004 | 字号语义 | Theme/Composition/EditorInspectorStyles.cs:27,52-53 | 属性检查器说明文字及标题字号分散定义 | 已迁移到 Secondary / Body 语义令牌，保留 SemiBold 层级；待构建与 GUI 验证 |
