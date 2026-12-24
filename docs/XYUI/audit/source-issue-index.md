@@ -56,6 +56,10 @@
 | I-030 | 字号/字体族 | Theme/Controls/ResourceBrowserTabs.cs:26 | 资源浏览器页签局部硬编码12 DIP，未显式绑定字体族 | 使用 Secondary / Ui | 已迁移到 Secondary / Ui；待构建与 GUI 验收 |
 | I-039 | 字体族/字号 | Viewport/Integration/Xyl/XylPanel.cs:14 | XYL 工作台 JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留自动保存与 JSON 源码语义 | 已迁移到 Code / CodeBody；待构建与 XYL GUI 验收 |
 | I-040 | 字体族/字号 | Viewport/Integration/Xys/XysPanel.cs:21 | XYS JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留 JSON 编辑及源码定位行为 | 已迁移到 Code / CodeBody；待构建与 XYS GUI 验收 |
+| I-041 | 重复字体族 | Viewport/Entities/EntityAnnotationOverlay.cs:14 | 实体标注 Typeface 独立使用 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留标注布局与字号 | 已迁移到 Ui；待构建与视口 GUI 验收 |
+| I-042 | 重复字体族 | Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeWindow.cs:66 | XYV 探针错误文字单独使用 Arial | 统一引用 EditorFontStyles.Ui，保留错误标记颜色与字号 | 已迁移到 Ui；待构建与探针 GUI 验收 |
+| I-043 | 重复字体族 | Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.cs:95 | XYL 实验结果图使用 Typeface.Default，未走公共字体回退 | 统一引用 EditorFontStyles.Ui，保留图表数据与字号 | 已迁移到 Ui；待构建与 XYL GUI 验收 |
+| I-044 | 重复字体族 | Viewport/Terrain/Unified/Entities/Gizmo/GeoGizmoOverlay.cs:48 | 地形 Gizmo 标签单独使用 Arial | 统一引用 EditorFontStyles.Ui，保留标注几何与字号 | 已迁移到 Ui；待构建与地形 GUI 验收 |
 | I-038 | 字体族/字号 | Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs:10,13 | 数学模型 JSON 编辑器局部指定 Microsoft YaHei 与12 DIP，状态/位置文字使用11 DIP | JSON 编辑器使用 Code / CodeBody，状态文字使用 Ui / Caption | 已迁移；待构建与 XYL GUI 验收 |
 | I-037 | 字体族/字号 | Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs:10-11 | 复合模型 JSON 编辑器局部指定 Microsoft YaHei 与12 DIP，状态/位置文字使用11 DIP | JSON 编辑器使用 Code / CodeBody，状态文字使用 Ui / Caption | 已迁移；待构建与 XYL GUI 验收 |
 | I-036 | 字体族/字号 | Viewport/Integration/Workspace/Simulation/Mechanisms/SimulationTimelinePanel.MechanismDetails.cs:18 | 机制输出文本局部指定 Consolas | 使用 EditorFontStyles.Code / CodeBody | 已迁移到 Code / CodeBody；待构建与 GUI 验收 |
@@ -905,6 +909,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次09 | 处理剩余 Typeface 命中：实体标注、XYV 探针、XYL 实验图表、地形 Gizmo 统一到 EditorFontStyles.Ui；新增 I-041～I-044。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次08 | 将 XYS JSON 源码编辑器迁移到 Code / CodeBody；新增 I-040。完成对全量 FontFamily 命中索引剩余目标文件的逐项核实，保留专用数学字体与动态 SVG 文本字体。 |
 
