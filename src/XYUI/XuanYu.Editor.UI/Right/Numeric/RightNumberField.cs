@@ -9,6 +9,7 @@ namespace XuanYu.Editor.UI.Right;
 internal sealed partial class RightNumberField : Grid
 {
     private readonly Border _surface;
+    private Border? _frame;
     private readonly TextBlock _display;
     private readonly TextBox _edit;
     private readonly Action<float> _changed;
