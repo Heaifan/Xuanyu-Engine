@@ -50,7 +50,7 @@ internal static class EditorNativeTreeLayout
     {
         var icon = LeftSvgIcon.CreateBoundFolder(system);
         var title = new TextBlock { Text = label, FontFamily = EditorFontStyles.Ui,
-            FontSize = EditorControlStyles.FontSize, FontWeight = root ? FontWeight.SemiBold : FontWeight.Normal,
+            FontSize = EditorControlStyles.FontSize, FontWeight = FontWeight.Normal,
             TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         var grid = new Grid { ColumnDefinitions = new("21,*"), Children = { icon } };
         Grid.SetColumn(title, 1); grid.Children.Add(title);
