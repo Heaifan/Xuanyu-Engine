@@ -14,6 +14,15 @@ internal sealed partial class TopToolRow : Border
     private readonly StackPanel _project = MakePanel(), _world = MakePanel(),
         _terrain = MakePanel(), _simulation = MakePanel(), _tools = MakePanel();
     private readonly StackPanel _globalSimulation = MakePanel();
+    private readonly Grid _simulationEntryGrid = new()
+    {
+        ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 4
+    };
+    private readonly Border _simulationEntryHost = new()
+    {
+        Width = 176, Height = 36, Padding = new Thickness(4),
+        VerticalAlignment = VerticalAlignment.Center, ClipToBounds = true
+    };
 
     public TopToolRow(Workbench wb, SceneFileCommands scene, SimulationMenu simulation)
     {
@@ -26,6 +35,8 @@ internal sealed partial class TopToolRow : Border
         Padding = new Thickness(8, 0);
         BuildProject(scene); BuildWorld(); BuildTerrain();
         BuildSimulation(simulation); BuildTools();
+        _simulationEntryHost.Child = _simulationEntryGrid;
+        _simulation.Children.Insert(0, _simulationEntryHost);
         var panels = new Grid { ClipToBounds = true };
         foreach (var panel in new[] { _project, _world, _terrain, _simulation, _tools, _worldEntityTools, _simulationLabTools, _workflowTools })
             panels.Children.Add(panel);

@@ -13,8 +13,14 @@ internal sealed partial class TopToolRow
 
     internal void BindWorkflow(Action open, Action close, Action<int> navigate)
     {
-        ToolTip.SetTip(_openSimulationLab, "打开数学实验视图");
-        _openWorkflow = null;
+        var entry = new Button { Content = new ToolBrandIcon(4) { Width = 20, Height = 22 },
+            Height = 28, MinHeight = 28, HorizontalAlignment = HorizontalAlignment.Stretch };
+        StyleButton(entry);
+        ToolTip.SetTip(entry, "打开机制工作流编辑视图");
+        entry.Click += (_, _) => open();
+        _openWorkflow = entry;
+        Grid.SetColumn(entry, 1);
+        _simulationEntryGrid.Children.Add(entry);
         var selector = CreateProfessionalSelector(4);
         selector.SelectionChanged += (_, _) =>
         {
