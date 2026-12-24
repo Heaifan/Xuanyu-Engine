@@ -1257,3 +1257,24 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - CheckBox glyph 的 2 DIP 专用圆角、RadioButton 原生模板、Slider thumb 6 DIP 专用圆角保持原样，不强行套用普通控件令牌。
 - 本批只接入公共样式，不修改尺寸、Padding、字体、主题状态色、模板结构及业务交互；专业容器调用点留待 F05-04。
 - 本机 Release、Parser、5+100、SRP、XYT CPU、run 与 GUI 回归尚待验收。
+
+## B02-F05-04｜专业容器与业务调用点语义令牌统一（2026-12-25）
+
+- 施工基线：`518ecf7457cf34ecf62edcb267f32cb0d8ff4b2c`；提交：`3f647c387ad65916404e04ec27b9114dc4e2d44d`。
+- `EditorContainerLayout.Frame`：面板外框改用 `RadiusStandard` / `BorderThicknessStandard`；折叠标题改用 `RadiusFlush`。
+- `EditorNativeTreeLayout.Caption`：专业目录类型标识改用 `RadiusCompact`。
+- `EditorCollectionStyles.ConfigureAssetCard`：资产卡片改用 `RadiusStandard` / `BorderThicknessStandard`。
+- `EditorDialogChrome.Frame`：对话框/工具窗口外框改用 `RadiusStandard` / `BorderThicknessStandard`。
+- 保留树节点 2 DIP 左侧选中指示线、页签 2 DIP 底线、标题分隔线及方向性边框；未将均匀 Thickness 令牌错误用于单边几何。
+- 本机验收证据：Parser PASS；Release PASS（22.3 秒，-warnaserror）；治理扫描 2397 文件、0 违规；XYT 返回 NO_ENGINE_TESTS（本批无引擎任务）；run 启动并报告 Avalonia 合成表面就绪。用户未报告额外 GUI 异常，本批未安排重复 GUI 验收。
+- 本节只登记本批实际修改和已提供的门禁输出，不将 NO_ENGINE_TESTS 记为引擎测试 PASS。
+
+## B02-F05-05｜全局回归与索引更新（2026-12-25）
+
+- F05-01 冻结合同：4 DIP Standard、3 DIP Compact、0 DIP Flush、8 DIP Track；边框 0/1/2 DIP；保留方向性边线与专用模板几何。
+- F05-02 已建立公共令牌；F05-03 已将 Button、TextBox Focus、ComboBox、TreeViewItem、ToggleSwitch 接入；F05-04 已将专业面板、树类型标识、资产卡片及对话框外框接入。
+- 已确认的例外继续保留：CheckBox glyph、RadioButton 原生模板、Slider thumb 专用几何；树行/页签/标题的方向性边线；XYZ 专用变换控件与代码编辑区。
+- Slider 现有调用点中，TileMonitor 为诊断窗口，ZOC 为暂时停用实验功能；不作为当前活跃生产 GUI 验收点。C08 RangeSlider 无真实生产调用点，不创建闲置组件。
+- 本轮完成的是 F05 施工记录与索引补齐，不声称对全部 730 个 XYUI 源码文件进行了逐行人工审计；后续新增/调整公共控件时继续按实际调用点增量审计。
+- F05-05 的完整主题视觉回归已由用户对 F05-02-T 明确确认结束；F05-03/F05-04 仅进行数值等价令牌引用替换，自动化门禁已通过。未增加重复 GUI 验收。
+- 本索引当前需以仓库最新源码树为准；历史文件登记数 730 不代表当前分支源码文件数。
