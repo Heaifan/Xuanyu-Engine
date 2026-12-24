@@ -19,18 +19,21 @@ public static class EditorFeedbackStyles
                 new Setter(ToolTip.BorderThicknessProperty, new Thickness(1)),
                 new Setter(ToolTip.CornerRadiusProperty, EditorControlStyles.Radius),
                 new Setter(ToolTip.PaddingProperty, new Thickness(8, 4)),
-                new Setter(ToolTip.FontSizeProperty, 11d) }
+                new Setter(ToolTip.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(ToolTip.FontSizeProperty, EditorFontStyles.Caption) }
         });
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(ErrorClass))
         {
             Setters = { new Setter(TextBlock.ForegroundProperty, EditorTheme.Error),
-                new Setter(TextBlock.FontSizeProperty, 11d),
+                new Setter(TextBlock.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(TextBlock.FontSizeProperty, EditorFontStyles.Caption),
                 new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap) }
         });
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(EmptyClass))
         {
             Setters = { new Setter(TextBlock.ForegroundProperty, EditorTheme.TextSub),
-                new Setter(TextBlock.FontSizeProperty, EditorControlStyles.FontSize),
+                new Setter(TextBlock.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(TextBlock.FontSizeProperty, EditorFontStyles.Secondary),
                 new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap),
                 new Setter(TextBlock.MarginProperty, new Thickness(12)) }
         });
