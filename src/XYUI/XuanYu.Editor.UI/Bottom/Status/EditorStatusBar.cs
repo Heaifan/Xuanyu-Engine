@@ -42,7 +42,8 @@ internal sealed class EditorStatusBar : Border
 
     private static TextBlock CreateText() => new()
     {
-        FontSize = 11,
+        FontFamily = EditorFontStyles.Ui,
+        FontSize = EditorFontStyles.Caption,
         Foreground = EditorTheme.TextSub,
         VerticalAlignment = VerticalAlignment.Center
     };
