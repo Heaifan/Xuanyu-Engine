@@ -50,6 +50,7 @@
 | I-021 | SVG 重复 | 007:12–22、068:14,67–74 | 两处各自缓存几何，读取 SVG path 并解析路径。 | 核对资源键和缺失资源行为后再共享解析。 |
 | I-022 | 数值手势重复 | `EditorNumericGesture.cs`；`RightNumberField.Pointer.cs`；`RightNumberField.Input.cs`；`EditorNumericGestureCore.cs` | 通用数值包装器与专业变换字段分别实现 4 DIP 起拖、5 DIP 步进、Shift/Ctrl 倍率及指针捕获；两侧编辑态和撤销事务不同。 | 已新增公共 `EditorNumericGestureCore` 统一指针捕获、拖动阈值、步进增量及倍率；两个适配器保留各自提交、编辑与撤销回调。待构建、单测及拖动 GUI 回归。 |
 | I-045 | 输入尺寸冲突 | `EditorSelectionStyles.cs`；`EditorNumericInput.cs` | ComboBox 与 NumericInput 包装器原为 24 DIP，与 A/B/C04 的 28 DIP 合同冲突。 | F04-02 已统一到 EditorControlStyles.Height（28 DIP）；待 Release 与 GUI 验证。 |
+| I-052 | 数值控件视觉分叉 | `EditorNumericInput.cs`；`RightNumberField.Stepper.cs`；`EditorControlStyles.cs` | 地形等通用数值包装器自行绘制加减按钮，未调用公共 ApplyButton；字号、字体族、内边距与世界变换数值步进按钮存在差异。 | 抽取共享 CreateStepButton；两类数值控件共用按钮样式，输入框高度/字号/字体族/内边距及单位文字统一引用公共令牌。源码已提交，待 Release 与 GUI 验收。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -368,7 +369,7 @@
 | 179 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Library.cs` | 编辑器 UI | 已扫 排13,20,30,36,43,44,55,56,66,72 钮19,29,52,69,71 输42 字59 硬字59 色60 | — |
 | 180 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Suggestions.cs` | 编辑器 UI | 已扫 钮26 | — |
 | 181 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericGesture.cs` | 数值输入适配器 | F04-04：通过公共 EditorNumericGestureCore 处理指针手势；键盘倍率共用核心 | I-022 |
-| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 专业数值适配器 | F04-02：包装器、输入框及步进按钮高度统一引用 EditorControlStyles.Height（28 DIP）；F04-04：保留包装器，手势接入公共核心 | I-019、I-020、I-022、I-045 |
+| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 专业数值适配器 | F04-02：包装器、输入框及步进按钮高度统一引用 EditorControlStyles.Height（28 DIP）；F04-04：手势接入公共核心；H01：步进按钮/输入框/单位字体统一公共令牌 | I-019、I-020、I-022、I-045、I-052 |
 | 183 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericSteps.cs` | 数值类型适配器 | Int32/Int64/Float32/Float64 类型步进保留；F04-04 地形种子接入 Int32 步进 | I-020 |
 | 729 | `src/XYUI/XuanYu.UI/Theme/Properties/Numeric/EditorNumericGestureCore.cs` | 公共 UI 数值交互核心 | F04-04：统一指针捕获、4 DIP 起拖阈值、5 DIP 步进及 Shift/Ctrl 倍率；业务适配器独立处理编辑与提交 | I-022 |
 | 184 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorBreakpointMarker.cs` | 编辑器 UI | 已扫 色11,12,13,25,26,27,28,43 硬色11,12,13 钮15,17,18 排19,20,38,42,52 交30,31,32 | — |
@@ -1069,3 +1070,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 地形随机种子改用无单位 Int32 输入，整数步进；保留原 `int.TryParse` 与 `SetTerrainNaturalPeakSeed` 提交。
 - 新增公共源码文件后登记总数 729；问题 I-019、I-020、I-022 已更新。
 - 本批 GitHub 源码提交已完成；尚未执行本机 Parser、5+100、SRP、Release、XYT CPU、run 同步与 GUI 验收，不标记通过。
+
+
+## B02-F04-04-H01｜地形数值控件视觉统一（2026-12-24）
+
+- G13/G14 功能验收通过；用户仅提出数值控件视觉不统一。
+- 根因：`EditorNumericInput` 自绘步进按钮，没有调用 `EditorControlStyles.ApplyButton`；输入框字号/字体族/内边距及单位文字也未统一引用公共令牌。
+- 新增 `EditorNumericInput.CreateStepButton`，统一按钮高度、字体、圆角、边框、宽度、内边距及焦点行为；通用数值包装器与世界变换 `RightNumberField` 共用该实现。
+- 通用数值输入框统一引用 `EditorControlStyles.Height/FontSize/Padding` 与 `EditorFontStyles.Ui`；单位文字统一引用 `EditorFontStyles.Caption/Ui`。
+- 未改数值解析、步进增量、指针手势、提交/撤销业务行为；影响所有 `EditorNumericInput.Wrap` 调用点，保持全局一致。
+- 源码已提交，待 Release、5+100、SRP、XYT CPU、run 同步及 G13/G14 GUI 复验。
