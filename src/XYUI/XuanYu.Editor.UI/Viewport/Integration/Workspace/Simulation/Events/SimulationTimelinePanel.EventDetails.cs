@@ -16,10 +16,11 @@ internal sealed partial class SimulationTimelinePanel
         var picker = new ComboBox { ItemsSource = hits.Select(item =>
             $"#{item.Id} · {_view.Window.SecondsLabel(item.DueTick, true)} · {item.EventType.Name}").ToArray(),
             HorizontalAlignment = HorizontalAlignment.Stretch };
-        var status = new TextBlock { Foreground = EditorTheme.TextSub, FontSize = 12 };
+        var status = new TextBlock { Foreground = EditorTheme.TextSub, FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Secondary };
         var metadata = new StackPanel { Spacing = 0 };
         var payload = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-            FontFamily = new FontFamily("Consolas"), MinHeight = 110, MaxHeight = 200 };
+            FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody, MinHeight = 110, MaxHeight = 200 };
         ScrollViewer.SetVerticalScrollBarVisibility(payload, ScrollBarVisibility.Auto);
         var content = new StackPanel { Width = 460, Spacing = 10, Children = {
             DetailHeading($"选中位置 · {hits.Count} 个预约"), picker, status,
@@ -57,7 +58,7 @@ internal sealed partial class SimulationTimelinePanel
     }
 
     private static TextBlock DetailHeading(string title) => new() { Text = title,
-        FontSize = 12, FontWeight = FontWeight.SemiBold, Foreground = EditorTheme.TextMain };
+        FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Secondary, FontWeight = FontWeight.SemiBold, Foreground = EditorTheme.TextMain };
 
     private static void AddDetailRow(Panel rows, string label, string value)
     {
