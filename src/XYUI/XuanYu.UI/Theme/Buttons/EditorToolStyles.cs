@@ -19,23 +19,24 @@ public static class EditorToolStyles
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var geometry = StreamGeometry.Parse(path);
         var icon = new Path { Data = geometry,
-            Width = toolbar ? 18 : 16, Height = toolbar ? 18 : 16, Stretch = Stretch.Uniform,
+            Width = toolbar ? 12 : 16, Height = toolbar ? 12 : 16, Stretch = Stretch.Uniform,
             Stroke = button.Foreground, StrokeThickness = toolbar ? 1.5 : 1.3, Fill = Brushes.Transparent,
             VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
         Control glyph = icon;
         if (toolbar)
         {
             // Legacy command paths use a 16-unit coordinate system. Keep a fixed optical scale.
-            icon.Width = geometry.Bounds.Width * 0.9375 + 1.5;
-            icon.Height = geometry.Bounds.Height * 0.9375 + 1.5;
+            icon.Width = geometry.Bounds.Width * 0.75;
+            icon.Height = geometry.Bounds.Height * 0.75;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
             icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
-            glyph = new Grid { Width = 18, Height = 18, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
+            glyph = new Grid { Width = 12, Height = 12, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
-            FontSize = EditorFontStyles.Secondary, Foreground = button.Foreground,
+            FontSize = toolbar ? EditorFontStyles.Tool : EditorFontStyles.Secondary,
+            Foreground = button.Foreground,
             VerticalAlignment = VerticalAlignment.Center };
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = toolbar ? 2 : 4,
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
