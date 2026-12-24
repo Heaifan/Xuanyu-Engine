@@ -31,8 +31,8 @@ public static class EditorCollectionStyles
 
     internal static void ConfigureAssetCard(Button button)
     {
-        button.CornerRadius = EditorControlStyles.Radius;
-        button.BorderThickness = new Thickness(1);
+        button.CornerRadius = EditorControlStyles.RadiusStandard;
+        button.BorderThickness = EditorControlStyles.BorderThicknessStandard;
         button.Padding = new Thickness(4);
         button.Margin = new Thickness(2);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
