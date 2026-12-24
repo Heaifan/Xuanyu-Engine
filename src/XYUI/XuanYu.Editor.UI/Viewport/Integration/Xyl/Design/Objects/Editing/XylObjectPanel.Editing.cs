@@ -9,13 +9,17 @@ internal sealed partial class XylObjectPanel
     private Action? _commitField; private Func<bool>? _fieldPending;
     private TextBox Field(Guid id, Guid? property, string field, Func<string> current, Action<string> apply, bool bold = false, bool inspector = false, Action<Action>? bindCommit = null)
     {
-        var box = new TextBox { Text = current(), MinWidth = 0, FontFamily = EditorFontStyles.Ui, FontSize = EditorControlStyles.FontSize,
-            Padding = inspector ? EditorControlStyles.Padding : new Thickness(4, 0), BorderThickness = inspector ? new Thickness(1) : new Thickness(0),
-            Background = inspector ? EditorTheme.InputBg : Brushes.Transparent,
-            CornerRadius = EditorControlStyles.Radius, FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal };
-        box.Resources["TextControlBackground"] = inspector ? EditorTheme.InputBg : Brushes.Transparent;
-        box.Resources["TextControlBackgroundPointerOver"] = inspector ? EditorTheme.InputBg : Brushes.Transparent;
-        box.Resources["TextControlBackgroundFocused"] = inspector ? EditorTheme.InputBg : Brushes.Transparent;
+        var box = new TextBox { Text = current(), MinWidth = 0,
+            FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal };
+        if (!inspector)
+        {
+            box.Padding = new Thickness(4, 0);
+            box.BorderThickness = EditorControlStyles.BorderThicknessNone;
+            box.Background = Brushes.Transparent;
+            box.Resources["TextControlBackground"] = Brushes.Transparent;
+            box.Resources["TextControlBackgroundPointerOver"] = Brushes.Transparent;
+            box.Resources["TextControlBackgroundFocused"] = Brushes.Transparent;
+        }
         void Commit()
         {
             if (_rendering) return;
