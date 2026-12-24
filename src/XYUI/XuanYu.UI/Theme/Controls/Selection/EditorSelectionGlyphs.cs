@@ -61,16 +61,8 @@ public static class EditorSelectionGlyphs
             Setters = { new Setter(Path.DataProperty, Geometry.Parse(Down)) }
         });
         EditorRadioButtonStyles.Install(app);
-        app.Styles.Add(new Style(s => s.OfType<ToggleSwitch>())
-        {
-            Setters = { new Setter(ToggleSwitch.MinHeightProperty, 24d),
-                new Setter(ToggleSwitch.FontFamilyProperty, EditorFontStyles.Ui),
-                new Setter(ToggleSwitch.FontSizeProperty, EditorControlStyles.FontSize),
-                new Setter(ToggleSwitch.PaddingProperty, new Thickness(2, 0)),
-                new Setter(ToggleSwitch.VerticalContentAlignmentProperty, Avalonia.Layout.VerticalAlignment.Center) }
-        });
+        EditorToggleSwitchStyles.Install(app);
         TemplatedControl.TemplateAppliedEvent.AddClassHandler<RadioButton>(ResizeRadio);
-        TemplatedControl.TemplateAppliedEvent.AddClassHandler<ToggleSwitch>(ResizeSwitch);
     }
 
     private static void ResizeRadio(RadioButton _, TemplateAppliedEventArgs e)
@@ -80,14 +72,4 @@ public static class EditorSelectionGlyphs
                 part.Width = part.Height = name == "CheckGlyph" ? 5d : 13d;
     }
 
-    private static void ResizeSwitch(ToggleSwitch _, TemplateAppliedEventArgs e)
-    {
-        foreach (string name in new[] { "OuterBorder", "SwitchKnobBounds" })
-            if (e.NameScope.Find<Border>(name) is { } part)
-            { part.Width = 32; part.Height = 16; part.CornerRadius = new CornerRadius(8); }
-        if (e.NameScope.Find<Canvas>("PART_SwitchKnob") is { } knob)
-            knob.Width = knob.Height = 16;
-        if (e.NameScope.Find<Grid>("PART_MovingKnobs") is { } moving)
-            moving.Width = moving.Height = 16;
-    }
 }
