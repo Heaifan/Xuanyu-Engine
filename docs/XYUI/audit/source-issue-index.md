@@ -918,7 +918,9 @@
 | 720 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorGhostButtonStyle.cs` | 公共 UI | 已扫 钮6,8 色11,12,13,16,17,18,19,20,21 | — |
 | 721 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorPrimaryButtonStyle.cs` | 公共 UI | 已扫 钮5,7 色9,10 | — |
 | 722 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 公共 UI | 已扫 钮11,13,45,47,55,68,77,78,79,82 排15,16,17,22,29,30,33,37 色23,36,49,50,57,58,59,62,63,64,65,84,88,93 字35 硬字35 交41,42,48 | I-001 |
-| 723 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.cs` | 公共 UI | 已扫 字11,44,57,77 排11,12,13,38,43,45,47,56,58,60,69,78,79,80,81 硬字11 色19,23,24,29,30,31,32,33,34,35,36,37 钮39,43,44,45,46,47,48,49,75 输52,56,57,58,59,60,61,64,65,69,70 | — |
+| 723 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.cs` | 公共 UI | F04 收敛：保留 Button/TextBox 基础样式与 Install 总入口；Slider 与 ApplyButton 已拆至独立 partial 文件 | — |
+| 731 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.Slider.cs` | 公共 UI 样式 | 从 EditorControlStyles 拆出 Slider Fluent 资源令牌及 InstallSlider；运行时安装顺序与原公共入口保持 | C07 |
+| 732 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.Button.cs` | 公共 UI 样式 | 从 EditorControlStyles 拆出 ApplyButton；保留原方法签名及按钮样式赋值 | I-052 |
 | 724 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorTheme.cs` | 公共 UI | 已扫 色5,44,46 硬色7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,44,46 | — |
 | 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 已扫 钮5,7,15 色17,18,21,22 | — |
 
