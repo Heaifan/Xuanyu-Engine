@@ -21,8 +21,10 @@ internal sealed partial class RightRepresentationEditor : StackPanel
     private readonly TextBox _size = new() { PlaceholderText = "尺寸" };
     private readonly TextBlock _sizeLabel = new();
     private readonly Button _icon = new();
-    private readonly TextBlock _asset = new() { FontSize = 11, TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _error = new() { FontSize = 11, TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _asset = new()
+    { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption, TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _error = new()
+    { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption, TextWrapping = TextWrapping.Wrap };
     private readonly StackPanel _style = new() { Spacing = 2 };
     private readonly Button _clear = new() { Content = "清除 SVG" };
 
