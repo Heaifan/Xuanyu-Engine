@@ -8,9 +8,10 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylMathPanel
 {
     private readonly TextBox _source = new() { AcceptsReturn = true, AcceptsTab = true,
-        FontFamily = new FontFamily("Microsoft YaHei"), FontSize = 12, TextWrapping = TextWrapping.NoWrap };
+        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody, TextWrapping = TextWrapping.NoWrap };
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(300) };
-    private readonly TextBlock _state = new() { FontSize = 11 }, _position = new() { FontSize = 11 };
+    private readonly TextBlock _state = new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption },
+        _position = new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption };
     private string _snapshot = "";
     private bool _syncing, _invalid;
 
