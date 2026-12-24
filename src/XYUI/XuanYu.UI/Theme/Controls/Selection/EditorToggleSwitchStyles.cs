@@ -31,7 +31,7 @@ public static class EditorToggleSwitchStyles
             {
                 part.Width = 32;
                 part.Height = 16;
-                part.CornerRadius = new CornerRadius(8);
+                part.CornerRadius = EditorControlStyles.RadiusTrack;
             }
         if (e.NameScope.Find<Canvas>("PART_SwitchKnob") is { } knob)
             knob.Width = knob.Height = 16;

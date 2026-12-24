@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 public static class EditorSelectionStyles
 {
     public const double SelectorHeight = EditorControlStyles.Height, ItemHeight = 26, DropDownHeight = 260;
-    public static readonly CornerRadius SelectorRadius = EditorControlStyles.Radius;
+    public static readonly CornerRadius SelectorRadius = EditorControlStyles.RadiusStandard;
 
     public static void Install(Application app)
     {
@@ -51,7 +51,7 @@ public static class EditorSelectionStyles
                 new Setter(ComboBox.FontSizeProperty, EditorControlStyles.FontSize),
                 new Setter(ComboBox.PaddingProperty, EditorControlStyles.Padding),
                 new Setter(ComboBox.CornerRadiusProperty, SelectorRadius),
-                new Setter(ComboBox.BorderThicknessProperty, new Thickness(1)),
+                new Setter(ComboBox.BorderThicknessProperty, EditorControlStyles.BorderThicknessStandard),
                 new Setter(ComboBox.VerticalContentAlignmentProperty, VerticalAlignment.Center)
             }
         });
@@ -68,7 +68,7 @@ public static class EditorSelectionStyles
         app.Styles.Add(new Style(s => s.OfType<TreeViewItem>())
         {
             Setters = { new Setter(TreeViewItem.MinHeightProperty, 24d),
-                new Setter(TreeViewItem.CornerRadiusProperty, new CornerRadius(3)) }
+                new Setter(TreeViewItem.CornerRadiusProperty, EditorControlStyles.RadiusCompact) }
         });
         EditorSelectionGlyphs.Install(app);
     }
@@ -85,7 +85,7 @@ public static class EditorSelectionStyles
         combo.Background = EditorTheme.InputBg;
         combo.Foreground = EditorTheme.TextMain;
         combo.BorderBrush = EditorTheme.Border;
-        combo.BorderThickness = new Thickness(1);
+        combo.BorderThickness = EditorControlStyles.BorderThicknessStandard;
         combo.HorizontalAlignment = HorizontalAlignment.Stretch;
         combo.VerticalContentAlignment = VerticalAlignment.Center;
     }

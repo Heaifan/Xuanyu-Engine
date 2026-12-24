@@ -12,10 +12,9 @@ public static partial class EditorControlStyles
         button.FontSize = FontSize;
         button.Height = Height;
         button.Padding = Padding;
-        button.CornerRadius = Radius;
-        button.BorderThickness = new Thickness(1);
+        button.CornerRadius = RadiusStandard;
+        button.BorderThickness = BorderThicknessStandard;
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
     }
- 
 }

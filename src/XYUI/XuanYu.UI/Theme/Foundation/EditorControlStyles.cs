@@ -47,7 +47,7 @@ public static partial class EditorControlStyles
         r["TextControlBorderBrushPointerOver"] = EditorTheme.Border;
         r["TextControlBorderBrushFocused"] = EditorTheme.Accent;
         r["TextControlBorderBrushDisabled"] = EditorTheme.Border;
-        r["TextControlBorderThemeThicknessFocused"] = new Thickness(1);
+        r["TextControlBorderThemeThicknessFocused"] = BorderThicknessStandard;
         InstallSlider(app);
         app.Styles.Add(new Style(s => s.OfType<Button>())
         {

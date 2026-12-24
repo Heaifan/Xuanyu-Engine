@@ -1247,3 +1247,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 保持菜单选项、Radio 状态、即时主题切换和 ModeChanged 状态刷新行为不变。
 - 本次修复仅拆分单一职责，不调整主题管理器或持久化机制。
 - 待本机重新执行 Release、5+100、SRP、XYT CPU；未预先标记通过。
+
+## B02-F05-03｜公共原生控件语义令牌接入（2026-12-25）
+
+- `EditorControlStyles.ApplyButton` 使用 RadiusStandard / BorderThicknessStandard。
+- `EditorSelectionStyles` 的 ComboBox 使用 RadiusStandard / BorderThicknessStandard，TreeViewItem 使用 RadiusCompact。
+- `EditorToggleSwitchStyles` 的 Fluent 轨道圆角使用 RadiusTrack；32×16 DIP 轨道及16×16 DIP滑块不变。
+- TextBox Focus 边框厚度资源引用 BorderThicknessStandard。
+- CheckBox glyph 的 2 DIP 专用圆角、RadioButton 原生模板、Slider thumb 6 DIP 专用圆角保持原样，不强行套用普通控件令牌。
+- 本批只接入公共样式，不修改尺寸、Padding、字体、主题状态色、模板结构及业务交互；专业容器调用点留待 F05-04。
+- 本机 Release、Parser、5+100、SRP、XYT CPU、run 与 GUI 回归尚待验收。
