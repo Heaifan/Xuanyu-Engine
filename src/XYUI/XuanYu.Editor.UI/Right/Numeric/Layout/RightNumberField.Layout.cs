@@ -5,7 +5,6 @@ using Avalonia.Media;
 using Avalonia.Styling;
 
 namespace XuanYu.Editor.UI.Right;
-
 internal sealed partial class RightNumberField
 {
     private (Border Surface, TextBlock Display, TextBox Edit) BuildLayout(string axis, float initial, bool wide, string unit, bool compact)
@@ -96,5 +95,4 @@ internal sealed partial class RightNumberField
         contentGrid.Children.Add(content);
         return contentGrid;
     }
-
 }
