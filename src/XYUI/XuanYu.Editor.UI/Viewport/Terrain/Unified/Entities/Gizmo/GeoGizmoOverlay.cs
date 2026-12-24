@@ -45,7 +45,7 @@ internal sealed partial class GeoGizmoOverlay : Control
             context.DrawLine(new Pen(brush, h.Id == _active ? 3 : 2.2), Pt(layout.Center), Pt(end));
             Polygon(context, [tip, end+side, end-side], brush, null);
             var text = new FormattedText(_geographic ? h.Id.ToString() : "XYZ"[index].ToString(), CultureInfo.InvariantCulture,
-                FlowDirection.LeftToRight, new Typeface("Arial"), 12, brush);
+                FlowDirection.LeftToRight, new Typeface(EditorFontStyles.Ui), 12, brush);
             var label = tip + direction * 12;
             context.DrawText(text, new Point(label.X - text.Width/2, label.Y - text.Height/2));
         }
