@@ -25,15 +25,15 @@ internal static class EditorNumericInput
         void Step(double direction) { adjust(direction); commit?.Invoke(); }
     }
 
-    internal static Border CreateFrame(Control value, string unit, Action decrease, Action increase)
+    internal static Border CreateFrame(Control value, string unit, Action decrease, Action increase, bool compact = false)
     {
         var content = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("24,*,Auto,24"),
+            ColumnDefinitions = new ColumnDefinitions(compact ? "16,*,Auto,16" : "24,*,Auto,24"),
             Height = EditorControlStyles.Height - 2
         };
-        var minus = CreateStepButton("−", decrease);
-        var plus = CreateStepButton("+", increase);
+        var minus = CreateStepButton("−", decrease, compact);
+        var plus = CreateStepButton("+", increase, compact);
         Grid.SetColumn(value, 1);
         content.Children.Add(minus);
         content.Children.Add(value);
@@ -63,15 +63,15 @@ internal static class EditorNumericInput
         };
     }
 
-    internal static Button CreateStepButton(string caption, Action click)
+    internal static Button CreateStepButton(string caption, Action click, bool compact = false)
     {
         var button = new Button { Content = caption };
         EditorControlStyles.ApplyButton(button);
-        button.Width = 20;
+        button.Width = compact ? 12 : 20;
         button.Height = EditorControlStyles.Height - 6;
         button.MinHeight = EditorControlStyles.Height - 6;
         button.MinWidth = 0;
-        button.Margin = new Thickness(2, 0);
+        button.Margin = compact ? new Thickness(1, 0) : new Thickness(2, 0);
         button.Padding = new Thickness(0);
         button.CornerRadius = new CornerRadius(3);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
