@@ -76,9 +76,11 @@ internal static class TopMenuBar
             close.Click += (_, _) => dialog.Close();
             var content = new StackPanel { Margin = new Thickness(16), Spacing = 10,
                 Children = { EditorBrand.CreateImage(72),
-                    new TextBlock { Text = "玄域引擎", FontSize = 20,
+                    new TextBlock { Text = "玄域引擎", FontFamily = EditorFontStyles.Ui,
+                        FontSize = EditorFontStyles.Hero,
                         HorizontalAlignment = HorizontalAlignment.Center },
-                    new TextBlock { Text = "XuanYu Engine · Editor", FontSize = 16,
+                    new TextBlock { Text = "XuanYu Engine · Editor", FontFamily = EditorFontStyles.Ui,
+                        FontSize = EditorFontStyles.Title,
                         HorizontalAlignment = HorizontalAlignment.Center },
                     new TextBlock { Text = $"UI 程序集版本：{typeof(EditorWindow).Assembly.GetName().Version}\n.NET：{Environment.Version}" }, close } };
             dialog.Content = EditorDialogChrome.Frame(dialog, content);
