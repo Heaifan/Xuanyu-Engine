@@ -31,7 +31,8 @@ internal sealed partial class RightRepresentationEditor
 
     internal static void StyleHint(TextBlock text)
     {
-        text.FontSize = 11;
+        text.FontFamily = EditorFontStyles.Ui;
+        text.FontSize = EditorFontStyles.Caption;
         text.Foreground = EditorTheme.TextSub;
         text.TextWrapping = TextWrapping.Wrap;
     }
@@ -42,7 +43,8 @@ internal sealed partial class RightRepresentationEditor
     {
         var row = new Grid { ColumnDefinitions = new("74,*"),
             Height = input is Button or TextBox or ComboBox ? 30 : 27 };
-        label.FontSize = 11;
+        label.FontFamily = EditorFontStyles.Ui;
+        label.FontSize = EditorFontStyles.Caption;
         label.Foreground = EditorTheme.TextSub;
         label.VerticalAlignment = VerticalAlignment.Center;
         label.TextTrimming = TextTrimming.CharacterEllipsis;
