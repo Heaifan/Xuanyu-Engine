@@ -40,7 +40,7 @@ TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字�
 | C13 | 文件选择 | StorageProvider + 路径输入 |
 | C14 | 目录选择 | StorageProvider + 路径输入 |
 
-CheckBox、RadioButton、ToggleSwitch 与 ComboBox 共用 EditorFontStyles.Ui 和 Body 字号；CheckBox/RadioButton glyph 为 13×13 DIP，ToggleSwitch 为 32×16 DIP。 C03 使用 Avalonia 原生 ToggleSwitch；开关轨道 32×16 DIP、圆角 8 DIP、滑块 16×16 DIP，最小行高 24 DIP，字体族与字号引用公共令牌；保留原生 IsChecked、命令、键盘及可访问性语义。当前不扩大点击命中区域，整行点击需由实际业务布局明确提供。多选按 Popup + CheckBox 组合，分段选择按原生互斥 Button 组合；必须由真实业务调用点驱动，不为凑齐控件目录创建闲置包装器。
+CheckBox、RadioButton、ToggleSwitch 与 ComboBox 共用 EditorFontStyles.Ui 和 Body 字号；CheckBox/RadioButton glyph 为 13×13 DIP，ToggleSwitch 为 32×16 DIP。 C03 使用 Avalonia 原生 ToggleSwitch；开关轨道 32×16 DIP、圆角 8 DIP、滑块 16×16 DIP，最小行高 24 DIP，字体族与字号引用公共令牌；保留原生 IsChecked、命令、键盘及可访问性语义。当前不扩大点击命中区域，整行点击需由实际业务布局明确提供。多选按 Popup + CheckBox 组合，分段选择按原生互斥 Button 组合；必须由真实业务调用点驱动，不为凑齐控件目录创建闲置包装器。 C05 多选项切换后保持 Popup 打开，选择集合由调用方持有；搜索/筛选只影响可见项，不清除未显示项的已选状态；Escape 或失焦关闭弹层。C06 各按钮属于同一互斥组，任一时刻至多一个选中项；点击已选项不清空选择，键盘焦点与禁用状态遵循原生按钮语义。当前未冻结额外尺寸，不为两类组合强制创建独立控件包装器。
 
 RadioButton（C02）采用 Avalonia 原生控件；圆环 13×13 DIP、内部圆点 5×5 DIP、最小行高 24 DIP、文字间距 6 DIP、字号 12 DIP。控件水平 Stretch，内容左对齐，整行（圆环、文字及同行空白）均为点击与悬停命中区域；同组互斥，已选项再次点击不清空。方向键切换组内选项，Space 选择焦点项，Tab 进入/离开单选组。禁用状态整行不可操作。
 
