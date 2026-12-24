@@ -48,7 +48,9 @@
 | I-019 | 地形单位 | 123:30–33、125:46–54、182:21–23 | 强度和衰减标签为 %，共用入口固定传 m，包装器显示该后缀。 | 按字段传单位，核对半径和百分比。 |
 | I-020 | 种子步进 | 125:46–54、126:12–19、183:9–12,22–26 | 随机种子用浮点 0.1 步进并显示 m，提交却只接受整数，单步后可能无法应用。 | 改用无单位整数步进，验证拖动、方向键与提交。 |
 | I-021 | SVG 重复 | 007:12–22、068:14,67–74 | 两处各自缓存几何，读取 SVG path 并解析路径。 | 核对资源键和缺失资源行为后再共享解析。 |
-| I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | F04-04 对照撤销、编辑态和提交时机，抽取通用手势但保留业务差异。 |\n| I-045 | 输入尺寸冲突 | `EditorSelectionStyles.cs`；`EditorNumericInput.cs` | ComboBox 与 NumericInput 包装器原为 24 DIP，与 A/B/C04 的 28 DIP 合同冲突。 | F04-02 已统一到 EditorControlStyles.Height（28 DIP）；待 Release 与 GUI 验证。 |\n| I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 属性名称列占宽 74 DIP，XYZ 三列空间不足；紧凑数值内容左右 Padding 8/4 DIP，Z 轴末位被裁切。 | 将属性名称列收敛至 44 DIP，紧凑内容 Padding 收敛至 4/3 DIP；保持字号、XYZ 等宽与 4 DIP 轴色条；待 GUI 验证。 |
+| I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | F04-04 对照撤销、编辑态和提交时机，抽取通用手势但保留业务差异。 |
+| I-045 | 输入尺寸冲突 | `EditorSelectionStyles.cs`；`EditorNumericInput.cs` | ComboBox 与 NumericInput 包装器原为 24 DIP，与 A/B/C04 的 28 DIP 合同冲突。 | F04-02 已统一到 EditorControlStyles.Height（28 DIP）；待 Release 与 GUI 验证。 |
+| I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | 第二轮收敛：取消变换行左右 Margin，行/轴间距 4→2 DIP，输入 Padding 4/3→1/1 DIP，轴色条 4→3 DIP；保持字号、三列结构；待 GUI 验证。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
@@ -1004,4 +1006,21 @@
 - `219af6a83bba8849d4c8ad6f27eb199d30a68d65`、`d440035b7193a4cedbb4cb16705f5e710f0a9571`：将轴标记渲染归入数值控件布局 partial。
 - `bc87b3efb89e77b2ad7a3a9b0b3cc7637e213ec3`：更新索引行数记录。
 - 当前索引更新只记录施工事实；Release、Parser、5+100、SRP、XYT CPU、run 产物同步及 GUI 验收必须由真实执行结果另行登记。
-\n\n## B02-F04-02｜公共输入基础尺寸收敛（2026-12-24）\n\n本批仅处理已冻结设计明确的公共尺寸冲突与 CheckBox 主题归属，不改数值解析、步进、拖动、提交/撤销业务语义。\n\n| 文件 | 变更 | 状态 |\n|---|---|---|\n| `XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 从 Editor.UI 迁入 XuanYu.UI；保留 Fluent 模板 glyph 13×13 与 24 DIP 行高适配 | 源码已提交，待 Release/GUI |\n| `XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | ComboBox 标准高度改为引用 EditorControlStyles.Height（28 DIP），圆角复用公共 Radius；候选行 26 DIP 不变 | 源码已提交，待 Release/GUI |\n| `XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 输入框、组合容器、步进按钮统一引用 EditorControlStyles.Height（28 DIP） | 源码已提交，待 Release/GUI |\n\n本批新增 I-045，记录已修复的尺寸冲突；I-019/I-020/I-022 仍待 F04-04 处理。未执行本机 Release、Parser、5+100、SRP、XYT CPU、run 或 GUI 验收，不标记通过。\n\n\n## B02-F04-02 补充修复｜Inspector XYZ 数值裁切（2026-12-24）\n\nGUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称列 74 DIP 与紧凑数值内容左右 Padding 共同挤占三轴宽度。本次仅调整 Transform 行标签列至 44 DIP、紧凑数值内容 Padding 至 4/3 DIP；不缩小字号、不改变 XYZ 等宽、不改变 4 DIP 轴色条、不改数值行为。登记 I-046。待本地 Release、XYT 与 GUI 复验，不提前标记通过。\n
+
+
+## B02-F04-02｜公共输入基础尺寸收敛（2026-12-24）
+
+本批仅处理已冻结设计明确的公共尺寸冲突与 CheckBox 主题归属，不改数值解析、步进、拖动、提交/撤销业务语义。
+
+| 文件 | 变更 | 状态 |
+|---|---|---|
+| `XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 从 Editor.UI 迁入 XuanYu.UI；保留 Fluent 模板 glyph 13×13 与 24 DIP 行高适配 | 源码已提交，待 Release/GUI |
+| `XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | ComboBox 标准高度改为引用 EditorControlStyles.Height（28 DIP），圆角复用公共 Radius；候选行 26 DIP 不变 | 源码已提交，待 Release/GUI |
+| `XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 输入框、组合容器、步进按钮统一引用 EditorControlStyles.Height（28 DIP） | 源码已提交，待 Release/GUI |
+
+本批新增 I-045，记录已修复的尺寸冲突；I-019/I-020/I-022 仍待 F04-04 处理。未执行本机 Release、Parser、5+100、SRP、XYT CPU、run 或 GUI 验收，不标记通过。
+
+
+## B02-F04-02 补充修复｜Inspector XYZ 数值裁切（2026-12-24）
+
+GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称列 74 DIP 与紧凑数值内容左右 Padding 共同挤占三轴宽度。本次仅调整 Transform 行标签列至 44 DIP、紧凑数值内容 Padding 至 4/3 DIP；不缩小字号、不改变 XYZ 等宽、不改变 4 DIP 轴色条、不改数值行为。登记 I-046。待本地 Release、XYT 与 GUI 复验，不提前标记通过。
