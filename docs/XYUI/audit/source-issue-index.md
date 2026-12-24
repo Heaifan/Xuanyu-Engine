@@ -295,7 +295,7 @@
 | 105 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.cs` | 编辑器 UI | 已扫 输9,13,24,50,68 排31,32,33,48,53,54,56,62,64,65,75 字37,44,53 硬字37 色38,45,55,62,63,73,74 交78 | I-011 |
 | 106 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Input.cs` | 编辑器 UI | 已扫 输8 交12,13,14,15,16,17,18,54,83 色27,53,82 硬色53 | I-022 |
 | 107 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Pointer.cs` | 编辑器 UI | 已扫 输5 交7,19,35 | I-022 |
-| 108 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Stepper.cs` | 编辑器 UI | 已扫 输7 排11,22,34,35,36 钮12,13,30,32,33 字20 硬字20 色21 交38,39 | I-011 |
+| 108 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Stepper.cs` | 编辑器 UI | F04-04-H01：按钮创建统一委托 EditorNumericInput.CreateStepButton；业务步进/提交行为保留 | I-011、I-052 |
 | 109 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/TransformNumber.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 110 | `src/XYUI/XuanYu.Editor.UI/Right/Organization/RightOrganizationEditor.cs` | 编辑器 UI | 已扫 输12,13 排23,29,68,69,80 字30 硬字30 交31,32 | — |
 | 111 | `src/XYUI/XuanYu.Editor.UI/Right/Organization/RightPreviewInspector.Organization.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -1023,7 +1023,7 @@
 |---|---|---|
 | `XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 从 Editor.UI 迁入 XuanYu.UI；保留 Fluent 模板 glyph 13×13 与 24 DIP 行高适配 | 源码已提交，待 Release/GUI |
 | `XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | ComboBox 标准高度改为引用 EditorControlStyles.Height（28 DIP），圆角复用公共 Radius；候选行 26 DIP 不变 | 源码已提交，待 Release/GUI |
-| `XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 输入框、组合容器、步进按钮统一引用 EditorControlStyles.Height（28 DIP） | 源码已提交，待 Release/GUI |
+| `XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 输入框高度/字体/内边距与单位文字统一公共令牌；步进按钮复用 CreateStepButton | 源码已提交，待 Release/GUI |
 
 本批新增 I-045，记录已修复的尺寸冲突；I-019/I-020/I-022 仍待 F04-04 处理。未执行本机 Release、Parser、5+100、SRP、XYT CPU、run 或 GUI 验收，不标记通过。
 
