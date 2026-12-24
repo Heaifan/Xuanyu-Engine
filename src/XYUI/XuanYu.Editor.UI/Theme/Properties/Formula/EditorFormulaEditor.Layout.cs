@@ -32,5 +32,6 @@ internal sealed partial class EditorFormulaEditor
         return grid;
     }
     private static TextBlock SectionLabel(string text) => new()
-    { Text = text, FontWeight = FontWeight.SemiBold, Foreground = EditorTheme.TextMain, FontSize = EditorFontStyles.Secondary };
+    { Text = text, FontFamily = EditorFontStyles.Ui, FontWeight = FontWeight.SemiBold,
+        Foreground = EditorTheme.TextMain, FontSize = EditorFontStyles.Secondary };
 }
