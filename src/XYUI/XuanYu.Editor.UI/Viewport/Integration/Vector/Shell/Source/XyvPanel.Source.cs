@@ -9,8 +9,8 @@ internal sealed partial class XyvPanel
 {
     private readonly TextBox _source = new()
     {
-        AcceptsReturn = true, FontFamily = new FontFamily("Consolas"),
-        FontSize = 12, TextWrapping = TextWrapping.Wrap,
+        AcceptsReturn = true, FontFamily = EditorFontStyles.Code,
+        FontSize = EditorFontStyles.CodeBody, TextWrapping = TextWrapping.Wrap,
         Background = EditorTheme.PanelBg, Foreground = EditorTheme.TextMain,
         BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
         Padding = new Thickness(8, 5), MinHeight = 0, MinWidth = 0
