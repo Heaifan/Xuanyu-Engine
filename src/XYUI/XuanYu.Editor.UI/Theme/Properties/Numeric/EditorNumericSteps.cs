@@ -22,7 +22,7 @@ internal static class EditorNumericSteps
     internal static void Integer(TextBox input, long min, long max, double direction)
     {
         if (!long.TryParse(input.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out long value)) return;
-        decimal delta = Math.Sign(direction) * Math.Max(1, Math.Truncate(Math.Abs(direction)));
+        decimal delta = Math.Sign(direction) * Math.Max(1m, decimal.Truncate((decimal)Math.Abs(direction)));
         input.Text = Math.Clamp((decimal)value + delta, min, max).ToString(CultureInfo.InvariantCulture);
     }
 
