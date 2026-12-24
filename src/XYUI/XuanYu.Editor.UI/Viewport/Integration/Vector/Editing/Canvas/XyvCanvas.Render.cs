@@ -8,7 +8,7 @@ internal sealed partial class XyvCanvas
 {
     private static readonly IBrush OutsidePage = new SolidColorBrush(Color.Parse("#E7EBF0"));
     private static readonly IPen Major = new Pen(EditorTheme.Border, 1);
-    private static readonly Typeface RulerFont = new(new FontFamily("Microsoft YaHei UI"));
+    private static readonly Typeface RulerFont = new(EditorFontStyles.Ui);
 
     private int[] _focusLayers = [];
     private double _focusOutside = .25;
