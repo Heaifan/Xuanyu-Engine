@@ -21,12 +21,12 @@ internal sealed partial class XylObjectPanel
             RefreshAssetSummary();
             foreach (var obj in _objects.Objects)
             {
-                ObjectRow(obj);
-                if (!_expanded.Contains(obj.Id) && search.Length == 0) continue;
-                if (Bound(obj.Id)) { RenderBoundRows(obj.Id); continue; }
+                if (Bound(obj.Id)) { ObjectRow(obj); if (_expanded.Contains(obj.Id) || search.Length > 0) RenderBoundRows(obj.Id); continue; }
                 bool match = obj.Name.Contains(search, StringComparison.OrdinalIgnoreCase);
                 var properties = obj.Properties.Where(p => match || p.Name.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (!match && properties.Length == 0) continue;
+                ObjectRow(obj);
+                if (!_expanded.Contains(obj.Id) && search.Length == 0) continue;
                 for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i]);
             }
             _empty.IsVisible = _rows.Children.Count == 0; _empty.Content = _empty.IsVisible ? (_selected is null ? EmptyObjects(search) : Caption(search.Length > 0 ? "没有匹配属性" : "暂无属性 · 使用上方添加属性")) : null;
@@ -51,8 +51,8 @@ internal sealed partial class XylObjectPanel
         Guid key = property.Id; XylExperimentProperty Current() => _objects.GetProperty(id, key);
         var grid = Cells();
         Cell(grid, Caption(property.Name), 0); var value = PropertyValueField(id, key, property);
-        Cell(grid, value, 1); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 2);
-        Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 3); Append(grid, id, key);
+        Cell(grid, value, 2); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 3);
+        Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1); Append(grid, id, key);
     }
     private void Append(Grid grid, Guid id, Guid? property)
     {
