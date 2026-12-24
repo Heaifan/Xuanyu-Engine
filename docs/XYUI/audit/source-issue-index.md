@@ -56,6 +56,7 @@
 | I-055 | XYL 检查器字体与文本框视觉脱离公共样式 | `XylObjectPanel.Inspector.cs`；`XylObjectPanel.Editing.cs` | Detail TextBlock 未指定公共字体；Field 对所有输入主动设置透明背景及零边框，导致检查器编辑框没有统一边框，视觉与地形/变换字段不一致。 | Detail 接入 EditorFontStyles.Ui/Body；检查器 Field 使用公共输入背景、边框、圆角、字号和字体；工作表行内编辑保持原有无边框外观。源码已提交，待 Release/GUI 验收。 |
 | I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
 | I-057 | compact 变换控件与普通数值框的适用边界（已澄清） | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 初审将 XYZ 专用变换控件视为普通数值输入框，误判其未使用共享 Frame 为缺陷；实际 compact 分支承担轴标签、轴色条与紧凑交互，是独立复合控件。 | 用户确认 XYZ 变换属于特殊组件，不强制加入普通数值框的加减按钮与 Frame。已恢复原 compact 专用布局；普通数值输入仍统一使用共享 Frame。此项作为审计边界澄清保留，不作为待修缺陷。 |
+| I-058 | XYZ 专用变换字段恢复后缺少可见外边框 | `RightNumberField.Layout.cs`；`RightNumberField.Input.cs`；`RightTransformEditor.cs` | H04 恢复专用 compact 布局后，轴色条仍显示，但数值字段外围边框未恢复；用户 GUI 截图确认世界对象属性中的位置/旋转/缩放字段边框缺失。 | 下一轮修复：在不引入普通数值框步进器、不压缩 XYZ 三列、不改变专用轴标签/色条及输入交互的前提下，恢复专用组件边框；与普通数值输入 Frame 分开处理。待源码修复及 GUI 验收。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -1146,4 +1147,5 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 恢复 EditorNumericInput 原有标准尺寸与按钮列定义；普通数值输入统一规则不受影响。
 - 全局规范明确区分普通数值输入与 XYZ 专用变换控件。
 - I-057 保留为审计边界澄清记录，关闭为非缺陷，不计入待修问题。
+- 新增 I-058：GUI 回归发现恢复后的 XYZ 专用 compact 字段仍缺少可见外边框；列入下一轮修复，不阻塞当前 F04 推进。
 - 仍需本地 Release、治理门禁及 GUI 确认恢复后的布局。
