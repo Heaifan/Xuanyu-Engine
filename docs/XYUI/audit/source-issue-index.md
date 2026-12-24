@@ -921,7 +921,6 @@
 | 727 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/Layout/RightNumberField.Layout.cs` | 编辑器 UI | F04-02：紧凑数值显示/编辑 Padding 4/3 DIP；F04-05：非紧凑字段内层透明化，外框由共享 CreateFrame 承载；轴色条保留 | I-046、I-054 |
 | 728 | `src/XYUI/XuanYu.UI/Theme/Buttons/Glyph/EditorToolStyles.Glyph.cs` | 公共 UI | 目录迁移登记；工具按钮 Glyph 状态监听与绘制；其他维度扫描状态沿用迁移前记录 | — |
 | 730 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` | 公共 UI 布局令牌 | F04-05：4 DIP 基础间距及 Compact/Standard 属性检查器密度参数 | I-053 |
-| 730 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` | 公共 UI 布局令牌 | F04-05：4 DIP 基础间距及 Compact/Standard 属性检查器密度参数 | I-053 |
 
 ## 维护记录
 
