@@ -13,12 +13,13 @@ internal sealed partial class TopToolRow
 
     internal void BindWorldEntity(Action open, Action close, Action<int> navigate)
     {
-        var entry = new Button { Content = ToolBrandIcon.Toolbar("XYS 实体编辑") };
+        var entry = new Button { Content = ToolBrandIcon.Toolbar("XYS 实体编辑"),
+            Height = 28, MinHeight = 28, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
         StyleButton(entry);
         ToolTip.SetTip(entry, "编辑实体模板、组件与属性");
         entry.Click += (_, _) => open();
         _openWorldEntity = entry;
-        _world.Children.Insert(0, entry);
+        _world.Children.Insert(0, CreateWorkspaceEntryHost(entry));
         var selector = CreateProfessionalSelector(2);
         selector.SelectionChanged += (_, _) =>
         {

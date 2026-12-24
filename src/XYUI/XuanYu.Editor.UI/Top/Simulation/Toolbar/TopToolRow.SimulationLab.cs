@@ -13,12 +13,20 @@ internal sealed partial class TopToolRow
 
     internal void BindSimulationLab(Action open, Action close, Action<int> navigate)
     {
-        var entry = new Button { Content = ToolBrandIcon.Toolbar("XYL 数学实验") };
-        StyleButton(entry);
+        var labEntry = new Button { Content = ToolBrandIcon.Toolbar("XYL 数学实验"),
+            Height = 28, MinHeight = 28 };
+        StyleButton(labEntry);
         ToolTip.SetTip(entry, "打开数学实验视图");
-        entry.Click += (_, _) => open();
-        _openSimulationLab = entry;
-        _simulation.Children.Insert(0, entry);
+        labEntry.Click += (_, _) => open();
+        _openSimulationLab = labEntry;
+        var workflowEntry = new Button { Content = ToolBrandIcon.Toolbar("XYR 机制编程"),
+            Height = 28, MinHeight = 28 };
+        StyleButton(workflowEntry);
+        workflowEntry.Click += (_, _) => navigate(4);
+        var entries = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 4,
+            Children = { labEntry, workflowEntry } };
+        Grid.SetColumn(workflowEntry, 1);
+        _simulation.Children.Insert(0, CreateWorkspaceEntryHost(entries));
         var selector = CreateProfessionalSelector(3);
         selector.SelectionChanged += (_, _) =>
         {

@@ -13,10 +13,8 @@ internal sealed partial class TopToolRow
 
     internal void BindWorkflow(Action open, Action close, Action<int> navigate)
     {
-        var entry = new Button { Content = ToolBrandIcon.Toolbar("XYR 机制编程") };
-        StyleButton(entry);
-        ToolTip.SetTip(entry, "打开机制工作流编辑视图");
-        entry.Click += (_, _) => open(); _openWorkflow = entry; _simulation.Children.Insert(0, entry);
+        ToolTip.SetTip(_openSimulationLab, "打开数学实验视图");
+        _openWorkflow = null;
         var selector = CreateProfessionalSelector(4);
         selector.SelectionChanged += (_, _) =>
         {

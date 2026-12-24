@@ -9,8 +9,11 @@ internal sealed partial class TopToolRow
     internal void BindProjectGraphics(Action<int> navigate)
     {
         var brand = ToolBrandIcon.Row("XYA 资产管理");
-        brand.Margin = new Thickness(0, 0, 8, 0);
         var selector = CreateProfessionalSelector(1);
+        selector.MinWidth = 164;
+        selector.Height = 28;
+        var entry = new Grid { Children = { brand, selector } };
+        var host = CreateWorkspaceEntryHost(entry);
         selector.SelectionChanged += (_, _) =>
         {
             int mode = selector.SelectedIndex;
@@ -18,8 +21,7 @@ internal sealed partial class TopToolRow
             selector.SelectedIndex = 1;
             navigate(mode);
         };
-        _project.Children.Insert(0, brand);
-        _project.Children.Insert(1, selector);
+        _project.Children.Insert(0, host);
         void Refresh()
         {
             bool open = _wb.Project.Current is not null;

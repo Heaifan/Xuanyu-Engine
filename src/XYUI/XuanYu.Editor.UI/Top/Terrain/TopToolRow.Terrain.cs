@@ -7,7 +7,7 @@ internal sealed partial class TopToolRow
 {
     private readonly ComboBox _mode = new()
     {
-        Width = 120, Height = 28, FontSize = 12,
+        Width = 168, Height = 28, FontSize = 12,
         ItemsSource = new[] { "对象模式", "地形编辑模式" }
     };
     private readonly Dictionary<TerrainToolGroup, Button> _groups = [];
@@ -23,7 +23,7 @@ internal sealed partial class TopToolRow
             _wb.SetTerrainMode(_mode.SelectedIndex == 1
                 ? TerrainWorkspaceMode.Edit : TerrainWorkspaceMode.Object);
         };
-        _terrain.Children.Add(_mode);
+        _terrain.Children.Add(CreateWorkspaceEntryHost(_mode));
         Divide(_terrain);
         AddGroup(TerrainToolGroup.Generation, "生成");
         AddGroup(TerrainToolGroup.Sculpt, "雕刻");

@@ -15,9 +15,10 @@ internal sealed partial class XyvPanel
     internal Action<int>? NavigateToolRequested { get; set; }
     private Control BuildAssetWorkspaceToolbar()
     {
-        var row = new Grid { ColumnDefinitions = new("Auto,Auto,Auto"), ColumnSpacing = 4,
+        var row = new Grid { ColumnDefinitions = new("176,Auto,Auto"), ColumnSpacing = 4,
             VerticalAlignment = VerticalAlignment.Center };
-        row.Children.Add(_toolMode);
+        _toolMode.Height = 28;
+        row.Children.Add(TopToolRow.CreateWorkspaceEntryHost(_toolMode));
         _vectorToolbar = BuildModeToolbar(); Grid.SetColumn(_vectorToolbar, 1); row.Children.Add(_vectorToolbar);
         var returns = BuildXysReturnCommands(); Grid.SetColumn(returns, 2); row.Children.Add(returns);
         _toolMode.SelectionChanged += (_, _) => ChangeToolWorkspace();
