@@ -30,8 +30,8 @@ public sealed partial class LogPanel
             {
                 Content = name, Padding = new Thickness(12, 0),
                 Height = EditorContainerStyles.HeaderHeight - 2, MinHeight = 0,
-                FontSize = 11, Background = Brushes.Transparent,
-                BorderThickness = new Thickness(0)
+                FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption,
+                Background = Brushes.Transparent, BorderThickness = new Thickness(0)
             };
             button.Click += (_, _) => SelectTab(name);
             var underline = new Border
@@ -52,8 +52,8 @@ public sealed partial class LogPanel
         _level.SelectedIndex = 0;
         _search.TextChanged += (_, _) => RebuildRows();
         _level.SelectionChanged += (_, _) => RebuildRows();
-        var copy = new Button { Content = "复制", FontSize = 11,
-            Padding = new Thickness(7, 0) };
+        var copy = new Button { Content = "复制", FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Caption, Padding = new Thickness(7, 0) };
         copy.Click += async (_, _) =>
         {
             var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
