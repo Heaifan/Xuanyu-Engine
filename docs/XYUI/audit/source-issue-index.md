@@ -28,14 +28,14 @@
 | ID | 分类 | 位置 | 已确认事实 | 后续处理 |
 |---|---|---|---|---|
 | I-001 | 字体/字号 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs:35 | 工具按钮显式使用12 DIP；冻结规范中紧凑图文工具按钮标注8.5 DIP，需核对该控件是否属于该规范适用对象 | 对照设计规范与实际控件用途，不直接盲改 |
-| I-002 | 字体族 | XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs:15 | 代码字体族在局部定义 Microsoft YaHei、Noto Sans CJK SC 回退 | 迁移至公共字体族资源，保留代码专用语义 |
-| I-003 | 重复字体族 | Theme/Timeline/EditorTimelineSurface.cs:11；Theme/Timeline/View/EditorTimelineView.Render.cs:11 | 时间轴两处各自创建 Microsoft YaHei UI Typeface | 收敛为公共时间轴字体资源 |
+| I-002 | 字体族 | XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs:15 | 代码编辑器字体入口原先局部定义 | 已迁移到 EditorFontStyles.Ui；代码预览独立回退序列迁移到 EditorFontStyles.Code；待构建与 GUI 验证 |
+| I-003 | 重复字体族 | Theme/Timeline/EditorTimelineSurface.cs:11；Theme/Timeline/View/EditorTimelineView.Render.cs:11 | 时间轴两处原先各自创建 Microsoft YaHei UI Typeface | 已统一引用 EditorFontStyles.Ui，字号统一引用 Caption；待构建与 GUI 验证 |
 | I-004 | 字号语义 | Theme/Composition/EditorInspectorStyles.cs:27,52-53 | 属性检查器存在12 DIP说明文字及13 DIP标题、SemiBold | 使用公共字号/字重语义，保留层级 |
 | I-005 | 字号语义 | Theme/Container/EditorNativeTreeLayout.cs:52,62-63 | 资源树正文13 DIP、分类标识10 DIP | 归入正文/徽标语义，不合并字号 |
 | I-006 | 字号语义 | Theme/Properties/EditorUnitPicker.cs:37,67,75 | 单位选择器使用11/12/13 DIP 多级文字 | 统一语义令牌，保留层级 |
-| I-007 | 字体族 | Theme/Properties/Formula/EditorFormulaEditor.cs:29 | 公式编辑器单独指定 Microsoft YaHei | 迁移到公共字体族资源 |
+| I-007 | 字体族 | Theme/Properties/Formula/EditorFormulaEditor.cs:29 | 公式编辑器单独指定 Microsoft YaHei | 已迁移到 EditorFontStyles.Ui；待构建与 GUI 验证 |
 | I-008 | 字重语义 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器标题局部指定 SemiBold 与12 DIP | 使用公共标题语义 |
-| I-009 | 重复字体族 | Left/SceneTree/LeftSceneTree.cs:35；LeftTreeRow.cs:10；LeftWorkspacePanel.cs:8；Left/Editing/Menus/LeftMenuStyle.cs:15,43 | 场景树/工作区/菜单重复指定 Microsoft YaHei UI，树行还存在 TreeFont 局部字段 | 统一字体族入口，保留树节点动态字重 |
+| I-009 | 重复字体族 | Left/SceneTree/LeftSceneTree.cs:35；LeftTreeRow.cs:10；LeftWorkspacePanel.cs:8；Left/Editing/Menus/LeftMenuStyle.cs:15,43 | 场景树、工作区、菜单重复指定 Microsoft YaHei UI，树行还存在 TreeFont 局部字段 | 四处均已迁移到 EditorFontStyles.Ui，保留树节点动态字重；待构建与 GUI 验证 |
 | I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs:39；Dataset.cs:14,55；LeftTerrainPanel.cs:16,18 | 地形面板局部设置 Microsoft YaHei UI，并分散使用12 DIP | 统一公共字体族与字号语义，保留地形信息层级 |
 | I-011 | 字号语义 | Right/Numeric/RightNumberField.cs:37,44,53；Stepper.cs:20 | 数值控件坐标轴/单位使用11 DIP，数值输入依赖旧控件字号入口 | 迁移公共字号语义，保持数值交互与布局 |
 | I-012 | 字号语义 | Right/Representation/RightRepresentationEditor.Layout.cs:34,45,69 | 资产标签与说明使用11 DIP，正文依赖 EditorControlStyles | 迁移公共资源 |
@@ -886,7 +886,12 @@
 | 724 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorTheme.cs` | 公共 UI | 已扫 色5,44,46 硬色7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,44,46 | — |
 | 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 已扫 钮5,7,15 色17,18,21,22 | — |
 
+| 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
+
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次01 | 新增 EditorFontStyles；基础 Button/TextBox、代码预览、公式编辑器、时间轴、场景树与菜单改用共享字体入口。共新增1个源码文件、修改10个源码文件；尚未执行 Release 构建及 GUI 验收。 |
+
 
 | 日期 | 变更 | 说明 |
 |---|---|---|
