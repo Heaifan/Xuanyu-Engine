@@ -12,7 +12,7 @@ internal sealed partial class ProjectWorkspaceCenter
     private Control Overview(XyaProject project, ProjectFileNode root)
     {
         var panel = new StackPanel { Spacing = 8 };
-        var title = Heading(project.Manifest.Name, 20); title.TextAlignment = TextAlignment.Left;
+        var title = Heading(project.Manifest.Name, 20); title.TextAlignment = TextAlignment.Left; title.FontWeight = FontWeight.Normal;
         panel.Children.Add(title);
         panel.Children.Add(Detail(project.RootPath));
         panel.Children.Add(new Border { Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(8),
