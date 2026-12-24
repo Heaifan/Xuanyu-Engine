@@ -27,18 +27,18 @@
 
 | ID | 分类 | 位置 | 已确认事实 | 后续处理 |
 |---|---|---|---|---|
-| I-001 | 字体/字号/尺寸 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs；Top/Tools/TopToolRow.cs | Configure(toolbar:true) 原先使用 Secondary 12 DIP、18 DIP 图标和4 DIP图文间距，与 A–F 紧凑工具按钮 8.5 DIP / 12 DIP / 2 DIP 不符；原按钮高度30 DIP、父工具行垂直内边距2 DIP | 已迁移 Tool / 12 DIP 图标 / 2 DIP 间距；按钮高度调整为34 DIP，TopToolRow 垂直留白调整为顶部0、底部1 DIP，与1 DIP顶边框合计36 DIP；待 Release 与 GUI 验收 |
+| I-001 | 字体/字号/尺寸 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs；Top/Tools/TopToolRow.cs | Configure(toolbar:true) 原先使用 Secondary 12 DIP、18 DIP 图标和4 DIP图文间距，与 A–F 紧凑工具按钮 8.5 DIP / 12 DIP / 2 DIP 不符；原按钮高度30 DIP、父工具行垂直内边距2 DIP | 源码复核 PASS：toolbar 模式使用 Tool（8.5 DIP）、12 DIP 图标、2 DIP 间距、34 DIP 按钮；TopToolRow 垂直留白已调整为顶部0/底部1 DIP，结合1 DIP顶边框合计36 DIP；待 Release 与 GUI 验收 |
 | I-002 | 字体族 | XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs:15 | 代码编辑器字体入口原先局部定义 | 源码复核 PASS：EditorCodeStyles.Font 引用 Ui，字号与行号字号分别引用 CodeBody / CodeLineNumber；文本预览回退序列独立使用 Code；待 GUI 验收 |
 | I-003 | 重复字体族 | Theme/Timeline/EditorTimelineSurface.cs:11；Theme/Timeline/View/EditorTimelineView.Render.cs:11 | 时间轴两处原先各自创建 Microsoft YaHei UI Typeface | 源码复核 PASS：时间轴表面与视图 Typeface 均使用 Ui，刻度/泳道字号均引用 Caption；待 GUI 验收 |
 | I-004 | 字号语义 | Theme/Composition/EditorInspectorStyles.cs:27,52-53 | 属性检查器说明文字及标题字号分散定义 | 源码复核 PASS：检查器说明使用 Ui / Secondary，标题使用 Ui / Body，SemiBold 层级保留；待 GUI 验收 |
 | I-005 | 字号语义 | Theme/Container/EditorNativeTreeLayout.cs:52,62-63 | 资源树正文与分类标识使用不同字号层级 | 源码复核 PASS：资源树正文使用 Ui / Body，分类标识使用 Ui / Badge；待 GUI 验收 |
 | I-006 | 字号语义 | Theme/Properties/EditorUnitPicker.cs:37,67,75 | 单位选择器使用11/12/13 DIP 多级文字 | 源码复核 PASS：单位选择器分类/当前选择使用 Ui / Secondary，候选标题使用 Ui / Caption，候选值使用 Ui / Body；待 GUI 验收 |
 | I-007 | 字体族 | Theme/Properties/Formula/EditorFormulaEditor.cs:29 | 公式编辑器单独指定 Microsoft YaHei | 源码复核 PASS：公式输入框显式使用 EditorFontStyles.Ui；表达式解析、编辑及试算逻辑未改；待 GUI 验收 |
-| I-008 | 字体族/字重/字号 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器 SectionLabel 原先只设置 SemiBold 与12 DIP，未显式绑定公共字体族 | 已接入 EditorFontStyles.Ui / Secondary，保留 SemiBold；待构建与 GUI 验证 |
+| I-008 | 字体族/字重/字号 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器 SectionLabel 原先只设置 SemiBold 与12 DIP，未显式绑定公共字体族 | 源码复核 PASS：SectionLabel 显式使用 Ui / Secondary，SemiBold 保留；待构建与 GUI 验证 |
 | I-009 | 重复字体族 | Left/SceneTree/LeftSceneTree.cs:35；LeftTreeRow.cs:10；LeftWorkspacePanel.cs:8；Left/Editing/Menus/LeftMenuStyle.cs:15,43 | 场景树标题、树行、工作区说明及菜单原先重复指定字体族，树行另有 TreeFont 局部字段 | 源码复核 PASS：四处均显式使用 EditorFontStyles.Ui；树行字号经 EditorControlStyles.FontSize 映射 EditorFontStyles.Body；未发现 TreeFont 局部字段；动态字重逻辑保留。待构建与 GUI 验证 |
 | I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs；Left/Terrain/LeftTerrainPanel.Dataset.cs；Left/Terrain/LeftTerrainPanel.cs | 地形行字体族、地图/DEM/数据集字号需统一到公共令牌 | 源码复核 PASS：三文件均使用 EditorFontStyles.Ui；地图、DEM、数据集文件行使用 Secondary；未发现局部字体族硬编码。待构建与 GUI 验证 |
 | I-011 | 字号语义 | Right/Numeric/RightNumberField.cs；RightNumberField.Stepper.cs | 数值字段坐标轴/单位、输入显示及步进器单位的字号语义 | 源码复核 PASS：轴标签与单位使用 Caption，数值输入使用 EditorControlStyles.FontSize（Body），Stepper 单位使用 Caption；字体族均为 Ui。待构建与 GUI 验证 |
-| I-012 | 字号/字体族 | Right/Representation/RightRepresentationEditor.Layout.cs；RightRepresentationEditor.cs | 布局标签已迁移公共令牌，但资产名与错误提示仍硬编码11 DIP且未显式指定字体族 | 已完成两文件接入：布局标签、资产名及错误提示使用 Ui / Caption，输入控件正文使用公共 Body；待构建与 GUI 验证 |
+| I-012 | 字号/字体族 | Right/Representation/RightRepresentationEditor.Layout.cs；RightRepresentationEditor.cs | 布局标签已迁移公共令牌，但资产名与错误提示仍硬编码11 DIP且未显式指定字体族 | 源码复核 PASS：布局标签、资产名与错误提示使用 Ui / Caption，输入控件正文使用公共 Body；待构建与 GUI 验证 |
 | I-013 | 字体族 | Project/Preview/ProjectWorkspaceCenter.TextPreview.cs:17；Theme/Code/EditorCodeStyles.cs | 文本预览原先独立指定 Cascadia Mono、Consolas、DejaVu Sans Mono、Microsoft YaHei 回退序列 | 源码复核 PASS：预览使用 EditorFontStyles.Code；公共代码字体令牌保留原回退顺序；待构建与跨平台 GUI 验证 |
 | I-014 | 字号语义 | Project/Inspector/ProjectWorkspaceInspector.cs:41-42,97-98 | 检查器标题与说明的字号层级 | 源码复核 PASS：标题使用 Ui / Title（14 DIP），说明使用 Ui / Secondary（12 DIP）；待构建与 GUI 验证 |
 | I-015 | 字号/字体族 | Right/Inspector/RightObjectHeader.cs:32-34,47-55,65-66 | 对象名称、类型说明及回退图形使用12/11/19 DIP | 源码复核 PASS：名称 Secondary、说明 Caption、回退图形 Hero（19 DIP），均显式 Ui 字体族；原层级与尺寸保持；待构建与 GUI 验收 |
@@ -909,6 +909,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次15 | 补齐 I-001、I-008、I-012 源码复核记录：工具栏尺寸/字号合同、公式区段标题字体族、表现编辑器资产名及错误提示均回读确认。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次14 | 完成 I-002～I-007 针对性源码复核：代码编辑包装器、时间轴、属性检查器、资源树、单位选择器及公式编辑器均使用共享字体/字号入口，既有字重层级与业务行为保留。 |
 
