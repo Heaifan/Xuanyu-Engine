@@ -39,7 +39,8 @@ internal sealed partial class ProjectWorkspaceInspector : Border
         bool isRoot = ReferenceEquals(root, node);
         _header.Text = isRoot ? "项目属性" : node.IsDirectory ? "目录属性" : "文件属性";
         _body.Children.Add(new TextBlock { Text = node.Name, FontWeight = FontWeight.SemiBold,
-            FontSize = 14, Margin = new Thickness(8, 8, 8, 4), TextWrapping = TextWrapping.Wrap });
+            FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Title,
+            Margin = new Thickness(8, 8, 8, 4), TextWrapping = TextWrapping.Wrap });
         var basic = new RightPropertyGroup("基本信息");
         basic.AddText("类型", isRoot ? "XYE 项目" : ProjectResourceTypes.Label(node.Kind));
         if (!node.IsDirectory) basic.AddText("格式", FileType(node));
@@ -93,6 +94,7 @@ internal sealed partial class ProjectWorkspaceInspector : Border
     }
 
     private static string FileType(ProjectFileNode node) => Path.GetExtension(node.Name) is { Length: > 0 } ext ? ext : "文件";
-    private static TextBlock Note(string text) => new() { Text = text, FontSize = 12, Foreground = EditorTheme.TextSub,
+    private static TextBlock Note(string text) => new() { Text = text, FontFamily = EditorFontStyles.Ui,
+        FontSize = EditorFontStyles.Secondary, Foreground = EditorTheme.TextSub,
         Margin = new Thickness(8), TextWrapping = TextWrapping.Wrap };
 }
