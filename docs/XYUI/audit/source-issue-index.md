@@ -50,7 +50,7 @@
 | I-021 | SVG 重复 | 007:12–22、068:14,67–74 | 两处各自缓存几何，读取 SVG path 并解析路径。 | 核对资源键和缺失资源行为后再共享解析。 |
 | I-022 | 数值手势重复 | `EditorNumericGesture.cs`；`RightNumberField.Pointer.cs`；`RightNumberField.Input.cs`；`EditorNumericGestureCore.cs` | 通用数值包装器与专业变换字段分别实现 4 DIP 起拖、5 DIP 步进、Shift/Ctrl 倍率及指针捕获；两侧编辑态和撤销事务不同。 | 已新增公共 `EditorNumericGestureCore` 统一指针捕获、拖动阈值、步进增量及倍率；两个适配器保留各自提交、编辑与撤销回调。待构建、单测及拖动 GUI 回归。 |
 | I-045 | 输入尺寸冲突 | `EditorSelectionStyles.cs`；`EditorNumericInput.cs` | ComboBox 与 NumericInput 包装器原为 24 DIP，与 A/B/C04 的 28 DIP 合同冲突。 | F04-02 已统一到 EditorControlStyles.Height（28 DIP）；待 Release 与 GUI 验证。 |
-| I-052 | 数值控件视觉分叉 | `EditorNumericInput.cs`；`RightNumberField.Stepper.cs`；`EditorControlStyles.cs` | 地形等通用数值包装器自行绘制加减按钮，未调用公共 ApplyButton；字号、字体族、内边距与世界变换数值步进按钮存在差异。 | 抽取共享 CreateStepButton；两类数值控件共用按钮样式，输入框高度/字号/字体族/内边距及单位文字统一引用公共令牌。源码已提交，待 Release 与 GUI 验收。 |
+| I-052 | 数值控件视觉分叉 | `EditorNumericInput.cs`；`RightNumberField.Stepper.cs`；`EditorControlStyles.cs` | 地形等通用数值包装器自行绘制加减按钮，未调用公共 ApplyButton；字号、字体族、内边距与世界变换数值步进按钮存在差异。 | F04-04-H01 已统一按钮基础样式；F04-05 进一步将按钮、数值、单位封装为共享单一外框。源码已提交，待 Release 与 GUI 验收。 |
 | I-053 | 属性检查器间距冲突 | `EditorInspectorRows.cs`；`EditorInspectorStyles.cs`；`RightTerrainInspector.cs`；`standards.md` | 标签列宽、标签/控件间距、行间距及分组间距由不同默认值定义；标准规范与实际 GroupGap 也不一致。 | 新增 EditorSpacing，冻结 Compact/Standard 两档；统一标签列、行距、组距及面板内边距。待 Release 与多工作域 GUI 验收。 |
 | I-054 | 数值单位外置/双层边框 | `EditorNumericInput.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs` | 单位后缀与步进按钮未处于同一完整控件外框；世界变换与通用数值输入使用不同外层组合。 | 使用共享 CreateFrame，将减号、数值、单位、加号组合为单一外框；保留轴色条和业务手势。待 Release 与全局 GUI 验收。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
@@ -323,7 +323,7 @@
 | 131 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Rows.cs` | 编辑器 UI | 已扫 交13 字23 硬字23 色25 | — |
 | 132 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/TerrainUiGlyphs.cs` | 编辑器 UI | 已扫 排14,15,27,28 色18,31 | — |
 | 133 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/Geographic/RightGeographicPositionEditor.cs` | 编辑器 UI | 已扫 输12,13,45,46 字14,41 硬字14,41 排24,34,40,43,55,58,71,74,78 钮29,30,31 交30 色41 险85,86 | — |
-| 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | F04-02 补充修复：Transform 属性名称列 74→44 DIP，为 XYZ 数值列释放宽度；待 GUI 验证 | I-046 |
+| 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | F04-02 补充修复：Transform 属性名称列 74→44 DIP，为 XYZ 数值列释放宽度；F04-05 采用共享一体式数值 Frame | I-046、I-054 |
 | 135 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/TransformEuler.cs` | 编辑器 UI | 已扫 输1 | — |
 | 136 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightInspectorTabs.cs` | 编辑器 UI | 已扫 钮10,11,27 排23,24 交32,33 字58,59 硬字58,59 | — |
 | 137 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightPreviewInspector.XysFields.cs` | 编辑器 UI | 已扫 排21,35,41 交38,45,54,61 字40,53 硬字40,53 输44,53 | D-002 |
@@ -918,8 +918,9 @@
 | 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 已扫 钮5,7,15 色17,18,21,22 | — |
 
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
-| 727 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/Layout/RightNumberField.Layout.cs` | 编辑器 UI | F04-02 补充修复：紧凑数值显示/编辑 Padding 8/4→4/3 DIP；保留字号与轴色条 | I-046 |
+| 727 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/Layout/RightNumberField.Layout.cs` | 编辑器 UI | F04-02：紧凑数值显示/编辑 Padding 4/3 DIP；F04-05：非紧凑字段内层透明化，外框由共享 CreateFrame 承载；轴色条保留 | I-046、I-054 |
 | 728 | `src/XYUI/XuanYu.UI/Theme/Buttons/Glyph/EditorToolStyles.Glyph.cs` | 公共 UI | 目录迁移登记；工具按钮 Glyph 状态监听与绘制；其他维度扫描状态沿用迁移前记录 | — |
+| 730 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` | 公共 UI 布局令牌 | F04-05：4 DIP 基础间距及 Compact/Standard 属性检查器密度参数 | I-053 |
 | 730 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` | 公共 UI 布局令牌 | F04-05：4 DIP 基础间距及 Compact/Standard 属性检查器密度参数 | I-053 |
 
 ## 维护记录
@@ -1096,3 +1097,16 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 新增问题 I-053（间距合同冲突）、I-054（单位外置/双层边框）。
 - 设计冻结文档：`docs/XYUI/B02-F04-05-numeric-input-inspector-layout.md`；总规范同步更新。
 - 本批源码提交已完成；本机 Parser、5+100、SRP、Release、XYT CPU、run 同步与 GUI 尚未执行，不标记通过。
+
+
+## B02-F04-05｜全局数值输入与属性检查器紧凑布局（2026-12-24）
+
+- 新增 `EditorSpacing.cs`，定义 XS/SM/MD/LG/XL/XXL（4/6/8/12/16/20 DIP）基础间距及 Compact/Standard 两档属性检查器密度；新增源码登记730。
+- Compact 默认：标签列64 DIP、标签/控件间距8 DIP、同组行间距4 DIP、分组间距12 DIP、内容左右内边距8 DIP；Standard 预留80/8/8/16/12 DIP。
+- `EditorInspectorRows` 默认标签列/间距/行高改为读取公共令牌；`EditorInspectorStyles.GroupGap` 读取当前密度；地形检查器采用紧凑行距。
+- `EditorNumericInput.Wrap` 将减号、数值、单位后缀、加号组合为同一外框；世界变换 `RightNumberField` 复用同一 Frame，轴色条保留在字段内部。
+- XYV 数值检查器和 XYR 时间事件端口已确认调用 `EditorNumericInput.Wrap`，随公共入口统一；地形与通用类型输入也共用该入口。
+- 数值解析、精度、步进、拖动、提交及撤销行为未主动改变。
+- 新增 I-053（属性间距合同冲突）、I-054（单位外置/双层边框）。
+- 设计冻结文档：`docs/XYUI/B02-F04-05-numeric-input-inspector-layout.md`；总规范同步更新。
+- 本机 Parser、5+100、SRP、Release、XYT CPU、run 同步与 GUI 尚未执行，不标记通过。
