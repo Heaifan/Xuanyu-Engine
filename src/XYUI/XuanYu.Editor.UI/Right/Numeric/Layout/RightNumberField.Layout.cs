@@ -36,14 +36,14 @@ internal sealed partial class RightNumberField
             Foreground = EditorTheme.TextMain,
             TextAlignment = compact ? TextAlignment.Left : TextAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = compact ? new Thickness(4, 0, 3, 0) : EditorControlStyles.Padding
+            Margin = compact ? new Thickness(1, 0, 1, 0) : EditorControlStyles.Padding
         };
         var edit = new TextBox
         {
             Text = TransformNumber.Display(initial),
             FontFamily = EditorFontStyles.Ui,
             FontSize = EditorControlStyles.FontSize, MinHeight = 0, MinWidth = 0,
-            Padding = compact ? new Thickness(4, 0, 3, 0) : EditorControlStyles.Padding,
+            Padding = compact ? new Thickness(1, 0, 1, 0) : EditorControlStyles.Padding,
             Background = Brushes.Transparent, Foreground = EditorTheme.TextMain,
             BorderThickness = new Thickness(0),
             TextAlignment = compact ? TextAlignment.Left : TextAlignment.Right,
@@ -86,7 +86,7 @@ internal sealed partial class RightNumberField
     private Control SurfaceContent(Control content)
     {
         if (!_compact) return content;
-        var contentGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("4,*") };
+        var contentGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("3,*") };
         contentGrid.Children.Add(new Border { Background = EditorAxisPalette.Label(_axis) });
         Grid.SetColumn(content, 1);
         contentGrid.Children.Add(content);
