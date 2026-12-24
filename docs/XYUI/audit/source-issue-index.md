@@ -55,6 +55,7 @@
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
 | I-049 | XYS 属性文本输入字号覆盖 | `XysPanel.Inspector.cs` | JSON 属性 TextBox 局部 FontSize=12，覆盖公共 Body 字号合同。 | 移除局部字号覆盖，继承 EditorControlStyles.FontSize；保留 Enter 提交与 JSON 解析行为。源码修复已提交，待 Release/GUI 验收。 |
 | I-050 | 日志搜索文本输入字号覆盖 | `LogPanel.cs` | 日志搜索 TextBox 局部使用 Caption 字号，低于普通单行输入 Body 字号合同。 | 移除局部字号覆盖，继承公共 Body；保留 142 DIP 宽度与实时过滤。源码修复已提交，待 Release/GUI 验收。 |
+| I-051 | 代码编辑器 Tab 缩进 | `EditorCodeStyles.cs`；`EditorJsonSourceView.cs`；`XyvPanel.Source.cs` | 代码编辑器使用 Avalonia TextBox，但公共代码编辑器包装样式未启用 AcceptsTab，按 Tab 会执行焦点导航而非插入缩进。 | 在共享 EditorCodeStyles.Wrap 中启用 AcceptsTab，使 XYS JSON、XYV SVG 等代码编辑器统一接受 Tab 字符；普通文本输入不受影响。源码修复已提交，待 Release/GUI 验收。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
@@ -340,9 +341,9 @@
 | 152 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasGrid.cs` | 编辑器 UI | 已扫 色9,10 排15 | — |
 | 153 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasNavigator.cs` | 编辑器 UI | 已扫 色16,17,18,41,43,53 排21,29,30,31,39 交23,56,65,71 | — |
 | 154 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeGutter.cs` | 编辑器 UI | 已扫 输13,16,28 排42,50,51,60,62,63,64,72,76 色49,50,72,75 字73,74 硬字74 | — |
-| 155 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs` | 编辑器 UI | 已扫 排12,18,24,25,26,27,37,39 字13,15,22,23,35,36 硬字13 输20 色29,30 | I-002 |
+| 155 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs` | 编辑器 UI | F04-03：公共代码编辑器包装器启用 AcceptsTab，统一支持 Tab 缩进 | I-002 I-051 |
 | 156 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.Confirmation.cs` | 编辑器 UI | 已扫 输9 交13 | — |
-| 157 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.cs` | 编辑器 UI | 已扫 输15,49,61,63 排18,19,22,33,34,44,46,47,77,78,81 字20 色20,33,38,39,41,47,79 硬字20 交25,59,82,83 险28 钮75,77,81 | — |
+| 157 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.cs` | 编辑器 UI | F04-03：XYS JSON 源码编辑器通过共享 Wrap 获得 Tab 缩进；Enter/JSON 确认行为不变 | I-051 |
 | 158 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorAxisPalette.cs` | 编辑器 UI | 已扫 色7,8,9,13 硬色7,8,9 | — |
 | 159 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorRows.cs` | 编辑器 UI | 已扫 排10,11,12,16,18,19,21,23 色26 字27 交31 | — |
 | 160 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorStyles.cs` | 编辑器 UI | 已扫 排12,15,26,33,56,61 字27,52,53 色27,53 硬字27,53 钮44,50,59 | I-004 |
@@ -556,7 +557,7 @@
 | 368 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/LayerImport/XyvPanel.SourceLayer.cs` | 编辑器 UI | 已扫 输14 排17,18,24,57,58,59,68 色17,25,60,61,69 钮26,27,28,54,56 交43,44,62,63 险91 | — |
 | 369 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvCodeLine.cs` | 编辑器 UI | 已扫 色12,13,14,15,21,26,32,34,36,40,44 硬色14 排18,22,35,37,38,40 字20,33 | — |
 | 370 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.LivePreview.cs` | 编辑器 UI | 已扫 输20 险44 | — |
-| 371 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.Source.cs` | 编辑器 UI | 已扫 输10 字12,13 硬字12,13 色14,15,56 排15,16 钮20,21 硬色56 险84 | — |
+| 371 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.Source.cs` | 编辑器 UI | F04-03：XYV SVG 源码编辑器通过共享 Wrap 获得 Tab 缩进 | I-034 I-051 |
 | 372 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceBrowser.cs` | 编辑器 UI | 已扫 钮13 色16,76,80 排21,40,44,84,85 交45 险68 | — |
 | 373 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceLayout.cs` | 编辑器 UI | 已扫 钮12,40,47,50,66 排13,14,15,21,24,37,39,40,48,50,53,58,70,73,88,89,90,91,92 色23,52,53,69,72,77 交42,43,47,49,62,63,64,67 输68,71 | — |
 | 374 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvCurveView.ContextMenu.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -1047,3 +1048,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 明确排除代码/JSON 编辑器、树行内联重命名及数值输入的专用外观与交互。
 - 设计冻结见 `docs/XYUI/B02-F04-03-text-input.md`。
 - 源码已提交，Release、Parser、5+100、SRP、XYT CPU、run 同步及 GUI 均待实际验收，不提前标记 PASS。
+
+
+## B02-F04-03-H01｜代码编辑器 Tab 缩进修复（2026-12-24）
+
+- 用户 GUI 验收发现 XYS JSON 源码编辑器按 Tab 无法缩进。
+- 定点复核确认 `EditorCodeStyles.Wrap(TextBox, ...)` 是 XYS JSON 与 XYV SVG 等代码编辑器共用的样式入口；此前未设置 `AcceptsTab`。
+- 已在共享 Wrap 中设置 `editor.AcceptsTab = true`，只影响采用代码编辑器包装器的 TextBox，不改变普通输入框的 Tab 焦点导航。
+- G05：用户已在 XYA 项目工作域打开 XYS 独立资产文件预览，确认只读文本预览位置，G05 GUI 验收通过。
+- 修复提交：`883ac169615eaca44cc2fe376286b0598b125653`。
+- 待验收：Release、5+100、SRP、XYT CPU、run 同步；XYS JSON 与 XYV SVG 的 Tab 插入/缩进 GUI 回归。
