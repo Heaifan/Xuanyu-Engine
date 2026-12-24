@@ -53,6 +53,8 @@
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
+| I-049 | XYS 属性文本输入字号覆盖 | `XysPanel.Inspector.cs` | JSON 属性 TextBox 局部 FontSize=12，覆盖公共 Body 字号合同。 | 移除局部字号覆盖，继承 EditorControlStyles.FontSize；保留 Enter 提交与 JSON 解析行为。源码修复已提交，待 Release/GUI 验收。 |
+| I-050 | 日志搜索文本输入字号覆盖 | `LogPanel.cs` | 日志搜索 TextBox 局部使用 Caption 字号，低于普通单行输入 Body 字号合同。 | 移除局部字号覆盖，继承公共 Body；保留 142 DIP 宽度与实时过滤。源码修复已提交，待 Release/GUI 验收。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
@@ -184,7 +186,7 @@
 
 | 序号 | 源码文件 | 所属层 | 静态扫描与行号 | 问题及候选 ID |
 |---:|---|---|---|---|
-| 001 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.cs` | 编辑器 UI | 已扫 字22,27,31,32,34,36,37,57,58 硬字22,27,31,32,34,36,37,57,58 色23,28,52,53,58 输30,32,33,35 排31,32,54,59,68,69,74,76,77 钮37 交72 | I-016 |
+| 001 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.cs` | 编辑器 UI | F04-03：搜索 TextBox 移除 Caption 局部字号，继承公共 Body；宽度与实时过滤保持 | I-016 I-050 |
 | 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 已扫 排15,18,20,31,32,34,39,47,49,56 色19,33,40 钮29,55 字33,55 硬字33,55 交36,57,63 | I-017 I-018 |
 | 003 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Tabs.cs` | 编辑器 UI | 已扫 色16,17 险35 | I-018 |
 | 004 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Mechanisms.cs` | 编辑器 UI | 已扫 钮19,33,39,40,42 排29,30,33,34,38,48 交36,37,41,43,44 | — |
@@ -788,7 +790,7 @@
 | 602 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.ContextResources.cs` | 编辑器 UI | 已扫 排13 | — |
 | 603 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.EntryForm.cs` | 编辑器 UI | 已扫 输13,28,33,51,54,56,62 排13,14,61 色62 钮65,71,73 险68 | — |
 | 604 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Import.cs` | 编辑器 UI | 已扫 输16,18,48 字21 硬字21 钮22,23,73,84 排24,27,28,29 色36,43,66,82 险41,64,82 交50 | — |
-| 605 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Inspector.cs` | 编辑器 UI | 已扫 排22,66,67 输40,46,54 交41,55,56,69 字54,67 硬字54,67 | — |
+| 605 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Inspector.cs` | 编辑器 UI | F04-03：属性 JSON TextBox 移除 FontSize=12 局部覆盖，继承公共 Body；Enter 提交与 JSON 解析保持 | I-049 |
 | 606 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.Instantiation.cs` | 编辑器 UI | 已扫 输4 排30,34,39,42,44,45,54,56,61,64 色41,43,44,45,62,63 字54 硬字54 交63 | — |
 | 607 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.PreviewInspector.cs` | 编辑器 UI | 已扫 排40,44,72 色70 交80 | — |
 | 608 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.PreviewTree.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -1034,3 +1036,14 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 修复：RightNumberField 持有唯一 `_compactContent`；SurfaceContent 复用该 Grid，先清空 Children 再添加当前控件和轴色条。
 - 仅修复控件宿主生命周期，不改数值精度、布局尺寸、步进及拖动逻辑。
 - GUI 验证：待本地同步后连续执行编辑、Enter、Esc、重新编辑及焦点切换；本次异常尚不能标记为 GUI PASS。
+
+
+## B02-F04-03｜全局文本输入控件统一（2026-12-24）
+
+- 审查确认 `EditorControlStyles.Install(this)` 已由 `EditorApp.Initialize()` 调用；本批扩展现有公共 TextBox 入口，不创建平行样式类或包装控件。
+- 已确认并修复 I-049：XYS 属性 JSON 输入局部字号覆盖；保留 Enter 提交与 JSON 解析。
+- 已确认并修复 I-050：日志搜索框局部字号覆盖；保留宽度与实时过滤。
+- 公共样式新增只读/禁用状态资源；只读 TextBox 使用面板底色与次级文字色，仍允许选择/复制。
+- 明确排除代码/JSON 编辑器、树行内联重命名及数值输入的专用外观与交互。
+- 设计冻结见 `docs/XYUI/B02-F04-03-text-input.md`。
+- 源码已提交，Release、Parser、5+100、SRP、XYT CPU、run 同步及 GUI 均待实际验收，不提前标记 PASS。
