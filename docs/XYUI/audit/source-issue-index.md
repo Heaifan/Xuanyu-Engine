@@ -984,4 +984,7 @@
 - `87a8d1ec1ea04e44a7ca32de72530c0861ca0ced`：R01/R02/R03/R04/R05/R06 源码首批。
 - `4a0f5fa75206e23d79a5f2870acd2c766e5ef50c`：R05 编辑态保留 XYZ 色条。
 - `cd076c8a1c655f23a0e79dc78053822b5feeccb3`：R07 Tooltip 边界避让。
+- `671d0c10e82946fce3a6bfe580938701950bf455`：拆分数值控件布局与按钮 Glyph 职责，恢复 5+100 行数约束。
+- `219af6a83bba8849d4c8ad6f27eb199d30a68d65`、`d440035b7193a4cedbb4cb16705f5e710f0a9571`：将轴标记渲染归入数值控件布局 partial。
+- `bc87b3efb89e77b2ad7a3a9b0b3cc7637e213ec3`：更新索引行数记录。
 - 当前索引更新只记录施工事实；Release、Parser、5+100、SRP、XYT CPU、run 产物同步及 GUI 验收必须由真实执行结果另行登记。
