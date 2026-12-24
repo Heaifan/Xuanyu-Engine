@@ -34,7 +34,7 @@ internal sealed partial class RightNumberField : Grid
         ColumnSpacing = 4;
         var label = new TextBlock
         {
-            Text = axis, FontSize = 11,
+            Text = axis, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui,
             Foreground = EditorAxisPalette.Label(axis),
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = wide ? HorizontalAlignment.Left : HorizontalAlignment.Center
@@ -42,6 +42,7 @@ internal sealed partial class RightNumberField : Grid
         _display = new TextBlock
         {
             Text = TransformNumber.Display(initial), FontSize = EditorControlStyles.FontSize,
+            FontFamily = EditorFontStyles.Ui,
             Foreground = EditorTheme.TextMain,
             TextAlignment = TextAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
@@ -50,6 +51,7 @@ internal sealed partial class RightNumberField : Grid
         _edit = new TextBox
         {
             Text = TransformNumber.Display(initial),
+            FontFamily = EditorFontStyles.Ui,
             FontSize = EditorControlStyles.FontSize, MinHeight = 0, MinWidth = 0,
             Padding = EditorControlStyles.Padding,
             Background = Brushes.Transparent, Foreground = EditorTheme.TextMain,
