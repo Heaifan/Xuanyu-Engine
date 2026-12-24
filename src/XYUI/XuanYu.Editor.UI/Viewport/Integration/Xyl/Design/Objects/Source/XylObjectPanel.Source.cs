@@ -12,7 +12,9 @@ internal sealed partial class XylObjectPanel
     private readonly TextBlock _jsonPosition = new();
 
     private int _viewMode = 1;
-    private double _rightWidth = 330;
+    private double _rightWidth = 260;
+    private bool _inspectorCollapsed;
+    private GridSplitter _inspectorSplit = null!;
     private Control _inspectorView = null!, _sourceView = null!;
     private Grid _editorArea = null!;
     private GridSplitter _sourceSplit = null!;
@@ -35,15 +37,18 @@ internal sealed partial class XylObjectPanel
     {
         if (!_restoring) BeforeViewChanged?.Invoke();
         _viewMode = mode;
-        ColumnDefinitions[2].Width = new GridLength(_rightWidth);
-        _editorArea.Children[0].IsVisible = mode != 2;
-        _sourceSplit.IsVisible = mode != 0;
+        bool inspector = mode != 2 && !_inspectorCollapsed;
+        _editorArea.IsVisible = mode != 2;
+        _sourceSplit.IsVisible = mode == 1;
         _sourceView.IsVisible = mode != 0;
+        _inspectorView.IsVisible = inspector;
+        _inspectorSplit.IsVisible = inspector;
         ColumnDefinitions[0].Width = mode == 2 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-        ColumnDefinitions[1].Width = new GridLength(mode == 2 ? 0 : 6);
-        Children[3].IsVisible = mode != 2;
-        ColumnDefinitions[3].Width = new GridLength(mode != 0 ? 6 : 0);
-        ColumnDefinitions[4].Width = mode == 0 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        ColumnDefinitions[1].Width = new GridLength(mode == 1 ? 6 : 0);
+        ColumnDefinitions[2].Width = mode == 0 ? new GridLength(0) : new GridLength(mode == 2 ? 1 : .65, GridUnitType.Star);
+        ColumnDefinitions[3].Width = new GridLength(inspector ? 6 : 0);
+        ColumnDefinitions[4].MinWidth = inspector ? 220 : 0;
+        ColumnDefinitions[4].Width = new GridLength(inspector ? _rightWidth : 0);
         for (int i = 0; i < _viewButtons.Length; i++) TopToolRow.Paint(_viewButtons[i], i == mode);
         ViewChanged?.Invoke();
     }
