@@ -19,9 +19,7 @@ internal sealed partial class RightNumberField : Grid
     private Grid? _compactContent;
     private float _value;
     private float _startValue;
-    private double _startX;
-    private bool _pressed;
-    private bool _dragged;
+    private bool _dragging;
     private bool _editing;
 
     public RightNumberField(string axis, float initial,
