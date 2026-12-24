@@ -44,6 +44,7 @@ internal sealed partial class XylObjectPanel
         try { fields = _context!.Resources!.ReadXylBoundFields(_objects.Get(id).XysTemplateId!.Value); }
         catch (Exception error) { _rows.Children.Add(Caption("来源解析失败：" + error.Message)); return; }
         string search = _search.Text ?? "";
+        if (_objects.Get(id).Name.Contains(search, StringComparison.OrdinalIgnoreCase)) search = "";
         foreach (var group in fields.GroupBy(f => f.Component))
         {
             var visible = group.Where(f => f.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
@@ -53,8 +54,8 @@ internal sealed partial class XylObjectPanel
             foreach (var field in visible)
             {
                 var grid = Cells();
-                Cell(grid, Caption(field.Name), 0); Cell(grid, Caption(field.Display), 1);
-                Cell(grid, Caption(field.Unit), 2); Cell(grid, Caption(field.Type), 3);
+                Cell(grid, Caption(field.Name), 0); Cell(grid, Caption(field.Display), 2);
+                Cell(grid, Caption(field.Unit), 3); Cell(grid, Caption(field.Type), 1);
                 if (field.Value.HasValue && _objects.Get(id).Properties.Any(p => p.Id == field.Id)) Append(grid, id, field.Id);
                 else
                 {
