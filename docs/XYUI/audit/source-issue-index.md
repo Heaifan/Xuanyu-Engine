@@ -1230,3 +1230,12 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - `EditorButtonPalette.Border` 保留为公开只读字段，但改为引用 `EditorTheme.Border` 同一个 Brush 实例；移除 Palette.Configure 对该共享 Brush 的重复写入。深浅主题颜色仍由 `EditorTheme.Configure` 更新原 Brush，已创建控件保持引用联动。
 - 未新增主题类、包装控件或业务调用点；未修改 EditorTheme 其他颜色、按钮状态色、输入控件尺寸与专业 UI。
 - 本次仅完成源码提交与 GitHub 文件回读。Windows Release、Parser、5+100、SRP、XYT CPU、run 同步和 GUI 均待本机真实执行，不标记 PASS。
+
+## B02-F05-02-T｜全局主题切换与持久化管理（2026-12-25）
+
+- 新增 EditorThemeManager，支持 System / Light / Dark 三种模式；系统模式使用 Avalonia ThemeVariant.Default，固定模式使用 Light / Dark。
+- 顶部「视图 → 外观主题」增加原生 Radio MenuItem，显示当前选择并即时应用。
+- 监听 Application.ActualThemeVariantChanged，按实际生效主题原位更新 EditorTheme 现有 Brush；不订阅 Avalonia 12.1.x 的全局 ColorValuesChanged 事件，避免弹窗/下拉弹出时无效刷新整棵视觉树。
+- 选择保存在 LocalApplicationData/XuanYuEngine/Editor/theme.json；兼容旧环境变量 XYE_UI_THEME=Dark/Light 作为无有效持久化设置时的初始回退。
+- 未新建第二套颜色体系，不重建窗口，不修改布局、控件尺寸或业务交互。
+- 源码提交后需本机 Release、Parser、5+100、SRP、XYT CPU、run 同步及 GUI 验收；尚未标记 PASS。
