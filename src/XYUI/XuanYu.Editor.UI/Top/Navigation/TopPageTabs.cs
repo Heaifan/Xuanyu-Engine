@@ -37,6 +37,8 @@ internal sealed class TopPageTabs : StackPanel
             };
             var button = new Button { Content = label };
             EditorControlStyles.ApplyButton(button);
+            button.Height = button.MinHeight = 36;
+            button.Padding = new Thickness(8, 0);
             ToolTip.SetTip(button, label);
             PageId id = page.Id;
             button.Click += (_, _) => _wb.SwitchTo(id);

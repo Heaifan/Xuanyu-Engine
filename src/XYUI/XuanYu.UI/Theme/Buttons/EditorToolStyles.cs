@@ -13,9 +13,9 @@ public static partial class EditorToolStyles
         ApplyButton(button);
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
-        button.Height = button.MinHeight = toolbar ? 46 : 28;
-        button.MinWidth = toolbar ? 48 : 0;
-        button.Padding = toolbar ? new Thickness(3) : new Thickness(6, 0);
+        button.Height = button.MinHeight = toolbar ? 36 : 28;
+        button.MinWidth = toolbar ? 44 : 0;
+        button.Padding = toolbar ? new Thickness(2, 1) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var geometry = StreamGeometry.Parse(path);
@@ -27,18 +27,18 @@ public static partial class EditorToolStyles
         if (toolbar)
         {
             // Toolbar commands use a fixed icon slot above their readable text label.
-            icon.Width = 16;
-            icon.Height = 16;
+            icon.Width = 14;
+            icon.Height = 14;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
             icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
-            glyph = new Grid { Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
+            glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
-            FontSize = toolbar ? EditorFontStyles.Body : EditorFontStyles.Secondary,
+            FontSize = toolbar ? 11 : EditorFontStyles.Secondary,
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
         button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
-            Spacing = toolbar ? 1 : 4, VerticalAlignment = VerticalAlignment.Center,
+            Spacing = toolbar ? 0 : 4, VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);

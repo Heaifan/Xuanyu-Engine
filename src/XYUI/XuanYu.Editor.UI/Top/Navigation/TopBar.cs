@@ -49,7 +49,7 @@ public sealed class TopBar : Border
         Grid.SetColumn(windowCommands, 2);
         first.Children.Add(left); first.Children.Add(_pages); first.Children.Add(windowCommands);
         _tools = new TopToolRow(wb, scene, simulation);
-        var root = new Grid { RowDefinitions = new("36,48") };
+        var root = new Grid { RowDefinitions = new("36,36") };
         Grid.SetRow(_tools, 1); root.Children.Add(first); root.Children.Add(_tools); Child = root;
         Refresh();
     }
