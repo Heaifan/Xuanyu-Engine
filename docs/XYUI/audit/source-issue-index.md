@@ -57,13 +57,13 @@
 | I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
 | I-057 | compact 变换控件与普通数值框的适用边界（已澄清） | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 初审将 XYZ 专用变换控件视为普通数值输入框，误判其未使用共享 Frame 为缺陷；实际 compact 分支承担轴标签、轴色条与紧凑交互，是独立复合控件。 | 用户确认 XYZ 变换属于特殊组件，不强制加入普通数值框的加减按钮与 Frame。已恢复原 compact 专用布局；普通数值输入仍统一使用共享 Frame。此项作为审计边界澄清保留，不作为待修缺陷。 |
 | I-058 | XYZ 专用变换字段恢复后缺少可见外边框 | `RightNumberField.Layout.cs`；`RightNumberField.Input.cs`；`RightTransformEditor.cs` | H04 恢复专用 compact 布局后，轴色条仍显示，但数值字段外围边框未恢复；用户 GUI 截图确认世界对象属性中的位置/旋转/缩放字段边框缺失。 | 下一轮修复：在不引入普通数值框步进器、不压缩 XYZ 三列、不改变专用轴标签/色条及输入交互的前提下，恢复专用组件边框；与普通数值输入 Frame 分开处理。待源码修复及 GUI 验收。 |
-| I-059 | XYZ 拖动中切换倍率产生数值跳变 | `RightNumberField.Pointer.cs`；`RightNumberField.cs`；`EditorNumericGestureCore.cs` | 专业变换字段按总位移乘当前倍率计算；拖动中途切换 Shift/Ctrl 时，已累计位移会被新倍率重新缩放，导致数值跳变。 | 已改为按每次增量位移乘当次倍率并累计有效步数；固定倍率时与原行为一致，倍率切换不重算历史位移。待 Release、单测及 GUI 拖动回归。 |
+| I-059 | XYZ 拖动中切换倍率产生数值跳变 | `RightNumberField.Pointer.cs`；`RightNumberField.cs`；`EditorNumericGestureCore.cs` | 专业变换字段按总位移乘当前倍率计算；拖动中途切换 Shift/Ctrl 时，已累计位移会被新倍率重新缩放，导致数值跳变。 | 已改为按每次增量位移乘当次倍率并累计有效步数；用户实测 Shift/Ctrl 中途切换、松开后数值停留位置及连续拖动均正常，GUI 验收 PASS。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
 | I-049 | XYS 属性文本输入字号覆盖 | `XysPanel.Inspector.cs` | JSON 属性 TextBox 局部 FontSize=12，覆盖公共 Body 字号合同。 | 移除局部字号覆盖，继承 EditorControlStyles.FontSize；保留 Enter 提交与 JSON 解析行为。源码修复已提交，待 Release/GUI 验收。 |
 | I-050 | 日志搜索文本输入字号覆盖 | `LogPanel.cs` | 日志搜索 TextBox 局部使用 Caption 字号，低于普通单行输入 Body 字号合同。 | 移除局部字号覆盖，继承公共 Body；保留 142 DIP 宽度与实时过滤。源码修复已提交，待 Release/GUI 验收。 |
-| I-051 | 代码编辑器 Tab 缩进 | `EditorCodeStyles.cs`；`EditorJsonSourceView.cs`；`XyvPanel.Source.cs` | 代码编辑器使用 Avalonia TextBox，但公共代码编辑器包装样式未启用 AcceptsTab，按 Tab 会执行焦点导航而非插入缩进。 | 在共享 EditorCodeStyles.Wrap 中启用 AcceptsTab，使 XYS JSON、XYV SVG 等代码编辑器统一接受 Tab 字符；普通文本输入不受影响。源码修复已提交，待 Release/GUI 验收。 |
+| I-051 | 代码编辑器 Tab 缩进 | `EditorCodeStyles.cs`；`EditorJsonSourceView.cs`；`XyvPanel.Source.cs` | 代码编辑器使用 Avalonia TextBox，但公共代码编辑器包装样式未启用 AcceptsTab，按 Tab 会执行焦点导航而非插入缩进。 | 在共享 EditorCodeStyles.Wrap 中启用 AcceptsTab，使 XYS JSON、XYV SVG 等代码编辑器统一接受 Tab 字符；普通文本输入不受影响。用户已完成 XYS JSON / XYV SVG 实际 GUI 验收，PASS。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
@@ -1151,3 +1151,11 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - I-057 保留为审计边界澄清记录，关闭为非缺陷，不计入待修问题。
 - 新增 I-058：GUI 回归发现恢复后的 XYZ 专用 compact 字段仍缺少可见外边框；列入下一轮修复，不阻塞当前 F04 推进。
 - 仍需本地 Release、治理门禁及 GUI 确认恢复后的布局。
+
+## B02-F04-04-H02｜XYZ 拖动倍率切换回归验收（2026-12-24）
+
+- 用户已在本机完成 Release 构建及运行后的实际 GUI 回归。
+- XYZ 拖动中途切换 Shift / Ctrl 倍率、释放按键及鼠标后，数值停留位置正确，没有历史位移被新倍率重新缩放的跳变。
+- 正常拖动、倍率切换及释放行为均通过；I-059 GUI 验收 PASS。
+- I-051：用户补充确认 XYS JSON 与 XYV SVG 代码编辑器 Tab 插入/缩进已在此前完成 GUI 验收，状态修正为 PASS，不再列为待验收。
+- 本记录只更新用户明确报告的验收结果，不推定本批其他尚未报告的 Parser、5+100、SRP、XYT CPU 或全局 GUI 门禁状态。
