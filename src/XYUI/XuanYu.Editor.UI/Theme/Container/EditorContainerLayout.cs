@@ -11,8 +11,8 @@ internal static class EditorContainerLayout
     internal static Border Frame(Control child) => new()
     {
         Child = child, Background = EditorTheme.PanelBg,
-        BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-        CornerRadius = EditorControlStyles.Radius
+        BorderBrush = EditorTheme.Border, BorderThickness = EditorControlStyles.BorderThicknessStandard,
+        CornerRadius = EditorControlStyles.RadiusStandard
     };
 
     internal static Border Section(string title, Control child)
@@ -40,7 +40,7 @@ internal static class EditorContainerLayout
         button.Foreground = EditorTheme.TextMain;
         button.BorderBrush = EditorTheme.Border;
         button.BorderThickness = new Thickness(0, 0, 0, 1);
-        button.CornerRadius = new CornerRadius(0);
+        button.CornerRadius = EditorControlStyles.RadiusFlush;
         button.Resources["ButtonBackgroundPointerOver"] = EditorTheme.Hover;
         button.Resources["ButtonBorderBrushPointerOver"] = EditorTheme.Border;
         button.Resources["ButtonBackgroundPressed"] = EditorTheme.Pressed;
