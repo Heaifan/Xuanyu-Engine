@@ -13,7 +13,7 @@ public static class EditorToolStyles
         ApplyButton(button);
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
-        button.Height = button.MinHeight = toolbar ? 48 : 28;
+        button.Height = button.MinHeight = toolbar ? 46 : 28;
         button.MinWidth = toolbar ? 48 : 0;
         button.Padding = toolbar ? new Thickness(4, 2) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
