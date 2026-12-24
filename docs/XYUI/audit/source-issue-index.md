@@ -53,6 +53,8 @@
 | I-052 | 数值控件视觉分叉 | `EditorNumericInput.cs`；`RightNumberField.Stepper.cs`；`EditorControlStyles.cs` | 地形等通用数值包装器自行绘制加减按钮，未调用公共 ApplyButton；字号、字体族、内边距与世界变换数值步进按钮存在差异。 | F04-04-H01 已统一按钮基础样式；F04-05 进一步将按钮、数值、单位封装为共享单一外框。源码已提交，待 Release 与 GUI 验收。 |
 | I-053 | 属性检查器间距冲突 | `EditorInspectorRows.cs`；`EditorInspectorStyles.cs`；`RightTerrainInspector.cs`；`standards.md` | 标签列宽、标签/控件间距、行间距及分组间距由不同默认值定义；标准规范与实际 GroupGap 也不一致。 | 新增 EditorSpacing，冻结 Compact/Standard 两档；统一标签列、行距、组距及面板内边距。待 Release 与多工作域 GUI 验收。 |
 | I-054 | 数值单位外置/双层边框 | `EditorNumericInput.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs` | 单位后缀与步进按钮未处于同一完整控件外框；世界变换与通用数值输入使用不同外层组合。 | 使用共享 CreateFrame，将减号、数值、单位、加号组合为单一外框；保留轴色条和业务手势。待 Release 与全局 GUI 验收。 |
+| I-055 | XYL 检查器字体与文本框视觉脱离公共样式 | `XylObjectPanel.Inspector.cs`；`XylObjectPanel.Editing.cs` | Detail TextBlock 未指定公共字体；Field 对所有输入主动设置透明背景及零边框，导致检查器编辑框没有统一边框，视觉与地形/变换字段不一致。 | Detail 接入 EditorFontStyles.Ui/Body；检查器 Field 使用公共输入背景、边框、圆角、字号和字体；工作表行内编辑保持原有无边框外观。源码已提交，待 Release/GUI 验收。 |
+| I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -620,9 +622,9 @@
 | 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | 已扫 排15,17,20,25,27,33,34,35,41,53,54,55,60,62,63 色25,32,34,35,42,48,54,59,63,64 字47 硬字47 钮60,62 交65,73 | — |
 | 428 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Creation.cs` | 编辑器 UI | 已扫 输13 | — |
 | 429 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Session.cs` | 编辑器 UI | 已扫 排10,30,31,45,49,51,52 险47 | — |
-| 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | 已扫 输12,14 排14,15 色15,17,18,19 字16 硬字16 交31,33,34,41 | — |
-| 431 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Inspector.cs` | 编辑器 UI | 已扫 字23 硬字23 排24,25,42,84 色24,73 钮34,35,43 交36,56 输42 | — |
-| 432 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.InspectorFields.cs` | 编辑器 UI | 已扫 输20 | — |
+| 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | F04-05-H02：检查器输入恢复公共字体/边框；增加数值提交委托，工作表内联编辑保持原样 | I-055、I-056 |
+| 431 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Inspector.cs` | 编辑器 UI | F04-05-H02：Detail TextBlock 接入公共 UI 字体族与 Body 字号 | I-055 |
+| 432 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.InspectorFields.cs` | 编辑器 UI | F04-05-H02：float64 属性复用公共一体式数值输入，boolean 保持类型语义；步进复用原提交路径 | I-056 |
 | 433 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Rows.cs` | 编辑器 UI | 已扫 排37,44,56,57 字41 色41,44,56,70,71,72 硬字41 交58 | — |
 | 434 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Confirmation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 435 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Source.cs` | 编辑器 UI | 已扫 输10 排15,26,38,42,43,45,46 色29 钮47 | — |
@@ -1109,3 +1111,14 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 新增 I-053（属性间距合同冲突）、I-054（单位外置/双层边框）。
 - 设计冻结文档：`docs/XYUI/B02-F04-05-numeric-input-inspector-layout.md`；总规范同步更新。
 - 本机 Parser、5+100、SRP、Release、XYT CPU、run 同步与 GUI 尚未执行，不标记通过。
+
+
+## B02-F04-05-H02｜XYL 属性检查器字体、边框与类型化数值输入修正（2026-12-24）
+
+- I-055：确认 XYL Detail TextBlock 未指定公共字体；Field 对检查器和工作表行内编辑一律透明/无边框，造成截图中检查器字段没有边框、字体不一致。
+- XYL Detail 统一使用 `EditorFontStyles.Ui` 与 `EditorFontStyles.Body`；Field 全部显式使用公共字体族/字号，且仅 `inspector:true` 时恢复公共输入背景、边框、圆角与内边距。工作表行内编辑保留原无边框样式。
+- I-056：XYL `float64` 属性不再使用普通文本框，改用 `EditorNumericInput.Wrap`，单位后缀以内嵌形式显示，步进按钮使用 0.1 步长。
+- 数值步进直接绑定原 Field Commit 委托，确保点击加减按钮后进入既有校验、对象修改、刷新及定位路径；未复制业务提交逻辑。
+- boolean 仍采用原有布尔文本编辑与类型下拉，不添加无意义的数值步进；名称、单位、描述继续使用普通文本输入。
+- 新增 I-055（字体/边框脱离公共样式）、I-056（float64 未采用数值输入）。
+- 本批源码已提交；Parser、5+100、SRP、Release、XYT CPU、run 同步及 GUI 仍待本机验证。
