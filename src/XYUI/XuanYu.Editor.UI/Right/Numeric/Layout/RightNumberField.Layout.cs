@@ -40,7 +40,7 @@ internal sealed partial class RightNumberField
         };
         var edit = new TextBox
         {
-            Text = TransformNumber.Display(initial),
+            Text = TransformNumber.Edit(initial),
             FontFamily = EditorFontStyles.Ui,
             FontSize = EditorControlStyles.FontSize, MinHeight = 0, MinWidth = 0,
             Padding = compact ? new Thickness(1, 0, 1, 0) : EditorControlStyles.Padding,
