@@ -15,7 +15,7 @@ public sealed partial class TileMonitorWindow
     private readonly Slider _timeline = new()
         { Minimum = 0, Maximum = 0, TickFrequency = 1, IsSnapToTickEnabled = true };
     private readonly TextBlock _positionText = new()
-        { Text = "0 / 0", FontSize = 11, MinWidth = 65 };
+        { Text = "0 / 0", FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui, MinWidth = 65 };
 
     private static Button IconButton(string name, string hint)
     {
