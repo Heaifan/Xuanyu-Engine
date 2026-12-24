@@ -68,7 +68,10 @@ public sealed class test_ArchitectureBaseline
     {
         string group = project.EndsWith(".Tests", StringComparison.Ordinal)
             ? "tests" : "src";
-        string file = Path.Combine(FindRoot(), group, project, $"{project}.csproj");
+        string projectDirectory = project is "XuanYu.UI" or "XuanYu.Editor.UI"
+            ? Path.Combine(group, "XYUI", project)
+            : Path.Combine(group, project);
+        string file = Path.Combine(FindRoot(), projectDirectory, $"{project}.csproj");
         string[] actual = XDocument.Load(file).Descendants("ProjectReference")
             .Select(element => Path.GetFileNameWithoutExtension(
                 element.Attribute("Include")!.Value.Replace('\\', '/')))
