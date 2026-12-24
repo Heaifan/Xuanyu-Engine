@@ -4,12 +4,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 namespace XuanYu.Editor.UI;
-
 internal sealed partial class XylObjectPanel
 {
-    private Action? _commitField;
-    private Func<bool>? _fieldPending;
-    private TextBox Field(Guid id, Guid? property, string field, Func<string> current, Action<string> apply, bool bold = false, bool inspector = false)
+    private Action? _commitField; private Func<bool>? _fieldPending;
+    private TextBox Field(Guid id, Guid? property, string field, Func<string> current, Action<string> apply, bool bold = false, bool inspector = false, Action<Action>? bindCommit = null)
     {
         var box = new TextBox { Text = current(), MinWidth = 0, FontFamily = EditorFontStyles.Ui, FontSize = EditorControlStyles.FontSize,
             Padding = inspector ? EditorControlStyles.Padding : new Thickness(4, 0), BorderThickness = inspector ? new Thickness(1) : new Thickness(0),
@@ -29,6 +27,7 @@ internal sealed partial class XylObjectPanel
             else Inspect();
             LocateObjectField(id, property, field); _status("对象数据已更新。");
         }
+        bindCommit?.Invoke(Commit);
         box.GotFocus += (_, _) =>
         { Select(id, property, field); _commitField = Commit; _fieldPending = () => (box.Text ?? "") != current(); };
         box.AddHandler(PointerPressedEvent, (_, _) => Select(id, property, field), RoutingStrategies.Tunnel);
