@@ -29,7 +29,7 @@ internal sealed partial class XylObjectPanel
         {
             RequireObjectClean(); _objects.SetType(id, prop, type.SelectedIndex == 1);
             valueInput.Text = XylEditRow.FormatValue(_objects.GetProperty(id, prop).Value);
-            ObjectChanged(id); RenderRows();
+            ObjectChanged(id); RenderRows(); Inspect();
         });
         return Group("编辑属性", Row("名称", name), Row("类型", type), Row("数值", value), Row("单位", unit));
     }
