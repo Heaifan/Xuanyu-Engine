@@ -7,8 +7,9 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylCompositePanel
 {
-    private readonly TextBox _source = new() { AcceptsReturn = true, AcceptsTab = true, FontFamily = new FontFamily("Microsoft YaHei"), FontSize = 12 };
-    private readonly TextBlock _feedback = new() { FontSize = 11 }, _position = new() { FontSize = 11 };
+    private readonly TextBox _source = new() { AcceptsReturn = true, AcceptsTab = true, FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody };
+    private readonly TextBlock _feedback = new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption },
+        _position = new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption };
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(300) };
     private string _snapshot = "";
     private bool _sync, _invalid, _revealing;
