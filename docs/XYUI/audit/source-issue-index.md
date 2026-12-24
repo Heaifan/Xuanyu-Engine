@@ -27,7 +27,7 @@
 
 | ID | 分类 | 位置 | 已确认事实 | 后续处理 |
 |---|---|---|---|---|
-| I-001 | 字体/字号 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs:35 | 工具按钮文字原先局部使用12 DIP，且字体族依赖继承 | 已接入 EditorFontStyles.Ui / Secondary（12 DIP）；冻结规范中8.5 DIP的适用对象仍待核实，不擅自缩小工具命令文字 |
+| I-001 | 字体/字号 | XuanYu.UI/Theme/Buttons/EditorToolStyles.cs | Configure(toolbar:true) 原先使用 Secondary 12 DIP、18 DIP 图标和4 DIP图文间距，与 A–F 紧凑工具按钮 8.5 DIP / 12 DIP / 2 DIP 不符 | 已按冻结合同迁移 Tool / 12 DIP 图标 / 2 DIP 间距；按钮高度与容器布局保留原值，待构建及 GUI 验收 |
 | I-002 | 字体族 | XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs:15 | 代码编辑器字体入口原先局部定义 | 已迁移到 EditorFontStyles.Ui；代码预览独立回退序列迁移到 EditorFontStyles.Code；待构建与 GUI 验证 |
 | I-003 | 重复字体族 | Theme/Timeline/EditorTimelineSurface.cs:11；Theme/Timeline/View/EditorTimelineView.Render.cs:11 | 时间轴两处原先各自创建 Microsoft YaHei UI Typeface | 已统一引用 EditorFontStyles.Ui，字号统一引用 Caption；待构建与 GUI 验证 |
 | I-004 | 字号语义 | Theme/Composition/EditorInspectorStyles.cs:27,52-53 | 属性检查器说明文字及标题字号分散定义 | 已迁移到 Secondary / Body 语义令牌，保留 SemiBold 层级；待构建与 GUI 验证 |
@@ -889,6 +889,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次04 | 核对 standards.md 的 A–F 工具按钮合同，修正 EditorToolStyles.Configure(toolbar:true) 的字号、图标尺寸与图文间距；保留现有按钮高度，避免未经布局验收改变工具栏几何。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次03 | 工具命令标签接入 Ui / Secondary；核实地形面板、数值步进器及日志/瓦片监视器文字已使用公共语义令牌，更新 I-010/I-011/I-017 状态。I-001 保留8.5 DIP适用范围待核实。 |
 
