@@ -13,8 +13,8 @@ public sealed partial class TileMonitorWindow : Window
     private readonly TileMonitorPane _pane = new();
     private readonly TextBlock _stats = new()
     {
-        FontSize = 11, Foreground = EditorTheme.TextSub,
-        Margin = new Thickness(12, 5), TextWrapping = TextWrapping.Wrap
+        FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Secondary,
+        Foreground = EditorTheme.TextSub, Margin = new Thickness(12, 5), TextWrapping = TextWrapping.Wrap
     };
     private readonly DispatcherTimer _timer = new()
         { Interval = TimeSpan.FromMilliseconds(200) };
