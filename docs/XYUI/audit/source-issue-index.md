@@ -55,7 +55,7 @@
 | I-054 | 数值单位外置/双层边框 | `EditorNumericInput.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs` | 单位后缀与步进按钮未处于同一完整控件外框；世界变换与通用数值输入使用不同外层组合。 | 使用共享 CreateFrame，将减号、数值、单位、加号组合为单一外框；保留轴色条和业务手势。待 Release 与全局 GUI 验收。 |
 | I-055 | XYL 检查器字体与文本框视觉脱离公共样式 | `XylObjectPanel.Inspector.cs`；`XylObjectPanel.Editing.cs` | Detail TextBlock 未指定公共字体；Field 对所有输入主动设置透明背景及零边框，导致检查器编辑框没有统一边框，视觉与地形/变换字段不一致。 | Detail 接入 EditorFontStyles.Ui/Body；检查器 Field 使用公共输入背景、边框、圆角、字号和字体；工作表行内编辑保持原有无边框外观。源码已提交，待 Release/GUI 验收。 |
 | I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
-| I-057 | compact 变换数值字段绕过共享外框 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 世界/地形变换 X/Y/Z 字段传入 compact=true；旧 compact 分支直接使用透明 surface，不创建共享数值 Frame，导致位置、旋转、缩放仍无外框及步进按钮。 | compact 保留轴标签上置、轴色条与紧凑三列布局，但改用共享 CreateFrame；窄列使用紧凑按钮列宽，数值编辑、拖动、上下键、Enter/Esc 和 scrub 事务保持原路径。源码已提交，待 Release/GUI 验收。 |
+| I-057 | compact 变换控件与普通数值框的适用边界（已澄清） | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 初审将 XYZ 专用变换控件视为普通数值输入框，误判其未使用共享 Frame 为缺陷；实际 compact 分支承担轴标签、轴色条与紧凑交互，是独立复合控件。 | 用户确认 XYZ 变换属于特殊组件，不强制加入普通数值框的加减按钮与 Frame。已恢复原 compact 专用布局；普通数值输入仍统一使用共享 Frame。此项作为审计边界澄清保留，不作为待修缺陷。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -1135,3 +1135,15 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 共享 Frame 为 compact 模式采用较窄按钮列与按钮尺寸，适配三轴并排空间；标准字段外观及尺寸不变。
 - 既有输入显示/编辑、拖动手势、键盘上下步进、Enter/Esc、scrub 事务与业务回调不变。
 - 新增 I-057。源码提交完成；仍需 Windows Release、5+100、SRP、XYT CPU、run 同步及 GUI 验收。
+
+
+## B02-F04-05-H04｜XYZ 专用变换控件恢复（2026-12-24）
+
+用户复核确认：XYZ 位置/旋转/缩放不是普通数值文本框，而是具有轴标签、轴色条及专用紧凑交互的复合组件。此前将普通数值输入 Frame 强制套入 compact 分支属于统一范围扩大，造成三个轴字段空间被加减按钮挤压。
+
+处理结果：
+- 恢复 RightNumberField compact 分支原始专用布局，不显示普通数值框的加减按钮及外层 Frame。
+- 恢复 EditorNumericInput 原有标准尺寸与按钮列定义；普通数值输入统一规则不受影响。
+- 全局规范明确区分普通数值输入与 XYZ 专用变换控件。
+- I-057 保留为审计边界澄清记录，关闭为非缺陷，不计入待修问题。
+- 仍需本地 Release、治理门禁及 GUI 确认恢复后的布局。
