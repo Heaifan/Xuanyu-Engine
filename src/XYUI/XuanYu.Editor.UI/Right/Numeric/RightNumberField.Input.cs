@@ -20,7 +20,7 @@ internal sealed partial class RightNumberField
         _editing = true;
         _edit.Text = TransformNumber.Edit(_value);
         _surface.Child = SurfaceContent(_edit);
-        _surface.BorderBrush = EditorTheme.Accent;
+        FrameBorderBrush = EditorTheme.Accent;
         _edit.Focus();
         _edit.SelectAll();
     }
@@ -46,7 +46,7 @@ internal sealed partial class RightNumberField
             if (TransformNumber.TryParse(_edit.Text, out _)) FinishEdit();
             else
             {
-                _surface.BorderBrush = Brushes.IndianRed;
+                FrameBorderBrush = Brushes.IndianRed;
                 ToolTip.SetTip(_edit, "请输入有效数字，例如 -2.5");
             }
         }
@@ -72,9 +72,14 @@ internal sealed partial class RightNumberField
         _changed(next);
     }
 
+    private Avalonia.Media.IBrush FrameBorderBrush
+    {
+        set { if (_frame is not null) _frame.BorderBrush = value; else _surface.BorderBrush = value; }
+    }
+
     private void ClearError()
     {
-        _surface.BorderBrush = _editing ? EditorTheme.Accent : EditorTheme.Border;
+        FrameBorderBrush = _editing ? EditorTheme.Accent : EditorTheme.Border;
         ToolTip.SetTip(_edit, null);
     }
 }
