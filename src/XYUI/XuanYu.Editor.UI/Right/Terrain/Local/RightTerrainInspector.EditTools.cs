@@ -29,8 +29,8 @@ internal sealed partial class RightTerrainInspector
         var settings = _wb.TerrainBrush;
         TextBox radius = AddNumberInput("半径 (m)", settings.RadiusMeters);
         TextBox? strength = _wb.IsTerrainMountainTool ? null :
-            AddNumberInput("强度 (%)", settings.Strength * 100f);
-        TextBox falloff = AddNumberInput("衰减 (%)", settings.Falloff * 100f);
+            AddNumberInput("强度 (%)", settings.Strength * 100f, "%");
+        TextBox falloff = AddNumberInput("衰减 (%)", settings.Falloff * 100f, "%");
         if (_wb.IsTerrainElevationTool) { strength!.IsEnabled = false; AddElevationControls(); }
         if (_wb.IsTerrainMountainTool) AddMountainControls();
         if (_wb.IsTerrainThermalTool) AddPair("休止角", "35°（固定）");
