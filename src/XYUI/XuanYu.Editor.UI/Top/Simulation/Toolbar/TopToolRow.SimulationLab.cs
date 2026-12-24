@@ -13,7 +13,7 @@ internal sealed partial class TopToolRow
 
     internal void BindSimulationLab(Action open, Action close, Action<int> navigate)
     {
-        var entry = new Button { Content = ToolBrandIcon.Row("XYL 数学实验") };
+        var entry = new Button { Content = ToolBrandIcon.Toolbar("XYL 数学实验") };
         StyleButton(entry);
         ToolTip.SetTip(entry, "打开数学实验视图");
         entry.Click += (_, _) => open();
