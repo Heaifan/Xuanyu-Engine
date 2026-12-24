@@ -27,20 +27,10 @@ internal sealed partial class RightNumberField
         return grid;
     }
 
-    private Button StepButton(string caption, float direction)
-    {
-        var button = new Button { Content = caption };
-        EditorControlStyles.ApplyButton(button);
-        button.MinWidth = 0;
-        button.Width = 18;
-        button.Padding = new Thickness(0);
-        button.HorizontalContentAlignment = HorizontalAlignment.Center;
-        button.Focusable = false;
-        button.Click += (_, _) =>
+    private Button StepButton(string caption, float direction) =>
+        EditorNumericInput.CreateStepButton(caption, () =>
         {
             FinishEdit();
             Apply(TransformNumber.Step(_value, _step, direction));
-        };
-        return button;
-    }
+        });
 }
