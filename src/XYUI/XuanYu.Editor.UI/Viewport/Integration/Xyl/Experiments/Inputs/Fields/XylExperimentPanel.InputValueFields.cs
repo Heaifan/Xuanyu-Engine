@@ -37,9 +37,8 @@ internal sealed partial class XylExperimentPanel
             var field = NumericValueField(title, description, initial.AsNumber());
             return (field.View, () => XylValue.FromNumber(field.Read()));
         }
-        var choice = new ComboBox { ItemsSource = new[] { "true · 真", "false · 假" }, SelectedIndex = initial.AsBoolean() ? 0 : 1,
-            HorizontalAlignment = HorizontalAlignment.Stretch };
-        EditorSelectionStyles.ApplyCombo(choice);
-        return (FieldSection(title, description, choice), () => XylValue.FromBoolean(choice.SelectedIndex == 0));
+        var choice = new CheckBox { IsChecked = initial.AsBoolean(),
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
+        return (FieldSection(title, description, choice), () => XylValue.FromBoolean(choice.IsChecked == true));
     }
 }
