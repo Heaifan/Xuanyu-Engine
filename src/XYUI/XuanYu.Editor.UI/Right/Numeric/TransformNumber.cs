@@ -15,5 +15,8 @@ public static class TransformNumber
         Step(start, step, MathF.Truncate(pixels / 5f));
 
     public static string Display(float value) =>
-        value.ToString("0.######", CultureInfo.InvariantCulture);
+        (value == 0f ? 0f : value).ToString("0.00", CultureInfo.InvariantCulture);
+
+    public static string Edit(float value) =>
+        value.ToString("R", CultureInfo.InvariantCulture);
 }
