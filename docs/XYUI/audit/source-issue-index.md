@@ -968,7 +968,7 @@
 | 编号 | 源码落点 | 实施记录 | 状态 |
 |---|---|---|---|
 | R01 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 继续统一使用公共工具按钮入口，工具栏按钮保持图标在上、文字在下；图标槽固定 16 DIP，避免路径几何尺寸导致图标视觉高度不一致。 | 源码已提交，待 Release/GUI |
-| R02 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`、`Top/Navigation/TopBar.cs` | 不合并工作区导航与第二行工具按钮高度；保留第一行 36 DIP、第二行 48 DIP 的独立行布局，工具按钮内边距调整为 3 DIP。 | 源码已提交，待 GUI |
+| R02 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`；核对 `Top/Navigation/TopBar.cs` | 不合并工作区导航与第二行工具按钮高度；TopBar 原有第一行 36 DIP、第二行 48 DIP 已满足独立布局，因此不改该文件；公共工具按钮内边距调整为 3 DIP。 | 源码已提交，待 GUI |
 | R03 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 工具按钮内容区内部 Padding 统一为 3 DIP，不把 3 DIP 误用为按钮之间的外部间距。 | 源码已提交，待 GUI |
 | R04 | `Left/SceneTree/LeftTreeRow.cs` | 资源树目录/分类标题及选中态统一 Normal 字重，不再因根层级、目录节点或选中状态加粗。 | 源码已提交，待 GUI |
 | R05 | `Right/Transform/RightTransformEditor.cs`、`Right/Numeric/RightNumberField.cs`、`Right/Numeric/RightNumberField.Input.cs` | 位置、旋转、缩放改为三列 X/Y/Z；轴标签置于输入框上方；每个输入框左侧以对应轴色竖条贯穿输入框完整高度；编辑态仍保留色条。原鼠标拖动、上下键、Enter/Esc 逻辑不改。 | 源码已提交，待 Release/GUI |
