@@ -19,6 +19,9 @@ public static class CompactCheckBoxTheme
             Setters =
             {
                 new Setter(CheckBox.MinHeightProperty, 24d),
+                new Setter(CheckBox.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(CheckBox.FontSizeProperty, EditorControlStyles.FontSize),
+                new Setter(CheckBox.VerticalContentAlignmentProperty, VerticalAlignment.Center),
                 new Setter(CheckBox.PaddingProperty, new Thickness(2, 0, 0, 0)),
                 new Setter(CheckBox.CornerRadiusProperty, new CornerRadius(2)),
                 new Setter(CheckBox.HorizontalAlignmentProperty, HorizontalAlignment.Stretch)
