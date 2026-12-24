@@ -18,7 +18,7 @@ internal sealed partial class XysPanel : Border
     private readonly TextBlock _status = WorkspacePanelHeader.CreateLabel(""), _heading = WorkspacePanelHeader.CreateLabel("");
     private readonly TextBlock _sourceFeedback = Hint("JSON 已同步"), _sourcePosition = Hint("行 1 · 列 1 · JSON");
     private readonly TextBox _source = new() { AcceptsReturn = true, TextWrapping = Avalonia.Media.TextWrapping.Wrap,
-        FontFamily = new Avalonia.Media.FontFamily("Microsoft YaHei"), FontSize = 12 };
+        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody };
     private readonly Button[] _modes = new Button[3];
     private string _section = "properties", _resource = "", _field = "", _v2Field = "";
     private int _mode;
