@@ -8,8 +8,8 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorSelectionStyles
 {
-    internal const double SelectorHeight = EditorControlStyles.Height, ItemHeight = 26, DropDownHeight = 260;
-    internal static readonly CornerRadius SelectorRadius = EditorControlStyles.Radius;
+    public const double SelectorHeight = EditorControlStyles.Height, ItemHeight = 26, DropDownHeight = 260;
+    public static readonly CornerRadius SelectorRadius = EditorControlStyles.Radius;
 
     public static void Install(Application app)
     {
@@ -73,7 +73,7 @@ public static class EditorSelectionStyles
         EditorSelectionGlyphs.Install(app);
     }
 
-    internal static void ApplyCombo(ComboBox combo)
+    public static void ApplyCombo(ComboBox combo)
     {
         combo.Height = SelectorHeight;
         combo.MinHeight = SelectorHeight;
