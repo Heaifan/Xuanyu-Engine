@@ -9,40 +9,71 @@ internal static class EditorNumericInput
 {
     internal static Control Wrap(TextBox input, Action<double> adjust, string unit = "", Action? commit = null)
     {
-        input.Height = input.MinHeight = EditorControlStyles.Height;
+        input.Height = EditorControlStyles.Height - 2;
+        input.MinHeight = 0;
         input.MinWidth = 0;
         input.FontFamily = EditorFontStyles.Ui;
         input.FontSize = EditorControlStyles.FontSize;
-        input.Padding = EditorControlStyles.Padding;
+        input.Padding = new Thickness(EditorSpacing.Xs, 0);
         input.TextAlignment = TextAlignment.Right;
-        var row = new Grid { ColumnDefinitions = new("18,*,Auto,18"), Height = EditorControlStyles.Height };
-        row.Children.Add(CreateStepButton("−", () => Step(-1)));
-        Grid.SetColumn(input, 1); row.Children.Add(input);
+        input.Background = Brushes.Transparent;
+        input.BorderThickness = new Thickness(0);
+        var frame = CreateFrame(input, unit, () => Step(-1), () => Step(1));
+        EditorNumericGesture.Attach(input, adjust, commit);
+        return frame;
+
+        void Step(double direction) { adjust(direction); commit?.Invoke(); }
+    }
+
+    internal static Border CreateFrame(Control value, string unit, Action decrease, Action increase)
+    {
+        var content = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("22,*,Auto,22"),
+            Height = EditorControlStyles.Height - 2
+        };
+        var minus = CreateStepButton("−", decrease);
+        var plus = CreateStepButton("+", increase);
+        Grid.SetColumn(value, 1);
+        content.Children.Add(minus);
+        content.Children.Add(value);
         if (unit.Length != 0)
         {
             var suffix = new TextBlock
             {
                 Text = unit, FontFamily = EditorFontStyles.Ui,
                 FontSize = EditorFontStyles.Caption, Foreground = EditorTheme.TextSub,
-                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0)
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(EditorSpacing.Xs, 0)
             };
-            Grid.SetColumn(suffix, 2); row.Children.Add(suffix);
+            Grid.SetColumn(suffix, 2);
+            content.Children.Add(suffix);
         }
-        var plus = CreateStepButton("+", () => Step(1));
-        Grid.SetColumn(plus, 3); row.Children.Add(plus);
-        EditorNumericGesture.Attach(input, adjust, commit);
-        return row;
-
-        void Step(double direction) { adjust(direction); commit?.Invoke(); }
+        Grid.SetColumn(plus, 3);
+        content.Children.Add(plus);
+        return new Border
+        {
+            Height = EditorControlStyles.Height,
+            Background = EditorTheme.InputBg,
+            BorderBrush = EditorTheme.Border,
+            BorderThickness = new Thickness(1),
+            CornerRadius = EditorControlStyles.Radius,
+            ClipToBounds = true,
+            Child = content
+        };
     }
 
     internal static Button CreateStepButton(string caption, Action click)
     {
         var button = new Button { Content = caption };
         EditorControlStyles.ApplyButton(button);
+        button.Width = 22;
+        button.Height = EditorControlStyles.Height - 6;
+        button.MinHeight = EditorControlStyles.Height - 6;
         button.MinWidth = 0;
-        button.Width = 18;
+        button.Margin = new Thickness(2, 0);
         button.Padding = new Thickness(0);
+        button.CornerRadius = new CornerRadius(3);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.Focusable = false;
         button.Click += (_, _) => click();
