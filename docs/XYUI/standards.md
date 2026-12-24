@@ -31,8 +31,8 @@ TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字�
 | C04 | 下拉 28 高；候选行最小 24 | ComboBox |
 | C05 | 多选 | Popup + CheckBox |
 | C06 | 分段选择 | 原生按钮组合 |
-| C07 | 滑块轨道 4、手柄 12 | Slider |
-| C08 | 范围滑块 | 双手柄共享轨道 |
+| C07 | 滑块轨道 4 DIP、手柄 12 DIP；最小行高 24 DIP；公共字体字号；保留原生步进、拖动、键盘及 ValueChanged 语义 | Avalonia Slider |
+| C08 | 双手柄共享轨道；两个值始终满足 Minimum ≤ LowerValue ≤ UpperValue ≤ Maximum；默认允许两手柄重合，不允许交叉；拖动手柄到另一手柄位置时停在边界；步进、键盘、禁用及值变更语义由组件统一提供 | 当前无公共 RangeSlider，暂不新建包装器；待真实生产调用点确认后实现 |
 | C09 | 颜色选择 | 复用已有颜色面板 |
 | C10 | 渐变选择 | 色标 + 颜色选择 |
 | C11 | 资产选择 | XYA |
@@ -108,3 +108,20 @@ RadioButton（C02）采用 Avalonia 原生控件；圆环 13×13 DIP、内部圆
 5. 设计变更先更新本规范；未验收的实现不得标记为已完成。
 
 G–I 后续使用规范：见 [菜单、列表与树、弹窗与反馈](ghi.md)。
+
+### C07/C08｜滑块与范围滑块冻结定义（2026-12-24）
+
+**C07 Slider｜已批准 A**
+- 生产调用点：`TileMonitorWindow.Controls.cs` 时间轴（逐帧定位）；`RightPreviewInspector.Zoc.cs` ZOC 透明度（0–100）。
+- 视觉：轨道厚 4 DIP、手柄直径 12 DIP、最小行高 24 DIP；字体与字号采用公共令牌。
+- 行为：保留 Avalonia Slider 的 Minimum/Maximum/Value、SmallChange/LargeChange、TickFrequency、IsSnapToTickEnabled、键盘和 ValueChanged 语义。公共样式不得改写步进、取整或业务回调。
+- 时间轴仍由业务层映射帧索引；透明度仍由业务层映射 0–1。公共层只统一外观。
+
+**C08 Range Slider｜已批准 A**
+- 两个手柄共享一条轨道；始终满足 Minimum ≤ LowerValue ≤ UpperValue ≤ Maximum。
+- 默认允许两值相等；两个手柄不可交叉，拖动至另一手柄位置时在边界停止。
+- 键盘焦点落在哪个手柄，就只调整该手柄；步进、禁用、边界和值变更由范围控件统一管理。
+- 最小间距默认 0；只有业务明确需要时由调用方显式设置。
+- 当前未发现真实生产调用点，本轮不创建闲置 RangeSlider，也不以两个独立 Slider 拼接代替。
+
+**施工边界**：本轮只实施 C07 原生 Slider 的公共视觉统一，不改变两个生产调用点的数值语义；C08 仅冻结行为定义，待真实调用点出现后实现。

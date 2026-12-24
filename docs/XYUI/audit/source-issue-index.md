@@ -1200,3 +1200,12 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - C06：索引未确认真实分段选择生产调用点；按既定定义保留原生互斥 Button 组合，不另造 SegmentedControl 包装器，也不将普通工具栏按钮误归类为分段选择。
 - 本批仅完善 C05/C06 的行为定义：C05 选择后弹层保持打开，选择集合由调用方持有，搜索筛选不丢失隐藏项选择；Escape/失焦关闭。C06 同组互斥、至多一项选中、再次点击当前项不清空，保留原生键盘与禁用语义。
 - 结论：C05/C06 规范审查完成；因无已确认的生产接入点，本批不制造演示调用、不修改业务 UI 源码。待出现真实业务需求时再按此定义直接组合公共控件。
+
+## XYUI-C07/C08｜滑块与范围滑块定点审查（2026-12-24）
+
+- C07 生产调用点 1：`src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Controls.cs` 中 `_timeline`，0 至 history.Count-1，整数帧定位并启用 TickFrequency=1 / IsSnapToTickEnabled。
+- C07 生产调用点 2：`src/XYUI/XuanYu.Editor.UI/Right/Zoc/RightPreviewInspector.Zoc.cs` 中透明度 Slider，0 至 100，回调映射为 ZOC Opacity 0 至 1。
+- 两处均使用 Avalonia 原生 Slider；公共 EditorControlStyles.Install 此前未包含 Slider 样式。本次只增加公共尺寸、字体和 Fluent Slider 资源令牌，不覆盖业务数值映射。
+- Fluent 模板确认使用 SliderHorizontalHeight / SliderVerticalWidth、SliderHorizontalThumbWidth / Height、SliderVerticalThumbWidth / Height 与 SliderTrackThemeHeight；因此采用主题资源令牌覆盖，不手工重建模板或接管拖动事件。
+- C08：源码索引与 XYUI 源码树未发现 RangeSlider / 双手柄范围控件或真实生产调用点；已冻结不可交叉、相遇停止、允许重合、最小间距默认 0 的规则。
+- 本次不创建 C08 组件；C07 视觉统一已提交，仍须本地 Release、Parser、5+100、SRP、XYT CPU、run 同步与 GUI 验收。
