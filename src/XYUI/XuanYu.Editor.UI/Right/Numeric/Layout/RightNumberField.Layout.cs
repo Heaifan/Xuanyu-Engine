@@ -68,12 +68,12 @@ internal sealed partial class RightNumberField
             }
         });
         ToolTip.SetTip(surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
-        var stepper = compact ? (Control)surface : CreateStepper(surface, unit);
+        var stepper = CreateStepper(surface, unit);
         if (compact)
         {
-            Grid.SetRow(surface, 1);
+            Grid.SetRow(stepper, 1);
             Children.Add(label);
-            Children.Add(surface);
+            Children.Add(stepper);
         }
         else
         {
