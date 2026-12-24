@@ -22,7 +22,7 @@ internal sealed partial class RightNumberField
     private void BeginEdit()
     {
         _editing = true;
-        _edit.Text = TransformNumber.Display(_value);
+        _edit.Text = TransformNumber.Edit(_value);
         _surface.Child = SurfaceContent(_edit);
         _surface.BorderBrush = EditorTheme.Accent;
         _edit.Focus();
@@ -42,7 +42,7 @@ internal sealed partial class RightNumberField
     {
         if (e.Key == Key.Escape)
         {
-            _edit.Text = TransformNumber.Display(_value);
+            _edit.Text = TransformNumber.Edit(_value);
             FinishEdit();
         }
         else if (e.Key == Key.Enter)
@@ -71,7 +71,7 @@ internal sealed partial class RightNumberField
     {
         if (!float.IsFinite(next)) return;
         _display.Text = TransformNumber.Display(next);
-        _edit.Text = _display.Text;
+        _edit.Text = TransformNumber.Edit(next);
         if (_value == next) return;
         _value = next;
         _changed(next);
