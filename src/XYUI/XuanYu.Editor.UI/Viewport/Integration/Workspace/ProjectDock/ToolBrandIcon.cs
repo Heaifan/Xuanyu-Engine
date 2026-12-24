@@ -35,6 +35,21 @@ internal sealed class ToolBrandIcon(int index) : Control
             new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center } } };
     }
 
+    internal static Control Toolbar(string name)
+    {
+        int i = name.StartsWith("XYV", StringComparison.Ordinal) ? 0 :
+            name.StartsWith("XYA", StringComparison.Ordinal) ? 1 :
+            name.StartsWith("XYL", StringComparison.Ordinal) ? 3 :
+            name.StartsWith("XYR", StringComparison.Ordinal) ? 4 : 2;
+        return new StackPanel { Orientation = Orientation.Vertical, Spacing = 1,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            Children = {
+                new ToolBrandIcon(i) { Width = 20, Height = 22, HorizontalAlignment = HorizontalAlignment.Center },
+                new TextBlock { Text = name, FontSize = EditorFontStyles.Body, TextAlignment = TextAlignment.Center,
+                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+            } };
+    }
+
     public override void Render(DrawingContext context)
     {
         base.Render(context);
