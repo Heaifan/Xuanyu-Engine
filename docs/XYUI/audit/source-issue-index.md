@@ -1278,3 +1278,14 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 本轮完成的是 F05 施工记录与索引补齐，不声称对全部 730 个 XYUI 源码文件进行了逐行人工审计；后续新增/调整公共控件时继续按实际调用点增量审计。
 - F05-05 的完整主题视觉回归已由用户对 F05-02-T 明确确认结束；F05-03/F05-04 仅进行数值等价令牌引用替换，自动化门禁已通过。未增加重复 GUI 验收。
 - 本索引当前需以仓库最新源码树为准；历史文件登记数 730 不代表当前分支源码文件数。
+
+## B02-F06-01｜全局生产 UI 结构普查（2026-12-25）
+
+- 审计基线：`3dddde9184674131e3da907f345a4fbaad5dd99d`。
+- 基于完整 GitHub recursive tree：仓库树 2538 条目；`src/XYUI/XuanYu.Editor.UI` 717 个 C# 文件；`src/XYUI/XuanYu.UI` 19 个 C# 文件；XYUI 合计 736 个 C# 文件；非 XYUI 的 `src/**` C# 文件 972 个。
+- 生产 UI 结构涉及 XYS、XYL、XYR、XYV（位于 Vector 集成）、World、Simulation、Terrain 及共享 Shell/Viewport/Inspector 区域。
+- Viewport 路径关键词 487 个文件；XYL 158、XYS 68、XYR 45、Left 61、Top 34、Bottom 17、Simulation 19、Inspector 11、Tools 8、World 5。关键词统计可重叠，不得求和作为总量或当作控件调用数。
+- 未发现独立 Map 顶层目录；地图/地形 UI 入口需从 World、Terrain、Viewport 和 Map 项目调用关系追踪，不能仅凭目录名判定缺失。
+- 本批只完成结构普查，不声称已完成 736 文件逐行审计或控件覆盖率统计。控件级生产调用映射留待 F06-01 后续批次。
+- 保护：不改 F05 成果；ZOC 保持暂时停用且保留源码；诊断/探针/历史代码不冒充生产调用点；专业画布/时间轴/地形交互允许保留专用实现。
+- 详细基线与后续映射字段见 `docs/XYUI/B02-F06-01-production-ui-inventory.md`。
