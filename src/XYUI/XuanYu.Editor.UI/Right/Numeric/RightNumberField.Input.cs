@@ -23,7 +23,7 @@ internal sealed partial class RightNumberField
     {
         _editing = true;
         _edit.Text = TransformNumber.Display(_value);
-        _surface.Child = _edit;
+        _surface.Child = SurfaceContent(_edit);
         _surface.BorderBrush = EditorTheme.Accent;
         _edit.Focus();
         _edit.SelectAll();
@@ -34,7 +34,7 @@ internal sealed partial class RightNumberField
         if (!_editing) return;
         if (TransformNumber.TryParse(_edit.Text, out float parsed)) Apply(parsed);
         _editing = false;
-        _surface.Child = _display;
+        _surface.Child = SurfaceContent(_display);
         ClearError();
     }
 
