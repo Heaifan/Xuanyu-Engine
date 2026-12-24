@@ -48,7 +48,7 @@
 | I-019 | 地形单位 | 123:30–33、125:46–54、182:21–23 | 强度和衰减标签为 %，共用入口固定传 m，包装器显示该后缀。 | 按字段传单位，核对半径和百分比。 |
 | I-020 | 种子步进 | 125:46–54、126:12–19、183:9–12,22–26 | 随机种子用浮点 0.1 步进并显示 m，提交却只接受整数，单步后可能无法应用。 | 改用无单位整数步进，验证拖动、方向键与提交。 |
 | I-021 | SVG 重复 | 007:12–22、068:14,67–74 | 两处各自缓存几何，读取 SVG path 并解析路径。 | 核对资源键和缺失资源行为后再共享解析。 |
-| I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | 对照撤销、编辑态和提交时机，保留业务差异。 |
+| I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | F04-04 对照撤销、编辑态和提交时机，抽取通用手势但保留业务差异。 |\n| I-045 | 输入尺寸冲突 | `EditorSelectionStyles.cs`；`EditorNumericInput.cs` | ComboBox 与 NumericInput 包装器原为 24 DIP，与 A/B/C04 的 28 DIP 合同冲突。 | F04-02 已统一到 EditorControlStyles.Height（28 DIP）；待 Release 与 GUI 验证。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
@@ -344,7 +344,7 @@
 | 162 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNativeTreeLayout.cs` | 编辑器 UI | 已扫 排15,21,22,34,35,36,37,55,59,60,61,71 色17,18,19,20,23,24,25,26,27,60,63,72,73 字52,53,62,63 硬字53,62,63 | I-005 |
 | 163 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNavigationLayout.cs` | 编辑器 UI | 已扫 钮10,12,30,31 排13,14,16,21,30 色15,17,19,20,22,44 字18 硬字18 交33 | — |
 | 164 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CenteredEditorDialog.cs` | 编辑器 UI | 已扫 排22,23,24,27,28,34,41,42 色35,43 输49 交52 | — |
-| 165 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 编辑器 UI | 已扫 排15,16,22,23,34,36,38 输17,21,22,23,24,27,30 | — |
+| 165 | `src/XYUI/XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs`（原路径：`XuanYu.Editor.UI/Theme/Controls/CompactCheckBoxTheme.cs`） | 公共 UI | 已迁入 XuanYu.UI；保留 Fluent 模板 13×13 glyph 适配及 24 DIP 行高 | — |
 | 166 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserLayout.cs` | 编辑器 UI | 已扫 输12,57 排15,17,18,21,24,35,39,41,47,48,60,61,64,70 色32,40,71,72 字35 硬字35 钮44,46 交52,53,54 | — |
 | 167 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserTabs.cs` | 编辑器 UI | 已扫 钮9,16,22,23,35,36 排17,24,27 字26 硬字26 交29 色44,45,46,47,48,49 | — |
 | 168 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/WorkspacePanelHeader.cs` | 编辑器 UI | 已扫 字13,22,23 硬字13,23 色14,24,30,31 排29,32,33 | — |
@@ -361,12 +361,12 @@
 | 179 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Library.cs` | 编辑器 UI | 已扫 排13,20,30,36,43,44,55,56,66,72 钮19,29,52,69,71 输42 字59 硬字59 色60 | — |
 | 180 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Suggestions.cs` | 编辑器 UI | 已扫 钮26 | — |
 | 181 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericGesture.cs` | 编辑器 UI | 已扫 输7,9 交13,21,33,39 | I-022 |
-| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 编辑器 UI | 已扫 输10,12,29 排14,15,16,18,24,37,38 钮19,27,35,37 色23 字24 硬字24 交38,40 | I-019 |
+| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 专业数值适配器 | F04-02：包装器、输入框及步进按钮高度统一引用 EditorControlStyles.Height（28 DIP）；业务步进/手势尚未改 | I-019、I-020、I-022、I-045 |
 | 183 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericSteps.cs` | 编辑器 UI | 已扫 输7,9,15,22,29,33,34,35,36 | I-020 |
 | 184 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorBreakpointMarker.cs` | 编辑器 UI | 已扫 色11,12,13,25,26,27,28,43 硬色11,12,13 钮15,17,18 排19,20,38,42,52 交30,31,32 | — |
 | 185 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.cs` | 编辑器 UI | 已扫 排15,21,33,75,80,83,84 输16 色21,80 交37,42,85 | — |
 | 186 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionGlyphs.cs` | 编辑器 UI | 已扫 排19,26,32,33,34,35,36,37,41,42,71,78,80,82 色20,27,28,29,30,31,38,39,40,43,44 输45,64,74 钮52,58,63,67 | — |
-| 187 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | 编辑器 UI | 已扫 排11,12,17,18,38,48,49,51,53,60,62,69,76,77,78,80,81,85 色19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,44,82,83,84 输45,48,49,50,51,52,53,54,74 字50,79 | — |
+| 187 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | 公共选择样式适配 | F04-02：SelectorHeight 引用 EditorControlStyles.Height（28 DIP），圆角引用 EditorControlStyles.Radius；候选行保持 26 DIP | I-045 |
 | 188 | `src/XYUI/XuanYu.Editor.UI/Theme/Styles/EditorContainerStyles.cs` | 编辑器 UI | 已扫 排12,43,55,56,57,58 色19,23,27,59,60,63,64,65,66,71,72,73,74,75,76,77 字44,49 钮53,69 | — |
 | 189 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineChrome.cs` | 编辑器 UI | 已扫 排11,22,28,30,49,57,58,59,61 钮26,47,54,56,66,68 色29 交62,63,70 | — |
 | 190 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineScroll.cs` | 编辑器 UI | 已扫 排14 | — |
@@ -1004,3 +1004,4 @@
 - `219af6a83bba8849d4c8ad6f27eb199d30a68d65`、`d440035b7193a4cedbb4cb16705f5e710f0a9571`：将轴标记渲染归入数值控件布局 partial。
 - `bc87b3efb89e77b2ad7a3a9b0b3cc7637e213ec3`：更新索引行数记录。
 - 当前索引更新只记录施工事实；Release、Parser、5+100、SRP、XYT CPU、run 产物同步及 GUI 验收必须由真实执行结果另行登记。
+\n\n## B02-F04-02｜公共输入基础尺寸收敛（2026-12-24）\n\n本批仅处理已冻结设计明确的公共尺寸冲突与 CheckBox 主题归属，不改数值解析、步进、拖动、提交/撤销业务语义。\n\n| 文件 | 变更 | 状态 |\n|---|---|---|\n| `XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 从 Editor.UI 迁入 XuanYu.UI；保留 Fluent 模板 glyph 13×13 与 24 DIP 行高适配 | 源码已提交，待 Release/GUI |\n| `XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | ComboBox 标准高度改为引用 EditorControlStyles.Height（28 DIP），圆角复用公共 Radius；候选行 26 DIP 不变 | 源码已提交，待 Release/GUI |\n| `XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 输入框、组合容器、步进按钮统一引用 EditorControlStyles.Height（28 DIP） | 源码已提交，待 Release/GUI |\n\n本批新增 I-045，记录已修复的尺寸冲突；I-019/I-020/I-022 仍待 F04-04 处理。未执行本机 Release、Parser、5+100、SRP、XYT CPU、run 或 GUI 验收，不标记通过。\n
