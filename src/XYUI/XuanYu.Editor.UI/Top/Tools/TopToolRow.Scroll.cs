@@ -11,7 +11,7 @@ internal sealed partial class TopToolRow
         var next = new Button { Content = "›" };
         foreach (var button in new[] { previous, next })
         {
-            StyleButton(button); button.Height = button.MinHeight = 30;
+            StyleButton(button); button.Height = button.MinHeight = 36;
             button.Width = button.MinWidth = 26;
             button.FontSize = 20; button.Padding = new Thickness(0);
             button.IsVisible = false;
