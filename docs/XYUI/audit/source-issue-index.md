@@ -55,6 +55,7 @@
 | I-026 | 字体族/字号 | Bottom/Status/EditorStatusBar.cs:45 | 状态栏文字直接设置11 DIP，未显式绑定公共字体族 | 使用 Caption / Ui，保持状态栏高度与文本布局 | 已迁移到 Caption / Ui；待构建与 GUI 验收 |
 | I-030 | 字号/字体族 | Theme/Controls/ResourceBrowserTabs.cs:26 | 资源浏览器页签局部硬编码12 DIP，未显式绑定字体族 | 使用 Secondary / Ui | 已迁移到 Secondary / Ui；待构建与 GUI 验收 |
 | I-039 | 字体族/字号 | Viewport/Integration/Xyl/XylPanel.cs:14 | XYL 工作台 JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留自动保存与 JSON 源码语义 | 已迁移到 Code / CodeBody；待构建与 XYL GUI 验收 |
+| I-040 | 字体族/字号 | Viewport/Integration/Xys/XysPanel.cs:21 | XYS JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留 JSON 编辑及源码定位行为 | 已迁移到 Code / CodeBody；待构建与 XYS GUI 验收 |
 | I-038 | 字体族/字号 | Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs:10,13 | 数学模型 JSON 编辑器局部指定 Microsoft YaHei 与12 DIP，状态/位置文字使用11 DIP | JSON 编辑器使用 Code / CodeBody，状态文字使用 Ui / Caption | 已迁移；待构建与 XYL GUI 验收 |
 | I-037 | 字体族/字号 | Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs:10-11 | 复合模型 JSON 编辑器局部指定 Microsoft YaHei 与12 DIP，状态/位置文字使用11 DIP | JSON 编辑器使用 Code / CodeBody，状态文字使用 Ui / Caption | 已迁移；待构建与 XYL GUI 验收 |
 | I-036 | 字体族/字号 | Viewport/Integration/Workspace/Simulation/Mechanisms/SimulationTimelinePanel.MechanismDetails.cs:18 | 机制输出文本局部指定 Consolas | 使用 EditorFontStyles.Code / CodeBody | 已迁移到 Code / CodeBody；待构建与 GUI 验收 |
@@ -904,6 +905,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次08 | 将 XYS JSON 源码编辑器迁移到 Code / CodeBody；新增 I-040。完成对全量 FontFamily 命中索引剩余目标文件的逐项核实，保留专用数学字体与动态 SVG 文本字体。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次07 | 根据全量字体族命中索引，完成 XYV 标尺/动画时间轴/曲线 Typeface 统一，及 XYV/XYL/模拟 JSON 源码与详情文本字体迁移；新增 I-031～I-039。保留 XYL 数学公式专用字体与用户可配置矢量文字字体。 |
 
