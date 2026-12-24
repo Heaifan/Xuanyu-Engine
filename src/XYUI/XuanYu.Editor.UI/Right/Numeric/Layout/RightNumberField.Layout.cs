@@ -97,5 +97,4 @@ internal sealed partial class RightNumberField
         contentGrid.Children.Add(content);
         return contentGrid;
     }
-
 }
