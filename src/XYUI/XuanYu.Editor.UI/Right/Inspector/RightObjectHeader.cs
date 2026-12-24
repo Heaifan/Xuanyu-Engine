@@ -1,4 +1,3 @@
-
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -30,8 +29,8 @@ public sealed class RightObjectHeader : Border
             Spacing = 1,
             Children =
             {
-                Label(info.Name, EditorTheme.TextMain, 12, FontWeight.SemiBold),
-                Label($"{info.ObjectType} · {info.Context}", EditorTheme.TextSub, 11, FontWeight.Normal)
+                Label(info.Name, EditorTheme.TextMain, EditorFontStyles.Secondary, FontWeight.SemiBold),
+                Label($"{info.ObjectType} · {info.Context}", EditorTheme.TextSub, EditorFontStyles.Caption, FontWeight.Normal)
             }
         };
         var grid = new Grid
@@ -50,6 +49,7 @@ public sealed class RightObjectHeader : Border
         var label = new TextBlock
         {
             Text = text,
+            FontFamily = EditorFontStyles.Ui,
             Foreground = color,
             FontSize = size,
             FontWeight = weight,
@@ -62,7 +62,8 @@ public sealed class RightObjectHeader : Border
     private static Control MakeFallbackIcon() => new TextBlock
     {
         Text = "◇",
-        FontSize = 19,
+        FontFamily = EditorFontStyles.Ui,
+        FontSize = EditorFontStyles.Hero,
         Foreground = EditorTheme.Accent,
         HorizontalAlignment = HorizontalAlignment.Center,
         VerticalAlignment = VerticalAlignment.Center
