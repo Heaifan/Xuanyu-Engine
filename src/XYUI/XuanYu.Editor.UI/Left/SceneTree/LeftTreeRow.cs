@@ -7,7 +7,6 @@ namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftTreeRow : Button
 {
-    private static readonly FontFamily TreeFont = new("Microsoft YaHei UI");
     private readonly TextBlock _title;
     private readonly Avalonia.Controls.Shapes.Path _icon;
     private readonly IBrush _normalIconStroke;
@@ -26,7 +25,7 @@ internal sealed partial class LeftTreeRow : Button
         _title = new TextBlock
         {
             Text = node.Title,
-            FontFamily = TreeFont,
+            FontFamily = EditorFontStyles.Ui,
             FontSize = EditorControlStyles.FontSize,
             FontWeight = _normalWeight,
             Foreground = EditorTheme.TextMain,
