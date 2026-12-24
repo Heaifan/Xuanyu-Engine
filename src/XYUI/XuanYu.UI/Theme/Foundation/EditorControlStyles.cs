@@ -2,13 +2,14 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Styling;
 
 namespace XuanYu.Editor.UI;
 
 public static class EditorControlStyles
 {
-    public const double Height = 28, FontSize = 13, IconSize = 16, IconGap = 6;
+    public const double Height = 28, FontSize = EditorFontStyles.Body, IconSize = 16, IconGap = 6;
     public static readonly Thickness Padding = new(8, 0);
     public static readonly CornerRadius Radius = new(4);
 
@@ -41,6 +42,7 @@ public static class EditorControlStyles
             Setters =
             {
                 new Setter(Button.MinHeightProperty, Height),
+                new Setter(Button.FontFamilyProperty, EditorFontStyles.Ui),
                 new Setter(Button.FontSizeProperty, FontSize),
                 new Setter(Button.PaddingProperty, Padding),
                 new Setter(Button.CornerRadiusProperty, Radius),
@@ -54,6 +56,7 @@ public static class EditorControlStyles
             Setters =
             {
                 new Setter(TextBox.MinHeightProperty, Height),
+                new Setter(TextBox.FontFamilyProperty, EditorFontStyles.Ui),
                 new Setter(TextBox.FontSizeProperty, FontSize),
                 new Setter(TextBox.PaddingProperty, Padding),
                 new Setter(TextBox.CornerRadiusProperty, Radius),
@@ -74,6 +77,7 @@ public static class EditorControlStyles
 
     public static void ApplyButton(Button button)
     {
+        button.FontFamily = EditorFontStyles.Ui;
         button.FontSize = FontSize;
         button.Height = Height;
         button.Padding = Padding;
