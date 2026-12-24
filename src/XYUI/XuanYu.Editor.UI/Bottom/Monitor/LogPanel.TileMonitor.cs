@@ -14,10 +14,9 @@ public sealed partial class LogPanel
     {
         var open = new Button
         {
-            Content = "打开瓦片监视器 ↗", FontSize = 11,
-            Padding = new Thickness(10, 3),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            Margin = new Thickness(8, 2, 0, 2)
+            Content = "打开瓦片监视器 ↗", FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Caption, Padding = new Thickness(10, 3),
+            HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(8, 2, 0, 2)
         };
         open.Click += (_, _) => OpenTileMonitor();
         _performanceView.Children.Add(open);
