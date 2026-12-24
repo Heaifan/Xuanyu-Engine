@@ -36,14 +36,14 @@ internal sealed partial class RightNumberField
             Foreground = EditorTheme.TextMain,
             TextAlignment = compact ? TextAlignment.Left : TextAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = compact ? new Thickness(8, 0, 4, 0) : EditorControlStyles.Padding
+            Margin = compact ? new Thickness(4, 0, 3, 0) : EditorControlStyles.Padding
         };
         var edit = new TextBox
         {
             Text = TransformNumber.Display(initial),
             FontFamily = EditorFontStyles.Ui,
             FontSize = EditorControlStyles.FontSize, MinHeight = 0, MinWidth = 0,
-            Padding = compact ? new Thickness(8, 0, 4, 0) : EditorControlStyles.Padding,
+            Padding = compact ? new Thickness(4, 0, 3, 0) : EditorControlStyles.Padding,
             Background = Brushes.Transparent, Foreground = EditorTheme.TextMain,
             BorderThickness = new Thickness(0),
             TextAlignment = compact ? TextAlignment.Left : TextAlignment.Right,
