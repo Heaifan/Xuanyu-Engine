@@ -57,6 +57,7 @@
 | I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
 | I-057 | compact 变换控件与普通数值框的适用边界（已澄清） | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 初审将 XYZ 专用变换控件视为普通数值输入框，误判其未使用共享 Frame 为缺陷；实际 compact 分支承担轴标签、轴色条与紧凑交互，是独立复合控件。 | 用户确认 XYZ 变换属于特殊组件，不强制加入普通数值框的加减按钮与 Frame。已恢复原 compact 专用布局；普通数值输入仍统一使用共享 Frame。此项作为审计边界澄清保留，不作为待修缺陷。 |
 | I-058 | XYZ 专用变换字段恢复后缺少可见外边框 | `RightNumberField.Layout.cs`；`RightNumberField.Input.cs`；`RightTransformEditor.cs` | H04 恢复专用 compact 布局后，轴色条仍显示，但数值字段外围边框未恢复；用户 GUI 截图确认世界对象属性中的位置/旋转/缩放字段边框缺失。 | 下一轮修复：在不引入普通数值框步进器、不压缩 XYZ 三列、不改变专用轴标签/色条及输入交互的前提下，恢复专用组件边框；与普通数值输入 Frame 分开处理。待源码修复及 GUI 验收。 |
+| I-059 | XYZ 拖动中切换倍率产生数值跳变 | `RightNumberField.Pointer.cs`；`RightNumberField.cs`；`EditorNumericGestureCore.cs` | 专业变换字段按总位移乘当前倍率计算；拖动中途切换 Shift/Ctrl 时，已累计位移会被新倍率重新缩放，导致数值跳变。 | 已改为按每次增量位移乘当次倍率并累计有效步数；固定倍率时与原行为一致，倍率切换不重算历史位移。待 Release、单测及 GUI 拖动回归。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -1073,6 +1074,7 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 
 - 公共层新增 `EditorNumericGestureCore`，仅依赖 Avalonia；统一指针捕获、拖动阈值（4 DIP）、步进距离（5 DIP）及 Shift/Ctrl 倍率。
 - `EditorNumericGesture` 与 `RightNumberField` 已接入公共手势核心；前者保留增量更新及原 commit 时机，后者保留起始值绝对计算、scrub 事务开始/结束和单击进入编辑态。
+- H02：修复 RightNumberField 拖动中途切换 Shift/Ctrl 倍率时的累计跳变；改为逐段累计有效步数，scrub 事务边界与起始值绝对计算保留。登记 I-059。
 - 地形 `AddNumberInput` 的单位改为显式参数；笔刷强度/衰减明确显示 `%`，长度/半径/高程保留 `m`。
 - 地形随机种子改用无单位 Int32 输入，整数步进；保留原 `int.TryParse` 与 `SetTerrainNaturalPeakSeed` 提交。
 - 新增公共源码文件后登记总数 729；问题 I-019、I-020、I-022 已更新。
