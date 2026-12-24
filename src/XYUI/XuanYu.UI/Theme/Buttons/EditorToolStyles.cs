@@ -32,8 +32,9 @@ public static class EditorToolStyles
             icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
             glyph = new Grid { Width = 18, Height = 18, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
-        var text = new TextBlock { Text = shortLabel ?? label, FontSize = 12,
-            Foreground = button.Foreground, VerticalAlignment = VerticalAlignment.Center };
+        var text = new TextBlock { Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Secondary, Foreground = button.Foreground,
+            VerticalAlignment = VerticalAlignment.Center };
         button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
