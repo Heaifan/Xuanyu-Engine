@@ -28,7 +28,7 @@ public sealed partial class LogPanel : Border
         Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap
     };
     private readonly TextBox _search = new()
-        { PlaceholderText = "搜索当前标签", Width = 142, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
+        { PlaceholderText = "搜索当前标签", Width = 142, FontFamily = EditorFontStyles.Ui };
     private readonly ComboBox _level = new() { Width = 76, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
     private readonly CheckBox _follow = new()
         { Content = "跟随", IsChecked = true, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
