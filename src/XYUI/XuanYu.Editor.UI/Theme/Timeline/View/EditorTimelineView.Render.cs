@@ -8,7 +8,7 @@ internal sealed partial class EditorTimelineView
 {
     private const double Track = EditorTimelineChrome.TrackHeight;
     private static readonly Pen LaneLine = new(EditorTheme.Border, 1);
-    private static readonly Typeface LaneFont = new(new FontFamily("Microsoft YaHei UI"));
+    private static readonly Typeface LaneFont = new(EditorFontStyles.Ui);
 
     public override void Render(DrawingContext context)
     {
@@ -74,5 +74,5 @@ internal sealed partial class EditorTimelineView
 
     private static void Label(DrawingContext context, string value, double x, double y) =>
         context.DrawText(new FormattedText(value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            LaneFont, 11, EditorTheme.TextSub), new Point(x, y));
+            LaneFont, EditorFontStyles.Caption, EditorTheme.TextSub), new Point(x, y));
 }
