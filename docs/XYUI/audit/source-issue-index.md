@@ -42,6 +42,7 @@
 | I-013 | 字体族 | Project/Preview/ProjectWorkspaceCenter.TextPreview.cs:17 | 文本预览指定 Cascadia Mono、Consolas、DejaVu Sans Mono、Microsoft YaHei 回退序列 | 集中管理跨平台代码字体回退，不改变顺序，除非专项验证 |
 | I-014 | 字号语义 | Project/Inspector/ProjectWorkspaceInspector.cs:41,96 | 检查器标题14 DIP、说明12 DIP | 保留14 DIP标题层级并统一令牌 |
 | I-015 | 字号语义 | Right/Inspector/RightObjectHeader.cs:33-34,65 | 对象头部使用12/11/19 DIP；19 DIP为突出层级 | 建立对象标题专用语义，不降为普通正文 |
+| I-017 | 字号/重复定义 | Bottom/Console/LogPanel.Layout.cs:33,55；Bottom/Floating/TileMonitorWindow.Controls.cs:18；TileMonitorWindow.cs:16；Bottom/Monitor/LogPanel.TileMonitor.cs:17 | 多处局部硬编码11 DIP，覆盖日志页签/按钮、监视器数值和入口按钮；目前缺少语义令牌关联 | 后续按用途映射辅助文字/紧凑按钮，避免仅按相同数值合并 |
 | I-016 | 字体族/字号 | Bottom/Console/LogPanel.cs:22,27,57-58 | 日志内容使用 Consolas 等宽字体，字号11/12 DIP；搜索控件等使用11 DIP | 集中管理等宽字体与日志字号，保留代码可读性 |
 
 > 索引中的“已确认问题”只记录已实际读取源码支持的事实；建议项不是已批准的源码修改。后续核对发现问题已消失、误分类或不适用时，必须更新状态与证据，不得静默删除。
@@ -56,18 +57,18 @@
 | 序号 | 源码文件 | 所属层 | 扫描状态 | 问题 ID |
 |---:|---|---|---|---|
 | 001 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-016 |
-| 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 003 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Tabs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 004 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Mechanisms.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 005 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Metrics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 006 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Records.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 007 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/Icons/TileMonitorSvgIcons.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 008 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Controls.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 009 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 010 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Export.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 011 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Refresh.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 012 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/LogPanel.TileMonitor.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 013 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.cs` | 编辑器 UI | 待全维度扫描 | — |
+| 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 003 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Tabs.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 004 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Mechanisms.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 005 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Metrics.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 006 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Records.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 007 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/Icons/TileMonitorSvgIcons.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 008 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Controls.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 009 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 010 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Export.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 011 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Refresh.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 012 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/LogPanel.TileMonitor.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
+| 013 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
 | 014 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.Pointer.cs` | 编辑器 UI | 待全维度扫描 | — |
 | 015 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
 | 016 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorPane.cs` | 编辑器 UI | 待全维度扫描 | — |
@@ -785,4 +786,5 @@
 
 | 日期 | 变更 | 说明 |
 |---|---|---|
+| 2026-12-24 | 首轮全维度扫描批次01 | 检查底部日志、诊断、瓦片监视器12个文件；登记 I-017；12个文件标记首轮已检查。 |
 | 2026-12-24 | 初始建立 | 从 XYUI 冻结 HEAD 建立725个 C# 文件清单；录入此前已确认的字体问题证据；未声称其余文件已审计。 |
