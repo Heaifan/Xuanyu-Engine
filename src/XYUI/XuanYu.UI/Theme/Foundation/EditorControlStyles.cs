@@ -86,7 +86,6 @@ public static class EditorControlStyles
             }
         });
     }
-
     public static void ApplyButton(Button button)
     {
         button.FontFamily = EditorFontStyles.Ui;
