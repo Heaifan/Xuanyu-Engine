@@ -43,7 +43,7 @@ internal sealed partial class RightTerrainInspector
         UpdateEstimate();
     }
 
-    private TextBox AddNumberInput(string label, float value)
+    private TextBox AddNumberInput(string label, float value, string unit = "m")
     {
         var input = new TextBox
         {
@@ -51,7 +51,22 @@ internal sealed partial class RightTerrainInspector
             FontSize = 11, Height = 27
         };
         var row = EditorInspectorRows.Create(label);
-        var editor = EditorNumericInput.Wrap(input, direction => EditorNumericSteps.Float(input, 0.1f, direction), "m");
+        var editor = EditorNumericInput.Wrap(input, direction => EditorNumericSteps.Float(input, 0.1f, direction), unit);
+        Grid.SetColumn(editor, 1);
+        row.Children.Add(editor);
+        _rows.Children.Add(row);
+        return input;
+    }
+    private TextBox AddIntegerNumberInput(string label, int value)
+    {
+        var input = new TextBox
+        {
+            Text = value.ToString(CultureInfo.InvariantCulture),
+            FontSize = 11, Height = 27
+        };
+        var row = EditorInspectorRows.Create(label);
+        var editor = EditorNumericInput.Wrap(input,
+            direction => EditorNumericSteps.Integer(input, int.MinValue, int.MaxValue, direction));
         Grid.SetColumn(editor, 1);
         row.Children.Add(editor);
         _rows.Children.Add(row);
