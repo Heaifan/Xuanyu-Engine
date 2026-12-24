@@ -1185,3 +1185,11 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 保留原生 GroupName 互斥、键盘及可访问性语义；实际键盘行为须由 Avalonia 控件测试/GUI 回归确认。
 - 本批未发现 RadioButton 真实生产调用点，因此不创建假业务入口；公共组件定义完成后等待真实系统接入。
 - 源码已提交；待本机 Release、Parser、5+100、SRP、XYT CPU、run 同步及后续真实生产 GUI 验收。
+
+## XYUI-C03｜ToggleSwitch 公共组件收敛（2026-12-24）
+
+- 定点审查确认现有 `EditorSelectionGlyphs.Install` 已设置 ToggleSwitch 全局字体、字号、最小行高、内边距与垂直对齐，并通过 Fluent 模板部件将轨道/边界设为 32×16 DIP、滑块设为 16×16 DIP。
+- 本批将 ToggleSwitch 专属样式与模板尺寸适配从混合的选择控件 Glyph 文件拆分至 `EditorToggleSwitchStyles.cs`，由原公共初始化入口调用；保持现有资源键、数值、模板部件名称及原生控件行为不变。
+- C03 冻结：轨道 32×16 DIP、圆角 8 DIP、滑块 16×16 DIP、最小行高 24 DIP；公共字体与字号；不额外扩大点击命中区域，不覆盖原生键盘/可访问性语义。
+- 索引反查暂未确认实际生产 ToggleSwitch 实例化点；本批只完善公共定义，不制造测试业务入口。实际生产接入待未来业务需要。
+- 源码已提交；待本机 Release、Parser、5+100、SRP、XYT CPU、run 同步及后续真实生产 GUI 验收。
