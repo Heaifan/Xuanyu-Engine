@@ -20,6 +20,7 @@ internal sealed partial class RightNumberField : Grid
     private Grid? _compactContent;
     private float _value;
     private float _startValue;
+    private float _dragSteps;
     private bool _dragging;
     private bool _editing;
 
