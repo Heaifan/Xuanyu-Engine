@@ -28,8 +28,8 @@ internal sealed partial class XylObjectPanel
             _selected = selected?.Id;
             _property = selected?.Properties.FirstOrDefault(p => p.Id == state?.Property)?.Id;
             LeftWidth = Math.Clamp(state?.LeftWidth ?? 260, 180, 480);
-            _rightWidth = Math.Clamp(state?.RightWidth ?? 330, 220, 600);
-            SetViewMode(state is { ViewMode: >= 0 and <= 2 } ? state.ViewMode : 0);
+            _rightWidth = Math.Clamp(state?.RightWidth ?? 260, 220, 600);
+            SetViewMode(state is { ViewMode: >= 0 and <= 2 } ? state.ViewMode : 1);
             RenderRows(); Inspect(); SyncObjectSource();
         }
         finally { _restoring = false; }
@@ -48,8 +48,8 @@ internal sealed partial class XylObjectPanel
     }
     internal void CaptureRightWidth()
     {
-        if (ColumnDefinitions[2].ActualWidth >= 220)
-            _rightWidth = ColumnDefinitions[2].ActualWidth;
+        if (ColumnDefinitions[4].ActualWidth >= 220)
+            _rightWidth = ColumnDefinitions[4].ActualWidth;
     }
 
     internal void SaveBoundAssets(List<string> issues, Action<string, Action> attempt)
