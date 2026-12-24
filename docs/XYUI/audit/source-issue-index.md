@@ -54,6 +54,15 @@
 | I-025 | 字号语义 | Top/Navigation/TopMenuBar.cs:79-81 | 关于对话框标题与副标题直接使用20/16 DIP，未引用公共字号令牌 | 按品牌标题层级映射 Hero / Title，保持对话框布局 | 已迁移到 Hero / Title 与 Ui 字体族；待构建与 GUI 验收 |
 | I-026 | 字体族/字号 | Bottom/Status/EditorStatusBar.cs:45 | 状态栏文字直接设置11 DIP，未显式绑定公共字体族 | 使用 Caption / Ui，保持状态栏高度与文本布局 | 已迁移到 Caption / Ui；待构建与 GUI 验收 |
 | I-030 | 字号/字体族 | Theme/Controls/ResourceBrowserTabs.cs:26 | 资源浏览器页签局部硬编码12 DIP，未显式绑定字体族 | 使用 Secondary / Ui | 已迁移到 Secondary / Ui；待构建与 GUI 验收 |
+| I-039 | 字体族/字号 | Viewport/Integration/Xyl/XylPanel.cs:14 | XYL 工作台 JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留自动保存与 JSON 源码语义 | 已迁移到 Code / CodeBody；待构建与 XYL GUI 验收 |
+| I-038 | 字体族/字号 | Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs:10,13 | 数学模型 JSON 编辑器局部指定 Microsoft YaHei 与12 DIP，状态/位置文字使用11 DIP | JSON 编辑器使用 Code / CodeBody，状态文字使用 Ui / Caption | 已迁移；待构建与 XYL GUI 验收 |
+| I-037 | 字体族/字号 | Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs:10-11 | 复合模型 JSON 编辑器局部指定 Microsoft YaHei 与12 DIP，状态/位置文字使用11 DIP | JSON 编辑器使用 Code / CodeBody，状态文字使用 Ui / Caption | 已迁移；待构建与 XYL GUI 验收 |
+| I-036 | 字体族/字号 | Viewport/Integration/Workspace/Simulation/Mechanisms/SimulationTimelinePanel.MechanismDetails.cs:18 | 机制输出文本局部指定 Consolas | 使用 EditorFontStyles.Code / CodeBody | 已迁移到 Code / CodeBody；待构建与 GUI 验收 |
+| I-035 | 字体族/字号 | Viewport/Integration/Workspace/Simulation/Events/SimulationTimelinePanel.EventDetails.cs:19,22,60 | 事件详情状态、JSON 内容及标题使用局部字号/Consolas | 映射 Ui / Secondary 与 Code / CodeBody | 已迁移到 Ui / Secondary、Code / CodeBody；待构建与 GUI 验收 |
+| I-034 | 字体族/字号 | Viewport/Integration/Vector/Shell/Source/XyvPanel.Source.cs:12-13 | SVG 源码编辑器局部使用 Consolas 与12 DIP | 复用 EditorFontStyles.Code / CodeBody，保留源码编辑行为 | 已迁移到 Code / CodeBody；待构建与 GUI 验收 |
+| I-033 | 重复字体族 | Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Render.cs:15 | XYV 曲线视图 Typeface 独立创建 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留绘制字号与命中逻辑 | 已迁移到 Ui；待构建与 XYV GUI 验收 |
+| I-032 | 重复字体族 | Viewport/Integration/Vector/Motion/Animation/XyvTimelineView.Render.cs:16 | XYV 动画时间轴 Typeface 独立创建 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留 SemiBold 派生字重 | 已迁移到 Ui；待构建与 XYV GUI 验收 |
+| I-031 | 重复字体族 | Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.Render.cs:11 | XYV 标尺 Typeface 独立创建 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留绘制字号与渲染逻辑 | 已迁移到 Ui；待构建与 XYV GUI 验收 |
 | I-029 | 字号/字体族 | Theme/Controls/WorkspacePanelHeader.cs:13,22 | 工作区标题辅助文本入口硬编码11 DIP，未显式绑定字体族 | 使用 Caption / Ui，容器标题继续使用 Body | 已迁移到 Caption / Ui；容器标题沿用 Body；待构建与 GUI 验收 |
 | I-028 | 字号/字体族 | Theme/Interaction/EditorFeedbackStyles.cs:22,27,33 | ToolTip、Error、Empty 样式存在局部字号入口，缺少统一字体族 | 映射 Caption / Secondary 与 Ui 字体 | 已迁移到 Caption / Secondary / Ui；待构建与 GUI 验收 |
 | I-027 | 字号/字体族 | Theme/Display/EditorDisplayStyles.cs:17,23,30 | Label / Value / Hint 样式硬编码13/11 DIP，未统一绑定字体族 | 映射 Body / Caption 与 Ui 字体 | 已迁移到 Body / Caption / Ui；待构建与 GUI 验收 |
@@ -895,6 +904,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次07 | 根据全量字体族命中索引，完成 XYV 标尺/动画时间轴/曲线 Typeface 统一，及 XYV/XYL/模拟 JSON 源码与详情文本字体迁移；新增 I-031～I-039。保留 XYL 数学公式专用字体与用户可配置矢量文字字体。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次06 | 共享显示样式、反馈样式、工作区标题和资源浏览器页签接入 EditorFontStyles 字体族及语义字号；新增 I-027～I-030。 |
 
