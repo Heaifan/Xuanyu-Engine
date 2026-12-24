@@ -30,12 +30,15 @@ public static class EditorControlStyles
         r["TextControlBackground"] = EditorTheme.InputBg;
         r["TextControlBackgroundPointerOver"] = EditorTheme.InputBg;
         r["TextControlBackgroundFocused"] = EditorTheme.InputBg;
+        r["TextControlBackgroundDisabled"] = EditorTheme.PanelHeaderBg;
         r["TextControlForeground"] = EditorTheme.TextMain;
         r["TextControlForegroundPointerOver"] = EditorTheme.TextMain;
         r["TextControlForegroundFocused"] = EditorTheme.TextMain;
+        r["TextControlForegroundDisabled"] = EditorTheme.TextMuted;
         r["TextControlBorderBrush"] = EditorTheme.Border;
         r["TextControlBorderBrushPointerOver"] = EditorTheme.Border;
         r["TextControlBorderBrushFocused"] = EditorTheme.Accent;
+        r["TextControlBorderBrushDisabled"] = EditorTheme.Border;
         r["TextControlBorderThemeThicknessFocused"] = new Thickness(1);
         app.Styles.Add(new Style(s => s.OfType<Button>())
         {
@@ -71,6 +74,15 @@ public static class EditorControlStyles
             {
                 new Setter(TextBox.PaddingProperty, new Thickness(8, 5)),
                 new Setter(TextBox.VerticalContentAlignmentProperty, VerticalAlignment.Top)
+            }
+        });
+        app.Styles.Add(new Style(s => s.OfType<TextBox>()
+            .PropertyEquals(TextBox.IsReadOnlyProperty, true))
+        {
+            Setters =
+            {
+                new Setter(TextBox.BackgroundProperty, EditorTheme.PanelHeaderBg),
+                new Setter(TextBox.ForegroundProperty, EditorTheme.TextSub)
             }
         });
     }
