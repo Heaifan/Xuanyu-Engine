@@ -32,8 +32,8 @@ internal sealed partial class LeftSceneTree : StackPanel
         _root.Children.Add(_meshes);
         Children.Add(new TextBlock
         {
-            Text = "场景结构", FontFamily = new FontFamily("Microsoft YaHei UI"),
-            FontWeight = FontWeight.SemiBold, FontSize = 11,
+            Text = "场景结构", FontFamily = EditorFontStyles.Ui,
+            FontWeight = FontWeight.SemiBold, FontSize = EditorFontStyles.Caption,
             Foreground = EditorTheme.TextSub,
             Margin = new Thickness(4, 8, 0, 4)
         });
