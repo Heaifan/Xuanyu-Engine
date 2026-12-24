@@ -36,7 +36,7 @@
 | I-007 | 字体族 | Theme/Properties/Formula/EditorFormulaEditor.cs:29 | 公式编辑器单独指定 Microsoft YaHei | 已迁移到 EditorFontStyles.Ui；待构建与 GUI 验证 |
 | I-008 | 字体族/字重/字号 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器 SectionLabel 原先只设置 SemiBold 与12 DIP，未显式绑定公共字体族 | 已接入 EditorFontStyles.Ui / Secondary，保留 SemiBold；待构建与 GUI 验证 |
 | I-009 | 重复字体族 | Left/SceneTree/LeftSceneTree.cs:35；LeftTreeRow.cs:10；LeftWorkspacePanel.cs:8；Left/Editing/Menus/LeftMenuStyle.cs:15,43 | 场景树标题、树行、工作区说明及菜单原先重复指定字体族，树行另有 TreeFont 局部字段 | 源码复核 PASS：四处均显式使用 EditorFontStyles.Ui；树行字号经 EditorControlStyles.FontSize 映射 EditorFontStyles.Body；未发现 TreeFont 局部字段；动态字重逻辑保留。待构建与 GUI 验证 |
-| I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs；LeftTerrainPanel.Dataset.cs；LeftTerrainPanel.cs | 地形面板各层级文字已使用 EditorFontStyles.Ui / Secondary，树行沿用公共正文尺寸入口 | 已确认三文件均接入公共字体族与字号语义；待构建与 GUI 验证 |
+| I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs；Left/Terrain/LeftTerrainPanel.Dataset.cs；Left/Terrain/LeftTerrainPanel.cs | 地形行字体族、地图/DEM/数据集字号需统一到公共令牌 | 源码复核 PASS：三文件均使用 EditorFontStyles.Ui；地图、DEM、数据集文件行使用 Secondary；未发现局部字体族硬编码。待构建与 GUI 验证 |
 | I-011 | 字号语义 | Right/Numeric/RightNumberField.cs；RightNumberField.Stepper.cs | 数值字段坐标轴/单位使用 Caption，输入显示使用公共控件字号，Stepper 单位使用 Caption | 已迁移公共字号语义；待构建与 GUI 验证 |
 | I-012 | 字号语义 | Right/Representation/RightRepresentationEditor.Layout.cs:34,45,69 | 资产标签与说明使用11 DIP，正文依赖 EditorControlStyles | 已迁移到 Caption / Ui 字体入口；待构建与 GUI 验证 |
 | I-013 | 字体族 | Project/Preview/ProjectWorkspaceCenter.TextPreview.cs:17 | 文本预览指定 Cascadia Mono、Consolas、DejaVu Sans Mono、Microsoft YaHei 回退序列 | 已迁移到 EditorFontStyles.Code，保持原回退顺序；待构建与跨平台 GUI 验证 |
