@@ -29,7 +29,7 @@ internal static class EditorNumericInput
     {
         var content = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("22,*,Auto,22"),
+            ColumnDefinitions = new ColumnDefinitions("24,*,Auto,24"),
             Height = EditorControlStyles.Height - 2
         };
         var minus = CreateStepButton("−", decrease);
@@ -67,7 +67,7 @@ internal static class EditorNumericInput
     {
         var button = new Button { Content = caption };
         EditorControlStyles.ApplyButton(button);
-        button.Width = 22;
+        button.Width = 20;
         button.Height = EditorControlStyles.Height - 6;
         button.MinHeight = EditorControlStyles.Height - 6;
         button.MinWidth = 0;
