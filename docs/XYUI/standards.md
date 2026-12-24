@@ -42,6 +42,8 @@ TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字�
 
 CheckBox、RadioButton、ToggleSwitch 与 ComboBox 共用 EditorFontStyles.Ui 和 Body 字号；CheckBox/RadioButton glyph 为 13×13 DIP，ToggleSwitch 为 32×16 DIP。多选按 Popup + CheckBox 组合，分段选择按原生互斥 Button 组合；必须由真实业务调用点驱动，不为凑齐控件目录创建闲置包装器。
 
+RadioButton（C02）采用 Avalonia 原生控件；圆环 13×13 DIP、内部圆点 5×5 DIP、最小行高 24 DIP、文字间距 6 DIP、字号 12 DIP。控件水平 Stretch，内容左对齐，整行（圆环、文字及同行空白）均为点击与悬停命中区域；同组互斥，已选项再次点击不清空。方向键切换组内选项，Space 选择焦点项，Tab 进入/离开单选组。禁用状态整行不可操作。
+
 下拉与折叠使用细线 Chevron，实际展开朝下，折叠朝右。不可展开的对象行不显示展开箭头。下拉宽度按内容、边距及箭头占位确定，禁止为所有下拉框写死统一宽度。工具工作区选择框 MinWidth=144 DIP，不设固定 Width。
 
 ## D 信息显示
