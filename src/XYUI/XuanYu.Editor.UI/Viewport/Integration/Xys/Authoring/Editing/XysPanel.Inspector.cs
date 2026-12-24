@@ -51,7 +51,7 @@ internal sealed partial class XysPanel
     }
     private Control JsonInput(JsonNode? value, string key, bool plain)
     {
-        var input = new TextBox { Text = plain ? value?.GetValue<string>() : value?.ToJsonString() ?? "null", FontSize = 12 };
+        var input = new TextBox { Text = plain ? value?.GetValue<string>() : value?.ToJsonString() ?? "null" };
         ToolTip.SetTip(input, "Enter 提交并同步 JSON");
         input.KeyDown += (_, e) =>
         {
