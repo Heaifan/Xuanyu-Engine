@@ -40,6 +40,9 @@ internal sealed partial class XylObjectPanel
             button.Click += (_, _) => { SetViewMode(mode); PersistWorkspace(); };
             _viewButtons[i] = button; bar.Children.Add(button);
         }
+        var inspector = new Button { Content = "检查器" }; TopToolRow.StyleButton(inspector);
+        inspector.Click += (_, _) => { CaptureRightWidth(); _inspectorCollapsed = !_inspectorCollapsed; SetViewMode(_viewMode == 2 ? 1 : _viewMode); };
+        bar.Children.Add(inspector);
         return bar;
     }
     private void ObjectHistory(bool redo)
