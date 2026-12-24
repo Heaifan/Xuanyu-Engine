@@ -49,8 +49,8 @@ internal static class EditorNativeTreeLayout
     internal static Control Caption(string label, bool root, XuanYu.Editor.Xya.FolderSystem? system = null)
     {
         var icon = LeftSvgIcon.CreateBoundFolder(system);
-        var title = new TextBlock { Text = label, FontSize = EditorControlStyles.FontSize,
-            FontWeight = root ? FontWeight.SemiBold : FontWeight.Normal,
+        var title = new TextBlock { Text = label, FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorControlStyles.FontSize, FontWeight = root ? FontWeight.SemiBold : FontWeight.Normal,
             TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         var grid = new Grid { ColumnDefinitions = new("21,*"), Children = { icon } };
         Grid.SetColumn(title, 1); grid.Children.Add(title);
@@ -59,8 +59,9 @@ internal static class EditorNativeTreeLayout
             grid.ColumnDefinitions = new("21,*,Auto");
             var tag = new Border { Background = EditorTheme.PanelHeaderBg, CornerRadius = new CornerRadius(3),
                 Padding = new Thickness(4, 1), Margin = new Thickness(4, 0), VerticalAlignment = VerticalAlignment.Center,
-                Child = new TextBlock { Text = value.ToString().ToUpperInvariant(), FontSize = 10,
-                    FontWeight = FontWeight.SemiBold, Foreground = ToolBrandIcon.FolderColor(system) } };
+                Child = new TextBlock { Text = value.ToString().ToUpperInvariant(), FontFamily = EditorFontStyles.Ui,
+                    FontSize = EditorFontStyles.Badge, FontWeight = FontWeight.SemiBold,
+                    Foreground = ToolBrandIcon.FolderColor(system) } };
             Grid.SetColumn(tag, 2); grid.Children.Add(tag);
         }
         return grid;
