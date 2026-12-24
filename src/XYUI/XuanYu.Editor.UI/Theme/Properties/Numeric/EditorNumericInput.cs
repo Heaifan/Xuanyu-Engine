@@ -1,5 +1,3 @@
-using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -13,18 +11,24 @@ internal static class EditorNumericInput
     {
         input.Height = input.MinHeight = EditorControlStyles.Height;
         input.MinWidth = 0;
-        input.Padding = new Thickness(3, 0);
+        input.FontFamily = EditorFontStyles.Ui;
+        input.FontSize = EditorControlStyles.FontSize;
+        input.Padding = EditorControlStyles.Padding;
         input.TextAlignment = TextAlignment.Right;
         var row = new Grid { ColumnDefinitions = new("18,*,Auto,18"), Height = EditorControlStyles.Height };
-        row.Children.Add(Button("−", () => Step(-1)));
+        row.Children.Add(CreateStepButton("−", () => Step(-1)));
         Grid.SetColumn(input, 1); row.Children.Add(input);
         if (unit.Length != 0)
         {
-            var suffix = new TextBlock { Text = unit, Foreground = EditorTheme.TextSub,
-                FontSize = 11, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0) };
+            var suffix = new TextBlock
+            {
+                Text = unit, FontFamily = EditorFontStyles.Ui,
+                FontSize = EditorFontStyles.Caption, Foreground = EditorTheme.TextSub,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0)
+            };
             Grid.SetColumn(suffix, 2); row.Children.Add(suffix);
         }
-        var plus = Button("+", () => Step(1));
+        var plus = CreateStepButton("+", () => Step(1));
         Grid.SetColumn(plus, 3); row.Children.Add(plus);
         EditorNumericGesture.Attach(input, adjust, commit);
         return row;
@@ -32,13 +36,16 @@ internal static class EditorNumericInput
         void Step(double direction) { adjust(direction); commit?.Invoke(); }
     }
 
-    private static Button Button(string text, Action click)
+    internal static Button CreateStepButton(string caption, Action click)
     {
-        var button = new Button { Content = text, Width = 18, MinWidth = 0,
-            Height = EditorControlStyles.Height, MinHeight = EditorControlStyles.Height, Padding = new Thickness(0), Focusable = false,
-            HorizontalContentAlignment = HorizontalAlignment.Center };
+        var button = new Button { Content = caption };
+        EditorControlStyles.ApplyButton(button);
+        button.MinWidth = 0;
+        button.Width = 18;
+        button.Padding = new Thickness(0);
+        button.HorizontalContentAlignment = HorizontalAlignment.Center;
+        button.Focusable = false;
         button.Click += (_, _) => click();
         return button;
     }
-
 }
