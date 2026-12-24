@@ -12,7 +12,7 @@ internal sealed partial class XyvCurveView
         new SolidColorBrush(Color.Parse("#9060B0")), new SolidColorBrush(Color.Parse("#9C702A")), new SolidColorBrush(Color.Parse("#168B91"))];
     private static readonly IBrush Head = EditorTheme.Accent;
     private static readonly Pen GridLine = new(EditorTheme.Border, 1);
-    private static readonly Typeface CurveFont = new(new FontFamily("Microsoft YaHei UI"));
+    private static readonly Typeface CurveFont = new(EditorFontStyles.Ui);
 
     public override void Render(DrawingContext context)
     {
