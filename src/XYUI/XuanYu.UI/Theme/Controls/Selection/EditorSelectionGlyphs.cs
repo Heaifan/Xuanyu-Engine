@@ -8,19 +8,19 @@ using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
-internal static class EditorSelectionGlyphs
+public static class EditorSelectionGlyphs
 {
     private const string Down = "M0 2 L0.8 1.2 L4 4.4 L7.2 1.2 L8 2 L4 6 Z";
     private const string Right = "M2 0 L1.2 0.8 L4.4 4 L1.2 7.2 L2 8 L6 4 Z";
     private const double DropDownSize = 12;
 
-    internal static PathIcon CreateDropDownIcon() => new()
+    public static PathIcon CreateDropDownIcon() => new()
     {
         Data = Geometry.Parse(Down), Width = DropDownSize, Height = DropDownSize,
         Foreground = EditorTheme.TextSub, IsHitTestVisible = false
     };
 
-    internal static void Install(Application app)
+    public static void Install(Application app)
     {
         var r = app.Resources;
         r["RadioButtonMinHeight"] = 24d;
