@@ -34,7 +34,7 @@
 | I-005 | 字号语义 | Theme/Container/EditorNativeTreeLayout.cs:52,62-63 | 资源树正文与分类标识使用不同字号层级 | 已迁移到 Body / Badge 语义令牌；待构建与 GUI 验证 |
 | I-006 | 字号语义 | Theme/Properties/EditorUnitPicker.cs:37,67,75 | 单位选择器使用11/12/13 DIP 多级文字 | 已迁移到 Caption / Secondary / Body 语义令牌，保留层级；待构建与 GUI 验证 |
 | I-007 | 字体族 | Theme/Properties/Formula/EditorFormulaEditor.cs:29 | 公式编辑器单独指定 Microsoft YaHei | 已迁移到 EditorFontStyles.Ui；待构建与 GUI 验证 |
-| I-008 | 字重语义 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器标题局部指定 SemiBold 与12 DIP | 已迁移到 Secondary 语义字号，保留 SemiBold；待构建与 GUI 验证 |
+| I-008 | 字体族/字重/字号 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器 SectionLabel 原先只设置 SemiBold 与12 DIP，未显式绑定公共字体族 | 已接入 EditorFontStyles.Ui / Secondary，保留 SemiBold；待构建与 GUI 验证 |
 | I-009 | 重复字体族 | Left/SceneTree/LeftSceneTree.cs:35；LeftTreeRow.cs:10；LeftWorkspacePanel.cs:8；Left/Editing/Menus/LeftMenuStyle.cs:15,43 | 场景树、工作区、菜单重复指定 Microsoft YaHei UI，树行还存在 TreeFont 局部字段 | 四处均已迁移到 EditorFontStyles.Ui，保留树节点动态字重；待构建与 GUI 验证 |
 | I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs；LeftTerrainPanel.Dataset.cs；LeftTerrainPanel.cs | 地形面板各层级文字已使用 EditorFontStyles.Ui / Secondary，树行沿用公共正文尺寸入口 | 已确认三文件均接入公共字体族与字号语义；待构建与 GUI 验证 |
 | I-011 | 字号语义 | Right/Numeric/RightNumberField.cs；RightNumberField.Stepper.cs | 数值字段坐标轴/单位使用 Caption，输入显示使用公共控件字号，Stepper 单位使用 Caption | 已迁移公共字号语义；待构建与 GUI 验证 |
