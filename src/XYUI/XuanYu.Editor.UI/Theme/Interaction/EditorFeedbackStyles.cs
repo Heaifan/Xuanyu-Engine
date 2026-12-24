@@ -28,7 +28,9 @@ public static class EditorFeedbackStyles
             Setters =
             {
                 new Setter(ToolTip.PlacementProperty, PlacementMode.Custom),
-                new Setter(ToolTip.CustomPopupPlacementCallbackProperty, PlaceTooltip)
+                new Setter(
+                    ToolTip.CustomPopupPlacementCallbackProperty,
+                    (CustomPopupPlacementCallback)PlaceTooltip)
             }
         });
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(ErrorClass))
