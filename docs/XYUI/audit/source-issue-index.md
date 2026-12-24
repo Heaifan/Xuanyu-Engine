@@ -1239,3 +1239,11 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 选择保存在 LocalApplicationData/XuanYuEngine/Editor/theme.json；兼容旧环境变量 XYE_UI_THEME=Dark/Light 作为无有效持久化设置时的初始回退。
 - 未新建第二套颜色体系，不重建窗口，不修改布局、控件尺寸或业务交互。
 - 源码提交后需本机 Release、Parser、5+100、SRP、XYT CPU、run 同步及 GUI 验收；尚未标记 PASS。
+
+## B02-F05-02-T｜G005 修复（2026-12-25）
+
+- 治理实测发现 TopMenuBar.cs 达 122 行，触发 G005（上限 100）。
+- 将外观主题菜单构建职责迁移至独立 ThemeMenu.cs，TopMenuBar 仅保留菜单组装调用。
+- 保持菜单选项、Radio 状态、即时主题切换和 ModeChanged 状态刷新行为不变。
+- 本次修复仅拆分单一职责，不调整主题管理器或持久化机制。
+- 待本机重新执行 Release、5+100、SRP、XYT CPU；未预先标记通过。
