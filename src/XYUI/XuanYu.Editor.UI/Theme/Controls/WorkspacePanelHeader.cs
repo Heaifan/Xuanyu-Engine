@@ -10,7 +10,8 @@ internal static class WorkspacePanelHeader
     public static TextBlock CreateLabel(string text) => new()
     {
         Text = text,
-        FontSize = 11,
+        FontFamily = EditorFontStyles.Ui,
+        FontSize = EditorFontStyles.Caption,
         Foreground = EditorTheme.TextSub,
         VerticalAlignment = VerticalAlignment.Center
     };
@@ -19,6 +20,7 @@ internal static class WorkspacePanelHeader
 
     public static Border Create(TextBlock label)
     {
+        label.FontFamily = EditorFontStyles.Ui;
         label.FontSize = EditorControlStyles.FontSize;
         label.FontWeight = FontWeight.SemiBold;
         label.Foreground = EditorTheme.TextMain;
