@@ -11,7 +11,8 @@ internal sealed partial class LeftTerrainPanel
     private readonly StackPanel _dataset = new();
     private readonly StackPanel _tiles = new();
     private readonly RotateTransform _folderRotation = new();
-    private readonly TextBlock _folderText = new() { FontSize = 12 };
+    private readonly TextBlock _folderText = new()
+        { FontSize = EditorFontStyles.Secondary, FontFamily = EditorFontStyles.Ui };
     private readonly List<(TerrainDemEntry Entry, Border Row, TextBlock Text)> _tileRows = [];
     private Border _folderRow = null!;
     private IReadOnlyList<TerrainDemEntry>? _shownEntries;
@@ -52,7 +53,8 @@ internal sealed partial class LeftTerrainPanel
 
     private void AddTileRow(TerrainDemEntry entry, bool last)
     {
-        var text = new TextBlock { Text = entry.TileId, FontSize = 12 };
+        var text = new TextBlock { Text = entry.TileId, FontSize = EditorFontStyles.Secondary,
+            FontFamily = EditorFontStyles.Ui };
         Border row = DatasetRow(2, last, null, "Terrain/heightfield", text,
             () => _wb.SelectTerrainDem(entry.TileId));
         ToolTip.SetTip(row, entry.Path);
