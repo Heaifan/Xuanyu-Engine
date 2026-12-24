@@ -92,7 +92,7 @@ internal sealed partial class XylExperimentResultPlot : Control
     private int LastVisible => Math.Clamp((int)Math.Ceiling(_x.End * _values.Count) - 1, 0, _values.Count - 1);
     private string AxisLabel(int i) => _labels?[i] ?? (i / _seriesCount + 1).ToString(CultureInfo.CurrentCulture);
     private static FormattedText Text(string value) => new(value, CultureInfo.CurrentCulture,
-        FlowDirection.LeftToRight, Typeface.Default, 12, EditorTheme.TextMain);
+        FlowDirection.LeftToRight, new Typeface(EditorFontStyles.Ui), 12, EditorTheme.TextMain);
     private static void DrawText(XylExperimentPlotPainter context, string value, Point point) => context.DrawText(value, Text(value), point);
     private static void DrawCentered(XylExperimentPlotPainter context, string value, double x, double y)
     { var text = Text(value); context.DrawText(value, text, new Point(x - text.Width / 2, y)); }
