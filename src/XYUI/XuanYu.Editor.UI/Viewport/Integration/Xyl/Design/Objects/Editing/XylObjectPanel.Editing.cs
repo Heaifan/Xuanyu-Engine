@@ -9,16 +9,12 @@ internal sealed partial class XylObjectPanel
     private Action? _commitField; private Func<bool>? _fieldPending;
     private TextBox Field(Guid id, Guid? property, string field, Func<string> current, Action<string> apply, bool bold = false, bool inspector = false, Action<Action>? bindCommit = null)
     {
-        var box = new TextBox { Text = current(), MinWidth = 0,
-            FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal };
+        var box = new TextBox { Text = current(), MinWidth = 0, FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal };
         if (!inspector)
         {
-            box.Padding = new Thickness(4, 0);
-            box.BorderThickness = EditorControlStyles.BorderThicknessNone;
+            box.Padding = new Thickness(4, 0); box.BorderThickness = EditorControlStyles.BorderThicknessNone;
             box.Background = Brushes.Transparent;
-            box.Resources["TextControlBackground"] = Brushes.Transparent;
-            box.Resources["TextControlBackgroundPointerOver"] = Brushes.Transparent;
-            box.Resources["TextControlBackgroundFocused"] = Brushes.Transparent;
+            foreach (var key in new[] { "TextControlBackground", "TextControlBackgroundPointerOver", "TextControlBackgroundFocused" }) box.Resources[key] = Brushes.Transparent;
         }
         void Commit()
         {
