@@ -6,6 +6,7 @@
 
 - EditorTheme：主题颜色。浅色、深色共用结构，不因主题切换改变内容颜色。
 - EditorControlStyles：原生 Button、TextBox 的基础样式。
+- EditorSpacing：4 DIP 基础间距令牌及 Compact/Standard 属性检查器密度配置。
 - EditorToolStyles.Configure / Paint：紧凑工具按钮及状态。旧 TopToolRow 调用转发至此。
 - EditorSelectionStyles：原生选择控件；ApplyCombo 用于清除必要的局部覆盖。
 - EditorDisplayStyles：LabelClass、ValueClass、HintClass 与进度条样式。
@@ -81,7 +82,18 @@ TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字�
 
 ## 属性检查器
 
-标题及折叠分组标题 28 DIP，对象头 40 DIP，图标容器 28×28 DIP，组间距 2 DIP，标准输入高 28 DIP。空选择统一使用已有共享样式。属性内容按业务决定，资产详情不必伪装成实体检查器。
+标题及折叠分组标题 28 DIP，对象头 40 DIP，图标容器 28×28 DIP，标准输入高 28 DIP。属性检查器统一使用 EditorSpacing，不允许局部散落定义行距、组距和内边距。
+
+默认 Compact 密度：
+- 属性名称列宽 64 DIP；标签与控件间距 8 DIP。
+- 同组属性行间距 4 DIP；属性组间距 12 DIP。
+- 检查器内容左右内边距 8 DIP。
+
+预留 Standard 密度：名称列宽 80 DIP、标签/控件间距 8 DIP、行间距 8 DIP、组间距 16 DIP、左右内边距 12 DIP。当前不增加用户设置 UI；密度切换通过 EditorSpacing.Density 配置，新建布局读取当前 profile，已有布局需重建后刷新。
+
+数值输入框采用一体式外框：减号、数值、单位后缀、加号均位于同一背景/边框/圆角内；单位不得悬置在输入框外。所有采用 EditorNumericInput 或 RightNumberField 公共入口的数值字段复用同一 Frame。专用代码/公式编辑器和树行内联重命名不套用普通数值输入视觉。
+
+空选择统一使用已有共享样式。属性内容按业务决定，资产详情不必伪装成实体检查器。详细冻结见 [B02-F04-05 数值输入与属性检查器紧凑布局](B02-F04-05-numeric-input-inspector-layout.md)。
 
 ## 新增 UI 门禁
 
