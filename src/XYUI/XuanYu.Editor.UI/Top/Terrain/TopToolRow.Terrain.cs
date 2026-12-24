@@ -23,6 +23,7 @@ internal sealed partial class TopToolRow
             _wb.SetTerrainMode(_mode.SelectedIndex == 1
                 ? TerrainWorkspaceMode.Edit : TerrainWorkspaceMode.Object);
         };
+        ToolTip.SetTip(_mode, "选择地形工作模式");
         _terrain.Children.Add(CreateWorkspaceEntryHost(_mode));
         Divide(_terrain);
         AddGroup(TerrainToolGroup.Generation, "生成");
@@ -35,18 +36,28 @@ internal sealed partial class TopToolRow
         Divide(_terrain);
         _undo = Add(_terrain, "撤销", _wb.UndoTerrain);
         _redo = Add(_terrain, "重做", _wb.RedoTerrain);
+        ToolTip.SetTip(_undo, "撤销地形操作");
+        ToolTip.SetTip(_redo, "重做地形操作");
         Divide(_terrain);
         _grid = Add(_terrain, "网格", () => _wb.SetTerrainGridEnabled(!_wb.TerrainGridEnabled));
         _contours = Add(_terrain, "等高线", () => _wb.SetTerrainContoursEnabled(!_wb.TerrainContoursEnabled));
         _shade = Add(_terrain, "晕渲", () => _wb.SetTerrainHillshadeEnabled(!_wb.TerrainHillshadeEnabled));
+        ToolTip.SetTip(_grid, "切换地形网格显示");
+        ToolTip.SetTip(_contours, "切换地形等高线显示");
+        ToolTip.SetTip(_shade, "切换地形晕渲显示");
     }
 
     private void AddGroup(TerrainToolGroup group, string label)
     {
         var button = Add(_terrain, label, () => _wb.SelectTerrainToolGroup(group));
         _groups.Add(group, button);
-        if (group is not (TerrainToolGroup.Generation or TerrainToolGroup.Sculpt or TerrainToolGroup.Evolution))
-            ToolTip.SetTip(button, "暂未开放");
+        ToolTip.SetTip(button, group switch
+        {
+            TerrainToolGroup.Generation => "地形生成工具",
+            TerrainToolGroup.Sculpt => "地形雕刻工具",
+            TerrainToolGroup.Evolution => "地形演化工具",
+            _ => $"{label}工具（暂未开放）"
+        });
     }
 
     private void RefreshTerrain()
