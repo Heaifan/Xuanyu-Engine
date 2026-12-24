@@ -14,12 +14,7 @@ internal sealed partial class XylObjectPanel
             text => { if (property is Guid key) _objects.EditProperty(id, key, p => p with { Name = text }); else _objects.Rename(id, text); }, inspector: true);
         if (property is not Guid prop) return Group("编辑对象", Row("名称", name));
         var current = _objects.GetProperty(id, prop);
-        Action? commitValue = null;
-        var valueInput = Field(id, prop, "value", () => XylEditRow.FormatValue(_objects.GetProperty(id, prop).Value),
-            text => _objects.SetValue(id, prop, text), inspector: true, bindCommit: commit => commitValue = commit);
-        Control value = current.Value.IsBoolean ? valueInput : EditorNumericInput.Wrap(valueInput,
-            direction => EditorNumericSteps.Double(valueInput, .1, direction), current.Unit,
-            () => Run(() => commitValue?.Invoke()));
+        Control value = PropertyValueField(id, prop, current, inspector: true);
         var unit = Field(id, prop, "unit", () => _objects.GetProperty(id, prop).Unit,
             text => _objects.EditProperty(id, prop, p => p with { Unit = text }), inspector: true);
         var type = new ComboBox { ItemsSource = new[] { "float64", "boolean" },
@@ -28,9 +23,30 @@ internal sealed partial class XylObjectPanel
         type.SelectionChanged += (_, _) => Run(() =>
         {
             RequireObjectClean(); _objects.SetType(id, prop, type.SelectedIndex == 1);
-            valueInput.Text = XylEditRow.FormatValue(_objects.GetProperty(id, prop).Value);
             ObjectChanged(id); RenderRows(); Inspect();
         });
         return Group("编辑属性", Row("名称", name), Row("类型", type), Row("数值", value), Row("单位", unit));
+    }
+    private Control PropertyValueField(Guid id, Guid prop, XylExperimentProperty current, bool inspector = false)
+    {
+        if (current.Value.IsBoolean)
+        {
+            var flag = new CheckBox { IsChecked = current.Value.AsBoolean() };
+            flag.IsCheckedChanged += (_, _) => Run(() =>
+            {
+                RequireObjectClean(); RequireEditable(id);
+                _objects.SetValue(id, prop, flag.IsChecked == true ? "true" : "false");
+                ObjectChanged(id); RenderRows(); Inspect(); LocateObjectField(id, prop, "value");
+            });
+            return flag;
+        }
+        Action? commitValue = null;
+        var input = Field(id, prop, "value", () => XylEditRow.FormatValue(_objects.GetProperty(id, prop).Value),
+            text => _objects.SetValue(id, prop, text), inspector: inspector, bindCommit: commit => commitValue = commit);
+        void Adjust(double direction) => EditorNumericSteps.Double(input, .1, direction);
+        void Commit() => Run(() => commitValue?.Invoke());
+        if (inspector) return EditorNumericInput.Wrap(input, Adjust, current.Unit, Commit);
+        EditorNumericGesture.Attach(input, Adjust, Commit);
+        return input;
     }
 }
