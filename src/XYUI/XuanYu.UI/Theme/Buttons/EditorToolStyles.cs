@@ -15,7 +15,7 @@ public static class EditorToolStyles
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 46 : 28;
         button.MinWidth = toolbar ? 48 : 0;
-        button.Padding = toolbar ? new Thickness(4, 2) : new Thickness(6, 0);
+        button.Padding = toolbar ? new Thickness(3) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var geometry = StreamGeometry.Parse(path);
@@ -27,8 +27,8 @@ public static class EditorToolStyles
         if (toolbar)
         {
             // Toolbar commands use a fixed icon slot above their readable text label.
-            icon.Width = geometry.Bounds.Width * 1.1;
-            icon.Height = geometry.Bounds.Height * 1.1;
+            icon.Width = 16;
+            icon.Height = 16;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
             icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
             glyph = new Grid { Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
