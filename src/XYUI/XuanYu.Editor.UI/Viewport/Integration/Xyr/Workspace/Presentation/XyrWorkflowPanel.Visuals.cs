@@ -13,7 +13,7 @@ internal sealed partial class XyrWorkflowPanel
         BranchColor = new SolidColorBrush(Color.Parse("#BA8B36")), OutputColor = new SolidColorBrush(Color.Parse("#258B66"));
     private static readonly IBrush TimeEventColor = new SolidColorBrush(Color.Parse("#C58A32"));
     private static readonly IBrush ModelColor = new SolidColorBrush(Color.Parse("#8056AE"));
-    private static readonly IBrush WorkflowRowBorder = new SolidColorBrush(Color.Parse("#B9C4D1"));
+    private static readonly IBrush WorkflowRowBorder = EditorTheme.Border;
     private static readonly Geometry VariableIcon = Geometry.Parse("M9 3H2V14H13V8 M7 10L8 7L13 2L15 4L10 9Z"),
         BranchIcon = Geometry.Parse("M8 1L13 5L8 9L3 5Z M8 9V12 M3 15V12H13V15"), OutputIcon = Geometry.Parse("M7 2H2V14H7 M6 8H15 M11 4L15 8L11 12"),
         AbsoluteIcon = Geometry.Parse("M2 1V15 M14 1V15 M5 5L11 11 M5 11L11 5"),
