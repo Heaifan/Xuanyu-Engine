@@ -21,7 +21,8 @@ public static class EditorDisplayStyles
         });
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(ValueClass))
         {
-            Setters = { new Setter(TextBlock.FontSizeProperty, 13d),
+            Setters = { new Setter(TextBlock.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(TextBlock.FontSizeProperty, EditorFontStyles.Body),
                 new Setter(TextBlock.ForegroundProperty, EditorTheme.TextMain),
                 new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right),
                 new Setter(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center) }
