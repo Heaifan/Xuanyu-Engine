@@ -63,7 +63,7 @@ internal sealed class XyvAvaloniaProbeWindow : Window
             catch (Exception error)
             {
                 var message = new FormattedText(error.GetType().Name, System.Globalization.CultureInfo.InvariantCulture,
-                    FlowDirection.LeftToRight, new Typeface("Arial"), 12, Brushes.IndianRed);
+                    FlowDirection.LeftToRight, new Typeface(EditorFontStyles.Ui), 12, Brushes.IndianRed);
                 context.DrawText(message, new Point(8, 8));
             }
         }
