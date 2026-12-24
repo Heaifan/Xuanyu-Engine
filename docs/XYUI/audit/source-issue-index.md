@@ -51,9 +51,9 @@
 | I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | 对照撤销、编辑态和提交时机，保留业务差异。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
-| I-025 | 字号语义 | Top/Navigation/TopMenuBar.cs:79-81 | 关于对话框标题与副标题直接使用20/16 DIP，未引用公共字号令牌 | 按品牌标题层级映射 Hero / Title，保持对话框布局 | 已迁移到 Hero / Title 与 Ui 字体族；待构建与 GUI 验收 |
-| I-026 | 字体族/字号 | Bottom/Status/EditorStatusBar.cs:45 | 状态栏文字直接设置11 DIP，未显式绑定公共字体族 | 使用 Caption / Ui，保持状态栏高度与文本布局 | 已迁移到 Caption / Ui；待构建与 GUI 验收 |
-| I-030 | 字号/字体族 | Theme/Controls/ResourceBrowserTabs.cs:26 | 资源浏览器页签局部硬编码12 DIP，未显式绑定字体族 | 使用 Secondary / Ui | 已迁移到 Secondary / Ui；待构建与 GUI 验收 |
+| I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
+| I-026 | 字体族/字号 | Bottom/Status/EditorStatusBar.cs:45-46 | 状态栏文字原先直接设置11 DIP，未显式绑定公共字体族 | 源码复核 PASS：状态文字使用 Ui / Caption；状态栏高度与布局未改；待构建与 GUI 验收 |
+| I-030 | 字号/字体族 | Theme/Controls/ResourceBrowserTabs.cs:26-27 | 资源浏览器页签局部硬编码字号 | 源码复核 PASS：页签按钮使用 Ui / Secondary；待构建与 GUI 验收 |
 | I-039 | 字体族/字号 | Viewport/Integration/Xyl/XylPanel.cs:14 | XYL 工作台 JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留自动保存与 JSON 源码语义 | 已迁移到 Code / CodeBody；待构建与 XYL GUI 验收 |
 | I-040 | 字体族/字号 | Viewport/Integration/Xys/XysPanel.cs:21 | XYS JSON 源码编辑器局部指定 Microsoft YaHei 与12 DIP | 使用 EditorFontStyles.Code / CodeBody，保留 JSON 编辑及源码定位行为 | 已迁移到 Code / CodeBody；待构建与 XYS GUI 验收 |
 | I-041 | 重复字体族 | Viewport/Entities/EntityAnnotationOverlay.cs:14 | 实体标注 Typeface 独立使用 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留标注布局与字号 | 已迁移到 Ui；待构建与视口 GUI 验收 |
@@ -68,9 +68,9 @@
 | I-033 | 重复字体族 | Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Render.cs:15 | XYV 曲线视图 Typeface 独立创建 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留绘制字号与命中逻辑 | 已迁移到 Ui；待构建与 XYV GUI 验收 |
 | I-032 | 重复字体族 | Viewport/Integration/Vector/Motion/Animation/XyvTimelineView.Render.cs:16 | XYV 动画时间轴 Typeface 独立创建 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留 SemiBold 派生字重 | 已迁移到 Ui；待构建与 XYV GUI 验收 |
 | I-031 | 重复字体族 | Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.Render.cs:11 | XYV 标尺 Typeface 独立创建 Microsoft YaHei UI | 统一引用 EditorFontStyles.Ui，保留绘制字号与渲染逻辑 | 已迁移到 Ui；待构建与 XYV GUI 验收 |
-| I-029 | 字号/字体族 | Theme/Controls/WorkspacePanelHeader.cs:13,22 | 工作区标题辅助文本入口硬编码11 DIP，未显式绑定字体族 | 使用 Caption / Ui，容器标题继续使用 Body | 已迁移到 Caption / Ui；容器标题沿用 Body；待构建与 GUI 验收 |
-| I-028 | 字号/字体族 | Theme/Interaction/EditorFeedbackStyles.cs:22,27,33 | ToolTip、Error、Empty 样式存在局部字号入口，缺少统一字体族 | 映射 Caption / Secondary 与 Ui 字体 | 已迁移到 Caption / Secondary / Ui；待构建与 GUI 验收 |
-| I-027 | 字号/字体族 | Theme/Display/EditorDisplayStyles.cs:17,23,30 | Label / Value / Hint 样式硬编码13/11 DIP，未统一绑定字体族 | 映射 Body / Caption 与 Ui 字体 | 已迁移到 Body / Caption / Ui；待构建与 GUI 验收 |
+| I-029 | 字号/字体族 | Theme/Controls/WorkspacePanelHeader.cs:13-24 | 工作区标题辅助文本与容器标题字体入口 | 源码复核 PASS：辅助文本 Ui / Caption，容器标题 Ui / Body；待构建与 GUI 验收 |
+| I-028 | 字号/字体族 | Theme/Interaction/EditorFeedbackStyles.cs:11-37 | ToolTip、Error、Empty 三类反馈样式 | 源码复核 PASS：ToolTip / Error 使用 Ui / Caption，Empty 使用 Ui / Secondary；窗口基础字号仍沿用公共 Body；待构建与 GUI 验收 |
+| I-027 | 字号/字体族 | Theme/Display/EditorDisplayStyles.cs:17-33 | Label / Value / Hint 三类显示样式 | 源码复核 PASS：Label / Value 使用 Ui / Body，Hint 使用 Ui / Caption；待构建与 GUI 验收 |
 
 > 索引中的“已确认问题”只记录已实际读取源码支持的事实；建议项不是已批准的源码修改。后续核对发现问题已消失、误分类或不适用时，必须更新状态与证据，不得静默删除。
 
@@ -909,6 +909,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次12 | 完成 I-025～I-030 源码复核：About、状态栏、显示/反馈样式、工作区标题及资源页签均显式使用公共字体与字号令牌。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次11 | 完成 I-013～I-017 针对性源码复核：代码预览回退序列、项目检查器、对象头、日志面板及瓦片监视器均与公共字体/字号令牌一致；同步记录复核证据。 |
 
