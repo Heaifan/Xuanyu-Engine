@@ -31,17 +31,15 @@ internal sealed partial class XylObjectPanel : Grid
         ColumnDefinitions[0].MinWidth = 0; ColumnDefinitions[4].MinWidth = 220;
         Toolbar = BuildTools();
         var body = new Grid { RowDefinitions = new("Auto,Auto,Auto,*"), ClipToBounds = true };
-        var header = new StackPanel { Spacing = 4, Children = { _objectHeader, _summary } };
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6, 0, 6, 4) };
-        foreach (var (label, action) in new (string, Action)[] { ("添加属性", AddProperty), ("删除属性", () => { if (_property is not null) RemoveSelected(); }) })
-        { var button = new Button { Content = label }; TopToolRow.StyleButton(button); button.Click += (_, _) => Run(action); actions.Children.Add(button); }
-        header.Children.Add(actions); body.Children.Add(header);
+        var header = new StackPanel { Spacing = 2, Children = { _summary, _professionalTools } };
+        _professionalTools.Margin = new Thickness(6, 0, 6, 4);
+        body.Children.Add(header);
         _search.Margin = new Thickness(6, 0, 6, 6);
         _search.BorderBrush = XylExperimentPalette.Object.Border;
         Grid.SetRow(_search, 1); body.Children.Add(_search);
         var headings = Cells(); headings.Background = XylExperimentPalette.Zebra;
-        Cell(headings, Caption("属性名称"), 0); Cell(headings, Caption("数值"), 1);
-        Cell(headings, Caption("单位"), 2); Cell(headings, Caption("类型"), 3);
+        Cell(headings, Caption("属性名称"), 0); Cell(headings, Caption("类型"), 1);
+        Cell(headings, Caption("数值"), 2); Cell(headings, Caption("单位"), 3);
         Grid.SetRow(headings, 2); body.Children.Add(headings);
         var scroll = EditorInspectorStyles.Scroll(_rows);
         Grid.SetRow(scroll, 3); body.Children.Add(scroll);
@@ -73,7 +71,7 @@ internal sealed partial class XylObjectPanel : Grid
     {
         try { action(); } catch (Exception error) { _status(error.Message); }
     }
-    private static Grid Cells() => new() { ColumnDefinitions = new("1.5*,1*,0.8*,1*"), ColumnSpacing = 2 };
+    private static Grid Cells() => new() { ColumnDefinitions = new("1.5*,1*,1*,0.8*"), ColumnSpacing = 2 };
     private static void Cell(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
     private static TextBlock Caption(string text) => new() { Text = text, Margin = new Thickness(5, 3),
