@@ -20,7 +20,7 @@ internal sealed partial class LeftTreeRow : Button
         _node = node;
         EditorContainerStyles.ApplyTreeRow(this);
         _normalWeight = node.Item is null
-            ? depth == 0 ? FontWeight.Bold : FontWeight.SemiBold
+            ? depth == 0 ? FontWeight.Normal : FontWeight.SemiBold
             : FontWeight.Normal;
         _title = new TextBlock
         {
@@ -74,7 +74,7 @@ internal sealed partial class LeftTreeRow : Button
     {
         EditorContainerStyles.PaintTreeRow(this, selected);
         _title.Foreground = selected ? EditorTheme.Accent : EditorTheme.TextMain;
-        _title.FontWeight = selected ? FontWeight.SemiBold : _normalWeight;
+        _title.FontWeight = selected && _node.Item is not null ? FontWeight.SemiBold : _normalWeight;
         _title.Opacity = _node.Item?.Visible == false ? 0.55 : 1;
         _icon.Stroke = selected ? EditorTheme.Accent : _normalIconStroke;
     }
