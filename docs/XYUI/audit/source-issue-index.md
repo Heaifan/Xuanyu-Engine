@@ -56,7 +56,7 @@
 | I-055 | XYL 检查器字体与文本框视觉脱离公共样式 | `XylObjectPanel.Inspector.cs`；`XylObjectPanel.Editing.cs` | Detail TextBlock 未指定公共字体；Field 对所有输入主动设置透明背景及零边框，导致检查器编辑框没有统一边框，视觉与地形/变换字段不一致。 | Detail 接入 EditorFontStyles.Ui/Body；检查器 Field 使用公共输入背景、边框、圆角、字号和字体；工作表行内编辑保持原有无边框外观。源码已提交，待 Release/GUI 验收。 |
 | I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
 | I-057 | compact 变换控件与普通数值框的适用边界（已澄清） | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 初审将 XYZ 专用变换控件视为普通数值输入框，误判其未使用共享 Frame 为缺陷；实际 compact 分支承担轴标签、轴色条与紧凑交互，是独立复合控件。 | 用户确认 XYZ 变换属于特殊组件，不强制加入普通数值框的加减按钮与 Frame。已恢复原 compact 专用布局；普通数值输入仍统一使用共享 Frame。此项作为审计边界澄清保留，不作为待修缺陷。 |
-| I-058 | XYZ 专用变换字段恢复后缺少可见外边框 | `RightNumberField.Layout.cs`；`RightNumberField.Input.cs`；`RightTransformEditor.cs` | H04 恢复专用 compact 布局后，轴色条仍显示，但数值字段外围边框未恢复；用户 GUI 截图确认世界对象属性中的位置/旋转/缩放字段边框缺失。 | 下一轮修复：在不引入普通数值框步进器、不压缩 XYZ 三列、不改变专用轴标签/色条及输入交互的前提下，恢复专用组件边框；与普通数值输入 Frame 分开处理。待源码修复及 GUI 验收。 |
+| I-058 | XYZ 专用变换字段恢复后缺少可见外边框 | `RightNumberField.Layout.cs`；`RightNumberField.Input.cs`；`RightTransformEditor.cs` | H04 恢复专用 compact 布局后，轴色条仍显示，但数值字段外围边框未恢复；用户 GUI 截图确认世界对象属性中的位置/旋转/缩放字段边框缺失。 | F04 全量收敛：仅为 compact 专用 Surface 恢复公共输入背景、1 DIP 边框及圆角；不引入普通数值框步进器、不压缩 XYZ 三列、不改变专用轴标签/色条及输入交互。源码已提交，待 Release 与 GUI 回归。 |
 | I-059 | XYZ 拖动中切换倍率产生数值跳变 | `RightNumberField.Pointer.cs`；`RightNumberField.cs`；`EditorNumericGestureCore.cs` | 专业变换字段按总位移乘当前倍率计算；拖动中途切换 Shift/Ctrl 时，已累计位移会被新倍率重新缩放，导致数值跳变。 | 已改为按每次增量位移乘当次倍率并累计有效步数；用户实测 Shift/Ctrl 中途切换、松开后数值停留位置及连续拖动均正常，GUI 验收 PASS。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
@@ -1209,3 +1209,12 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - Fluent 模板确认使用 SliderHorizontalHeight / SliderVerticalWidth、SliderHorizontalThumbWidth / Height、SliderVerticalThumbWidth / Height 与 SliderTrackThemeHeight；因此采用主题资源令牌覆盖，不手工重建模板或接管拖动事件。
 - C08：源码索引与 XYUI 源码树未发现 RangeSlider / 双手柄范围控件或真实生产调用点；已冻结不可交叉、相遇停止、允许重合、最小间距默认 0 的规则。
 - 本次不创建 C08 组件；C07 视觉统一已提交，仍须本地 Release、Parser、5+100、SRP、XYT CPU、run 同步与 GUI 验收。
+
+## F04 全量收敛审计补记 · 2026-12-25
+
+- 基线：XYUI 分支 afb49d8eec08e4748c2aee6b352d53c7a82099bd。
+- I-058：compact XYZ 变换字段原先将 Surface 的背景、边框与圆角全部设为透明/零值；本批仅恢复该专用 Surface 的输入背景、1 DIP 边框及公共圆角。轴色条、三轴列宽、拖动手势、编辑/提交路径保持不变；不套用普通数值输入的步进按钮。
+- C07：现有两个 Slider 调用点已区分用途。TileMonitor 是诊断窗口的历史帧定位；ZOC 是暂时停用的早期实验功能。二者均不作为当前活跃生产工作流的 GUI 验收点。ZOC 源码保留，不标记为永久废弃。
+- C08：无真实生产调用点，不创建闲置范围滑块。
+- GUI 验收边界：当前活跃生产工作流未确认有可用 Slider 调用点，C07 GUI 项标记为 BLOCKED（缺少当前生产调用点），不通过诊断窗口或暂时停用的 ZOC 冒充生产验收。
+- 本补记仅记录已核实调用点与 I-058 的定点修复，不代表全仓所有专业控件已完成全量生产接入审计；后续仍须按索引逐项核对。
