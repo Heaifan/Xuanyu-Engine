@@ -971,9 +971,13 @@
 | R02 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`；核对 `Top/Navigation/TopBar.cs` | 不合并工作区导航与第二行工具按钮高度；TopBar 原有第一行 36 DIP、第二行 48 DIP 已满足独立布局，因此不改该文件；公共工具按钮内边距调整为 3 DIP。 | 源码已提交，待 GUI |
 | R03 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 工具按钮内容区内部 Padding 统一为 3 DIP，不把 3 DIP 误用为按钮之间的外部间距。 | 源码已提交，待 GUI |
 | R04 | `Left/SceneTree/LeftTreeRow.cs` | 资源树目录/分类标题及选中态统一 Normal 字重，不再因根层级、目录节点或选中状态加粗。 | 源码已提交，待 GUI |
-| R05 | `Right/Transform/RightTransformEditor.cs`、`Right/Numeric/RightNumberField.cs`、`Right/Numeric/RightNumberField.Input.cs` | 位置、旋转、缩放改为三列 X/Y/Z；轴标签置于输入框上方；每个输入框左侧以对应轴色竖条贯穿输入框完整高度；编辑态仍保留色条。原鼠标拖动、上下键、Enter/Esc 逻辑不改。 | 源码已提交，待 Release/GUI |
+| R05 | `Right/Transform/RightTransformEditor.cs`、`Right/Numeric/RightNumberField.cs`、`Right/Numeric/RightNumberField.Layout.cs`、`Right/Numeric/RightNumberField.Input.cs` | 位置、旋转、缩放改为三列 X/Y/Z；轴标签置于输入框上方；每个输入框左侧以对应轴色竖条贯穿输入框完整高度；编辑态仍保留色条。将布局构建从数值控件主文件拆至 Layout partial 文件，避免主文件超过 100 行；原鼠标拖动、上下键、Enter/Esc 逻辑不改。 | 源码已提交，待 Release/GUI |
 | R06 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`、`Top/Navigation/TopBar.cs` | 第一行工作区导航保持独立高度；第二行图标固定相同 16 DIP 图标槽，不由不同 SVG 几何尺寸撑高或压缩按钮。 | 源码已提交，待 GUI |
 | R07 | `Theme/Interaction/EditorFeedbackStyles.cs` | 为所有 Control 上的 ToolTip 统一设置自定义锚点与边界约束：优先显示在目标下方，空间不足时垂直翻转，并在水平/垂直方向滑动避让屏幕边界。局部显式设置优先级更高。 | 源码已提交，待 Release/GUI |
+
+### 5+100 收敛补充
+
+首轮提交后发现 `RightNumberField.cs` 达到 118 行，已拆分布局实现至 `RightNumberField.Layout.cs`；`EditorToolStyles.cs` 原文件 101 行，也将 Glyph 状态职责拆分至 `EditorToolStyles.Glyph.cs`。当前四个相关文件分别为 48、86、71、40 行，均低于 100 行。此处为本地源码文本行数复核，正式治理仍须执行。
 
 ### 本轮提交
 
