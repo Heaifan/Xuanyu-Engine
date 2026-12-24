@@ -7,7 +7,7 @@ using Avalonia.Styling;
 
 namespace XuanYu.Editor.UI;
 
-public static class EditorControlStyles
+public static partial class EditorControlStyles
 {
     public const double Height = 28, FontSize = EditorFontStyles.Body, IconSize = 16, IconGap = 6;
     public static readonly Thickness Padding = new(8, 0);
@@ -40,34 +40,7 @@ public static class EditorControlStyles
         r["TextControlBorderBrushFocused"] = EditorTheme.Accent;
         r["TextControlBorderBrushDisabled"] = EditorTheme.Border;
         r["TextControlBorderThemeThicknessFocused"] = new Thickness(1);
-        r["SliderHorizontalHeight"] = 24d;
-        r["SliderVerticalWidth"] = 24d;
-        r["SliderHorizontalThumbWidth"] = 12d;
-        r["SliderHorizontalThumbHeight"] = 12d;
-        r["SliderVerticalThumbWidth"] = 12d;
-        r["SliderVerticalThumbHeight"] = 12d;
-        r["SliderTrackThemeHeight"] = 4d;
-        r["SliderTrackFill"] = EditorTheme.Border;
-        r["SliderTrackFillPointerOver"] = EditorTheme.Border;
-        r["SliderTrackFillPressed"] = EditorTheme.Border;
-        r["SliderTrackFillDisabled"] = EditorTheme.PanelHeaderBg;
-        r["SliderTrackValueFill"] = EditorTheme.Accent;
-        r["SliderTrackValueFillPointerOver"] = EditorTheme.Accent;
-        r["SliderTrackValueFillPressed"] = EditorTheme.Accent;
-        r["SliderTrackValueFillDisabled"] = EditorTheme.TextMuted;
-        r["SliderThumbBackground"] = EditorTheme.PanelBg;
-        r["SliderThumbBackgroundPointerOver"] = EditorTheme.AccentSoft;
-        r["SliderThumbBackgroundPressed"] = EditorTheme.Accent;
-        r["SliderThumbBackgroundDisabled"] = EditorTheme.PanelHeaderBg;
-        app.Styles.Add(new Style(s => s.OfType<Slider>())
-        {
-            Setters =
-            {
-                new Setter(Slider.MinHeightProperty, 24d),
-                new Setter(Slider.FontFamilyProperty, EditorFontStyles.Ui),
-                new Setter(Slider.FontSizeProperty, FontSize)
-            }
-        });
+        InstallSlider(app);
         app.Styles.Add(new Style(s => s.OfType<Button>())
         {
             Setters =
