@@ -112,10 +112,10 @@ G–I 后续使用规范：见 [菜单、列表与树、弹窗与反馈](ghi.md)
 ### C07/C08｜滑块与范围滑块冻结定义（2026-12-24）
 
 **C07 Slider｜已批准 A**
-- 生产调用点：`TileMonitorWindow.Controls.cs` 时间轴（逐帧定位）；`RightPreviewInspector.Zoc.cs` ZOC 透明度（0–100）。
+- 源码调用点审计：`TileMonitorWindow.Controls.cs` 的逐帧历史定位属于诊断窗口；`RightPreviewInspector.Zoc.cs` 的透明度 Slider 属于暂时停用的早期 ZOC 实验功能。两者均不作为当前活跃生产工作流的 GUI 验收依据。
 - 视觉：轨道厚 4 DIP、手柄直径 12 DIP、最小行高 24 DIP；字体与字号采用公共令牌。
 - 行为：保留 Avalonia Slider 的 Minimum/Maximum/Value、SmallChange/LargeChange、TickFrequency、IsSnapToTickEnabled、键盘和 ValueChanged 语义。公共样式不得改写步进、取整或业务回调。
-- 时间轴仍由业务层映射帧索引；透明度仍由业务层映射 0–1。公共层只统一外观。
+- 当前未确认有处于活跃生产工作流的 Slider 调用点；公共样式仍统一所有现存原生 Slider。出现真实生产需求后，再选择真实调用点进行 GUI 验收。
 
 **C08 Range Slider｜已批准 A**
 - 两个手柄共享一条轨道；始终满足 Minimum ≤ LowerValue ≤ UpperValue ≤ Maximum。
