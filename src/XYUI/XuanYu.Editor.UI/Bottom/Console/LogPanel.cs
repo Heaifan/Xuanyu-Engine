@@ -19,22 +19,22 @@ public sealed partial class LogPanel : Border
     private readonly ScrollViewer _debugView = new();
     private readonly SelectableTextBlock _metrics = new()
     {
-        FontFamily = new FontFamily("Consolas"), FontSize = 12,
+        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody,
         Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap
     };
     private readonly SelectableTextBlock _debugText = new()
     {
-        FontFamily = new FontFamily("Consolas"), FontSize = 12,
+        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody,
         Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap
     };
     private readonly TextBox _search = new()
-        { PlaceholderText = "搜索当前标签", Width = 142, FontSize = 11 };
-    private readonly ComboBox _level = new() { Width = 76, FontSize = 11 };
+        { PlaceholderText = "搜索当前标签", Width = 142, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
+    private readonly ComboBox _level = new() { Width = 76, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
     private readonly CheckBox _follow = new()
-        { Content = "跟随", IsChecked = true, FontSize = 11 };
+        { Content = "跟随", IsChecked = true, FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
     private readonly CheckBox _probe = new()
-        { Content = "启用探针", FontSize = 12 };
-    private readonly Button _fold = new() { Content = "收起", FontSize = 11 };
+        { Content = "启用探针", FontSize = EditorFontStyles.Secondary, FontFamily = EditorFontStyles.Ui };
+    private readonly Button _fold = new() { Content = "收起", FontSize = EditorFontStyles.Caption, FontFamily = EditorFontStyles.Ui };
     private readonly Dictionary<string, Border> _tabs = [];
     private readonly DispatcherTimer _timer = new()
         { Interval = TimeSpan.FromSeconds(1) };
@@ -54,8 +54,8 @@ public sealed partial class LogPanel : Border
         BorderThickness = new Thickness(1);
         _list = new ListBox
         {
-            ItemsSource = _rows, FontFamily = new FontFamily("Consolas"),
-            FontSize = 11, Background = EditorTheme.PanelBg,
+            ItemsSource = _rows, FontFamily = EditorFontStyles.Code,
+            FontSize = EditorFontStyles.Caption, Background = EditorTheme.PanelBg,
             BorderThickness = new Thickness(0),
             SelectionMode = SelectionMode.Multiple
         };
