@@ -9,8 +9,7 @@ internal sealed partial class RightTerrainInspector
 {
     private void AddMountainControls()
     {
-        TextBox seed = AddNumberInput("随机种子", 0f);
-        seed.Text = _wb.TerrainNaturalPeakSeed.ToString(CultureInfo.InvariantCulture);
+        TextBox seed = AddIntegerNumberInput("随机种子", _wb.TerrainNaturalPeakSeed);
         var seedApply = new Button { Content = "应用随机种子", FontSize = 11 };
         seedApply.Click += (_, _) =>
         {
