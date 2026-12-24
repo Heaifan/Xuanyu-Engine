@@ -13,9 +13,9 @@ internal sealed partial class LeftTerrainPanel : StackPanel
     private readonly Border _demRow;
     private readonly Control _chevron;
     private readonly RotateTransform _chevronRotation = new();
-    private readonly TextBlock _mapText = new() { FontSize = 12 };
+    private readonly TextBlock _mapText = new() { FontSize = EditorFontStyles.Secondary, FontFamily = EditorFontStyles.Ui };
     private readonly TextBlock _demText = new()
-    { FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis };
+    { FontSize = EditorFontStyles.Secondary, FontFamily = EditorFontStyles.Ui, TextTrimming = TextTrimming.CharacterEllipsis };
     private bool _expanded = true;
 
     public LeftTerrainPanel(Workbench wb)
