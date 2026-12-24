@@ -86,7 +86,11 @@ internal sealed partial class RightNumberField
     private Control SurfaceContent(Control content)
     {
         if (!_compact) return content;
-        var contentGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("3,*") };
+        var contentGrid = _compactContent ??= new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("3,*")
+        };
+        contentGrid.Children.Clear();
         contentGrid.Children.Add(new Border { Background = EditorAxisPalette.Label(_axis) });
         Grid.SetColumn(content, 1);
         contentGrid.Children.Add(content);
