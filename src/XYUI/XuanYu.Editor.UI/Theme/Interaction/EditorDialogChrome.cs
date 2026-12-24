@@ -19,8 +19,8 @@ internal static class EditorDialogChrome
         Grid.SetRow(content, 1);
         layout.Children.Add(content);
         return new Border { Child = layout, Background = EditorTheme.PanelBg,
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-            CornerRadius = EditorControlStyles.Radius, ClipToBounds = true };
+            BorderBrush = EditorTheme.Border, BorderThickness = EditorControlStyles.BorderThicknessStandard,
+            CornerRadius = EditorControlStyles.RadiusStandard, ClipToBounds = true };
     }
 
     private static Control Header(Window window, Action close)
