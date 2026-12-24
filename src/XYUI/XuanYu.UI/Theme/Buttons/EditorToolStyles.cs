@@ -13,31 +13,32 @@ public static class EditorToolStyles
         ApplyButton(button);
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
-        button.Height = button.MinHeight = toolbar ? 34 : 28;
-        button.Padding = new Thickness(6, 0);
+        button.Height = button.MinHeight = toolbar ? 48 : 28;
+        button.MinWidth = toolbar ? 48 : 0;
+        button.Padding = toolbar ? new Thickness(4, 2) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var geometry = StreamGeometry.Parse(path);
         var icon = new Path { Data = geometry,
-            Width = toolbar ? 12 : 16, Height = toolbar ? 12 : 16, Stretch = Stretch.Uniform,
+            Width = toolbar ? 20 : 16, Height = toolbar ? 20 : 16, Stretch = Stretch.Uniform,
             Stroke = button.Foreground, StrokeThickness = toolbar ? 1.5 : 1.3, Fill = Brushes.Transparent,
             VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
         Control glyph = icon;
         if (toolbar)
         {
-            // Legacy command paths use a 16-unit coordinate system. Keep a fixed optical scale.
-            icon.Width = geometry.Bounds.Width * 0.75;
-            icon.Height = geometry.Bounds.Height * 0.75;
+            // Toolbar commands use a fixed icon slot above their readable text label.
+            icon.Width = geometry.Bounds.Width * 1.1;
+            icon.Height = geometry.Bounds.Height * 1.1;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
             icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
-            glyph = new Grid { Width = 12, Height = 12, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
+            glyph = new Grid { Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
-            FontSize = toolbar ? EditorFontStyles.Tool : EditorFontStyles.Secondary,
-            Foreground = button.Foreground,
+            FontSize = toolbar ? EditorFontStyles.Body : EditorFontStyles.Secondary,
+            Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = toolbar ? 2 : 4,
-            VerticalAlignment = VerticalAlignment.Center,
+        button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
+            Spacing = toolbar ? 1 : 4, VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);
