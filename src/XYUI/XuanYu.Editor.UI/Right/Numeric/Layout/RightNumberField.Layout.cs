@@ -5,6 +5,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 
 namespace XuanYu.Editor.UI.Right;
+
 internal sealed partial class RightNumberField
 {
     private (Border Surface, TextBlock Display, TextBox Edit) BuildLayout(string axis, float initial, bool wide, string unit, bool compact)
@@ -67,12 +68,12 @@ internal sealed partial class RightNumberField
             }
         });
         ToolTip.SetTip(surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
-        var stepper = CreateStepper(surface, unit);
+        var stepper = compact ? (Control)surface : CreateStepper(surface, unit);
         if (compact)
         {
-            Grid.SetRow(stepper, 1);
+            Grid.SetRow(surface, 1);
             Children.Add(label);
-            Children.Add(stepper);
+            Children.Add(surface);
         }
         else
         {
@@ -95,4 +96,5 @@ internal sealed partial class RightNumberField
         contentGrid.Children.Add(content);
         return contentGrid;
     }
+
 }
