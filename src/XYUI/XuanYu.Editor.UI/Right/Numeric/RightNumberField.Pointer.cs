@@ -8,6 +8,7 @@ internal sealed partial class RightNumberField
         {
             _startValue = _editing && TransformNumber.TryParse(_edit.Text, out float typed)
                 ? typed : _value;
+            _dragSteps = 0;
         }
         else if (gesture.Phase == EditorNumericGesturePhase.Moved)
         {
@@ -16,8 +17,8 @@ internal sealed partial class RightNumberField
                 _dragging = true;
                 _scrub?.Invoke(true);
             }
-            float steps = (float)(gesture.TotalSteps * gesture.Multiplier);
-            Apply(TransformNumber.Step(_startValue, _step, steps));
+            _dragSteps += (float)(gesture.DeltaSteps * gesture.Multiplier);
+            Apply(TransformNumber.Step(_startValue, _step, _dragSteps));
         }
         else if (gesture.Phase == EditorNumericGesturePhase.Finished)
         {
