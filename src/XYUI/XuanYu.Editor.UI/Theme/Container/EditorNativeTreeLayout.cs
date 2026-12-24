@@ -57,7 +57,7 @@ internal static class EditorNativeTreeLayout
         if (system is { } value)
         {
             grid.ColumnDefinitions = new("21,*,Auto");
-            var tag = new Border { Background = EditorTheme.PanelHeaderBg, CornerRadius = new CornerRadius(3),
+            var tag = new Border { Background = EditorTheme.PanelHeaderBg, CornerRadius = EditorControlStyles.RadiusCompact,
                 Padding = new Thickness(4, 1), Margin = new Thickness(4, 0), VerticalAlignment = VerticalAlignment.Center,
                 Child = new TextBlock { Text = value.ToString().ToUpperInvariant(), FontFamily = EditorFontStyles.Ui,
                     FontSize = EditorFontStyles.Badge, FontWeight = FontWeight.SemiBold,
