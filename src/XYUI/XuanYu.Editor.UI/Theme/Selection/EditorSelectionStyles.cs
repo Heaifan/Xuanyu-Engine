@@ -8,8 +8,8 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorSelectionStyles
 {
-    internal const double SelectorHeight = 24, ItemHeight = 26, DropDownHeight = 260;
-    internal static readonly CornerRadius SelectorRadius = new(3);
+    internal const double SelectorHeight = EditorControlStyles.Height, ItemHeight = 26, DropDownHeight = 260;
+    internal static readonly CornerRadius SelectorRadius = EditorControlStyles.Radius;
 
     public static void Install(Application app)
     {
