@@ -8,7 +8,7 @@ namespace XuanYu.Editor.UI;
 internal abstract class EditorTimelineSurface : Control
 {
     protected const double TimeHeaderHeight = 30;
-    private static readonly Typeface TimeFont = new(new FontFamily("Microsoft YaHei UI"));
+    private static readonly Typeface TimeFont = new(EditorFontStyles.Ui);
     private static readonly Pen TimeGrid = new(EditorTheme.Border, 1);
     private static readonly Pen TimeMinor = new(EditorTheme.Border, .7);
     private static readonly Pen TimeCursor = new(EditorTheme.Accent, 1.5);
@@ -83,5 +83,5 @@ internal abstract class EditorTimelineSurface : Control
     }
 
     private static FormattedText TimeText(string value, IBrush brush) => new(value,
-        CultureInfo.InvariantCulture, FlowDirection.LeftToRight, TimeFont, 11, brush);
+        CultureInfo.InvariantCulture, FlowDirection.LeftToRight, TimeFont, EditorFontStyles.Caption, brush);
 }
