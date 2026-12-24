@@ -10,7 +10,7 @@ internal sealed partial class RightTerrainInspector : Border
     private readonly Workbench _wb;
     private readonly StackPanel _rows = new()
     {
-        Spacing = EditorInspectorStyles.GroupGap, Margin = new Thickness(9, 5)
+        Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, 5)
     };
     private bool _showMapInfo = true;
     private bool _showHeightField = true;
