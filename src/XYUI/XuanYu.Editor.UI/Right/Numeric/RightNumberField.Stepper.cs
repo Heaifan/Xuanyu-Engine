@@ -17,9 +17,9 @@ internal sealed partial class RightNumberField
         grid.Children.Add(_surface);
         if (unit.Length != 0)
         {
-            var suffix = new TextBlock { Text = unit, FontSize = 11,
-                Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(3, 0) };
+            var suffix = new TextBlock { Text = unit, FontSize = EditorFontStyles.Caption,
+                FontFamily = EditorFontStyles.Ui, Foreground = EditorTheme.TextSub,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0) };
             Grid.SetColumn(suffix, 2);
             grid.Children.Add(suffix);
         }
