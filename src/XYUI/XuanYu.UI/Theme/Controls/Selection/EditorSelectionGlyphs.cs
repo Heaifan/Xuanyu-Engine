@@ -60,14 +60,7 @@ public static class EditorSelectionGlyphs
         {
             Setters = { new Setter(Path.DataProperty, Geometry.Parse(Down)) }
         });
-        app.Styles.Add(new Style(s => s.OfType<RadioButton>())
-        {
-            Setters = { new Setter(RadioButton.MinHeightProperty, 24d),
-                new Setter(RadioButton.FontFamilyProperty, EditorFontStyles.Ui),
-                new Setter(RadioButton.FontSizeProperty, EditorControlStyles.FontSize),
-                new Setter(RadioButton.PaddingProperty, new Thickness(2, 0)),
-                new Setter(RadioButton.VerticalContentAlignmentProperty, Avalonia.Layout.VerticalAlignment.Center) }
-        });
+        EditorRadioButtonStyles.Install(app);
         app.Styles.Add(new Style(s => s.OfType<ToggleSwitch>())
         {
             Setters = { new Setter(ToggleSwitch.MinHeightProperty, 24d),
