@@ -36,13 +36,4 @@ internal sealed partial class RightNumberField : Grid
         WireInput();
     }
 
-    private Control SurfaceContent(Control content)
-    {
-        if (!_compact) return content;
-        var contentGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("4,*") };
-        contentGrid.Children.Add(new Border { Background = EditorAxisPalette.Label(_axis) });
-        Grid.SetColumn(content, 1);
-        contentGrid.Children.Add(content);
-        return contentGrid;
-    }
 }
