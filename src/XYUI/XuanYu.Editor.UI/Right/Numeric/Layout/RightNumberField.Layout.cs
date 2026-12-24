@@ -51,10 +51,11 @@ internal sealed partial class RightNumberField
         };
         var surface = new Border
         {
-            Height = EditorControlStyles.Height - 2, Background = Brushes.Transparent,
-            BorderBrush = Brushes.Transparent,
-            BorderThickness = new Thickness(0),
-            CornerRadius = new CornerRadius(0),
+            Height = EditorControlStyles.Height - 2,
+            Background = compact ? EditorTheme.InputBg : Brushes.Transparent,
+            BorderBrush = compact ? EditorTheme.Border : Brushes.Transparent,
+            BorderThickness = compact ? new Thickness(1) : new Thickness(0),
+            CornerRadius = compact ? EditorControlStyles.Radius : new CornerRadius(0),
             ClipToBounds = true, Child = SurfaceContent(display)
         };
         Styles.Add(new Style(x => x.OfType<TextBox>()
