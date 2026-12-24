@@ -977,7 +977,7 @@
 
 ### 5+100 收敛补充
 
-首轮提交后发现 `RightNumberField.cs` 达到 118 行，已拆分布局实现至 `RightNumberField.Layout.cs`；`EditorToolStyles.cs` 原文件 101 行，也将 Glyph 状态职责拆分至 `EditorToolStyles.Glyph.cs`。当前四个相关文件分别为 48、86、71、40 行，均低于 100 行。此处为本地源码文本行数复核，正式治理仍须执行。
+首轮提交后发现 `RightNumberField.cs` 达到 118 行，已拆分布局实现至 `RightNumberField.Layout.cs`；`EditorToolStyles.cs` 原文件 101 行，也将 Glyph 状态职责拆分至 `EditorToolStyles.Glyph.cs`。当前四个相关文件分别为 38、95、71、40 行，均低于 100 行。此处为本地源码文本行数复核，正式治理仍须执行。
 
 ### 本轮提交
 
