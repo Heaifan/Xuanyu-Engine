@@ -51,10 +51,10 @@ internal sealed partial class RightNumberField
         };
         var surface = new Border
         {
-            Height = EditorControlStyles.Height, Background = EditorTheme.InputBg,
-            BorderBrush = EditorTheme.Border,
-            BorderThickness = new Thickness(1),
-            CornerRadius = EditorControlStyles.Radius,
+            Height = EditorControlStyles.Height - 2, Background = Brushes.Transparent,
+            BorderBrush = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            CornerRadius = new CornerRadius(0),
             ClipToBounds = true, Child = SurfaceContent(display)
         };
         Styles.Add(new Style(x => x.OfType<TextBox>()
@@ -68,7 +68,7 @@ internal sealed partial class RightNumberField
             }
         });
         ToolTip.SetTip(surface, "单击编辑；水平拖动调整数值；Shift 精调，Ctrl 快调");
-        var stepper = compact ? (Control)surface : CreateStepper(unit);
+        var stepper = compact ? (Control)surface : CreateStepper(surface, unit);
         if (compact)
         {
             Grid.SetRow(surface, 1);
