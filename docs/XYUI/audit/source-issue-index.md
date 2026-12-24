@@ -1321,3 +1321,12 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - F06-01-A/B/C/D 的源码审计批次均已完成；仍不代表 736 个 XYUI C# 文件逐行审计，不计算未经验证的全局覆盖率。
 - 当前 F06-02 最小整改候选：XYL 固定浅色表面资源主题化、XYR WorkflowRowBorder 主题化；Simulation 菜单进入 GUI 回归。
 - 详细证据见 `docs/XYUI/B02-F06-01-D-theme-map-entry-verification.md`。
+
+## B02-F06-02-01｜XYL / XYR 主题表面色适配施工（2026-12-25）
+
+- 方案：复用现有 EditorTheme Token；保留类别语义色；逐批施工、逐批验收。
+- XYL `XylExperimentPalette`：Accent 保留；Header → `EditorTheme.PanelHeaderBg`；Border/GridLine → `EditorTheme.Border`；Zebra → `EditorTheme.TabIdle`；Error/Warning 保留。
+- XYR `WorkflowRowBorder`：固定浅色 Brush 改为 `EditorTheme.Border`；类别语义色及动态背景/Hover 保留。
+- Simulation 菜单本批不修改，等待深浅主题 GUI 状态回归，发现真实缺陷后再最小修复。
+- 本批只修改两个生产源码文件；没有新增 Token/组件，没有扩大到其他系统。
+- 当前源码提交不等同于 Release、治理、XYT CPU 或 GUI 通过；验收记录见 `docs/XYUI/B02-F06-02-01-XYL-XyR-theme-surface-adaptation.md`。
