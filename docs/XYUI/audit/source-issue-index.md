@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前登记源码文件：726（新增 EditorFontStyles.cs）
+- 初始基线文件总数：725；当前登记源码文件：728（新增 EditorFontStyles.cs、RightNumberField.Layout.cs、EditorToolStyles.Glyph.cs）
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -907,6 +907,8 @@
 | 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 已扫 钮5,7,15 色17,18,21,22 | — |
 
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
+| 727 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/Layout/RightNumberField.Layout.cs` | 编辑器 UI | 目录迁移登记；数值字段布局构建；其他维度扫描状态沿用迁移前记录 | — |
+| 728 | `src/XYUI/XuanYu.UI/Theme/Buttons/Glyph/EditorToolStyles.Glyph.cs` | 公共 UI | 目录迁移登记；工具按钮 Glyph 状态监听与绘制；其他维度扫描状态沿用迁移前记录 | — |
 
 ## 维护记录
 
@@ -957,9 +959,23 @@
 
 | 日期 | 变更 | 说明 |
 |---|---|---|
+| 2026-12-24 | B02-F03-G01 目录治理迁移 | 将 RightNumberField.Layout.cs 与 EditorToolStyles.Glyph.cs 分别迁入 Layout、Glyph 子目录；新增源码登记727、728，当前登记总数728；源码逻辑未改。 |
 | 2026-12-24 | 全量静态复扫 | 补齐反查，修正 I-006、010、015，新增 I-018～024 和重复候选。 |
 | 2026-12-24 | 首轮全维度扫描批次01 | 检查底部日志、诊断、瓦片监视器12个文件；登记 I-017；12个文件标记首轮已检查。 |
 | 2026-12-24 | 初始建立 | 从 XYUI 冻结 HEAD 建立725个 C# 文件清单；录入此前已确认的字体问题证据；未声称其余文件已审计。 |
+
+## B02-F03-G01｜5+100 目录治理迁移（2026-12-24）
+
+本轮仅迁移两个既有 partial 源码文件，不改变源码内容、类型、成员、命名空间或项目文件。
+
+| 原路径 | 新路径 | 物理源码行数 | 职责 |
+|---|---|---:|---|
+| `Right/Numeric/RightNumberField.Layout.cs` | `Right/Numeric/Layout/RightNumberField.Layout.cs` | 96 | 数值字段布局构建 |
+| `Theme/Buttons/EditorToolStyles.Glyph.cs` | `Theme/Buttons/Glyph/EditorToolStyles.Glyph.cs` | 40 | 工具按钮 Glyph 状态监听与绘制 |
+
+迁移后，`Right/Numeric/` 与 `Theme/Buttons/` 各保留5个直接 C# 文件；两个子目录分别承载对应 partial 职责。文件清单新增登记727、728，当前登记总数728。历史路径仅保留在本节用于追溯，当前有效路径以文件清单和 R05 记录为准。
+
+本轮不将目录计数或源码复核冒充正式5+100/SRP验收。Release、XYT CPU、run 和 GUI 均须由本机真实执行结果确认。
 
 ## R01–R07｜全局工具栏与数值布局修订（2026-12-24）
 
@@ -971,7 +987,7 @@
 | R02 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`；核对 `Top/Navigation/TopBar.cs` | 不合并工作区导航与第二行工具按钮高度；TopBar 原有第一行 36 DIP、第二行 48 DIP 已满足独立布局，因此不改该文件；公共工具按钮内边距调整为 3 DIP。 | 源码已提交，待 GUI |
 | R03 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 工具按钮内容区内部 Padding 统一为 3 DIP，不把 3 DIP 误用为按钮之间的外部间距。 | 源码已提交，待 GUI |
 | R04 | `Left/SceneTree/LeftTreeRow.cs` | 资源树目录/分类标题及选中态统一 Normal 字重，不再因根层级、目录节点或选中状态加粗。 | 源码已提交，待 GUI |
-| R05 | `Right/Transform/RightTransformEditor.cs`、`Right/Numeric/RightNumberField.cs`、`Right/Numeric/RightNumberField.Layout.cs`、`Right/Numeric/RightNumberField.Input.cs` | 位置、旋转、缩放改为三列 X/Y/Z；轴标签置于输入框上方；每个输入框左侧以对应轴色竖条贯穿输入框完整高度；编辑态仍保留色条。将布局构建从数值控件主文件拆至 Layout partial 文件，避免主文件超过 100 行；原鼠标拖动、上下键、Enter/Esc 逻辑不改。 | 源码已提交，待 Release/GUI |
+| R05 | `Right/Transform/RightTransformEditor.cs`、`Right/Numeric/RightNumberField.cs`、`Right/Numeric/Layout/RightNumberField.Layout.cs`、`Right/Numeric/RightNumberField.Input.cs` | 位置、旋转、缩放改为三列 X/Y/Z；轴标签置于输入框上方；每个输入框左侧以对应轴色竖条贯穿输入框完整高度；编辑态仍保留色条。将布局构建从数值控件主文件拆至 Layout partial 文件，避免主文件超过 100 行；原鼠标拖动、上下键、Enter/Esc 逻辑不改。 | 源码已提交，待 Release/GUI |
 | R06 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`、`Top/Navigation/TopBar.cs` | 第一行工作区导航保持独立高度；第二行图标固定相同 16 DIP 图标槽，不由不同 SVG 几何尺寸撑高或压缩按钮。 | 源码已提交，待 GUI |
 | R07 | `Theme/Interaction/EditorFeedbackStyles.cs` | 为所有 Control 上的 ToolTip 统一设置自定义锚点与边界约束：优先显示在目标下方，空间不足时垂直翻转，并在水平/垂直方向滑动避让屏幕边界。局部显式设置优先级更高。 | 源码已提交，待 Release/GUI |
 
