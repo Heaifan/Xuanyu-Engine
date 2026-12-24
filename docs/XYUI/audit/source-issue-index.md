@@ -1220,3 +1220,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - C08：无真实生产调用点，不创建闲置范围滑块。
 - GUI 验收边界：当前活跃生产工作流未确认有可用 Slider 调用点，C07 GUI 项标记为 BLOCKED（缺少当前生产调用点），不通过诊断窗口或暂时停用的 ZOC 冒充生产验收。
 - 本补记仅记录已核实调用点与 I-058 的定点修复，不代表全仓所有专业控件已完成全量生产接入审计；后续仍须按索引逐项核对。
+
+## B02-F05-02｜公共圆角与边框语义令牌（2026-12-25）
+
+- 在现有 `EditorControlStyles` 中新增圆角令牌：`RadiusFlush` 0 DIP、`RadiusCompact` 3 DIP、`RadiusStandard` 4 DIP、`RadiusTrack` 8 DIP。
+- 保留既有公开字段 `EditorControlStyles.Radius`，继续指向 Standard（4 DIP），不改变旧调用点。
+- 新增边框厚度令牌：`BorderThicknessNone` 0 DIP、`BorderThicknessStandard` 1 DIP、`BorderThicknessEmphasis` 2 DIP。
+- 公共 Button 与 TextBox 样式的 1 DIP 边框改为引用 `BorderThicknessStandard`；尺寸、字体、Padding、CornerRadius 与控件行为不变。
+- `EditorButtonPalette.Border` 保留为公开只读字段，但改为引用 `EditorTheme.Border` 同一个 Brush 实例；移除 Palette.Configure 对该共享 Brush 的重复写入。深浅主题颜色仍由 `EditorTheme.Configure` 更新原 Brush，已创建控件保持引用联动。
+- 未新增主题类、包装控件或业务调用点；未修改 EditorTheme 其他颜色、按钮状态色、输入控件尺寸与专业 UI。
+- 本次仅完成源码提交与 GitHub 文件回读。Windows Release、Parser、5+100、SRP、XYT CPU、run 同步和 GUI 均待本机真实执行，不标记 PASS。

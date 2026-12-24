@@ -8,7 +8,7 @@ public static class EditorButtonPalette
     public static readonly IBrush Hover = Make("#E9EDF2");
     public static readonly IBrush Pressed = Make("#DCE3EB");
     public static readonly IBrush Foreground = Make("#202832");
-    public static readonly IBrush Border = Make("#C9D0DA");
+    public static readonly IBrush Border = EditorTheme.Border;
     public static readonly IBrush Primary = Make("#176BC4");
     public static readonly IBrush PrimaryHover = Make("#2079D3");
     public static readonly IBrush PrimaryPressed = Make("#125AA7");
@@ -39,7 +39,6 @@ public static class EditorButtonPalette
         Set(Hover, dark ? "#3A434F" : "#E9EDF2");
         Set(Pressed, dark ? "#465260" : "#DCE3EB");
         Set(Foreground, dark ? "#E5EAF0" : "#202832");
-        Set(Border, dark ? "#49525F" : "#C9D0DA");
         Set(Primary, dark ? "#79B9FF" : "#176BC4");
         Set(PrimaryHover, dark ? "#94C8FF" : "#2079D3");
         Set(PrimaryPressed, dark ? "#60A5F0" : "#125AA7");

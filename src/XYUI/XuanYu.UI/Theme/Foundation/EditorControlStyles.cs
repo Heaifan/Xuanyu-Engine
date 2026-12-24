@@ -11,7 +11,15 @@ public static partial class EditorControlStyles
 {
     public const double Height = 28, FontSize = EditorFontStyles.Body, IconSize = 16, IconGap = 6;
     public static readonly Thickness Padding = new(8, 0);
-    public static readonly CornerRadius Radius = new(4);
+    public static readonly CornerRadius RadiusFlush = new(0);
+    public static readonly CornerRadius RadiusCompact = new(3);
+    public static readonly CornerRadius RadiusStandard = new(4);
+    public static readonly CornerRadius RadiusTrack = new(8);
+    public static readonly CornerRadius Radius = RadiusStandard;
+
+    public static readonly Thickness BorderThicknessNone = new(0);
+    public static readonly Thickness BorderThicknessStandard = new(1);
+    public static readonly Thickness BorderThicknessEmphasis = new(2);
 
     public static void Install(Application app)
     {
@@ -50,7 +58,7 @@ public static partial class EditorControlStyles
                 new Setter(Button.FontSizeProperty, FontSize),
                 new Setter(Button.PaddingProperty, Padding),
                 new Setter(Button.CornerRadiusProperty, Radius),
-                new Setter(Button.BorderThicknessProperty, new Thickness(1)),
+                new Setter(Button.BorderThicknessProperty, BorderThicknessStandard),
                 new Setter(Button.HorizontalContentAlignmentProperty, HorizontalAlignment.Center),
                 new Setter(Button.VerticalContentAlignmentProperty, VerticalAlignment.Center)
             }
@@ -64,7 +72,7 @@ public static partial class EditorControlStyles
                 new Setter(TextBox.FontSizeProperty, FontSize),
                 new Setter(TextBox.PaddingProperty, Padding),
                 new Setter(TextBox.CornerRadiusProperty, Radius),
-                new Setter(TextBox.BorderThicknessProperty, new Thickness(1)),
+                new Setter(TextBox.BorderThicknessProperty, BorderThicknessStandard),
                 new Setter(TextBox.VerticalContentAlignmentProperty, VerticalAlignment.Center)
             }
         });
