@@ -70,8 +70,8 @@ internal sealed partial class XylObjectPanel
         _itemId.Text = p.Id.ToString(); _itemValue.Text = XylEditRow.FormatValue(p.Value);
         _itemUnit.Text = string.IsNullOrEmpty(p.Unit) ? "—" : p.Unit;
     }
-    private static TextBlock Detail() => new() { Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap,
-        VerticalAlignment = VerticalAlignment.Center };
+    private static TextBlock Detail() => new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Body,
+        Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private static Control Row(string label, Control value)
     {
         var grid = EditorInspectorRows.Create(label);
