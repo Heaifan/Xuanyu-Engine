@@ -50,7 +50,7 @@
 | I-021 | SVG 重复 | 007:12–22、068:14,67–74 | 两处各自缓存几何，读取 SVG path 并解析路径。 | 核对资源键和缺失资源行为后再共享解析。 |
 | I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | F04-04 对照撤销、编辑态和提交时机，抽取通用手势但保留业务差异。 |
 | I-045 | 输入尺寸冲突 | `EditorSelectionStyles.cs`；`EditorNumericInput.cs` | ComboBox 与 NumericInput 包装器原为 24 DIP，与 A/B/C04 的 28 DIP 合同冲突。 | F04-02 已统一到 EditorControlStyles.Height（28 DIP）；待 Release 与 GUI 验证。 |
-| I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | 第二轮收敛：取消变换行左右 Margin，行/轴间距 4→2 DIP，输入 Padding 4/3→1/1 DIP，轴色条 4→3 DIP；保持字号、三列结构；待 GUI 验证。 |
+| I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |\n| I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号/字体族 | Top/Navigation/TopMenuBar.cs:79-83 | 关于对话框标题与副标题原先直接使用20/16 DIP | 源码复核 PASS：主标题使用 Ui / Hero（19 DIP），副标题使用 Ui / Title（14 DIP）；待构建与 GUI 验收 |
@@ -1024,3 +1024,4 @@
 ## B02-F04-02 补充修复｜Inspector XYZ 数值裁切（2026-12-24）
 
 GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称列 74 DIP 与紧凑数值内容左右 Padding 共同挤占三轴宽度。本次仅调整 Transform 行标签列至 44 DIP、紧凑数值内容 Padding 至 4/3 DIP；不缩小字号、不改变 XYZ 等宽、不改变 4 DIP 轴色条、不改数值行为。登记 I-046。待本地 Release、XYT 与 GUI 复验，不提前标记通过。
+\n\n## B02-F04-02-H03｜数值显示精度与编辑精度分离（2026-12-24）\n\n- 只读显示：InvariantCulture 固定两位小数；正负零统一显示 0.00。\n- 编辑文本：使用 float round-trip（R）格式，BeginEdit、Esc 恢复及步进后的编辑框文本不经过两位小数舍入。\n- 底层值、步进、拖动、提交回调及存储精度不变。\n- 增加 TransformNumber 单测：两位显示、±99999.99、负零规范化、编辑往返精度。\n- 尚待本地 Release、XYT CPU、run 同步及实际 GUI 验收；不得仅凭源码提交关闭 I-046/I-047。\n
