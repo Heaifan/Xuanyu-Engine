@@ -16,6 +16,7 @@ internal sealed partial class RightNumberField : Grid
     private readonly float _step;
     private readonly string _axis;
     private readonly bool _compact;
+    private Grid? _compactContent;
     private float _value;
     private float _startValue;
     private double _startX;
