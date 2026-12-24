@@ -39,11 +39,11 @@
 | I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs；Left/Terrain/LeftTerrainPanel.Dataset.cs；Left/Terrain/LeftTerrainPanel.cs | 地形行字体族、地图/DEM/数据集字号需统一到公共令牌 | 源码复核 PASS：三文件均使用 EditorFontStyles.Ui；地图、DEM、数据集文件行使用 Secondary；未发现局部字体族硬编码。待构建与 GUI 验证 |
 | I-011 | 字号语义 | Right/Numeric/RightNumberField.cs；RightNumberField.Stepper.cs | 数值字段坐标轴/单位、输入显示及步进器单位的字号语义 | 源码复核 PASS：轴标签与单位使用 Caption，数值输入使用 EditorControlStyles.FontSize（Body），Stepper 单位使用 Caption；字体族均为 Ui。待构建与 GUI 验证 |
 | I-012 | 字号/字体族 | Right/Representation/RightRepresentationEditor.Layout.cs；RightRepresentationEditor.cs | 布局标签已迁移公共令牌，但资产名与错误提示仍硬编码11 DIP且未显式指定字体族 | 已完成两文件接入：布局标签、资产名及错误提示使用 Ui / Caption，输入控件正文使用公共 Body；待构建与 GUI 验证 |
-| I-013 | 字体族 | Project/Preview/ProjectWorkspaceCenter.TextPreview.cs:17 | 文本预览指定 Cascadia Mono、Consolas、DejaVu Sans Mono、Microsoft YaHei 回退序列 | 已迁移到 EditorFontStyles.Code，保持原回退顺序；待构建与跨平台 GUI 验证 |
-| I-014 | 字号语义 | Project/Inspector/ProjectWorkspaceInspector.cs:41,96 | 检查器标题14 DIP、说明12 DIP | 已迁移到 Title / Secondary 语义令牌；待构建与 GUI 验证 |
-| I-015 | 字号语义 | Right/Inspector/RightObjectHeader.cs:33-34,65 | 对象头部使用12/11/19 DIP；19 DIP 仅用于回退图形 ◇ | 已迁移到 Secondary / Caption / Hero 语义令牌；待构建与 GUI 验证 |
-| I-017 | 字号/重复定义 | Bottom/Console/LogPanel.Layout.cs；Bottom/Floating/TileMonitorWindow.Controls.cs；TileMonitorWindow.cs；Bottom/Monitor/LogPanel.TileMonitor.cs | 日志页签/按钮、监视器位置文字和入口按钮均已使用 Caption / Secondary 等语义令牌 | 已完成公共字号映射；待构建与 GUI 验收 |
-| I-016 | 字体族/字号 | Bottom/Console/LogPanel.cs:22,27,57-58 | 日志内容使用 Consolas 等宽字体，字号11/12 DIP；搜索控件等使用11 DIP | 已迁移到 Code / CodeBody / Caption / Secondary 令牌；待构建与 GUI 验证 |
+| I-013 | 字体族 | Project/Preview/ProjectWorkspaceCenter.TextPreview.cs:17；Theme/Code/EditorCodeStyles.cs | 文本预览原先独立指定 Cascadia Mono、Consolas、DejaVu Sans Mono、Microsoft YaHei 回退序列 | 源码复核 PASS：预览使用 EditorFontStyles.Code；公共代码字体令牌保留原回退顺序；待构建与跨平台 GUI 验证 |
+| I-014 | 字号语义 | Project/Inspector/ProjectWorkspaceInspector.cs:41-42,97-98 | 检查器标题与说明的字号层级 | 源码复核 PASS：标题使用 Ui / Title（14 DIP），说明使用 Ui / Secondary（12 DIP）；待构建与 GUI 验证 |
+| I-015 | 字号/字体族 | Right/Inspector/RightObjectHeader.cs:32-34,47-55,65-66 | 对象名称、类型说明及回退图形使用12/11/19 DIP | 源码复核 PASS：名称 Secondary、说明 Caption、回退图形 Hero（19 DIP），均显式 Ui 字体族；原层级与尺寸保持；待构建与 GUI 验收 |
+| I-017 | 字号/重复定义 | Bottom/Console/LogPanel.Layout.cs；Bottom/Floating/TileMonitorWindow.Controls.cs；TileMonitorWindow.cs；Bottom/Monitor/LogPanel.TileMonitor.cs | 日志页签/按钮、监视器位置文字和入口按钮字体层级 | 源码复核 PASS：上述四处均使用 Ui 字体族及 Caption / Secondary 语义字号；待构建与 GUI 验收 |
+| I-016 | 字体族/字号 | Bottom/Console/LogPanel.cs:22,27,31-37,57-58 | 日志内容、列表、搜索框、筛选器与操作控件的字体层级 | 源码复核 PASS：日志文本/列表使用 Code / CodeBody 或 Caption；搜索及筛选控件使用 Ui / Caption，操作按钮使用 Ui / Caption 或 Secondary；待构建与 GUI 验证 |
 | I-018 | 日志复制 | 002:55–66、003:18–28、006:21–22 | 性能和调试页仍显示复制按钮，复制读取 _rows，而这两页重建时提前返回，可能复制上个文本页内容。 | 限定文本页显示或按当前视图复制，切换页签验证。 |
 | I-019 | 地形单位 | 123:30–33、125:46–54、182:21–23 | 强度和衰减标签为 %，共用入口固定传 m，包装器显示该后缀。 | 按字段传单位，核对半径和百分比。 |
 | I-020 | 种子步进 | 125:46–54、126:12–19、183:9–12,22–26 | 随机种子用浮点 0.1 步进并显示 m，提交却只接受整数，单步后可能无法应用。 | 改用无单位整数步进，验证拖动、方向键与提交。 |
@@ -909,6 +909,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次11 | 完成 I-013～I-017 针对性源码复核：代码预览回退序列、项目检查器、对象头、日志面板及瓦片监视器均与公共字体/字号令牌一致；同步记录复核证据。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次10 | 复核全量静态扫描的 FontFamily / Typeface 命中：已迁移全部通用 UI 字体命中；保留继承字体、用户可配置 SVG 文字字体、XYL 数学专用字体。I-001 的按钮高度/父容器几何存在规范冲突，明确留待布局验收，不擅自扩大修改。 |
 
