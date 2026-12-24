@@ -1169,3 +1169,9 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - XYL 实验布尔输入由 true/false ComboBox 改为 CheckBox；读取仍映射为 XylValue Boolean，不改实验数据协议。
 - 多选与分段选择：本轮定点审查未确认现有生产调用点，不新增闲置包装器；后续出现真实业务调用时按冻结的 Popup + CheckBox / 原生互斥 Button 组合接入。
 - 本批源码已提交；待本地 Release、Parser、5+100、SRP、XYT CPU、run 同步及 XYL GUI 验收。Slider / Range Slider 留待 F04-06。
+
+## B02-F04-05-H01｜公共选择控件跨程序集 API 可见性修复（2026-12-24）
+
+- 首轮 Release 暴露公共迁移遗漏：`EditorSelectionStyles` 的 SelectorHeight/ItemHeight/DropDownHeight/SelectorRadius/ApplyCombo，以及 `EditorSelectionGlyphs` 类型、CreateDropDownIcon/Install 仍为 internal，导致 Editor.UI 21 个 CS0117/CS0122 编译错误。
+- 已将原有跨程序集调用所需的成员恢复为 public；不改调用点、不改控件行为与布局。
+- 修复提交后必须重新执行 Windows Release，确认 21 项编译错误全部消失，再进行 GUI 验收；本记录不代表构建已通过。
