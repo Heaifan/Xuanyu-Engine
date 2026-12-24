@@ -47,7 +47,7 @@ internal sealed partial class XylObjectPanel
     {
         Guid key = property.Id; XylExperimentProperty Current() => _objects.GetProperty(id, key);
         var grid = Cells();
-        Cell(grid, Caption(property.Name), 0); var value = Field(id, key, "value", () => XylEditRow.FormatValue(Current().Value), text => _objects.SetValue(id, key, text));
+        Cell(grid, Caption(property.Name), 0); var value = PropertyValueField(id, key, property);
         Cell(grid, value, 1); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 2);
         Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 3); Append(grid, id, key);
     }
