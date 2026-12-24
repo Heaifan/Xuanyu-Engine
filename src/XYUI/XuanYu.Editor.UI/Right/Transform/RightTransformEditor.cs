@@ -31,7 +31,7 @@ internal sealed class RightTransformEditor : StackPanel
     private static Grid VectorRow(string title, Vector3 value,
         Action<int, float> changed, float step, Action<bool>? scrub)
     {
-        var row = EditorInspectorRows.Create(title, 74, 48, margin: new Thickness(8, 0));
+        var row = EditorInspectorRows.Create(title, 44, 48, margin: new Thickness(8, 0));
         var axes = new Grid { ColumnDefinitions = new("*,*,*"), ColumnSpacing = 4 };
         var x = new RightNumberField("X", value.X, step, v => changed(0, v), scrub, compact: true);
         var y = new RightNumberField("Y", value.Y, step, v => changed(1, v), scrub, compact: true);
