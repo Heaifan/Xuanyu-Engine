@@ -13,7 +13,7 @@ internal sealed partial class XyvTimelineView
     private static readonly IBrush TimeFill = EditorTheme.InputBg;
     private static readonly IBrush SummaryFill = EditorTheme.TextSub;
     private static readonly IBrush KeyFill = EditorTheme.TextSub;
-    private static readonly Typeface Font = new(new FontFamily("Microsoft YaHei UI"));
+    private static readonly Typeface Font = new(EditorFontStyles.Ui);
 
     public override void Render(DrawingContext context)
     {
