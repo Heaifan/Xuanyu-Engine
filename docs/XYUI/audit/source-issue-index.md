@@ -1289,3 +1289,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 本批只完成结构普查，不声称已完成 736 文件逐行审计或控件覆盖率统计。控件级生产调用映射留待 F06-01 后续批次。
 - 保护：不改 F05 成果；ZOC 保持暂时停用且保留源码；诊断/探针/历史代码不冒充生产调用点；专业画布/时间轴/地形交互允许保留专用实现。
 - 详细基线与后续映射字段见 `docs/XYUI/B02-F06-01-production-ui-inventory.md`。
+
+## B02-F06-01-B｜真实生产调用点代表入口映射（2026-12-25）
+
+- 审计基线：`911ddc307d48837b73dc3bf533b46c0fc94aadd1`。
+- 已读取 XYS、XYL、XYR、XYV、World、Terrain/Map、Simulation 的代表性生产入口文件；确认多个专业系统实际复用 `EditorTheme`、`WorkspacePanelHeader`、`EditorInspectorStyles`、`EditorContainerLayout`、`EditorToolStyles`、`EditorControlStyles`、`EditorTimelineChrome` 等公共样式/组件。
+- `EditorControlStyles.Install(Application)` 对 Avalonia Button/TextBox 安装全局基础样式；业务文件未显式调用 ApplyButton 不应直接判定未接入。
+- 专业画布、时间轴、世界树、地形工具轨道保留专用绘制/交互逻辑；审计重点为其外壳及可复用基础样式，不强制替换专业实现。
+- 已确认代表入口：XYS 属性编辑器与工作区；XYL 对象/实验工作区；XYR Workflow 面板；XYV Canvas/Timeline；World Scene Tree 与实体工作区导航；Terrain Toolbar/Inspector；Simulation Timeline。
+- 待深审：XYL 节点/图表/表格；XYR 节点卡片/连线/调色板；XYV 图层/曲线/关键帧/资产库；World TreeView 状态；Terrain/Map 注册与工具按钮链；Simulation 运行态树/菜单。
+- 本批不计算覆盖率，不把代表性抽样等同于全系统验收；详细路径与分类见 `docs/XYUI/B02-F06-01-B-production-callsite-mapping.md`。
