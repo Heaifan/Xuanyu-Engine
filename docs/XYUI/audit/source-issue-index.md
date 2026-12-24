@@ -1299,3 +1299,14 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 已确认代表入口：XYS 属性编辑器与工作区；XYL 对象/实验工作区；XYR Workflow 面板；XYV Canvas/Timeline；World Scene Tree 与实体工作区导航；Terrain Toolbar/Inspector；Simulation Timeline。
 - 待深审：XYL 节点/图表/表格；XYR 节点卡片/连线/调色板；XYV 图层/曲线/关键帧/资产库；World TreeView 状态；Terrain/Map 注册与工具按钮链；Simulation 运行态树/菜单。
 - 本批不计算覆盖率，不把代表性抽样等同于全系统验收；详细路径与分类见 `docs/XYUI/B02-F06-01-B-production-callsite-mapping.md`。
+
+## B02-F06-01-C｜专业 UI 深层调用链审计（2026-12-25）
+
+- 审计基线：`d51ec171bc4109ce04f42cdc4fb529a1de2a4d23`。
+- XYL 模型节点卡片/实验节点卡片已见 `EditorControlStyles` 与 `EditorTheme`；实验分析表/图表保留专业数据呈现。发现 `XylExperimentPalette` 使用固定浅色类别/网格/斑马纹资源且无主题切换入口，登记为深色主题兼容性待确认，不直接判缺陷。
+- XYR 积木调色板通过 `EditorContainerLayout`、`EditorTheme`；工具按钮通过 `EditorToolStyles.Configure`。节点类别色/图标为语义编码，保留专业实现；行边框及深色对比度待核。
+- XYV 图层操作按钮通过 `TopToolRow.StyleButton`（EditorToolStyles）及 `EditorGhostButtonStyle`；数值检查器复用 `EditorNumericInput`、`EditorNumericSteps`、`RightRepresentationEditor`；曲线与关键帧保留专业绘制。
+- World 运行态树调用 `EditorNativeTreeLayout.Apply`；Terrain 工具通过 `EditorToolStyles`，检查器通过 `EditorInspectorStyles.Heading` 与 `EditorInspectorRows.Create`。
+- Simulation 运行态树与时间轴已见公共树布局/时间轴 Chrome；Simulation MenuItem 尚需核对应用级 Avalonia 主题样式，不因业务文件无显式样式调用就判定未接入。
+- 当前候选：XYL 固定浅色调色板主题兼容性、XYR 语义色/行边框对比度、Simulation MenuItem 深浅主题覆盖。均待进一步证据，未登记为已确认缺陷。
+- 本批不修改生产源码，不计算覆盖率；详细证据及后续核查见 `docs/XYUI/B02-F06-01-C-specialized-ui-deep-audit.md`。
