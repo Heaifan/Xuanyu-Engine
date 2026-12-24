@@ -12,7 +12,7 @@ internal static class LeftMenuStyle
         var menu = new ContextMenu
         {
             MinWidth = 184,
-            FontFamily = new FontFamily("Microsoft YaHei UI")
+            FontFamily = EditorFontStyles.Ui
         };
         menu.Resources["MenuFlyoutSubItemPopupHorizontalOffset"] = 0d;
         menu.Resources["OverlayCornerRadius"] = EditorControlStyles.Radius;
@@ -40,7 +40,7 @@ internal static class LeftMenuStyle
             Fill = Brushes.Transparent
         },
         InputGesture = shortcut,
-        FontFamily = new FontFamily("Microsoft YaHei UI")
+        FontFamily = EditorFontStyles.Ui
     };
 
     public static Separator Divider() => new()
