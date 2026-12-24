@@ -960,3 +960,24 @@
 | 2026-12-24 | 全量静态复扫 | 补齐反查，修正 I-006、010、015，新增 I-018～024 和重复候选。 |
 | 2026-12-24 | 首轮全维度扫描批次01 | 检查底部日志、诊断、瓦片监视器12个文件；登记 I-017；12个文件标记首轮已检查。 |
 | 2026-12-24 | 初始建立 | 从 XYUI 冻结 HEAD 建立725个 C# 文件清单；录入此前已确认的字体问题证据；未声称其余文件已审计。 |
+
+## R01–R07｜全局工具栏与数值布局修订（2026-12-24）
+
+本轮源码施工已提交，GUI 与 Release 验收仍待本机执行；不得据此标记 GUI PASS。
+
+| 编号 | 源码落点 | 实施记录 | 状态 |
+|---|---|---|---|
+| R01 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 继续统一使用公共工具按钮入口，工具栏按钮保持图标在上、文字在下；图标槽固定 16 DIP，避免路径几何尺寸导致图标视觉高度不一致。 | 源码已提交，待 Release/GUI |
+| R02 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`、`Top/Navigation/TopBar.cs` | 不合并工作区导航与第二行工具按钮高度；保留第一行 36 DIP、第二行 48 DIP 的独立行布局，工具按钮内边距调整为 3 DIP。 | 源码已提交，待 GUI |
+| R03 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 工具按钮内容区内部 Padding 统一为 3 DIP，不把 3 DIP 误用为按钮之间的外部间距。 | 源码已提交，待 GUI |
+| R04 | `Left/SceneTree/LeftTreeRow.cs` | 资源树目录/分类标题及选中态统一 Normal 字重，不再因根层级、目录节点或选中状态加粗。 | 源码已提交，待 GUI |
+| R05 | `Right/Transform/RightTransformEditor.cs`、`Right/Numeric/RightNumberField.cs`、`Right/Numeric/RightNumberField.Input.cs` | 位置、旋转、缩放改为三列 X/Y/Z；轴标签置于输入框上方；每个输入框左侧以对应轴色竖条贯穿输入框完整高度；编辑态仍保留色条。原鼠标拖动、上下键、Enter/Esc 逻辑不改。 | 源码已提交，待 Release/GUI |
+| R06 | `XuanYu.UI/Theme/Buttons/EditorToolStyles.cs`、`Top/Navigation/TopBar.cs` | 第一行工作区导航保持独立高度；第二行图标固定相同 16 DIP 图标槽，不由不同 SVG 几何尺寸撑高或压缩按钮。 | 源码已提交，待 GUI |
+| R07 | `Theme/Interaction/EditorFeedbackStyles.cs` | 为所有 Control 上的 ToolTip 统一设置自定义锚点与边界约束：优先显示在目标下方，空间不足时垂直翻转，并在水平/垂直方向滑动避让屏幕边界。局部显式设置优先级更高。 | 源码已提交，待 Release/GUI |
+
+### 本轮提交
+
+- `87a8d1ec1ea04e44a7ca32de72530c0861ca0ced`：R01/R02/R03/R04/R05/R06 源码首批。
+- `4a0f5fa75206e23d79a5f2870acd2c766e5ef50c`：R05 编辑态保留 XYZ 色条。
+- `cd076c8a1c655f23a0e79dc78053822b5feeccb3`：R07 Tooltip 边界避让。
+- 当前索引更新只记录施工事实；Release、Parser、5+100、SRP、XYT CPU、run 产物同步及 GUI 验收必须由真实执行结果另行登记。
