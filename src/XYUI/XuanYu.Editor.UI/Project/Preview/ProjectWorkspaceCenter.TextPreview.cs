@@ -14,7 +14,7 @@ internal sealed partial class ProjectWorkspaceCenter
         var editor = new TextBox { Text = source.Text, IsReadOnly = true, AcceptsReturn = true,
             TextWrapping = TextWrapping.NoWrap };
         var code = EditorCodeStyles.Wrap(editor);
-        editor.FontFamily = new FontFamily("Cascadia Mono, Consolas, DejaVu Sans Mono, Microsoft YaHei");
+        editor.FontFamily = EditorFontStyles.Code;
         ScrollViewer.SetHorizontalScrollBarVisibility(editor, ScrollBarVisibility.Auto);
         code.Height = Math.Clamp((source.Text.Count(c => c == '\n') + 1) * EditorCodeStyles.LineHeight + 12, 70, 360);
         var hint = Detail(source.Truncated ? "仅展示前 32768 个字符" : "只读 · 可选择复制");
