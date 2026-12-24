@@ -14,7 +14,8 @@ public static class EditorDisplayStyles
     {
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(LabelClass))
         {
-            Setters = { new Setter(TextBlock.FontSizeProperty, 13d),
+            Setters = { new Setter(TextBlock.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(TextBlock.FontSizeProperty, EditorFontStyles.Body),
                 new Setter(TextBlock.ForegroundProperty, EditorTheme.TextMain),
                 new Setter(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center) }
         });
@@ -27,7 +28,8 @@ public static class EditorDisplayStyles
         });
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(HintClass))
         {
-            Setters = { new Setter(TextBlock.FontSizeProperty, 11d),
+            Setters = { new Setter(TextBlock.FontFamilyProperty, EditorFontStyles.Ui),
+                new Setter(TextBlock.FontSizeProperty, EditorFontStyles.Caption),
                 new Setter(TextBlock.ForegroundProperty, EditorTheme.TextSub) }
         });
         app.Styles.Add(new Style(s => s.OfType<ProgressBar>())
