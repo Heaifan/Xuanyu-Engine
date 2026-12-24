@@ -3,16 +3,15 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using Avalonia.Media;
 
 namespace XuanYu.Editor.UI;
 
 internal static class EditorCodeStyles
 {
     public const double LineHeight = 17;
-    public const double FontSize = 12;
-    public const double NumberSize = 11;
-    public static readonly FontFamily Font = new("Microsoft YaHei, Noto Sans CJK SC");
+    public const double FontSize = EditorFontStyles.CodeBody;
+    public const double NumberSize = EditorFontStyles.CodeLineNumber;
+    public static readonly Avalonia.Media.FontFamily Font = EditorFontStyles.Ui;
 
     public static string Number(int line) => line.ToString("D2", CultureInfo.InvariantCulture);
     public static int GutterWidth(int count) => 44 + 8 * Math.Max(0, Number(count).Length - 4);
