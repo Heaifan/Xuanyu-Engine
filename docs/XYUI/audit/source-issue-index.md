@@ -1310,3 +1310,14 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - Simulation 运行态树与时间轴已见公共树布局/时间轴 Chrome；Simulation MenuItem 尚需核对应用级 Avalonia 主题样式，不因业务文件无显式样式调用就判定未接入。
 - 当前候选：XYL 固定浅色调色板主题兼容性、XYR 语义色/行边框对比度、Simulation MenuItem 深浅主题覆盖。均待进一步证据，未登记为已确认缺陷。
 - 本批不修改生产源码，不计算覆盖率；详细证据及后续核查见 `docs/XYUI/B02-F06-01-C-specialized-ui-deep-audit.md`。
+
+## B02-F06-01-D｜主题覆盖与 Map/Terrain 入口核查（2026-12-25）
+
+- 审计基线：`538f3de104a0ececd808ccbbd8c0f39a531fd2f0`。
+- Simulation MenuItem：`EditorApp.Initialize` 已调用 `EditorMenuStyles.Install`；应用级 Menu/MenuItem/ContextMenu 样式已安装。MenuItem 的悬停/按下/禁用视觉仍依赖 FluentTheme/继承，列入 GUI 深浅主题回归，不新增重复实现。
+- XYL：固定浅色类别 Header、Border、Zebra、GridLine 已证实用于实验节点标题与统计表头/网格；类别 Accent 属于语义编码应保留，表面资源登记主题适配候选。
+- XYR：类别语义色保留；Palette 背景已动态使用 EditorTheme，WorkflowRowBorder 固定浅色，登记主题适配候选。
+- Map/Terrain：PageCatalog 五个工作区为 Project、World、Terrain、Simulation、Tools，没有独立 Map PageId；Terrain 页面承载 DEM/地理坐标/分块/LOD/图层工作区。保持现有路由，不新增顶层 Map 工作区。
+- F06-01-A/B/C/D 的源码审计批次均已完成；仍不代表 736 个 XYUI C# 文件逐行审计，不计算未经验证的全局覆盖率。
+- 当前 F06-02 最小整改候选：XYL 固定浅色表面资源主题化、XYR WorkflowRowBorder 主题化；Simulation 菜单进入 GUI 回归。
+- 详细证据见 `docs/XYUI/B02-F06-01-D-theme-map-entry-verification.md`。
