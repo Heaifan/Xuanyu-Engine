@@ -28,6 +28,33 @@ public sealed class test_TransformNumber
         Assert.False(TransformNumber.TryParse(text, out _));
     }
 
+    [Theory]
+    [InlineData(0f, "0.00")]
+    [InlineData(1f, "1.00")]
+    [InlineData(1.234f, "1.23")]
+    [InlineData(-1.234f, "-1.23")]
+    [InlineData(99999.99f, "99999.99")]
+    [InlineData(-99999.99f, "-99999.99")]
+    public void Display_UsesTwoDecimalsAndSupportsRequestedMagnitude(float value, string expected)
+    {
+        Assert.Equal(expected, TransformNumber.Display(value));
+    }
+
+    [Fact]
+    public void Display_NormalizesNegativeZero()
+    {
+        float negativeZero = BitConverter.Int32BitsToSingle(unchecked((int)0x80000000));
+        Assert.Equal("0.00", TransformNumber.Display(negativeZero));
+    }
+
+    [Fact]
+    public void Edit_PreservesRoundTripPrecision()
+    {
+        float value = 19.5722836f;
+        Assert.True(TransformNumber.TryParse(TransformNumber.Edit(value), out float parsed));
+        Assert.Equal(value, parsed);
+    }
+
     [Fact]
     public void Step_ShouldMoveInBothDirections()
     {
