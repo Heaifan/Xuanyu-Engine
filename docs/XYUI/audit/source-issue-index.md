@@ -53,6 +53,10 @@
 | I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 | I-025 | 字号语义 | Top/Navigation/TopMenuBar.cs:79-81 | 关于对话框标题与副标题直接使用20/16 DIP，未引用公共字号令牌 | 按品牌标题层级映射 Hero / Title，保持对话框布局 | 已迁移到 Hero / Title 与 Ui 字体族；待构建与 GUI 验收 |
 | I-026 | 字体族/字号 | Bottom/Status/EditorStatusBar.cs:45 | 状态栏文字直接设置11 DIP，未显式绑定公共字体族 | 使用 Caption / Ui，保持状态栏高度与文本布局 | 已迁移到 Caption / Ui；待构建与 GUI 验收 |
+| I-030 | 字号/字体族 | Theme/Controls/ResourceBrowserTabs.cs:26 | 资源浏览器页签局部硬编码12 DIP，未显式绑定字体族 | 使用 Secondary / Ui | 已迁移到 Secondary / Ui；待构建与 GUI 验收 |
+| I-029 | 字号/字体族 | Theme/Controls/WorkspacePanelHeader.cs:13,22 | 工作区标题辅助文本入口硬编码11 DIP，未显式绑定字体族 | 使用 Caption / Ui，容器标题继续使用 Body | 已迁移到 Caption / Ui；容器标题沿用 Body；待构建与 GUI 验收 |
+| I-028 | 字号/字体族 | Theme/Interaction/EditorFeedbackStyles.cs:22,27,33 | ToolTip、Error、Empty 样式存在局部字号入口，缺少统一字体族 | 映射 Caption / Secondary 与 Ui 字体 | 已迁移到 Caption / Secondary / Ui；待构建与 GUI 验收 |
+| I-027 | 字号/字体族 | Theme/Display/EditorDisplayStyles.cs:17,23,30 | Label / Value / Hint 样式硬编码13/11 DIP，未统一绑定字体族 | 映射 Body / Caption 与 Ui 字体 | 已迁移到 Body / Caption / Ui；待构建与 GUI 验收 |
 
 > 索引中的“已确认问题”只记录已实际读取源码支持的事实；建议项不是已批准的源码修改。后续核对发现问题已消失、误分类或不适用时，必须更新状态与证据，不得静默删除。
 
@@ -891,6 +895,9 @@
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 
 ## 维护记录
+
+| 2026-12-24 | B02-F03 字体体系批次06 | 共享显示样式、反馈样式、工作区标题和资源浏览器页签接入 EditorFontStyles 字体族及语义字号；新增 I-027～I-030。 |
+
 
 | 2026-12-24 | B02-F03 字体体系批次05 | About 对话框品牌标题接入 Hero / Title；状态栏接入 Caption / Ui。新增 I-025、I-026，记录改动及待验收状态。 |
 
