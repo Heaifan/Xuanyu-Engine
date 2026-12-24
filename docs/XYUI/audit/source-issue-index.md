@@ -381,8 +381,8 @@
 | 729 | `src/XYUI/XuanYu.UI/Theme/Properties/Numeric/EditorNumericGestureCore.cs` | 公共 UI 数值交互核心 | F04-04：统一指针捕获、4 DIP 起拖阈值、5 DIP 步进及 Shift/Ctrl 倍率；业务适配器独立处理编辑与提交 | I-022 |
 | 184 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorBreakpointMarker.cs` | 编辑器 UI | 已扫 色11,12,13,25,26,27,28,43 硬色11,12,13 钮15,17,18 排19,20,38,42,52 交30,31,32 | — |
 | 185 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.cs` | 编辑器 UI | 已扫 排15,21,33,75,80,83,84 输16 色21,80 交37,42,85 | — |
-| 186 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionGlyphs.cs` | 编辑器 UI | 已扫 排19,26,32,33,34,35,36,37,41,42,71,78,80,82 色20,27,28,29,30,31,38,39,40,43,44 输45,64,74 钮52,58,63,67 | — |
-| 187 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | 公共选择样式适配 | F04-02：SelectorHeight 引用 EditorControlStyles.Height（28 DIP），圆角引用 EditorControlStyles.Radius；候选行保持 26 DIP | I-045 |
+| 186 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionGlyphs.cs`（原路径：`XuanYu.Editor.UI/Theme/Selection/EditorSelectionGlyphs.cs`） | 公共 UI | F04-05：原生选择控件 glyph 与 RadioButton/ToggleSwitch 全局样式；100 行 | — |
+| 187 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.cs`（原路径：`XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs`） | 公共 UI | F04-05：ComboBox 统一 28 DIP、字体/圆角/候选项样式；ApplyCombo 保留兼容入口 | I-045 |
 | 188 | `src/XYUI/XuanYu.Editor.UI/Theme/Styles/EditorContainerStyles.cs` | 编辑器 UI | 已扫 排12,43,55,56,57,58 色19,23,27,59,60,63,64,65,66,71,72,73,74,75,76,77 字44,49 钮53,69 | — |
 | 189 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineChrome.cs` | 编辑器 UI | 已扫 排11,22,28,30,49,57,58,59,61 钮26,47,54,56,66,68 色29 交62,63,70 | — |
 | 190 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineScroll.cs` | 编辑器 UI | 已扫 排14 | — |
@@ -1030,7 +1030,7 @@
 | 文件 | 变更 | 状态 |
 |---|---|---|
 | `XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 从 Editor.UI 迁入 XuanYu.UI；保留 Fluent 模板 glyph 13×13 与 24 DIP 行高适配 | 源码已提交，待 Release/GUI |
-| `XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | ComboBox 标准高度改为引用 EditorControlStyles.Height（28 DIP），圆角复用公共 Radius；候选行 26 DIP 不变 | 源码已提交，待 Release/GUI |
+| `XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.cs` | 从 Editor.UI 迁入公共程序集；ComboBox 统一 28 DIP、Ui 字体、Body 字号、圆角与候选项 | 源码已提交，待 Release/GUI |
 | `XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 输入框高度/字体/内边距与单位文字统一公共令牌；步进按钮复用 CreateStepButton | 源码已提交，待 Release/GUI |
 
 本批新增 I-045，记录已修复的尺寸冲突；I-019/I-020/I-022 仍待 F04-04 处理。未执行本机 Release、Parser、5+100、SRP、XYT CPU、run 或 GUI 验收，不标记通过。
@@ -1159,3 +1159,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 正常拖动、倍率切换及释放行为均通过；I-059 GUI 验收 PASS。
 - I-051：用户补充确认 XYS JSON 与 XYV SVG 代码编辑器 Tab 插入/缩进已在此前完成 GUI 验收，状态修正为 PASS，不再列为待验收。
 - 本记录只更新用户明确报告的验收结果，不推定本批其他尚未报告的 Parser、5+100、SRP、XYT CPU 或全局 GUI 门禁状态。
+
+## B02-F04-05｜全局选择与布尔控件统一（2026-12-24）
+
+- 将 `EditorSelectionStyles` 与 `EditorSelectionGlyphs` 从 `XuanYu.Editor.UI` 迁入 `XuanYu.UI` 公共程序集；保留原命名空间、公共类型名、`Install` 与 `ApplyCombo` 调用兼容。
+- ComboBox 与 ComboBoxItem 补齐公共 UI 字体族/字号；保留 28 DIP 控件高度、26 DIP 候选行、主题状态与动态宽度策略。
+- RadioButton、ToggleSwitch 增加全局字体、字号、最小行高、内边距与垂直对齐；保留既有 Fluent 模板 glyph 调整和状态资源。
+- CompactCheckBoxTheme 补齐公共字体、字号与垂直对齐；保留 13×13 glyph、24 DIP 行高。
+- XYL 实验布尔输入由 true/false ComboBox 改为 CheckBox；读取仍映射为 XylValue Boolean，不改实验数据协议。
+- 多选与分段选择：本轮定点审查未确认现有生产调用点，不新增闲置包装器；后续出现真实业务调用时按冻结的 Popup + CheckBox / 原生互斥 Button 组合接入。
+- 本批源码已提交；待本地 Release、Parser、5+100、SRP、XYT CPU、run 同步及 XYL GUI 验收。Slider / Range Slider 留待 F04-06。
