@@ -11,7 +11,7 @@ internal sealed partial class XylObjectPanel
     {
         var box = new TextBox { Text = current(), MinWidth = 0, FontFamily = EditorFontStyles.Ui, FontSize = EditorControlStyles.FontSize,
             Padding = inspector ? EditorControlStyles.Padding : new Thickness(4, 0), BorderThickness = inspector ? new Thickness(1) : new Thickness(0),
-            BorderBrush = EditorTheme.Border, Background = inspector ? EditorTheme.InputBg : Brushes.Transparent,
+            Background = inspector ? EditorTheme.InputBg : Brushes.Transparent,
             CornerRadius = EditorControlStyles.Radius, FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal };
         box.Resources["TextControlBackground"] = inspector ? EditorTheme.InputBg : Brushes.Transparent;
         box.Resources["TextControlBackgroundPointerOver"] = inspector ? EditorTheme.InputBg : Brushes.Transparent;
