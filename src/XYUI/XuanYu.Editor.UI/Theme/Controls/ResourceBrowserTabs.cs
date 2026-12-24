@@ -23,7 +23,8 @@ internal sealed class ResourceBrowserTabs : Grid
             EditorControlStyles.ApplyButton(button);
             button.Height = button.MinHeight = 26; button.MinWidth = 0; button.Padding = new Thickness(2, 0);
             button.HorizontalContentAlignment = HorizontalAlignment.Center;
-            button.FontSize = 12;
+            button.FontFamily = EditorFontStyles.Ui;
+            button.FontSize = EditorFontStyles.Secondary;
             button.CornerRadius = new CornerRadius(0); button.BorderThickness = new Thickness(0, 0, 0, 2);
             button.HorizontalAlignment = HorizontalAlignment.Stretch;
             button.Click += (_, _) => _select(index);
