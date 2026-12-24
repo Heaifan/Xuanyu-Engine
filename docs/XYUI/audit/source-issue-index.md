@@ -1175,3 +1175,13 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - 首轮 Release 暴露公共迁移遗漏：`EditorSelectionStyles` 的 SelectorHeight/ItemHeight/DropDownHeight/SelectorRadius/ApplyCombo，以及 `EditorSelectionGlyphs` 类型、CreateDropDownIcon/Install 仍为 internal，导致 Editor.UI 21 个 CS0117/CS0122 编译错误。
 - 已将原有跨程序集调用所需的成员恢复为 public；不改调用点、不改控件行为与布局。
 - 修复提交后必须重新执行 Windows Release，确认 21 项编译错误全部消失，再进行 GUI 验收；本记录不代表构建已通过。
+
+## XYUI-C02｜RadioButton 公共组件施工记录（2026-12-24）
+
+- 基于 Avalonia 原生 `RadioButton`，不自建选择状态机制。
+- 新增 `EditorRadioButtonStyles`，由既有 `EditorSelectionGlyphs.Install` 安装；继续复用既有 Fluent 模板 glyph 尺寸调整（外环 13×13 DIP、内点 5×5 DIP）。
+- 全局样式设置最小行高 24 DIP、公共字体/字号、左右 Padding 4 DIP、HorizontalAlignment=Stretch、HorizontalContentAlignment=Left、垂直居中。
+- 通过 Stretch 使 RadioButton 占据父布局分配的整行宽度，整行成为原生控件命中区域；不添加透明覆盖层或自定义事件转发。
+- 保留原生 GroupName 互斥、键盘及可访问性语义；实际键盘行为须由 Avalonia 控件测试/GUI 回归确认。
+- 本批未发现 RadioButton 真实生产调用点，因此不创建假业务入口；公共组件定义完成后等待真实系统接入。
+- 源码已提交；待本机 Release、Parser、5+100、SRP、XYT CPU、run 同步及后续真实生产 GUI 验收。
