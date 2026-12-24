@@ -36,8 +36,8 @@ internal sealed partial class TopToolRow
         Divide(_terrain);
         _undo = Add(_terrain, "撤销", _wb.UndoTerrain);
         _redo = Add(_terrain, "重做", _wb.RedoTerrain);
-        ToolTip.SetTip(_undo, "撤销地形操作");
-        ToolTip.SetTip(_redo, "重做地形操作");
+        AttachTooltipHost(_terrain, _undo, "撤销地形操作");
+        AttachTooltipHost(_terrain, _redo, "重做地形操作");
         Divide(_terrain);
         _grid = Add(_terrain, "网格", () => _wb.SetTerrainGridEnabled(!_wb.TerrainGridEnabled));
         _contours = Add(_terrain, "等高线", () => _wb.SetTerrainContoursEnabled(!_wb.TerrainContoursEnabled));
@@ -51,13 +51,26 @@ internal sealed partial class TopToolRow
     {
         var button = Add(_terrain, label, () => _wb.SelectTerrainToolGroup(group));
         _groups.Add(group, button);
-        ToolTip.SetTip(button, group switch
+        AttachTooltipHost(_terrain, button, group switch
         {
             TerrainToolGroup.Generation => "地形生成工具",
             TerrainToolGroup.Sculpt => "地形雕刻工具",
             TerrainToolGroup.Evolution => "地形演化工具",
             _ => $"{label}工具（暂未开放）"
         });
+    }
+
+    private static void AttachTooltipHost(StackPanel panel, Button button, string tip)
+    {
+        var index = panel.Children.IndexOf(button);
+        var host = new Border
+        {
+            Background = Avalonia.Media.Brushes.Transparent,
+            Child = button
+        };
+        ToolTip.SetTip(host, tip);
+        panel.Children.RemoveAt(index);
+        panel.Children.Insert(index, host);
     }
 
     private void RefreshTerrain()
