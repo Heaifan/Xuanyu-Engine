@@ -21,7 +21,7 @@ internal sealed partial class TopToolRow : Border
         Background = EditorTheme.PanelHeaderBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(0, 1, 0, 0);
-        Padding = new Thickness(8, 2);
+        Padding = new Thickness(8, 0, 8, 1);
         BuildProject(scene); BuildWorld(); BuildTerrain();
         BuildSimulation(simulation); BuildTools();
         var panels = new Grid { ClipToBounds = true };
