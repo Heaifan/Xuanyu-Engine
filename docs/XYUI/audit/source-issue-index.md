@@ -55,6 +55,7 @@
 | I-054 | 数值单位外置/双层边框 | `EditorNumericInput.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs` | 单位后缀与步进按钮未处于同一完整控件外框；世界变换与通用数值输入使用不同外层组合。 | 使用共享 CreateFrame，将减号、数值、单位、加号组合为单一外框；保留轴色条和业务手势。待 Release 与全局 GUI 验收。 |
 | I-055 | XYL 检查器字体与文本框视觉脱离公共样式 | `XylObjectPanel.Inspector.cs`；`XylObjectPanel.Editing.cs` | Detail TextBlock 未指定公共字体；Field 对所有输入主动设置透明背景及零边框，导致检查器编辑框没有统一边框，视觉与地形/变换字段不一致。 | Detail 接入 EditorFontStyles.Ui/Body；检查器 Field 使用公共输入背景、边框、圆角、字号和字体；工作表行内编辑保持原有无边框外观。源码已提交，待 Release/GUI 验收。 |
 | I-056 | XYL float64 属性未采用公共数值输入 | `XylObjectPanel.InspectorFields.cs`；`XylObjectPanel.Editing.cs`；`EditorNumericInput.cs` | XYL 属性编辑器将 float64 与字符串字段统一创建普通 TextBox，缺少步进按钮、数值右对齐及单位后缀组合；boolean 也未按类型区别输入语义。 | float64 使用 EditorNumericInput.Wrap，步进后复用原属性提交路径；单位以内嵌后缀呈现；boolean 保留普通字段/类型语义，不套用数值步进。源码已提交，待 Release/GUI 验收。 |
+| I-057 | compact 变换数值字段绕过共享外框 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 世界/地形变换 X/Y/Z 字段传入 compact=true；旧 compact 分支直接使用透明 surface，不创建共享数值 Frame，导致位置、旋转、缩放仍无外框及步进按钮。 | compact 保留轴标签上置、轴色条与紧凑三列布局，但改用共享 CreateFrame；窄列使用紧凑按钮列宽，数值编辑、拖动、上下键、Enter/Esc 和 scrub 事务保持原路径。源码已提交，待 Release/GUI 验收。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -325,7 +326,7 @@
 | 131 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Rows.cs` | 编辑器 UI | 已扫 交13 字23 硬字23 色25 | — |
 | 132 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/TerrainUiGlyphs.cs` | 编辑器 UI | 已扫 排14,15,27,28 色18,31 | — |
 | 133 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/Geographic/RightGeographicPositionEditor.cs` | 编辑器 UI | 已扫 输12,13,45,46 字14,41 硬字14,41 排24,34,40,43,55,58,71,74,78 钮29,30,31 交30 色41 险85,86 | — |
-| 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | F04-02 补充修复：Transform 属性名称列 74→44 DIP，为 XYZ 数值列释放宽度；F04-05 采用共享一体式数值 Frame | I-046、I-054 |
+| 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | F04-02 补充修复：Transform 属性名称列 74→44 DIP；F04-05-H03 保留 XYZ 上置轴标签与色条，compact 数值框接入共享 Frame | I-046、I-054、I-057 |
 | 135 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/TransformEuler.cs` | 编辑器 UI | 已扫 输1 | — |
 | 136 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightInspectorTabs.cs` | 编辑器 UI | 已扫 钮10,11,27 排23,24 交32,33 字58,59 硬字58,59 | — |
 | 137 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightPreviewInspector.XysFields.cs` | 编辑器 UI | 已扫 排21,35,41 交38,45,54,61 字40,53 硬字40,53 输44,53 | D-002 |
@@ -1122,3 +1123,15 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - boolean 仍采用原有布尔文本编辑与类型下拉，不添加无意义的数值步进；名称、单位、描述继续使用普通文本输入。
 - 新增 I-055（字体/边框脱离公共样式）、I-056（float64 未采用数值输入）。
 - 本批源码已提交；Parser、5+100、SRP、Release、XYT CPU、run 同步及 GUI 仍待本机验证。
+
+
+## B02-F04-05-H03｜compact 变换数值字段全局接入（2026-12-24）
+
+截图复核确认世界/地形对象属性中的位置、旋转、缩放仍无统一外框。根因不是构建缓存：`RightTransformEditor.VectorRow` 将三个轴字段设为 `compact:true`，而 compact 布局旧分支直接把透明 Surface 放入网格，跳过 `CreateStepper` 与共享 `EditorNumericInput.CreateFrame`。
+
+修正：
+- compact 模式继续保留轴标签位于输入框上方、三列 XYZ、轴色条贯穿输入区域的既有 R05 冻结布局。
+- compact 与标准数值字段统一调用 `CreateStepper` / `EditorNumericInput.CreateFrame`，不再绕过公共控件。
+- 共享 Frame 为 compact 模式采用较窄按钮列与按钮尺寸，适配三轴并排空间；标准字段外观及尺寸不变。
+- 既有输入显示/编辑、拖动手势、键盘上下步进、Enter/Esc、scrub 事务与业务回调不变。
+- 新增 I-057。源码提交完成；仍需 Windows Release、5+100、SRP、XYT CPU、run 同步及 GUI 验收。
