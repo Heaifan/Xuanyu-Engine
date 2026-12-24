@@ -15,7 +15,7 @@ internal sealed partial class SimulationTimelinePanel
             $"#{index + 1} · Tick {item.Tick}").ToArray(), HorizontalAlignment = HorizontalAlignment.Stretch };
         var rows = new StackPanel();
         var outputs = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-            FontFamily = new FontFamily("Consolas"), MinHeight = 110, MaxHeight = 200 };
+            FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody, MinHeight = 110, MaxHeight = 200 };
         ScrollViewer.SetVerticalScrollBarVisibility(outputs, ScrollBarVisibility.Auto);
         var content = new StackPanel { Width = 460, Spacing = 10, Children = {
             DetailHeading($"选中位置 · {hits.Count} 条执行记录"), picker,
