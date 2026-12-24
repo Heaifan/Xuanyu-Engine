@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Media;
 using Avalonia.Styling;
 
@@ -22,6 +23,14 @@ public static class EditorFeedbackStyles
                 new Setter(ToolTip.FontFamilyProperty, EditorFontStyles.Ui),
                 new Setter(ToolTip.FontSizeProperty, EditorFontStyles.Caption) }
         });
+        app.Styles.Add(new Style(s => s.OfType<Control>())
+        {
+            Setters =
+            {
+                new Setter(ToolTip.PlacementProperty, PlacementMode.Custom),
+                new Setter(ToolTip.CustomPopupPlacementCallbackProperty, PlaceTooltip)
+            }
+        });
         app.Styles.Add(new Style(s => s.OfType<TextBlock>().Class(ErrorClass))
         {
             Setters = { new Setter(TextBlock.ForegroundProperty, EditorTheme.Error),
@@ -43,5 +52,15 @@ public static class EditorFeedbackStyles
                 new Setter(Window.ForegroundProperty, EditorTheme.TextMain),
                 new Setter(Window.FontSizeProperty, EditorControlStyles.FontSize) }
         });
+    }
+
+    private static void PlaceTooltip(CustomPopupPlacement placement)
+    {
+        placement.Anchor = PopupAnchor.Bottom;
+        placement.Gravity = PopupGravity.Bottom;
+        placement.ConstraintAdjustment = PopupPositionerConstraintAdjustment.FlipY |
+            PopupPositionerConstraintAdjustment.SlideX |
+            PopupPositionerConstraintAdjustment.SlideY;
+        placement.Offset = new Point(0, 8);
     }
 }
