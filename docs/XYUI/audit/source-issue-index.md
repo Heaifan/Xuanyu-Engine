@@ -32,759 +32,864 @@
 | I-003 | 重复字体族 | Theme/Timeline/EditorTimelineSurface.cs:11；Theme/Timeline/View/EditorTimelineView.Render.cs:11 | 时间轴两处各自创建 Microsoft YaHei UI Typeface | 收敛为公共时间轴字体资源 |
 | I-004 | 字号语义 | Theme/Composition/EditorInspectorStyles.cs:27,52-53 | 属性检查器存在12 DIP说明文字及13 DIP标题、SemiBold | 使用公共字号/字重语义，保留层级 |
 | I-005 | 字号语义 | Theme/Container/EditorNativeTreeLayout.cs:52,62-63 | 资源树正文13 DIP、分类标识10 DIP | 归入正文/徽标语义，不合并字号 |
-| I-006 | 字号语义 | Theme/Properties/EditorUnitPicker.cs:37,67,75 | 单位选择器使用10/11/12/13 DIP 多级文字 | 统一语义令牌，保留层级 |
+| I-006 | 字号语义 | Theme/Properties/EditorUnitPicker.cs:37,67,75 | 单位选择器使用11/12/13 DIP 多级文字 | 统一语义令牌，保留层级 |
 | I-007 | 字体族 | Theme/Properties/Formula/EditorFormulaEditor.cs:29 | 公式编辑器单独指定 Microsoft YaHei | 迁移到公共字体族资源 |
 | I-008 | 字重语义 | Theme/Properties/Formula/EditorFormulaEditor.Layout.cs:35 | 公式编辑器标题局部指定 SemiBold 与12 DIP | 使用公共标题语义 |
 | I-009 | 重复字体族 | Left/SceneTree/LeftSceneTree.cs:35；LeftTreeRow.cs:10；LeftWorkspacePanel.cs:8；Left/Editing/Menus/LeftMenuStyle.cs:15,43 | 场景树/工作区/菜单重复指定 Microsoft YaHei UI，树行还存在 TreeFont 局部字段 | 统一字体族入口，保留树节点动态字重 |
-| I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs:39；Dataset.cs:14,55；LeftTerrainPanel.cs:16,18 | 地形面板局部设置 Microsoft YaHei UI，并分散使用10/12 DIP | 统一公共字体族与字号语义，保留地形信息层级 |
+| I-010 | 字体族/字号 | Left/Terrain/LeftTerrainPanel.Rows.cs:39；Dataset.cs:14,55；LeftTerrainPanel.cs:16,18 | 地形面板局部设置 Microsoft YaHei UI，并分散使用12 DIP | 统一公共字体族与字号语义，保留地形信息层级 |
 | I-011 | 字号语义 | Right/Numeric/RightNumberField.cs:37,44,53；Stepper.cs:20 | 数值控件坐标轴/单位使用11 DIP，数值输入依赖旧控件字号入口 | 迁移公共字号语义，保持数值交互与布局 |
 | I-012 | 字号语义 | Right/Representation/RightRepresentationEditor.Layout.cs:34,45,69 | 资产标签与说明使用11 DIP，正文依赖 EditorControlStyles | 迁移公共资源 |
 | I-013 | 字体族 | Project/Preview/ProjectWorkspaceCenter.TextPreview.cs:17 | 文本预览指定 Cascadia Mono、Consolas、DejaVu Sans Mono、Microsoft YaHei 回退序列 | 集中管理跨平台代码字体回退，不改变顺序，除非专项验证 |
 | I-014 | 字号语义 | Project/Inspector/ProjectWorkspaceInspector.cs:41,96 | 检查器标题14 DIP、说明12 DIP | 保留14 DIP标题层级并统一令牌 |
-| I-015 | 字号语义 | Right/Inspector/RightObjectHeader.cs:33-34,65 | 对象头部使用12/11/19 DIP；19 DIP为突出层级 | 建立对象标题专用语义，不降为普通正文 |
+| I-015 | 字号语义 | Right/Inspector/RightObjectHeader.cs:33-34,65 | 对象头部使用12/11/19 DIP；19 DIP 仅用于回退图形 ◇ | 区分标题与图形回退 |
 | I-017 | 字号/重复定义 | Bottom/Console/LogPanel.Layout.cs:33,55；Bottom/Floating/TileMonitorWindow.Controls.cs:18；TileMonitorWindow.cs:16；Bottom/Monitor/LogPanel.TileMonitor.cs:17 | 多处局部硬编码11 DIP，覆盖日志页签/按钮、监视器数值和入口按钮；目前缺少语义令牌关联 | 后续按用途映射辅助文字/紧凑按钮，避免仅按相同数值合并 |
 | I-016 | 字体族/字号 | Bottom/Console/LogPanel.cs:22,27,57-58 | 日志内容使用 Consolas 等宽字体，字号11/12 DIP；搜索控件等使用11 DIP | 集中管理等宽字体与日志字号，保留代码可读性 |
+| I-018 | 日志复制 | 002:55–66、003:18–28、006:21–22 | 性能和调试页仍显示复制按钮，复制读取 _rows，而这两页重建时提前返回，可能复制上个文本页内容。 | 限定文本页显示或按当前视图复制，切换页签验证。 |
+| I-019 | 地形单位 | 123:30–33、125:46–54、182:21–23 | 强度和衰减标签为 %，共用入口固定传 m，包装器显示该后缀。 | 按字段传单位，核对半径和百分比。 |
+| I-020 | 种子步进 | 125:46–54、126:12–19、183:9–12,22–26 | 随机种子用浮点 0.1 步进并显示 m，提交却只接受整数，单步后可能无法应用。 | 改用无单位整数步进，验证拖动、方向键与提交。 |
+| I-021 | SVG 重复 | 007:12–22、068:14,67–74 | 两处各自缓存几何，读取 SVG path 并解析路径。 | 核对资源键和缺失资源行为后再共享解析。 |
+| I-022 | 数值手势重复 | 106:57–65、107:19–36、181:21–44 | 两套实现都有横拖阈值 4 和上下键调值。 | 对照撤销、编辑态和提交时机，保留业务差异。 |
+| I-023 | XYL 分页重复 | 441:12–20、443:68–76 | 页数、越界限制、翻页按钮与数据切片相同。 | 共同维护分页逻辑，验证首尾页。 |
+| I-024 | 空源码 | 635（空 blob） | XysPanel.TreeRows.cs 为零字节，无可审内容。 | 检查是否有意占位，暂保留。 |
 
 > 索引中的“已确认问题”只记录已实际读取源码支持的事实；建议项不是已批准的源码修改。后续核对发现问题已消失、误分类或不适用时，必须更新状态与证据，不得静默删除。
 
+## 全量静态扫描 · 2026-12-24
+
+基线同上。725 份内容全部读取，共 43967 行，724 份非空，635 为空。原首轮 12 份也按同一规则复扫。只核实了问题表所列证据，未做逐行人工验收、编译或 GUI 验证。位置采用文件编号和基线行号，移动后按符号复核。
+
+- 字、钮、输、排、色、交、险分别表示字体、按钮、输入选择、布局尺寸、主题颜色、交互与可访问性、异常或异步等待等关键词。硬字、硬色标出直接赋值或构造等优先复核位置。数字为行号。所有非空文件均未超过 100 行，职责划分仍需结合业务判断。
+- 关键词命中仅供定位，可能包含字符串和公共定义，未命中也不能排除间接调用或运行时问题。问题表为已核实源码事实，全部待处理或复核。
+- D 为重复候选。忽略导入、命名空间、独立括号和整行注释，归一常见字符串与数字后匹配连续 5 行、至少 125 字符，合并重叠段，排除 279 的连续配置数据。相同声明不代表应合并。
+
+- D-001 项目树快照刷新 052:19–23、059:20–24
+- D-002 检查器组件展示 121:47–52、137:20–25
+- D-003 工具栏专业选择器 206:13–19、217:22–28、219:20–26、229:22–28
+- D-004 资产保存入口 402:43–48、527:68–73
+- D-005 XYL 图表分页（I-023） 441:12–20、443:68–76
+- D-006 实验复制标签布局 547:23–28、547:40–45
+- D-007 XYS 选择按钮配色 601:78–83、643:58–63
+- D-008 XYS 表格行布局 641:46–53、645:66–73
+- D-009 视口定时器声明 663:19–25、684:20–26
+- D-010 视口事件声明 677:20–26、679:14–20
+
+## 控件反查
+
+按标识符列出文件号和行号。
+
+- **ActionButton** 171:53 204:51 298:39,41 305:42,43,67 367:67,69,77,80 384:27 603:65,71 604:73,84 613:30,31 614:56,66 704:31,32
+- **AddButton** 112:28,29,30,40
+- **AnalysisButton** 441:16,18 443:72,74 445:18,26 447:11,12,13,14,22 448:31 449:16,18,20,22 451:12,34,36,38,42 505:59,63,64 506:18
+- **ApplyButton** 004:33 008:23 029:20,31 031:20,21,50 081:17,43 087:37 091:56 092:28 097:73 099:40,58 104:75 108:33 116:78 136:27 161:34 163:12,31 166:46 167:23 171:66,69 184:18 201:39 202:37 210:41,59 211:44 214:26,37 223:65 368:56 390:36 392:28 394:24 395:34 396:75 574:78 575:50 587:37 595:41,74 604:23 694:43 722:13,45,47 723:75
+- **AutomationProperties** 081:19 157:82 166:53 171:44 184:31 189:63 202:44 211:48 362:64 368:63 421:54 512:43 656:80 660:58 722:42
+- **Border** 001:11,38,53 002:37 017:9,17 022:29 023:50 029:26 056:11 069:10 070:43,57,59 071:6,26 075:12,13 076:15,16,56,63 078:10,26,29,35,46,48 085:22 086:11,21 091:29 092:22,58,72,75 096:18,23 097:11,24,46 098:66 099:26 101:9,19 104:7,17,58 105:11,60,63,69,73,74,75 106:82 116:71,80 118:46 122:14,16,17,53,55,57,82 123:13 129:8,24,29,32 139:7,25 140:6,74 142:71 152:9,10 154:50 157:33,46,47 160:24 161:11,14,18,26,28,41,45,47 162:60,69 163:10,21 164:30,34 165:33 166:39,40 167:46 168:18,20,27,31 169:35 170:46 171:13,21,22,28,48,49 172:18 173:15,47 174:30,47 176:78 177:35,36 178:17,18,30 186:27,38,77 187:22,23,24,31,84 188:19 191:12,13 194:73 196:10 198:40 199:11,20 210:46 211:22,24,34,37 223:11,22 249:75 263:24 265:9,26,28 271:10 289:36,59 291:33,34 292:20,28,60 312:9,12 327:14 334:51,56,57 353:24 357:48 361:16,77,84 362:31,51 365:25 367:25,26 368:17 369:18,36,40 371:15 372:76,80 373:23,52,53,68,69,70,71,72,73 379:9,10 380:9 382:81,82 390:26,47,48 392:70,71 395:11 401:43 404:13,27,32,33,35,37 406:13,21,42,49,56,66,71 408:11 409:9,11,12,21,22 410:13,28,29,77 413:19,20 414:40 418:72,78,79,82 421:11,34,36 427:25,34,35,42,54,64 431:24 433:44,56 435:29 438:21,40,54,56 444:56 446:47 449:81 451:51 453:16,61,67 454:11,33,35 455:48,58 456:19,21 460:13 461:7,9,11 463:56 466:10,15 467:55 468:48 469:15 475:45,86 479:48 494:72 501:24,30,48 503:27,35,36,46,50 504:45,46 511:57 512:12,27,31 514:75 522:27,39 524:8,9,10,11,16,17 528:29 529:8 531:20 532:66 536:21,77 539:61 540:40,44 541:14,18,33,35,68 549:10,48 550:8 552:89 553:12,15,19,24,29,36,40,43,45 554:38 556:13,26 562:13,57,59 569:62 572:16 574:16,43 575:13 578:12,15,19 579:46,50 580:10 581:50,56,65,70,88,92 584:13,30 587:22,23 589:9,59,60 590:24 591:22,23 592:43 593:31,32 595:52,71,80 596:28,29,71 601:20,21,42,51,88 606:43,45 621:38,41 629:14,25,36,37 630:37,43 631:23 632:11 640:35 641:29,31 642:67 643:20,28,64 644:18,19 645:26,28 646:29,32 650:29,31,70,72 651:21,22,34 657:15,32 658:12 663:50 669:18,46 693:14,23,27 696:10,22 699:17,27 702:16 716:41 718:11,42 722:59,93 723:20,25,26,35,36 724:11,30
+- **Button** 001:37 002:29,55 004:19,39,40,42 008:10,11,12,13,14,20,22 012:15 029:19,29,30 031:18,19,49 034:11 057:12,21 058:21 070:8 081:12,14,23,43 087:35 091:55 092:25,27 097:72 099:33,39,47,57 103:12 104:72,74 108:30,32 112:32,42 114:15 115:23,27 116:16,44,58,76 118:18,29,41,45 119:39 123:38,60 125:28 126:14,26,44 133:29 136:10,11 157:75,77 160:44,50,59 161:32 163:10,30 166:44,46 167:9,16,22,35,36 170:32,43 171:36,53,55,60 175:17,19,30,32 177:34 179:69,71 182:19,27,35,37 184:15,17 188:53,69 189:26,47,54,66,68 200:75 201:15,38,70 202:22,23,24,34,36 210:35,37,58 211:41,43 214:25,34,35,36 217:12,16,31 218:9 219:12,16,29 222:13,14,15 223:56,58,65,69 224:7 225:10,11 226:11,12,13,14,15,38,40 229:12,16,31 254:36,37,38,60 265:17,20 279:36,49 285:27,28 286:8 287:44,48 288:42,55 289:48,58,66 290:25 291:62,64 296:36,58,60 299:21,25,38,63 304:14,56 305:9,30,60 309:15,20,21,22,23,24,65 314:22,24 322:22,36 323:7 329:7 330:16,21 331:10 333:10 334:13 353:28,38 358:11,41,43,54 362:56,60 364:10,14,15 365:22,29,35,45 367:14,33 368:26,27,54 371:20,21 372:13 373:12,50,66 376:31 377:7,11,13,21,30,48 380:17,19,20,22,83 382:86 390:32,58,60 392:28 393:9,21,22 394:24 395:18,29,30,31,32,33,34 396:21,26,27,28,74 397:10,11,12,16,17 398:24,26 399:35,37 400:16,28,29,36 401:32,33,34,35,39,54 404:24 406:17,33,34 415:13 418:13,23,25 421:22,40,42,45,47,56,62 422:30,35 427:60 431:34,43 438:37 440:9,15,24,39 441:28 446:38 448:41 451:12 456:13 472:76 479:44 500:11,20 503:12,14 504:13 506:18 507:55,56 512:36,38 517:11 518:13 522:38 527:15 541:15,22 542:51,53 548:17 549:15,38,44 550:18 552:17,81,83 556:63 558:51 563:15,18 566:27,47,71 571:16 572:19,20 574:76,78 575:49 577:15,17 580:30,32 581:91 583:13,20 587:20,34,36 588:28 590:55,80 592:19 593:11 594:65 595:40,65,74 604:22 613:37,49 619:22 628:33 629:21 631:28,35,43 632:26 658:22 660:37,55,57 671:12,14,66,68 693:15 694:42 719:7 720:8 721:7 722:11,45,55,68,77,78,79,82 723:39,43,44,45,46,47,48,49,75 725:7,15
+- **Canvas** 018:32 147:42 149:43,50,54,66,67 184:38,45,54 186:79 231:60,61 288:30 594:33,41 666:8 669:10 722:94
+- **CheckBox** 001:33,35 019:20 029:16 058:21 096:49 110:13 112:14 120:41 123:54 127:29 137:44 138:57 165:17,21,22,23,24,27,30 227:12,22 228:39 309:18 448:21,23 467:12,41 472:21 523:81 605:40 622:28 652:38
+- **ComboBox** 001:32 038:17,39 056:16 057:13,28 058:21 096:44,45,47 110:12 115:19,20 116:44,58,63 133:13,46 175:9,11 186:45 187:45,48,49,50,51,52,53,54,74 206:32,34 208:14 218:10 222:8 254:19 278:9 279:27 285:14,85 290:12 296:25 298:34 299:27 301:13 305:36 309:19 322:21,28,34 392:16 394:14 396:13 423:22 432:20 442:59,61 457:35 472:28 473:40 474:33 508:56 517:61 549:14 571:15 581:91 583:18 599:11,18 603:28,33 604:18 605:46 611:22 614:24,26 619:65 622:35 652:44 661:57 662:28
+- **ConfigureCurveMaxButton** 323:11 330:43
+- **ConfigureTopButton** 364:18,21 377:13,21,23,26,27,30,33,48 382:38,39
+- **ContextMenu** 020:20 023:10,12 024:8,10,15,22,24 025:9,25,37 027:10 030:27 034:41 045:10,52 058:57 064:36,77 065:14 067:41,76 071:11,31 075:33 077:8,10 078:51 079:14,68 081:47 173:43,45,46,47,48,49,50,51 293:16 299:48 300:48 305:28 357:47,70 407:33,37,38,41 427:67,69 433:44,62 440:28 454:41,51,54 458:9,21,22 465:38,49,50 494:54,55 531:10,16,17 580:12,29 601:84 619:34,35 626:51 633:48 634:10,48 636:29 637:48 645:56 661:43
+- **CreateButton** 184:15 563:15
+- **DetailButton** 291:39,40,41,62
+- **DockPanel** 104:22,23 114:32,34,38 136:8 353:32,33
+- **DrawingButton** 358:20,41
+- **DropDownButton** 175:17 549:41
+- **EditorNumericGesture** 181:7 182:29
+- **EditorNumericInput** 125:54 182:10 183:33,34,35,36 276:37 582:14,16
+- **EditorNumericSteps** 125:54 183:7 276:37 516:51 582:15,17 622:47
+- **Expander** 398:41
+- **Flyout** 185:14 365:32 441:29 446:39 448:28,42
+- **FontFamily** 001:22,27,57 022:19,43 023:15,43 067:35 070:10,29 071:8,16 078:39 094:17 155:15,22,35 177:29 191:11 196:11 271:11 312:16,75 327:15 338:60 369:20,33 371:12 392:22 394:18 403:10 475:13,79 520:11 550:14 658:21
+- **FormulaButton** 557:21 559:31 560:21 574:31,76 575:43 584:56 590:77
+- **GraphButton** 514:37,59,62 516:53,55,56 517:21,29,52 518:21,24 527:31,32 536:18 541:22,38,39,40,41,42,43,44,57
+- **Grid** 002:15,16,70,72 004:9,10,29,46,47,48,49 008:34,42 009:33,35,36 012:9,24 016:10,31,32 017:22,27 022:15,53 029:21,22 046:18,20 056:47,48 059:37 062:47,80,82 064:30 065:12,27 070:37,44,50,52 071:34,36 073:55,57 078:12,17,20,21,33,36,38,42 081:39,40,41 086:23,25 091:14,30,40,44,49,66,67 092:18,20,21,39,46,64,70 094:22,25 095:14,46 096:52,56 098:43,45 099:19,23,24,52,54,56 101:37,42 104:62,67 105:9,80 108:9,11,14,15,23 110:68,72 116:39,41,43,50 120:32,50,59 122:42,44,47,48,49 125:55 127:14,39,40 129:28,44 131:28 133:40,47 134:31,35,39,41 136:23,31,38 137:35,50,70 138:27,61,62 139:30,31 141:41,43 142:9,14,27,28,29,30,31,35,36,39,40,74 143:17,27 147:10 155:39,41 157:13,19,37,42,44,86,87 159:10,14 160:56,58 161:20,22,56,58 162:31,40,41,55,56,64 164:28,36 165:35 166:12,21,22,57,65,75,76 167:7,30 171:17,19,46,47 174:35 175:37,38 176:38,72 177:31 178:28 179:56 182:18,20,25,28 185:75,81 186:81 189:28,30,32,34,35,47,49 199:22,47,49,52,53 202:10 210:43,44,45,46,47,48,49,55,79,81,83 211:34 223:27,37,38 225:8,22,23 233:9,19 249:21,59,72,93 251:24 254:25 261:43,55 265:13,15 285:89,91 287:25 290:19 292:35,38 296:33,58 299:10 301:18,21,22 309:42 315:26 330:13,23 331:11,16,19,20 332:12 333:13 334:48 356:72 361:34,77 362:31,38,40,45,50,52 365:12,13 367:12 368:24,68 369:38,39 373:14,15,21,37,58 380:23 382:11,12,18,19,77,78 383:70 388:8,42,46,48,49,72 390:20 391:8,17,22,23,73,74,75,76,77,78,79,80 392:64,69 395:21,39,40,41,42,43,44 401:14,37,55 404:29,53 406:32,44,58,70 409:14 410:27,30 413:11 415:10,15 418:45,52,74 427:20,27,53 433:37,54 435:17,26 438:13,33,41,45,47,48,50,51,57,59,76,77,78 442:52 449:75 453:20,54 455:50 456:35,37 463:49,54,55 467:45 468:43 469:25,40,50 471:32 472:22,39 474:74 477:22 479:29 494:45,62 501:19,33 503:33,45 504:39,45,46 505:18,31 507:10,53 508:63 511:53 512:25,29 514:22,57,58,70 517:24 518:10,38 522:23 533:8,25 536:16,17,66 539:36,45 540:14,33,63 541:51,52 542:11 546:20,22 548:9 549:31,84 552:35,36,48,55,76,90,91 553:21,23,31,42,44,49,50 554:11,13 556:13 557:24 560:20 562:13,65 566:48,57 569:53 572:23,30,32,33,47,48 575:16,31 579:48,54 580:10 583:38 584:13 585:17,19,23 587:17 588:26,31 590:18,76 591:10,18,19,30,31,32,38,40,41,49,51 592:28,39,41 593:18,19,33 595:39,61,67,73 596:55,56,58,60,62,64,68,72,73 601:49 604:24,25 605:66 606:30 619:41 628:12,14,21,28,29,73 629:13,30 630:23 631:22 632:22,31,36,55,56 639:19,21,73,74 640:55,81 641:46 642:69,77 643:24,69 645:66 646:26,42 649:40 650:26,79 651:19,43 660:14,25,26,35,69,70 663:34 670:11 673:29 684:13 693:9 709:50 714:13 715:11 722:33,91
+- **GridSplitter** 142:66,74 144:9 188:17,19,21,23,25,27 249:16,21,22 292:59 330:14 373:16 380:28 382:79 391:9,17 401:42 435:18,28 438:52 501:12,24,28 540:38,43 552:88 596:70 660:71,73
+- **HistoryButton** 451:12 505:48,62
+- **IconButton** 008:10,11,12,13,14,20
+- **InitialPressMouseButton** 150:53 528:38 703:82
+- **InitializePanButton** 671:32 672:17
+- **InsertButton** 179:19,29,52,69 180:26
+- **ListBox** 001:16,55 170:17,19,20,21 176:33,35 185:15 211:10,12,22
+- **MakeButton** 671:13,15,24,34,66
+- **MenuItem** 023:22 024:28,32,44,46,54,57,62,68 025:7 027:10,22 030:57,59 033:8 045:12,55,86,87,94,96 048:13,15 050:16 054:19 058:59 077:11,12 173:37,39,40,41 198:14,15,41 200:16,24,26,28,36,43,55,59,63,66,68 205:12,17,19,33,86,88 213:9,11,12,13,14,15,16,17,43,45 220:9,11,13,15,17,19 227:8,10,17,20,27,30,33,45 228:8,10,11,13,15,17,27,34,36,44 230:8,14,26,28 251:45 375:17,19,32 407:43 427:72 440:25,26 454:57 458:12 465:41 494:54 531:13 543:36 580:15 619:25 661:45,46
+- **ModeButton** 418:19,20,23
+- **MouseButton** 150:53 528:38 703:82
+- **NumericUpDown** 208:14 296:25
+- **PaintDrawingButton** 358:38,54
+- **Popup** 296:15,42 670:12 673:14
+- **PreviewCopyButton** 092:17,25 094:24
+- **ProgressBar** 169:33,35,36,37,39,40,42,43 507:24
+- **ProjectButton** 226:26,27,28,29,30,31,32,33,34,38
+- **RadioButton** 186:63,67
+- **RecentButton** 099:29,47
+- **RestoreButton** 210:73 211:41
+- **RightNumberField** 105:9,24 106:8 107:5 108:7 120:57 134:36,37,38
+- **ScrollViewer** 001:18,19 030:32,33 031:47 054:8 056:20,43 057:9 071:10 086:24 091:53 094:18 097:49 136:14,16,18 154:24 155:31,32 160:17 164:24 166:28 178:19,24 179:36,66 189:39 210:45 223:30 225:8 280:54 290:21 292:41,44 305:68 309:58 333:19 353:34 356:11,31 367:18 372:15 373:24 390:44,51 392:23 394:19 401:38,40 418:42,67 427:42 441:29 446:39 448:30 468:36 469:19,31 471:21 472:35 475:56 501:40 505:17 522:32 536:23 542:21 587:18 591:11,33 596:61 604:29 630:43 654:18 660:45,67 693:23
+- **Slider** 008:15 138:38
+- **StackPanel** 001:76 002:22,45 004:11,30,38 019:7 029:23,32 030:11 031:13,24,51 034:50 038:19 056:15,42 057:11,20 067:10,15 071:13 075:9 076:11,12 081:35 083:12 084:19 085:16 086:15 092:16,22,43,55 093:16,19,28,37,48,65 094:26,34,50 096:14,28,41,60 098:15 099:14,39,49 101:27 102:79,83 103:7,9,15 104:9 110:9 112:27,40 115:11,26 116:30 118:28,44 121:48 129:11 133:10 134:10 136:15 137:21,41 138:53 139:17 157:22 160:14 163:25 166:24 171:60,62 174:21,27,45 176:7,36,37 177:10 178:13,26 179:13,43,44,66 185:33 189:20 199:43 200:77 201:12 202:25 210:18,38,42 211:26 214:28,30,41 217:9 219:9 223:14,16,54,56,66,67 229:9 254:15,39 265:25 276:13,32 277:11 278:14 285:20,21 288:46 289:35,52,65 290:22 291:15,38 292:43,50 296:62 297:11 298:35 300:12 305:40,57 309:27 314:15 315:14 333:18 334:22,55 353:22,31 356:13 358:45 365:31 367:13,21,70 372:14 373:13,77 376:33 380:24,26 382:36 383:15,67 386:33 390:14,28,32 392:20,24 393:24 394:16,20 396:77 398:14,19,43 399:30 400:10,14 401:17,31 404:21,33 406:15,23,51 409:24 418:18,38,58,60,81 421:34,38 422:27,28 423:27 427:15,33,60 431:25,84 438:17,34,35 440:12,16 441:23 444:53,68 445:13 446:36,46 448:20,29 449:11 451:19,52 454:29,36 455:12,14,27,29 457:39,41 463:35,58 467:30,48 468:15,28 469:48 471:14,24 472:25,34 473:11,14 474:71 475:17,46,49 477:17,29 479:16,22 494:29,39,74 495:45,69 500:13 503:15,34,41 504:16 505:53,78 507:21,59 508:38,59 512:16 516:11,48 517:34,48 518:17 522:14,35,40 527:12,16 536:12 540:19 542:35 547:24,41 548:12 549:45 550:11 552:14,18 555:17 556:37,58 558:15,16,17,49,63 559:16 560:17 561:13,27,36 562:36,42,47 566:25,43,71 567:41 569:11,31,38 570:38 572:15,17,34,40,44 577:14 581:31,54 583:23 584:26,41 587:13,39 590:31,96 596:17,19 599:35 600:19,38 601:19,34,43,45,52 602:13 603:14,61 604:28 605:29 606:34,61 607:66,72,78 611:23 613:42 614:29 618:56 619:36,67 621:29,39 628:69 629:20,35 630:12 631:48,55 634:15,17 636:7 640:45,78 641:13 642:27,34,42,64,75 643:14,22,27 644:16,49 645:13,79 646:14,20,22,28,39 647:11,13 648:31 649:26 650:14,20,22,28,45,56 651:16,23,32,41 652:15 658:16 660:15,36,45 661:58 671:9 693:13 696:37,38 704:22 722:37,86
+- **StartButton** 099:20,21,22,33
+- **StartupButton** 390:21,22,23,58
+- **StepButton** 108:12,13,30
+- **StyleButton** 057:22 118:30 157:81 175:32 189:56 217:17 219:17 223:65 225:14 229:17 254:36,37,38 265:17,20 279:37,50 287:48 290:25 291:65 296:61 299:65 309:28 322:22,37 330:29 333:15 353:29 362:61 365:36 367:23,33 368:28 373:40,47 376:20,31 380:84 382:86 396:21 427:62 431:35,43 438:37 440:24,39 441:31 446:40 448:43 507:56 542:54 552:83 572:12 580:32 583:14 587:35 590:81 619:23 629:23 660:57
+- **TabItem** 188:41,43,44,45
+- **TextBlock** 008:17 009:14 016:13,15 017:11,12,43 019:10,15 022:40 027:32 029:17,18,24,25,26,28 030:16 031:14,16,48 034:51,52,53,55 038:20,21 046:19 056:18 062:47,78 065:12,27 067:33 070:11,26 071:12,15 073:53 075:16,17 076:14,15,55,63 078:30 081:25 086:16,41,96 092:13,68 096:19 097:77,85,89 099:18,27,38,50 101:48,50,62 102:80 105:12,35,42 108:20 110:14,70,77 112:15 114:33,40 115:22,24,25 116:32,39,41 118:43 119:11,31,40,41 120:14,25 122:62,86 123:18,39,82 124:41 125:17,23 126:47,53 129:35 131:20 133:14,41 137:36,40 138:12,40,49 139:9,10 155:20 157:15,20 159:24 160:27,52 161:53 162:52,62 163:43 166:13 168:10,20 169:15,17,18,19,21,23,24,25,26,28,30,31 171:29 172:24,26,27,28,30,32,33,34,35 174:12,46 176:37,67,75 177:14 178:34 179:31,57,59 182:23 185:21,73 200:79,81,83 204:52 210:20,55,76 211:29 214:21,24,31,52 218:15 237:10 276:14 285:16,26,90 288:15,44,58 289:37,64 291:68 292:31 296:64,65 298:35,37 299:29,32,33 300:11,77 305:39 309:12,13,16 315:13,21 332:24 334:52,53 353:11 368:20 369:20,33,42 371:18,19 380:16 382:84 383:16,64 384:28 386:35 390:17,27,33,34,55 392:19,59,65 395:19 396:14,73 398:14,43,44,45 400:19,21,32 401:18 403:11 404:22,23,30,54 406:35,37,47,60,61 410:16,17,18 413:22 416:10 418:11 422:26 427:45 431:12,73 432:8 435:11,12 438:19,79 455:68 471:15 475:78 502:10 504:47 506:14 507:23,57 511:33,59,61 514:66,78 516:26,28,30,50,52 517:43 520:13 522:57 525:12,23 530:26,50 533:37,39 536:70 540:20 541:48 542:20 550:15 552:86 553:33 554:22 566:26,51 571:18 572:45 581:25,27 586:13 588:13 590:62 591:43 594:61,63 595:65 596:21,23 599:37,39 601:48 603:60,62 604:21 613:39 614:27,29,30,31 625:12 630:47 631:47 632:52 646:25 650:25,40 658:18,19 660:11,65 663:17 666:11,12,35,48 669:51 696:14,16,18,20 702:15 704:12,26 722:35,86
+- **TextBox** 001:30 022:16 029:14,15 031:19 034:47,48,54,56 038:15 044:47 046:14 048:28 050:26 056:17 058:21 064:60 094:14 096:43 105:13,50,68 112:12,13 115:21 116:44,58,67 119:36,37,38,55 123:30,31,33,52 125:14,15,16,46,48 126:12,25 133:12,45 137:53 148:16 154:13,16,28 155:20 156:9 157:15,49,61,63 164:49 166:12,57 176:21,27,34 177:12,38 179:42 181:9 182:12 183:9,15,22,29 185:16 208:14 210:16 214:19,52 254:18,24 276:11,12,36,44,81 277:12 278:10 279:28,29 285:22,23,24,25,39,43 289:63 291:53 296:25 298:33 299:26 305:35 315:12,25,26 322:57 330:12 332:14 334:13,35 361:32 367:65 368:14 370:20 371:10 373:68,71 376:30 380:18 392:21 393:19,20 394:17 396:72 398:12,13,34,36,40 402:12 403:10 405:13 408:65 412:15 417:18,72 420:82 423:23 425:59 428:13 430:12,14 431:42 435:10 438:20 451:32 457:13,23 472:74 473:22 479:58 491:12 493:48 495:20 503:58,60 507:25 508:36 510:8 512:52 514:41 516:31,32,33 517:70 520:10 521:15 522:13 525:25 527:46 528:28 542:19 549:13,75,77 550:12,13 554:42 556:60 557:14 558:19,20 559:40 560:11 561:32 571:14 574:40,43 578:31 581:91 582:9 583:11,17 586:57 588:12 590:29,30,34,73 595:13,24,28,37 596:20,30 603:13,51,54,56,62 604:16,48 605:54 611:20 618:54,55 619:66 622:11,13 644:48 645:78 650:61 654:12,13,20 658:17,20 661:56,74 662:76 691:29 704:11 723:52,56,57,58,59,60,61,64,65,69,70
+- **ToggleButton** 123:57 127:36 186:52,58 472:77
+- **ToggleSwitch** 186:64,74
+- **ToolTip** 004:41 008:28,94 017:40 022:76 059:53 062:46 073:58 075:45 076:58 081:18,46 092:17 096:48,51 098:68 099:63 101:58 105:78 106:54,83 110:31 118:52,55 120:31 137:38,54 150:67,68,69 157:82 159:31 166:52 171:43 172:14,16,17,18,19,20,21,22 175:34 184:30 185:85 189:62 201:40,55 202:43 206:38 210:74 217:18 218:32,61 219:18 222:49 225:19 229:18 264:18 265:18,21 276:28,29,30,59 279:50 287:54 288:54,61 289:27,60 290:26,63 291:54 292:31 296:69 300:81 330:30 332:15,25 333:17 334:36,54 358:21 362:53,64 364:22 368:62 373:43,49 376:23 377:46 390:39 396:57,59,64,67 406:63 421:43 423:61 445:22 446:49 447:17,18,19,24 449:79 453:60 454:34 455:63 468:47 471:40 475:70 494:50 500:22 502:22 503:22 504:49 511:52,63 514:44,68 533:40 536:75 539:67 544:29 549:79,80 554:27,39,53 555:65 559:36 560:25 562:20 566:51 569:19 571:69 574:22,23,84 575:52 578:20,34 580:36 587:38 590:22,46,82 591:26 592:48 595:53 605:55,69 606:63 607:80 613:52 619:23 622:14 629:26 632:35 640:24 641:51 643:75 645:71 660:53,58 669:61,66 671:36,42,47,81 672:65 684:90 686:25,56,64,89 688:34 689:25 694:48 717:17,23,24,28,29 722:41
+- **TreeView** 030:15 073:8,10 299:23 495:19 566:23 570:9,12
+- **Typeface** 154:74 191:11 196:11 235:14 271:11 312:16,75 327:15 338:60 353:66 480:95 700:48
+- **ViewButton** 081:12 096:54,55
+- **Window** 009:10 012:35 028:12 077:15 118:20 141:8 164:15,20,38 171:13,26 172:37,39,40,41 192:16 198:13,18 199:18 200:13,66,71 202:10,30 204:8 205:12 210:10,13 212:14,19,38 214:16,52 220:9,24,49,62 221:10 353:9 392:17,45 394:35 395:48,77,81,82,84,88 396:50,72 397:13,18,34,41 469:27,35 571:11 573:9 583:21,34 613:16 663:12 704:9
+- **WithButton** 415:9,13 549:42
+- **WrapPanel** 096:58,60 097:59 179:15,23 180:9 277:20 278:20 288:14 289:54 292:16,53 299:24 353:19 368:25,29,69 421:13 441:10,40 443:10,34,66 444:14,51,61 446:27 448:15 451:33 456:22 472:27 505:78 506:11 522:15 541:37 601:56 606:34 607:40 640:22,38 641:14,37 642:51 643:33 644:31 645:14,39 647:51 652:24 660:63
+- **_curveMaxButton** 323:7,13,14,24,44 330:42,76
+- **_formulaButton** 414:18 415:9 549:15,38,73
+- **_panButton** 671:14,33 672:19,23,25,27,29,34,37,43,51,64,65
+- **_problemButton** 310:30 333:10,15,16,17,20,21,28,29
+- **_snapButton** 377:7,33,34,39,45,46
+- **_soloLayerButton** 364:15,37 365:21
+- **_stopButton** 566:27,46,80
+- **_unitButton** 414:19 549:15,41,42,73
+- **applyButton** 133:29,30,31
+- **detailButton** 441:28,31,32
+- **modeButton** 322:22,23,24
+
 ## 全量文件清单
 
-状态说明：
-- “字体专项已检查；其他维度待扫描”：此前已读取并检查字体相关内容，不代表完成其他维度审计。
-- “已定位局部问题；全维度待扫描”：有明确问题证据，但尚未完成该文件其他维度检查。
-- “待全维度扫描”：仅建立文件身份记录，未声称已检查内容。
-
-| 序号 | 源码文件 | 所属层 | 扫描状态 | 问题 ID |
+| 序号 | 源码文件 | 所属层 | 静态扫描与行号 | 问题及候选 ID |
 |---:|---|---|---|---|
-| 001 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-016 |
-| 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 003 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Tabs.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 004 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Mechanisms.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 005 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Metrics.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 006 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Records.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 007 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/Icons/TileMonitorSvgIcons.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 008 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Controls.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 009 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 010 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Export.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 011 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Refresh.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 012 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/LogPanel.TileMonitor.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 013 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.cs` | 编辑器 UI | 全维度已检查（首轮） | — |
-| 014 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.Pointer.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 015 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 016 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorPane.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 017 | `src/XYUI/XuanYu.Editor.UI/Bottom/Status/EditorStatusBar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 018 | `src/XYUI/XuanYu.Editor.UI/Brand/Identity/EditorBrand.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 019 | `src/XYUI/XuanYu.Editor.UI/Inspector/Preview/PreviewInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 020 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftSceneTree.Shortcuts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 021 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftTreeNode.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 022 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftTreeRow.Rename.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 023 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftMenuStyle.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-009 |
-| 024 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.Menu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 025 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.UnifiedMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 026 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.Organization.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 027 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.OrganizationMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 028 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Commands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 029 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Create.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 030 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 031 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Dialog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 032 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Tree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 033 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Recent/LeftProjectPanel.FileMigration.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 034 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Recent/LeftProjectPanel.Recent.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 035 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Recent/LeftProjectPanel.RecentRefresh.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 036 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Graphics/LeftProjectPanel.GraphicImport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 037 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/LeftProjectPanel.Diagnostics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 038 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/LeftProjectPanel.Resources.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 039 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Experiments/LeftProjectPanel.ExperimentArtifacts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 040 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Experiments/LeftProjectPanel.ExperimentExport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 041 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.Clipboard.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 042 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.Drag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 043 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.Exchange.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 044 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.FileCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 045 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.FileMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 046 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Rename/LeftProjectPanel.Rename.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 047 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xyl/LeftProjectPanel.XylBrowser.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 048 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xyl/LeftProjectPanel.XylCreation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 049 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xys/LeftProjectPanel.BrowserOperations.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 050 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xys/LeftProjectPanel.XysCreation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 051 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/LeftProjectPanel.Location.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 052 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/LeftProjectPanel.Scope.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 053 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/LeftProjectPanel.Starter.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 054 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/Library/ProjectResourceDock.Library.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 055 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/Library/ProjectResourceDock.Pages.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 056 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/ProjectResourceDock.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 057 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/ProjectResourceDock.Graphics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 058 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.BlankMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 059 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.Graphics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 060 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.ResourceBrowser.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 061 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.ResourceKeys.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 062 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.TreeNodes.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 063 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.SceneEntry.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 064 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.WorldEntities.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 065 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.WorldPresentation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 066 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.WorldTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 067 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftSceneTree.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-009 |
-| 068 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftSvgIcon.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 069 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeGuide.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 070 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeRow.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-009 |
-| 071 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftWorkspacePanel.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-009 |
-| 072 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/LeftWorkspacePanel.RuntimeTabs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 073 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/RuntimeEntityTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 074 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/RuntimeEntityTree.Search.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 075 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 076 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Dataset.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 077 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Menu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 078 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Rows.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-010 |
-| 079 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftWorkspacePanel.Terrain.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 080 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/Search/LeftTerrainPanel.Search.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 081 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Entries.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 082 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Graphics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 083 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylCompositePreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 084 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylModelPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 085 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 086 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-014 |
-| 087 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Graphics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 088 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Identity.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 089 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.References.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 090 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectPreviewChecker.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 091 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.GraphicPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 092 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.PreviewLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 093 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.StructuredPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 094 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.TextPreview.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-013 |
-| 095 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/EditorWindow.ProjectCenter.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 096 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Browse.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 097 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 098 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Preview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 099 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Startup.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 100 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightInspectorSnapshot.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 101 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightObjectHeader.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-015 |
-| 102 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPreviewInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 103 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPropertyGroup.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 104 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightWorkspacePanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 105 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-011 |
-| 106 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Input.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 107 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Pointer.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 108 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Stepper.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 109 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/TransformNumber.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 110 | `src/XYUI/XuanYu.Editor.UI/Right/Organization/RightOrganizationEditor.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 111 | `src/XYUI/XuanYu.Editor.UI/Right/Organization/RightPreviewInspector.Organization.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 112 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Animation/RightRepresentationEditor.Animation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 113 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightPreviewInspector.Snapshot.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 114 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightRepresentationEditor.Assets.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 115 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightRepresentationEditor.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 116 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightRepresentationEditor.Layout.cs` | 编辑器 UI | 已定位局部问题；全维度待扫描 | I-012 |
-| 117 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Selector/UnitIconPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 118 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Selector/UnitIconSelector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 119 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Space/RightPreviewInspector.Space.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 120 | `src/XYUI/XuanYu.Editor.UI/Right/Rows/RightPropertyGroup.Rows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 121 | `src/XYUI/XuanYu.Editor.UI/Right/Simulation/RightRuntimeInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 122 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/EditorWindow.Terrain.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 123 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.EditTools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 124 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.LocalInputs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 125 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.LocalSize.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 126 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.Mountain.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 127 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Multi/RightTerrainInspector.Contours.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 128 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Multi/RightTerrainInspector.Multi.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 129 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 130 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Details.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 131 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Rows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 132 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/TerrainUiGlyphs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 133 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/Geographic/RightGeographicPositionEditor.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 135 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/TransformEuler.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 136 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightInspectorTabs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 137 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightPreviewInspector.XysFields.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 138 | `src/XYUI/XuanYu.Editor.UI/Right/Zoc/RightPreviewInspector.Zoc.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 139 | `src/XYUI/XuanYu.Editor.UI/Shell/Containers/SideCard.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 140 | `src/XYUI/XuanYu.Editor.UI/Shell/Containers/ViewportBox.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 141 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 142 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 143 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.Maximize.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 144 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.SidePanels.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 145 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Connections/EditorCanvasLinkRouting.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 146 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Connections/EditorCanvasLinks.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 147 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 148 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.Drag.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 149 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.Geometry.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 150 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.Input.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 151 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvas2D.DotGrid.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 152 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasGrid.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 153 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasNavigator.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 154 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeGutter.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 155 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-002 |
-| 156 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.Confirmation.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 157 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 158 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorAxisPalette.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 159 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorRows.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 160 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-004 |
-| 161 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorContainerLayout.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 162 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNativeTreeLayout.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-005 |
-| 163 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNavigationLayout.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 164 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CenteredEditorDialog.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 165 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 166 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserLayout.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 167 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserTabs.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 168 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/WorkspacePanelHeader.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 169 | `src/XYUI/XuanYu.Editor.UI/Theme/Display/EditorDisplayStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 170 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorCollectionStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 171 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorDialogChrome.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 172 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorFeedbackStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 173 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorMenuStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 174 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/EditorMathPreview.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 175 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/EditorPropertyChoices.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 176 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/EditorUnitPicker.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-006 |
-| 177 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-007 |
-| 178 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Layout.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-008 |
-| 179 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Library.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 180 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Suggestions.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 181 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericGesture.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 183 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericSteps.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 184 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorBreakpointMarker.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 185 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 186 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionGlyphs.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 187 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 188 | `src/XYUI/XuanYu.Editor.UI/Theme/Styles/EditorContainerStyles.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 189 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineChrome.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 190 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineScroll.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 191 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineSurface.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-003 |
-| 192 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 193 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.EdgeScroll.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 194 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.Events.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 195 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.History.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 196 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.Render.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | I-003 |
-| 197 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/Mechanisms/EditorTimelineView.Mechanisms.cs` | 编辑器 UI | 字体专项已检查；其他维度待扫描 | — |
-| 198 | `src/XYUI/XuanYu.Editor.UI/Top/Editing/WorkspaceHistoryCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 199 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopBar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 200 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopMenuBar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 201 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopPageTabs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 202 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopWindowChrome.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 203 | `src/XYUI/XuanYu.Editor.UI/Top/Persistence/EditorWindow.AssetSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 204 | `src/XYUI/XuanYu.Editor.UI/Top/Persistence/SceneFileCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 205 | `src/XYUI/XuanYu.Editor.UI/Top/Persistence/SceneFileMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 206 | `src/XYUI/XuanYu.Editor.UI/Top/Project/TopToolRow.ProjectGraphics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 207 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutCatalog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 208 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 209 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutPreferences.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 210 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 211 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.Visuals.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 212 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 213 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Items.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 214 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Random.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 215 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Shortcuts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 216 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Timeline.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 217 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/Toolbar/TopToolRow.SimulationLab.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 218 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/Toolbar/TopToolRow.SimulationTime.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 219 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/Toolbar/TopToolRow.Workflow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 220 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TerrainFileMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 221 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TerrainFileMenu.Offline.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 222 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TopToolRow.Terrain.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 223 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 224 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Icons.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 225 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 226 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Workspaces.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 227 | `src/XYUI/XuanYu.Editor.UI/Top/View/GeoOverlayViewMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 228 | `src/XYUI/XuanYu.Editor.UI/Top/View/ViewportEnvironmentViewMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 229 | `src/XYUI/XuanYu.Editor.UI/Top/World/TopToolRow.WorldEntity.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 230 | `src/XYUI/XuanYu.Editor.UI/Top/Zoc/TopToolRow.Zoc.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 231 | `src/XYUI/XuanYu.Editor.UI/Viewport/Axis/ViewportAxisGizmo.Motion.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 232 | `src/XYUI/XuanYu.Editor.UI/Viewport/Axis/ViewportNavPose.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 233 | `src/XYUI/XuanYu.Editor.UI/Viewport/Composition/ViewportCompositionHost.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 234 | `src/XYUI/XuanYu.Editor.UI/Viewport/Composition/ViewportCompositionSurface.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 235 | `src/XYUI/XuanYu.Editor.UI/Viewport/Entities/EntityAnnotationOverlay.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 236 | `src/XYUI/XuanYu.Editor.UI/Viewport/Entities/ViewportSharedHost.EntityAnnotations.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 237 | `src/XYUI/XuanYu.Editor.UI/Viewport/Environment/ViewportSharedHost.GridScale.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 238 | `src/XYUI/XuanYu.Editor.UI/Viewport/Icons/ViewportNavIcons.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 239 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Camera/ViewportSwapchainSession.Camera.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 240 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/ViewportSwapchainSession.GameInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 241 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/Win32ViewportMouseHook.GameInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 242 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/Win32ViewportMouseHook.Native.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 243 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/X11ViewportMouseHook.Keyboard.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 244 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportBox.GameInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 245 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportBox.Shortcuts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 246 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportCameraGesture.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 247 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportCameraShortcut.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 248 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportSwapchainSession.Shortcuts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 249 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/EditorWindow.Tools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 250 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/EditorWindow.Viewport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 251 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvCanvas.Commands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 252 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvCanvas.NodeCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 253 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvPanel.CanvasCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 254 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvPanel.CanvasSize.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 255 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/Focus/XyvCanvas.BoxSelection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 256 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/Focus/XyvCanvas.FocusPicking.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 257 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/Focus/XyvCanvas.MultiTransform.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 258 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.Editing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 259 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.Handles.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 260 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.PathDraw.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 261 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.PathInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 262 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.Pen.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 263 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Navigation/XyvCanvas.Navigator.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 264 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Navigation/XyvNavigator.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 265 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Navigation/XyvPanel.Navigator.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 266 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Snapping/XyvCanvas.Shortcuts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 267 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Snapping/XyvCanvas.SnapGuides.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 268 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Snapping/XyvCanvas.Snapping.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 269 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 270 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.Input.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 271 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 272 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvMeshDrawing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 273 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvThumbnail.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 274 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Clipboard/XyvPanel.LayerClipboard.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 275 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Clipboard/XyvPanel.LayerMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 276 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Inspector/XyvPanel.NumericInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 277 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/InstanceEditing/XyvPanel.InstanceControls.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 278 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/InstanceEditing/XyvPanel.ReferenceOptions.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 279 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.ChannelAuthoring.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 280 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.Selection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 281 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.SourceAnimation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 282 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.SourceRebind.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 283 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvTimelineView.Selection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 284 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/Save/XyvPanel.AssetSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 285 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvAssetExportForm.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 286 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.AssetExport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 287 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.EditInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 288 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.LocalLibrary.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 289 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.PaintPalette.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 290 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetBrowser/XyvPanel.LibraryBrowser.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 291 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Details/XyaPanel.Details.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 292 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Details/XyaPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 293 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Project/XyaPanel.FolderMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 294 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Project/XyaPanel.ProjectTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 295 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Selection/XyaPanel.Picker.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 296 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Shortcuts/XyvPanel.WorkspaceShortcut.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 297 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Shortcuts/XyvPanel.XysAssetEdit.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 298 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyaPanel.Commands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 299 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyaPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 300 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyaPanel.Tree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 301 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyvPanel.AssetWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 302 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyvPanel.SymbolWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 303 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvCanvas.AssetDrop.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 304 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.AssetDrag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 305 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.AssetMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 306 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.AssetReading.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 307 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.References.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 308 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvCanvas.Animation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 309 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvPanel.Animation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 310 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvPanel.Playback.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 311 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvTimelineView.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 312 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvTimelineView.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 313 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvPanel.KeyBatch.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 314 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvPanel.KeyCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 315 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvPanel.KeyInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 316 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvTimelineView.EdgeScroll.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 317 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvTimelineView.Gestures.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 318 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvCurveView.Batch.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 319 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvCurveView.Drag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 320 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvCurveView.Spline.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 321 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvPanel.CurveInteraction.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 322 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvPanel.Interpolation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 323 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Layout/XyvPanel.AnimationLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 324 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 325 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Follow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 326 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Input.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 327 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 328 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.CurveBinding.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 329 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.CurveOptions.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 330 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.Curves.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 331 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.SharedTimeline.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 332 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvPanel.AnimationDiamonds.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 333 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvPanel.AnimationProblems.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 334 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvPanel.AnimationProperties.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 335 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvTimelineView.Tree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 336 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvTimelineView.Window.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 337 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Geometry/XyvNativeCompiler.Effects.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 338 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Geometry/XyvNativeCompiler.Shapes.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 339 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Paint/XyvNativeCompiler.Gradient.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 340 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Paint/XyvNativeCompiler.Paint.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 341 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Paint/XyvNativeCompiler.Pattern.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 342 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Preview/XyvNativeScene.Preview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 343 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Preview/XyvPreviewTile.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 344 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Preview/XyvResourcePreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 345 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Stroke/XyvNativeNode.FixedStroke.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 346 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeCompiler.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 347 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeNode.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 348 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeNode.Preview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 349 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeScene.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 350 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeStyle.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 351 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeDrawing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 352 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeExport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 353 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeWindow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 354 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvCdProbe.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 355 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvStaticCompatibilityProbe.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 356 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvLayerList.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 357 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvLayerList.Tree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 358 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.Drawing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 359 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.History.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 360 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.Layers.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 361 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Drag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 362 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Rows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 363 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvLayerManagementProbe.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 364 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerFocus.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 365 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerToolbar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 366 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvTimelineView.Visibility.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 367 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 368 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/LayerImport/XyvPanel.SourceLayer.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 369 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvCodeLine.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 370 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.LivePreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 371 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.Source.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 372 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceBrowser.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 373 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 374 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvCurveView.ContextMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 375 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.KeyMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 376 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.TimeInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 377 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.Toolbar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 378 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvTimelineView.ContextMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 379 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvGrid.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 380 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 381 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Files.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 382 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 383 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Properties.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 384 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ExternalDrop/EditorWindow.DropResources.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 385 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ExternalDrop/EditorWindow.ExternalDrop.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 386 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/ToolBrandIcon.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 387 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.ExternalDrop.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 388 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.ProjectDock.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 389 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.ResourceNavigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 390 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.Startup.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 391 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/EditorWindow.SimulationTimeline.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 392 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/Events/SimulationTimelinePanel.EventDetails.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 393 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/Events/SimulationTimelinePanel.Events.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 394 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/Mechanisms/SimulationTimelinePanel.MechanismDetails.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 395 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/SimulationTimelinePanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 396 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/SimulationTimelinePanel.Toolbar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 397 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/SimulationTimelinePanel.Transport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 398 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/Structure/XylCompositePanel.Parameters.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 399 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/Structure/XylCompositePanel.Ports.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 400 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/Structure/XylCompositePanel.Steps.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 401 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 402 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Lifecycle.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 403 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 404 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Table.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 405 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Creation/XylPanel.NewModel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 406 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeCards.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 407 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeConnections.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 408 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeInteraction.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 409 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeNavigator.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 410 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodePreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 411 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Save/XylPanel.AssetSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 412 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/Editing/XylEditRow.Confirmation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 413 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/Editing/XylEditRow.Header.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 414 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylEditRow.Selection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 415 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylEditRow.Value.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 416 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelSource.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 417 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelSourceNavigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 418 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelTable.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 419 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.CompositeWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 420 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelAssets.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 421 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelNodeTools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 422 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelPropertyEditors.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 423 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Binding.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 424 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Reconciliation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 425 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Assets.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 426 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.AutoSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 428 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Creation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 429 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Session.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 431 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Inspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 432 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.InspectorFields.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 433 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Rows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 434 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Confirmation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 435 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Source.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 436 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.SourceLive.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 437 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.SourceNavigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 438 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 439 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.ExperimentCopy.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 440 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.Tools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 441 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisBasicCharts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 442 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisCharts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 443 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisDistributions.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 444 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisMultivariate.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 445 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/Sidebar/XylExperimentPanel.ResultSidebars.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 446 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisLegend.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 447 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisPlotTools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 448 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisSelection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 449 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisTable.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 450 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Execution.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 451 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.History.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 452 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.MatchReason.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 454 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeCards.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 455 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeContent.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 457 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeActions.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 458 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeBackgroundMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 459 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeClipboard.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 460 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeSelection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 461 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Palette/XylExperimentPalette.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 462 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Palette/XylExperimentPanel.ToolDrop.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 463 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Palette/XylExperimentPanel.Tools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 464 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Wiring/XylExperimentPanel.NodeLinks.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 465 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Wiring/XylExperimentPanel.NodeWireCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 466 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Wiring/XylExperimentPanel.NodeWireDrag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 467 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Batch/XylExperimentPanel.BatchInputDraft.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 468 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Batch/XylExperimentPanel.BatchModelPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 469 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Batch/XylExperimentPanel.BatchSettingsLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 470 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.Inputs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 471 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.InputSequenceFields.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 472 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.InputSettingsDialog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 473 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.InputValueFields.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 474 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.StructuredInputs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 475 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.FormulaPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 476 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ModelEditing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 477 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ModelInputs.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 478 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectCopy.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 479 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectEditing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 480 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 481 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Export.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 482 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Inspection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 483 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Interaction.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 484 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Navigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 485 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentPlotPainter.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 486 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.Distributions.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 487 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.Drawing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 488 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.Heatmap.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 489 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.MultiSeries.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 490 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/Persistence/XylExperimentPanel.AutoSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 491 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/Persistence/XylExperimentPanel.Creation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 492 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.AssetLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 493 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.Assets.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 494 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.Materials.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 495 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.Picker.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 496 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.SaveState.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 497 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.Artifacts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 498 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectExport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 499 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectImport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 500 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Disclosure.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 501 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 502 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.OperationNotice.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 503 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Visuals.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 504 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.WorkspaceLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 505 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.Analysis.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 506 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.AnalysisPresentation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 507 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 508 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.Parameters.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 509 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Forms/XylPanel.FormSync.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 510 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Forms/XylPanel.LegacyAutoSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 511 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCardLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 512 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCards.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 513 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 515 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Persistence/XylMathPanel.AutoSave.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 516 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Inspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 518 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.ViewModes.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 519 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.GraphPersistence.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 520 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 521 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.SourceNavigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 523 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.TableEditing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 524 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathNodePalette.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 526 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.PropertyEditors.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 527 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.Tools.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 528 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphCommands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 529 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphDrag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 530 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphEditing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 531 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphMenus.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 532 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphSelection.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 533 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylGraphEquation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 534 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.AutoPreview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 535 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.ExperimentCopy.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 536 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.Results.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 537 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphReferences.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 538 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWireDrag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 539 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWirePorts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 540 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 541 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 542 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 543 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Operations.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 544 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Rendering.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 545 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylClose.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 546 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 547 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.ExperimentCopy.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 548 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.WorkspaceLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 549 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylEditRow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 550 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 551 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Editing.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 552 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 553 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylWorkspaceVisuals.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 554 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.BindingLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 555 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysEditor.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 556 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysRows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 557 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysValue.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 558 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelBindings.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 559 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelInlinePorts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 560 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 561 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 562 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelRows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 563 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.Debug.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 564 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.DebugControls.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 565 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.DebugRun.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 566 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.DebugWindow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 567 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.FastRun.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 568 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Trace/XyrWorkflowPanel.Trace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 569 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Trace/XyrWorkflowPanel.TraceDetails.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 570 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Trace/XyrWorkflowPanel.TraceTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 571 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrConditionDialog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 572 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrConditionDialog.View.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 573 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrWorkflowPanel.ConditionDialog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 574 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrWorkflowPanel.Inline.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 575 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrWorkflowPanel.InlineCondition.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 576 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Expressions/XyrWorkflowPanel.Formula.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 577 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Commands.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 578 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Comment.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 579 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Drag.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 580 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.RowMenu.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 581 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Rows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 582 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.NumericPorts.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 583 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TickConversion.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 584 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 585 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/EditorWindow.XyrWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 586 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Assets.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 587 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Documents.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 588 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Source.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 589 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.SourceNavigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 590 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Inspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 591 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 592 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Palette.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 593 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Right.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 594 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Visuals.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 595 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowChoice.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 596 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 597 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.Preview.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 598 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.Registry.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 599 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/References/XysPanel.ReferenceChoice.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 600 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/ValueTypes/XysPanel.ValueTypeInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 601 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/ValueTypes/XysPanel.ValueTypeTable.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 602 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.ContextResources.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 603 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.EntryForm.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 604 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Import.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 605 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Inspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 606 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.Instantiation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 607 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.PreviewInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 608 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.PreviewTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 609 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Editing/XysPanel.Independent.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 610 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Editing/XysPanel.IndependentLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 611 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/AssetLink/XysPanel.AssetImport.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 612 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/AssetLink/XysPanel.EntityIcons.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 613 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/AssetLink/XysPanel.XyaPicker.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 614 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/EditorWindow.XysDeployment.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 615 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/ViewportSharedHost.XysDeployment.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 616 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/XysPanel.Deployment.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 617 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/XyvPanel.XysDeployment.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 618 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Assembly.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 619 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Presentation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 620 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.TemplateInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 621 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Templates.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 622 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.TemplateValues.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 623 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/Dependencies/XysPanel.ProjectDependencies.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 624 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysBrowserCatalog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 625 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.Browser.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 626 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.BrowserOperations.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 627 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.BrowserRendering.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 628 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.AssemblyLayout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 629 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 630 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 631 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.Toolbar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 632 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/Rendering/XysTreeGuideRow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 633 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.DefinitionTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 634 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.NodeTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 635 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.TreeRows.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 636 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysProjectAssetTree.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 637 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysProjectAssetTree.Rendering.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 638 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysIndependent.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 639 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysWorkspace.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 640 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 641 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyTable.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 642 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.ComponentInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 643 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.ComponentTable.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 644 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.V2Component.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 645 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityDefinition.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 646 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityHeader.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 647 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 648 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityValues.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 649 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.V2Fields.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 650 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyCards.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 651 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyInspector.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 652 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.V2Property.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 653 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Resources/XysPanel.V2ResourceMembers.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 654 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysCodeCurrentLine.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 655 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceDocument.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 656 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceNavigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 657 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceProperty.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 658 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 659 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Fields.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 660 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 661 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Resources.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 662 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Source.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 663 | `src/XYUI/XuanYu.Editor.UI/Viewport/Interop/WinSharedProbeWindow.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 664 | `src/XYUI/XuanYu.Editor.UI/Viewport/Interop/WinSharedProbeWindow.Frame.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 665 | `src/XYUI/XuanYu.Editor.UI/Viewport/Interop/WinSharedTexture.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 666 | `src/XYUI/XuanYu.Editor.UI/Viewport/Labels/GeoContourLabelCanvas.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 667 | `src/XYUI/XuanYu.Editor.UI/Viewport/Labels/ViewportSharedHost.Labels.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 668 | `src/XYUI/XuanYu.Editor.UI/Viewport/Navigation/ViewportNavigationPanel.Global.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 669 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportAxisGizmo.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 670 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportBox.Navigation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 671 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportNavigationPanel.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 672 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportNavigationPanel.Pan.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 673 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportOverlayProbe.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 674 | `src/XYUI/XuanYu.Editor.UI/Viewport/Pan/Win32ViewportMouseHook.Pan.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 675 | `src/XYUI/XuanYu.Editor.UI/Viewport/Pan/X11ViewportMouseHook.Pan.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 676 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/ViewportSwapchainSession.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 677 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/Win32ViewportHost.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 678 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/Win32ViewportMouseHook.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 679 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/X11ViewportHost.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 680 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/X11ViewportMouseHook.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 681 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/Diagnostics/ViewportSharedHost.Performance.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 682 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/Target/ViewportSharedHost.Target.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 683 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Camera.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 684 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 685 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Keyboard.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 686 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Pointer.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 687 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 688 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.BrushAdjust.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 689 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.Sculpt.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 690 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.SculptTick.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 691 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.TerrainToolKeys.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 692 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/TerrainBrushOverlay.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 693 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/TerrainWorkspaceToolbar.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 694 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/TerrainWorkspaceToolbar.Layout.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 695 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/ViewportSharedHost.Brush.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 696 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainHud.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 697 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainHud.Scale.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 698 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainMiniMap.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 699 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainMiniMap.Render.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 700 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/GeoGizmoOverlay.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 701 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/GeoGizmoOverlay.Orientation.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 702 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/ViewportSharedHost.G07Gizmo.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 703 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/ViewportSharedHost.G07GizmoInput.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 704 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/GeoEntityTransformDialog.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 705 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/ViewportSharedHost.G07Transform.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 706 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/ViewportSharedHost.ModalKeys.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 707 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/ViewportSharedHost.ModalTransform.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 708 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/ViewportSharedHost.G07Entities.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 709 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 710 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Diagnostics.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 711 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Frame.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 712 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Hud.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 713 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Labels.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 714 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.GeoHud.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 715 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.MiniMap.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 716 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.OverlayWidgets.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 717 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.TerrainPick.cs` | 编辑器 UI | 待全维度扫描 | — |
-| 718 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorButtonPalette.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
-| 719 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorDangerButtonStyle.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
-| 720 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorGhostButtonStyle.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
-| 721 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorPrimaryButtonStyle.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
-| 722 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | I-001 |
-| 723 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
-| 724 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorTheme.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
-| 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 字体专项已检查；其他维度待扫描 | — |
+| 001 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.cs` | 编辑器 UI | 已扫 字22,27,31,32,34,36,37,57,58 硬字22,27,31,32,34,36,37,57,58 色23,28,52,53,58 输30,32,33,35 排31,32,54,59,68,69,74,76,77 钮37 交72 | I-016 |
+| 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 已扫 排15,18,20,31,32,34,39,47,49,56 色19,33,40 钮29,55 字33,55 硬字33,55 交36,57,63 | I-017 I-018 |
+| 003 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Tabs.cs` | 编辑器 UI | 已扫 色16,17 险35 | I-018 |
+| 004 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Mechanisms.cs` | 编辑器 UI | 已扫 钮19,33,39,40,42 排29,30,33,34,38,48 交36,37,41,43,44 | — |
+| 005 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Metrics.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 006 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Records.cs` | 编辑器 UI | 已扫 色16 | I-018 |
+| 007 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/Icons/TileMonitorSvgIcons.cs` | 编辑器 UI | 已扫 排27 色28,32 | I-021 |
+| 008 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Controls.cs` | 编辑器 UI | 已扫 钮10,11,12,13,14,20,22,23 输15 字18 排18,24,36,37 硬字18 交25,28,46,47,48,49,50,94 | I-017 |
+| 009 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.cs` | 编辑器 UI | 已扫 字16 色16,32 硬字16 排17,29,30,33 | I-017 |
+| 010 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Export.cs` | 编辑器 UI | 已扫 险29 | — |
+| 011 | `src/XYUI/XuanYu.Editor.UI/Bottom/Floating/TileMonitorWindow.Refresh.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 012 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/LogPanel.TileMonitor.cs` | 编辑器 UI | 已扫 排10,18,20 钮15 字17 硬字17 交22 | I-017 |
+| 013 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.cs` | 编辑器 UI | 已扫 排14,15,31,33 | — |
+| 014 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.Pointer.cs` | 编辑器 UI | 已扫 交8 | — |
+| 015 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorCanvas.Render.cs` | 编辑器 UI | 已扫 色8,9,10,11,12,14,21,24,46,77,79 硬色8,9,10,11,12,14 排27,28,37,44 | — |
+| 016 | `src/XYUI/XuanYu.Editor.UI/Bottom/Monitor/TileMonitorPane.cs` | 编辑器 UI | 已扫 排12,22,23 字14,16 色14,17 硬字14,16 | — |
+| 017 | `src/XYUI/XuanYu.Editor.UI/Bottom/Status/EditorStatusBar.cs` | 编辑器 UI | 已扫 色16,17,46 排18,19,24 交40 字45 硬字45 | — |
+| 018 | `src/XYUI/XuanYu.Editor.UI/Brand/Identity/EditorBrand.cs` | 编辑器 UI | 已扫 排34,35,47,48 色60 | — |
+| 019 | `src/XYUI/XuanYu.Editor.UI/Inspector/Preview/PreviewInspector.cs` | 编辑器 UI | 已扫 字12,13,17,23 硬字12,13,17,23 排18,29 输20 色30,31 交35 | — |
+| 020 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftSceneTree.Shortcuts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 021 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftTreeNode.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 022 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftTreeRow.Rename.cs` | 编辑器 UI | 已扫 输16 字19,43,44,45 色20,27,28,31,32,59,75 排21,22,23,26,31,33,38,48,49,50,56,60 险71 硬色75 交76,84,92 | — |
+| 023 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftMenuStyle.cs` | 编辑器 UI | 已扫 排14,36,37,48,49 字15,43 硬字15,43 色38,40,50 | I-009 |
+| 024 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.Menu.cs` | 编辑器 UI | 已扫 交30,34,55,58,63,69 | — |
+| 025 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.UnifiedMenu.cs` | 编辑器 UI | 已扫 交13,15,29,33,41 | — |
+| 026 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.Organization.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 027 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.OrganizationMenu.cs` | 编辑器 UI | 已扫 字32 色32 硬字32 交33 | — |
+| 028 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Commands.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 029 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Create.cs` | 编辑器 UI | 已扫 输14,15,16 排14,21,23,27,32 色17,18,27 钮19,20,29,30,31 字28 硬字28 险38,54,68 交44,56,57 | — |
+| 030 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.cs` | 编辑器 UI | 已扫 字16 硬字16 排23,24 交28,29,30,60 险37,72,88 | — |
+| 031 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Dialog.cs` | 编辑器 UI | 已扫 排10,13,24,47,51 色16 钮18,19,20,21,22,23,49,50 输19 交27,42,54 险36 | — |
+| 032 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Tree.cs` | 编辑器 UI | 已扫 险46 | — |
+| 033 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Recent/LeftProjectPanel.FileMigration.cs` | 编辑器 UI | 已扫 交11 | — |
+| 034 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Recent/LeftProjectPanel.Recent.cs` | 编辑器 UI | 已扫 钮11 交15,21,27 输47,48,54,56 排47,49,50 | — |
+| 035 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Recent/LeftProjectPanel.RecentRefresh.cs` | 编辑器 UI | 已扫 险18,39,46 | — |
+| 036 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Graphics/LeftProjectPanel.GraphicImport.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 037 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/LeftProjectPanel.Diagnostics.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 038 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/LeftProjectPanel.Resources.cs` | 编辑器 UI | 已扫 输15,17,39 排19 | — |
+| 039 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Experiments/LeftProjectPanel.ExperimentArtifacts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 040 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Experiments/LeftProjectPanel.ExperimentExport.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 041 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.Clipboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 042 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.Drag.cs` | 编辑器 UI | 已扫 交10,28,79 险63,79,93 | — |
+| 043 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.Exchange.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 044 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.FileCommands.cs` | 编辑器 UI | 已扫 输47 | — |
+| 045 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/LeftProjectPanel.FileMenu.cs` | 编辑器 UI | 已扫 险63 | — |
+| 046 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Rename/LeftProjectPanel.Rename.cs` | 编辑器 UI | 已扫 输14 排18 | — |
+| 047 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xyl/LeftProjectPanel.XylBrowser.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 048 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xyl/LeftProjectPanel.XylCreation.cs` | 编辑器 UI | 已扫 输28 | — |
+| 049 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xys/LeftProjectPanel.BrowserOperations.cs` | 编辑器 UI | 已扫 交20,21 | — |
+| 050 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Operations/Xys/LeftProjectPanel.XysCreation.cs` | 编辑器 UI | 已扫 输26 | — |
+| 051 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/LeftProjectPanel.Location.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 052 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/LeftProjectPanel.Scope.cs` | 编辑器 UI | 已扫 无规则命中 | D-001 |
+| 053 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/LeftProjectPanel.Starter.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 054 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/Library/ProjectResourceDock.Library.cs` | 编辑器 UI | 已扫 交20,27,30 | — |
+| 055 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/Library/ProjectResourceDock.Pages.cs` | 编辑器 UI | 已扫 钮33 | — |
+| 056 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/ProjectResourceDock.cs` | 编辑器 UI | 已扫 钮15,49,84 排15,42 输16,17 色28,43 交45,51 | — |
+| 057 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Scope/ProjectResourceDock.Graphics.cs` | 编辑器 UI | 已扫 排11,20 钮12,21,22 输13,28 交23,24 | — |
+| 058 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.BlankMenu.cs` | 编辑器 UI | 已扫 钮21 输21 交24 | — |
+| 059 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.Graphics.cs` | 编辑器 UI | 已扫 排51 交53 险53 | D-001 |
+| 060 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.ResourceBrowser.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 061 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.ResourceKeys.cs` | 编辑器 UI | 已扫 险10 | — |
+| 062 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/Tree/LeftProjectPanel.TreeNodes.cs` | 编辑器 UI | 已扫 交36,46 色53 硬色53 字78 排80 | — |
+| 063 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.SceneEntry.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 064 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.WorldEntities.cs` | 编辑器 UI | 已扫 交37 输60 | — |
+| 065 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.WorldPresentation.cs` | 编辑器 UI | 已扫 色13 | — |
+| 066 | `src/XYUI/XuanYu.Editor.UI/Left/Project/Resources/World/LeftProjectPanel.WorldTree.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 067 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftSceneTree.cs` | 编辑器 UI | 已扫 排31,38 字35,36 硬字35,36 色37 交48,80,90 | I-009 |
+| 068 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftSvgIcon.cs` | 编辑器 UI | 已扫 色15,16,25,49 硬色15,16,43,44,45,49 排23 | I-021 |
+| 069 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeGuide.cs` | 编辑器 UI | 已扫 色10 排22,30,41 | — |
+| 070 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeRow.cs` | 编辑器 UI | 已扫 钮8 字10,14,24,25,29,30,31,78 硬字24,25,78 色32,61,77,80 排39,43 交65 | I-009 |
+| 071 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftWorkspacePanel.cs` | 编辑器 UI | 已扫 字8,16 排14,27,28,29,34 硬字16 色17,25,26,30 | I-009 |
+| 072 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/LeftWorkspacePanel.RuntimeTabs.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 073 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/RuntimeEntityTree.cs` | 编辑器 UI | 已扫 字53 排55 交58 | — |
+| 074 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/RuntimeEntityTree.Search.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 075 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.cs` | 编辑器 UI | 已扫 字16,18 硬字16,18 排24 交45 色48,49 | I-010 |
+| 076 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Dataset.cs` | 编辑器 UI | 已扫 字14,55 硬字14,55 交58 色66 | I-010 |
+| 077 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Menu.cs` | 编辑器 UI | 已扫 交13 | — |
+| 078 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Rows.cs` | 编辑器 UI | 已扫 排12,33,35,50 字39 硬字39 色51 交53,63,64 | I-010 |
+| 079 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftWorkspacePanel.Terrain.cs` | 编辑器 UI | 已扫 交33,44 | — |
+| 080 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/Search/LeftTerrainPanel.Search.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 081 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Entries.cs` | 编辑器 UI | 已扫 钮12,14,17,23,43 排15,17,33,35,39,44 色15 交18,19,20,46,48 字26 | — |
+| 082 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Graphics.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 083 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylCompositePreview.cs` | 编辑器 UI | 已扫 排12 | — |
+| 084 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylModelPreview.cs` | 编辑器 UI | 已扫 排19 | — |
+| 085 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylPreview.cs` | 编辑器 UI | 已扫 排16,22 | — |
+| 086 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.cs` | 编辑器 UI | 已扫 排15,22,23,42,97 色21,96 字41,42,96 硬字41,42,96 险91 | I-014 |
+| 087 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Graphics.cs` | 编辑器 UI | 已扫 险31 钮35,37 排35 交38 | — |
+| 088 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Identity.cs` | 编辑器 UI | 已扫 险16 | — |
+| 089 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.References.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 090 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectPreviewChecker.cs` | 编辑器 UI | 已扫 色14,19 排16,17 | — |
+| 091 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.GraphicPreview.cs` | 编辑器 UI | 已扫 排14,38,42,51,52,61,62 钮55,56 交58 | — |
+| 092 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.PreviewLayout.cs` | 编辑器 UI | 已扫 排16,18,22,39,43,58,64,68,72,76 钮17,25,27,28 交17,29 色22,65,72,75 险32 字69 硬字69 | — |
+| 093 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.StructuredPreview.cs` | 编辑器 UI | 已扫 险14 排16,19 | — |
+| 094 | `src/XYUI/XuanYu.Editor.UI/Project/Preview/ProjectWorkspaceCenter.TextPreview.cs` | 编辑器 UI | 已扫 输14 字17 硬字17 排19,22,34,50 钮24 | I-013 |
+| 095 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/EditorWindow.ProjectCenter.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 096 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Browse.cs` | 编辑器 UI | 已扫 排14,18,19,23,29,41,50,52,60 色18,23 字21 硬字21 输43,44,45,47,49 交48,51 钮54,55 | — |
+| 097 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.cs` | 编辑器 UI | 已扫 色23,24,50,72,90 排25,26,46,49,74 钮72,73 交75 字86,90 硬字86,90 | — |
+| 098 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Preview.cs` | 编辑器 UI | 已扫 排15,43,66,67,78 险35,59 色66 交68 | — |
+| 099 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Startup.cs` | 编辑器 UI | 已扫 排14,19,26,36,39,41,49,52,59,60,61 字18,27,50 色18,26,36 硬字18,27,50 钮20,21,22,29,33,39,40,47,57,58 交43,63,64 | — |
+| 100 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightInspectorSnapshot.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 101 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightObjectHeader.cs` | 编辑器 UI | 已扫 排14,15,21,22,24,30,39 色23,33,34,53,66 字33,34,48,54,55,65 硬字33,34,65 交58 | I-015 |
+| 102 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPreviewInspector.cs` | 编辑器 UI | 已扫 排79,83 字81 硬字81 | — |
+| 103 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPropertyGroup.cs` | 编辑器 UI | 已扫 排9 钮12 交22 色28,43 | — |
+| 104 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightWorkspacePanel.cs` | 编辑器 UI | 已扫 色16,17 排18,19,62 钮72,74,75 交76 | — |
+| 105 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.cs` | 编辑器 UI | 已扫 输9,13,24,50,68 排31,32,33,48,53,54,56,62,64,65,75 字37,44,53 硬字37 色38,45,55,62,63,73,74 交78 | I-011 |
+| 106 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Input.cs` | 编辑器 UI | 已扫 输8 交12,13,14,15,16,17,18,54,83 色27,53,82 硬色53 | I-022 |
+| 107 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Pointer.cs` | 编辑器 UI | 已扫 输5 交7,19,35 | I-022 |
+| 108 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Stepper.cs` | 编辑器 UI | 已扫 输7 排11,22,34,35,36 钮12,13,30,32,33 字20 硬字20 色21 交38,39 | I-011 |
+| 109 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/TransformNumber.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 110 | `src/XYUI/XuanYu.Editor.UI/Right/Organization/RightOrganizationEditor.cs` | 编辑器 UI | 已扫 输12,13 排23,29,68,69,80 字30 硬字30 交31,32 | — |
+| 111 | `src/XYUI/XuanYu.Editor.UI/Right/Organization/RightPreviewInspector.Organization.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 112 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Animation/RightRepresentationEditor.Animation.cs` | 编辑器 UI | 已扫 输12,13,14 排27 钮28,29,30,32,40,42 交33,43 | — |
+| 113 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightPreviewInspector.Snapshot.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 114 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightRepresentationEditor.Assets.cs` | 编辑器 UI | 已扫 钮15 交16,17 排41 字42 硬字42 险63,70 | — |
+| 115 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightRepresentationEditor.cs` | 编辑器 UI | 已扫 输19,20,21 钮23,27 字24,25 硬字24,25 排26,31 交39,44 | — |
+| 116 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/RightRepresentationEditor.Layout.cs` | 编辑器 UI | 已扫 排13,14,30,43,44,58,59,60,69,71,72 钮16,44,58,76,78 交17 字34,45,69 硬字34,45 色35,46,70,71,79,80 输44,58,63,67 | I-012 |
+| 117 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Selector/UnitIconPreview.cs` | 编辑器 UI | 已扫 排14 色27,28 硬色27 | — |
+| 118 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Selector/UnitIconSelector.cs` | 编辑器 UI | 已扫 钮18,29,30,41,45 排24,25,28,44,45,46,47 交31,52,55 字43 硬字43 色46 险54 | — |
+| 119 | `src/XYUI/XuanYu.Editor.UI/Right/Representation/Space/RightPreviewInspector.Space.cs` | 编辑器 UI | 已扫 输36,37,38,55 钮39 交51 险59 | — |
+| 120 | `src/XYUI/XuanYu.Editor.UI/Right/Rows/RightPropertyGroup.Rows.cs` | 编辑器 UI | 已扫 字17 硬字17 排18,40,44,47,60 交31,49 输41,57 | — |
+| 121 | `src/XYUI/XuanYu.Editor.UI/Right/Simulation/RightRuntimeInspector.cs` | 编辑器 UI | 已扫 排48 | D-002 |
+| 122 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/EditorWindow.Terrain.cs` | 编辑器 UI | 已扫 排42,47,59,85 色60,61,87,88 字64 硬字64 交69 | — |
+| 123 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.EditTools.cs` | 编辑器 UI | 已扫 色15,22,43 排16,17,43 字21,38,42,60 硬字21,38,42,60 输30,31,33,52,54 钮38,57,60 交45,71,72 险95 | I-019 |
+| 124 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.LocalInputs.cs` | 编辑器 UI | 已扫 险34,53 | — |
+| 125 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.LocalSize.cs` | 编辑器 UI | 已扫 输14,15,16,46,48,54 字19,25,30,51 色19,25 硬字19,25,30,51 排20,31,51 钮28 交41 | I-019 I-020 |
+| 126 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Local/RightTerrainInspector.Mountain.cs` | 编辑器 UI | 已扫 输12,25 字14,26,44,50,56 钮14,26,44 硬字14,26,44,50,56 交15,37,38,45 排25,32,51,57 色51,57 | I-020 |
+| 127 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Multi/RightTerrainInspector.Contours.cs` | 编辑器 UI | 已扫 排16,17 输29 字31 硬字31 色32 钮36 | — |
+| 128 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/Multi/RightTerrainInspector.Multi.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 129 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.cs` | 编辑器 UI | 已扫 排13,25,26,28,33,34 色23,24,31,32,39 字38 硬字38 | — |
+| 130 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Details.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 131 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Rows.cs` | 编辑器 UI | 已扫 交13 字23 硬字23 色25 | — |
+| 132 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/TerrainUiGlyphs.cs` | 编辑器 UI | 已扫 排14,15,27,28 色18,31 | — |
+| 133 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/Geographic/RightGeographicPositionEditor.cs` | 编辑器 UI | 已扫 输12,13,45,46 字14,41 硬字14,41 排24,34,40,43,55,58,71,74,78 钮29,30,31 交30 色41 险85,86 | — |
+| 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | 已扫 输1,36,37,38 排34,35 | — |
+| 135 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/TransformEuler.cs` | 编辑器 UI | 已扫 输1 | — |
+| 136 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightInspectorTabs.cs` | 编辑器 UI | 已扫 钮10,11,27 排23,24 交32,33 字58,59 硬字58,59 | — |
+| 137 | `src/XYUI/XuanYu.Editor.UI/Right/Xys/RightPreviewInspector.XysFields.cs` | 编辑器 UI | 已扫 排21,35,41 交38,45,54,61 字40,53 硬字40,53 输44,53 | D-002 |
+| 138 | `src/XYUI/XuanYu.Editor.UI/Right/Zoc/RightPreviewInspector.Zoc.cs` | 编辑器 UI | 已扫 排29,30,39,41,50,53 输38,57 字40,49,58 硬字40,49,58 交59 | — |
+| 139 | `src/XYUI/XuanYu.Editor.UI/Shell/Containers/SideCard.cs` | 编辑器 UI | 已扫 色12,24,25 字14 硬字14 排15,19,26,27,30 | — |
+| 140 | `src/XYUI/XuanYu.Editor.UI/Shell/Containers/ViewportBox.cs` | 编辑器 UI | 已扫 排12,75,76 色73,74 | — |
+| 141 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.cs` | 编辑器 UI | 已扫 排26,41 色27 | — |
+| 142 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.Layout.cs` | 编辑器 UI | 已扫 排16,17,18,20,21,22,23,24,25,26,76,77,78,83,84,85,86,87,92,93,94 交51 色71 | — |
+| 143 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.Maximize.cs` | 编辑器 UI | 已扫 排8,9,21,23,24,25,32,34,46,48 | — |
+| 144 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.SidePanels.cs` | 编辑器 UI | 已扫 排10,18,20,21,27,29,30 | — |
+| 145 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Connections/EditorCanvasLinkRouting.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 146 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Connections/EditorCanvasLinks.cs` | 编辑器 UI | 已扫 色20,21,22 | — |
+| 147 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.cs` | 编辑器 UI | 已扫 色27 交27,34 排41,60,63,64,65,70,71,75 | — |
+| 148 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.Drag.cs` | 编辑器 UI | 已扫 交13,20,31,33 输16 | — |
+| 149 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.Geometry.cs` | 编辑器 UI | 已扫 排9,33,36,50,69 | — |
+| 150 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/EditorCanvas2D.Input.cs` | 编辑器 UI | 已扫 交9,17,31,44,48,67,68,69,71 钮53 | — |
+| 151 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvas2D.DotGrid.cs` | 编辑器 UI | 已扫 色10 硬色10 排18,19,29 | — |
+| 152 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasGrid.cs` | 编辑器 UI | 已扫 色9,10 排15 | — |
+| 153 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasNavigator.cs` | 编辑器 UI | 已扫 色16,17,18,41,43,53 排21,29,30,31,39 交23,56,65,71 | — |
+| 154 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeGutter.cs` | 编辑器 UI | 已扫 输13,16,28 排42,50,51,60,62,63,64,72,76 色49,50,72,75 字73,74 硬字74 | — |
+| 155 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs` | 编辑器 UI | 已扫 排12,18,24,25,26,27,37,39 字13,15,22,23,35,36 硬字13 输20 色29,30 | I-002 |
+| 156 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.Confirmation.cs` | 编辑器 UI | 已扫 输9 交13 | — |
+| 157 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.cs` | 编辑器 UI | 已扫 输15,49,61,63 排18,19,22,33,34,44,46,47,77,78,81 字20 色20,33,38,39,41,47,79 硬字20 交25,59,82,83 险28 钮75,77,81 | — |
+| 158 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorAxisPalette.cs` | 编辑器 UI | 已扫 色7,8,9,13 硬色7,8,9 | — |
+| 159 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorRows.cs` | 编辑器 UI | 已扫 排10,11,12,16,18,19,21,23 色26 字27 交31 | — |
+| 160 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorStyles.cs` | 编辑器 UI | 已扫 排12,15,26,33,56,61 字27,52,53 色27,53 硬字27,53 钮44,50,59 | I-004 |
+| 161 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorContainerLayout.cs` | 编辑器 UI | 已扫 色13,14,28,39,40,41,44,45,46,47,54 排14,15,20,28,29,35,36,42,43,56 钮32,34 字53,54 硬字54 | — |
+| 162 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNativeTreeLayout.cs` | 编辑器 UI | 已扫 排15,21,22,34,35,36,37,55,59,60,61,71 色17,18,19,20,23,24,25,26,27,60,63,72,73 字52,53,62,63 硬字53,62,63 | I-005 |
+| 163 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNavigationLayout.cs` | 编辑器 UI | 已扫 钮10,12,30,31 排13,14,16,21,30 色15,17,19,20,22,44 字18 硬字18 交33 | — |
+| 164 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CenteredEditorDialog.cs` | 编辑器 UI | 已扫 排22,23,24,27,28,34,41,42 色35,43 输49 交52 | — |
+| 165 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CompactCheckBoxTheme.cs` | 编辑器 UI | 已扫 排15,16,22,23,34,36,38 输17,21,22,23,24,27,30 | — |
+| 166 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserLayout.cs` | 编辑器 UI | 已扫 输12,57 排15,17,18,21,24,35,39,41,47,48,60,61,64,70 色32,40,71,72 字35 硬字35 钮44,46 交52,53,54 | — |
+| 167 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserTabs.cs` | 编辑器 UI | 已扫 钮9,16,22,23,35,36 排17,24,27 字26 硬字26 交29 色44,45,46,47,48,49 | — |
+| 168 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/WorkspacePanelHeader.cs` | 编辑器 UI | 已扫 字13,22,23 硬字13,23 色14,24,30,31 排29,32,33 | — |
+| 169 | `src/XYUI/XuanYu.Editor.UI/Theme/Display/EditorDisplayStyles.cs` | 编辑器 UI | 已扫 色18,24,31,35,36 排37 | — |
+| 170 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorCollectionStyles.cs` | 编辑器 UI | 已扫 色13,14,15,16,19,20,45,46,47,48,49,50 字21 排25,26,34,35,36,37 钮32,43 | — |
+| 171 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorDialogChrome.cs` | 编辑器 UI | 已扫 排11,17,22,23,28,37,38,39,46,49,50,62,66,69 色21,22,28,30,38,39,48,49 字29,30 硬字30 交32,43,44,45,56,66,70 钮36,42,53,55,60,66,69,70 | — |
+| 172 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorFeedbackStyles.cs` | 编辑器 UI | 已扫 交14,16,17,18,19,20,21,22 色16,17,18,26,32,39,40 排19,21,35 字33,41 | — |
+| 173 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorMenuStyles.cs` | 编辑器 UI | 已扫 排10,16,17,18,32,39,41,48,50 色14,15,19,20,21,22,23,24,25,26,27,28,29,34,35,45,46,47 字33,40,51 | — |
+| 174 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/EditorMathPreview.cs` | 编辑器 UI | 已扫 字12,46 排27,30,35,38,47,48 色30,47 | — |
+| 175 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/EditorPropertyChoices.cs` | 编辑器 UI | 已扫 输9,11 排9,13,14,21,22,33,34 钮17,19,30,32 色25,26,27 交34,35 | — |
+| 176 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/EditorUnitPicker.cs` | 编辑器 UI | 已扫 输7,21,24,27,34 排26,33,35,36,37,38,51,52,72,78 字37,67,75 硬字37,67 色76,79 | I-006 |
+| 177 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.cs` | 编辑器 UI | 已扫 输12,38 排12,28,31,35,36 字29 硬字29 钮34 色35,36,59,62,71,78 险52,61,62 | I-007 |
+| 178 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Layout.cs` | 编辑器 UI | 已扫 排13,17,18,19,23,24,26,28 色17,18,30,35 字35 硬字35 | I-008 |
+| 179 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Library.cs` | 编辑器 UI | 已扫 排13,20,30,36,43,44,55,56,66,72 钮19,29,52,69,71 输42 字59 硬字59 色60 | — |
+| 180 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Suggestions.cs` | 编辑器 UI | 已扫 钮26 | — |
+| 181 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericGesture.cs` | 编辑器 UI | 已扫 输7,9 交13,21,33,39 | I-022 |
+| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 编辑器 UI | 已扫 输10,12,29 排14,15,16,18,24,37,38 钮19,27,35,37 色23 字24 硬字24 交38,40 | I-019 |
+| 183 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericSteps.cs` | 编辑器 UI | 已扫 输7,9,15,22,29,33,34,35,36 | I-020 |
+| 184 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorBreakpointMarker.cs` | 编辑器 UI | 已扫 色11,12,13,25,26,27,28,43 硬色11,12,13 钮15,17,18 排19,20,38,42,52 交30,31,32 | — |
+| 185 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.cs` | 编辑器 UI | 已扫 排15,21,33,75,80,83,84 输16 色21,80 交37,42,85 | — |
+| 186 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionGlyphs.cs` | 编辑器 UI | 已扫 排19,26,32,33,34,35,36,37,41,42,71,78,80,82 色20,27,28,29,30,31,38,39,40,43,44 输45,64,74 钮52,58,63,67 | — |
+| 187 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs` | 编辑器 UI | 已扫 排11,12,17,18,38,48,49,51,53,60,62,69,76,77,78,80,81,85 色19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,44,82,83,84 输45,48,49,50,51,52,53,54,74 字50,79 | — |
+| 188 | `src/XYUI/XuanYu.Editor.UI/Theme/Styles/EditorContainerStyles.cs` | 编辑器 UI | 已扫 排12,43,55,56,57,58 色19,23,27,59,60,63,64,65,66,71,72,73,74,75,76,77 字44,49 钮53,69 | — |
+| 189 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineChrome.cs` | 编辑器 UI | 已扫 排11,22,28,30,49,57,58,59,61 钮26,47,54,56,66,68 色29 交62,63,70 | — |
+| 190 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineScroll.cs` | 编辑器 UI | 已扫 排14 | — |
+| 191 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineSurface.cs` | 编辑器 UI | 已扫 排10,27,36,47,48,51,58,59,78,79 字11,85 硬字11 色12,13,14,15,19,20,38,46,71,77,81 | I-003 |
+| 192 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.cs` | 编辑器 UI | 已扫 排11,19,27,55,58 交26,50,70,80,89 | — |
+| 193 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.EdgeScroll.cs` | 编辑器 UI | 已扫 交15 | — |
+| 194 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.Events.cs` | 编辑器 UI | 已扫 排34,43 色67,68,73 | — |
+| 195 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.History.cs` | 编辑器 UI | 已扫 色28,34 | — |
+| 196 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.Render.cs` | 编辑器 UI | 已扫 排9,17,18,19,29,30,39,41,46,47,63 色10,16,39,59,68,77 字11,76 硬字11 | I-003 |
+| 197 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/Mechanisms/EditorTimelineView.Mechanisms.cs` | 编辑器 UI | 已扫 排16,17,19,54,68,69,73 色40,77,79 | — |
+| 198 | `src/XYUI/XuanYu.Editor.UI/Top/Editing/WorkspaceHistoryCommands.cs` | 编辑器 UI | 已扫 交27,28 | — |
+| 199 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopBar.cs` | 编辑器 UI | 已扫 色20 排21,22,44,52 险34 交46 | — |
+| 200 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopMenuBar.cs` | 编辑器 UI | 已扫 交17,25,60,69,76 排20,21,71,72,77 色34,35 钮75 字79,81 硬字79,81 | — |
+| 201 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopPageTabs.cs` | 编辑器 UI | 已扫 钮15,38,39,70 排24 交40,42,55 字74 硬字74 | — |
+| 202 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/TopWindowChrome.cs` | 编辑器 UI | 已扫 色13 交14,43,44,45 钮22,23,24,34,36,37,38 排26,39,40,41 | — |
+| 203 | `src/XYUI/XuanYu.Editor.UI/Top/Persistence/EditorWindow.AssetSave.cs` | 编辑器 UI | 已扫 险44 | — |
+| 204 | `src/XYUI/XuanYu.Editor.UI/Top/Persistence/SceneFileCommands.cs` | 编辑器 UI | 已扫 险47 钮51 排53 | — |
+| 205 | `src/XYUI/XuanYu.Editor.UI/Top/Persistence/SceneFileMenu.cs` | 编辑器 UI | 已扫 交17,63,89 | — |
+| 206 | `src/XYUI/XuanYu.Editor.UI/Top/Project/TopToolRow.ProjectGraphics.cs` | 编辑器 UI | 已扫 排12,34 输32,34 交38 | D-003 |
+| 207 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutCatalog.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 208 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutInput.cs` | 编辑器 UI | 已扫 输14 | — |
+| 209 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutPreferences.cs` | 编辑器 UI | 已扫 险91 | — |
+| 210 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.cs` | 编辑器 UI | 已扫 排13,14,16,18,38,42,43,46,48,58,81 色14,20,37,46,76 输16 字20 硬字20 钮35,37,41,58,59,73 交36,37,61,62,63,74,75 | — |
+| 211 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.Visuals.cs` | 编辑器 UI | 已扫 排12,16,17,25,26,37,38,43,46 色12,17,24,31,36,37,43,46 字31 硬字31 钮41,43,44 交48 | — |
+| 212 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.cs` | 编辑器 UI | 已扫 交29,34 | — |
+| 213 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Items.cs` | 编辑器 UI | 已扫 交18,19,20,21,22,23,46 | — |
+| 214 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Random.cs` | 编辑器 UI | 已扫 排17,28,30,41 输19,52 色23,24 钮25,26,34,35,36,37 交27,38,39,40 险66 | — |
+| 215 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Shortcuts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 216 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Timeline.cs` | 编辑器 UI | 已扫 险40 | — |
+| 217 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/Toolbar/TopToolRow.SimulationLab.cs` | 编辑器 UI | 已扫 钮12,16,17,31 交18,19,33 | D-003 |
+| 218 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/Toolbar/TopToolRow.SimulationTime.cs` | 编辑器 UI | 已扫 钮9 输10 排12 交12,32,61 字17 色17 硬字17 | — |
+| 219 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/Toolbar/TopToolRow.Workflow.cs` | 编辑器 UI | 已扫 钮12,16,17,29 交18,19,30 | D-003 |
+| 220 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TerrainFileMenu.cs` | 编辑器 UI | 已扫 交12,14,16,18,20 险46,59,86 | — |
+| 221 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TerrainFileMenu.Offline.cs` | 编辑器 UI | 已扫 险48 | — |
+| 222 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TopToolRow.Terrain.cs` | 编辑器 UI | 已扫 输8 字10 排10 硬字10 钮13,14,15 交49 | — |
+| 223 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.cs` | 编辑器 UI | 已扫 色21,22 排23,24,37,54 钮56,58,65,69 交60 | — |
+| 224 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Icons.cs` | 编辑器 UI | 已扫 钮7 | — |
+| 225 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs` | 编辑器 UI | 已扫 钮10,11,14 排14,15,16,21,22,27,28,31 字16 硬字16 交19,20,21 | — |
+| 226 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Workspaces.cs` | 编辑器 UI | 已扫 钮11,12,13,14,15,26,27,28,29,30,31,32,33,34,35,38,40,44,82 交19,20,41 | — |
+| 227 | `src/XYUI/XuanYu.Editor.UI/Top/View/GeoOverlayViewMenu.cs` | 编辑器 UI | 已扫 输12,22 交34 | — |
+| 228 | `src/XYUI/XuanYu.Editor.UI/Top/View/ViewportEnvironmentViewMenu.cs` | 编辑器 UI | 已扫 输39 | — |
+| 229 | `src/XYUI/XuanYu.Editor.UI/Top/World/TopToolRow.WorldEntity.cs` | 编辑器 UI | 已扫 钮12,16,17,31 交18,19,33 | D-003 |
+| 230 | `src/XYUI/XuanYu.Editor.UI/Top/Zoc/TopToolRow.Zoc.cs` | 编辑器 UI | 已扫 交29 | — |
+| 231 | `src/XYUI/XuanYu.Editor.UI/Viewport/Axis/ViewportAxisGizmo.Motion.cs` | 编辑器 UI | 已扫 输1 交15,25,38 | — |
+| 232 | `src/XYUI/XuanYu.Editor.UI/Viewport/Axis/ViewportNavPose.cs` | 编辑器 UI | 已扫 输1 | — |
+| 233 | `src/XYUI/XuanYu.Editor.UI/Viewport/Composition/ViewportCompositionHost.cs` | 编辑器 UI | 已扫 排15,38,39 色24 | — |
+| 234 | `src/XYUI/XuanYu.Editor.UI/Viewport/Composition/ViewportCompositionSurface.cs` | 编辑器 UI | 已扫 输1 排71,77,78 险95 | — |
+| 235 | `src/XYUI/XuanYu.Editor.UI/Viewport/Entities/EntityAnnotationOverlay.cs` | 编辑器 UI | 已扫 色11,12,13,50 硬色11,12,13,50 字14,49 排32,51,53 | — |
+| 236 | `src/XYUI/XuanYu.Editor.UI/Viewport/Entities/ViewportSharedHost.EntityAnnotations.cs` | 编辑器 UI | 已扫 输1 | — |
+| 237 | `src/XYUI/XuanYu.Editor.UI/Viewport/Environment/ViewportSharedHost.GridScale.cs` | 编辑器 UI | 已扫 字12 硬字12 色13,14 排17,18 | — |
+| 238 | `src/XYUI/XuanYu.Editor.UI/Viewport/Icons/ViewportNavIcons.cs` | 编辑器 UI | 已扫 排21 色22,24 | — |
+| 239 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Camera/ViewportSwapchainSession.Camera.cs` | 编辑器 UI | 已扫 排19,35 | — |
+| 240 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/ViewportSwapchainSession.GameInput.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 241 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/Win32ViewportMouseHook.GameInput.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 242 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/Win32ViewportMouseHook.Native.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 243 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/Keyboard/X11ViewportMouseHook.Keyboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 244 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportBox.GameInput.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 245 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportBox.Shortcuts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 246 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportCameraGesture.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 247 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportCameraShortcut.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 248 | `src/XYUI/XuanYu.Editor.UI/Viewport/Input/ViewportSwapchainSession.Shortcuts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 249 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/EditorWindow.Tools.cs` | 编辑器 UI | 已扫 交11,38,66 | — |
+| 250 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/EditorWindow.Viewport.cs` | 编辑器 UI | 已扫 险71 输85 | — |
+| 251 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvCanvas.Commands.cs` | 编辑器 UI | 已扫 排17,19,20 交46 险88 | — |
+| 252 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvCanvas.NodeCommands.cs` | 编辑器 UI | 已扫 险26 | — |
+| 253 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvPanel.CanvasCommands.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 254 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Commands/XyvPanel.CanvasSize.cs` | 编辑器 UI | 已扫 排15,16,25,32,33,39,59 输18,19,24 钮36,37,38,60 交48,49,58 | — |
+| 255 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/Focus/XyvCanvas.BoxSelection.cs` | 编辑器 UI | 已扫 交21 色72 硬色72 | — |
+| 256 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/Focus/XyvCanvas.FocusPicking.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 257 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/Focus/XyvCanvas.MultiTransform.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 258 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.Editing.cs` | 编辑器 UI | 已扫 险72 | — |
+| 259 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.Handles.cs` | 编辑器 UI | 已扫 色9,49,51 | — |
+| 260 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.PathDraw.cs` | 编辑器 UI | 已扫 险21,64 色38 | — |
+| 261 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.PathInput.cs` | 编辑器 UI | 已扫 交17 险35,59 | — |
+| 262 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Editing/XyvCanvas.Pen.cs` | 编辑器 UI | 已扫 色49,50 | — |
+| 263 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Navigation/XyvCanvas.Navigator.cs` | 编辑器 UI | 已扫 排14,18,28,33 色23,24,29 | — |
+| 264 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Navigation/XyvNavigator.cs` | 编辑器 UI | 已扫 交17,18,22,29,35 | — |
+| 265 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Navigation/XyvPanel.Navigator.cs` | 编辑器 UI | 已扫 排14,15,23,26,28,29,31 色15,28 钮17,20 交18,19,21,22 | — |
+| 266 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Snapping/XyvCanvas.Shortcuts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 267 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Snapping/XyvCanvas.SnapGuides.cs` | 编辑器 UI | 已扫 色9,10,22,28,31,48,53 硬色9 | — |
+| 268 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/Snapping/XyvCanvas.Snapping.cs` | 编辑器 UI | 已扫 色73 | — |
+| 269 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.cs` | 编辑器 UI | 已扫 排14,48,53,54,58,64,72,73,83,84 交26,29,30 | — |
+| 270 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.Input.cs` | 编辑器 UI | 已扫 交8,17,55,67 险37 | — |
+| 271 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvCanvas.Render.cs` | 编辑器 UI | 已扫 色9,10,21,33,81 硬色9 字11,81 硬字11 排23,25,26,50,52,54,55 | — |
+| 272 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvMeshDrawing.cs` | 编辑器 UI | 已扫 色24,35,54,55 硬色55 | — |
+| 273 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Canvas/XyvThumbnail.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 274 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Clipboard/XyvPanel.LayerClipboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 275 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Clipboard/XyvPanel.LayerMenu.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 276 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Inspector/XyvPanel.NumericInspector.cs` | 编辑器 UI | 已扫 输11,12,25,36,37,44,65,68,81 排13,78,87 交28,29,30,46,58,59 | — |
+| 277 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/InstanceEditing/XyvPanel.InstanceControls.cs` | 编辑器 UI | 已扫 输1,12 排11 | — |
+| 278 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/InstanceEditing/XyvPanel.ReferenceOptions.cs` | 编辑器 UI | 已扫 输9,10 排14 | — |
+| 279 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.ChannelAuthoring.cs` | 编辑器 UI | 已扫 硬色20 输27,28,29 钮36,37,49,50 交38,50,51 | — |
+| 280 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.Selection.cs` | 编辑器 UI | 已扫 排56,57,58 | — |
+| 281 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.SourceAnimation.cs` | 编辑器 UI | 已扫 交22 | — |
+| 282 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvPanel.SourceRebind.cs` | 编辑器 UI | 已扫 险20 | — |
+| 283 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Editing/Selection/XyvTimelineView.Selection.cs` | 编辑器 UI | 已扫 排6,20,21 | — |
+| 284 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/Save/XyvPanel.AssetSave.cs` | 编辑器 UI | 已扫 排13 | — |
+| 285 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvAssetExportForm.cs` | 编辑器 UI | 已扫 输14,22,23,24,25,39,43,85 排15,20,24,49,56,69,70,89 字16,90 色16,90 硬字16,90 钮27,28 | — |
+| 286 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.AssetExport.cs` | 编辑器 UI | 已扫 钮8 险29,58 交32,33 排43,51 | — |
+| 287 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.EditInspector.cs` | 编辑器 UI | 已扫 排25,46,50,51 钮44,48 交54 | — |
+| 288 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.LocalLibrary.cs` | 编辑器 UI | 已扫 字15,44,59 硬字15,44,59 排16,46,51,55 钮42,55 交54,61 险54 色59 | — |
+| 289 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/Asset/XyvPanel.PaintPalette.cs` | 编辑器 UI | 已扫 排15,18,24,27,35,36,52,54,58,59,65 交27,60,67,73 色31,32,36,59,64 硬色32,59,64 险33 字37,63,64 硬字37,63,64 钮48,58,66 输63 | — |
+| 290 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetBrowser/XyvPanel.LibraryBrowser.cs` | 编辑器 UI | 已扫 字12 输12 硬字12 排19,22 钮25 交26,27,63 险42 | — |
+| 291 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Details/XyaPanel.Details.cs` | 编辑器 UI | 已扫 排15,16,33,34,38,53,71 色33,34,70 险37,56 钮39,40,41,62,64,65 字53,69 输53 硬字53,69 交54,66 | — |
+| 292 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Details/XyaPanel.Layout.cs` | 编辑器 UI | 已扫 排14,15,16,29,35,36,38,43,50 色16,28,60 交31 | — |
+| 293 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Project/XyaPanel.FolderMenu.cs` | 编辑器 UI | 已扫 交22 | — |
+| 294 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Project/XyaPanel.ProjectTree.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 295 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Selection/XyaPanel.Picker.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 296 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Shortcuts/XyvPanel.WorkspaceShortcut.cs` | 编辑器 UI | 已扫 排16,33,34,43,60,62,63,66 输25 色35 钮36,58,60,61 交40,60,69,70 字65 硬字65 | — |
+| 297 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/Shortcuts/XyvPanel.XysAssetEdit.cs` | 编辑器 UI | 已扫 排12 | — |
+| 298 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyaPanel.Commands.cs` | 编辑器 UI | 已扫 险27,40 输33,34 排33,35,37 钮39,41 | — |
+| 299 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyaPanel.cs` | 编辑器 UI | 已扫 输15,16,26,27,39,43,45 钮21,25,38,63,65 色23,29 字29 硬字29 排64 交66 险68 | — |
+| 300 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyaPanel.Tree.cs` | 编辑器 UI | 已扫 字11 硬字11 排12 交81 | — |
+| 301 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyvPanel.AssetWorkspace.cs` | 编辑器 UI | 已扫 输13 排18 | — |
+| 302 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/AssetManager/XyvPanel.SymbolWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 303 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvCanvas.AssetDrop.cs` | 编辑器 UI | 已扫 色51,64,67 排57,58 硬色64 | — |
+| 304 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.AssetDrag.cs` | 编辑器 UI | 已扫 交11,22,26,29,46,72 钮14,56 险41 | — |
+| 305 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.AssetMenu.cs` | 编辑器 UI | 已扫 钮9,30,42,43,57,60,67 交14 输35,36 排35,40,58,68 险51,79 | — |
+| 306 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.AssetReading.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 307 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Library/References/XyvPanel.References.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 308 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvCanvas.Animation.cs` | 编辑器 UI | 已扫 排9 | — |
+| 309 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvPanel.Animation.cs` | 编辑器 UI | 已扫 钮15,20,21,22,23,24,28,65 字16 硬字16 色17 输18,19 排19,27,42,61,62 交29,30 | — |
+| 310 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvPanel.Playback.cs` | 编辑器 UI | 已扫 钮30 险80 | — |
+| 311 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvTimelineView.cs` | 编辑器 UI | 已扫 排10,11,15,17,18,20,71 交37,38 | — |
+| 312 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Animation/XyvTimelineView.Render.cs` | 编辑器 UI | 已扫 色9,10,12,13,14,15,20,31,36,46,58,71,75 字16,73,75 硬字16,75 排21,22,23,26,45,47 硬色31 | — |
+| 313 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvPanel.KeyBatch.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 314 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvPanel.KeyCommands.cs` | 编辑器 UI | 已扫 排15 钮22,24 交24 | — |
+| 315 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvPanel.KeyInspector.cs` | 编辑器 UI | 已扫 输12,25,26 排19,29,31 交32 | — |
+| 316 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvTimelineView.EdgeScroll.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 317 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/AnimationEditing/XyvTimelineView.Gestures.cs` | 编辑器 UI | 已扫 交10,41,59,66 排27,47,88 | — |
+| 318 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvCurveView.Batch.cs` | 编辑器 UI | 已扫 交19,38 排53 | — |
+| 319 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvCurveView.Drag.cs` | 编辑器 UI | 已扫 交20,56 | — |
+| 320 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvCurveView.Spline.cs` | 编辑器 UI | 已扫 色49 交53,78 | — |
+| 321 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvPanel.CurveInteraction.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 322 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Editing/XyvPanel.Interpolation.cs` | 编辑器 UI | 已扫 输21,28,34,57 钮22,23,24,36,37 交23,39,41,42 | — |
+| 323 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/Layout/XyvPanel.AnimationLayout.cs` | 编辑器 UI | 已扫 钮7,11,13,14,24,44 交14 排21,22,23,31,41,42,43 | — |
+| 324 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.cs` | 编辑器 UI | 已扫 排14,53,54,55,56,57,59 交23,24 | — |
+| 325 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Follow.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 326 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Input.cs` | 编辑器 UI | 已扫 交13,65,77,87 排16,57,73,74 | — |
+| 327 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/View/XyvCurveView.Render.cs` | 编辑器 UI | 已扫 色10,11,12,13,14,19,23,45,52,72,83,91 硬色10,11,12 字15,92 硬字15 排20,40,46,50,53,82,84,89 | — |
+| 328 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.CurveBinding.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 329 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.CurveOptions.cs` | 编辑器 UI | 已扫 钮7 交11 | — |
+| 330 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.Curves.cs` | 编辑器 UI | 已扫 输12 排12,13,15,68,71,72,73,74,75 钮16,21,29,42,43,76 交30,31,32,38,52 | — |
+| 331 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/Curves/XyvPanel.SharedTimeline.cs` | 编辑器 UI | 已扫 钮10 排13,18,19,42,43,44,45,48,49,57,58,59 交23 | — |
+| 332 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvPanel.AnimationDiamonds.cs` | 编辑器 UI | 已扫 输14 交15,16,25 排26,28,29 色54 | — |
+| 333 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvPanel.AnimationProblems.cs` | 编辑器 UI | 已扫 钮10,15,16,17,20,21,28,29 排13,14,15,16,18,19 色13 交17,20 | — |
+| 334 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvPanel.AnimationProperties.cs` | 编辑器 UI | 已扫 钮13 输13,35 排22,48,50,51,55,56,57 交36,54 色51,53,57 字52,53 硬字52,53 | — |
+| 335 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvTimelineView.Tree.cs` | 编辑器 UI | 已扫 排30,73 色64 | — |
+| 336 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Motion/TimelineTree/XyvTimelineView.Window.cs` | 编辑器 UI | 已扫 交38 排57,60,61,71 | — |
+| 337 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Geometry/XyvNativeCompiler.Effects.cs` | 编辑器 UI | 已扫 排39,40 | — |
+| 338 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Geometry/XyvNativeCompiler.Shapes.cs` | 编辑器 UI | 已扫 字60,61,63,72,73 硬字60,63,73 色61,72 硬色61,72 | — |
+| 339 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Paint/XyvNativeCompiler.Gradient.cs` | 编辑器 UI | 已扫 输1 排17,18,25,33 色51,54 硬色51 | — |
+| 340 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Paint/XyvNativeCompiler.Paint.cs` | 编辑器 UI | 已扫 色13,49,55 硬色55 | — |
+| 341 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Paint/XyvNativeCompiler.Pattern.cs` | 编辑器 UI | 已扫 色18,26 | — |
+| 342 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Preview/XyvNativeScene.Preview.cs` | 编辑器 UI | 已扫 色18,26 | — |
+| 343 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Preview/XyvPreviewTile.cs` | 编辑器 UI | 已扫 色8,13,24,28,29 硬色8 排11,14,15,16,18,20,24 | — |
+| 344 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Preview/XyvResourcePreview.cs` | 编辑器 UI | 已扫 色23,26,29,30 硬色26,30 | — |
+| 345 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/Stroke/XyvNativeNode.FixedStroke.cs` | 编辑器 UI | 已扫 输1 | — |
+| 346 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeCompiler.cs` | 编辑器 UI | 已扫 输1 色61 | — |
+| 347 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeNode.cs` | 编辑器 UI | 已扫 输1 排36 色45 | — |
+| 348 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeNode.Preview.cs` | 编辑器 UI | 已扫 色22,23 | — |
+| 349 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeScene.cs` | 编辑器 UI | 已扫 输1 | — |
+| 350 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Native/XyvNativeStyle.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 351 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeDrawing.cs` | 编辑器 UI | 已扫 排9 硬色19,20 输39 | — |
+| 352 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeExport.cs` | 编辑器 UI | 已扫 险15,22,54 排45,46 | — |
+| 353 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvAvaloniaProbeWindow.cs` | 编辑器 UI | 已扫 排16,19,22,25,31,57,61 色17,24,66 硬色24,66 钮28,29,38 交30 险51,63 字65,66 硬字66 | — |
+| 354 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvCdProbe.cs` | 编辑器 UI | 已扫 输1 | — |
+| 355 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Rendering/Probe/XyvStaticCompatibilityProbe.cs` | 编辑器 UI | 已扫 险59 | — |
+| 356 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvLayerList.cs` | 编辑器 UI | 已扫 排13 色34,72 交34 | — |
+| 357 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvLayerList.Tree.cs` | 编辑器 UI | 已扫 排29 交30,38,46,76 | — |
+| 358 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.Drawing.cs` | 编辑器 UI | 已扫 钮11,20,31,38,41,43,54 交21,26 排48,49 | — |
+| 359 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.History.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 360 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.Layers.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 361 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Drag.cs` | 编辑器 UI | 已扫 交24,25,26,30,39,60 输32 排55,57,73,81,85 色71,86,92 | — |
+| 362 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Rows.cs` | 编辑器 UI | 已扫 排34,35,40,58,61,62 交53,64,65 钮56,60,61,62 色58,59 | — |
+| 363 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvLayerManagementProbe.cs` | 编辑器 UI | 已扫 险27 排38 | — |
+| 364 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerFocus.cs` | 编辑器 UI | 已扫 钮10,14,15,18,21,37 交19,22,23,24 | — |
+| 365 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerToolbar.cs` | 编辑器 UI | 已扫 排12,13,14,24,25,31 色13,15,25 字15 硬字15 钮21,22,29,35,36,45 交37 | — |
+| 366 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvTimelineView.Visibility.cs` | 编辑器 UI | 已扫 排13,70 色71,73 | — |
+| 367 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs` | 编辑器 UI | 已扫 排12,13,21,26,65,70 钮14,23,33,67,69,77,80 交23,35 色25,26 输65 | — |
+| 368 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/LayerImport/XyvPanel.SourceLayer.cs` | 编辑器 UI | 已扫 输14 排17,18,24,57,58,59,68 色17,25,60,61,69 钮26,27,28,54,56 交43,44,62,63 险91 | — |
+| 369 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvCodeLine.cs` | 编辑器 UI | 已扫 色12,13,14,15,21,26,32,34,36,40,44 硬色14 排18,22,35,37,38,40 字20,33 | — |
+| 370 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.LivePreview.cs` | 编辑器 UI | 已扫 输20 险44 | — |
+| 371 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.Source.cs` | 编辑器 UI | 已扫 输10 字12,13 硬字12,13 色14,15,56 排15,16 钮20,21 硬色56 险84 | — |
+| 372 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceBrowser.cs` | 编辑器 UI | 已扫 钮13 色16,76,80 排21,40,44,84,85 交45 险68 | — |
+| 373 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceLayout.cs` | 编辑器 UI | 已扫 钮12,40,47,50,66 排13,14,15,21,24,37,39,40,48,50,53,58,70,73,88,89,90,91,92 色23,52,53,69,72,77 交42,43,47,49,62,63,64,67 输68,71 | — |
+| 374 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvCurveView.ContextMenu.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 375 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.KeyMenu.cs` | 编辑器 UI | 已扫 交20 | — |
+| 376 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.TimeInput.cs` | 编辑器 UI | 已扫 钮20,31 排21,30,33 交23,24,42,43,56,57,58 输30 | — |
+| 377 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.Toolbar.cs` | 编辑器 UI | 已扫 钮7,11,13,21,23,26,27,30,33,34,39,45,46,48 交14,22,24,28,31,34,46 | — |
+| 378 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvTimelineView.ContextMenu.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 379 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvGrid.cs` | 编辑器 UI | 已扫 色9,10 排15,16,17,18 | — |
+| 380 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.cs` | 编辑器 UI | 已扫 钮17,19,20,22,83,84 输18 排18,23,24,26 色36 交42,43,84 险90 | — |
+| 381 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Files.cs` | 编辑器 UI | 已扫 险18 | — |
+| 382 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Layout.cs` | 编辑器 UI | 已扫 排11,12,15,18,19,20,21,22,36,47,48,50,59,65,69,70,71,72,85 钮38,39,86 色81,85 字84 硬字84 | — |
+| 383 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Properties.cs` | 编辑器 UI | 已扫 交29,30 输31,32,59 排31,33,67,72 字64 硬字64 色65 | — |
+| 384 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ExternalDrop/EditorWindow.DropResources.cs` | 编辑器 UI | 已扫 钮27 排29 | — |
+| 385 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ExternalDrop/EditorWindow.ExternalDrop.cs` | 编辑器 UI | 已扫 险55 | — |
+| 386 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/ToolBrandIcon.cs` | 编辑器 UI | 已扫 色17,18,19,21,45,52,53 硬色17,18,19,52,53 排33,34,41,44 | — |
+| 387 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.ExternalDrop.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 388 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.ProjectDock.cs` | 编辑器 UI | 已扫 排46 | — |
+| 389 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.ResourceNavigation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 390 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ProjectDock/XyvPanel.Startup.cs` | 编辑器 UI | 已扫 排14,20,26,28,32,37,44,47,48,49,50,61 字17,18,27,33,35,55 硬字17,18,27,33,35,55 钮21,22,23,32,36,58,60 色26,35,48,56 交39,40,63 | — |
+| 391 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/EditorWindow.SimulationTimeline.cs` | 编辑器 UI | 已扫 排12,13,14,35,43,46,47,52,54,55,56,57,64 | — |
+| 392 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/Events/SimulationTimelinePanel.EventDetails.cs` | 编辑器 UI | 已扫 输16,21 字19,22,60 色19,60,65,67,71 硬字19,22,60 排20,22,24,64,70,71 钮28 交30 险52 | — |
+| 393 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/Events/SimulationTimelinePanel.Events.cs` | 编辑器 UI | 已扫 钮9,21,22,23 输19,20 排19,25 交30,31 | — |
+| 394 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/Mechanisms/SimulationTimelinePanel.MechanismDetails.cs` | 编辑器 UI | 已扫 输14,17 字18 排18,20 硬字18 钮24 交26 险36,37 | — |
+| 395 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/SimulationTimelinePanel.cs` | 编辑器 UI | 已扫 钮18,29,30,31,32,33,34 字19 色19,28 硬字19 交35,36 排39,40,43 | — |
+| 396 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/SimulationTimelinePanel.Toolbar.cs` | 编辑器 UI | 已扫 输13,72 排13,15,36,72,78 字14 色14,73 硬字14 钮21,26,27,28,74,75,76 交22,25,57,59,64,67,84,85 | — |
+| 397 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/Simulation/SimulationTimelinePanel.Transport.cs` | 编辑器 UI | 已扫 钮10,11,12,16,17 | — |
+| 398 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/Structure/XylCompositePanel.Parameters.cs` | 编辑器 UI | 已扫 输12,13,34,36,40 排12,14,34,43 钮24,26 | — |
+| 399 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/Structure/XylCompositePanel.Ports.cs` | 编辑器 UI | 已扫 钮35,37 | — |
+| 400 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/Structure/XylCompositePanel.Steps.cs` | 编辑器 UI | 已扫 排14,32 钮16,28,29,36 字19,21 硬字19,21 | — |
+| 401 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.cs` | 编辑器 UI | 已扫 排17,18,31,36,37,40 钮32,33,34,35,39,54 色43 险53 | — |
+| 402 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Lifecycle.cs` | 编辑器 UI | 已扫 输12 排12 险30 | D-004 |
+| 403 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs` | 编辑器 UI | 已扫 字10,11 输10 硬字10,11 险33 色53 | — |
+| 404 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Table.cs` | 编辑器 UI | 已扫 排21,29,32,37,53 字22,30 硬字22,30 钮24 色32,33,37,48 交38 | — |
+| 405 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Creation/XylPanel.NewModel.cs` | 编辑器 UI | 已扫 输13 | — |
+| 406 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeCards.cs` | 编辑器 UI | 已扫 排15,23,32,44,45,47,50,58,61,70,71,73 钮17,33,34 色29,38,44,48,49,62,71,73 字38,60,61 硬字38,60,61 交53,63 险85 | — |
+| 407 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeConnections.cs` | 编辑器 UI | 已扫 交44 | — |
+| 408 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeInteraction.cs` | 编辑器 UI | 已扫 交15,22,31,36 输65 排65 | — |
+| 409 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeNavigator.cs` | 编辑器 UI | 已扫 排12,13,14,19,21,22,23 色12,21,22 | — |
+| 410 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodePreview.cs` | 编辑器 UI | 已扫 字16,18 硬字16,18 色18,28,29,76,77 排28,29,30 | — |
+| 411 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Save/XylPanel.AssetSave.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 412 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/Editing/XylEditRow.Confirmation.cs` | 编辑器 UI | 已扫 输15 交17,18 | — |
+| 413 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/Editing/XylEditRow.Header.cs` | 编辑器 UI | 已扫 排11,16,19,20,23 色19,20,23 字22 硬字22 | — |
+| 414 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylEditRow.Selection.cs` | 编辑器 UI | 已扫 钮18,19 交26,28 色39,40,43 | — |
+| 415 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylEditRow.Value.cs` | 编辑器 UI | 已扫 钮9,13 排15,16 | — |
+| 416 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelSource.cs` | 编辑器 UI | 已扫 字10 硬字10 险43 色66 | — |
+| 417 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelSourceNavigation.cs` | 编辑器 UI | 已扫 输18,72 交20,21 色74 | — |
+| 418 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelTable.cs` | 编辑器 UI | 已扫 字11 硬字11 钮13,19,20,23,25 排18,38,45,52,53,60,66,67,70,74,79,80,83 交26 色78,79,82 | — |
+| 419 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.CompositeWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 420 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelAssets.cs` | 编辑器 UI | 已扫 输82 | — |
+| 421 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelNodeTools.cs` | 编辑器 UI | 已扫 排13,24,35,36,39,48,49 钮22,40,42,45,47,56,62 色35,36,51 交43,54,59 | — |
+| 422 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelPropertyEditors.cs` | 编辑器 UI | 已扫 输21,36 色26 排27,28 钮30,35 险33 | — |
+| 423 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Binding.cs` | 编辑器 UI | 已扫 输22,23 排27 险45 交61 | — |
+| 424 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Reconciliation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 425 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Assets.cs` | 编辑器 UI | 已扫 输59 | — |
+| 426 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.AutoSave.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | 已扫 排15,17,20,25,27,33,34,35,41,53,54,55,60,62,63 色25,32,34,35,42,48,54,59,63,64 字47 硬字47 钮60,62 交65,73 | — |
+| 428 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Creation.cs` | 编辑器 UI | 已扫 输13 | — |
+| 429 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Session.cs` | 编辑器 UI | 已扫 排10,30,31,45,49,51,52 险47 | — |
+| 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | 已扫 输12,14 排14,15 色15,17,18,19 字16 硬字16 交31,33,34,41 | — |
+| 431 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Inspector.cs` | 编辑器 UI | 已扫 字23 硬字23 排24,25,42,84 色24,73 钮34,35,43 交36,56 输42 | — |
+| 432 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.InspectorFields.cs` | 编辑器 UI | 已扫 输20 | — |
+| 433 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Rows.cs` | 编辑器 UI | 已扫 排37,44,56,57 字41 色41,44,56,70,71,72 硬字41 交58 | — |
+| 434 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Confirmation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 435 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Source.cs` | 编辑器 UI | 已扫 输10 排15,26,38,42,43,45,46 色29 钮47 | — |
+| 436 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.SourceLive.cs` | 编辑器 UI | 已扫 交22 险39 色89 | — |
+| 437 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 438 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.cs` | 编辑器 UI | 已扫 排19,30,31,33,34,35,39,76,79 色19,40,42,54,55,56,80 输20 钮37 交37,55,56 险74 | — |
+| 439 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 440 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.Tools.cs` | 编辑器 UI | 已扫 钮9,15,24,39,41 排12,17 交18,27,29,40 | — |
+| 441 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisBasicCharts.cs` | 编辑器 UI | 已扫 钮16,18,28,31,32 输21 排28,29 | D-005 I-023 |
+| 442 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisCharts.cs` | 编辑器 UI | 已扫 输15,19,59,61 排52,61,62 字62 硬字62 | — |
+| 443 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisDistributions.cs` | 编辑器 UI | 已扫 钮72,74 输77 | D-005 I-023 |
+| 444 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisMultivariate.cs` | 编辑器 UI | 已扫 输8,16,63 排53,56,68 色57 | — |
+| 445 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/Sidebar/XylExperimentPanel.ResultSidebars.cs` | 编辑器 UI | 已扫 排12,13,32 钮18,26 交22 险22 | — |
+| 446 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisLegend.cs` | 编辑器 UI | 已扫 硬色11,16,19,24 色16,19,24,47 排36,38,39,46,47 钮38,40 交49 | — |
+| 447 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisPlotTools.cs` | 编辑器 UI | 已扫 钮11,12,13,14,22 交15,17,18,19,24 | — |
+| 448 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisSelection.cs` | 编辑器 UI | 已扫 排20,29,30,42 输21,23 交26,27 钮31,41,43 | — |
+| 449 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisTable.cs` | 编辑器 UI | 已扫 钮16,18,20,22 输48,54 排75,82 交79 字80 硬字80 色81,82,83 | — |
+| 450 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Execution.cs` | 编辑器 UI | 已扫 险8,14,39 | — |
+| 451 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.History.cs` | 编辑器 UI | 已扫 钮12,34,36,38,42,46 排19,32,51,52 交22 险30,66 输32 色51 | — |
+| 452 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.MatchReason.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 已扫 险15 排16,20,54,61,62,68 色17,22,24,27,58,61,64,67,68,76 字25,59 硬字25,59 交60 | — |
+| 454 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeCards.cs` | 编辑器 UI | 已扫 排10,33,35,36,38,39,45 字32 色32,33,35 硬字32 交34,47,58,75 | — |
+| 455 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeContent.cs` | 编辑器 UI | 已扫 排50,52,54,58,59 色51,53,58,59,70 交63 字70 硬字70 | — |
+| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — |
+| 457 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeActions.cs` | 编辑器 UI | 已扫 输13,23,35 排23,36,39,41 色52 | — |
+| 458 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeBackgroundMenu.cs` | 编辑器 UI | 已扫 交13 | — |
+| 459 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeClipboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 460 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeSelection.cs` | 编辑器 UI | 已扫 交15 色36,37 | — |
+| 461 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Palette/XylExperimentPalette.cs` | 编辑器 UI | 已扫 硬色8,10,12,13,14,15,16,20 色20 | — |
+| 462 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Palette/XylExperimentPanel.ToolDrop.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 463 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Palette/XylExperimentPanel.Tools.cs` | 编辑器 UI | 已扫 排41,49,52,56,57 交43 字46 色46,50,51,56,57 硬字46 险82,91 | — |
+| 464 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Wiring/XylExperimentPanel.NodeLinks.cs` | 编辑器 UI | 已扫 排49 | — |
+| 465 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Wiring/XylExperimentPanel.NodeWireCommands.cs` | 编辑器 UI | 已扫 交14,42 | — |
+| 466 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Wiring/XylExperimentPanel.NodeWireDrag.cs` | 编辑器 UI | 已扫 交17,25,32,40 色60,62 | — |
+| 467 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Batch/XylExperimentPanel.BatchInputDraft.cs` | 编辑器 UI | 已扫 输12,41 险22 排30,45,48,55,56 字44 硬字44 色45,52,55 | — |
+| 468 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Batch/XylExperimentPanel.BatchModelPreview.cs` | 编辑器 UI | 已扫 排15,43,48,49 险18 交47 色48,49 | — |
+| 469 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Batch/XylExperimentPanel.BatchSettingsLayout.cs` | 编辑器 UI | 已扫 字14 色14,15,37,38,47 硬字14 排15,16,28,30,33,34,35,36,40,48,50 险45 交53 | — |
+| 470 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.Inputs.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 471 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.InputSequenceFields.cs` | 编辑器 UI | 已扫 排14,21,24,32 交40 险55 | — |
+| 472 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.InputSettingsDialog.cs` | 编辑器 UI | 已扫 输21,28,74 排22,25,34,35,39 色56,59 险59 钮76,77 | — |
+| 473 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.InputValueFields.cs` | 编辑器 UI | 已扫 字13 色13 硬字13 排14,22 输20,22,37,40 | — |
+| 474 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Fields/XylExperimentPanel.StructuredInputs.cs` | 编辑器 UI | 已扫 输33,43,44,45,59,60 排71,74 字79 硬字79 | — |
+| 475 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.FormulaPreview.cs` | 编辑器 UI | 已扫 字13,43,79,81 排17,45,46,54,59 色43,45,80 硬字43 交70 | — |
+| 476 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ModelEditing.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 477 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ModelInputs.cs` | 编辑器 UI | 已扫 排17,22,29 | — |
+| 478 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 479 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectEditing.cs` | 编辑器 UI | 已扫 排16,22,29,58 钮44 色48 输53,58 | — |
+| 480 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.cs` | 编辑器 UI | 已扫 输26 交39 排40,71,72,88,89,98 色54,95 字94,95 | — |
+| 481 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Export.cs` | 编辑器 UI | 已扫 排15,16,20,21,32,36,37 色36 | — |
+| 482 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Inspection.cs` | 编辑器 UI | 已扫 排26,41,42,44,45,56,60 色27,30,49,72 字53 硬色72 | — |
+| 483 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Interaction.cs` | 编辑器 UI | 已扫 交16,17,18,19,36,47,59 排42,68,69,82 | — |
+| 484 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Navigation.cs` | 编辑器 UI | 已扫 交9 排29,31 | — |
+| 485 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentPlotPainter.cs` | 编辑器 UI | 已扫 字39 色45,69 排58,60,64 | — |
+| 486 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.Distributions.cs` | 编辑器 UI | 已扫 输13 排16,41,46 色63 | — |
+| 487 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.Drawing.cs` | 编辑器 UI | 已扫 排12,15,18,26,31,35 色36,43 | — |
+| 488 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.Heatmap.cs` | 编辑器 UI | 已扫 排15,16,43,44,50,52 色33 硬色33 | — |
+| 489 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Rendering/XylExperimentResultPlot.MultiSeries.cs` | 编辑器 UI | 已扫 排36 | — |
+| 490 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/Persistence/XylExperimentPanel.AutoSave.cs` | 编辑器 UI | 已扫 险17 | — |
+| 491 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/Persistence/XylExperimentPanel.Creation.cs` | 编辑器 UI | 已扫 输12 | — |
+| 492 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.AssetLayout.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 493 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.Assets.cs` | 编辑器 UI | 已扫 输48 险65,77 | — |
+| 494 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.Materials.cs` | 编辑器 UI | 已扫 排29,39,45,62,70,72,73 字48 色48,49,62,72 硬字48 交50,55 险79 | — |
+| 495 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.Picker.cs` | 编辑器 UI | 已扫 排19,45,50,70 输20 交35 | — |
+| 496 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Assets/XylExperimentPanel.SaveState.cs` | 编辑器 UI | 已扫 险18,32 | — |
+| 497 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.Artifacts.cs` | 编辑器 UI | 已扫 险10,27,30,39,42,53 | — |
+| 498 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectExport.cs` | 编辑器 UI | 已扫 险9,22 | — |
+| 499 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectImport.cs` | 编辑器 UI | 已扫 险8,32 | — |
+| 500 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Disclosure.cs` | 编辑器 UI | 已扫 钮11,20 排13,20,21 色21 交22,23 | — |
+| 501 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Layout.cs` | 编辑器 UI | 已扫 排17,18,19,33 色24,30 | — |
+| 502 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.OperationNotice.cs` | 编辑器 UI | 已扫 字12 硬字12 色13,21 排14 交22 | — |
+| 503 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Visuals.cs` | 编辑器 UI | 已扫 钮12,14 排16,18,19,20,27,28,33,34,35,36,41,45,46,50,51,60 色21,27,30,35,36,40,44,46,50 交22,62 字30,32,40,44 硬字30,32,40,44 输58,60 | — |
+| 504 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.WorkspaceLayout.cs` | 编辑器 UI | 已扫 钮13,24,92 排16,23,69,85,86,87,88,89 交30,37,49,50 | — |
+| 505 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.Analysis.cs` | 编辑器 UI | 已扫 排31,53 险40 钮48,59,62,63,64 色85 | — |
+| 506 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.AnalysisPresentation.cs` | 编辑器 UI | 已扫 排12,15,20,21 字14 硬字14 色15 钮18 | — |
+| 507 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.cs` | 编辑器 UI | 已扫 排24,59 输25 险45 钮55,56 交56 色57 | — |
+| 508 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/XylExperimentPanel.Parameters.cs` | 编辑器 UI | 已扫 色18 险26 输36,56 排38,59,63 | — |
+| 509 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Forms/XylPanel.FormSync.cs` | 编辑器 UI | 已扫 险22 | — |
+| 510 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Forms/XylPanel.LegacyAutoSave.cs` | 编辑器 UI | 已扫 输8 交10,11 险23 | — |
+| 511 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCardLayout.cs` | 编辑器 UI | 已扫 排11,12,14,15,19,23,24,26,28,29,31,34,37,39,40,53 字33,49,50,61 硬字49,50,61 交52,63 色57,61 | — |
+| 512 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCards.cs` | 编辑器 UI | 已扫 排16,17,25,27,28,32,39,41,52 色27,31,41,42 钮36,38 交43 输52 | — |
+| 513 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphLayout.cs` | 编辑器 UI | 已扫 排14 | — |
+| 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | 已扫 排22,38,41,42,57,58,59,60,61,63,64,67,70,73,75 字23,42,61,66,72,82 色23,61,71,75,81 硬字23,42,66,72,82 钮37,59,62 输41 交44,45,46,68 险81 | — |
+| 515 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Persistence/XylMathPanel.AutoSave.cs` | 编辑器 UI | 已扫 险25 | — |
+| 516 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Inspector.cs` | 编辑器 UI | 已扫 字26,27 硬字26,27 排27,29,30,48 色27,29 输31,32,33,51 交41 钮53,55,56 | — |
+| 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | 已扫 钮11,21,29,31,39,52 排24,34,43,62 色44 输61,70 交72,73 | — |
+| 518 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.ViewModes.cs` | 编辑器 UI | 已扫 钮13,21,22,24,43 排17,30,31,32,33,38,41,49,50,51 | — |
+| 519 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.GraphPersistence.cs` | 编辑器 UI | 已扫 险17 | — |
+| 520 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs` | 编辑器 UI | 已扫 输10 字11,13 硬字11,13 险42 色80 | — |
+| 521 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 输15 交15 色57 | — |
+| 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | 已扫 输13 排15,22,23,57 字25 硬字25 色27,39,57 钮38 | — |
+| 523 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.TableEditing.cs` | 编辑器 UI | 已扫 险57,92 输81 排81 交82 | — |
+| 524 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathNodePalette.cs` | 编辑器 UI | 已扫 硬色8,9,10,11,12,25 色12,25 | — |
+| 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | 已扫 交14,33,34 输25 排25,26 险47 | — |
+| 526 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.PropertyEditors.cs` | 编辑器 UI | 已扫 输11 | — |
+| 527 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.Tools.cs` | 编辑器 UI | 已扫 排12,17 钮15,31,32 交18 输46 险55 | D-004 |
+| 528 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphCommands.cs` | 编辑器 UI | 已扫 交19,31,36 输28 钮38 | — |
+| 529 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphDrag.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 530 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphEditing.cs` | 编辑器 UI | 已扫 排26,50 | — |
+| 531 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphMenus.cs` | 编辑器 UI | 已扫 交14 | — |
+| 532 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphSelection.cs` | 编辑器 UI | 已扫 色65,66 | — |
+| 533 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylGraphEquation.cs` | 编辑器 UI | 已扫 排12,13,25,26 色14,15,16,17,18,28,39 交40 | — |
+| 534 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.AutoPreview.cs` | 编辑器 UI | 已扫 险28 | — |
+| 535 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 536 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.Results.cs` | 编辑器 UI | 已扫 排12,16,17,22,66,71,80 钮18 色19,21,29,38,43,74,77,79,80 字70,73 硬字70,73 交75 | — |
+| 537 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphReferences.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 538 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWireDrag.cs` | 编辑器 UI | 已扫 交16,25,30,41 | — |
+| 539 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWirePorts.cs` | 编辑器 UI | 已扫 险26 排45,46,53,61,63,64 色47,53,61 交67 | — |
+| 540 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.cs` | 编辑器 UI | 已扫 排19,20,31,32,33,35 字20 硬字20 色40,44 险62 | — |
+| 541 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs` | 编辑器 UI | 已扫 钮15,22,38,39,40,41,42,43,44,57 排35,37,48,52,76,85 色35,36 交58 | — |
+| 542 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.cs` | 编辑器 UI | 已扫 输19 排35 交43,54 钮51,53,54 险76 | — |
+| 543 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Operations.cs` | 编辑器 UI | 已扫 交37,44 | — |
+| 544 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Rendering.cs` | 编辑器 UI | 已扫 交29 | — |
+| 545 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylClose.cs` | 编辑器 UI | 已扫 险34 | — |
+| 546 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 547 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 色22,39 排24,35,41 | D-006 |
+| 548 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.WorkspaceLayout.cs` | 编辑器 UI | 已扫 排12,27,28,33,34,35 钮17 交18 | — |
+| 549 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylEditRow.cs` | 编辑器 UI | 已扫 输13,14,75,77 钮15,38,41,42,44,73 排31,46,47,48,49,77,78 交47,54,55,79,80 色48 | — |
+| 550 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.cs` | 编辑器 UI | 已扫 排11 输12,13 字14 硬字14 钮18 色27 险70 | — |
+| 551 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Editing.cs` | 编辑器 UI | 已扫 险44 | — |
+| 552 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Layout.cs` | 编辑器 UI | 已扫 排14,19,35,36,37,38,48,55,56 钮17,81,83 交20,84 字86 硬字86 色87,89 | — |
+| 553 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylWorkspaceVisuals.cs` | 编辑器 UI | 已扫 色15,24,33,36,43,45 排21,25,31,37,42,45,46 字33,34 硬字33,34 | — |
+| 554 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.BindingLayout.cs` | 编辑器 UI | 已扫 排13,14,31,36 字24,44 硬字24,44 交27,39,53 色38,52 输42 | — |
+| 555 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysEditor.cs` | 编辑器 UI | 已扫 排17 输20,25,29,57 交65 | — |
+| 556 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysRows.cs` | 编辑器 UI | 已扫 色15,27 排27,28,37,58 交35,66,67 输60 钮63 | — |
+| 557 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysValue.cs` | 编辑器 UI | 已扫 输14 排14,24 钮21 | — |
+| 558 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelBindings.cs` | 编辑器 UI | 已扫 排15,16,17,19,49,63 输19,20 钮51 交53,54 字64 硬字64 | — |
+| 559 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelInlinePorts.cs` | 编辑器 UI | 已扫 排16 字18 色18 硬字18 钮31 交36,56,61,66 输40 | — |
+| 560 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelInput.cs` | 编辑器 UI | 已扫 输11 排17,20 钮21 交25 | — |
+| 561 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelInspector.cs` | 编辑器 UI | 已扫 排13,27,36 输32 色33 字46 硬字46 | — |
+| 562 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Models/XyrWorkflowPanel.ModelRows.cs` | 编辑器 UI | 已扫 色16,57,59,67 交20,34 排36,42,47,57,59,60,65 字67 硬字67 | — |
+| 563 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.Debug.cs` | 编辑器 UI | 已扫 钮15,18 险46,55 | — |
+| 564 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.DebugControls.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 565 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.DebugRun.cs` | 编辑器 UI | 已扫 险25,27,44,46,48,50 | — |
+| 566 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.DebugWindow.cs` | 编辑器 UI | 已扫 钮27,46,47,71,80 排43,48,57,58 交51,74 | — |
+| 567 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Execution/XyrWorkflowPanel.FastRun.cs` | 编辑器 UI | 已扫 险26,28,35 | — |
+| 568 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Trace/XyrWorkflowPanel.Trace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 569 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Trace/XyrWorkflowPanel.TraceDetails.cs` | 编辑器 UI | 已扫 排18,23,31,53,62,63 交19 色23,58,61,62,63 字58,61 硬字58,61 | — |
+| 570 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Debug/Trace/XyrWorkflowPanel.TraceTree.cs` | 编辑器 UI | 已扫 排38 | — |
+| 571 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrConditionDialog.cs` | 编辑器 UI | 已扫 输14,15 钮16 排16,27 字18,19 硬字18,19 色19,28 交33,34,69 险77 | — |
+| 572 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrConditionDialog.View.cs` | 编辑器 UI | 已扫 钮12,19,20 排14,15,16,17,19,20,23,30,34,39,40,44 色16,45 交21 字45 硬字45 | — |
+| 573 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrWorkflowPanel.ConditionDialog.cs` | 编辑器 UI | 已扫 险11 | — |
+| 574 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrWorkflowPanel.Inline.cs` | 编辑器 UI | 已扫 交22,23,48,53,58,84,85 钮31,76,78 输40,43 排40,41,79,80 字41,81 硬字41,81 色80 | — |
+| 575 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Conditions/XyrWorkflowPanel.InlineCondition.cs` | 编辑器 UI | 已扫 排16,31,50,51 钮43,49,50 交52,53 | — |
+| 576 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Expressions/XyrWorkflowPanel.Formula.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 577 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Commands.cs` | 编辑器 UI | 已扫 排14 钮15,17 交18 | — |
+| 578 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Comment.cs` | 编辑器 UI | 已扫 字18,32 色18,19 硬字18,32 交20,34,35,36 输31 排31 | — |
+| 579 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Drag.cs` | 编辑器 UI | 已扫 交16,17,19,20 险29,83 色30,40,42,44,50,51 排48,49,50,51,60 | — |
+| 580 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.RowMenu.cs` | 编辑器 UI | 已扫 交16,36 钮30,32,35 排33,34 | — |
+| 581 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Rows.cs` | 编辑器 UI | 已扫 排21,22,27,28,29,50,51,54,56,57,70,84 色26,27,48,50,56,64,65,67,69,89 字28,48,69 硬字28,48,69 硬色49,50 钮91 输91 | — |
+| 582 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.NumericPorts.cs` | 编辑器 UI | 已扫 输8,9,14,15,16,17 | — |
+| 583 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TickConversion.cs` | 编辑器 UI | 已扫 输11,17,18 钮13,14,20 排13,21,23,38 交15,24 | — |
+| 584 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs` | 编辑器 UI | 已扫 色16,30 排26,31,32,41 交39 输55 钮56 | — |
+| 585 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/EditorWindow.XyrWorkspace.cs` | 编辑器 UI | 已扫 排23,24,25 | — |
+| 586 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Assets.cs` | 编辑器 UI | 已扫 输57 | — |
+| 587 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Documents.cs` | 编辑器 UI | 已扫 排13,17,23,37,39 钮20,34,35,36,37 交21,35,38 色22,23 | — |
+| 588 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Source.cs` | 编辑器 UI | 已扫 输12 排26,28 钮28 交30 险49 色79 | — |
+| 589 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 590 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Inspector.cs` | 编辑器 UI | 已扫 排18,24,31,34,63,76,80,81,83 字20,22,63 色20,22,24,62 硬字20,22,63 交22,46,57,58,82,91 输29,30,34,45,73 钮55,77,80,81 | — |
+| 591 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Layout.cs` | 编辑器 UI | 已扫 排13,18,19,23,24,25,29,30,35,36,39,51,52,56,58,60,62,64 字20,44 硬字20,44 色21,22,23,30,33,44 交25,26,33 | — |
+| 592 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Palette.cs` | 编辑器 UI | 已扫 钮19 排19,28,36,43,44,45 交22,46,47,48 字30,32,37 硬字30,32,37 色31,32,38,43,44,46,47 | — |
+| 593 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Right.cs` | 编辑器 UI | 已扫 钮11,26,46 排18,19,28,32 色18,31,32 交29 | — |
+| 594 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Visuals.cs` | 编辑器 UI | 已扫 色12,13,14,15,16,26,40,46,61,63 硬色12,13,14,15,16 排27,33,40,56 字62,64 硬字62,64 钮65 | — |
+| 595 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowChoice.cs` | 编辑器 UI | 已扫 输13,24,28,37 排39,42,43,46,47,48,49,50,67,69,72,78,79 钮40,41,65,74 交42,53,54,56 字46,69 硬字46,69 色51,52,71,80 | — |
+| 596 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.cs` | 编辑器 UI | 已扫 排17,18,20,21,55,56,57,58,59,64 交18,50 输20,30 色21,29,59,71 险76 | — |
+| 597 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.Preview.cs` | 编辑器 UI | 已扫 险19,21,23 | — |
+| 598 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.Registry.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 599 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/References/XysPanel.ReferenceChoice.cs` | 编辑器 UI | 已扫 输11,18 排21,22,35 字39 硬字39 色40 | — |
+| 600 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/ValueTypes/XysPanel.ValueTypeInspector.cs` | 编辑器 UI | 已扫 排19,32,38,43 色41 | — |
+| 601 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/ValueTypes/XysPanel.ValueTypeTable.cs` | 编辑器 UI | 已扫 排20,21,26,28,34,41,42,43,45,49,51,52,56,58,65,74,88 色20,21,38,41,42,44,46,47,51,78,79,80,81,82,83,88 字26 硬字26 | D-007 |
+| 602 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.ContextResources.cs` | 编辑器 UI | 已扫 排13 | — |
+| 603 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.EntryForm.cs` | 编辑器 UI | 已扫 输13,28,33,51,54,56,62 排13,14,61 色62 钮65,71,73 险68 | — |
+| 604 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Import.cs` | 编辑器 UI | 已扫 输16,18,48 字21 硬字21 钮22,23,73,84 排24,27,28,29 色36,43,66,82 险41,64,82 交50 | — |
+| 605 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Inspector.cs` | 编辑器 UI | 已扫 排22,66,67 输40,46,54 交41,55,56,69 字54,67 硬字54,67 | — |
+| 606 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.Instantiation.cs` | 编辑器 UI | 已扫 输4 排30,34,39,42,44,45,54,56,61,64 色41,43,44,45,62,63 字54 硬字54 交63 | — |
+| 607 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.PreviewInspector.cs` | 编辑器 UI | 已扫 排40,44,72 色70 交80 | — |
+| 608 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Preview/XysPanel.PreviewTree.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 609 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Editing/XysPanel.Independent.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 610 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Editing/XysPanel.IndependentLayout.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 611 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/AssetLink/XysPanel.AssetImport.cs` | 编辑器 UI | 已扫 输20,22 排20,23 险30 | — |
+| 612 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/AssetLink/XysPanel.EntityIcons.cs` | 编辑器 UI | 已扫 险25 排28 | — |
+| 613 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/AssetLink/XysPanel.XyaPicker.cs` | 编辑器 UI | 已扫 输23 排25,26,42,49 钮30,31,37,49 字39 硬字39 交51,52 | — |
+| 614 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/EditorWindow.XysDeployment.cs` | 编辑器 UI | 已扫 险18,49,64 输24,26 排24,26,29 色32 钮56,66 | — |
+| 615 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/ViewportSharedHost.XysDeployment.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 616 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/XysPanel.Deployment.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 617 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/XyvPanel.XysDeployment.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 618 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Assembly.cs` | 编辑器 UI | 已扫 输54,55 排54,56 | — |
+| 619 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Presentation.cs` | 编辑器 UI | 已扫 险20 钮22,23 交23,35 排24,36,41,67 色38,39 输65,66 | — |
+| 620 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.TemplateInspector.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 621 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Templates.cs` | 编辑器 UI | 已扫 排29,36,38,42 色35,37,38,41 | — |
+| 622 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.TemplateValues.cs` | 编辑器 UI | 已扫 输11,13,28,35,47 字13 硬字13 交14,15,29 | — |
+| 623 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/Dependencies/XysPanel.ProjectDependencies.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 624 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysBrowserCatalog.cs` | 编辑器 UI | 已扫 险22 | — |
+| 625 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.Browser.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 626 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.BrowserOperations.cs` | 编辑器 UI | 已扫 交24 险43 | — |
+| 627 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.BrowserRendering.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 628 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.AssemblyLayout.cs` | 编辑器 UI | 已扫 排14,21,22,31,32,35,36,42,43,44,45,46,47,56,61,62,63,69 钮33 | — |
+| 629 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs` | 编辑器 UI | 已扫 色12,14,19,24,25,34,36,37 排13,14,20,23,24,30,35,36,37 钮21,23 交26 | — |
+| 630 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyWorkspace.cs` | 编辑器 UI | 已扫 排12,14,23,37,42 色37,43,50 字49 硬字49 | — |
+| 631 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.Toolbar.cs` | 编辑器 UI | 已扫 排13,22,23,24,26,30,31,37,48,55 色14,24,39,45,47 钮28,35,43 字47 | — |
+| 632 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/Rendering/XysTreeGuideRow.cs` | 编辑器 UI | 已扫 排19,22,26,27,56 钮26 色27,29,74 交30,35,37,38,39 字52,53 硬字53 硬色63,64,65,66,67,68,69,70,71,74 | — |
+| 633 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.DefinitionTree.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 634 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.NodeTree.cs` | 编辑器 UI | 已扫 排43,44,47 交50 | — |
+| 635 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.TreeRows.cs` | 编辑器 UI | 空文件 | I-024 |
+| 636 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysProjectAssetTree.cs` | 编辑器 UI | 已扫 交34 | — |
+| 637 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysProjectAssetTree.Rendering.cs` | 编辑器 UI | 已扫 排25 | — |
+| 638 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysIndependent.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 639 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 640 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyInspector.cs` | 编辑器 UI | 已扫 交24 排25,27,35,36,38,40,55,78,81 色35,56,79,80 | — |
+| 641 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyTable.cs` | 编辑器 UI | 已扫 排14,17,26,30,31,34,36,40,46 色29,30,31,50 字34 硬字34 交51 | D-008 |
+| 642 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.ComponentInspector.cs` | 编辑器 UI | 已扫 排27,32,34,42,50,51,57,59,64,67,68,69,71,75,77,81,86 色37,65,66,67,76,83,84,85 | — |
+| 643 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.ComponentTable.cs` | 编辑器 UI | 已扫 排14,20,22,24,27,28,29,33,35,44,53,64,69,70 色18,21,23,26,28,58,59,60,61,62,63,64,74 交75 | D-007 |
+| 644 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.V2Component.cs` | 编辑器 UI | 已扫 排19,20,27,30,33,35,48,49 色19 字27 硬字27 输48 | — |
+| 645 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityDefinition.cs` | 编辑器 UI | 已扫 排14,23,27,28,36,38,41,66,78,79 色26,27,28,70 字36 硬字36 交71 输78 | D-008 |
+| 646 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityHeader.cs` | 编辑器 UI | 已扫 排14,20,22,26,28,29,30,34,39,42,44 色18,21,23,24,29,35,40,41 | — |
+| 647 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityInspector.cs` | 编辑器 UI | 已扫 排13,14,51,54 | — |
+| 648 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.EntityValues.cs` | 编辑器 UI | 已扫 排31 | — |
+| 649 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Entities/XysPanel.V2Fields.cs` | 编辑器 UI | 已扫 排40 | — |
+| 650 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyCards.cs` | 编辑器 UI | 已扫 排14,20,22,26,28,29,33,72,73,78,79 色18,21,23,24,29,34,38,42,72,74 字42,61,78 硬字42,61,78 交54 输61 | — |
+| 651 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyInspector.cs` | 编辑器 UI | 已扫 排16,19,21,22,23,31,32,34,41,43,47 色17,18,22,34,35,42,49,50 | — |
+| 652 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.V2Property.cs` | 编辑器 UI | 已扫 排15,17,26,28 输38,44 交39 | — |
+| 653 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Resources/XysPanel.V2ResourceMembers.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 654 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysCodeCurrentLine.cs` | 编辑器 UI | 已扫 输12,13,20 排34,35,38 色35 | — |
+| 655 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceDocument.cs` | 编辑器 UI | 已扫 色25,34,38 险38 硬色38 | — |
+| 656 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 交80 | — |
+| 657 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceProperty.cs` | 编辑器 UI | 已扫 色16,35 交25 | — |
+| 658 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.cs` | 编辑器 UI | 已扫 输17,20 字21 硬字21 钮22 色32 险44 | — |
+| 659 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Fields.cs` | 编辑器 UI | 已扫 排13 | — |
+| 660 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Layout.cs` | 编辑器 UI | 已扫 排14,15,19,25,26,27,28,36,42,44,65 钮37,55,57 字42,65 硬字42,65 交53,58,59,75,76 色66,74,75,76 | — |
+| 661 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Resources.cs` | 编辑器 UI | 已扫 交46 输56,57,74 排56,58,74 | — |
+| 662 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/XysPanel.Source.cs` | 编辑器 UI | 已扫 输28,76 排29,76 险97 | — |
+| 663 | `src/XYUI/XuanYu.Editor.UI/Viewport/Interop/WinSharedProbeWindow.cs` | 编辑器 UI | 已扫 字18 色18,34,52 硬字18 硬色18,34,52 排33,40,46,47,53 | D-009 |
+| 664 | `src/XYUI/XuanYu.Editor.UI/Viewport/Interop/WinSharedProbeWindow.Frame.cs` | 编辑器 UI | 已扫 排12,13,18,23,25,26,27,47 险30 | — |
+| 665 | `src/XYUI/XuanYu.Editor.UI/Viewport/Interop/WinSharedTexture.cs` | 编辑器 UI | 已扫 排15,16,20,21,42 | — |
+| 666 | `src/XYUI/XuanYu.Editor.UI/Viewport/Labels/GeoContourLabelCanvas.cs` | 编辑器 UI | 已扫 色10,38 硬色10 字12,37 硬字12,37 排21,26,37 | — |
+| 667 | `src/XYUI/XuanYu.Editor.UI/Viewport/Labels/ViewportSharedHost.Labels.cs` | 编辑器 UI | 已扫 排36 | — |
+| 668 | `src/XYUI/XuanYu.Editor.UI/Viewport/Navigation/ViewportNavigationPanel.Global.cs` | 编辑器 UI | 已扫 输1 排40 | — |
+| 669 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportAxisGizmo.cs` | 编辑器 UI | 已扫 输1 排28,31,48,50 色28,32,33,49,54 硬色32,33,49,54 字54,55 硬字54,55 交61,63,66,67,68,69,70 | — |
+| 670 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportBox.Navigation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 671 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportNavigationPanel.cs` | 编辑器 UI | 已扫 钮12,13,14,15,24,32,33,34,66,68,80 排17,21,22,55,71,73,76,77,78 交25,26,36,38,42,47,81 | — |
+| 672 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportNavigationPanel.Pan.cs` | 编辑器 UI | 已扫 钮17,19,23,25,27,29,34,37,43,51,64,65 交19,23,25,27,29,32,40,57,65 | — |
+| 673 | `src/XYUI/XuanYu.Editor.UI/Viewport/Overlay/ViewportOverlayProbe.cs` | 编辑器 UI | 已扫 险89 | — |
+| 674 | `src/XYUI/XuanYu.Editor.UI/Viewport/Pan/Win32ViewportMouseHook.Pan.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 675 | `src/XYUI/XuanYu.Editor.UI/Viewport/Pan/X11ViewportMouseHook.Pan.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 676 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/ViewportSwapchainSession.cs` | 编辑器 UI | 已扫 险42,77 | — |
+| 677 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/Win32ViewportHost.cs` | 编辑器 UI | 已扫 排26 险60 | D-010 |
+| 678 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/Win32ViewportMouseHook.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 679 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/X11ViewportHost.cs` | 编辑器 UI | 已扫 排20,26,27 险46 | D-010 |
+| 680 | `src/XYUI/XuanYu.Editor.UI/Viewport/Platform/X11ViewportMouseHook.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 681 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/Diagnostics/ViewportSharedHost.Performance.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 682 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/Target/ViewportSharedHost.Target.cs` | 编辑器 UI | 已扫 险17,31 排25 | — |
+| 683 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Camera.cs` | 编辑器 UI | 已扫 排20,36 | — |
+| 684 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.cs` | 编辑器 UI | 已扫 排46,51,52,67,72 色60 交62,87,88,89,90,91,92,93,94,95 | D-009 |
+| 685 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Keyboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 686 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Pointer.cs` | 编辑器 UI | 已扫 交8,25,44,56,64,72,85,89 | — |
+| 687 | `src/XYUI/XuanYu.Editor.UI/Viewport/Shared/ViewportSharedHost.Render.cs` | 编辑器 UI | 已扫 排18,19,25,26,29,35 险77 | — |
+| 688 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.BrushAdjust.cs` | 编辑器 UI | 已扫 交34,38,55 | — |
+| 689 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.Sculpt.cs` | 编辑器 UI | 已扫 输1 交18,25,48,61 排90,93,94 | — |
+| 690 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.SculptTick.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 691 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/Sculpt/ViewportSharedHost.TerrainToolKeys.cs` | 编辑器 UI | 已扫 输29 | — |
+| 692 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/TerrainBrushOverlay.cs` | 编辑器 UI | 已扫 输1 色11,34,36,58 硬色11 排57,85,86 | — |
+| 693 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/TerrainWorkspaceToolbar.cs` | 编辑器 UI | 已扫 排13,26,27,28,29,33,35 钮15,49 色26,27 | — |
+| 694 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/TerrainWorkspaceToolbar.Layout.cs` | 编辑器 UI | 已扫 排39,45,46,47 色40 钮42,43,51 交48,49 | — |
+| 695 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Editing/ViewportSharedHost.Brush.cs` | 编辑器 UI | 已扫 输1 交17,19,21,26,31,45 排66,68,69 | — |
+| 696 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainHud.cs` | 编辑器 UI | 已扫 输1 色12,13,15,17,19,21,24,33,34 硬色12,13,33,34 字15,17,19,21 硬字15,17,19,21 排24,25,30,31,32,35,37,39 | — |
+| 697 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainHud.Scale.cs` | 编辑器 UI | 已扫 排20 | — |
+| 698 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainMiniMap.cs` | 编辑器 UI | 已扫 排15,16 | — |
+| 699 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Hud/GeoTerrainMiniMap.Render.cs` | 编辑器 UI | 已扫 硬色10,11,12,13,14,16,17,18,19,21,62 色19,21,62 排29,30,34,35,41,43,44,45,48,49,58 | — |
+| 700 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/GeoGizmoOverlay.cs` | 编辑器 UI | 已扫 输2 硬色13,14,29,30,44,54,55,72 色29,30,32,33,54,72 字47,48 硬字48 排50 | — |
+| 701 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/GeoGizmoOverlay.Orientation.cs` | 编辑器 UI | 已扫 输1 色16,45 硬色16,34,45,49 | — |
+| 702 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/ViewportSharedHost.G07Gizmo.cs` | 编辑器 UI | 已扫 输1 字15 色15,19 硬字15 排18,19,24,75,80 硬色19 交39,40,41 | — |
+| 703 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Gizmo/ViewportSharedHost.G07GizmoInput.cs` | 编辑器 UI | 已扫 输1 排12,25 交15,36,79 钮82 | — |
+| 704 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/GeoEntityTransformDialog.cs` | 编辑器 UI | 已扫 输11 排20,22 钮31,32 交36 | — |
+| 705 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/ViewportSharedHost.G07Transform.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 706 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/ViewportSharedHost.ModalKeys.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 707 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/Transform/ViewportSharedHost.ModalTransform.cs` | 编辑器 UI | 已扫 输1 排13,33,80,81 交19,21,47,55 | — |
+| 708 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/Entities/ViewportSharedHost.G07Entities.cs` | 编辑器 UI | 已扫 输1,76 排15,70 | — |
+| 709 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07.cs` | 编辑器 UI | 已扫 输4 | — |
+| 710 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Diagnostics.cs` | 编辑器 UI | 已扫 无规则命中 | — |
+| 711 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Frame.cs` | 编辑器 UI | 已扫 输2 | — |
+| 712 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Hud.cs` | 编辑器 UI | 已扫 输1 | — |
+| 713 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/Unified/ViewportSharedHost.G07Labels.cs` | 编辑器 UI | 已扫 输1 | — |
+| 714 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.GeoHud.cs` | 编辑器 UI | 已扫 输1 排15,18 | — |
+| 715 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.MiniMap.cs` | 编辑器 UI | 已扫 排13,16,26,44,45,46 | — |
+| 716 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.OverlayWidgets.cs` | 编辑器 UI | 已扫 排14,19,20,22,43,44,49,50 色51 交56,65,82,90 | — |
+| 717 | `src/XYUI/XuanYu.Editor.UI/Viewport/Terrain/ViewportSharedHost.TerrainPick.cs` | 编辑器 UI | 已扫 输1 交17,23,24,28,29 | — |
+| 718 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorButtonPalette.cs` | 公共 UI | 已扫 硬色7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,58,60 色10,19,41,58,60 | — |
+| 719 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorDangerButtonStyle.cs` | 公共 UI | 已扫 钮5,7 色9,10,11 | — |
+| 720 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorGhostButtonStyle.cs` | 公共 UI | 已扫 钮6,8 色11,12,13,16,17,18,19,20,21 | — |
+| 721 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorPrimaryButtonStyle.cs` | 公共 UI | 已扫 钮5,7 色9,10 | — |
+| 722 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 公共 UI | 已扫 钮11,13,45,47,55,68,77,78,79,82 排15,16,17,22,29,30,33,37 色23,36,49,50,57,58,59,62,63,64,65,84,88,93 字35 硬字35 交41,42,48 | I-001 |
+| 723 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.cs` | 公共 UI | 已扫 字11,44,57,77 排11,12,13,38,43,45,47,56,58,60,69,78,79,80,81 硬字11 色19,23,24,29,30,31,32,33,34,35,36,37 钮39,43,44,45,46,47,48,49,75 输52,56,57,58,59,60,61,64,65,69,70 | — |
+| 724 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorTheme.cs` | 公共 UI | 已扫 色5,44,46 硬色7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,44,46 | — |
+| 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 已扫 钮5,7,15 色17,18,21,22 | — |
 
 ## 维护记录
 
 | 日期 | 变更 | 说明 |
 |---|---|---|
+| 2026-12-24 | 全量静态复扫 | 补齐反查，修正 I-006、010、015，新增 I-018～024 和重复候选。 |
 | 2026-12-24 | 首轮全维度扫描批次01 | 检查底部日志、诊断、瓦片监视器12个文件；登记 I-017；12个文件标记首轮已检查。 |
 | 2026-12-24 | 初始建立 | 从 XYUI 冻结 HEAD 建立725个 C# 文件清单；录入此前已确认的字体问题证据；未声称其余文件已审计。 |
