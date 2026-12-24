@@ -8,7 +8,7 @@
 - EditorControlStyles：原生 Button、TextBox 的基础样式。
 - EditorSpacing：4 DIP 基础间距令牌及 Compact/Standard 属性检查器密度配置。
 - EditorToolStyles.Configure / Paint：紧凑工具按钮及状态。旧 TopToolRow 调用转发至此。
-- EditorSelectionStyles：原生选择控件；ApplyCombo 用于清除必要的局部覆盖。
+- EditorSelectionStyles：原生选择控件；现位于 XuanYu.UI 公共程序集；ApplyCombo 用于清除必要的局部覆盖。
 - EditorDisplayStyles：LabelClass、ValueClass、HintClass 与进度条样式。
 - EditorInspectorStyles：属性检查器组合结构；RightPropertyGroup、RightObjectHeader、WorkspacePanelHeader 复用现有实现。
 - EditorContainerStyles / EditorContainerLayout：容器尺寸、面板、折叠标题、分隔线和树节点样式。
@@ -39,6 +39,8 @@ TOP 和紧凑绘图工具使用 36×34 DIP；图标 12×12、文字行 10、字�
 | C12 | 实体选择 | 现有实体数据及组织树 |
 | C13 | 文件选择 | StorageProvider + 路径输入 |
 | C14 | 目录选择 | StorageProvider + 路径输入 |
+
+CheckBox、RadioButton、ToggleSwitch 与 ComboBox 共用 EditorFontStyles.Ui 和 Body 字号；CheckBox/RadioButton glyph 为 13×13 DIP，ToggleSwitch 为 32×16 DIP。多选按 Popup + CheckBox 组合，分段选择按原生互斥 Button 组合；必须由真实业务调用点驱动，不为凑齐控件目录创建闲置包装器。
 
 下拉与折叠使用细线 Chevron，实际展开朝下，折叠朝右。不可展开的对象行不显示展开箭头。下拉宽度按内容、边距及箭头占位确定，禁止为所有下拉框写死统一宽度。工具工作区选择框 MinWidth=144 DIP，不设固定 Width。
 
