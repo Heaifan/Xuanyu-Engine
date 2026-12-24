@@ -11,7 +11,7 @@ internal sealed class EntityAnnotationOverlay : Control
     private static readonly IBrush LabelBackground = new SolidColorBrush(Color.FromArgb(180, 24, 32, 42));
     private static readonly Pen LinkShadow = new(new SolidColorBrush(Color.FromArgb(180, 24, 32, 42)), 2.5, DashStyle.Dash);
     private static readonly Pen LinkPen = new(Brushes.White, 1, DashStyle.Dash);
-    private static readonly Typeface Font = new("Microsoft YaHei UI");
+    private static readonly Typeface Font = new(EditorFontStyles.Ui);
     private IReadOnlyList<EntityOverlayNode> _nodes = [];
     private uint _width, _height;
     private bool _names, _links;
