@@ -14,8 +14,8 @@ internal sealed partial class XyvPanel
         var title = WorkspacePanelHeader.CreateLabel("图层"); title.Margin = new Thickness(8,0,0,0);
         title.Foreground=EditorTheme.TextMain; title.FontWeight=FontWeight.SemiBold; Place(header,title,0);
         var group = IconAction("组合选中图层","M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z",GroupSelected);
-        var up = IconAction("上移一层","M3 8 L8 3 L13 8 M8 3 V14",()=>MoveSelected(1));
-        var down = IconAction("下移一层","M3 8 L8 13 L13 8 M8 2 V13",()=>MoveSelected(-1));
+        var up = IconAction("上移一层",EditorSelectionGlyphs.ArrowUp,()=>MoveSelected(1));
+        var down = IconAction("下移一层",EditorSelectionGlyphs.ArrowDown,()=>MoveSelected(-1));
         var delete = IconAction("删除图层","M3 4 H13 M5 4 V14 H11 V4 M6 2 H10",DeleteSelected);
         var solo = IconAction("隔离选中图层 / 恢复","M1 5 V1 H5 M11 1 H15 V5 M15 11 V15 H11 M5 15 H1 V11",ToggleLayerSolo);
         _soloLayerButton = solo;

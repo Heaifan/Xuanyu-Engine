@@ -18,17 +18,13 @@ internal static class EditorSearchLayout
         {
             var search = Field(owner, scope, "PART_searchTextBox", "查找", SearchPanel.SearchPatternProperty);
             var replace = Field(owner, scope, "PART_replaceTextBox", "替换", SearchPanel.ReplacePatternProperty);
-            var expander = Toggle(owner, "›", "展开替换", SearchPanel.IsReplaceModeProperty);
+            var expander = EditorSearchControls.Expander(owner);
             expander.Bind(Visual.IsVisibleProperty, new Binding("TextEditor.IsReadOnly") { Source = owner, Converter = Avalonia.Data.Converters.BoolConverters.Not });
-            var options = new StackPanel { Spacing = 2, MinWidth = 164 };
-            options.Children.Add(Option(owner, "Aa   区分大小写", SearchPanel.MatchCaseProperty));
-            options.Children.Add(Option(owner, "ab   全字匹配", SearchPanel.WholeWordsProperty));
-            options.Children.Add(Option(owner, ".*   正则表达式", SearchPanel.UseRegexProperty));
-            var more = Button("⋯", "高级搜索选项", () => { });
-            more.Flyout = new Flyout { Content = options };
+            var more = EditorSearchControls.Options(owner);
             var commands = new WrapPanel { Children = {
-                Button("↑", "上一处", owner.FindPrevious), Button("↓", "下一处", () => owner.FindNext()),
-                more, Button("×", "关闭查找", owner.Close) } };
+                EditorSearchControls.Icon("上一处", EditorSelectionGlyphs.ArrowUp, owner.FindPrevious),
+                EditorSearchControls.Icon("下一处", EditorSelectionGlyphs.ArrowDown, () => owner.FindNext()),
+                more, EditorSearchControls.Icon("关闭查找", TopToolRow.IconPath("清除槽"), owner.Close) } };
             var input = new Grid { ColumnDefinitions = new("Auto,*,Auto") };
             input.Children.Add(expander); Grid.SetColumn(search, 1); input.Children.Add(search);
             Grid.SetColumn(commands, 2); input.Children.Add(commands);
@@ -45,7 +41,9 @@ internal static class EditorSearchLayout
             scope.Register(message.Name, message);
             var messageView = new StackPanel { Name = "PART_MessageView", IsVisible = false, Children = { message } };
             scope.Register(messageView.Name, messageView);
-            var body = new StackPanel { Spacing = 2, Children = { input, replaceRow, messageView } };
+            var messageHost = new Border { Child = messageView };
+            messageHost.Bind(Visual.IsVisibleProperty, new Binding(nameof(SearchPanel.SearchPattern)) { Source = owner, Converter = Avalonia.Data.Converters.StringConverters.IsNotNullOrEmpty });
+            var body = new StackPanel { Spacing = 1, Children = { input, replaceRow, messageHost } };
             input.SizeChanged += (_, e) =>
             {
                 bool narrow = e.NewSize.Width < 200;
@@ -66,7 +64,7 @@ internal static class EditorSearchLayout
 
     private static TextBox Field(SearchPanel owner, INameScope scope, string name, string hint, AvaloniaProperty property)
     {
-        var field = new TextBox { Name = name, PlaceholderText = hint, MinWidth = 0, MinHeight = 26, Padding = new Thickness(4, 2) };
+        var field = new TextBox { Name = name, PlaceholderText = hint, MinWidth = 0, MinHeight = 24, Padding = new Thickness(4, 2) };
         field.Bind(TextBox.TextProperty, new Binding(property.Name) { Source = owner, Mode = BindingMode.TwoWay });
         scope.Register(name, field);
         return field;
@@ -76,25 +74,10 @@ internal static class EditorSearchLayout
     {
         var button = new Button { Content = label };
         TopToolRow.StyleButton(button);
-        button.MinWidth = 20; button.Width = 22; button.Height = 26; button.Padding = new Thickness(2, 0);
+        button.MinWidth = 20; button.Width = 22; button.Height = 24; button.Padding = new Thickness(2, 0);
         ToolTip.SetTip(button, tip);
         button.Click += (_, _) => action();
         return button;
     }
 
-    private static CheckBox Option(SearchPanel owner, string label, AvaloniaProperty property)
-    {
-        var item = new CheckBox { Content = label, FontFamily = EditorFontStyles.Ui,
-            FontSize = EditorFontStyles.Secondary, MinHeight = 28, Padding = new Thickness(6, 2) };
-        item.Bind(ToggleButton.IsCheckedProperty, new Binding(property.Name) { Source = owner, Mode = BindingMode.TwoWay });
-        return item;
-    }
-
-    private static ToggleButton Toggle(SearchPanel owner, string label, string tip, AvaloniaProperty property)
-    {
-        var button = new ToggleButton { Content = label, MinWidth = 24, Padding = new Thickness(4, 0) };
-        button.Bind(ToggleButton.IsCheckedProperty, new Binding(property.Name) { Source = owner, Mode = BindingMode.TwoWay });
-        ToolTip.SetTip(button, tip);
-        return button;
-    }
 }

@@ -14,6 +14,15 @@ public static class EditorSelectionGlyphs
     private const string Right = "M2 0 L1.2 0.8 L4.4 4 L1.2 7.2 L2 8 L6 4 Z";
     private const double DropDownSize = 12;
 
+    public const string ArrowUp = "M3 8 L8 3 L13 8 M8 3 V14";
+    public const string ArrowDown = "M3 8 L8 13 L13 8 M8 2 V13";
+
+    public static PathIcon CreateChevronIcon(bool expanded) => new()
+    {
+        Data = Geometry.Parse(expanded ? Down : Right), Width = 12, Height = 12,
+        Foreground = EditorTheme.TextSub, IsHitTestVisible = false
+    };
+
     public static PathIcon CreateDropDownIcon() => new()
     {
         Data = Geometry.Parse(Down), Width = DropDownSize, Height = DropDownSize,
