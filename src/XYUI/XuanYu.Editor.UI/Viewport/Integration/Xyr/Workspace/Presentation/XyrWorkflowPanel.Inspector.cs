@@ -28,7 +28,7 @@ internal sealed partial class XyrWorkflowPanel
         { BuildXysInspector(step, instruction); return; }
         var fields = new Dictionary<string, TextBox>(StringComparer.Ordinal);
         var comment = new TextBox { Text = step.Comment ?? "", PlaceholderText = "可选" };
-        var parameters = new StackPanel { Spacing = 6, Margin = new Thickness(8, 5) };
+        var parameters = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         foreach (var parameter in instruction.Parameters)
         {
             var box = new TextBox { Text = step.Arguments[parameter.Id], Height = 28 };
@@ -60,13 +60,13 @@ internal sealed partial class XyrWorkflowPanel
         parameters.Children.Add(Hint("Enter 或应用确认；注释不参与计算。"));
         _inspector.Children.Add(InspectorGroup("参数", parameters));
         var description = new TextBlock { Text = instruction.Description, Foreground = EditorTheme.TextSub,
-            TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(8, 5) };
+            TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         _inspector.Children.Add(InspectorGroup("说明", description));
     }
 
     private static Control InspectorField(string label, Control value)
     {
-        var row = EditorInspectorRows.Create(label, 76, 28, spacing: 6);
+        var row = EditorInspectorRows.Create(label, height: 28);
         Place(row, value, 1); return row;
     }
 
