@@ -9,7 +9,7 @@ internal static class EditorCodeStyles
 {
     public const double LineHeight = 20;
     public const double FontSize = EditorFontStyles.Body;
-    public static readonly FontFamily Font = new("Cascadia Mono, Consolas, DejaVu Sans Mono, Microsoft YaHei, Noto Sans CJK SC");
+    public static readonly FontFamily Font = new("Consolas, Cascadia Mono, DejaVu Sans Mono, Microsoft YaHei, Noto Sans CJK SC");
 
     public static Control Footer(TextBlock feedback, TextBlock position)
     {
