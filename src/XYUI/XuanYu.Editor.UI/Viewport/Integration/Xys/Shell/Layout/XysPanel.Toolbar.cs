@@ -62,7 +62,6 @@ internal sealed partial class XysPanel
         Add("重做 Ctrl+Y", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
         return bar;
     }
-    private Control BuildSource() => new EditorJsonSourceView(_source, _sourceFeedback, _sourcePosition,
-        "当前 XYS 文档", () => Run(() => { if (FlushSource()) SyncSource(); }),
+    private Control BuildSource() => _source.BuildView(_sourceFeedback, _sourcePosition, () => Run(() => { if (FlushSource()) SyncSource(); }),
         () => { SyncSource(); Refresh(false); }, Status);
 }
