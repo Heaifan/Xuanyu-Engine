@@ -42,10 +42,7 @@ internal sealed partial class EditorJsonSourceView : Grid
             source.Resources[key] = Brushes.Transparent;
         var line = new XysCodeCurrentLine(source); Grid.SetColumn(line, 1); code.Children.Insert(1, line);
         Place(this, code, 1);
-        var footer = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
-        Place(footer, feedback, 0); Place(footer, position, 0, 1);
-        Place(this, new Border { Child = footer, Background = EditorTheme.PanelHeaderBg, MinHeight = 24, Padding = new Thickness(6,2),
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0) }, 2);
+        Place(this, EditorCodeStyles.Footer(feedback, position), 2);
     }
     internal static void BindLive(TextBox source, DispatcherTimer timer, Func<bool> changed,
         Action flush, Action position)
@@ -73,7 +70,7 @@ internal sealed partial class EditorJsonSourceView : Grid
                 presenter.BringIntoView(presenter.TextLayout.HitTestTextPosition(range.Start));
         }, DispatcherPriority.Loaded);
     }
-    private static Button Icon(string tip, string geometry, Action? action)
+    internal static Button Icon(string tip, string geometry, Action? action)
     {
         var button = new Button { Width = 28, Content = new Avalonia.Controls.Shapes.Path
         { Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16, Stretch = Stretch.Uniform,
