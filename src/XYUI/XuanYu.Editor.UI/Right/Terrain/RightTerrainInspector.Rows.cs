@@ -16,7 +16,7 @@ internal sealed partial class RightTerrainInspector
 
     private void AddPair(string name, string value)
     {
-        var row = EditorInspectorRows.Create(name, 74, 24, fontSize: 11);
+        var row = EditorInspectorRows.Create(name, height: 24, fontSize: 11);
         var data = new TextBlock
         {
             Text = value,
