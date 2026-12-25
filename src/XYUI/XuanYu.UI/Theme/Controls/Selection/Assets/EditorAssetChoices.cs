@@ -13,7 +13,7 @@ public static class EditorAssetChoices
         public override string ToString() => Name;
     }
 
-    public static ComboBox Create(IEnumerable<(string Name, string Path)> assets)
+    public static ComboBox Create(IEnumerable<(string Name, string? Path)> assets)
     {
         var entries = assets.Select(a => new Entry(a.Name, a.Path)).ToArray();
         var combo = new ComboBox { ItemsSource = entries, SelectedIndex = entries.Length == 0 ? -1 : 0 };
