@@ -31,7 +31,6 @@ internal static class EditorCodeStyles
 
     public static void ToggleWrap(TextBox editor)
     {
-        editor.Classes.Add("code-wrap-manual");
         editor.TextWrapping = editor.TextWrapping == TextWrapping.NoWrap ? TextWrapping.Wrap : TextWrapping.NoWrap;
     }
 
@@ -41,6 +40,7 @@ internal static class EditorCodeStyles
         editor.FontSize = FontSize;
         editor.LineHeight = LineHeight;
         editor.AcceptsTab = true;
+        editor.TextWrapping = TextWrapping.Wrap;
         editor.Padding = new Thickness(4, 2);
         editor.MinHeight = 0;
         editor.MinWidth = 0;
@@ -59,11 +59,6 @@ internal static class EditorCodeStyles
         grid.Children.Add(new EditorCodeGutter(editor));
         Grid.SetColumn(editor, 1);
         grid.Children.Add(editor);
-        grid.SizeChanged += (_, _) =>
-        {
-            if (!editor.Classes.Contains("code-wrap-manual"))
-                editor.TextWrapping = grid.Bounds.Width < 400 ? TextWrapping.Wrap : TextWrapping.NoWrap;
-        };
         editor.AddHandler(InputElement.PointerWheelChangedEvent, (_, e) =>
         {
             if (e.KeyModifiers != KeyModifiers.Control || e.Delta.Y == 0) return;
