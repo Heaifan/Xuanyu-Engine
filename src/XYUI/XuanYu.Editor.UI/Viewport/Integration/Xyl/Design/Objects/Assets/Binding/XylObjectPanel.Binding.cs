@@ -41,20 +41,23 @@ internal sealed partial class XylObjectPanel
             }, this);
     }
 
-    private void RenderBoundRows(Guid id)
+    private void RenderBoundObject(XuanYu.Core.Xyl.XylExperimentObject obj, string search)
     {
+        Guid id = obj.Id;
+        bool match = obj.Name.Contains(search, StringComparison.OrdinalIgnoreCase);
+        if (search.Length == 0 && !_expanded.Contains(id)) { ObjectRow(obj); return; }
         IReadOnlyList<XylBoundField> fields;
         try { fields = _context!.Resources!.ReadXylBoundFields(_objects.Get(id).XysTemplateId!.Value); }
-        catch (Exception error) { _rows.Children.Add(Caption("来源解析失败：" + error.Message)); return; }
-        string search = _search.Text ?? "";
-        if (_objects.Get(id).Name.Contains(search, StringComparison.OrdinalIgnoreCase)) search = "";
-        foreach (var group in fields.GroupBy(f => f.Component))
+        catch (Exception error) { ObjectRow(obj); _rows.Children.Add(Caption("来源解析失败：" + error.Message)); return; }
+        if (match) search = "";
+        var matches = fields.Where(f => f.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+            f.Component.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (!match && matches.Length == 0) return;
+        ObjectRow(obj);
+        foreach (var group in matches.GroupBy(f => f.Component))
         {
-            var visible = group.Where(f => f.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                group.Key.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
-            if (visible.Length == 0) continue;
             _rows.Children.Add(Caption(group.Key));
-            foreach (var field in visible)
+            foreach (var field in group)
             {
                 var grid = Cells();
                 Cell(grid, Caption(field.Name), 0); Cell(grid, Caption(field.Display), 2);
