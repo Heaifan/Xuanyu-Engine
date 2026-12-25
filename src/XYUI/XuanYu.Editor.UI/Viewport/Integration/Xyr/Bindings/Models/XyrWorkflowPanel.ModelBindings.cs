@@ -13,8 +13,8 @@ internal sealed partial class XyrWorkflowPanel
     {
         var model = instruction.ModelInfo!;
         var root = new StackPanel { Spacing = 4 };
-        var inputs = new StackPanel { Spacing = 6, Margin = new Thickness(8, 5) };
-        var outputs = new StackPanel { Spacing = 6, Margin = new Thickness(8, 5) };
+        var inputs = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
+        var outputs = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         var fields = instruction.Parameters.ToDictionary(p => p.Id,
             p => new TextBox { Text = step.Arguments[p.Id], Height = 28 }, StringComparer.Ordinal);
         var comment = new TextBox { Text = step.Comment ?? "", PlaceholderText = "可选" };
@@ -46,7 +46,7 @@ internal sealed partial class XyrWorkflowPanel
         { _firstInspectorField = fields.Values.FirstOrDefault(); _commentField = comment; }
         root.Children.Add(InspectorGroup($"输入参数（{model.Inputs.Count}）", inputs));
         root.Children.Add(InspectorGroup($"输出参数（{model.Outputs.Count}）", outputs));
-        var actions = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
+        var actions = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         actions.Children.Add(InspectorField("注释", comment));
         var apply = new Button { HorizontalAlignment = HorizontalAlignment.Right };
         EditorToolStyles.Configure(apply, "应用", "M1 1H15V15H1Z M4 8L7 11L12 5");
