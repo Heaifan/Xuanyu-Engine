@@ -40,7 +40,7 @@ internal sealed partial class XysPanel
     private void SelectFromSource()
     {
         if (_locatingSource || _draft || _syncing || !_source.IsKeyboardFocusWithin || _source.Text != _sourceSnapshot ||
-            _sourceIndex is not { } index || index.At(_source.CaretIndex) is not { } range) return;
+            _sourceIndex is not { } index || index.At(_source.CaretOffset) is not { } range) return;
         string[] path = range.Path;
         if (HasIndependentAsset)
         {
@@ -82,7 +82,7 @@ internal sealed partial class XysPanel
     private void RevealSourceRange(JsonSourceRange range)
     {
         _locatingSource = true;
-        try { EditorJsonSourceView.Reveal(_source, range); }
+        try { _source.Reveal(range); }
         finally { _locatingSource = false; }
     }
 }
