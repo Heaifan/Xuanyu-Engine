@@ -15,7 +15,7 @@ internal sealed partial class XyrWorkflowPanel
         convert.Click += async (_, _) =>
         {
             var amount = new TextBox { Text = "1" };
-            var units = new ComboBox { ItemsSource = new[] { "Tick", "秒", "分钟" }, SelectedIndex = 1 };
+            var units = EditorPropertyChoices.Choice(new[] { "Tick", "秒", "分钟" }, 1);
             var tip = Hint($"模拟频率：{SimulationSession.TicksPerSecond} Tick/秒；仅接受精确整数 Tick。");
             var ok = new Button { Content = "应用" };
             var dialog = new Window { Title = "时间换算", Width = 340, Height = 220,

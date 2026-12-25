@@ -14,7 +14,7 @@ internal sealed partial class XysPanel
     {
         RequireValidSource();
         var source = new EditorSourceCore { Text = initialSource };
-        var mode = new ComboBox { ItemsSource = new[] { "新建：拒绝已有 ID", "合并：保留未提及字段", "替换：完整替换指定 ID" }, SelectedIndex = 1 };
+        var mode = EditorPropertyChoices.Choice(new[] { "新建：拒绝已有 ID", "合并：保留未提及字段", "替换：完整替换指定 ID" }, 1);
         var feedback = Hint("");
         var summary = Hint("");
         var details = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12 };

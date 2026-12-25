@@ -16,8 +16,7 @@ internal sealed partial class XyvPanel
         var values = new double[] { box.X, box.Y, box.Width, box.Height };
         var names = new[] { "原点 X", "原点 Y", "宽度", "高度" };
         var inputs = new TextBox[4];
-        var preset=new ComboBox { ItemsSource=new[]{"自定义","A4 横版 · 297 × 210","A4 竖版 · 210 × 297"},SelectedIndex=0,
-            HorizontalAlignment=HorizontalAlignment.Stretch };
+        var preset=EditorPropertyChoices.Choice(new[]{"自定义","A4 横版 · 297 × 210","A4 竖版 · 210 × 297"},0);
         panel.Children.Add(preset);
         for (int i=0;i<inputs.Length;i++)
         {

@@ -25,13 +25,13 @@ internal sealed partial class XysPanel
         var type = FieldText(node, "type", true); var initial = FieldText(node, "default", true);
         var types = new[] { "Bool", "Int8", "UInt8", "Int16", "UInt16", "Int32", "UInt32", "Int64", "UInt64", "Float32", "Float64", "String", "Guid", "Vector2", "Vector3", "Vector4", "Quaternion", "EntityRef", "TemplateRef", "AssetRef" }
             .Concat(_document.Package.Types.Keys).ToArray();
-        var choice = new ComboBox { ItemsSource = types, SelectedItem = node["type"] is JsonValue ? node["type"]!.GetValue<string>() : null };
+        var choice = EditorPropertyChoices.Choice(types, Array.IndexOf(types, node["type"] is JsonValue ? node["type"]!.GetValue<string>() : null));
         choice.SelectionChanged += (_, _) => { if (choice.SelectedItem is string value) type.Text = JsonValue.Create(value)!.ToJsonString(); };
         AddInput(body, "常用类型（选择后更新类型表达式）", choice); AddInput(body, "类型 JSON（支持 list/map/optional）", type);
         AddInput(body, "默认值 JSON", initial);
         var unit = FieldText(node, "unit", false); var min = FieldText(node, "min", true); var max = FieldText(node, "max", true);
-        var editor = new ComboBox { ItemsSource = new[] { "auto", "number", "slider", "checkbox", "select", "text", "multiline", "color", "asset", "entity" },
-            SelectedItem = node["editor"]?.GetValue<string>() ?? "auto" };
+        string[] editors = ["auto", "number", "slider", "checkbox", "select", "text", "multiline", "color", "asset", "entity"];
+        var editor = EditorPropertyChoices.Choice(editors, Array.IndexOf(editors, node["editor"]?.GetValue<string>() ?? "auto"));
         AddInput(body, "单位", unit); AddInput(body, "控件提示", editor); AddInput(body, "最小值（可空）", min); AddInput(body, "最大值（可空）", max); AddInput(body, "描述", description);
         ShowForm(kind == "property" ? (adding ? "新建属性" : "编辑属性") : adding ? "添加字段" : "编辑字段", body, () =>
         {

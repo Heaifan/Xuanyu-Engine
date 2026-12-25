@@ -62,7 +62,7 @@ internal sealed partial class XysPanel
     private void EditRepresentationSize() => Run(() =>
     {
         RequireValidSource(); var current = _document.Package.Templates[_resource].Representation!;
-        var mode = new ComboBox { ItemsSource = new[] { "固定像素", "米制" }, SelectedIndex = current.SizeMode == "meters" ? 1 : 0 };
+        var mode = EditorPropertyChoices.Choice(new[] { "固定像素", "米制" }, current.SizeMode == "meters" ? 1 : 0);
         var size = new TextBox { Text = current.Size.ToString(CultureInfo.InvariantCulture) };
         var body = new StackPanel { Spacing = 4 }; AddInput(body, "尺寸模式", mode); AddInput(body, "尺寸", size);
         ShowForm("表现尺寸", body, () =>

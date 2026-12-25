@@ -18,20 +18,20 @@ internal sealed partial class XyvPanel
         if (channel.Attribute == "visibility" || channel.Interpolation == "paced" || state.Times.Count < 2)
         { group.AddControl(Hint("该通道使用固定插值，保留原生模式。")); return group; }
         string[] modes = ["linear", "discrete", "spline"];
-        var mode = new ComboBox { ItemsSource = new[] { "线性", "阶跃", "贝塞尔" }, SelectedIndex = Array.IndexOf(modes, state.Mode) };
+        var mode = EditorPropertyChoices.Choice(new[] { "线性", "阶跃", "贝塞尔" }, Array.IndexOf(modes, state.Mode));
         var modeButton = new Button { Content = "应用模式" }; StyleButton(modeButton);
         modeButton.Click += (_, _) => Run(() => CommitInterpolation(source, () => _document.SetAnimationInterpolation(source, modes[mode.SelectedIndex])));
         body.Children.Add(RightRepresentationEditor.Field("通道模式", mode)); body.Children.Add(modeButton);
         int count = state.Times.Count - 1;
         if (!_retainSplineSegment || _splineSource != source) _splineSegment = Math.Clamp(key, 0, count - 1);
         _splineSource = source;
-        var segment = new ComboBox { ItemsSource = Enumerable.Range(0, count).Select(i => $"{i + 1} → {i + 2}").ToArray(),
-            SelectedIndex = Math.Clamp(_splineSegment, 0, count - 1) };
+        var segment = EditorPropertyChoices.Choice(Enumerable.Range(0, count).Select(i => $"{i + 1} → {i + 2}"),
+            Math.Clamp(_splineSegment, 0, count - 1));
         body.Children.Add(RightRepresentationEditor.Field("区间", segment));
         var fields = Enumerable.Range(0, 4).Select(_ => KeyInput("0–1")).ToArray();
         string[] names = ["X1", "Y1", "X2", "Y2"];
         for (int i = 0; i < fields.Length; i++) body.Children.Add(RightRepresentationEditor.Field(names[i], fields[i]));
-        var preset = new ComboBox { ItemsSource = new[] { "Linear", "Ease", "Ease In", "Ease Out", "Ease In Out" }, SelectedIndex = 0 };
+        var preset = EditorPropertyChoices.Choice(new[] { "Linear", "Ease", "Ease In", "Ease Out", "Ease In Out" }, 0);
         body.Children.Add(RightRepresentationEditor.Field("预设", preset));
         var applyPreset = new Button { Content = "应用预设" }; var applyValues = new Button { Content = "应用控制值" };
         foreach (var button in new[] { applyPreset, applyValues }) { StyleButton(button); body.Children.Add(button); }
