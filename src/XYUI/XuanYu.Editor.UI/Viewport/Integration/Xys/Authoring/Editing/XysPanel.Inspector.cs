@@ -63,10 +63,9 @@ internal sealed partial class XysPanel
     private void ChangeValue(string key, JsonNode? value) => Commit(root => XysResourceEdits.Find(EntryList(root), _field)[key] = value);
     private static Control Property(string label, Control input)
     {
-        var row = new Grid { ColumnDefinitions = new("74,*"), ColumnSpacing = 4, MinHeight = 24, Margin = new Thickness(8, 1) };
-        var caption = Hint(label); caption.Margin = new Thickness(0); caption.FontSize = 11; caption.VerticalAlignment = VerticalAlignment.Center;
-        caption.TextWrapping = Avalonia.Media.TextWrapping.NoWrap; caption.TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis;
-        ToolTip.SetTip(caption, label); input.VerticalAlignment = VerticalAlignment.Center;
-        Place(row, caption, 0); Place(row, input, 0, 1); return row;
+        var row = EditorInspectorRows.Create(label, height: 24, fontSize: 11,
+            margin: new Thickness(EditorSpacing.InspectorPadding, 1));
+        input.VerticalAlignment = VerticalAlignment.Center;
+        Place(row, input, 0, 1); return row;
     }
 }
