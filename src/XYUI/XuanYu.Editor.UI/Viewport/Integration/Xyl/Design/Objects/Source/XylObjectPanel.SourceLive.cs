@@ -11,14 +11,18 @@ internal sealed partial class XylObjectPanel
 
     private void WireObjectSource()
     {
-        EditorJsonSourceView.BindLive(_json, _sourceTimer, () =>
+        _sourceTimer.Tick += (_, _) => Run(ApplyObjectSource);
+        _json.TextArea.Caret.PositionChanged += (_, _) => { UpdateObjectSourcePosition(); SelectObjectFromSource(); };
+        _json.TextChanged += (_, _) =>
         {
-            if (_syncingSource) return false;
+            _sourceTimer.Stop();
+            if (_syncingSource) return;
             _sourceExternalChange = false;
             _sourceDraft = (_json.Text ?? "") != _acceptedSource;
-            SourceFeedback(_sourceDraft ? "JSON 草稿 · Ctrl+Enter 确认" : "JSON 已同步", false);
-            return false;
-        }, ApplyObjectSource, () => { UpdateObjectSourcePosition(); SelectObjectFromSource(); });
+            SourceFeedback(_sourceDraft ? "JSON 草稿 · 正在校验…" : "JSON 已同步", false);
+            UpdateObjectSourcePosition();
+            if (_sourceDraft) _sourceTimer.Start();
+        };
         _json.KeyDown += (_, e) =>
         {
             if (e.Key == Avalonia.Input.Key.Enter && e.KeyModifiers == Avalonia.Input.KeyModifiers.Control)
@@ -81,7 +85,7 @@ internal sealed partial class XylObjectPanel
     private void UpdateObjectSourcePosition()
     {
         string text = _json.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_json.CaretIndex, 0, text.Length); i++)
+        for (int i = 0; i < Math.Clamp(_json.CaretOffset, 0, text.Length); i++)
             if (text[i] == '\n') { line++; column = 1; } else column++;
         _jsonPosition.Text = $"行 {line} · 列 {column} · JSON";
     }
