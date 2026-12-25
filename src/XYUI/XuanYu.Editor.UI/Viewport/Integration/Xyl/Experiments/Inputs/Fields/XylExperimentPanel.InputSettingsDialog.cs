@@ -25,9 +25,8 @@ internal sealed partial class XylExperimentPanel
         var scope = new StackPanel { Spacing = 3 };
         foreach (var target in targets) scope.Children.Add(target);
         var selectionTools = new WrapPanel { Children = { select, clear } };
-        var template = new ComboBox { ItemsSource = labels, HorizontalAlignment = HorizontalAlignment.Stretch,
-            SelectedIndex = Math.Max(0, Array.IndexOf(ids, _inputObjects.GetValueOrDefault(item.InstanceId))) };
-        EditorSelectionStyles.ApplyCombo(template);
+        var template = EditorPropertyChoices.Choice(labels,
+            Math.Max(0, Array.IndexOf(ids, _inputObjects.GetValueOrDefault(item.InstanceId))));
         var host = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
         var preview = Label(""); var drafts = new Dictionary<int, ExperimentBatchDraft>();
         var summary = Label("");

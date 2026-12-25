@@ -24,8 +24,7 @@ internal sealed partial class XyaPanel : Grid
     private readonly WrapPanel _assets = new();
     private readonly Dictionary<string,Button> _tiles = [];
     private readonly TextBox _search = new() { PlaceholderText="搜索当前目录资产…" };
-    private readonly ComboBox _motionChoice = new() { ItemsSource=new[]{"静态图形","动画资产","全部类型"},SelectedIndex=0,
-        HorizontalAlignment=HorizontalAlignment.Stretch };
+    private readonly ComboBox _motionChoice = EditorPropertyChoices.Choice(new[]{"静态图形","动画资产","全部类型"},0);
     private readonly TextBlock _status = new() { FontSize=11, Foreground=EditorTheme.TextSub,
         VerticalAlignment=VerticalAlignment.Center, TextTrimming=TextTrimming.CharacterEllipsis };
     private readonly ContentControl _largePreview=new(), _detailHost=new();

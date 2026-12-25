@@ -30,9 +30,8 @@ internal sealed partial class XylExperimentPanel
     {
         var properties = _session.State.Objects.SelectMany(o => o.Object.Properties.Where(p => p.Value.IsBoolean == parameter.DefaultValue.IsBoolean)
             .Select(p => (ObjectId: o.Object.Id, PropertyId: p.Id, Label: o.Object.Name + " / " + p.Name))).ToArray();
-        var choice = new ComboBox { ItemsSource = properties.Select(p => p.Label).ToArray(), HorizontalAlignment = HorizontalAlignment.Stretch };
-        choice.SelectedIndex = effective is XylExperimentInput.Bound b ? Array.FindIndex(properties, p => p.ObjectId == b.ObjectId && p.PropertyId == b.PropertyId) : properties.Length > 0 ? 0 : -1;
-        EditorSelectionStyles.ApplyCombo(choice);
+        var choice = EditorPropertyChoices.Choice(properties.Select(p => p.Label),
+            effective is XylExperimentInput.Bound b ? Array.FindIndex(properties, p => p.ObjectId == b.ObjectId && p.PropertyId == b.PropertyId) : properties.Length > 0 ? 0 : -1);
         var view = FieldSection("对象属性", "选择一个同类型属性；实验从该属性读取数值。", choice);
         return (view, () => choice.SelectedIndex >= 0 ? new XylExperimentInput.Bound(properties[choice.SelectedIndex].ObjectId, properties[choice.SelectedIndex].PropertyId)
             : throw new InvalidOperationException("请选择匹配类型的对象属性。"));

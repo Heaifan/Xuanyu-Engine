@@ -12,7 +12,7 @@ internal sealed partial class XyrConditionDialog : Window
 {
     private static readonly string[] Operators = [">", "<", "==", "!=", ">=", "<="];
     private readonly TextBox _left = new(), _right = new(), _expression = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
-    private readonly ComboBox _relation = new() { ItemsSource = new[] { "大于  >", "小于  <", "等于  ==", "不等于  !=", "大于等于  >=", "小于等于  <=" }, SelectedIndex = 0 };
+    private readonly ComboBox _relation = EditorPropertyChoices.Choice(new[] { "大于  >", "小于  <", "等于  ==", "不等于  !=", "大于等于  >=", "小于等于  <=" }, 0);
     private readonly Button _visual = new() { Content = "可视化条件", Width = 112 }, _free = new() { Content = "自由表达式", Width = 98 };
     private readonly ContentControl _host = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
     private readonly TextBlock _preview = new() { TextTrimming = TextTrimming.CharacterEllipsis, FontSize = 14, FontWeight = FontWeight.SemiBold },
