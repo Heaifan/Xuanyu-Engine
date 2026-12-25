@@ -50,7 +50,7 @@ internal sealed partial class XyvPanel
     }
     private void NavigateSource(int index)
     {
-        if(!_sourceOpen || _committingSource || _source.IsFocused) return;
+        if(!_sourceOpen || _committingSource || _source.IsKeyboardFocusWithin) return;
         if(index<0) { HighlightSource(-1); return; }
         var id=_layers.SelectedId;
         if(id==Guid.Empty) return;
@@ -63,7 +63,7 @@ internal sealed partial class XyvPanel
                 var text=_source.Text??""; int start=0;
                 for(int i=1;i<line;i++) start=text.IndexOf('\n',start)+1;
                 int end=text.IndexOf('\n',start); if(end<0) end=text.Length;
-                _source.CaretIndex=start; _source.SelectionStart=start; _source.SelectionEnd=end;
+                _source.CaretOffset=start; _source.Select(start,end-start); _source.ScrollToLine(line);
             }
             catch(System.Xml.XmlException) { }
             return;
