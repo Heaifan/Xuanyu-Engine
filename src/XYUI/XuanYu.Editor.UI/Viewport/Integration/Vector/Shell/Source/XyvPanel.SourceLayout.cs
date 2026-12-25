@@ -65,6 +65,7 @@ internal sealed partial class XyvPanel
         commands.Children.Add(_sourceEditToggle); commands.Children.Add(_applySource); commands.Children.Add(_discardSource);
         var copy = new Button(); SourceIcon(copy, "M5 5 H14 V14 H5 Z M2 11 V2 H11", "复制源码");
         copy.Click += async (_, _) => await CopySourceAsync(); commands.Children.Add(copy);
+        commands.Children.Add(EditorJsonSourceView.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => EditorCodeStyles.ToggleWrap(_source)));
         body.Styles.Add(new Style(x => x.OfType<TextBox>().Template().OfType<Border>().Name("PART_BorderElement"))
         { Setters = { new Setter(Border.BorderBrushProperty, EditorTheme.Border),
             new Setter(Border.BorderThicknessProperty, new Thickness(1)) } });
@@ -74,8 +75,7 @@ internal sealed partial class XyvPanel
         Place(body, _sourceHost, 0);
         _sourceEditor = EditorCodeStyles.Wrap(_source, _sourceFeedback, _sourcePosition);
         _sourceHost.Content = _sourceEditor;
-        var footer = new StackPanel { Background = EditorTheme.PanelHeaderBg, Children = { _sourceFeedback, _sourcePosition } };
-        Place(body, footer, 1);
+        Place(body, EditorCodeStyles.Footer(_sourceFeedback, _sourcePosition), 1);
         return Frame(body);
     }
 
