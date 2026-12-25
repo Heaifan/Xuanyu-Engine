@@ -16,7 +16,7 @@ internal sealed partial class XyvPanel
     private Control BuildKeyInspector()
     {
         var group = Group("关键帧编辑"); _keyGroup = group;
-        _keyFields.Margin = new Thickness(8, 3); _keyFields.Spacing = 2;
+        _keyFields.Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs); _keyFields.Spacing = EditorSpacing.InspectorRowGap;
         var time = KeyRow("时间（秒）", _keyTime, ApplyKeyTime);
         _keyTimeLabel = (TextBlock)time.Children[0]; _keyFields.Children.Add(time);
         _keyFields.Children.Add(KeyRow("数值", _keyValue, () => ApplyBatchValue(_keyValue.Text ?? "")));
@@ -26,7 +26,7 @@ internal sealed partial class XyvPanel
     private Grid KeyRow(string label, TextBox input, Action action)
     {
         var row = RightRepresentationEditor.Field(label, input);
-        row.ColumnDefinitions = new("74,*,26");
+        row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(26)));
         var apply = KeyTool("M3 8 L7 12 14 4 12 3 7 9 4 6 Z", "应用", action);
         apply.Width = 24; apply.Height = 24; Place(row, apply, 0, 2);
         input.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Run(action); } };
