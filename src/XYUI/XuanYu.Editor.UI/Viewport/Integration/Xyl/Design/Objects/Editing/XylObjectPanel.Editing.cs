@@ -1,3 +1,4 @@
+using static XuanYu.Editor.UI.Top.Shortcuts.ShortcutInput;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -38,11 +39,13 @@ internal sealed partial class XylObjectPanel
             if (_commitField == (Action)Commit && box.Text == current())
             { _commitField = null; _fieldPending = null; }
         };
-        box.KeyDown += (_, e) =>
+        box.AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (e.Key == Key.Enter) { Run(Commit); e.Handled = true; }
+            if (!e.Handled && box.Text == current() && (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e)))
+            { e.Handled = true; Run(() => ObjectHistory(IsRedoShortcut(e))); }
+            else if (e.Key == Key.Enter) { Run(Commit); e.Handled = true; }
             else if (e.Key == Key.Escape) { box.Text = current(); e.Handled = true; }
-        };
+        }, RoutingStrategies.Tunnel);
         return box;
     }
     private void AddProperty() => AddProperty(_selected ?? throw new InvalidOperationException("请先选择对象。"));
