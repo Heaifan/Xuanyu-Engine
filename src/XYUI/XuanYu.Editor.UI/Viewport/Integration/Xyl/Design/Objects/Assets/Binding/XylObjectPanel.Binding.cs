@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Media;
+using XuanYu.Editor.UI.Left;
 using Avalonia.Controls;
 using XuanYu.Editor.Xya;
 
@@ -61,21 +62,23 @@ internal sealed partial class XylObjectPanel
             f.Component.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
         if (!match && matches.Length == 0) return;
         ObjectRow(obj);
-        foreach (var group in matches.GroupBy(f => f.Component))
+        var groups = matches.GroupBy(f => f.Component).ToArray();
+        foreach (var group in groups)
         {
             var body = new StackPanel();
             var title = Caption(group.Key.Split(" · ", 2)[0]);
             title.FontWeight = FontWeight.SemiBold;
             var heading = new Grid { ColumnDefinitions = new("*,Auto"), Background = XylExperimentPalette.Zebra };
-            Cell(heading, title, 0); Cell(heading, Caption($"组件 · {group.Count()} 项"), 1);
+            var name = new Grid { ColumnDefinitions = new("20,*"), Children = { LeftSvgIcon.Create("Types/blocks", 14) } };
+            Cell(name, title, 1); Cell(heading, name, 0); Cell(heading, Caption($"组件 · {group.Count()} 项"), 1);
             ToolTip.SetTip(heading, group.Key);
             body.Children.Add(heading);
-            _rows.Children.Add(new Border { Margin = new Thickness(16, 3, 4, 4), BorderThickness = new Thickness(1),
-                BorderBrush = XylExperimentPalette.GridLine, CornerRadius = new CornerRadius(3), Child = body });
+            _rows.Children.Add(GuidedName(new Border { Margin = new Thickness(0, 3, 4, 4), BorderThickness = new Thickness(1),
+                BorderBrush = XylExperimentPalette.GridLine, CornerRadius = new CornerRadius(3), Child = body }, group == groups[^1]));
             foreach (var field in group)
             {
                 var grid = Cells();
-                var label = Caption(field.Name); label.Margin = new Thickness(12, 3, 5, 3); Cell(grid, label, 0); Cell(grid, Caption(field.Display), 2);
+                Cell(grid, GuidedName(Caption(field.Name), field.Id == group.Last().Id), 0); Cell(grid, Caption(field.Display), 2);
                 Cell(grid, Caption(field.Unit), 3); Cell(grid, Caption(field.Type), 1);
                 if (field.Value.HasValue && _objects.Get(id).Properties.Any(p => p.Id == field.Id)) Append(grid, id, field.Id, body);
                 else
