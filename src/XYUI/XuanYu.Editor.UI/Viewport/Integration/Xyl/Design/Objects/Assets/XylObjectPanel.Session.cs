@@ -28,7 +28,7 @@ internal sealed partial class XylObjectPanel
             _selected = selected?.Id;
             _property = selected?.Properties.FirstOrDefault(p => p.Id == state?.Property)?.Id;
             LeftWidth = Math.Clamp(state?.LeftWidth ?? 260, 180, 480);
-            _rightWidth = Math.Clamp(state?.RightWidth ?? 240, 220, 600);
+            _rightWidth = 240;
             SetViewMode(state is { ViewMode: >= 0 and <= 2 } ? state.ViewMode : 1);
             RenderRows(); Inspect(); SyncObjectSource();
         }
