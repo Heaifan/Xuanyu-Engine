@@ -21,7 +21,7 @@ internal sealed partial class XylObjectPanel
             RefreshAssetSummary();
             foreach (var obj in _objects.Objects)
             {
-                if (Bound(obj.Id)) { ObjectRow(obj); if (_expanded.Contains(obj.Id) || search.Length > 0) RenderBoundRows(obj.Id); continue; }
+                if (Bound(obj.Id)) { RenderBoundObject(obj, search); continue; }
                 bool match = obj.Name.Contains(search, StringComparison.OrdinalIgnoreCase);
                 var properties = obj.Properties.Where(p => match || p.Name.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (!match && properties.Length == 0) continue;
