@@ -12,7 +12,7 @@ internal sealed partial class XylObjectPanel
     private readonly TextBlock _jsonPosition = new();
 
     private int _viewMode = 1;
-    private double _rightWidth = 260;
+    private double _rightWidth = 240;
     private bool _inspectorCollapsed;
     private GridSplitter _inspectorSplit = null!;
     private Control _inspectorView = null!, _sourceView = null!;

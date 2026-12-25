@@ -27,7 +27,7 @@ internal sealed partial class XylObjectPanel : Grid
     public XylObjectPanel(Action<string> status, bool experimentCopy = false)
     {
         _status = status; _experimentCopy = experimentCopy; Focusable = true;
-        ColumnDefinitions = new("*,6,*,6,260");
+        ColumnDefinitions = new("*,6,*,6,240");
         ColumnDefinitions[0].MinWidth = 0; ColumnDefinitions[4].MinWidth = 220;
         Toolbar = BuildTools();
         var body = new Grid { RowDefinitions = new("Auto,Auto,Auto,*"), ClipToBounds = true };
