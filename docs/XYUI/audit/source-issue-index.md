@@ -1362,3 +1362,30 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 | 新增 EditorAssetChoices.cs、EditorSelectionStyles.Popup.cs | 公共资产模板、弹窗宽度与截断；图标修复 54a676b9 | 源码复核；Release/GUI 待验 |
 
 C01 状态：历史入口及新增路径专项审计已记录；全量差异复核未完成，不宣称全局验收通过。
+
+### H04-C01 最终差异补证（2026-12-26）
+
+- 对初始基线 `06663f10c7f54c5383ac990476e97a048caabc8a` 与审计基线 `01dbb49c5646ef8f2f03c83715d40cae0fa85099` 的完整 Git 树按路径及 blob SHA 比较，复核历史非命中但内容变更的 95 个文件。逐文件提取 ComboBox、ApplyCombo、EditorPropertyChoices、EditorAssetChoices、EditorChoicePopup；仅 EditorUnitPicker.cs、EditorFormulaEditor.Layout.cs、EditorFormulaEditor.cs 命中布局/按钮方法，无新增下拉框整改项。
+- 专项复核范围：历史命中 56、新路径 18、变更非命中 95；不宣称重新全文审计全部 744 文件。C01 专项源码审计结束，C02 按上表核查及整改；Release、GUI 和其他门禁待后续执行。
+- 历史编号保留，以下旧路径不计入当前文件数：154、156、157、369、654、732。当前有效旧记录 726，新增登记 18，合计 744。新增编号仅代表专项登记，不代表其他审计维度已完成。
+
+| 编号 | 路径 | 归属 | 专项状态 | 问题 |
+|---|---|---|---|---|
+| 733 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Editing/EditorSearchControls.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 734 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Editing/EditorSearchLayout.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 735 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Editing/EditorSourceCore.Appearance.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 736 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Editing/EditorSourceCore.Live.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 737 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Editing/EditorSourceCore.View.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 738 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorSourceCore.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 739 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Folding/EditorFoldMargin.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 740 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Folding/EditorFoldPlaceholder.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 741 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Folding/EditorIndentGuides.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 742 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Folding/EditorSourceFolding.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 743 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Highlighting/EditorSourceCore.Syntax.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 744 | `src/XYUI/XuanYu.Editor.UI/Theme/Foundation/EditorThemeManager.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 745 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/ThemeMenu.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 746 | `src/XYUI/XuanYu.UI/Theme/Controls/EditorControlStyles.Button.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 747 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/Assets/EditorAssetChoices.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | — |
+| 748 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorRadioButtonStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 749 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.Popup.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | — |
+| 750 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorToggleSwitchStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
