@@ -19,6 +19,12 @@ internal static class EditorCodeStyles
     public static string Number(int line) => line.ToString(CultureInfo.InvariantCulture);
     public static int GutterWidth(int count) => 28 + 8 * Math.Max(0, Number(count).Length - 2);
 
+    public static void ToggleWrap(TextBox editor)
+    {
+        editor.Classes.Add("code-wrap-manual");
+        editor.TextWrapping = editor.TextWrapping == TextWrapping.NoWrap ? TextWrapping.Wrap : TextWrapping.NoWrap;
+    }
+
     public static Control Wrap(TextBox editor, params TextBlock[] hints)
     {
         editor.FontFamily = Font;
@@ -43,7 +49,11 @@ internal static class EditorCodeStyles
         grid.Children.Add(new EditorCodeGutter(editor));
         Grid.SetColumn(editor, 1);
         grid.Children.Add(editor);
-        grid.SizeChanged += (_, _) => editor.TextWrapping = grid.Bounds.Width < 400 ? TextWrapping.Wrap : TextWrapping.NoWrap;
+        grid.SizeChanged += (_, _) =>
+        {
+            if (!editor.Classes.Contains("code-wrap-manual"))
+                editor.TextWrapping = grid.Bounds.Width < 400 ? TextWrapping.Wrap : TextWrapping.NoWrap;
+        };
         editor.AddHandler(InputElement.PointerWheelChangedEvent, (_, e) =>
         {
             if (e.KeyModifiers != KeyModifiers.Control || e.Delta.Y == 0) return;
