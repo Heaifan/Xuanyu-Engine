@@ -8,7 +8,7 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorAssetChoices
 {
-    private sealed record Entry(string Name, string Path)
+    private sealed record Entry(string Name, string? Path)
     {
         public override string ToString() => Name;
     }
@@ -25,7 +25,7 @@ public static class EditorAssetChoices
             var detail = new TextBlock { Text = entry.Path, FontSize = 10,
                 Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis, IsVisible = false };
             var row = new StackPanel { Spacing = 2, Margin = new Thickness(0, 2), Children = { label, detail } };
-            row.AttachedToVisualTree += (_, _) => detail.IsVisible = row.FindAncestorOfType<ComboBoxItem>() is not null;
+            row.AttachedToVisualTree += (_, _) => detail.IsVisible = entry.Path is not null && row.FindAncestorOfType<ComboBoxItem>() is not null;
             return row;
         });
         void RefreshTip() => ToolTip.SetTip(combo, (combo.SelectedItem as Entry)?.Path);
