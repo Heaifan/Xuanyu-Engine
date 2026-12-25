@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.VisualTree;
 
 namespace XuanYu.Editor.UI;
 
@@ -46,7 +47,15 @@ internal sealed partial class EditorChoicePopup
             if (e.Key != Key.Enter || _list.SelectedItem is not ListBoxItem { Tag: EditorChoiceOption option }) return;
             e.Handled = true; Choose(option);
         };
-        Refresh(); _flyout.Content = new Border { Background = EditorTheme.PanelBg, Padding = new Thickness(8), CornerRadius = new CornerRadius(4), Child = body };
+        Refresh(); _flyout.Content = body;
+        body.AttachedToVisualTree += (_, _) =>
+        {
+            if (body.FindAncestorOfType<FlyoutPresenter>() is not { } presenter) return;
+            presenter.Background = EditorTheme.PanelBg;
+            presenter.BorderBrush = EditorTheme.Border;
+            presenter.BorderThickness = new Thickness(1);
+            presenter.Padding = new Thickness(10);
+        };
         _anchor.DetachedFromVisualTree += OnDetached;
         _flyout.Closed += (_, _) => _anchor.DetachedFromVisualTree -= OnDetached;
         _flyout.ShowAt(_anchor);
