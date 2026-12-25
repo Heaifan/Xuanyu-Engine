@@ -34,10 +34,10 @@ internal sealed partial class XylObjectPanel : Grid
         var header = new StackPanel { Spacing = 2, Children = { _summary, _professionalTools } };
         _professionalTools.Margin = new Thickness(6, 0, 6, 4);
         body.Children.Add(header);
-        _search.Margin = new Thickness(6, 0, 6, 6);
+        _search.Margin = new Thickness(6, 0, 6, 4);
         _search.BorderBrush = XylExperimentPalette.Object.Border;
         Grid.SetRow(_search, 1); body.Children.Add(_search);
-        var headings = Cells(); headings.Background = XylExperimentPalette.Zebra;
+        var headings = Cells(); headings.Background = XylExperimentPalette.Zebra; headings.MinHeight = 26;
         Cell(headings, Caption("属性名称"), 0); Cell(headings, Caption("类型"), 1);
         Cell(headings, Caption("数值"), 2); Cell(headings, Caption("单位"), 3);
         Grid.SetRow(headings, 2); body.Children.Add(headings);
@@ -72,7 +72,7 @@ internal sealed partial class XylObjectPanel : Grid
     {
         try { action(); } catch (Exception error) { _status(error.Message); }
     }
-    private static Grid Cells() => new() { ColumnDefinitions = new("1.5*,1*,1*,0.8*"), ColumnSpacing = 2 };
+    private static Grid Cells() => new() { ColumnDefinitions = new("1.6*,0.9*,1.4*,0.8*"), ColumnSpacing = 2 };
     private static void Cell(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
     private static TextBlock Caption(string text) => new() { Text = text, Margin = new Thickness(5, 3),
