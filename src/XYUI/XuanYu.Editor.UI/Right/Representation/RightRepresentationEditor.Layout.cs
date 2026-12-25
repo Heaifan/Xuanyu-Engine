@@ -27,7 +27,7 @@ internal sealed partial class RightRepresentationEditor
         Children.Add(CreateAdvanced());
     }
 
-    internal static StackPanel FormBody() => new() { Margin = new Thickness(8, 3), Spacing = 2 };
+    internal static StackPanel FormBody() => new() { Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs), Spacing = EditorSpacing.InspectorRowGap };
 
     internal static void StyleHint(TextBlock text)
     {
@@ -41,8 +41,9 @@ internal sealed partial class RightRepresentationEditor
 
     private static Grid Field(TextBlock label, Control input)
     {
-        var row = new Grid { ColumnDefinitions = new("74,*"),
+        var row = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = EditorSpacing.InspectorLabelControlGap,
             Height = input is Button or TextBox or ComboBox ? 30 : 27 };
+        label.Width = EditorSpacing.InspectorLabelWidth;
         label.FontFamily = EditorFontStyles.Ui;
         label.FontSize = EditorFontStyles.Caption;
         label.Foreground = EditorTheme.TextSub;
