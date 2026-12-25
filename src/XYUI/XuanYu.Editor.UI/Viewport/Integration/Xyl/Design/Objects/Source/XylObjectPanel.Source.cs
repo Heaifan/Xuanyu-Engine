@@ -37,7 +37,7 @@ internal sealed partial class XylObjectPanel
     {
         if (!_restoring) BeforeViewChanged?.Invoke();
         _viewMode = mode;
-        bool inspector = mode != 2 && !_inspectorCollapsed;
+        bool inspector = !_inspectorCollapsed;
         _editorArea.IsVisible = mode != 2;
         _sourceSplit.IsVisible = mode == 1;
         _sourceView.IsVisible = mode != 0;
