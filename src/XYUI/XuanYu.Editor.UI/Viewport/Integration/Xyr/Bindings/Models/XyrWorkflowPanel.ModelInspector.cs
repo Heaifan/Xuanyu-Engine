@@ -10,7 +10,7 @@ internal sealed partial class XyrWorkflowPanel
     private void BuildModelInspector(XyrWorkflowStep step, XyrWorkflowInstruction instruction)
     {
         var model = instruction.ModelInfo!;
-        var info = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
+        var info = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         info.Children.Add(ModelReadOnly("模型名称", instruction.DisplayName));
         info.Children.Add(ModelReadOnly("模型类型", model.Kind));
         info.Children.Add(ModelReadOnly("资产路径", model.AssetPath ?? "—"));
@@ -24,7 +24,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control BuildModelFormulaGroup(XyrModelPresentation model)
     {
-        var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         body.Children.Add(Hint("原始定义 · 只读 · 请在 XYL 编辑"));
         if (model.Formulas.Count == 0) body.Children.Add(Hint(model.References.Count > 0
             ? "无独立公式，查看下方模型调用关系。" : "当前模型未提供可展示的原始公式。"));
@@ -33,7 +33,7 @@ internal sealed partial class XyrWorkflowPanel
                 TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, Foreground = ModelColor });
         if (model.References.Count > 0)
         {
-            var references = new StackPanel { Spacing = 4 };
+            var references = new StackPanel { Spacing = EditorSpacing.InspectorRowGap };
             foreach (string reference in model.References) references.Children.Add(ModelReadOnly("", reference));
             body.Children.Add(InspectorGroup("模型调用与连接", references));
         }
