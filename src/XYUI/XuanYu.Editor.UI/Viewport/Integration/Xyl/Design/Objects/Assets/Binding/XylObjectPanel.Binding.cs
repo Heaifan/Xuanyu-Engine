@@ -79,6 +79,7 @@ internal sealed partial class XylObjectPanel
                 var grid = Cells();
                 Cell(grid, GuidedName(Caption(field.Name), field == group.Last(), 2, group != groups[^1]), 0); Cell(grid, Caption(field.Display), 2);
                 Cell(grid, Caption(field.Unit), 3); Cell(grid, Caption(field.Type), 1);
+                if (field != group.Last()) AddPropertyDivider(grid, 2);
                 if (field.Value.HasValue && _objects.Get(id).Properties.Any(p => p.Id == field.Id)) Append(grid, id, field.Id, body);
                 else
                 {
