@@ -51,7 +51,7 @@ internal sealed partial class XylObjectPanel
         RequireObjectClean();
         RequireEditable(id);
         Guid property = _objects.AddProperty(id); _expanded.Add(id);
-        _search.Text = ""; RenderRows(); Select(id, property); SyncObjectSource(); SaveEditedObject(id); RefreshAssetSummary(); _status("已添加属性。");
+        _search.Text = ""; RenderRows(); Select(id, property); SyncObjectSource(); SaveEditedObject(id); RefreshAssetSummary(); Focus(); _status("已添加属性。");
     }
     private void RemoveSelected()
     {
