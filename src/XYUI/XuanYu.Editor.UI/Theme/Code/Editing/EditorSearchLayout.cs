@@ -20,10 +20,10 @@ internal static class EditorSearchLayout
             var replace = Field(owner, scope, "PART_replaceTextBox", "替换", SearchPanel.ReplacePatternProperty);
             var expander = Toggle(owner, "›", "展开替换", SearchPanel.IsReplaceModeProperty);
             expander.Bind(Visual.IsVisibleProperty, new Binding("TextEditor.IsReadOnly") { Source = owner, Converter = Avalonia.Data.Converters.BoolConverters.Not });
-            var options = new StackPanel { Spacing = 2 };
-            options.Children.Add(Toggle(owner, "区分大小写", "区分大小写", SearchPanel.MatchCaseProperty));
-            options.Children.Add(Toggle(owner, "全字匹配", "全字匹配", SearchPanel.WholeWordsProperty));
-            options.Children.Add(Toggle(owner, "正则表达式", "正则表达式", SearchPanel.UseRegexProperty));
+            var options = new StackPanel { Spacing = 2, MinWidth = 164 };
+            options.Children.Add(Option(owner, "Aa   区分大小写", SearchPanel.MatchCaseProperty));
+            options.Children.Add(Option(owner, "ab   全字匹配", SearchPanel.WholeWordsProperty));
+            options.Children.Add(Option(owner, ".*   正则表达式", SearchPanel.UseRegexProperty));
             var more = Button("⋯", "高级搜索选项", () => { });
             more.Flyout = new Flyout { Content = options };
             var commands = new WrapPanel { Children = {
@@ -80,6 +80,14 @@ internal static class EditorSearchLayout
         ToolTip.SetTip(button, tip);
         button.Click += (_, _) => action();
         return button;
+    }
+
+    private static CheckBox Option(SearchPanel owner, string label, AvaloniaProperty property)
+    {
+        var item = new CheckBox { Content = label, FontFamily = EditorFontStyles.Ui,
+            FontSize = EditorFontStyles.Secondary, MinHeight = 28, Padding = new Thickness(6, 2) };
+        item.Bind(ToggleButton.IsCheckedProperty, new Binding(property.Name) { Source = owner, Mode = BindingMode.TwoWay });
+        return item;
     }
 
     private static ToggleButton Toggle(SearchPanel owner, string label, string tip, AvaloniaProperty property)

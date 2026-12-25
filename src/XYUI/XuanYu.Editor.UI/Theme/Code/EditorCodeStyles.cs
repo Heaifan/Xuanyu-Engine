@@ -18,6 +18,8 @@ internal static class EditorCodeStyles
         feedback.FontSize = position.FontSize = EditorFontStyles.Caption;
         position.TextWrapping = TextWrapping.Wrap;
         var grid = new WrapPanel { Orientation = Orientation.Horizontal };
+        feedback.Margin = new Thickness(0, 0, 8, 0);
+        position.Foreground = EditorTheme.TextSub;
         grid.Children.Add(feedback); grid.Children.Add(position);
         return new Border { Child = grid, Background = EditorTheme.PanelHeaderBg, MinHeight = 24,
             Padding = new Thickness(6,2), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0) };
