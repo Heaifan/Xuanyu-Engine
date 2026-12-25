@@ -19,8 +19,12 @@ internal sealed partial class RightNumberField
         }
         else
         {
-            ColumnDefinitions = new ColumnDefinitions(wide ? "74,*" : "22,*");
-            ColumnSpacing = 4;
+            ColumnDefinitions = new ColumnDefinitions
+            {
+                new ColumnDefinition(new GridLength(wide ? EditorSpacing.InspectorLabelWidth : 22)),
+                new ColumnDefinition(new GridLength(1, GridUnitType.Star))
+            };
+            ColumnSpacing = EditorSpacing.InspectorLabelControlGap;
         }
         var label = new TextBlock
         {
