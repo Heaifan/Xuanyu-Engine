@@ -16,8 +16,14 @@ internal static class EditorNumericSteps
     {
         if (!double.TryParse(input.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out double value)) return;
         double next = value + step * direction;
-        if (Math.Abs(value) < 1e15 && Math.Abs(next) < 1e15 && Math.Abs(step * direction) >= 1e-12)
-            next = (double)((decimal)value + (decimal)step * (decimal)direction);
+        if (decimal.TryParse(input.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal exact) &&
+            decimal.TryParse(step.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out decimal increment) &&
+            decimal.TryParse(direction.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out decimal count) &&
+            (double)exact == value && (double)increment == step && (double)count == direction)
+        {
+            try { next = (double)(exact + increment * count); }
+            catch (OverflowException) { /* Preserve the Float64 range beyond decimal. */ }
+        }
         if (double.IsFinite(next)) input.Text = next.ToString("R", CultureInfo.InvariantCulture);
     }
 
