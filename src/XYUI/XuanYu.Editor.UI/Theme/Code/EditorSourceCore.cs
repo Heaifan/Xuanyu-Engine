@@ -36,6 +36,8 @@ internal sealed partial class EditorSourceCore : TextEditor
         Options.WordWrapIndentation = 12;
         TextArea.TextView.CurrentLineBackground = EditorTheme.AccentSoft;
         TextArea.TextView.CurrentLineBorder = null;
+        AvaloniaEdit.Search.SearchPanel.Install(TextArea);
+        TextArea.IndentationStrategy = new AvaloniaEdit.Indentation.DefaultIndentationStrategy();
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 2;
         AddHandler(InputElement.PointerWheelChangedEvent, (_, e) =>
