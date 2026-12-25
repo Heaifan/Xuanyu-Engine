@@ -9,8 +9,8 @@ internal sealed partial class EditorSourceCore
     public Control BuildView(TextBlock feedback, TextBlock position, Action format,
         Action discard, Action<string> report)
     {
-        var root = new Grid { RowDefinitions = new("32,*,Auto") };
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3,
+        var root = new Grid { RowDefinitions = new("Auto,*,Auto") };
+        var tools = new WrapPanel { Orientation = Orientation.Horizontal,
             Background = EditorTheme.PanelHeaderBg };
         tools.Children.Add(SearchButton());
         tools.Children.Add(EditorCodeStyles.Icon("格式化 JSON", "M5 2L2 5V7L1 8L2 9V11L5 14 M11 2L14 5V7L15 8L14 9V11L11 14", format));

@@ -15,6 +15,11 @@ internal sealed class EditorSourceFolding
     {
         _editor = editor; _xml = xml;
         _manager = FoldingManager.Install(editor.TextArea);
+        var margins = editor.TextArea.LeftMargins;
+        var native = margins.OfType<FoldingMargin>().Single();
+        var index = margins.IndexOf(native);
+        margins.RemoveAt(index);
+        margins.Insert(index, new EditorFoldMargin(_manager));
         _timer.Tick += (_, _) => { _timer.Stop(); Refresh(); };
         editor.TextChanged += (_, _) => { _timer.Stop(); _timer.Start(); };
         editor.DetachedFromVisualTree += (_, _) => _timer.Stop();
