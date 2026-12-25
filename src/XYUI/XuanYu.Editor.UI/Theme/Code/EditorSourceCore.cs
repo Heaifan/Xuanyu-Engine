@@ -48,6 +48,12 @@ internal sealed partial class EditorSourceCore : TextEditor
         }, RoutingStrategies.Tunnel);
     }
 
+    protected override void OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        EditorSearchLayout.Apply(SearchPanel);
+    }
+
     public void Reveal(JsonSourceRange range) => RevealSelection(range.Start, 0);
 
     public void RevealSelection(int start, int length)
