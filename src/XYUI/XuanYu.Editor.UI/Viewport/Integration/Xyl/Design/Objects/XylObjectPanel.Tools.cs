@@ -32,8 +32,9 @@ internal sealed partial class XylObjectPanel
         Tool(_experimentCopy ? "删除属性" : "移出 / 删除属性", "M3 4 H13 M5 4 V14 H11 V4 M6 2 H10", RemoveSelectedForMode, true);
         Tool("撤销 Ctrl+Z", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => ObjectHistory(false));
         Tool("重做 Ctrl+Y", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => ObjectHistory(true));
-        foreach (var (label, action) in new (string, Action)[] { ("展开全部", () => ExpandAll(true)), ("折叠全部", () => ExpandAll(false)), ("仅当前", () => { _expanded.Clear(); if (_selected is Guid id) _expanded.Add(id); RenderRows(); PersistWorkspace(); }) })
-        { var button = new Button { Content = label }; TopToolRow.StyleButton(button); button.Click += (_, _) => Run(action); _professionalTools.Children.Add(button); }
+        Tool("展开全部", "M3 3 H13 V13 H3 Z M5 8 H11 M8 5 V11", () => ExpandAll(true), true);
+        Tool("折叠全部", "M3 3 H13 V13 H3 Z M5 8 H11", () => ExpandAll(false), true);
+        Tool("仅当前", "M2 2 H6 M2 2 V6 M14 2 H10 M14 2 V6 M2 14 H6 M2 14 V10 M14 14 H10 M14 14 V10", () => { _expanded.Clear(); if (_selected is Guid id) _expanded.Add(id); RenderRows(); PersistWorkspace(); }, true);
         bar.Children.Add(EditorContainerLayout.Divider());
         string[] names = ["GUI", "双栏", "源码"];
         for (int i = 0; i < names.Length; i++)
