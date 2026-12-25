@@ -48,7 +48,7 @@ internal static class EditorSearchControls
         options.Children.Add(Option(owner, "Aa   区分大小写", SearchPanel.MatchCaseProperty));
         options.Children.Add(Option(owner, "ab   全字匹配", SearchPanel.WholeWordsProperty));
         options.Children.Add(Option(owner, ".*   正则表达式", SearchPanel.UseRegexProperty));
-        var more = Icon("高级搜索选项", "M3 8H4 M7.5 8H8.5 M12 8H13", () => { });
+        var more = Icon("高级搜索选项", "M3 7H4V8H3Z M7.5 7H8.5V8H7.5Z M12 7H13V8H12Z", () => { });
         more.Resources["FlyoutPresenterBackground"] = EditorTheme.PanelBg;
         more.Resources["FlyoutBorderThemeBrush"] = EditorTheme.Border;
         more.Resources["FlyoutContentThemePadding"] = new Thickness(4);
