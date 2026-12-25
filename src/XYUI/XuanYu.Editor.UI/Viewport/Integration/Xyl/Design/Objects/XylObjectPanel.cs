@@ -62,7 +62,8 @@ internal sealed partial class XylObjectPanel : Grid
             { e.Handled = true; if (_experimentCopy) Run(ApplyExperimentCopy); else Run(SaveSelected); }
             else if (!ShortcutBlocked(e) && MatchesShortcut("edit.search", e))
             { e.Handled = true; _search.Focus(); }
-            else if (!ShortcutBlocked(e) && (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e)))
+            else if (!e.Handled && (!IsShortcutTextInput(e) || (_fieldPending?.Invoke() == false && e.Source is TextBox field && field != _search))
+                && (MatchesShortcut("edit.undo", e) || IsRedoShortcut(e)))
             { e.Handled = true; Run(() => ObjectHistory(IsRedoShortcut(e))); }
         }, RoutingStrategies.Tunnel);
         RenderRows(); Inspect(); SyncObjectSource(); SetViewMode(1);
