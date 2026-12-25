@@ -16,8 +16,8 @@ internal static class EditorCodeStyles
     public const double NumberSize = EditorFontStyles.CodeLineNumber;
     public static readonly Avalonia.Media.FontFamily Font = EditorFontStyles.Code;
 
-    public static string Number(int line) => line.ToString("D2", CultureInfo.InvariantCulture);
-    public static int GutterWidth(int count) => 44 + 8 * Math.Max(0, Number(count).Length - 4);
+    public static string Number(int line) => line.ToString(CultureInfo.InvariantCulture);
+    public static int GutterWidth(int count) => 28 + 8 * Math.Max(0, Number(count).Length - 2);
 
     public static Control Wrap(TextBox editor, params TextBlock[] hints)
     {
