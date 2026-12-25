@@ -10,13 +10,13 @@ internal sealed partial class XylPanel
     private readonly TextBlock _modelSourceState = new() { FontSize = 11 }, _modelSourcePosition = new() { FontSize = 11 };
     private JsonSourceIndex? _modelSourceIndex;
 
-    private Control BuildModelSourceView() => new EditorJsonSourceView(_source, _modelSourceState,
-        _modelSourcePosition, "模型 JSON", () => Run(() => { FlushModelSource(); RequireClean(); Refresh(true); }),
+    private Control BuildModelSourceView() => _source.BuildView(_modelSourceState,
+        _modelSourcePosition, () => Run(() => { FlushModelSource(); RequireClean(); Refresh(true); }),
         () => Refresh(true), Status);
 
     private void WireModelSource()
     {
-        EditorJsonSourceView.BindConfirmed(_source, _modelSourceTimer, () =>
+        _source.BindLive(_modelSourceTimer, () =>
         {
             if (_syncing || _formDraft) return false;
             if ((_source.Text ?? "") == _sourceSnapshot)
@@ -25,7 +25,7 @@ internal sealed partial class XylPanel
                 return false;
             }
             _sourceInvalid = true; SetFormReadOnly(true);
-            ModelSourceFeedback("JSON 草稿 · Ctrl+Enter 确认", false); return true;
+            ModelSourceFeedback("JSON 草稿 · 正在校验…", false); return true;
         }, () => Run(FlushModelSource), () => { UpdateModelSourcePosition(); SelectModelFromSource(); });
         BindModelRootField(_name, "name"); BindModelRootField(_description, "description");
     }
@@ -56,7 +56,7 @@ internal sealed partial class XylPanel
     private void UpdateModelSourcePosition()
     {
         string text = _source.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_source.CaretIndex, 0, text.Length); i++)
+        for (int i = 0; i < Math.Clamp(_source.CaretOffset, 0, text.Length); i++)
             if (text[i] == '\n') { line++; column = 1; } else column++;
         _modelSourcePosition.Text = $"行 {line} · 列 {column} · JSON";
     }
