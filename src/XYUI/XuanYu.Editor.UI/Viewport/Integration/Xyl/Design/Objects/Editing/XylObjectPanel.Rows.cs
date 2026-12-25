@@ -63,9 +63,9 @@ internal sealed partial class XylObjectPanel
         Cell(grid, value, 2); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 3);
         Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1); Append(grid, id, key);
     }
-    private static Grid GuidedName(Control content, bool last)
+    private static Grid GuidedName(Control content, bool last, int depth = 1, bool continuation = false)
     {
-        var guide = new LeftTreeGuide(1, [], last);
+        var guide = new LeftTreeGuide(depth, depth == 2 ? [continuation] : [], last);
         var row = new Grid { ColumnDefinitions = new("Auto,*"), Children = { guide } };
         Cell(row, content, 1); return row;
     }
