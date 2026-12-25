@@ -18,13 +18,13 @@ internal sealed partial class XyrWorkflowPanel
         if (_locatingSource || _syncingSource || _active.PendingSource is not null || _selected is not Guid id ||
             !_draft.Has(id) || _sourceIndex is not { } index || index.Find([..StepSourcePath(id), "instructionId"]) is not { } range) return;
         _locatingSource = true;
-        try { EditorJsonSourceView.Reveal(_json, range); }
+        try { _json.Reveal(range); }
         finally { _locatingSource = false; }
     }
     private void SourcePositionChanged()
     {
         string text = _json.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_json.CaretIndex, 0, text.Length); i++)
+        for (int i = 0; i < Math.Clamp(_json.CaretOffset, 0, text.Length); i++)
             if (text[i] == '\n') { line++; column = 1; } else column++;
         _jsonPosition.Text = $"{line:D2}:{column:D2}";
         SelectFromSource();
@@ -32,7 +32,7 @@ internal sealed partial class XyrWorkflowPanel
     private void SelectFromSource()
     {
         if (_locatingSource || _syncingSource || _active.PendingSource is not null || !_json.IsKeyboardFocusWithin ||
-            _json.Text != _acceptedSource || _sourceIndex is not { } index || index.At(_json.CaretIndex) is not { } range) return;
+            _json.Text != _acceptedSource || _sourceIndex is not { } index || index.At(_json.CaretOffset) is not { } range) return;
         var path = range.Path;
         for (int length = path.Length; length >= 2; length--)
         {
