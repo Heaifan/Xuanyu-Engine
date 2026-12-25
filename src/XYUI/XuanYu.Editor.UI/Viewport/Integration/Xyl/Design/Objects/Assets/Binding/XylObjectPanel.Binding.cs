@@ -19,15 +19,12 @@ internal sealed partial class XylObjectPanel
         var commands = _assetCommands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var templates = resources.DiscoverAssets().Where(a => a.Kind == ProjectAssetKind.XysTemplate && a.Id is not null).ToArray();
         if (templates.Length == 0) throw new InvalidOperationException("项目没有可绑定的 XYS 实体模板。");
-        var choice = new ComboBox { ItemsSource = templates.Select(a => Path.GetFileNameWithoutExtension(a.Name)).ToArray(), SelectedIndex = 0 };
-        EditorSelectionStyles.ApplyCombo(choice);
-        ToolTip.SetTip(choice, templates[0].SourcePath);
+        var choice = EditorAssetChoices.Create(templates.Select(a => (Path.GetFileNameWithoutExtension(a.Name), a.SourcePath)));
         var name = new TextBox { Text = Path.GetFileNameWithoutExtension(templates[0].Name) };
         choice.SelectionChanged += (_, _) =>
         {
             if (choice.SelectedIndex < 0) return;
             name.Text = Path.GetFileNameWithoutExtension(templates[choice.SelectedIndex].Name);
-            ToolTip.SetTip(choice, templates[choice.SelectedIndex].SourcePath);
         };
         commands.ShowPrompt("绑定 XYS 对象", "选择实体模板及 XYL 对象名称。",
             new StackPanel { Spacing = 8, Children = { choice, name } }, "绑定", () =>

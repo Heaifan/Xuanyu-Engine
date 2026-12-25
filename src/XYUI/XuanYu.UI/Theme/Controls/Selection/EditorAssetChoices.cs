@@ -1,0 +1,30 @@
+using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Media;
+
+namespace XuanYu.Editor.UI;
+
+public static class EditorAssetChoices
+{
+    private sealed record Entry(string Name, string Path)
+    {
+        public override string ToString() => Name;
+    }
+
+    public static ComboBox Create(IEnumerable<(string Name, string Path)> assets)
+    {
+        var entries = assets.Select(a => new Entry(a.Name, a.Path)).ToArray();
+        var combo = new ComboBox { ItemsSource = entries, SelectedIndex = entries.Length == 0 ? -1 : 0 };
+        EditorSelectionStyles.ApplyCombo(combo);
+        combo.ItemTemplate = new FuncDataTemplate<Entry>((entry, _) =>
+        {
+            var label = new TextBlock { Text = entry!.Name, TextTrimming = TextTrimming.CharacterEllipsis };
+            ToolTip.SetTip(label, entry.Path);
+            return label;
+        });
+        void RefreshTip() => ToolTip.SetTip(combo, (combo.SelectedItem as Entry)?.Path);
+        combo.SelectionChanged += (_, _) => RefreshTip();
+        RefreshTip();
+        return combo;
+    }
+}
