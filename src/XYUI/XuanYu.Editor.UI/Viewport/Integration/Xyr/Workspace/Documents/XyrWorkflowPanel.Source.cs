@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyrWorkflowPanel
 {
-    private readonly TextBox _json = new() { AcceptsReturn = true, AcceptsTab = true };
+    private readonly EditorSourceCore _json = new();
     private readonly TextBlock _jsonState = new(), _jsonPosition = new();
     private readonly DispatcherTimer _sourceTimer = new() { Interval = TimeSpan.FromMilliseconds(300) };
     private IReadOnlyList<XyrWorkflowStep>? _sourceSteps;
@@ -19,16 +19,11 @@ internal sealed partial class XyrWorkflowPanel
 
     private Control BuildSource()
     {
-        var view = new EditorJsonSourceView(_json, _jsonState, _jsonPosition, "机制源码",
+        var view = _json.BuildView(_jsonState, _jsonPosition,
             () => Run(() => { RequireSourceClean(); RestoreDocumentSource(); }),
             () => { _active.PendingSource = null; RestoreDocumentSource(); RefreshAssetHeading(); }, Notice);
-        EditorJsonSourceView.BindLive(_json, _sourceTimer, SourceChanged, () => ApplySource(), SourcePositionChanged);
-        var grid = new Grid { RowDefinitions = new("*,Auto") };
-        grid.Children.Add(view);
-        var apply = new Button { HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, Margin = new Thickness(6) };
-        EditorToolStyles.Configure(apply, "应用 JSON", "M2 2H14V14H2Z M4 8L7 11L12 5");
-        apply.Click += (_, _) => Run(() => { RequireSourceClean(); Notice("JSON 已同步。"); });
-        Grid.SetRow(apply, 1); grid.Children.Add(apply); return grid;
+        _json.BindLive(_sourceTimer, SourceChanged, () => ApplySource(), SourcePositionChanged);
+        return view;
     }
     private bool SourceChanged()
     {
