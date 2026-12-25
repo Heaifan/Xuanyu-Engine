@@ -36,7 +36,7 @@ internal sealed partial class XylObjectPanel
     }
     private void ObjectRow(XylExperimentObject obj)
     {
-        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("24,24,*") };
+        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("24,18,*") };
         var fold = new Button { Content = EditorSelectionGlyphs.CreateChevronIcon(_expanded.Contains(obj.Id)) }; TopToolRow.StyleButton(fold);
         fold.Width = 24; fold.MinWidth = 0; fold.Padding = new Thickness(0);
         fold.Click += (_, _) => Run(() => Toggle(obj.Id)); Cell(name, fold, 0);
@@ -59,7 +59,7 @@ internal sealed partial class XylObjectPanel
     {
         Guid key = property.Id; XylExperimentProperty Current() => _objects.GetProperty(id, key);
         var grid = Cells();
-        Cell(grid, Caption(property.Name), 0); var value = PropertyValueField(id, key, property);
+        var label = Caption(property.Name); label.Margin = new Thickness(18, 3, 5, 3); Cell(grid, label, 0); var value = PropertyValueField(id, key, property);
         Cell(grid, value, 2); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 3);
         Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1); Append(grid, id, key);
     }
@@ -82,6 +82,7 @@ internal sealed partial class XylObjectPanel
             item.Row.Background = selected ? EditorTheme.AccentSoft : item.Property is null ? XylExperimentPalette.Object.Header :
                 alternate ? XylExperimentPalette.Zebra : EditorTheme.PanelBg;
             item.Row.BorderBrush = selected ? XylExperimentPalette.Object.Accent : XylExperimentPalette.GridLine;
+            item.Row.BorderThickness = selected ? new Thickness(2, 0, 0, 0) : new Thickness(0, 0, 0, item.Property is null ? 1 : 0);
         }
     }
     private void Select(Guid id, Guid? property, string field = "id")
