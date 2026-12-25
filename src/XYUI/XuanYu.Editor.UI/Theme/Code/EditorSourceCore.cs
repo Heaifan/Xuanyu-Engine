@@ -27,9 +27,7 @@ internal sealed class EditorSourceCore : TextEditor
         ShowLineNumbers = true;
         WordWrap = true;
         SyntaxHighlighting = xml ? HighlightingManager.Instance.GetDefinition("XML") : LoadJsonHighlighting();
-        Options.ShowSpaces = false;
-        Options.ShowTabs = false;
-        Options.ShowBoxForControlCharacters = false;
+        _ = new EditorSourceFolding(this, xml);
         Options.HighlightCurrentLine = true;
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 2;
