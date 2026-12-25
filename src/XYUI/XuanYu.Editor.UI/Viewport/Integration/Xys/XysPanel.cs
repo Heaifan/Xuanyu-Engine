@@ -17,8 +17,7 @@ internal sealed partial class XysPanel : Border
     private readonly TextBox _search = new() { PlaceholderText = "搜索名称、ID…" };
     private readonly TextBlock _status = WorkspacePanelHeader.CreateLabel(""), _heading = WorkspacePanelHeader.CreateLabel("");
     private readonly TextBlock _sourceFeedback = Hint("JSON 已同步"), _sourcePosition = Hint("行 1 · 列 1 · JSON");
-    private readonly TextBox _source = new() { AcceptsReturn = true, TextWrapping = Avalonia.Media.TextWrapping.Wrap,
-        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody };
+    private readonly EditorSourceCore _source = new();
     private readonly Button[] _modes = new Button[3];
     private string _section = "properties", _resource = "", _field = "", _v2Field = "";
     private int _mode;
@@ -31,11 +30,15 @@ internal sealed partial class XysPanel : Border
     {
         _assetLibrary = assetLibrary; Background = EditorTheme.WindowBg;
         Toolbar = new ContentControl { Content = BuildToolbar() }; Child = BuildLayout();
-        EditorJsonSourceView.BindConfirmed(_source, _timer, () =>
+        _timer.Tick += (_, _) => FlushSource();
+        _source.TextArea.Caret.PositionChanged += (_, _) => { UpdateSourcePosition(); SelectFromSource(); };
+        _source.TextChanged += (_, _) =>
         {
-            if (_syncing || (!_draft && _source.Text == _sourceSnapshot)) return false;
-            _draft = true; Status("JSON 草稿 · Ctrl+Enter 确认"); _sourceFeedback.Text = "JSON 草稿 · Ctrl+Enter 确认"; return true;
-        }, () => FlushSource(), () => { UpdateSourcePosition(); SelectFromSource(); });
+            _timer.Stop();
+            if (_syncing || (!_draft && _source.Text == _sourceSnapshot)) return;
+            _draft = true; _sourceFeedback.Text = "JSON 草稿 · 正在校验…";
+            UpdateSourcePosition(); _timer.Start();
+        };
         _search.TextChanged += (_, _) => RefreshResourceView();
         AddHandler(KeyDownEvent, HandleKeys, RoutingStrategies.Tunnel); Refresh(true);
     }
@@ -48,7 +51,7 @@ internal sealed partial class XysPanel : Border
         if (_document.Edit(edit)) { Refresh(true); AutoSave(); }
     });
     private void RequireValidSource()
-    { if (_draft) throw new InvalidOperationException("请先 Ctrl+Enter 确认或放弃 JSON 草稿，避免覆盖未完成的编辑。"); }
+    { if (!FlushSource()) throw new InvalidOperationException("请修正或放弃无效 JSON 草稿。"); }
     private void Refresh(bool source)
     {
         var root = Root;
