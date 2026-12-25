@@ -10,8 +10,7 @@ internal sealed partial class XylPanel : Border
     private readonly ContentControl _resourceDock = new(), _workspace = new(), _workspaceTools = new();
     private readonly StackPanel _parameters = new() { Spacing = 0 }, _outputs = new() { Spacing = 0 };
     private readonly TextBox _name = new(), _description = new();
-    private readonly TextBox _source = new() { AcceptsReturn = true, AcceptsTab = true,
-        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody, TextWrapping = TextWrapping.NoWrap };
+    private readonly EditorSourceCore _source = new();
     private readonly TextBlock _status = WorkspacePanelHeader.CreateLabel("");
     private readonly List<XylEditRow> _parameterRows = [], _outputRows = [];
     private readonly XylObjectPanel _objectPanel;
