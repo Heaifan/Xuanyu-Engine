@@ -43,7 +43,8 @@ internal sealed partial class XylObjectPanel
         catch (Exception error) { SourceFeedback("JSON 无效，保留有效数据：" + error.Message, true); return; }
         _acceptedSource = text; _sourceDraft = false; IndexObjectSource();
         RefreshObjectSourceRows(previous);
-        SelectObjectFromSource(); SaveConfirmedObjects(); SyncObjectSource(); PersistWorkspace();
+        SelectObjectFromSource(); SaveConfirmedObjects(); RefreshAssetSummary();
+        SourceFeedback("JSON 已同步", false); PersistWorkspace();
     }
     private void RefreshObjectSourceRows(HashSet<Guid> previous)
     {
@@ -76,7 +77,7 @@ internal sealed partial class XylObjectPanel
     private void SyncObjectSource()
     {
         _sourceTimer.Stop(); _syncingSource = true;
-        try { _acceptedSource = _objects.Source; _json.Text = _acceptedSource; _sourceDraft = _sourceExternalChange = false; }
+        try { _acceptedSource = _objects.Source; if (_json.Text != _acceptedSource) _json.Text = _acceptedSource; _sourceDraft = _sourceExternalChange = false; }
         finally { _syncingSource = false; }
         IndexObjectSource(); UpdateObjectSourcePosition(); if (!_json.IsKeyboardFocusWithin) LocateObjectSource();
         RefreshAssetSummary();
