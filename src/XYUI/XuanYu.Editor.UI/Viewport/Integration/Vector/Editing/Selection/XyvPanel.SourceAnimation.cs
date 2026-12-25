@@ -30,7 +30,7 @@ internal sealed partial class XyvPanel
     private void PickSourceCaret()
     {
         if (!_animationMode || !_sourceOpen || SourceDirty || _committingSource) return;
-        PickSourceChannel(AnimationSourceIndex().AtOffset(_source.CaretIndex));
+        PickSourceChannel(AnimationSourceIndex().AtOffset(_source.CaretOffset));
     }
     private void PickSourceLine(int line)
     {
@@ -59,8 +59,8 @@ internal sealed partial class XyvPanel
         if (SourceDirty || !_sourceOpen || _selectingFromSource || _committingSource) return;
         var span = AnimationSourceIndex().Spans[source];
         if (!_editingSource) { HighlightSource(span.Line - 1); return; }
-        _source.CaretIndex = span.Start;
-        _source.SelectionStart = span.Start; _source.SelectionEnd = span.End;
+        _source.CaretOffset = span.Start;
+        _source.Select(span.Start, span.End - span.Start); _source.ScrollToLine(span.Line);
         _sourcePosition.Text = $"行 {span.Line} · 动画声明 · SVG";
     }
 }
