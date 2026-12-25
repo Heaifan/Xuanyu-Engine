@@ -11,12 +11,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private readonly TextBox _layerSource = new()
-    {
-        AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-        BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-        PlaceholderText = "粘贴完整 SVG 源码…", MinHeight = 0, MinWidth = 0
-    };
+    private readonly EditorSourceCore _layerSource = new(xml: true);
     private readonly TextBlock _layerSourceHint = Hint("保存后成为独立图层；清空输入区不会删除图层。");
 
     private Control BuildSourceModes()
@@ -69,7 +64,8 @@ internal sealed partial class XyvPanel
         var actions = new WrapPanel { Background = EditorTheme.PanelHeaderBg };
         Add(actions, "保存为新图层 (Ctrl+S)", SaveSourceLayer);
         Add(actions, "清空", () => { _layerSource.Text = ""; _layerSource.Focus(); });
-        Place(body, actions, 0); Place(body, EditorCodeStyles.Wrap(_layerSource, _layerSourceHint), 1); Place(body, _layerSourceHint, 2);
+        actions.Children.Add(EditorJsonSourceView.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => _layerSource.WordWrap = !_layerSource.WordWrap));
+        Place(body, actions, 0); Place(body, _layerSource, 1); Place(body, _layerSourceHint, 2);
         _layerSource.AddHandler(KeyDownEvent, (_, e) =>
         {
             if (!IsSaveShortcut(e)) return;
