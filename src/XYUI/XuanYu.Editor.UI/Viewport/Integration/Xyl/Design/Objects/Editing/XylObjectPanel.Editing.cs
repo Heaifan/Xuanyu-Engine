@@ -45,10 +45,10 @@ internal sealed partial class XylObjectPanel
         };
         return box;
     }
-    private void AddProperty()
+    private void AddProperty() => AddProperty(_selected ?? throw new InvalidOperationException("请先选择对象。"));
+    private void AddProperty(Guid id)
     {
         RequireObjectClean();
-        Guid id = _selected ?? throw new InvalidOperationException("请先选择对象。");
         RequireEditable(id);
         Guid property = _objects.AddProperty(id); _expanded.Add(id);
         _search.Text = ""; RenderRows(); Select(id, property); SyncObjectSource(); SaveEditedObject(id); RefreshAssetSummary(); _status("已添加属性。");

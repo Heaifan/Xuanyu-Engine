@@ -28,6 +28,7 @@ internal sealed partial class XylObjectPanel
                 ObjectRow(obj);
                 if (!_expanded.Contains(obj.Id) && search.Length == 0) continue;
                 for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i]);
+                if (search.Length == 0) AddPropertyRow(obj.Id);
             }
             _empty.IsVisible = _rows.Children.Count == 0; _empty.Content = _empty.IsVisible ? (_selected is null ? EmptyObjects(search) : Caption(search.Length > 0 ? "没有匹配属性" : "暂无属性 · 使用上方添加属性")) : null;
             PaintRows(); }
@@ -36,7 +37,8 @@ internal sealed partial class XylObjectPanel
     private void ObjectRow(XylExperimentObject obj)
     {
         var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("24,24,*") };
-        var fold = new Button { Content = _expanded.Contains(obj.Id) ? "⌄" : "›" }; TopToolRow.StyleButton(fold);
+        var fold = new Button { Content = EditorSelectionGlyphs.CreateChevronIcon(_expanded.Contains(obj.Id)) }; TopToolRow.StyleButton(fold);
+        fold.Width = 24; fold.MinWidth = 0; fold.Padding = new Thickness(0);
         fold.Click += (_, _) => Run(() => Toggle(obj.Id)); Cell(name, fold, 0);
         Cell(name, LeftSvgIcon.Create("Types/xyl-object", 14), 1);
         var field = Field(obj.Id, null, "name", () => _objects.Get(obj.Id).Name, text => _objects.Rename(obj.Id, text), true);
@@ -45,6 +47,13 @@ internal sealed partial class XylObjectPanel
         Cell(grid, name, 0); Cell(grid, Caption($"{obj.Properties.Count} 项"), 1);
         Cell(grid, Caption(Bound(obj.Id) ? "XYS 绑定" : "独立对象"), 2);
         Append(grid, obj.Id, null);
+    }
+    private void AddPropertyRow(Guid id)
+    {
+        var button = new Button { Content = "＋ 添加属性", HorizontalAlignment = HorizontalAlignment.Left };
+        TopToolRow.StyleButton(button);
+        button.Click += (_, _) => Run(() => AddProperty(id));
+        _rows.Children.Add(button);
     }
     private void PropertyRow(Guid id, XylExperimentProperty property)
     {
