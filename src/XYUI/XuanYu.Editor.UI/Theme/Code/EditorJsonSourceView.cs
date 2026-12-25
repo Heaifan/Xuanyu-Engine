@@ -15,7 +15,7 @@ internal sealed partial class EditorJsonSourceView : Grid
     public EditorJsonSourceView(TextBox source, TextBlock feedback, TextBlock position,
         string caption, Action format, Action discard, Action<string> report)
     {
-        RowDefinitions = new("40,*,Auto");
+        RowDefinitions = new("32,*,Auto");
         var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         Place(bar, new TextBlock { Text = caption, FontSize = 12, Foreground = EditorTheme.TextSub,
             VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis }, 0);
@@ -28,9 +28,10 @@ internal sealed partial class EditorJsonSourceView : Grid
             catch (Exception error) { report(error.Message); }
         };
         tools.Children.Add(copy);
+        tools.Children.Add(Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => EditorCodeStyles.ToggleWrap(source)));
         tools.Children.Add(Icon("放弃未应用草稿", "M3 3 L13 13 M13 3 L3 13", discard));
         Place(bar, tools, 0, 1);
-        Place(this, new Border { Child = bar, Padding = new Thickness(10,5), BorderBrush = EditorTheme.Border,
+        Place(this, new Border { Child = bar, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(6,2), BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(0,0,0,1) }, 0);
         source.AcceptsReturn = true; source.TextWrapping = TextWrapping.Wrap;
         feedback.TextWrapping = TextWrapping.Wrap;
@@ -43,7 +44,7 @@ internal sealed partial class EditorJsonSourceView : Grid
         Place(this, code, 1);
         var footer = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         Place(footer, feedback, 0); Place(footer, position, 0, 1);
-        Place(this, new Border { Child = footer, MinHeight = 32, Padding = new Thickness(6,4),
+        Place(this, new Border { Child = footer, Background = EditorTheme.PanelHeaderBg, MinHeight = 24, Padding = new Thickness(6,2),
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0) }, 2);
     }
     internal static void BindLive(TextBox source, DispatcherTimer timer, Func<bool> changed,
