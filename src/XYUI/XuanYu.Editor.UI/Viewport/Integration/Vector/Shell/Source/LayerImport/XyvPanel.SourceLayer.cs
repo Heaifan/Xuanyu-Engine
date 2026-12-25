@@ -5,7 +5,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SvgPath = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -17,13 +16,14 @@ internal sealed partial class XyvPanel
     private Control BuildSourceModes()
     {
         var root = new Grid { RowDefinitions = new("Auto,*") };
-        var bar = new WrapPanel { Background = EditorTheme.PanelHeaderBg };
+        var bar = new StackPanel { Background = EditorTheme.PanelHeaderBg };
+        var modes = EditorCodeStyles.Toolbar();
         var document = new Button { Content = "文档源码" };
         var layer = new Button { Content = "图层源码" };
         StyleButton(document); StyleButton(layer);
-        var documentCommands = new WrapPanel();
+        var documentCommands = EditorCodeStyles.Toolbar();
         var documentSource = BuildSourceArea(documentCommands);
-        bar.Children.Add(document); bar.Children.Add(layer);
+        modes.Children.Add(document); modes.Children.Add(layer); bar.Children.Add(modes);
         bar.Children.Add(documentCommands); Place(root, bar, 0);
         var import = BuildLayerSource();
         Place(root, documentSource, 1); Place(root, import, 1);
@@ -46,26 +46,17 @@ internal sealed partial class XyvPanel
             : "M2 13L3 9L11 1L15 5L7 13Z M2 15H14",
         _editingSource ? "高亮浏览" : "编辑源码");
 
-    private static void SourceIcon(Button button, string glyph, string tip)
-    {
-        EditorToolStyles.ApplyButton(button);
-        button.Width = button.MinWidth = 28;
-        button.Height = 28; button.Padding = new Thickness(0);
-        button.Content = new SvgPath { Data = StreamGeometry.Parse(glyph), Width = 14, Height = 14,
-            Stretch = Stretch.Uniform, Stroke = EditorTheme.TextMain, StrokeThickness = 1.25,
-            Fill = Brushes.Transparent, IsHitTestVisible = false };
-        ToolTip.SetTip(button, tip);
-        Avalonia.Automation.AutomationProperties.SetName(button, tip);
-    }
+    private static void SourceIcon(Button button, string glyph, string tip) =>
+        EditorCodeStyles.ApplyIcon(button, tip, glyph);
 
     private Control BuildLayerSource()
     {
         var body = new Grid { RowDefinitions = new("Auto,*,Auto") };
-        var actions = new WrapPanel { Background = EditorTheme.PanelHeaderBg };
+        var actions = EditorCodeStyles.Toolbar();
+        actions.Children.Add(_layerSource.SearchButton());
         Add(actions, "保存为新图层 (Ctrl+S)", SaveSourceLayer);
         Add(actions, "清空", () => { _layerSource.Text = ""; _layerSource.Focus(); });
-        actions.Children.Add(EditorCodeStyles.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => _layerSource.WordWrap = !_layerSource.WordWrap));
-        actions.Children.Add(_layerSource.SearchButton());
+        actions.Children.Add(_layerSource.WrapButton());
         Place(body, actions, 0); Place(body, _layerSource, 1); Place(body, _layerSourceHint, 2);
         _layerSource.AddHandler(KeyDownEvent, (_, e) =>
         {
