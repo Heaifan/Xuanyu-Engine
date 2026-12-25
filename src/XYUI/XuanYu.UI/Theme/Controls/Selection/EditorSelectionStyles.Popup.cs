@@ -13,12 +13,13 @@ public static partial class EditorSelectionStyles
     {
         app.Styles.Add(new Style(s => s.OfType<ComboBox>().Template().OfType<Popup>().Name("PART_Popup"))
         {
-            Setters = { new Setter(Popup.MaxWidthProperty,
+            Setters = { new Setter(Popup.WidthProperty,
                 new Binding("Bounds.Width") { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) }) }
         });
         app.Styles.Add(new Style(s => s.OfType<ComboBoxItem>().Descendant().OfType<TextBlock>())
         {
-            Setters = { new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis) }
+            Setters = { new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis),
+                new Setter(ToolTip.TipProperty, new Binding("Text") { RelativeSource = new RelativeSource(RelativeSourceMode.Self) }) }
         });
     }
 }
