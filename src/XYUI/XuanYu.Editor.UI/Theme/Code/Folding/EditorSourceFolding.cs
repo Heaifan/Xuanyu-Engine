@@ -14,6 +14,7 @@ internal sealed class EditorSourceFolding
     public EditorSourceFolding(TextEditor editor, bool xml)
     {
         _editor = editor; _xml = xml;
+        FoldingElementGenerator.TextBrush = EditorTheme.TextMuted;
         _manager = FoldingManager.Install(editor.TextArea);
         var margins = editor.TextArea.LeftMargins;
         var native = margins.OfType<FoldingMargin>().Single();

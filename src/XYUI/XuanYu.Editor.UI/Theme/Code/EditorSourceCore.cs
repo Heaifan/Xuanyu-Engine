@@ -21,7 +21,12 @@ internal sealed partial class EditorSourceCore : TextEditor
         Background = EditorTheme.InputBg;
         Foreground = EditorTheme.TextMain;
         ShowLineNumbers = true;
-        LineNumbersForeground = EditorTheme.TextSub;
+        LineNumbersForeground = EditorTheme.TextMuted;
+        LineNumbersMargin = new Thickness(4, 0, 4, 0);
+        TextArea.SelectionBrush = EditorTheme.AccentSoft;
+        TextArea.SelectionForeground = EditorTheme.TextMain;
+        TextArea.SelectionBorder = null;
+        TextArea.SelectionCornerRadius = 2;
         SearchResultsBrush = EditorTheme.Pressed;
         WordWrap = true;
         if (!plain)
@@ -29,6 +34,7 @@ internal sealed partial class EditorSourceCore : TextEditor
             ApplySyntax(xml);
             ActualThemeVariantChanged += (_, _) => ApplySyntax(xml);
             _ = new EditorSourceFolding(this, xml);
+            TextArea.TextView.BackgroundRenderers.Add(new EditorIndentGuides());
         }
         Options.HighlightCurrentLine = true;
         Options.EnableHyperlinks = false;
