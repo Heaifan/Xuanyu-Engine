@@ -45,7 +45,7 @@ internal sealed partial class XylMathPanel
             };
         _commitInspector = Commit;
         _inspectorPending = () => value.Text != row.Expression || unit.Text != row.Unit || description.Text != row.Description;
-        var fields = new StackPanel { Margin = new Thickness(8), Spacing = 6, Children =
+        var fields = new StackPanel { Margin = new Thickness(EditorSpacing.InspectorPadding), Spacing = EditorSpacing.InspectorRowGap, Children =
         {
             new TextBlock { Text = input ? "默认值" : "表达式" },
             input && !row.IsBoolean ? EditorNumericSteps.Typed(value, "Float64", row.Unit, null) : value,
