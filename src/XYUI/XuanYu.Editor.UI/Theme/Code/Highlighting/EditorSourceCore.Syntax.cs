@@ -10,10 +10,10 @@ internal sealed partial class EditorSourceCore
     private void ApplySyntax(bool xml)
     {
         bool dark = ActualThemeVariant == ThemeVariant.Dark;
-        string strings = dark ? "#8DD9A6" : "#228052";
+        string strings = dark ? "#8DD9A6" : "#17683F";
         string names = dark ? "#8FC7FF" : "#285EAA";
-        string numbers = dark ? "#F5C47A" : "#94601D";
-        string literals = dark ? "#D4AAEF" : "#8052A2";
+        string numbers = dark ? "#F5C47A" : "#855017";
+        string literals = dark ? "#D4AAEF" : "#704097";
         string comments = dark ? "#A6B0BD" : "#657180";
         string rules = xml ? XmlRules : JsonRules;
         string definition = $$"""

@@ -16,6 +16,7 @@ internal sealed partial class EditorSourceCore : TextEditor
     {
         Styles.Add(new StyleInclude(new Uri("avares://AvaloniaEdit/"))
         { Source = new Uri("avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml") });
+        ApplySourceAppearance();
         FontFamily = EditorCodeStyles.Font;
         FontSize = EditorCodeStyles.FontSize;
         Background = EditorTheme.InputBg;
@@ -24,7 +25,7 @@ internal sealed partial class EditorSourceCore : TextEditor
         LineNumbersForeground = EditorTheme.TextMuted;
         LineNumbersMargin = new Thickness(4, 0, 4, 0);
         TextArea.SelectionBrush = EditorTheme.AccentSoft;
-        TextArea.SelectionForeground = EditorTheme.TextMain;
+        TextArea.SelectionForeground = null;
         TextArea.SelectionBorder = null;
         TextArea.SelectionCornerRadius = 2;
         SearchResultsBrush = EditorTheme.Pressed;
