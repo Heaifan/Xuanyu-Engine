@@ -17,13 +17,15 @@ internal sealed partial class XyvPanel
     {
         var root = new Grid { RowDefinitions = new("Auto,*") };
         var bar = new StackPanel { Background = EditorTheme.PanelHeaderBg };
-        var modes = EditorCodeStyles.Toolbar();
-        var document = new Button { Content = "文档源码" };
-        var layer = new Button { Content = "图层源码" };
-        StyleButton(document); StyleButton(layer);
+        ResourceBrowserTabs tabs = null!;
+        tabs = new ResourceBrowserTabs(new[] { "文档源码", "图层源码" }, index => Run(() => Show(index == 1)));
+        var modes = new Grid { ColumnDefinitions = new("Auto,*") };
+        var label = WorkspacePanelHeader.CreateLabel("XYV");
+        label.Margin = new Thickness(6, 0, 6, 0);
+        Place(modes, label, 0); Place(modes, tabs, 0, 1);
         var documentCommands = EditorCodeStyles.Toolbar();
         var documentSource = BuildSourceArea(documentCommands);
-        modes.Children.Add(document); modes.Children.Add(layer); bar.Children.Add(modes);
+        bar.Children.Add(modes);
         bar.Children.Add(documentCommands); Place(root, bar, 0);
         var import = BuildLayerSource();
         Place(root, documentSource, 1); Place(root, import, 1);
@@ -32,11 +34,9 @@ internal sealed partial class XyvPanel
             if (layers) PrepareSourceEdit();
             documentSource.IsVisible = documentCommands.IsVisible = !layers;
             import.IsVisible = layers;
-            TopToolRow.Paint(document, !layers); TopToolRow.Paint(layer, layers);
+            tabs.Select(layers ? 1 : 0);
             if (layers) _layerSource.Focus();
         }
-        document.Click += (_, _) => Run(() => Show(false));
-        layer.Click += (_, _) => Run(() => Show(true));
         Show(false); return root;
     }
     private const string SaveSourceGlyph = "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 14V9H11V14";
