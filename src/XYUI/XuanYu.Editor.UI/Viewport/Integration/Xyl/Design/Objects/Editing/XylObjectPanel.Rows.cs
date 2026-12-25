@@ -27,7 +27,7 @@ internal sealed partial class XylObjectPanel
                 if (!match && properties.Length == 0) continue;
                 ObjectRow(obj);
                 if (!_expanded.Contains(obj.Id) && search.Length == 0) continue;
-                for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i]);
+                for (int i = 0; i < properties.Length; i++) PropertyRow(obj.Id, properties[i], i == properties.Length - 1 && search.Length != 0);
                 if (search.Length == 0) AddPropertyRow(obj.Id);
             }
             _empty.IsVisible = _rows.Children.Count == 0; _empty.Content = _empty.IsVisible ? (_selected is null ? EmptyObjects(search) : Caption(search.Length > 0 ? "没有匹配属性" : "暂无属性 · 使用上方添加属性")) : null;
@@ -53,15 +53,21 @@ internal sealed partial class XylObjectPanel
         var button = new Button { Content = "＋ 添加属性", HorizontalAlignment = HorizontalAlignment.Left };
         TopToolRow.StyleButton(button);
         button.Click += (_, _) => Run(() => AddProperty(id));
-        button.Margin = new Thickness(24, 2, 0, 4); _rows.Children.Add(button);
+        _rows.Children.Add(GuidedName(button, true));
     }
-    private void PropertyRow(Guid id, XylExperimentProperty property)
+    private void PropertyRow(Guid id, XylExperimentProperty property, bool last)
     {
         Guid key = property.Id; XylExperimentProperty Current() => _objects.GetProperty(id, key);
         var grid = Cells();
-        var label = Caption(property.Name); label.Margin = new Thickness(18, 3, 5, 3); Cell(grid, label, 0); var value = PropertyValueField(id, key, property);
+        Cell(grid, GuidedName(Caption(property.Name), last), 0); var value = PropertyValueField(id, key, property);
         Cell(grid, value, 2); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 3);
         Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1); Append(grid, id, key);
+    }
+    private static Grid GuidedName(Control content, bool last)
+    {
+        var guide = new LeftTreeGuide(1, [], last);
+        var row = new Grid { ColumnDefinitions = new("Auto,*"), Children = { guide } };
+        Cell(row, content, 1); return row;
     }
     private void Append(Grid grid, Guid id, Guid? property, Panel? parent = null)
     {
