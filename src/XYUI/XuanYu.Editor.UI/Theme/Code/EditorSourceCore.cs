@@ -30,6 +30,12 @@ internal sealed class EditorSourceCore : TextEditor
         SyntaxHighlighting = xml ? HighlightingManager.Instance.GetDefinition("XML") : LoadJsonHighlighting();
         _ = new EditorSourceFolding(this, xml);
         Options.HighlightCurrentLine = true;
+        Options.EnableHyperlinks = false;
+        Options.EnableEmailHyperlinks = false;
+        Options.InheritWordWrapIndentation = true;
+        Options.WordWrapIndentation = 12;
+        TextArea.TextView.CurrentLineBackground = EditorTheme.AccentSoft;
+        TextArea.TextView.CurrentLineBorder = null;
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 2;
         AddHandler(InputElement.PointerWheelChangedEvent, (_, e) =>
