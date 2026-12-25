@@ -7,14 +7,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private readonly TextBox _source = new()
-    {
-        AcceptsReturn = true, FontFamily = EditorFontStyles.Code,
-        FontSize = EditorFontStyles.CodeBody, TextWrapping = TextWrapping.Wrap,
-        Background = EditorTheme.PanelBg, Foreground = EditorTheme.TextMain,
-        BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-        Padding = new Thickness(8, 5), MinHeight = 0, MinWidth = 0
-    };
+    private readonly EditorSourceCore _source = new(xml: true);
     private readonly TextBlock _sourceFeedback = Hint("");
     private readonly TextBlock _sourcePosition = Hint("行 1 · 列 1 · SVG");
     private readonly Button _applySource = new() { Content = "保存 (Ctrl+S)" };
@@ -26,7 +19,7 @@ internal sealed partial class XyvPanel
     private void UpdateSourcePosition()
     {
         string text = _source.Text ?? "";
-        int caret = Math.Clamp(_source.CaretIndex, 0, text.Length);
+        int caret = Math.Clamp(_source.CaretOffset, 0, text.Length);
         int line = 1, column = 1;
         for (int i = 0; i < caret; i++)
             if (text[i] == '\n') { line++; column = 1; } else column++;
@@ -66,8 +59,8 @@ internal sealed partial class XyvPanel
     private void ApplySource() => Run(() =>
     {
         PrepareSourceEdit();
-        int caret=_source.CaretIndex;
-        if(!_animationMode && _committedSource!=_document.FormattedSource) { SyncSource(); _source.CaretIndex=Math.Min(caret,(_source.Text??"").Length); }
+        int caret=_source.CaretOffset;
+        if(!_animationMode && _committedSource!=_document.FormattedSource) { SyncSource(); _source.CaretOffset=Math.Min(caret,(_source.Text??"").Length); }
         if (!_animationMode) _canvas.FitAll();
         _sourceFeedback.Text = "已保存到当前页面（未写入磁盘）。";
     });
