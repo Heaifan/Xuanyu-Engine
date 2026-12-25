@@ -77,24 +77,19 @@ internal sealed partial class RightNumberField
         if (compact)
         {
             Grid.SetRow(surface, 1);
-            Children.Add(label);
-            Children.Add(surface);
+            Children.Add(label); Children.Add(surface);
         }
         else
         {
             Grid.SetColumn(stepper, 1);
-            Children.Add(label);
-            Children.Add(stepper);
+            Children.Add(label); Children.Add(stepper);
         }
         return (surface, display, edit);
     }
     private Control SurfaceContent(Control content)
     {
         if (!_compact) return content;
-        var contentGrid = _compactContent ??= new Grid
-        {
-            ColumnDefinitions = new ColumnDefinitions("3,*")
-        };
+        var contentGrid = _compactContent ??= new Grid { ColumnDefinitions = new ColumnDefinitions("3,*") };
         contentGrid.Children.Clear();
         contentGrid.Children.Add(new Border { Background = EditorAxisPalette.Label(_axis) });
         Grid.SetColumn(content, 1);
