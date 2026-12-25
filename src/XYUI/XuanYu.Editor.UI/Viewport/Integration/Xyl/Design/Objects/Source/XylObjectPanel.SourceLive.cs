@@ -11,23 +11,14 @@ internal sealed partial class XylObjectPanel
 
     private void WireObjectSource()
     {
-        _sourceTimer.Tick += (_, _) => Run(ApplyObjectSource);
-        _json.TextArea.Caret.PositionChanged += (_, _) => { UpdateObjectSourcePosition(); SelectObjectFromSource(); };
-        _json.TextChanged += (_, _) =>
+        _json.BindLive(_sourceTimer, () =>
         {
-            _sourceTimer.Stop();
-            if (_syncingSource) return;
+            if (_syncingSource) return false;
             _sourceExternalChange = false;
             _sourceDraft = (_json.Text ?? "") != _acceptedSource;
             SourceFeedback(_sourceDraft ? "JSON 草稿 · 正在校验…" : "JSON 已同步", false);
-            UpdateObjectSourcePosition();
-            if (_sourceDraft) _sourceTimer.Start();
-        };
-        _json.KeyDown += (_, e) =>
-        {
-            if (e.Key == Avalonia.Input.Key.Enter && e.KeyModifiers == Avalonia.Input.KeyModifiers.Control)
-            { e.Handled = true; Run(ApplyObjectSource); }
-        };
+            return _sourceDraft;
+        }, () => Run(ApplyObjectSource), () => { UpdateObjectSourcePosition(); SelectObjectFromSource(); });
     }
     private void ApplyObjectSource()
     {
