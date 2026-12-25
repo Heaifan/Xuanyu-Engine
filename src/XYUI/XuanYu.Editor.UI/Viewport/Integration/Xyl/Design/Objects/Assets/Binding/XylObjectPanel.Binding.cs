@@ -19,7 +19,7 @@ internal sealed partial class XylObjectPanel
         var commands = _assetCommands ?? throw new InvalidOperationException("资源浏览器未接入。");
         var templates = resources.DiscoverAssets().Where(a => a.Kind == ProjectAssetKind.XysTemplate && a.Id is not null).ToArray();
         if (templates.Length == 0) throw new InvalidOperationException("项目没有可绑定的 XYS 实体模板。");
-        var choice = EditorAssetChoices.Create(templates.Select(a => (Path.GetFileNameWithoutExtension(a.Name), a.SourcePath)));
+        var choice = EditorAssetChoices.Create(templates.Select(a => (Path.GetFileNameWithoutExtension(a.Name), (string?)a.SourcePath)));
         var name = new TextBox { Text = Path.GetFileNameWithoutExtension(templates[0].Name) };
         choice.SelectionChanged += (_, _) =>
         {
