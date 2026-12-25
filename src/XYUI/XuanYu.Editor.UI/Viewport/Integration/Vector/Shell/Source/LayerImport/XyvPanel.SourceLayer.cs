@@ -17,17 +17,17 @@ internal sealed partial class XyvPanel
     {
         var root = new Grid { RowDefinitions = new("Auto,*") };
         var bar = new StackPanel { Background = EditorTheme.PanelHeaderBg };
+        var documentCommands = EditorCodeStyles.Toolbar();
+        var documentSource = BuildSourceArea(documentCommands);
+        var import = BuildLayerSource();
         ResourceBrowserTabs tabs = null!;
         tabs = new ResourceBrowserTabs(new[] { "文档源码", "图层源码" }, index => Run(() => Show(index == 1)));
         var modes = new Grid { ColumnDefinitions = new("Auto,*") };
         var label = WorkspacePanelHeader.CreateLabel("XYV");
         label.Margin = new Thickness(6, 0, 6, 0);
         Place(modes, label, 0); Place(modes, tabs, 0, 1);
-        var documentCommands = EditorCodeStyles.Toolbar();
-        var documentSource = BuildSourceArea(documentCommands);
         bar.Children.Add(modes);
         bar.Children.Add(documentCommands); Place(root, bar, 0);
-        var import = BuildLayerSource();
         Place(root, documentSource, 1); Place(root, import, 1);
         void Show(bool layers)
         {
