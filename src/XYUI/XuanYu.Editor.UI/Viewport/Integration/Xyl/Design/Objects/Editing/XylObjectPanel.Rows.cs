@@ -16,7 +16,7 @@ internal sealed partial class XylObjectPanel
         _rendering = true;
         try
         {
-            _commitField = null; _fieldPending = null; _rows.Children.Clear(); _rowViews.Clear(); _objectHeader.Children.Clear();
+            _commitField = null; _fieldPending = null; _rows.Children.Clear(); _rowViews.Clear(); _boundDisplayTypes.Clear(); _objectHeader.Children.Clear();
             string search = _search.Text ?? "";
             RefreshAssetSummary();
             foreach (var obj in _objects.Objects)
