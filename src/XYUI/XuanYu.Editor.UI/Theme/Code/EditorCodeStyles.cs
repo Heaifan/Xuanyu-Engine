@@ -3,15 +3,18 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Interactivity;
 
 namespace XuanYu.Editor.UI;
 
 internal static class EditorCodeStyles
 {
-    public const double LineHeight = 17;
-    public const double FontSize = EditorFontStyles.CodeBody;
+    public const double LineHeight = 20;
+    public const double FontSize = EditorFontStyles.Body;
     public const double NumberSize = EditorFontStyles.CodeLineNumber;
-    public static readonly Avalonia.Media.FontFamily Font = EditorFontStyles.Ui;
+    public static readonly Avalonia.Media.FontFamily Font = EditorFontStyles.Code;
 
     public static string Number(int line) => line.ToString("D2", CultureInfo.InvariantCulture);
     public static int GutterWidth(int count) => 44 + 8 * Math.Max(0, Number(count).Length - 4);
@@ -28,7 +31,7 @@ internal static class EditorCodeStyles
         editor.VerticalContentAlignment = VerticalAlignment.Top;
         editor.Background = EditorTheme.InputBg;
         editor.Foreground = EditorTheme.TextMain;
-        ScrollViewer.SetHorizontalScrollBarVisibility(editor, ScrollBarVisibility.Disabled);
+        ScrollViewer.SetHorizontalScrollBarVisibility(editor, ScrollBarVisibility.Auto);
         ScrollViewer.SetVerticalScrollBarVisibility(editor, ScrollBarVisibility.Auto);
         foreach (var hint in hints)
         {
@@ -40,6 +43,14 @@ internal static class EditorCodeStyles
         grid.Children.Add(new EditorCodeGutter(editor));
         Grid.SetColumn(editor, 1);
         grid.Children.Add(editor);
+        grid.SizeChanged += (_, _) => editor.TextWrapping = grid.Bounds.Width < 400 ? TextWrapping.Wrap : TextWrapping.NoWrap;
+        editor.AddHandler(InputElement.PointerWheelChangedEvent, (_, e) =>
+        {
+            if (e.KeyModifiers != KeyModifiers.Control || e.Delta.Y == 0) return;
+            editor.FontSize = Math.Clamp(editor.FontSize + Math.Sign(e.Delta.Y), 10, 20);
+            editor.LineHeight = editor.FontSize + 7;
+            e.Handled = true;
+        }, RoutingStrategies.Tunnel);
         return grid;
     }
 }
