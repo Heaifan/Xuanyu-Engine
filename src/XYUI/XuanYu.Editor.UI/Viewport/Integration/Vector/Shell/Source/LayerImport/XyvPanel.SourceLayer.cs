@@ -64,7 +64,8 @@ internal sealed partial class XyvPanel
         var actions = new WrapPanel { Background = EditorTheme.PanelHeaderBg };
         Add(actions, "保存为新图层 (Ctrl+S)", SaveSourceLayer);
         Add(actions, "清空", () => { _layerSource.Text = ""; _layerSource.Focus(); });
-        actions.Children.Add(EditorJsonSourceView.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => _layerSource.WordWrap = !_layerSource.WordWrap));
+        actions.Children.Add(EditorCodeStyles.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => _layerSource.WordWrap = !_layerSource.WordWrap));
+        actions.Children.Add(_layerSource.SearchButton());
         Place(body, actions, 0); Place(body, _layerSource, 1); Place(body, _layerSourceHint, 2);
         _layerSource.AddHandler(KeyDownEvent, (_, e) =>
         {

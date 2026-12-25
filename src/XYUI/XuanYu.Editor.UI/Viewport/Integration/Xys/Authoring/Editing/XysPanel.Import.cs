@@ -13,8 +13,7 @@ internal sealed partial class XysPanel
     internal void ShowImport(string initialSource) => Run(() =>
     {
         RequireValidSource();
-        var source = new TextBox { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-            Text = initialSource };
+        var source = new EditorSourceCore { Text = initialSource };
         var mode = new ComboBox { ItemsSource = new[] { "新建：拒绝已有 ID", "合并：保留未提及字段", "替换：完整替换指定 ID" }, SelectedIndex = 1 };
         var feedback = Hint("");
         var summary = Hint("");
@@ -23,9 +22,9 @@ internal sealed partial class XysPanel
         EditorControlStyles.ApplyButton(browse);
         var top = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 6 };
         top.Children.Add(mode); Grid.SetColumn(browse, 1); top.Children.Add(browse);
-        var editor = EditorCodeStyles.Wrap(source, feedback, summary);
-        editor.Height = 240; editor.MinWidth = 440;
-        var body = new StackPanel { Spacing = 6, Children = { top, editor, feedback, summary,
+        source.Height = 240; source.MinWidth = 440;
+        var tools = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Children = { source.SearchButton() } };
+        var body = new StackPanel { Spacing = 6, Children = { top, tools, source, feedback, summary,
             new ScrollViewer { Content = details, MaxHeight = 100 } } };
         XysImportPreview? preview = null;
         void RefreshPreview()
@@ -45,7 +44,7 @@ internal sealed partial class XysPanel
                 summary.Text = ""; details.Text = "";
             }
         }
-        source.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty) RefreshPreview(); };
+        source.TextChanged += (_, _) => RefreshPreview();
         mode.SelectionChanged += (_, _) => RefreshPreview();
         browse.Click += async (_, _) =>
         {

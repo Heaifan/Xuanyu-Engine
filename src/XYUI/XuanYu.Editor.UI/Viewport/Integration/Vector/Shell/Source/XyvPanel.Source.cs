@@ -18,12 +18,7 @@ internal sealed partial class XyvPanel
 
     private void UpdateSourcePosition()
     {
-        string text = _source.Text ?? "";
-        int caret = Math.Clamp(_source.CaretOffset, 0, text.Length);
-        int line = 1, column = 1;
-        for (int i = 0; i < caret; i++)
-            if (text[i] == '\n') { line++; column = 1; } else column++;
-        _sourcePosition.Text = $"行 {line} · 列 {column} · SVG";
+        _sourcePosition.Text = _source.PositionLabel("SVG");
     }
 
     private void SyncSource()
@@ -34,7 +29,7 @@ internal sealed partial class XyvPanel
         if (_source.Text != _committedSource) _source.Text = _committedSource;
         _committedSource = _source.Text ?? "";
         _sourceTimer.Stop();
-        UpdateSourceState(); RefreshSourceBrowser();
+        UpdateSourceState();
     }
 
     private void UpdateSourceState()

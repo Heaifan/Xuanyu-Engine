@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Runtime;
@@ -19,13 +18,12 @@ internal sealed partial class SimulationTimelinePanel
         var status = new TextBlock { Foreground = EditorTheme.TextSub, FontFamily = EditorFontStyles.Ui,
             FontSize = EditorFontStyles.Secondary };
         var metadata = new StackPanel { Spacing = 0 };
-        var payload = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
-            FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody, MinHeight = 110, MaxHeight = 200 };
-        ScrollViewer.SetVerticalScrollBarVisibility(payload, ScrollBarVisibility.Auto);
+        var payload = new EditorSourceCore { IsReadOnly = true, Height = 160 };
+        var payloadTools = new StackPanel { Orientation = Orientation.Horizontal, Children = { payload.SearchButton() } };
         var content = new StackPanel { Width = 460, Spacing = 10, Children = {
             DetailHeading($"选中位置 · {hits.Count} 个预约"), picker, status,
             DetailHeading("基本信息"), EditorContainerLayout.Frame(metadata),
-            DetailHeading("事件数据（JSON · 只读）"), payload } };
+            DetailHeading("事件数据（JSON · 只读）"), payloadTools, payload } };
         var close = new Button { Content = "关闭" }; EditorControlStyles.ApplyButton(close);
         var dialog = new CenteredEditorDialog { Title = "预约事件详情", Content = content, Footer = close };
         close.Click += (_, _) => dialog.Hide();

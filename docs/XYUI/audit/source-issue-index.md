@@ -1330,3 +1330,12 @@ GUI 回归发现变换检查器 Z 轴数值末位裁切。根因是属性名称�
 - Simulation 菜单本批不修改，等待深浅主题 GUI 状态回归，发现真实缺陷后再最小修复。
 - 本批只修改两个生产源码文件；没有新增 Token/组件，没有扩大到其他系统。
 - 当前源码提交不等同于 Release、治理、XYT CPU 或 GUI 通过；验收记录见 `docs/XYUI/B02-F06-02-01-XYL-XyR-theme-surface-adaptation.md`。
+
+## XYUI-CODE-01 U06｜源码编辑器全局收敛（2026-12-25）
+
+- 基线：`e1bb6d1865cd2b5cea18cca0568a26526ad41d9f`，按当前 GitHub 源码树检索 739 个 XYUI C# 文件中的源码编辑器、旧 TextBox 辅助类和快捷键调用。
+- XYS 主源码、批量导入与实例预览导航；XYL 对象/模型/数学/复合模型；XYR 工作流；XYV 文档/图层/高亮浏览；XYA 文本/结构化 JSON/SVG 只读预览；模拟事件 JSON 只读详情：统一使用 EditorSourceCore。
+- 移除旧 TextBox 行号、当前行与 JSON 外壳，以及 XYV 自绘逐行浏览；保留专业导入、自动保存、有效数据保护、动画导航、只读语义及各工作域的业务回调。
+- AvaloniaEdit 12.0.0 自带 SearchPanel，复用模板安装结果；不再错误地传入 TextArea 二次安装。统一搜索入口、行列位置、深浅主题语法色和快捷键焦点隔离。
+- 专业公式字段、单个属性值、描述、执行结果等不是完整源码编辑器，保留当前专用控件。
+- 静态调用点检索已执行；本机 Release/Native Parser/5+100/SRP/XYT CPU/run/GUI 尚待验收，不登记为正式收官。

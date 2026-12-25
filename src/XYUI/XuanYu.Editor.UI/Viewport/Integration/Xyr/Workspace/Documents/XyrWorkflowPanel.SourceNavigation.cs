@@ -23,10 +23,7 @@ internal sealed partial class XyrWorkflowPanel
     }
     private void SourcePositionChanged()
     {
-        string text = _json.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_json.CaretOffset, 0, text.Length); i++)
-            if (text[i] == '\n') { line++; column = 1; } else column++;
-        _jsonPosition.Text = $"{line:D2}:{column:D2}";
+        _jsonPosition.Text = _json.PositionLabel();
         SelectFromSource();
     }
     private void SelectFromSource()

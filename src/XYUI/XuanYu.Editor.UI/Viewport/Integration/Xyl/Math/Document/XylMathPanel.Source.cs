@@ -69,10 +69,7 @@ internal sealed partial class XylMathPanel
     }
     private void UpdatePosition()
     {
-        string text = _source.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_source.CaretOffset, 0, text.Length); i++)
-            if (text[i] == '\n') { line++; column = 1; } else column++;
-        _position.Text = $"行 {line} · 列 {column} · JSON";
+        _position.Text = _source.PositionLabel();
         SelectFromSource();
     }
     private void Feedback(string text, bool error)

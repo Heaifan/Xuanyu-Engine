@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Editor.Xya;
@@ -9,20 +8,17 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class ProjectWorkspaceCenter
 {
-    private Control PreviewCode(string title, ProjectPreviewText source)
+    private Control PreviewCode(string title, ProjectPreviewText source, bool xml = false, bool plain = false)
     {
-        var editor = new TextBox { Text = source.Text, IsReadOnly = true, AcceptsReturn = true,
-            TextWrapping = TextWrapping.NoWrap };
-        var code = EditorCodeStyles.Wrap(editor);
-        editor.FontFamily = EditorFontStyles.Code;
-        ScrollViewer.SetHorizontalScrollBarVisibility(editor, ScrollBarVisibility.Auto);
+        var code = new EditorSourceCore(xml, plain) { Text = source.Text, IsReadOnly = true, WordWrap = false };
         code.Height = Math.Clamp((source.Text.Count(c => c == '\n') + 1) * EditorCodeStyles.LineHeight + 12, 70, 360);
         var hint = Detail(source.Truncated ? "仅展示前 32768 个字符" : "只读 · 可选择复制");
         hint.VerticalAlignment = VerticalAlignment.Center;
-        var toolbar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(8, 4) };
+        var toolbar = new Grid { ColumnDefinitions = new("*,Auto,Auto"), Margin = new Thickness(8, 4) };
         toolbar.Children.Add(hint);
         var copy = PreviewCopyButton("复制预览", source.Text);
-        Grid.SetColumn(copy, 1); toolbar.Children.Add(copy);
+        var search = code.SearchButton(); Grid.SetColumn(search, 1); toolbar.Children.Add(search);
+        Grid.SetColumn(copy, 2); toolbar.Children.Add(copy);
         return PreviewSection(title, new StackPanel { Children = { toolbar, code } });
     }
 
@@ -33,7 +29,7 @@ internal sealed partial class ProjectWorkspaceCenter
         { ".md" => "Markdown", ".xml" => "XML", ".txt" => "TXT", _ => "文本" };
         return new StackPanel { Spacing = 12, Children = {
             PreviewStats(("格式", format), ("读取编码", source.EncodingName), ("预览状态", "只读")),
-            PreviewCode("文件内容 · 只读", source), PreviewNote("展示原始文本，不执行文件内容；编码为读取器采用的编码。") } };
+            PreviewCode("文件内容 · 只读", source, xml: format == "XML", plain: format != "XML"), PreviewNote("展示原始文本，不执行文件内容；编码为读取器采用的编码。") } };
     }
 
     private static Control MetadataPreview(ProjectFileNode root, ProjectFileNode node, ProjectPreviewKind kind)

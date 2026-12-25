@@ -50,7 +50,7 @@ internal sealed partial class ProjectWorkspaceCenter
     {
         panel.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         panel.RowDefinitions.Add(new RowDefinition(new GridLength(0)));
-        var source = new ScrollViewer { Content = PreviewCode("SVG 源码 · 只读", ProjectPreviewData.ReadText(node.Path)),
+        var source = new ScrollViewer { Content = PreviewCode("SVG 源码 · 只读", ProjectPreviewData.ReadText(node.Path), xml: true),
             IsVisible = false };
         var toggle = new Button { Content = "展开 SVG 源码", HorizontalAlignment = HorizontalAlignment.Stretch };
         EditorControlStyles.ApplyButton(toggle);

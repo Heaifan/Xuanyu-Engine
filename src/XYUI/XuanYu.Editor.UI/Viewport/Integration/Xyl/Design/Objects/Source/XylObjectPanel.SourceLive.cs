@@ -76,10 +76,7 @@ internal sealed partial class XylObjectPanel
     }
     private void UpdateObjectSourcePosition()
     {
-        string text = _json.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_json.CaretOffset, 0, text.Length); i++)
-            if (text[i] == '\n') { line++; column = 1; } else column++;
-        _jsonPosition.Text = $"行 {line} · 列 {column} · JSON";
+        _jsonPosition.Text = _json.PositionLabel();
     }
     private void SourceFeedback(string text, bool error)
     { _jsonState.Text = text; _jsonState.Foreground = error ? EditorTheme.Error : EditorTheme.TextSub; _status(text); }

@@ -54,10 +54,8 @@ internal sealed partial class XylCompositePanel
     { _feedback.Text = text; _feedback.Foreground = error ? EditorTheme.Error : EditorTheme.TextSub; _status(text); }
     private void SourcePosition()
     {
-        string text = _source.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_source.CaretOffset, 0, text.Length); i++)
-            if (text[i] == '\n') { line++; column = 1; } else column++;
-        _position.Text = $"行 {line} · 列 {column}";
+        string text = _source.Text ?? "";
+        _position.Text = _source.PositionLabel();
         if (!_sync && !_revealing && !_invalid && text == _snapshot && _source.IsKeyboardFocusWithin && _index?.At(_source.CaretOffset) is { } range)
             PaintSelection(range.Path, true);
     }

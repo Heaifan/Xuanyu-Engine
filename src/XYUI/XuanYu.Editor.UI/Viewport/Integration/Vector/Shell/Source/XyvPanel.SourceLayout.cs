@@ -13,7 +13,7 @@ internal sealed partial class XyvPanel
     private readonly Grid _sourceWorkspace = new() { ColumnDefinitions = new("*,0,0") };
     private readonly Grid _canvasArea = new() { ColumnDefinitions = new("46,*") };
     private readonly GridSplitter _sourceSplit = Split(GridResizeDirection.Columns);
-    private Control _sourceArea = null!, _sourceEditor = null!;
+    private Control _sourceArea = null!;
 
     private Control BuildCanvas()
     {
@@ -64,10 +64,9 @@ internal sealed partial class XyvPanel
         commands.Children.Add(_sourceEditToggle); commands.Children.Add(_applySource); commands.Children.Add(_discardSource);
         var copy = new Button(); SourceIcon(copy, "M5 5 H14 V14 H5 Z M2 11 V2 H11", "复制源码");
         copy.Click += async (_, _) => await CopySourceAsync(); commands.Children.Add(copy);
-        commands.Children.Add(EditorJsonSourceView.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => _source.WordWrap = !_source.WordWrap));
-        Place(body, _sourceHost, 0);
-        _sourceEditor = _source;
-        _sourceHost.Content = _sourceEditor;
+        commands.Children.Add(EditorCodeStyles.Icon("切换自动换行", "M2 3H14 M2 7H11 Q15 7 15 11 Q15 14 11 14H5 M8 11L5 14L8 16", () => _source.WordWrap = !_source.WordWrap));
+        commands.Children.Add(_source.SearchButton());
+        Place(body, _source, 0);
         Place(body, EditorCodeStyles.Footer(_sourceFeedback, _sourcePosition), 1);
         return Frame(body);
     }
@@ -86,6 +85,6 @@ internal sealed partial class XyvPanel
         }
         _sourceArea.IsVisible = _sourceSplit.IsVisible = show;
         TopToolRow.Paint(_sourceToggle, show);
-        if (show) { RefreshSourceBrowser(); NavigateSource(_layers.SelectedIndex); }
+        if (show) NavigateSource(_layers.SelectedIndex);
     }
 }

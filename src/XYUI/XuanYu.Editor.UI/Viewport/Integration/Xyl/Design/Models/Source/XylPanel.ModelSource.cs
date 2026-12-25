@@ -55,10 +55,7 @@ internal sealed partial class XylPanel
     }
     private void UpdateModelSourcePosition()
     {
-        string text = _source.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_source.CaretOffset, 0, text.Length); i++)
-            if (text[i] == '\n') { line++; column = 1; } else column++;
-        _modelSourcePosition.Text = $"行 {line} · 列 {column} · JSON";
+        _modelSourcePosition.Text = _source.PositionLabel();
     }
     private void ModelSourceFeedback(string text, bool error)
     {

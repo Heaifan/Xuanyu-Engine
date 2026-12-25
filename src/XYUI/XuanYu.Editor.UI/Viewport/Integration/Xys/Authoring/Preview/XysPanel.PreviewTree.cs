@@ -45,8 +45,7 @@ internal sealed partial class XysPanel
     private void NavigatePreviewSource(string owner, string member)
     {
         if (_draft || XysSourceIndex.Find(_source.Text ?? "", "templates", owner, member, "members") is not { } range) return;
-        _source.CaretIndex = range.Start; _source.SelectionStart = range.Start;
-        _source.SelectionEnd = range.Start + range.Length; UpdateSourcePosition();
+        _source.RevealSelection(range.Start, range.Length); UpdateSourcePosition();
     }
     private void OpenPreviewOwner(PreviewNode node)
     {

@@ -11,7 +11,7 @@ internal static class ShortcutInput
 
     internal static bool IsShortcutTextInput(KeyEventArgs e) =>
         e.Source is Visual visual && visual.GetSelfAndVisualAncestors().Any(
-            a => a is TextBox or NumericUpDown or ComboBox);
+            a => a is TextBox or NumericUpDown or ComboBox or EditorSourceCore);
 
     internal static bool ShortcutBlocked(KeyEventArgs e) => e.Handled || IsShortcutTextInput(e);
 

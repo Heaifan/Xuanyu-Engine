@@ -19,7 +19,7 @@ internal sealed partial class XyvPanel
         try { changed = _document.ApplyPreview(preview); }
         catch (InvalidOperationException error) { _sourceError = error.Message; UpdateSourceState(); return; }
         _sourceError = null; _committedSource = text;
-        UpdateSourceState(); RefreshSourceBrowser();
+        UpdateSourceState();
         if (!changed) { if (_animationMode && _editingSource) PickSourceCaret(); return; }
         _committingSource = true;
         try
