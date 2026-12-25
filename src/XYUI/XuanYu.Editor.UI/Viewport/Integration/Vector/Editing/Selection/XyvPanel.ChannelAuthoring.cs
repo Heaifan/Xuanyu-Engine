@@ -25,6 +25,7 @@ internal sealed partial class XyvPanel
                 .Select(p => new ChannelOption(p, "10", "30"))
         ];
         var property = new ComboBox { ItemsSource = options, SelectedIndex = 0 };
+        EditorSelectionStyles.ApplyCombo(property);
         var from = new TextBox { Text = options[0].From }; var to = new TextBox { Text = options[0].To };
         var begin = new TextBox { Text = "0" }; var duration = new TextBox { Text = "2" };
         property.SelectionChanged += (_, _) =>
