@@ -61,7 +61,15 @@ internal sealed partial class XylObjectPanel
         var grid = Cells();
         Cell(grid, GuidedName(Caption(property.Name), last), 0); var value = PropertyValueField(id, key, property);
         Cell(grid, value, 2); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 3);
-        Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1); Append(grid, id, key);
+        Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1);
+        if (!last) AddPropertyDivider(grid, 1); Append(grid, id, key);
+    }
+    private static void AddPropertyDivider(Grid grid, int depth)
+    {
+        var line = new Border { Height = 1, Background = XylExperimentPalette.GridLine,
+            Margin = new Thickness(depth * EditorContainerStyles.TreeIndent + 12, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Bottom, IsHitTestVisible = false };
+        Grid.SetColumnSpan(line, 4); grid.Children.Add(line);
     }
     private static Grid GuidedName(Control content, bool last, int depth = 1, bool continuation = false)
     {
