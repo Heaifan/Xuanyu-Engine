@@ -7,17 +7,15 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylMathPanel
 {
-    private readonly TextBox _source = new() { AcceptsReturn = true, AcceptsTab = true,
-        FontFamily = EditorFontStyles.Code, FontSize = EditorFontStyles.CodeBody, TextWrapping = TextWrapping.NoWrap };
+    private readonly EditorSourceCore _source = new();
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(300) };
     private readonly TextBlock _state = new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption },
         _position = new() { FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption };
     private string _snapshot = "";
     private bool _syncing, _invalid;
 
-    private Control BuildSource() => new EditorJsonSourceView(_source, _state, _position,
-        "模型 JSON", () => Run(() => { FlushSource(); RequireSource(); Refresh(true); }), () => Refresh(true), _status);
-    private void WireSource() => EditorJsonSourceView.BindConfirmed(_source, _timer, () =>
+    private Control BuildSource() => _source.BuildView(_state, _position, () => Run(() => { FlushSource(); RequireSource(); Refresh(true); }), () => Refresh(true), _status);
+    private void WireSource() => _source.BindLive(_timer, () =>
     {
         if (_syncing || _formDraft) return false;
         // TextChanged can arrive after a programmatic source update has completed.
@@ -25,7 +23,7 @@ internal sealed partial class XylMathPanel
         {
             SetTableReadOnly(false); Feedback("JSON 已同步", false); return false;
         }
-        SetTableReadOnly(true); Feedback("JSON 草稿 · Ctrl+Enter 确认", false);
+        SetTableReadOnly(true); Feedback("JSON 草稿 · 正在校验…", false);
         return true;
     }, () => Run(FlushSource), UpdatePosition);
     private void FlushSource()
@@ -51,7 +49,7 @@ internal sealed partial class XylMathPanel
     private void RequireSource()
     {
         if ((_source.Text ?? "") != _snapshot)
-            throw new InvalidOperationException("请先 Ctrl+Enter 确认或放弃 JSON 草稿。");
+            throw new InvalidOperationException("请先修正或放弃 JSON 草稿。");
         if (_inspectorPending?.Invoke() == true) _commitInspector?.Invoke();
         if (!_invalid && HasPendingNames) ApplyTable();
         if (_invalid || _formDraft) throw new InvalidOperationException("请先修复或放弃当前草稿。");
@@ -72,7 +70,7 @@ internal sealed partial class XylMathPanel
     private void UpdatePosition()
     {
         string text = _source.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_source.CaretIndex, 0, text.Length); i++)
+        for (int i = 0; i < Math.Clamp(_source.CaretOffset, 0, text.Length); i++)
             if (text[i] == '\n') { line++; column = 1; } else column++;
         _position.Text = $"行 {line} · 列 {column} · JSON";
         SelectFromSource();
