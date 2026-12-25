@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Input;
 using Avalonia.Media;
 
 namespace XuanYu.Editor.UI;
@@ -40,7 +41,6 @@ internal sealed partial class XylObjectPanel
         }
         _inspector.Children.Add(EditableFields(id, property));
         var description = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 84 };
-        var apply = new Button { Content = "应用描述" }; TopToolRow.StyleButton(apply);
         void CommitDescription()
         {
             RequireObjectClean(); string value = description.Text ?? "";
@@ -53,8 +53,13 @@ internal sealed partial class XylObjectPanel
         _commitDescription = CommitDescription;
         _descriptionPending = () => (description.Text ?? "") != (property is Guid p
             ? _objects.GetProperty(id, p).Description : _objects.Get(id).Description);
-        apply.Click += (_, _) => Run(CommitDescription);
-        _inspector.Children.Add(Group("描述 / 来源", description, apply));
+        description.LostFocus += (_, _) => { if (_descriptionPending?.Invoke() == true) Run(CommitDescription); };
+        description.KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.Control) return;
+            e.Handled = true; Run(CommitDescription);
+        };
+        _inspector.Children.Add(Group("描述 / 来源", description));
         _inspector.Children.Add(Group("资源身份", _itemId));
         UpdateDetails();
     }
