@@ -13,7 +13,7 @@ internal sealed partial class XysPanel
     private void UpdateSourcePosition()
     {
         string text = _source.Text ?? ""; int line = 1, column = 1;
-        for (int i = 0; i < Math.Clamp(_source.CaretIndex, 0, text.Length); i++)
+        for (int i = 0; i < Math.Clamp(_source.CaretOffset, 0, text.Length); i++)
             if (text[i] == '\n') { line++; column = 1; } else column++;
         _sourcePosition.Text = $"行 {line} · 列 {column} · JSON";
     }
@@ -49,7 +49,9 @@ internal sealed partial class XysPanel
     private void HandleKeys(object? sender, KeyEventArgs e)
     {
         if (IsSaveShortcut(e)) { e.Handled = true; _ = SaveAsync(false); return; }
-        if (ShortcutBlocked(e)) return;
+        if (_source.IsKeyboardFocusWithin && e.KeyModifiers == KeyModifiers.Control && e.Key == Key.Enter)
+        { e.Handled = true; FlushSource(); return; }
+        if (_source.IsKeyboardFocusWithin || ShortcutBlocked(e)) return;
         if (MatchesShortcut("edit.undo", e)) { e.Handled = true; History(false); }
         else if (IsRedoShortcut(e)) { e.Handled = true; History(true); }
         else if (MatchesShortcut("edit.search", e)) { e.Handled = true; _search.Focus(); }
