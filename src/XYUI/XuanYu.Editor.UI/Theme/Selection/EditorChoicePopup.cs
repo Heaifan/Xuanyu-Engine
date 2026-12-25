@@ -9,7 +9,7 @@ internal sealed record EditorChoiceOption(string Label, string? Detail, Action S
 
 internal sealed partial class EditorChoicePopup
 {
-    private readonly Flyout _flyout = new() { Placement = PlacementMode.BottomEdgeAlignedLeft };
+    private readonly Flyout _flyout = new() { Placement = PlacementMode.BottomEdgeAlignedRight };
     private readonly ListBox _list = new() { MaxHeight = EditorSelectionStyles.DropDownHeight };
     private readonly TextBox _search = new() { PlaceholderText = "搜索名称、详情…" };
     private readonly IReadOnlyList<EditorChoiceOption> _options;
@@ -29,10 +29,10 @@ internal sealed partial class EditorChoicePopup
 
     private void Open()
     {
-        var body = new StackPanel { Width = Math.Clamp(_anchor.Bounds.Width, 340, 400), Spacing = 6 };
-        body.Children.Add(_search); body.Children.Add(_count);
+        var body = new StackPanel { Width = 340, Spacing = 8 };
+        body.Children.Add(CreateHeader()); body.Children.Add(_search); body.Children.Add(_count);
         body.Children.Add(_list); body.Children.Add(_empty);
-        body.Children.Add(new TextBlock { Text = "↑ ↓ 选择   Enter 确认   Esc 关闭", FontSize = 10, Foreground = EditorTheme.TextSub });
+        body.Children.Add(new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 6, 0, 0), Child = new TextBlock { Text = "↑ ↓ 选择   Enter 确认   Esc 关闭", FontSize = 10, Foreground = EditorTheme.TextSub } });
         _search.TextChanged += (_, _) => Refresh();
         _search.KeyDown += (_, e) =>
         {
@@ -46,7 +46,7 @@ internal sealed partial class EditorChoicePopup
             if (e.Key != Key.Enter || _list.SelectedItem is not ListBoxItem { Tag: EditorChoiceOption option }) return;
             e.Handled = true; Choose(option);
         };
-        Refresh(); _flyout.Content = body;
+        Refresh(); _flyout.Content = new Border { Background = EditorTheme.PanelBg, Padding = new Thickness(8), CornerRadius = new CornerRadius(4), Child = body };
         _anchor.DetachedFromVisualTree += OnDetached;
         _flyout.Closed += (_, _) => _anchor.DetachedFromVisualTree -= OnDetached;
         _flyout.ShowAt(_anchor);
@@ -65,10 +65,11 @@ internal sealed partial class EditorChoicePopup
             _list.Items.Add(item);
             if (!option.IsCommand && option.Label == _current) _list.SelectedItem = item;
         }
-        _count.Text = $"{_list.Items.Count} 项可选";
+        _count.Text = $"可用选项 · {_list.Items.Count} 项";
         _empty.IsVisible = _list.Items.Count == 0;
         _empty.Text = query.Length == 0 ? _emptyHint : "没有匹配项";
         _list.IsVisible = !_empty.IsVisible;
+        if (_list.SelectedIndex < 0 && _list.Items.Count > 0) _list.SelectedIndex = 0;
     }
 
     private void Choose(EditorChoiceOption option)

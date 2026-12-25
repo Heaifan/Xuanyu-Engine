@@ -14,8 +14,8 @@ internal sealed partial class EditorProjectAssetPicker
     private readonly string _root;
     private readonly string[] _paths;
     private readonly string _kind, _icon;
-    private readonly TreeView _folders = new() { MinHeight = 240, MaxHeight = 340 };
-    private readonly ListBox _assets = new() { MinHeight = 240, MaxHeight = 340 };
+    private readonly TreeView _folders = new() { Height = 190 };
+    private readonly ListBox _assets = new() { Height = 190 };
     private readonly TextBox _search = new() { PlaceholderText = "搜索名称、路径…" };
     private readonly TextBlock _location = new() { Foreground = EditorTheme.TextSub };
     private readonly TextBlock _preview = new() { Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis };
@@ -27,15 +27,22 @@ internal sealed partial class EditorProjectAssetPicker
     {
         _root = root; _paths = paths; _kind = kind; _icon = icon;
         BuildFolders();
-        var left = new StackPanel { Spacing = 5, Children = { new TextBlock { Text = "资源目录" }, _folders } };
-        var right = new StackPanel { Spacing = 5, Children = { _location, _assets } };
+        var left = Pane(new TextBlock { Text = "资源目录", FontWeight = FontWeight.SemiBold }, _folders);
+        var right = Pane(_location, _assets);
         var columns = new Grid { ColumnDefinitions = new("160,*"), ColumnSpacing = 10, Children = { left, right } };
         Grid.SetColumn(right, 1);
-        View = new StackPanel { Spacing = 8, Children = { _search, columns, _preview } };
+        View = new StackPanel { Width = 580, Spacing = 8, Children = { _search, columns, _preview } };
         _folders.SelectionChanged += (_, _) => Refresh();
         _search.TextChanged += (_, _) => Refresh();
         _assets.SelectionChanged += (_, _) => RefreshPreview();
         Refresh();
+    }
+
+    private static Border Pane(TextBlock title, Control content)
+    {
+        var header = new Border { Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(8, 5), Child = title };
+        return new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3),
+            Child = new StackPanel { Children = { header, content } } };
     }
 
     private void Refresh()
@@ -57,7 +64,7 @@ internal sealed partial class EditorProjectAssetPicker
 
     private void RefreshPreview()
     {
-        _preview.Text = SelectedPath is { } path ? Path.GetRelativePath(_root, path) : "请选择资源";
+        _preview.Text = SelectedPath is { } path ? "已选资源：" + Path.GetRelativePath(_root, path) : "请选择资源";
         ToolTip.SetTip(_preview, _preview.Text);
     }
 
@@ -70,7 +77,7 @@ internal sealed partial class EditorProjectAssetPicker
         Grid.SetColumn(labels, 1);
         var type = new TextBlock { Text = _kind, Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(type, 2); row.Children.Add(type);
-        var item = new ListBoxItem { Content = row, Tag = path, Padding = new Thickness(6, 4), HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        var item = new ListBoxItem { Content = row, Tag = path, MinHeight = 42, Padding = new Thickness(8, 4), HorizontalContentAlignment = HorizontalAlignment.Stretch };
         ToolTip.SetTip(item, relative);
         item.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
         {
