@@ -16,7 +16,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed class EditorSourceCore : TextEditor
 {
-    public EditorSourceCore()
+    public EditorSourceCore(bool xml = false)
     {
         Styles.Add(new StyleInclude(new Uri("avares://AvaloniaEdit/"))
         { Source = new Uri("avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml") });
@@ -26,7 +26,10 @@ internal sealed class EditorSourceCore : TextEditor
         Foreground = EditorTheme.TextMain;
         ShowLineNumbers = true;
         WordWrap = true;
-        SyntaxHighlighting = LoadJsonHighlighting();
+        SyntaxHighlighting = xml ? HighlightingManager.Instance.GetDefinition("XML") : LoadJsonHighlighting();
+        Options.ShowSpaces = false;
+        Options.ShowTabs = false;
+        Options.ShowBoxForControlCharacters = false;
         Options.HighlightCurrentLine = true;
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 2;
