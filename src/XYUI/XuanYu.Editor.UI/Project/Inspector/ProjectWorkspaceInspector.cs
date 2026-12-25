@@ -12,7 +12,7 @@ internal sealed partial class ProjectWorkspaceInspector : Border
 {
     private readonly Workbench _wb;
     private readonly LeftProjectPanel _commands;
-    private readonly StackPanel _body = new() { Spacing = 4 };
+    private readonly StackPanel _body = new() { Spacing = EditorSpacing.InspectorRowGap };
     private readonly TextBlock _header = WorkspacePanelHeader.CreateLabel("项目属性");
 
     internal ProjectWorkspaceInspector(Workbench wb, LeftProjectPanel commands)
