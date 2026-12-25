@@ -43,7 +43,7 @@ internal sealed partial class XylObjectPanel
         Cell(name, LeftSvgIcon.Create("Types/xyl-object", 14), 1);
         var field = Field(obj.Id, null, "name", () => _objects.Get(obj.Id).Name, text => _objects.Rename(obj.Id, text), true);
         field.IsReadOnly = Bound(obj.Id);
-        field.Foreground = EditorTheme.TextMain; Cell(name, field, 2);
+        field.Foreground = EditorTheme.TextMain; field.FontWeight = FontWeight.SemiBold; Cell(name, field, 2);
         Cell(grid, name, 0); Cell(grid, Caption($"{obj.Properties.Count} 项"), 1);
         Cell(grid, Caption(Bound(obj.Id) ? "XYS 绑定" : "独立对象"), 2);
         Append(grid, obj.Id, null);
@@ -53,7 +53,7 @@ internal sealed partial class XylObjectPanel
         var button = new Button { Content = "＋ 添加属性", HorizontalAlignment = HorizontalAlignment.Left };
         TopToolRow.StyleButton(button);
         button.Click += (_, _) => Run(() => AddProperty(id));
-        _rows.Children.Add(button);
+        button.Margin = new Thickness(24, 2, 0, 4); _rows.Children.Add(button);
     }
     private void PropertyRow(Guid id, XylExperimentProperty property)
     {
@@ -63,7 +63,7 @@ internal sealed partial class XylObjectPanel
         Cell(grid, value, 2); Cell(grid, Field(id, key, "unit", () => Current().Unit, text => _objects.EditProperty(id, key, p => p with { Unit = text })), 3);
         Cell(grid, Caption(property.Value.IsBoolean ? "boolean" : "float64"), 1); Append(grid, id, key);
     }
-    private void Append(Grid grid, Guid id, Guid? property)
+    private void Append(Grid grid, Guid id, Guid? property, Panel? parent = null)
     {
         var row = new Border { Child = grid, MinHeight = 28, BorderBrush = XylExperimentPalette.GridLine,
             BorderThickness = new Thickness(2, 0, 0, 1) };
@@ -71,7 +71,7 @@ internal sealed partial class XylObjectPanel
         // 子控件已选择具体字段时，父行不得再覆盖源码定位。
         row.AddHandler(GotFocusEvent, (_, _) =>
         { if (_selected != id || _property != property) Select(id, property); }, RoutingStrategies.Bubble);
-        row.ContextMenu = ObjectMenu(id, property); _rowViews.Add((row, id, property)); _rows.Children.Add(row);
+        row.ContextMenu = ObjectMenu(id, property); _rowViews.Add((row, id, property)); (parent ?? _rows).Children.Add(row);
     }
     private void PaintRows()
     {
@@ -81,8 +81,8 @@ internal sealed partial class XylObjectPanel
             bool alternate = item.Property is not null && index++ % 2 != 0;
             item.Row.Background = selected ? EditorTheme.AccentSoft : item.Property is null ? XylExperimentPalette.Object.Header :
                 alternate ? XylExperimentPalette.Zebra : EditorTheme.PanelBg;
-            item.Row.BorderBrush = selected ? XylExperimentPalette.Object.Accent : XylExperimentPalette.GridLine;
-            item.Row.BorderThickness = selected ? new Thickness(2, 0, 0, 0) : new Thickness(0, 0, 0, item.Property is null ? 1 : 0);
+            item.Row.BorderBrush = selected || item.Property is null ? XylExperimentPalette.Object.Accent : XylExperimentPalette.GridLine;
+            item.Row.BorderThickness = selected ? new Thickness(2, 0, 0, 0) : new Thickness(2, 0, 0, item.Property is null ? 1 : 0);
         }
     }
     private void Select(Guid id, Guid? property, string field = "id")
