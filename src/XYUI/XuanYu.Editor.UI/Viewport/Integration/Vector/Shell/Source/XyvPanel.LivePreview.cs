@@ -16,8 +16,7 @@ internal sealed partial class XyvPanel
     {
         _sourceTimer.Tick += (_, _) => Run(RefreshSourcePreview);
         WireAnimationSourceSelection();
-        _source.PropertyChanged += (_, e) =>
-        { if (e.Property == Avalonia.Controls.TextBox.CaretIndexProperty) UpdateSourcePosition(); };
+        _source.TextArea.Caret.PositionChanged += (_, _) => UpdateSourcePosition();
         _source.TextChanged += (_, _) =>
         {
             UpdateSourcePosition(); _sourceTimer.Stop(); _sourceError=null;
