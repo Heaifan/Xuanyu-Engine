@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.VisualTree;
 using Avalonia.Controls.Templates;
 using Avalonia.Media;
 
@@ -20,7 +22,11 @@ public static class EditorAssetChoices
         {
             var label = new TextBlock { Text = entry!.Name, TextTrimming = TextTrimming.CharacterEllipsis };
             ToolTip.SetTip(label, entry.Path);
-            return label;
+            var detail = new TextBlock { Text = entry.Path, FontSize = 10,
+                Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis, IsVisible = false };
+            var row = new StackPanel { Spacing = 2, Margin = new Thickness(0, 2), Children = { label, detail } };
+            row.AttachedToVisualTree += (_, _) => detail.IsVisible = row.FindAncestorOfType<ComboBoxItem>() is not null;
+            return row;
         });
         void RefreshTip() => ToolTip.SetTip(combo, (combo.SelectedItem as Entry)?.Path);
         combo.SelectionChanged += (_, _) => RefreshTip();
