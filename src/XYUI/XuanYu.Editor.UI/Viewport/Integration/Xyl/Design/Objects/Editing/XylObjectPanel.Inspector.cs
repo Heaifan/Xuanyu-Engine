@@ -71,7 +71,7 @@ internal sealed partial class XylObjectPanel
         if (_property is not { } key)
         { _itemName.Text = obj.Name; _itemType.Text = "Object · 对象"; _itemId.Text = obj.Id.ToString(); return; }
         var p = _objects.GetProperty(id, key);
-        _itemName.Text = p.Name; _itemType.Text = p.Value.IsBoolean ? "Property · boolean" : "Property · float64";
+        _itemName.Text = p.Name; _itemType.Text = "Property · " + DisplayPropertyType(id, key, p.Value.IsBoolean);
         _itemId.Text = p.Id.ToString(); _itemValue.Text = XylEditRow.FormatValue(p.Value);
         _itemUnit.Text = string.IsNullOrEmpty(p.Unit) ? "—" : p.Unit;
     }
@@ -90,7 +90,7 @@ internal sealed partial class XylObjectPanel
         foreach (var field in fields) body.Children.Add(field);
         var group = new XuanYu.Editor.UI.Right.RightPropertyGroup(title);
         group.AddControl(body);
-        if (_inspectorExpanded.TryGetValue(title, out bool expanded)) group.SetExpanded(expanded);
+        group.SetExpanded(_inspectorExpanded.TryGetValue(title, out bool expanded) ? expanded : title != "资源身份");
         group.ExpandedChanged += value => _inspectorExpanded[title] = value;
         return group;
     }
