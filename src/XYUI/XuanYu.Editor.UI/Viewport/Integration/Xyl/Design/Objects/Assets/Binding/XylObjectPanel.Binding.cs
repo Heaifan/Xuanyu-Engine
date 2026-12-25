@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Media;
 using Avalonia.Controls;
 using XuanYu.Editor.Xya;
 
@@ -56,17 +58,25 @@ internal sealed partial class XylObjectPanel
         ObjectRow(obj);
         foreach (var group in matches.GroupBy(f => f.Component))
         {
-            _rows.Children.Add(Caption(group.Key));
+            var body = new StackPanel();
+            var title = Caption(group.Key.Split(" · ", 2)[0]);
+            title.FontWeight = FontWeight.SemiBold;
+            var heading = new Grid { ColumnDefinitions = new("*,Auto"), Background = XylExperimentPalette.Zebra };
+            Cell(heading, title, 0); Cell(heading, Caption($"组件 · {group.Count()} 项"), 1);
+            ToolTip.SetTip(heading, group.Key);
+            body.Children.Add(heading);
+            _rows.Children.Add(new Border { Margin = new Thickness(16, 3, 4, 4), BorderThickness = new Thickness(1),
+                BorderBrush = XylExperimentPalette.GridLine, CornerRadius = new CornerRadius(3), Child = body });
             foreach (var field in group)
             {
                 var grid = Cells();
-                Cell(grid, Caption(field.Name), 0); Cell(grid, Caption(field.Display), 2);
+                var label = Caption(field.Name); label.Margin = new Thickness(12, 3, 5, 3); Cell(grid, label, 0); Cell(grid, Caption(field.Display), 2);
                 Cell(grid, Caption(field.Unit), 3); Cell(grid, Caption(field.Type), 1);
-                if (field.Value.HasValue && _objects.Get(id).Properties.Any(p => p.Id == field.Id)) Append(grid, id, field.Id);
+                if (field.Value.HasValue && _objects.Get(id).Properties.Any(p => p.Id == field.Id)) Append(grid, id, field.Id, body);
                 else
                 {
                     ToolTip.SetTip(grid, "此类型仅展示，不参与 XYL 运算 · " + field.Description);
-                    _rows.Children.Add(grid);
+                    body.Children.Add(grid);
                 }
             }
         }
