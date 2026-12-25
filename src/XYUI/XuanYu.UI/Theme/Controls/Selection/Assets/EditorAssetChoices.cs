@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Avalonia.Controls.Templates;
 using Avalonia.Media;
@@ -24,7 +25,12 @@ public static class EditorAssetChoices
             ToolTip.SetTip(label, entry.Path);
             var detail = new TextBlock { Text = entry.Path, FontSize = 10,
                 Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis, IsVisible = false };
-            var row = new StackPanel { Spacing = 2, Margin = new Thickness(0, 2), Children = { label, detail } };
+            var text = new StackPanel { Spacing = 2, Margin = new Thickness(0, 2), Children = { label, detail } };
+            var icon = new PathIcon { Data = Geometry.Parse("M2 1 H10 L14 5 V15 H2 Z M10 1 V5 H14 M5 8 H11 M5 11 H11"),
+                Width = 14, Height = 14, Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center };
+            var row = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 6, Children = { icon, text } };
+            Grid.SetColumn(text, 1);
+            ToolTip.SetTip(row, entry.Path ?? entry.Name);
             row.AttachedToVisualTree += (_, _) => detail.IsVisible = entry.Path is not null && row.FindAncestorOfType<ComboBoxItem>() is not null;
             return row;
         });
