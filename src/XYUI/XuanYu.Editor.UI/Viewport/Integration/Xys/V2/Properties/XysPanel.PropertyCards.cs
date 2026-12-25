@@ -63,7 +63,7 @@ internal sealed partial class XysPanel
     }
     private static Control PropertyFormRow(string label, Control input, double width, double size)
     {
-        var row = EditorInspectorRows.Create(label, width, 28, fontSize: size);
+        var row = EditorInspectorRows.Create(label, width == 74 ? null : width, 28, fontSize: size);
         input.HorizontalAlignment = HorizontalAlignment.Stretch;
         Place(row, input, 0, 1); return row;
     }
