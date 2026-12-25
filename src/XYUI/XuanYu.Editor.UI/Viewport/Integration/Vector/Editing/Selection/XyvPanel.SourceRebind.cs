@@ -27,7 +27,7 @@ internal sealed partial class XyvPanel
             ShowDocument(_document, _document.IndexOf(layer));
             if (fit) _canvas.FitAll();
             if (!_animationMode) return;
-            int caret = _sourceOpen && _editingSource ? AnimationSourceIndex().AtOffset(_source.CaretIndex) : -1;
+            int caret = _sourceOpen && _editingSource ? AnimationSourceIndex().AtOffset(_source.CaretOffset) : -1;
             void Rebind()
             {
                 EnterAnimation(false);
