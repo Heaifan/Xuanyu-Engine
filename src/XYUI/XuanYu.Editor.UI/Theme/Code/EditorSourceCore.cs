@@ -16,6 +16,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed class EditorSourceCore : TextEditor
 {
+    protected override Type StyleKeyOverride => typeof(TextEditor);
     public EditorSourceCore(bool xml = false)
     {
         Styles.Add(new StyleInclude(new Uri("avares://AvaloniaEdit/"))
