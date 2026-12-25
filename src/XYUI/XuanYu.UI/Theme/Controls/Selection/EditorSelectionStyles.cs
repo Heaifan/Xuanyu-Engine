@@ -3,12 +3,10 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 
 namespace XuanYu.Editor.UI;
 
-public static class EditorSelectionStyles
+public static partial class EditorSelectionStyles
 {
     public const double SelectorHeight = EditorControlStyles.Height, ItemHeight = 26, DropDownHeight = 260;
     public static readonly CornerRadius SelectorRadius = EditorControlStyles.RadiusStandard;
@@ -72,15 +70,7 @@ public static class EditorSelectionStyles
             Setters = { new Setter(TreeViewItem.MinHeightProperty, 24d),
                 new Setter(TreeViewItem.CornerRadiusProperty, EditorControlStyles.RadiusCompact) }
         });
-        app.Styles.Add(new Style(s => s.OfType<ComboBox>().Template().OfType<Popup>().Name("PART_Popup"))
-        {
-            Setters = { new Setter(Popup.MaxWidthProperty,
-                new Binding("Bounds.Width") { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) }) }
-        });
-        app.Styles.Add(new Style(s => s.OfType<ComboBoxItem>().Descendant().OfType<TextBlock>())
-        {
-            Setters = { new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis) }
-        });
+        InstallPopupLayout(app);
         EditorSelectionGlyphs.Install(app);
     }
 
