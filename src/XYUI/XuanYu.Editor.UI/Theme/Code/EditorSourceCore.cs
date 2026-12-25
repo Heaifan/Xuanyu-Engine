@@ -7,6 +7,9 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Markup.Xaml.Styling;
 using AvaloniaEdit;
+using AvaloniaEdit.Highlighting;
+using AvaloniaEdit.Highlighting.Xshd;
+using System.Xml;
 using XuanYu.Editor.Source;
 
 namespace XuanYu.Editor.UI;
@@ -23,6 +26,7 @@ internal sealed class EditorSourceCore : TextEditor
         Foreground = EditorTheme.TextMain;
         ShowLineNumbers = true;
         WordWrap = true;
+        SyntaxHighlighting = LoadJsonHighlighting();
         Options.HighlightCurrentLine = true;
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 2;
@@ -32,6 +36,28 @@ internal sealed class EditorSourceCore : TextEditor
             FontSize = Math.Clamp(FontSize + Math.Sign(e.Delta.Y), 10, 20);
             e.Handled = true;
         }, RoutingStrategies.Tunnel);
+    }
+
+    private static IHighlightingDefinition LoadJsonHighlighting()
+    {
+        const string definition = """
+            <SyntaxDefinition name="JSON" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+              <Color name="String" foreground="#228052"/>
+              <Color name="Property" foreground="#285EAA"/>
+              <Color name="Number" foreground="#94601D"/>
+              <Color name="Literal" foreground="#8052A2"/>
+              <RuleSet>
+                <Rule color="Property">"(?:\\.|[^"\\])*"(?=\s*:)</Rule>
+                <Span color="String" begin="&quot;" end="&quot;">
+                  <RuleSet><Span begin="\\" end="." /></RuleSet>
+                </Span>
+                <Rule color="Number">-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b</Rule>
+                <Keywords color="Literal"><Word>true</Word><Word>false</Word><Word>null</Word></Keywords>
+              </RuleSet>
+            </SyntaxDefinition>
+            """;
+        using var reader = XmlReader.Create(new StringReader(definition));
+        return HighlightingLoader.Load(reader, HighlightingManager.Instance);
     }
 
     public void Reveal(JsonSourceRange range)
