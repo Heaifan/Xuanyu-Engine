@@ -33,9 +33,8 @@ internal sealed partial class XyvPanel
         var folders=_sharedLibrary.Folders().Where(f=>VectorAssetLibrary.FolderKind(f)==kind).ToArray();
         string folder=Path.GetRelativePath(_sharedLibrary.DirectoryPath,Path.GetDirectoryName(path)!);
         var name=new TextBox { Text=Path.GetFileNameWithoutExtension(path)+" 副本",MinWidth=220 };
-        var target=new ComboBox { ItemsSource=folders.Select(VectorAssetLibrary.FolderLabel).ToArray(),
-            SelectedIndex=Math.Max(0,Array.IndexOf(folders.ToArray(),folder=="."?"":folder)),
-            HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Stretch };
+        var target=EditorPropertyChoices.Choice(folders.Select(VectorAssetLibrary.FolderLabel),
+            Math.Max(0,Array.IndexOf(folders,folder=="."?"":folder)));
         var error=new TextBlock { Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false };
         var body=new StackPanel { Spacing=4,Children={Hint("复制资产"),name,target,error} };
         CenteredEditorDialog flyout=null!;

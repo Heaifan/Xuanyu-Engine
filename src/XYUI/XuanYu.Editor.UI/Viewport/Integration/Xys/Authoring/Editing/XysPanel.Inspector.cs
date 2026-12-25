@@ -43,8 +43,8 @@ internal sealed partial class XysPanel
         if (type is not null && root["types"]!.AsArray().OfType<JsonObject>().FirstOrDefault(n => XysResourceEdits.Id(n) == type) is { } custom && custom["members"] is JsonArray members)
         {
             var items = members.OfType<JsonObject>().Select(n => (Id: XysResourceEdits.Id(n), Name: ResourceName(n))).ToArray();
-            var combo = new ComboBox { ItemsSource = items.Select(n => n.Name + " · " + n.Id).ToArray(),
-                SelectedIndex = Array.FindIndex(items, n => n.Id == entry["default"]!.GetValue<string>()) };
+            var combo = EditorPropertyChoices.Choice(items.Select(n => n.Name + " · " + n.Id),
+                Array.FindIndex(items, n => n.Id == entry["default"]!.GetValue<string>()));
             combo.SelectionChanged += (_, _) => { if (combo.SelectedIndex >= 0) ChangeValue("default", JsonValue.Create(items[combo.SelectedIndex].Id)); }; return combo;
         }
         return JsonInput(entry["default"], "default", type == "String");

@@ -19,7 +19,7 @@ internal sealed partial class XysPanel
             using (var input = await files[0].OpenReadAsync()) doc.Open(input);
             var name = new TextBox { Text = System.IO.Path.GetFileNameWithoutExtension(files[0].Name), MinWidth = 230 };
             var folders = _assetLibrary.TypedFolders(SymbolDocumentKind.Primitive).ToArray();
-            var choice = new ComboBox { ItemsSource = folders.Select(VectorAssetLibrary.FolderLabel).ToArray(), SelectedIndex = 0 };
+            var choice = EditorPropertyChoices.Choice(folders.Select(VectorAssetLibrary.FolderLabel), 0);
             var body = new StackPanel { Spacing = 4 }; AddInput(body, "资产名称", name); AddInput(body, "保存目录", choice);
             ShowForm("导入并绑定 XYA 资产", body, () =>
             {

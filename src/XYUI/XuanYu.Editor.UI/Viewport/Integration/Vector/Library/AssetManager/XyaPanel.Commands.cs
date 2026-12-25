@@ -31,7 +31,7 @@ internal sealed partial class XyaPanel
         string source=initialFolder??RequireFolder(); var kind=VectorAssetLibrary.FolderKind(source);
         var folders=_library.Folders().Where(f=>VectorAssetLibrary.FolderKind(f)==kind).ToArray();
         var box=new TextBox { Text=initial,MinWidth=240 };
-        var combo=new ComboBox { ItemsSource=folders.Select(VectorAssetLibrary.FolderLabel).ToArray(),SelectedIndex=Math.Max(0,Array.IndexOf(folders,source)) };
+        var combo=EditorPropertyChoices.Choice(folders.Select(VectorAssetLibrary.FolderLabel),Math.Max(0,Array.IndexOf(folders,source)));
         var body=new StackPanel { Spacing=4,Children={new TextBlock { Text=title },box} };
         if(chooseFolder) body.Children.Add(combo);
         var error=new TextBlock { MaxWidth=300,Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false }; body.Children.Add(error);
