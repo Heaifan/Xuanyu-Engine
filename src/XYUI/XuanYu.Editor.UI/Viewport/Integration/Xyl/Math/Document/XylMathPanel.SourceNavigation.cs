@@ -30,13 +30,13 @@ internal sealed partial class XylMathPanel
     private void Reveal(JsonSourceRange range)
     {
         _revealing = true;
-        try { EditorJsonSourceView.Reveal(_source, range); }
+        try { _source.Reveal(range); }
         finally { _revealing = false; }
     }
     private void SelectFromSource()
     {
         if (_revealing || !SourceReady || !_source.IsKeyboardFocusWithin || _sourceIndex is null) return;
-        var range = _sourceIndex.At(_source.CaretIndex);
+        var range = _sourceIndex.At(_source.CaretOffset);
         if (range is null || range.Path.Length < 2) { _selectedRow = null; PaintRows(); UpdateMathInspector(); SetGraphSelection(null, false); return; }
         var path = range.Path;
         var rows = path[0] == "inputs" ? _inputs : path[0] == "formulas" ? _formulas : null;
