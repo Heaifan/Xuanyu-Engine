@@ -31,13 +31,13 @@ internal sealed partial class XylPanel
         _modelSelection = selection; _activeModelRow = row; PaintModelSelection();
         if (!ModelSourceReady || selection.Find(_modelSourceIndex!) is not { } range) return;
         _locatingModelSource = true;
-        try { EditorJsonSourceView.Reveal(_source, range); }
+        try { _source.Reveal(range); }
         finally { _locatingModelSource = false; }
     }
     private void SelectModelFromSource()
     {
         if (_locatingModelSource || !ModelSourceReady || !_source.IsKeyboardFocusWithin) return;
-        _modelSelection = XylModelSourceSelection.At(_modelSourceIndex!, _source.CaretIndex);
+        _modelSelection = XylModelSourceSelection.At(_modelSourceIndex!, _source.CaretOffset);
         PaintModelSelection(); ScrollModelSelection();
     }
     private void RestoreModelSelection()
