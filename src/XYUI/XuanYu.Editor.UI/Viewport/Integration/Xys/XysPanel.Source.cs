@@ -25,8 +25,9 @@ internal sealed partial class XysPanel
             if (!HasIndependentAsset && _packageId is null && _document.CanUndo) { Status("当前资源尚未保存，请先保存或使用批量导入。"); return; }
             var files = resources.EntityPackageFiles();
             if (files.Count == 0) { Status("当前项目 Entities 内没有 XYS 资源包，请先创建或导入。"); return; }
-            var choice = new ComboBox { ItemsSource = files.Select(path => Path.GetRelativePath(resources.Project.RootPath, path)).ToArray(),
-                SelectedIndex = 0, MinWidth = 280 };
+            var choice = EditorAssetChoices.Create(files.Select(path =>
+                (Path.GetFileNameWithoutExtension(path), (string?)Path.GetRelativePath(resources.Project.RootPath, path))));
+            choice.MinWidth = 280;
             ShowForm("打开当前项目 XYS 资源包", choice, () =>
             {
                 OpenProjectPackage(files[choice.SelectedIndex]);

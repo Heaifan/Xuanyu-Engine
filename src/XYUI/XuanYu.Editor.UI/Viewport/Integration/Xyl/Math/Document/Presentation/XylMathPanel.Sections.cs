@@ -58,8 +58,9 @@ internal sealed partial class XylMathPanel
         RequireSource(); var resources = ResourcesOfModel;
         var paths = resources.XylModelFiles().Where(p => resources.ReadIdentity(p) != _session.AssetId).ToArray();
         if (paths.Length == 0) throw new InvalidOperationException("没有其他模型资产。");
-        var choice = new ComboBox { ItemsSource = paths.Select(p => Path.GetRelativePath(resources.Project.RootPath, p)).ToArray(),
-            SelectedIndex = 0, MinWidth = 300 };
+        var choice = EditorAssetChoices.Create(paths.Select(p =>
+            (Path.GetFileNameWithoutExtension(p), (string?)Path.GetRelativePath(resources.Project.RootPath, p))));
+        choice.MinWidth = 300;
         _dialog("添加模型引用", choice, () => Run(() =>
         {
             if (!ReferenceEquals(_resources, resources) || choice.SelectedIndex < 0)
