@@ -70,23 +70,29 @@ internal sealed partial class XylObjectPanel
             title.FontWeight = FontWeight.SemiBold;
             var heading = new Grid { ColumnDefinitions = new("*,Auto"), Background = XylExperimentPalette.Zebra };
             var name = new Grid { ColumnDefinitions = new("20,*"), Children = { LeftSvgIcon.Create("Types/blocks", 14) } };
-            Cell(name, title, 1); Cell(heading, name, 0); Cell(heading, Caption($"组件 · {group.Count()} 项"), 1);
+            Cell(name, title, 1); Cell(heading, GuidedName(name, group == groups[^1]), 0); Cell(heading, Caption($"组件 · {group.Count()} 项"), 1);
             ToolTip.SetTip(heading, group.Key);
             body.Children.Add(heading);
-            _rows.Children.Add(GuidedName(new Border { Margin = new Thickness(0, 3, 4, 4), BorderThickness = new Thickness(1),
-                BorderBrush = XylExperimentPalette.GridLine, CornerRadius = new CornerRadius(3), Child = body }, group == groups[^1]));
+            _rows.Children.Add(ComponentFrame(body));
             foreach (var field in group)
             {
                 var grid = Cells();
-                Cell(grid, GuidedName(Caption(field.Name), field.Id == group.Last().Id), 0); Cell(grid, Caption(field.Display), 2);
+                Cell(grid, GuidedName(Caption(field.Name), field == group.Last(), 2, group != groups[^1]), 0); Cell(grid, Caption(field.Display), 2);
                 Cell(grid, Caption(field.Unit), 3); Cell(grid, Caption(field.Type), 1);
                 if (field.Value.HasValue && _objects.Get(id).Properties.Any(p => p.Id == field.Id)) Append(grid, id, field.Id, body);
                 else
                 {
                     ToolTip.SetTip(grid, "此类型仅展示，不参与 XYL 运算 · " + field.Description);
-                    body.Children.Add(grid);
+                    body.Children.Add(new Border { Padding = new Thickness(2, 0, 0, 0), MinHeight = 28, Child = grid });
                 }
             }
         }
+    }
+    private static Grid ComponentFrame(StackPanel body)
+    {
+        var outline = new Border { Margin = new Thickness(16, 0, 0, 0),
+            BorderBrush = XylExperimentPalette.GridLine, BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(3), IsHitTestVisible = false };
+        return new Grid { Margin = new Thickness(0, 3, 0, 4), Children = { body, outline } };
     }
 }
