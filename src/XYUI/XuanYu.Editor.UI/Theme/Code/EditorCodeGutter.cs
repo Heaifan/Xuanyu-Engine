@@ -25,7 +25,8 @@ internal sealed class EditorCodeGutter : Control
             RoutingStrategies.Bubble, true);
         editor.PropertyChanged += (_, e) =>
         {
-            if (e.Property == TextBox.CaretIndexProperty) InvalidateVisual();
+            if (e.Property == TextBox.FontSizeProperty) RefreshLines();
+            else if (e.Property == TextBox.CaretIndexProperty) InvalidateVisual();
         };
     }
 
@@ -39,7 +40,7 @@ internal sealed class EditorCodeGutter : Control
             if (text[i] is '\r' or '\n') starts.Add(i + 1);
         }
         _starts = starts.ToArray();
-        Width = EditorCodeStyles.GutterWidth(_starts.Length);
+        Width = EditorCodeStyles.GutterWidth(_starts.Length) * _editor.FontSize / EditorCodeStyles.FontSize;
         InvalidateVisual();
     }
 
@@ -71,7 +72,7 @@ internal sealed class EditorCodeGutter : Control
             (index + 1 == _starts.Length || _editor.CaretIndex < _starts[index + 1]);
         if (current) context.FillRectangle(EditorTheme.AccentSoft, new Rect(0, y, Bounds.Width - 1, height));
         var text = new FormattedText(EditorCodeStyles.Number(index + 1), CultureInfo.InvariantCulture,
-            FlowDirection.LeftToRight, new Typeface(EditorCodeStyles.Font), EditorCodeStyles.NumberSize,
+            FlowDirection.LeftToRight, new Typeface(EditorCodeStyles.Font), EditorCodeStyles.NumberSize * _editor.FontSize / EditorCodeStyles.FontSize,
             current ? EditorTheme.TextMain : EditorTheme.TextSub);
         context.DrawText(text, new Point(Bounds.Width - 5 - text.Width, y + (height - text.Height) / 2));
     }
