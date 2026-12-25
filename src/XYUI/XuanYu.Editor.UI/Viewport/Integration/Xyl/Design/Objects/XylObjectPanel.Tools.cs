@@ -13,8 +13,7 @@ internal sealed partial class XylObjectPanel
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
         void Tool(string name, string icon, Action action, bool local = false)
         {
-            var button = new Button(); EditorToolStyles.Configure(button, name, icon);
-            ((StackPanel)button.Content!).Children[1].IsVisible = false;
+            var button = new Button(); EditorToolStyles.Configure(button, name, icon, iconOnly: true);
             button.Width = 28; button.Padding = new Thickness(0);
             button.Click += (_, _) => Run(action); if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
