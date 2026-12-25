@@ -56,9 +56,7 @@ internal sealed partial class EditorSourceCore : TextEditor
               <Color name="Literal" foreground="#8052A2"/>
               <RuleSet>
                 <Rule color="Property">"(?:\\.|[^"\\])*"(?=\s*:)</Rule>
-                <Span color="String" begin="&quot;" end="&quot;">
-                  <RuleSet><Span begin="\\" end="." /></RuleSet>
-                </Span>
+                <Rule color="String">"(?:\\.|[^"\\])*"</Rule>
                 <Rule color="Number">-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b</Rule>
                 <Keywords color="Literal"><Word>true</Word><Word>false</Word><Word>null</Word></Keywords>
               </RuleSet>
