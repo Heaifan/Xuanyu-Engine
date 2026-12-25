@@ -19,6 +19,16 @@ internal static class EditorCodeStyles
     public static string Number(int line) => line.ToString(CultureInfo.InvariantCulture);
     public static int GutterWidth(int count) => 28 + 8 * Math.Max(0, Number(count).Length - 2);
 
+    public static Control Footer(TextBlock feedback, TextBlock position)
+    {
+        feedback.TextWrapping = TextWrapping.Wrap;
+        var grid = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
+        Grid.SetColumn(position, 1);
+        grid.Children.Add(feedback); grid.Children.Add(position);
+        return new Border { Child = grid, Background = EditorTheme.PanelHeaderBg, MinHeight = 24,
+            Padding = new Thickness(6,2), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0) };
+    }
+
     public static void ToggleWrap(TextBox editor)
     {
         editor.Classes.Add("code-wrap-manual");
