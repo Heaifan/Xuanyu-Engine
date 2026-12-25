@@ -7,9 +7,9 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylObjectPanel
 {
-    private readonly Dictionary<Guid, string> _boundDisplayTypes = [];
+    private readonly Dictionary<(Guid Object, Guid Property), string> _boundDisplayTypes = [];
     private string DisplayPropertyType(Guid id, Guid key, bool boolean) =>
-        Bound(id) && _boundDisplayTypes.TryGetValue(key, out var type) ? type : boolean ? "boolean" : "float64";
+        Bound(id) && _boundDisplayTypes.TryGetValue((id, key), out var type) ? type : boolean ? "boolean" : "float64";
 
     private bool Bound(Guid id) => !_experimentCopy && _objects.Get(id).XysTemplateId.HasValue;
     private void RequireEditable(Guid id)
@@ -51,11 +51,11 @@ internal sealed partial class XylObjectPanel
     {
         Guid id = obj.Id;
         bool match = obj.Name.Contains(search, StringComparison.OrdinalIgnoreCase);
-        if (search.Length == 0 && !_expanded.Contains(id)) { ObjectRow(obj); return; }
         IReadOnlyList<XylBoundField> fields;
         try { fields = _context!.Resources!.ReadXylBoundFields(_objects.Get(id).XysTemplateId!.Value); }
         catch (Exception error) { ObjectRow(obj); _rows.Children.Add(Caption("来源解析失败：" + error.Message)); return; }
-        foreach (var field in fields) _boundDisplayTypes[field.Id] = field.Type;
+        foreach (var field in fields) _boundDisplayTypes[(id, field.Id)] = field.Type;
+        if (search.Length == 0 && !_expanded.Contains(id)) { ObjectRow(obj); return; }
         if (match) search = "";
         var matches = fields.Where(f => f.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
             f.Component.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
