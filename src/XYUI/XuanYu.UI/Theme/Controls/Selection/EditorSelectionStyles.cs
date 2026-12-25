@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 
 namespace XuanYu.Editor.UI;
 
@@ -69,6 +71,15 @@ public static class EditorSelectionStyles
         {
             Setters = { new Setter(TreeViewItem.MinHeightProperty, 24d),
                 new Setter(TreeViewItem.CornerRadiusProperty, EditorControlStyles.RadiusCompact) }
+        });
+        app.Styles.Add(new Style(s => s.OfType<ComboBox>().Template().OfType<Popup>().Name("PART_Popup"))
+        {
+            Setters = { new Setter(Popup.MaxWidthProperty,
+                new Binding("Bounds.Width") { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) }) }
+        });
+        app.Styles.Add(new Style(s => s.OfType<ComboBoxItem>().Descendant().OfType<TextBlock>())
+        {
+            Setters = { new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis) }
         });
         EditorSelectionGlyphs.Install(app);
     }
