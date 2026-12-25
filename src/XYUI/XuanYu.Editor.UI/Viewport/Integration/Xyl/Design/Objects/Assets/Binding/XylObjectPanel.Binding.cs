@@ -7,6 +7,10 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylObjectPanel
 {
+    private readonly Dictionary<Guid, string> _boundDisplayTypes = [];
+    private string DisplayPropertyType(Guid id, Guid key, bool boolean) =>
+        Bound(id) && _boundDisplayTypes.TryGetValue(key, out var type) ? type : boolean ? "boolean" : "float64";
+
     private bool Bound(Guid id) => !_experimentCopy && _objects.Get(id).XysTemplateId.HasValue;
     private void RequireEditable(Guid id)
     {
@@ -51,6 +55,7 @@ internal sealed partial class XylObjectPanel
         IReadOnlyList<XylBoundField> fields;
         try { fields = _context!.Resources!.ReadXylBoundFields(_objects.Get(id).XysTemplateId!.Value); }
         catch (Exception error) { ObjectRow(obj); _rows.Children.Add(Caption("来源解析失败：" + error.Message)); return; }
+        foreach (var field in fields) _boundDisplayTypes[field.Id] = field.Type;
         if (match) search = "";
         var matches = fields.Where(f => f.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
             f.Component.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
