@@ -57,5 +57,5 @@ public sealed partial class RightPropertyGroup
         _rows.Children.Add(new RightNumberField(name, value, step, onChanged));
 
     private static Grid CreateRow(string name) =>
-        EditorInspectorRows.Create(name, 74, 24, margin: new Thickness(8, 0), fixedHeight: true);
+        EditorInspectorRows.Create(name, height: 24, margin: new Thickness(EditorSpacing.InspectorPadding, 0), fixedHeight: true);
 }
