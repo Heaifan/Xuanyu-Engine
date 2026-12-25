@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylObjectPanel
 {
-    private readonly TextBox _json = new() { AcceptsReturn = true, AcceptsTab = true, TextWrapping = TextWrapping.Wrap };
+    private readonly EditorSourceCore _json = new();
     private readonly TextBlock _jsonState = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _jsonPosition = new();
 
@@ -54,7 +54,7 @@ internal sealed partial class XylObjectPanel
     }
     private Control BuildObjectSource()
     {
-        var source = new EditorJsonSourceView(_json, _jsonState, _jsonPosition, "对象集合",
+        var source = _json.BuildView(_jsonState, _jsonPosition,
             () => Run(() => { ApplyObjectSource(); RequireObjectClean(); SyncObjectSource(); }), SyncObjectSource, _status);
         WireObjectSource();
         return source;
