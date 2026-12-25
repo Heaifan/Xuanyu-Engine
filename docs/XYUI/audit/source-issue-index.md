@@ -1402,3 +1402,12 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - C03：EditorAssetChoices 描边图标已提交（54a676b9），视觉待验。
 - 新增源码路径：Theme/Selection/EditorChoicePopup.Rows.cs、EditorProjectAssetPicker.cs、EditorProjectAssetPicker.Folders.cs（均位于 XuanYu.Editor.UI）。
 - C04 GUI、C05 Parser/治理/SRP/Release/XYT CPU/run：全部待本地证据；本记录不宣称通过。
+
+
+## H04-C04 / C05 阶段冻结与验收证据（2026-12-26）
+
+- 生产源码冻结：`044a338c3cd9110c48eb2cdc3ce4dbbd5f5b3788`。R01/R02 合并提交 `86fd4652`，R03 单层 Flyout 修复 `044a338c`；G04 双栏布局冻结。
+- G01 普通选择器、G02 资产引用选择器：截图视觉通过，独立业务操作及持久化证据待补。
+- G03：用户明确确认 R03 GUI 验收通过；截图确认灰色双层包边消失。G04、G05 用户明确确认通过。G05 不扩张为所有专业入口逐项实测。
+- 历史自动化验收记录：2408 源码文件、治理 0、Release 0W0E、CPU 2237 PASS、Native Parser 32 文件 0 错误、DLL 同步通过。该记录不替代 R03 最新源码的自动化日志；最新 C05 待补证。
+- 停止本轮视觉施工，保留未补证项；下一阶段回归 XYL 对象工作台，复用既有公共选择器，不新增 Gallery 或扩大架构范围。
