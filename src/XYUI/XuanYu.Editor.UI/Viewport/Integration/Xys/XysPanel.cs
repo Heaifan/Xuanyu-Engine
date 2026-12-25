@@ -30,15 +30,11 @@ internal sealed partial class XysPanel : Border
     {
         _assetLibrary = assetLibrary; Background = EditorTheme.WindowBg;
         Toolbar = new ContentControl { Content = BuildToolbar() }; Child = BuildLayout();
-        _timer.Tick += (_, _) => FlushSource();
-        _source.TextArea.Caret.PositionChanged += (_, _) => { UpdateSourcePosition(); SelectFromSource(); };
-        _source.TextChanged += (_, _) =>
+        _source.BindLive(_timer, () =>
         {
-            _timer.Stop();
-            if (_syncing || (!_draft && _source.Text == _sourceSnapshot)) return;
-            _draft = true; _sourceFeedback.Text = "JSON 草稿 · 正在校验…";
-            UpdateSourcePosition(); _timer.Start();
-        };
+            if (_syncing || (!_draft && _source.Text == _sourceSnapshot)) return false;
+            _draft = true; _sourceFeedback.Text = "JSON 草稿 · 正在校验…"; return true;
+        }, () => FlushSource(), () => { UpdateSourcePosition(); SelectFromSource(); });
         _search.TextChanged += (_, _) => RefreshResourceView();
         AddHandler(KeyDownEvent, HandleKeys, RoutingStrategies.Tunnel); Refresh(true);
     }
