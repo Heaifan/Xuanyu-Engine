@@ -18,7 +18,7 @@ internal sealed partial class XylObjectPanel
             path = index.Item([..path, "properties"], property.ToString("D"), ignoreCase: true);
         if (path is null || (index.Find([..path, field]) ?? index.Find(path)) is not { } range) return;
         _locatingObjectSource = true;
-        try { EditorJsonSourceView.Reveal(_json, range); }
+        try { _json.Reveal(range); }
         finally { _locatingObjectSource = false; }
     }
     private void LocateObjectField(Guid id, Guid? property, string field)
@@ -26,7 +26,7 @@ internal sealed partial class XylObjectPanel
     private void SelectObjectFromSource()
     {
         if (_locatingObjectSource || _syncingSource || _sourceDraft || !_json.IsKeyboardFocusWithin ||
-            _json.Text != _acceptedSource || _objectIndex is not { } index || index.At(_json.CaretIndex) is not { } range) return;
+            _json.Text != _acceptedSource || _objectIndex is not { } index || index.At(_json.CaretOffset) is not { } range) return;
         var path = range.Path;
         string[] owner = path.Length >= 2 && path[0] == "objects" ? path[..2] : [];
         if (!Guid.TryParse(index.Identity(owner), out var id)) return;
