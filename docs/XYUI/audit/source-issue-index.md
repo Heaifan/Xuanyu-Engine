@@ -1389,3 +1389,16 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 748 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorRadioButtonStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 749 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.Popup.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | — |
 | 750 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorToggleSwitchStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+
+
+## H04-C02 / C03 施工交付记录
+
+- 源码交付基线：`79354365d5075197901def8f24784c63c71ba1d1`；C01 后六次施工提交，25 个 C# 文件（新增 3，修改 22）。
+- C02-A：XYS 源码包、XYL 数学模型文件采用 EditorAssetChoices，保留路径索引映射。
+- C02-B：XYA、XYV、XYS 目录选择采用 EditorPropertyChoices，保留目录标签和索引。
+- C02-C：XYS 枚举、类型、导入及尺寸；XYL 实验分析、节点输入、批量输入和属性绑定；XYR 时间单位和比较运算符；XYV 画布与插值；XYA 类型筛选统一公共工厂。动态强类型选择及时间轴特殊尺寸保留。
+- C02-D1：EditorChoicePopup / Rows，名称与详情搜索、双行选项、340–400 DIP、原选择回调保留。
+- C02-D2：EditorProjectAssetPicker / Folders，XYL 实验模型与对象接入；XYS 表现资产保留 XyaPanel 缩略图选择，避免功能退化。
+- C03：EditorAssetChoices 描边图标已提交（54a676b9），视觉待验。
+- 新增源码路径：Theme/Selection/EditorChoicePopup.Rows.cs、EditorProjectAssetPicker.cs、EditorProjectAssetPicker.Folders.cs（均位于 XuanYu.Editor.UI）。
+- C04 GUI、C05 Parser/治理/SRP/Release/XYT CPU/run：全部待本地证据；本记录不宣称通过。
