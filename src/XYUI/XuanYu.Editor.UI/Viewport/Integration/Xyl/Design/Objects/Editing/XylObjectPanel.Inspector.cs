@@ -21,8 +21,8 @@ internal sealed partial class XylObjectPanel
         Guid? property = _property;
         _itemName = Detail(); _parentName = Detail(); _itemType = Detail(); _itemId = Detail();
         _itemValue = Detail(); _itemUnit = Detail(); _itemCount = Detail();
-        _itemName.FontSize = 16; _itemName.FontWeight = FontWeight.SemiBold;
-        _inspector.Children.Add(new Border { Padding = new Thickness(8), Background = EditorTheme.PanelBg,
+        _itemName.FontSize = EditorFontStyles.Body; _itemName.FontWeight = FontWeight.SemiBold;
+        _inspector.Children.Add(new Border { Padding = new Thickness(8, 5), Background = EditorTheme.PanelBg,
             Child = new StackPanel { Spacing = 3, Children = { _itemName, _itemType } } });
         _inspector.Children.Add(Group("对象信息", property is null ? Row("属性数量", _itemCount) : Row("所属对象", _parentName)));
         if (property is not null && Bound(id))
@@ -40,7 +40,7 @@ internal sealed partial class XylObjectPanel
             _inspector.Children.Add(Group("资源身份", _itemId)); UpdateDetails(); return;
         }
         _inspector.Children.Add(EditableFields(id, property));
-        var description = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 84 };
+        var description = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 64 };
         void CommitDescription()
         {
             RequireObjectClean(); string value = description.Text ?? "";
@@ -86,7 +86,7 @@ internal sealed partial class XylObjectPanel
 
     private Control Group(string title, params Control[] fields)
     {
-        var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 5) };
+        var body = new StackPanel { Spacing = 3, Margin = new Thickness(6, 4) };
         foreach (var field in fields) body.Children.Add(field);
         var group = new XuanYu.Editor.UI.Right.RightPropertyGroup(title);
         group.AddControl(body);
