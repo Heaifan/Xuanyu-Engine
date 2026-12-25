@@ -82,8 +82,8 @@ internal sealed class XyvAssetExportForm
             : kind==SymbolDocumentKind.Primitive && _references?"含引用的文档请导出为组合，或先解除引用。":"";
         _notice.IsVisible=!string.IsNullOrEmpty(_notice.Text);
     }
-    private static ComboBox Choice(string[] items,int selected=0) => new()
-    { ItemsSource=items,SelectedIndex=items.Length==0?-1:selected,HorizontalAlignment=HorizontalAlignment.Stretch };
+    private static ComboBox Choice(string[] items,int selected=0) =>
+        EditorPropertyChoices.Choice(items,items.Length==0?-1:selected);
     private static Control Field(string label,Control input)
     {
         var row=new Grid { ColumnDefinitions=new("118,*") };
