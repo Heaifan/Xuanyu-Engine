@@ -8,7 +8,7 @@ namespace XuanYu.Editor.UI;
 
 public static partial class EditorToolStyles
 {
-    public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false)
+    public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false, bool iconOnly = false)
     {
         ApplyButton(button);
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
@@ -33,7 +33,7 @@ public static partial class EditorToolStyles
             icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
             glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
-        var text = new TextBlock { Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
+        var text = new TextBlock { IsVisible = !iconOnly, Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
             FontSize = toolbar ? 11 : EditorFontStyles.Secondary,
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
