@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using XuanYu.Editor.Xyl;
+using XuanYu.Editor.UI.Right;
 
 namespace XuanYu.Editor.UI;
 
@@ -23,11 +24,9 @@ internal sealed partial class XylMathPanel
             return;
         }
         bool input = _inputs.Contains(row);
-        _mathInspector.Children.Add(new TextBlock { Text = row.Identifier, FontWeight = FontWeight.SemiBold,
-            FontSize = 16, Margin = new Thickness(8), Foreground = XylExperimentPalette.Model.Accent });
-        _mathInspector.Children.Add(new TextBlock { Text = input ? "输入参数" : "自由公式 / 模型调用",
-            Margin = new Thickness(8, 0), Foreground = EditorTheme.TextSub });
-        _mathInspector.Children.Add(new TextBlock { Text = row.IsBoolean ? "boolean" : "float64", Margin = new Thickness(8, 0) });
+        _mathInspector.Children.Add(new RightObjectHeader(row.Identifier,
+            (input ? "输入参数" : "自由公式 / 模型调用") + " · " + (row.IsBoolean ? "boolean" : "float64"),
+            nameColor: XylExperimentPalette.Model.Accent));
         var value = new TextBox { Text = row.Expression, AcceptsReturn = !input, TextWrapping = TextWrapping.Wrap };
         var unit = new TextBox { Text = row.Unit };
         var description = new TextBox { Text = row.Description, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
