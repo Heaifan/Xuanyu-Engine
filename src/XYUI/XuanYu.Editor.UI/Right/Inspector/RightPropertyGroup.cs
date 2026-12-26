@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
@@ -20,8 +21,13 @@ public sealed partial class RightPropertyGroup : StackPanel
         HorizontalAlignment = HorizontalAlignment.Stretch;
         _toggle = EditorInspectorStyles.Heading(title, _arrow);
         _toggle.Click += (_, _) => SetExpanded(!_rows.IsVisible);
-        Children.Add(_toggle);
-        Children.Add(_rows);
+        Margin = new Thickness(EditorSpacing.InspectorPadding, 4);
+        var content = new StackPanel { Children = { _toggle, _rows } };
+        Children.Add(new Border
+        {
+            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(4), ClipToBounds = true, Child = content
+        });
         _highlightTimer.Tick += (_, _) =>
         {
             _highlightTimer.Stop();
