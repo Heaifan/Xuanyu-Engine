@@ -36,8 +36,8 @@ public static class EditorIconGlyphs
             EditorIconPaths.AddOutput => EditorIconPaths.AddOutputOutline,
             _ => data
         };
-        var outline = Shape(outlineData, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
-        var solid = Shape(fill, 24, brush, port ? 2.3 : 0, !port);
+        var outline = Shape(outlineData, 24, brush, stroke * 1.5, false);
+        var solid = Shape(fill, 24, brush, port ? stroke * 1.7 : 0, !port);
         foreach (var layer in new[] { outline, solid })
         {
             layer.Stretch = Stretch.None;

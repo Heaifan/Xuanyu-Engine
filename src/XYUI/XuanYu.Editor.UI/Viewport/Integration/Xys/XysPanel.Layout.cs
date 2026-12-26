@@ -35,10 +35,10 @@ internal sealed partial class XysPanel
         var area = new Grid();
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
         Button? create = null;
-        create = ResourceBrowserLayout.Tool("新建资源", "M8 2 V14 M2 8 H14", () => OpenBrowserCreationMenu(create!));
+        create = ResourceBrowserLayout.Tool("新建资源", EditorIconPaths.Add, () => OpenBrowserCreationMenu(create!));
         tools.Children.Add(create);
-        tools.Children.Add(ResourceBrowserLayout.Tool("打开项目资源包", "M1 4 H6 L8 6 H15 L12 14 H1 Z", () => _ = OpenAsync()));
-        tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", ReloadResourceBrowser));
+        tools.Children.Add(ResourceBrowserLayout.Tool("打开项目资源包", EditorIconPaths.Open, () => _ = OpenAsync()));
+        tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", EditorIconPaths.Refresh, ReloadResourceBrowser));
         _packageCaption.Margin = new Thickness(0); _packageCaption.FontSize = 11;
         _packageCaption.TextWrapping = TextWrapping.NoWrap; _packageCaption.TextTrimming = TextTrimming.CharacterEllipsis;
         _resources.Margin = new Thickness(0,6,0,0);

@@ -43,7 +43,7 @@ internal sealed partial class XylEditRow : Border
         _unitButton = EditorPropertyChoices.DropDownButton("选择单位", () => EditUnitRequested?.Invoke(this));
         Add(row, WithButton(_unit, _unitButton, false), 3);
         _description = Field(description, changed); Add(row, _description, 4);
-        var button = new Button(); TopToolRow.ConfigureCompactTool(button, "删除行", "M3 4 H13 M5 4 V14 H11 V4 M6 2 H10");
+        var button = new Button(); TopToolRow.ConfigureCompactTool(button, "删除行", EditorIconPaths.Delete);
         ((StackPanel)button.Content!).Children[1].IsVisible = false;
         button.Width = 28; button.Height = 28; button.MinHeight = 0; button.MinWidth = 0;
         button.Padding = new Thickness(0); button.Click += (_, _) => remove(this); Add(row, button, 5);

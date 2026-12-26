@@ -10,6 +10,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class TopToolRow : Border
 {
+    internal const int RowHeight = 44;
     private readonly Workbench _wb;
     private readonly StackPanel _project = MakePanel(), _world = MakePanel(),
         _terrain = MakePanel(), _simulation = MakePanel(), _tools = MakePanel();
@@ -30,9 +31,9 @@ internal sealed partial class TopToolRow : Border
         Background = EditorTheme.PanelHeaderBg;
         BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(0);
-        Height = 36;
+        Height = RowHeight;
         ClipToBounds = true;
-        Padding = new Thickness(8, 0);
+        Padding = new Thickness(8, EditorSpacing.Xs);
         BuildProject(scene); BuildWorld(); BuildTerrain();
         BuildSimulation(simulation); BuildTools();
         _simulationEntryHost.Child = _simulationEntryGrid;

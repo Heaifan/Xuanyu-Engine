@@ -14,9 +14,9 @@ internal sealed partial class XylExperimentPanel
         var bar = Line(); bar.Spacing = EditorSpacing.Xs;
         bar.Children.Add(ExperimentTool("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), true));
         bar.Children.Add(ExperimentTool("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), true));
-        bar.Children.Add(ExperimentTool("另存为", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveExperiment(true), true));
-        bar.Children.Add(ExperimentTool("导入实验工程 JSON / ZIP", "M2 3 H7 L9 5 H14 V13 H2 Z M8 4 V10 M5 7 L8 10 L11 7", ImportExperimentProject, true));
-        bar.Children.Add(ExperimentTool("导出实验工程 JSON / ZIP", "M2 3 H7 L9 5 H14 V13 H2 Z M8 10 V4 M5 7 L8 4 L11 7", ExportExperimentProject, true));
+        bar.Children.Add(ExperimentTool("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), true));
+        bar.Children.Add(ExperimentTool("导入实验工程 JSON / ZIP", EditorIconPaths.Import, ImportExperimentProject, true));
+        bar.Children.Add(ExperimentTool("导出实验工程 JSON / ZIP", EditorIconPaths.Export, ExportExperimentProject, true));
         bar.Children.Add(EditorContainerLayout.Divider());
         bar.Children.Add(ExperimentTool("对象", EditorIconPaths.Add, () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent));
         bar.Children.Add(ExperimentTool("模型", EditorIconPaths.Add, () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent));
@@ -26,7 +26,7 @@ internal sealed partial class XylExperimentPanel
         bar.Children.Add(ExperimentTool("重做", EditorIconPaths.Redo, () => Run(() => Edit(() => _session.History(true))), true));
         bar.Children.Add(EditorContainerLayout.Divider());
         bar.Children.Add(ExperimentTool("运行", EditorIconPaths.Play, Start, accent: XylExperimentPalette.Experiment.Accent));
-        bar.Children.Add(ExperimentTool("取消", "M4 4 H12 V12 H4 Z", () => _running?.Cancel()));
+        bar.Children.Add(ExperimentTool("取消", EditorIconPaths.Stop, () => _running?.Cancel()));
         bar.Children.Add(EditorContainerLayout.Divider());
         _tableMode = ButtonFor("表格", () => SwitchNodes(false)); _nodeMode = ButtonFor("网格", () => SwitchNodes(true));
         _tableMode.Height = _tableMode.MinHeight = _nodeMode.Height = _nodeMode.MinHeight = 28;
@@ -43,7 +43,7 @@ internal sealed partial class XylExperimentPanel
             bar.Children.Add(Label(label)); bar.Children.Add(field);
             field.KeyDown += (_, e) => { if (e.Key == Key.Enter) Run(ApplySettings); };
         }
-        bar.Children.Add(ExperimentTool("应用设置", "M3 8 L6 11 L13 4", () => Run(ApplySettings)));
+        bar.Children.Add(ExperimentTool("应用设置", EditorIconPaths.CheckMark, () => Run(ApplySettings)));
         _summary.FontWeight = FontWeight.SemiBold; _summary.Foreground = EditorTheme.TextMain;
         _summary.VerticalAlignment = VerticalAlignment.Center; _summary.TextTrimming = TextTrimming.CharacterEllipsis;
         var toggle = ButtonFor("高级设置", () => bar.IsVisible = !bar.IsVisible);

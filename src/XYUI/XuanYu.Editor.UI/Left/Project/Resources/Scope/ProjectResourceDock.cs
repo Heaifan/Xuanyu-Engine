@@ -12,7 +12,7 @@ internal sealed partial class ProjectResourceDock : Border
 {
     private readonly LeftProjectPanel _commands;
     internal LeftProjectPanel Commands => _commands;
-    private readonly StackPanel _fileButtons = new() { Orientation = Orientation.Horizontal, Spacing = 1 };
+    private readonly StackPanel _fileButtons = new() { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
     private readonly ComboBox _range = new() { ItemsSource = new[] { "当前工作区", "全部资源" }, SelectedIndex = 0 };
     private readonly TextBox _search = new();
     private readonly TextBlock _count = WorkspacePanelHeader.CreateLabel("");
@@ -26,10 +26,10 @@ internal sealed partial class ProjectResourceDock : Border
     public ProjectResourceDock(LeftProjectPanel commands)
     {
         _commands = commands; Background = EditorTheme.PanelBg;
-        Add("新建文件夹", "M1 4 H6 L8 6 H15 V14 H1 Z M8 8 V12 M6 10 H10", commands.NewFolderAsync);
-        Add("新建文件", "M4 1 H10 L14 5 V15 H4 Z M10 1 V5 H14 M9 7 V13 M6 10 H12", commands.NewResourceAsync);
-        Add("导入资源", "M2 9 V15 H14 V9 M8 1 V11 M4 7 L8 11 12 7", commands.ImportResourcesAsync);
-        Add("刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", commands.RefreshProjectAsync);
+        Add("新建文件夹", EditorIconPaths.NewFolder, commands.NewFolderAsync);
+        Add("新建文件", EditorIconPaths.NewFile, commands.NewResourceAsync);
+        Add("导入资源", EditorIconPaths.Import, commands.ImportResourcesAsync);
+        Add("刷新资源", EditorIconPaths.Refresh, commands.RefreshProjectAsync);
         _browserTabs = new(["项目", "全局资产库"], SelectLibraryPage);
         _range.HorizontalAlignment = HorizontalAlignment.Stretch;
         _range.SelectionChanged += (_, _) => { if (!_switching) ApplyScope(); };
