@@ -11,10 +11,10 @@ internal sealed partial class XylObjectPanel
     private Control BuildTools()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
-        void Tool(string name, string icon, Action action, bool local = false)
+        void Tool(string name, string icon, Action action, bool local = false, bool toolbar = false)
         {
-            var button = new Button(); EditorToolStyles.Configure(button, name, icon, iconOnly: true);
-            button.Width = 28; button.Padding = new Thickness(0);
+            var button = new Button(); EditorToolStyles.Configure(button, name, icon, toolbar: toolbar, iconOnly: !toolbar);
+            if (!toolbar) { button.Width = 28; button.Padding = new Thickness(0); }
             if (local) button.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
             button.Click += (_, _) => Run(action); if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
