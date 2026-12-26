@@ -36,7 +36,7 @@ public sealed partial class LogPanel
         _mechanismTab.Click += (_, _) => SelectDebugMode(true);
         _probeTab.Click += (_, _) => SelectDebugMode(false);
         _launchTools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
-        var run = new Button(); EditorToolStyles.Configure(run, "试运行", "M4 2L14 8L4 14Z");
+        var run = new Button(); EditorToolStyles.Configure(run, "试运行", EditorIconPaths.Play);
         var fast = new Button(); EditorToolStyles.Configure(fast, "高速运行", "M9 1L3 9H8L7 15L13 7H8Z");
         ToolTip.SetTip(fast, "无逐指令追踪；使用编译执行器，非内置积木使用解释器。");
         var debug = new Button(); EditorToolStyles.Configure(debug, "调试", EditorIconPaths.Debug);

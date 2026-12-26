@@ -17,7 +17,7 @@ internal sealed partial class XyrWorkflowPanel
         var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4, Margin = new Thickness(4, 2) };
         bar.Children.Add(new ScrollViewer { Content = _documentTabs,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled });
-        var add = new Button(); EditorToolStyles.Configure(add, "新建机制", "M3 8H13 M8 3V13", "");
+        var add = new Button(); EditorToolStyles.Configure(add, "新建机制", EditorIconPaths.Add, "");
         add.Click += (_, _) => Run(NewAsset); Place(bar, add, 1);
         return new Border { Child = bar, Background = EditorTheme.PanelHeaderBg,
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 0) };
@@ -33,7 +33,7 @@ internal sealed partial class XyrWorkflowPanel
         {
             var tab = new Button { Content = DocumentName(document) + (document.IsDirty ? " *" : "") };
             TopToolRow.StyleButton(tab); tab.Focusable = false; tab.Click += (_, _) => Run(() => SwitchDocument(document));
-            var close = new Button { Content = WorkflowGlyph("M4 4L12 12 M12 4L4 12") };
+            var close = new Button { Content = WorkflowGlyph(EditorIconPaths.Close) };
             EditorToolStyles.ApplyButton(close); close.Width = 24; close.MinWidth = 0; close.Padding = new Thickness(0);
             ToolTip.SetTip(close, ShortcutHint("关闭机制页签（不删除资产）", "workspace.closeDocument")); close.Click += (_, _) => Run(() => CloseDocument(document));
             var group = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 0 };

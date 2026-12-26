@@ -18,8 +18,8 @@ internal sealed partial class XyvPanel
             FontWeight = FontWeight.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
         body.Children.Add(StartupNote("当前未打开项目，请新建或打开项目以开始编辑。"));
         var actions = new Grid { ColumnDefinitions = new("*,8,*,8,*") };
-        var create = StartupButton("新建项目", "M2 4H6L8 6H14V14H2Z M8 8V12 M6 10H10", commands.NewProjectAsync);
-        var open = StartupButton("打开项目", "M1 5H6L8 7H15L12 14H1Z M1 5V2H7L9 5H14", commands.OpenProjectAsync);
+        var create = StartupButton("新建项目", EditorIconPaths.NewFolder, commands.NewProjectAsync);
+        var open = StartupButton("打开项目", EditorIconPaths.Open, commands.OpenProjectAsync);
         var scene = StartupButton("打开场景", "M2 5L8 2L14 5L8 8Z M2 8L8 11L14 8 M2 11L8 14L14 11", () => commands.OpenSceneAsync());
         TopToolRow.Paint(create, true); Place(actions, create, 0); Place(actions, open, 0, 2); Place(actions, scene, 0, 4);
         body.Children.Add(actions);

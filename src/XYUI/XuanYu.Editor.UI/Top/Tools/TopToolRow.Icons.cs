@@ -20,7 +20,7 @@ internal sealed partial class TopToolRow
 
     internal static string IconPath(string label) => label switch
     {
-        "新建" or "新建元素" => EditorIconPaths.NewFile,
+        "新建" => EditorIconPaths.NewFile, "新建元素" => EditorIconPaths.NewElement,
         "创建立方体" => "M8 1L15 5V12L8 16L1 12V5Z M1 5L8 9L15 5 M8 9V16",
         "创建单位" => "M8 2A3 3 0 1 1 8 8A3 3 0 1 1 8 2Z M3 14Q4 10 8 10Q12 10 13 14",
         "打开" or "打开场景" or "打开 SVG" => EditorIconPaths.Open,

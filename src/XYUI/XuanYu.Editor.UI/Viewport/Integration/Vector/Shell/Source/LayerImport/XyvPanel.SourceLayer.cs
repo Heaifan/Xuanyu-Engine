@@ -39,7 +39,7 @@ internal sealed partial class XyvPanel
         }
         Show(false); return root;
     }
-    private const string SaveSourceGlyph = "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 14V9H11V14";
+    private const string SaveSourceGlyph = EditorIconPaths.Save;
 
     private void RefreshSourceEditIcon() => SourceIcon(_sourceEditToggle,
         _editingSource ? "M1 8 Q8 0 15 8 Q8 16 1 8 Z M8 5 A3 3 0 1 0 8 11 A3 3 0 1 0 8 5 Z"

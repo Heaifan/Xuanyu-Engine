@@ -57,7 +57,7 @@ internal sealed partial class XyvPanel
         var body = new Grid { RowDefinitions = new("*,Auto") };
         RefreshSourceEditIcon();
         SourceIcon(_applySource, SaveSourceGlyph, "保存源码 (Ctrl+S)");
-        SourceIcon(_discardSource, "M3 3 L13 13 M13 3 L3 13", "放弃修改");
+        SourceIcon(_discardSource, EditorIconPaths.Close, "放弃修改");
         _applySource.Click += (_, _) => ApplySource();
         _discardSource.Click += (_, _) => DiscardSource();
         _sourceEditToggle.Click += (_, _) => Run(ToggleSourceEdit);
