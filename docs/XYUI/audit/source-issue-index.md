@@ -647,7 +647,7 @@
 | 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 已扫 险15 排16,20,54,61,62,68 色17,22,24,27,58,61,64,67,68,76 字25,59 硬字25,59 交60 | — R10-D03-04 |
 | 454 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeCards.cs` | 编辑器 UI | 已扫 排10,33,35,36,38,39,45 字32 色32,33,35 硬字32 交34,47,58,75 | — |
 | 455 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeContent.cs` | 编辑器 UI | 已扫 排50,52,54,58,59 色51,53,58,59,70 交63 字70 硬字70 | — |
-| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — R10-D03-02 |
+| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — R10-D03-02 R10-E02 |
 | 457 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeActions.cs` | 编辑器 UI | 已扫 输13,23,35 排23,36,39,41 色52 | — |
 | 458 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeBackgroundMenu.cs` | 编辑器 UI | 已扫 交13 | — |
 | 459 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeClipboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -738,7 +738,7 @@
 | 544 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Rendering.cs` | 编辑器 UI | 已扫 交29 | — |
 | 545 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylClose.cs` | 编辑器 UI | 已扫 险34 | — |
 | 546 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 547 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 色22,39 排24,35,41 | D-006 |
+| 547 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 色22,39 排24,35,41 | D-006 R10-E02 |
 | 548 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.WorkspaceLayout.cs` | 编辑器 UI | 已扫 排12,27,28,33,34,35 钮17 交18 | — |
 | 549 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylEditRow.cs` | 编辑器 UI | 已扫 输13,14,75,77 钮15,38,41,42,44,73 排31,46,47,48,49,77,78 交47,54,55,79,80 色48 | —  R10-I01  R10-D04-B-01 |
 | 550 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.cs` | 编辑器 UI | 已扫 排11 输12,13 字14 硬字14 钮18 色27 险70 | — |
@@ -832,7 +832,7 @@
 | 638 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysIndependent.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 639 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Workspace/EditorWindow.XysWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 640 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyInspector.cs` | 编辑器 UI | 已扫 交24 排25,27,35,36,38,40,55,78,81 色35,56,79,80 | — |
-| 641 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyTable.cs` | 编辑器 UI | 已扫 排14,17,26,30,31,34,36,40,46 色29,30,31,50 字34 硬字34 交51 | D-008 |
+| 641 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Assembly/XysPanel.AssemblyTable.cs` | 编辑器 UI | 已扫 排14,17,26,30,31,34,36,40,46 色29,30,31,50 字34 硬字34 交51 | D-008 R10-E02 |
 | 642 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.ComponentInspector.cs` | 编辑器 UI | 已扫 排27,32,34,42,50,51,57,59,64,67,68,69,71,75,77,81,86 色37,65,66,67,76,83,84,85 | —  R10-I01 |
 | 643 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.ComponentTable.cs` | 编辑器 UI | 已扫 排14,20,22,24,27,28,29,33,35,44,53,64,69,70 色18,21,23,26,28,58,59,60,61,62,63,64,74 交75 | D-007  R10-I01 |
 | 644 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Definitions/Components/XysPanel.V2Component.cs` | 编辑器 UI | 已扫 排19,20,27,30,33,35,48,49 色19 字27 硬字27 输48 | — |
@@ -1656,3 +1656,8 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 ### R10-E01 | Toolbar spacing and compact height
 
 Local scan b6856f0, 751 tracked files, exit 0. Six source files updated: public icon-label gap, experiment gap and minimum height, resource header gap, model icon height and spacing tokens, main toolbar tokens, object view and inspector button heights. Object WrapPanel retains trailing 4 DIP margins (no additional panel spacing); frozen layout retained. Timeline and XYS existing 4 DIP/28 DIP retained. Other toolbar containers and group boundaries require targeted evidence; Release/GUI pending H.
+
+
+### R10-E02 | Targeted toolbar corrections
+
+Local scan 33f60ff, exit 0. Experiment copy spacing 5 to 4, node zoom commands restored to icon-only, assembly command margins normalized to 4 DIP. Divider implementation and remaining wrap command factories require targeted local evidence; no global divider change yet. Release and GUI pending H.

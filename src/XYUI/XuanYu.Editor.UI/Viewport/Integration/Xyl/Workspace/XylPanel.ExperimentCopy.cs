@@ -21,7 +21,7 @@ internal sealed partial class XylPanel
         _mode = 1;
         var caption = Label("实验模型副本"); caption.Foreground = XylExperimentPalette.Model.Accent;
         caption.VerticalAlignment = VerticalAlignment.Center;
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5,
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             Children = { caption, Command("应用并返回", editor.ApplyExperimentCopy), Command("取消并返回", cancel),
                 EditorContainerLayout.Divider(), editor.Toolbar } };
         _workspace.Content = editor; _workspaceTools.Content = tools;
@@ -38,7 +38,7 @@ internal sealed partial class XylPanel
         editor.ViewChanged = UpdateWorkspaceColumns;
         var caption = Label("实验对象副本"); caption.Foreground = XylExperimentPalette.Object.Accent;
         caption.VerticalAlignment = VerticalAlignment.Center;
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5,
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             Children = { caption, Command("应用并返回", editor.ApplyExperimentCopy), Command("取消并返回", cancel),
                 EditorContainerLayout.Divider(), editor.Toolbar } };
         _workspace.Content = editor; _workspaceTools.Content = tools;

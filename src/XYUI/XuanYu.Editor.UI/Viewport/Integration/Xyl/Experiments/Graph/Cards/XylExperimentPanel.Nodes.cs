@@ -20,11 +20,11 @@ internal sealed partial class XylExperimentPanel
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
             Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1) };
         var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
-        tools.Children.Add(ExperimentTool("缩小", EditorIconPaths.Minus, () => _nodeCanvas.ZoomBy(1 / 1.2)));
+        tools.Children.Add(ExperimentTool("缩小", EditorIconPaths.Minus, () => _nodeCanvas.ZoomBy(1 / 1.2), iconOnly: true));
         var zoom = Label("100%"); zoom.FontSize = 12; zoom.Margin = new Thickness(6, 0);
         _nodeCanvas.ViewChanged += () => zoom.Text = $"{_nodeCanvas.ZoomPercent:0}%";
         tools.Children.Add(zoom);
-        tools.Children.Add(ExperimentTool("放大", EditorIconPaths.Add, () => _nodeCanvas.ZoomBy(1.2)));
+        tools.Children.Add(ExperimentTool("放大", EditorIconPaths.Add, () => _nodeCanvas.ZoomBy(1.2), iconOnly: true));
         tools.Children.Add(ButtonFor("1:1", _nodeCanvas.ResetZoom));
         tools.Children.Add(ButtonFor("适应", _nodeCanvas.FitAll));
         tools.Children.Add(ButtonFor("自动布局", () => { _nodePositions.Clear(); RefreshNodes(); _nodeCanvas.ResetViewAtOrigin(); AutoSaveExperiment(); }));

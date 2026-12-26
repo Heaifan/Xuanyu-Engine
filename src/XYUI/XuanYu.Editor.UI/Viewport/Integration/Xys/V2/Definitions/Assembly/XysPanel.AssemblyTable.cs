@@ -14,7 +14,7 @@ internal sealed partial class XysPanel
         var bar = new WrapPanel { Margin = new Thickness(12,12,12,10) };
         bar.Children.Add(LabeledCommand("添加成员", "M8 2 V14 M2 8 H14", () => EditMember(true, false), compact: true));
         var batch = LabeledCommand("批量添加", "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z", () => EditMember(true), compact: true);
-        batch.Margin = new Thickness(6,0,0,0); bar.Children.Add(batch);
+        batch.Margin = new Thickness(EditorSpacing.Xs,0,0,0); bar.Children.Add(batch);
         foreach (var (tip, path, action) in new (string, string, Action)[]
         {
             ("复制成员", "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z", CopyTemplateMember),
@@ -23,7 +23,7 @@ internal sealed partial class XysPanel
             ("移除成员", "M3 7 H13 V9 H3 Z", RemoveTemplateMember)
         })
         {
-            var button = IconCommand(tip, path, action, compact: true); button.Margin = new Thickness(6,0,0,0); bar.Children.Add(button);
+            var button = IconCommand(tip, path, action, compact: true); button.Margin = new Thickness(EditorSpacing.Xs,0,0,0); bar.Children.Add(button);
         }
         body.Children.Add(bar);
         body.Children.Add(new Border { Child = AssemblyColumns(PropertyText("成员",12,EditorTheme.TextSub),
@@ -37,7 +37,7 @@ internal sealed partial class XysPanel
         var tools = new WrapPanel();
         var edit = LabeledCommand("编辑成员", "M2 11 L10 3 13 6 5 14 H2 Z M8 5 L11 8", () =>
         { if (_field.Length == 0) Status("请先选择直接成员。"); else EditMember(false); });
-        edit.Margin = new Thickness(0,0,8,4); tools.Children.Add(edit);
+        edit.Margin = new Thickness(0,0,EditorSpacing.Xs,4); tools.Children.Add(edit);
         tools.Children.Add(LabeledCommand("打开来源模板", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", OpenSelectedMemberSource));
         _rows.Children.Add(tools); _rows.Children.Add(PropertyNote("成员名称与业务属性独立；批量添加生成独立成员 ID。"));
     }
