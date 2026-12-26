@@ -25,7 +25,7 @@ internal sealed partial class TopToolRow
         "创建单位" => "M8 2A3 3 0 1 1 8 8A3 3 0 1 1 8 2Z M3 14Q4 10 8 10Q12 10 13 14",
         "打开" or "打开场景" or "打开 SVG" => EditorIconPaths.Open,
         "保存" or "保存场景" or "保存资产" => EditorIconPaths.Save,
-        "导出资源" or "导出资产 / 另存为" => "M2 6V14H14V6 M8 1V11 M4 5L8 1L12 5",
+        "导出资源" or "导出资产 / 另存为" => EditorIconPaths.Export,
         "导入资源" or "导入 SVG" => "M2 6V14H14V6 M8 11V1 M4 7L8 11L12 7",
         "选择" => "M2 1L13 9L8 10L10 15L7 16L5 11L2 14Z",
         "平移" => "M8 1V15 M1 8H15 M5 4L8 1L11 4 M5 12L8 15L11 12 M4 5L1 8L4 11 M12 5L15 8L12 11",

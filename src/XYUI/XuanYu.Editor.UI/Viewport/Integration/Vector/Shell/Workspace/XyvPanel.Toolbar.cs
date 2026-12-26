@@ -20,7 +20,7 @@ internal sealed partial class XyvPanel
             ()=>CreateSymbolPage(XuanYu.Editor.Xyv.SymbolDocumentKind.Composite, XuanYu.Editor.Xyv.VectorAssetLibrary.Composites));
         var open = new Button(); ConfigureTopButton(open, "打开 SVG", EditorIconPaths.Open);
         open.Click += async (_, _) => await OpenAsync(); bar.Children.Add(open);
-        ConfigureTopButton(_exportAsset, "导出资产 / 另存为", "M2 6 V14 H14 V6 M8 1 V11 M4 5 L8 1 12 5");
+        ConfigureTopButton(_exportAsset, "导出资产 / 另存为", EditorIconPaths.Export);
         _exportAsset.Click += (_, _) => Run(ShowExport); bar.Children.Add(_exportAsset);
         Tool("保存资产", EditorIconPaths.Save, SaveManagedAsset);
         ConfigureTopButton(_undo, "撤销", EditorIconPaths.Undo);

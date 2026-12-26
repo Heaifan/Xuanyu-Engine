@@ -60,4 +60,7 @@ public static class EditorIconPaths
     public const string Snap = "M2 2 V10 Q2 15 8 15 Q14 15 14 10 V2 H10 V10 Q10 11 8 11 Q6 11 6 10 V2 Z M2 5 H6 M10 5 H14";
     public const string Play = "M4 2L13 8L4 14Z";
     public const string Stop = "M3 3H13V13H3Z";
+    public const string Previous = "M10 3L5 8L10 13";
+    public const string Next = "M6 3L11 8L6 13";
+    public const string Export = "M2 6V14H14V6 M8 1V11 M4 5L8 1L12 5";
 }

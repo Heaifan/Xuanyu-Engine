@@ -49,7 +49,12 @@ internal sealed partial class XyvPanel
             var document = NewDocument(); ReadLibraryDocument(path, document);
             body.Children.Insert(0, new XyvThumbnail(document.Visual as XyvNativeScene)
             { Width = size - 12, Height = size * .68, HorizontalAlignment = HorizontalAlignment.Center });
-            if (document.Animations.Count > 0) label.Text = "▶ " + label.Text;
+            if (document.Animations.Count > 0)
+            {
+                var caption = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, HorizontalAlignment = HorizontalAlignment.Center };
+                caption.Children.Add(EditorIconGlyphs.Create(EditorIconPaths.Play, 10, EditorTheme.TextSub));
+                body.Children.Remove(label); caption.Children.Add(label); body.Children.Add(caption);
+            }
         }
         catch (Exception error) { label.Text += "（不可预览）"; ToolTip.SetTip(label, error.Message); }
         var button = new Button { Content = body, Width = size, Height = size * .68 + 42 };

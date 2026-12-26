@@ -20,8 +20,8 @@ internal sealed partial class XyvPanel
         Place(body, _libraryInfo, 0);
         Place(body, new ScrollViewer { Content = _localAssets, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, 1);
         var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, HorizontalAlignment = HorizontalAlignment.Center };
-        Add(footer, "‹", () => { _libraryPage--; RefreshLibrary(); });
-        Add(footer, "›", () => { _libraryPage++; RefreshLibrary(); });
+        footer.Children.Add(IconAction("上一页", EditorIconPaths.Previous, () => { _libraryPage--; RefreshLibrary(); }));
+        footer.Children.Add(IconAction("下一页", EditorIconPaths.Next, () => { _libraryPage++; RefreshLibrary(); }));
         var append = new Button { Content = "追加旧库" }; StyleButton(append); footer.Children.Add(append);
         ToolTip.SetTip(append, "将旧图形库复制到当前项目，保留 GUID。");
         append.Click += async (_,_) => await AppendLegacyLibrary();
