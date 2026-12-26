@@ -30,9 +30,9 @@ internal sealed partial class RightTerrainInspector
             Content = "应用尺寸（重置高度）", FontSize = 11,
             Margin = new Thickness(0, 3, 0, 0)
         };
-        _rows.Children.Add(estimate);
-        _rows.Children.Add(apply);
-        _rows.Children.Add(status);
+        _groupRows.Children.Add(estimate);
+        _groupRows.Children.Add(apply);
+        _groupRows.Children.Add(status);
         void UpdateEstimate() => estimate.Text =
             SamplePreview(width.Text, length.Text, spacing.Text);
         width.TextChanged += (_, _) => UpdateEstimate();
@@ -54,7 +54,7 @@ internal sealed partial class RightTerrainInspector
         var editor = EditorNumericInput.Wrap(input, direction => EditorNumericSteps.Float(input, 0.1f, direction), unit);
         Grid.SetColumn(editor, 1);
         row.Children.Add(editor);
-        _rows.Children.Add(row);
+        _groupRows.Children.Add(row);
         return input;
     }
     private TextBox AddIntegerNumberInput(string label, int value)
@@ -69,7 +69,7 @@ internal sealed partial class RightTerrainInspector
             direction => EditorNumericSteps.Integer(input, int.MinValue, int.MaxValue, direction));
         Grid.SetColumn(editor, 1);
         row.Children.Add(editor);
-        _rows.Children.Add(row);
+        _groupRows.Children.Add(row);
         return input;
     }
 }
