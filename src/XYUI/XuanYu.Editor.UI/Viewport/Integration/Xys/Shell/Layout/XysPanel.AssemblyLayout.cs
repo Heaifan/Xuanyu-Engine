@@ -18,7 +18,7 @@ internal sealed partial class XysPanel
         var main = Section("结构 / 数据编辑", center);
         var inspector = Section("属性检查器", EditorInspectorStyles.Scroll(_inspector));
         var inspectorSplit = Split(GridResizeDirection.Columns);
-        var editing = new Grid { ColumnDefinitions = new("*,6,270") };
+        var editing = new Grid { ColumnDefinitions = new("*,6,240") };
         editing.ColumnDefinitions[2].MinWidth = 220;
         Place(editing, main, 0); Place(editing, inspectorSplit, 0, 1); Place(editing, inspector, 0, 2);
         Place(columns, editing, 0, 2);
