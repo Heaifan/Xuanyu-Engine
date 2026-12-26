@@ -10,18 +10,8 @@ internal sealed partial class RightTerrainInspector
 {
     private void AddEditToolSummary()
     {
-        _rows.Children.Add(new Border
-        {
-            Background = EditorTheme.PanelHeaderBg,
-            Padding = new Thickness(7, 6),
-            Margin = new Thickness(0, 6, 0, 4),
-            Child = new TextBlock
-            {
-                Text = "笔刷设置 / TERRAIN EDIT",
-                FontSize = 12, FontWeight = FontWeight.SemiBold,
-                Foreground = EditorTheme.TextMain
-            }
-        });
+        AddGroup("笔刷设置 / TERRAIN EDIT", _showBrush, () => _showBrush = !_showBrush);
+        if (!_showBrush) return;
         AddPair("当前笔刷", _wb.IsTerrainElevationTool ? "指定高程" :
             _wb.IsTerrainSmoothTool ? "平滑笔刷" : _wb.IsTerrainFlattenTool ? "整平笔刷" :
             _wb.IsTerrainMountainTool ? "自然造山" : _wb.IsTerrainThermalTool ? "热力崩塌" :
@@ -44,8 +34,8 @@ internal sealed partial class RightTerrainInspector
         };
         apply.Click += (_, _) => ApplyBrushSettings(radius.Text,
             strength?.Text ?? (_wb.TerrainBrush.Strength * 100f).ToString(CultureInfo.InvariantCulture), falloff.Text, status);
-        _rows.Children.Add(apply);
-        _rows.Children.Add(status);
+        _groupRows.Children.Add(apply);
+        _groupRows.Children.Add(status);
     }
     private void AddElevationControls()
     {
@@ -74,8 +64,8 @@ internal sealed partial class RightTerrainInspector
             if (e.Key != Avalonia.Input.Key.Enter) return;
             Apply(); e.Handled = true;
         };
-        _rows.Children.Add(area);
-        _rows.Children.Add(apply);
+        _groupRows.Children.Add(area);
+        _groupRows.Children.Add(apply);
     }
 
     private void ApplyBrushSettings(string? radius, string? strength,
