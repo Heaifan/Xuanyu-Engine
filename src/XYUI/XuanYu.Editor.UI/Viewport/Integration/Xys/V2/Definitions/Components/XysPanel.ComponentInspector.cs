@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using System.Text.Json.Nodes;
 using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.UI.Right;
 using XuanYu.Editor.Xys;
 using XuanYu.World.Xys;
 
@@ -59,17 +60,8 @@ internal sealed partial class XysPanel
         source.Margin = new Thickness(0, 0, 0, 4); tools.Children.Add(source);
         _inspector.Children.Add(tools);
     }
-    private static Control ComponentInspectorHead(string title, string detail, string key)
-    {
-        var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
-        labels.Children.Add(PropertyText(title, 16, EditorTheme.TextMain, true));
-        labels.Children.Add(PropertyText(detail, 11, EditorTheme.TextSub));
-        var icon = new Border { Width = 28, Height = 28, Background = EditorTheme.AccentSoft,
-            CornerRadius = EditorControlStyles.Radius, Child = PropertyGlyph(key, 16) };
-        var row = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 8 };
-        Place(row, icon, 0); Place(row, labels, 0, 1);
-        var frame = EditorContainerLayout.Frame(row); frame.Height = 52; frame.Padding = new Thickness(12, 6); return frame;
-    }
+    private static Control ComponentInspectorHead(string title, string detail, string key) =>
+        new RightObjectHeader(title, detail, PropertyGlyph(key, 16));
     private Control ComponentEntityReference(XysTemplate template)
     {
         var labels = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
