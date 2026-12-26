@@ -31,7 +31,7 @@ internal static class EditorCodeStyles
     internal static Button Icon(string tip, string geometry, Action? action)
     {
         var button = new Button();
-        ApplyIcon(button, tip, geometry);
+        EditorToolStyles.Configure(button, tip, geometry, toolbar: true, iconOnly: true);
         if (action is not null) button.Click += (_, _) => action();
         return button;
     }
