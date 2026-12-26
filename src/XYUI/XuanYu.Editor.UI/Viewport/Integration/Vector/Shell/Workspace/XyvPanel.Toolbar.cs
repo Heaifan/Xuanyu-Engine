@@ -16,7 +16,7 @@ internal sealed partial class XyvPanel
         Tool("新建", EditorIconPaths.NewFile, AddBlankPage);
         Tool("新建元素", "M2 2H14V14H2Z M8 5V11 M5 8H11",
             () => CreateSymbolPage(XuanYu.Editor.Xyv.SymbolDocumentKind.Primitive, XuanYu.Editor.Xyv.VectorAssetLibrary.Elements));
-        Tool("新建组合", "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z",
+        Tool("新建组合", EditorIconPaths.Group,
             ()=>CreateSymbolPage(XuanYu.Editor.Xyv.SymbolDocumentKind.Composite, XuanYu.Editor.Xyv.VectorAssetLibrary.Composites));
         var open = new Button(); ConfigureTopButton(open, "打开 SVG", EditorIconPaths.Open);
         open.Click += async (_, _) => await OpenAsync(); bar.Children.Add(open);
@@ -37,7 +37,7 @@ internal sealed partial class XyvPanel
             RefreshTopSnap();
         };
         bar.Children.Add(_snapButton);
-        Tool("编组", "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z", GroupSelected);
+        Tool("编组", EditorIconPaths.Group, GroupSelected);
     }
     private void RefreshTopSnap()
     {

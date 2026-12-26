@@ -33,6 +33,7 @@ public static class EditorIconPaths
     public const string Undo = "M6 2L1 7L6 12 M1 7H10Q15 7 15 13";
     public const string Redo = "M10 2L15 7L10 12 M15 7H6Q1 7 1 13";
     public const string NewFile = "M3 1H10L14 5V15H3Z M8 6V12 M5 9H11";
+    public const string Group = "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z";
     public const string Delete = "M3 4H13 M6 4V2H10V4 M4 4L5 14H11L12 4";
     public const string Debug = "F0 M4 1H20Q23 1 23 4V20Q23 23 20 23H4Q1 23 1 20V4Q1 1 4 1Z M6 4H8V9H6Z M6 14H8V20H6Z M16 4H18V12H16Z M16 17H18V20H16Z M4.7 11.5A2.3 2.3 0 1 0 9.3 11.5A2.3 2.3 0 1 0 4.7 11.5Z M6.1 11.5A0.9 0.9 0 1 0 7.9 11.5A0.9 0.9 0 1 0 6.1 11.5Z M14.7 14.5A2.3 2.3 0 1 0 19.3 14.5A2.3 2.3 0 1 0 14.7 14.5Z M16.1 14.5A0.9 0.9 0 1 0 17.9 14.5A0.9 0.9 0 1 0 16.1 14.5Z";
     public const string SmoothGround = "M5 3H19 M5 3Q12 3 19 13 M19 3Q12 3 5 13 M7 16H17L22 23H2Z";
