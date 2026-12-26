@@ -48,7 +48,7 @@ internal static class EditorBreakpointMarker
         {
             var arrow = new Avalonia.Controls.Shapes.Path
             {
-                Data = Geometry.Parse("M1 5H7V1L15 8L7 15V11H1Z"), Fill = Yellow,
+                Data = EditorSvgGeometry.Parse("M1 5H7V1L15 8L7 15V11H1Z"), Fill = Yellow,
                 Stroke = YellowBorder, StrokeThickness = .8, Width = 16, Height = 16, Stretch = Stretch.Uniform
             };
             Canvas.SetLeft(arrow, breakpoint ? 4 : 2); Canvas.SetTop(arrow, 2); canvas.Children.Add(arrow);

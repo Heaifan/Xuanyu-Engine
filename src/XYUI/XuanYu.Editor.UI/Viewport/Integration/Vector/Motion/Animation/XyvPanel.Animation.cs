@@ -63,5 +63,5 @@ internal sealed partial class XyvPanel
         return BuildAnimationWorkspace(body, scroll, controls, transport);
     }
     private static void SetTransportIcon(Button button, string path, string tooltip) =>
-        EditorTimelineChrome.Icon(button, tooltip, Geometry.Parse(path));
+        EditorTimelineChrome.Icon(button, tooltip, EditorSvgGeometry.Parse(path));
 }

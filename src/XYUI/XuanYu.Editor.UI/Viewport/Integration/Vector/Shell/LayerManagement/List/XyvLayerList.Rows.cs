@@ -55,7 +55,7 @@ internal sealed partial class XyvLayerList
     }
     private static Button RowAction(string title, string path, Action action)
     {
-        var icon = new Path { Data=StreamGeometry.Parse(path), Width=14, Height=14, Stroke=EditorButtonPalette.Foreground,
+        var icon = new Path { Data=EditorSvgGeometry.Parse(path), Width=14, Height=14, Stroke=EditorButtonPalette.Foreground,
             StrokeThickness=1.2, Stretch=Stretch.Uniform, Fill=Brushes.Transparent };
         var button = new Button { Content = icon };
         TopToolRow.StyleButton(button); button.MinWidth=0; button.MinHeight=0; button.Height=22;

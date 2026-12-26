@@ -32,7 +32,7 @@ internal sealed partial class ProjectWorkspaceCenter
 
     private static Button StartButton(string label, string geometry, Func<Task> action)
     {
-        var icon = new Avalonia.Controls.Shapes.Path { Data = StreamGeometry.Parse(geometry),
+        var icon = new Avalonia.Controls.Shapes.Path { Data = EditorSvgGeometry.Parse(geometry),
             Width = 16, Height = 16, Stretch = Stretch.Uniform, Stroke = EditorTheme.TextMain,
             StrokeThickness = 1.3, HorizontalAlignment = HorizontalAlignment.Center };
         var caption = new TextBlock { Text = label, HorizontalAlignment = HorizontalAlignment.Center };

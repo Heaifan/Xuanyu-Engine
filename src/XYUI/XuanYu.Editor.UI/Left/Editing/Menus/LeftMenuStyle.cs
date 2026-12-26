@@ -25,7 +25,7 @@ internal static class LeftMenuStyle
         Header = title,
         Icon = new Avalonia.Controls.Shapes.Path
         {
-            Data = StreamGeometry.Parse(symbol switch
+            Data = EditorSvgGeometry.Parse(symbol switch
             {
                 "＋" => "M8 2 V14 M2 8 H14",
                 "✎" => "M3 11 L11 3 L13 5 L5 13 L2 14 Z",

@@ -34,7 +34,7 @@ internal sealed partial class XyvPanel
     }
 
     private void SetSharedFoldIcon() => EditorTimelineChrome.Icon(_sharedTimelineFold,
-        _sharedTimelineFolded ? "展开时间轴" : "折叠时间轴", Geometry.Parse(EditorTimelineChrome.FoldGlyph(_sharedTimelineFolded)));
+        _sharedTimelineFolded ? "展开时间轴" : "折叠时间轴", EditorSvgGeometry.Parse(EditorTimelineChrome.FoldGlyph(_sharedTimelineFolded)));
 
     private void ToggleSharedTimeline()
     {

@@ -37,7 +37,7 @@ internal sealed partial class XylMathPanel
     {
         var button = EditorPropertyChoices.Button("", tip, () => Run(action));
         button.Width = 24; button.Height = 24; button.MinWidth = 0; button.MinHeight = 0; button.Padding = new Thickness(3, 0);
-        button.Content = new Avalonia.Controls.Shapes.Path { Data = StreamGeometry.Parse(geometry),
+        button.Content = new Avalonia.Controls.Shapes.Path { Data = EditorSvgGeometry.Parse(geometry),
             Width = 14, Height = 14, Stroke = EditorTheme.TextMain, StrokeThickness = 1.3,
             Stretch = Stretch.Uniform, Fill = Brushes.Transparent, IsHitTestVisible = false };
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;

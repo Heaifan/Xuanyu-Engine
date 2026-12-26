@@ -52,7 +52,7 @@ internal sealed partial class SimulationTimelinePanel : Border
     }
 
     private void SetFoldIcon() => EditorTimelineChrome.Icon(_fold,
-        IsFolded ? "展开时间轴" : "折叠时间轴", Geometry.Parse(EditorTimelineChrome.FoldGlyph(IsFolded)));
+        IsFolded ? "展开时间轴" : "折叠时间轴", EditorSvgGeometry.Parse(EditorTimelineChrome.FoldGlyph(IsFolded)));
 
     internal void ToggleFold()
     {
@@ -67,7 +67,7 @@ internal sealed partial class SimulationTimelinePanel : Border
         _start.IsVisible = !session.IsRunning;
         _pause.IsVisible = session.IsRunning;
         EditorTimelineChrome.Icon(_pause, session.IsPaused ? "恢复" : "暂停",
-            Geometry.Parse(session.IsPaused ? EditorTimelineChrome.PlayGlyph : EditorTimelineChrome.PauseGlyph));
+            EditorSvgGeometry.Parse(session.IsPaused ? EditorTimelineChrome.PlayGlyph : EditorTimelineChrome.PauseGlyph));
         TopToolRow.Paint(_pause, session.IsRunning && !session.IsPaused && session.Fault is null);
         RefreshTime(); RefreshCaption();
     }

@@ -48,7 +48,7 @@ internal sealed partial class XyvPanel
                 bool hasKey = key >= 0;
                 if (icon.Tag is not bool previous || previous != hasKey)
                 {
-                    icon.Data = Geometry.Parse(hasKey ? "M8 2 L14 8 8 14 2 8 Z" : "M8 2 L14 8 8 14 2 8 Z M8 4 L4 8 8 12 12 8 Z");
+                    icon.Data = EditorSvgGeometry.Parse(hasKey ? "M8 2 L14 8 8 14 2 8 Z" : "M8 2 L14 8 8 14 2 8 Z M8 4 L4 8 8 12 12 8 Z");
                     icon.Tag = hasKey;
                 }
                 icon.Foreground = hasKey ? EditorTheme.Accent : EditorTheme.TextSub;

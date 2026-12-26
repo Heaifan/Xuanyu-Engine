@@ -60,7 +60,7 @@ internal sealed partial class XyrWorkflowPanel
             expression ? BindingSource(box, choices, port.DefaultValue) : null, formula, value);
     }
 
-    private static Geometry TimeEventIcon(string id) => Geometry.Parse(id switch
+    private static Geometry TimeEventIcon(string id) => EditorSvgGeometry.Parse(id switch
     {
         "time.now" => "M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1 M8 4V8L11 10",
         "time.delta" => "M2 3H14 M2 13H14 M4 3L12 13 M12 3L4 13",
