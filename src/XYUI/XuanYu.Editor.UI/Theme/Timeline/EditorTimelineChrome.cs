@@ -19,15 +19,15 @@ internal static class EditorTimelineChrome
     public const string FitGlyph = "M2 2H6V4H4V6H2Z M10 2H14V6H12V4H10Z M2 10H4V12H6V14H2Z M12 10H14V14H10V12H12Z";
     public static StackPanel Commands() => new()
     {
-        Orientation = Orientation.Horizontal, Spacing = 2,
+        Orientation = Orientation.Horizontal, Spacing = 4,
         VerticalAlignment = VerticalAlignment.Center
     };
 
     public static Control Toolbar(Panel leading, Panel transport, Panel trailing, Button fold)
     {
-        var grid = new Grid { ColumnDefinitions = new("*,Auto,*"), Height = ToolbarHeight,
+        var grid = new Grid { ColumnDefinitions = new("*,Auto,*"), ColumnSpacing = 8, Height = ToolbarHeight,
             Background = EditorTheme.PanelHeaderBg, ClipToBounds = true };
-        var right = new Grid { ColumnDefinitions = new("*,Auto") };
+        var right = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         grid.Children.Add(ScrollTools(leading, HorizontalAlignment.Left));
         Grid.SetColumn(transport, 1); grid.Children.Add(transport);
         right.Children.Add(ScrollTools(trailing, HorizontalAlignment.Right));
@@ -55,7 +55,7 @@ internal static class EditorTimelineChrome
     {
         TopToolRow.StyleButton(button);
         button.Width = button.MinWidth = ButtonSize;
-        button.Height = ButtonSize;
+        button.Height = button.MinHeight = ButtonSize;
         button.Padding = new Thickness(0);
         if (button.Content is PathIcon icon) icon.Data = geometry;
         else button.Content = new PathIcon { Data = geometry, Width = 14, Height = 14 };
@@ -67,7 +67,7 @@ internal static class EditorTimelineChrome
     {
         TopToolRow.StyleButton(button);
         button.Width = button.MinWidth = ButtonSize;
-        button.Height = ButtonSize;
+        button.Height = button.MinHeight = ButtonSize;
         button.Padding = new Thickness(0);
         button.Content = EditorIconGlyphs.Create(path, 14, button.Foreground);
         EditorToolStyles.TrackGlyph(button);
