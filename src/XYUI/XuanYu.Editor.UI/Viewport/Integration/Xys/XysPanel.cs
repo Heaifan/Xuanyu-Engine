@@ -13,7 +13,7 @@ internal sealed partial class XysPanel : Border
 {
     private XysEditDocument _document = new();
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(300) };
-    private readonly StackPanel _resources = new(), _rows = new(), _inspector = new();
+    private readonly StackPanel _resources = new(), _rows = new(), _inspector = EditorInspectorStyles.CreateBody();
     private readonly TextBox _search = new() { PlaceholderText = "搜索名称、ID…" };
     private readonly TextBlock _status = WorkspacePanelHeader.CreateLabel(""), _heading = WorkspacePanelHeader.CreateLabel("");
     private readonly TextBlock _sourceFeedback = Hint("JSON 已同步"), _sourcePosition = Hint("行 1 · 列 1 · JSON");
