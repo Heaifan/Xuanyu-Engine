@@ -38,9 +38,8 @@ internal sealed partial class ProjectWorkspaceInspector : Border
         { _header.Text = "项目属性"; _body.Children.Add(Note("资源读取失败，请刷新。")); return; }
         bool isRoot = ReferenceEquals(root, node);
         _header.Text = isRoot ? "项目属性" : node.IsDirectory ? "目录属性" : "文件属性";
-        _body.Children.Add(new TextBlock { Text = node.Name, FontWeight = FontWeight.SemiBold,
-            FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Title,
-            Margin = new Thickness(8, 8, 8, 4), TextWrapping = TextWrapping.Wrap });
+        _body.Children.Add(new RightObjectHeader(node.Name, isRoot ? "XYE 项目" : ProjectResourceTypes.Label(node.Kind),
+            LeftSvgIcon.Create(node.IsDirectory ? "Nodes/folder" : "Nodes/file", 16)));
         var basic = new RightPropertyGroup("基本信息");
         basic.AddText("类型", isRoot ? "XYE 项目" : ProjectResourceTypes.Label(node.Kind));
         if (!node.IsDirectory) basic.AddText("格式", FileType(node));
