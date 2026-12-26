@@ -11,6 +11,7 @@ public static class EditorIconGlyphs
     {
         if (data == EditorIconPaths.More || data == EditorIconPaths.Debug || data == EditorIconPaths.Puzzle)
             return Shape(data, size, brush, 0, true);
+        bool port = data == EditorIconPaths.AddInput || data == EditorIconPaths.AddOutput;
         string? fill = data switch
         {
             EditorIconPaths.Sculpt => EditorIconPaths.SculptFill,
@@ -19,14 +20,16 @@ public static class EditorIconGlyphs
             EditorIconPaths.Float => EditorIconPaths.FloatFill,
             EditorIconPaths.Curve => EditorIconPaths.CurveFill,
             EditorIconPaths.Convert => EditorIconPaths.ConvertFill,
+            EditorIconPaths.AddInput => "M4.5 0.5V7.5 M1 4H8",
+            EditorIconPaths.AddOutput => "M19.5 0.5V7.5 M16 4H23",
             _ => null
         };
         if (fill is null)
             return Shape(data, size, brush, stroke, false);
 
         var canvas = new Canvas { Width = 26, Height = 26, IsHitTestVisible = false };
-        var outline = Shape(data, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
-        var solid = Shape(fill, 24, brush, 0, true);
+        var outline = Shape(port ? data[..^(fill.Length + 1)] : data, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
+        var solid = Shape(fill, 24, brush, port ? 2.3 : 0, !port);
         foreach (var layer in new[] { outline, solid })
         {
             layer.Stretch = Stretch.None;
