@@ -13,7 +13,7 @@ public static class EditorInspectorStyles
     public const double HeaderHeight = EditorContainerStyles.HeaderHeight;
 
     public static StackPanel CreateBody() => new()
-    { Spacing = GroupGap, HorizontalAlignment = HorizontalAlignment.Stretch };
+    { Spacing = 0, HorizontalAlignment = HorizontalAlignment.Stretch };
 
     public static ScrollViewer Scroll(Control body) => new()
     {
