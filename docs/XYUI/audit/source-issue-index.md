@@ -612,7 +612,7 @@
 | 418 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Source/XylPanel.ModelTable.cs` | 编辑器 UI | 已扫 字11 硬字11 钮13,19,20,23,25 排18,38,45,52,53,60,66,67,70,74,79,80,83 交26 色78,79,82 | — |
 | 419 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.CompositeWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 420 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelAssets.cs` | 编辑器 UI | 已扫 输82 | — |
-| 421 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelNodeTools.cs` | 编辑器 UI | 已扫 排13,24,35,36,39,48,49 钮22,40,42,45,47,56,62 色35,36,51 交43,54,59 | —  R10-I01 R10-E01 R10-E03 |
+| 421 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelNodeTools.cs` | 编辑器 UI | 已扫 排13,24,35,36,39,48,49 钮22,40,42,45,47,56,62 色35,36,51 交43,54,59 | —  R10-I01 R10-E01 R10-E03 R10-E04 |
 | 422 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelPropertyEditors.cs` | 编辑器 UI | 已扫 输21,36 色26 排27,28 钮30,35 险33 | — |
 | 423 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Binding.cs` | 编辑器 UI | 已扫 输22,23 排27 险45 交61 | — |
 | 424 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Reconciliation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -631,7 +631,7 @@
 | 437 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 438 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.cs` | 编辑器 UI | 已扫 排19,30,31,33,34,35,39,76,79 色19,40,42,54,55,56,80 输20 钮37 交37,55,56 险74 | — |
 | 439 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 440 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.Tools.cs` | 编辑器 UI | 已扫 钮9,15,24,39,41 排12,17 交18,27,29,40 | —  R10-I01 R10-E01 |
+| 440 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.Tools.cs` | 编辑器 UI | 已扫 钮9,15,24,39,41 排12,17 交18,27,29,40 | —  R10-I01 R10-E01 R10-E04 |
 | 441 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisBasicCharts.cs` | 编辑器 UI | 已扫 钮16,18,28,31,32 输21 排28,29 | D-005 I-023 R10-D03-04 |
 | 442 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisCharts.cs` | 编辑器 UI | 已扫 输15,19,59,61 排52,61,62 字62 硬字62 | — |
 | 443 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisDistributions.cs` | 编辑器 UI | 已扫 钮72,74 输77 | D-005 I-023 R10-D03-04 |
@@ -647,7 +647,7 @@
 | 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 已扫 险15 排16,20,54,61,62,68 色17,22,24,27,58,61,64,67,68,76 字25,59 硬字25,59 交60 | — R10-D03-04 |
 | 454 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeCards.cs` | 编辑器 UI | 已扫 排10,33,35,36,38,39,45 字32 色32,33,35 硬字32 交34,47,58,75 | — |
 | 455 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeContent.cs` | 编辑器 UI | 已扫 排50,52,54,58,59 色51,53,58,59,70 交63 字70 硬字70 | — |
-| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — R10-D03-02 R10-E02 |
+| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — R10-D03-02 R10-E02 R10-E04 |
 | 457 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeActions.cs` | 编辑器 UI | 已扫 输13,23,35 排23,36,39,41 色52 | — |
 | 458 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeBackgroundMenu.cs` | 编辑器 UI | 已扫 交13 | — |
 | 459 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeClipboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -718,7 +718,7 @@
 | 524 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathNodePalette.cs` | 编辑器 UI | 已扫 硬色8,9,10,11,12,25 色12,25 | — |
 | 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | 已扫 交14,33,34 输25 排25,26 险47 | — |
 | 526 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.PropertyEditors.cs` | 编辑器 UI | 已扫 输11 | — |
-| 527 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.Tools.cs` | 编辑器 UI | 已扫 排12,17 钮15,31,32 交18 输46 险55 | D-004  R10-I01 |
+| 527 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.Tools.cs` | 编辑器 UI | 已扫 排12,17 钮15,31,32 交18 输46 险55 | D-004  R10-I01 R10-E04 |
 | 528 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphCommands.cs` | 编辑器 UI | 已扫 交19,31,36 输28 钮38 | — |
 | 529 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphDrag.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 530 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphEditing.cs` | 编辑器 UI | 已扫 排26,50 | — |
@@ -1666,3 +1666,8 @@ Local scan 33f60ff, exit 0. Experiment copy spacing 5 to 4, node zoom commands r
 ### R10-E03 | Divider layout budget
 
 Divider callers identified by local scan at 33f60ff and factory at 0e2826ac. A 1 DIP separator with -0.5 DIP horizontal margins consumes zero layout width so two 4 DIP stack gaps total 8 DIP; actual rendering and rounding require GUI verification. Top toolbar override removed; model group trailing margin 8 to 4; experiment toolbar spacing 6 to 4 and mode buttons 28 DIP; XYS factory uses spacing token. Remaining wrap rows pending. Release/GUI pending H.
+
+
+### R10-E04 | Wrap toolbar and mode heights
+
+Experiment node and object professional wrap commands use 4 DIP trailing and row margins; experiment node buttons and math mode buttons set 28 DIP. Model actual-size button set 28 DIP and wrap row margin 4 DIP. Existing command order and wrap behavior retained. Release and GUI pending H; remaining toolbar audit not certified by this batch.

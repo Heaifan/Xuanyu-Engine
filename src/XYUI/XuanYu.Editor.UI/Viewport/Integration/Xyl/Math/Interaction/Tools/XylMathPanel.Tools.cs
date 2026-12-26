@@ -9,7 +9,7 @@ internal sealed partial class XylMathPanel
 {
     private Control BuildTools(Action newModel)
     {
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Tool(string name, string icon, Action action)
         {
             var button = new Button(); TopToolRow.ConfigureCompactTool(button, name, icon);
@@ -30,6 +30,7 @@ internal sealed partial class XylMathPanel
         tools.Children.Add(EditorContainerLayout.Divider());
         _tableMode = GraphButton("表格", () => SwitchGraph(false));
         _graphMode = GraphButton("节点", () => SwitchGraph(true));
+        _tableMode.Height = _tableMode.MinHeight = _graphMode.Height = _graphMode.MinHeight = 28;
         tools.Children.Add(_tableMode); tools.Children.Add(_graphMode);
         TopToolRow.Paint(_tableMode, true); tools.Children.Add(BuildMathViewModes()); return tools;
     }

@@ -21,7 +21,7 @@ internal sealed partial class XylExperimentPanel
             Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1) };
         var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
         tools.Children.Add(ExperimentTool("缩小", EditorIconPaths.Minus, () => _nodeCanvas.ZoomBy(1 / 1.2), iconOnly: true));
-        var zoom = Label("100%"); zoom.FontSize = 12; zoom.Margin = new Thickness(6, 0);
+        var zoom = Label("100%"); zoom.FontSize = 12; zoom.Margin = new Thickness(0);
         _nodeCanvas.ViewChanged += () => zoom.Text = $"{_nodeCanvas.ZoomPercent:0}%";
         tools.Children.Add(zoom);
         tools.Children.Add(ExperimentTool("放大", EditorIconPaths.Add, () => _nodeCanvas.ZoomBy(1.2), iconOnly: true));
@@ -32,6 +32,11 @@ internal sealed partial class XylExperimentPanel
         AddNodeToggle(tools, "吸附", () => _nodeSnap = !_nodeSnap, () => _nodeSnap);
         AddNodeToggle(tools, "导航", () => nav.IsVisible = !nav.IsVisible, () => nav.IsVisible);
         _maximizeNodes = ButtonFor("最大化", ToggleNodeMaximum); tools.Children.Add(_maximizeNodes);
+        foreach (var child in tools.Children)
+        {
+            child.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
+            if (child is Button button) button.Height = button.MinHeight = 28;
+        }
         var root = new Grid { RowDefinitions = new("Auto,*"), ClipToBounds = true };
         Place(root, tools, 0, 0);
         Place(root, new Grid { Children = { _nodeCanvas, nav }, ClipToBounds = true }, 1, 0);

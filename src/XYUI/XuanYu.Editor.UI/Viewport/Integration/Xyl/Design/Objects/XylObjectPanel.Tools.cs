@@ -15,7 +15,7 @@ internal sealed partial class XylObjectPanel
         {
             var button = new Button(); EditorToolStyles.Configure(button, name, icon, iconOnly: true);
             button.Width = 28; button.Padding = new Thickness(0);
-            if (local) button.Margin = new Thickness(0, 0, EditorSpacing.Xs, 0);
+            if (local) button.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
             button.Click += (_, _) => Run(action); if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
         if (!_experimentCopy)
@@ -25,7 +25,7 @@ internal sealed partial class XylObjectPanel
             var create = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
                 Children = { new TextBlock { Text = "新建对象", VerticalAlignment = VerticalAlignment.Center }, EditorSelectionGlyphs.CreateDropDownIcon() } } };
             TopToolRow.StyleButton(create);
-            create.Height = create.MinHeight = 28; create.Margin = new Thickness(0, 0, EditorSpacing.Xs, 0);
+            create.Height = create.MinHeight = 28; create.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
             var independent = new MenuItem { Header = "新建独立对象" };
             var linked = new MenuItem { Header = "绑定 XYS 对象" };
             independent.Click += (_, _) => Run(AddObject); linked.Click += (_, _) => Run(AddBoundObject);
