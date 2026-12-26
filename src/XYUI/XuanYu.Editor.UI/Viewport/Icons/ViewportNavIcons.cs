@@ -1,6 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Media;
-using SvgPath = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -16,13 +14,6 @@ internal static class ViewportNavIcons
             "projection" => "M 3,8 L 11,4 L 20,8 L 20,17 L 11,21 L 3,17 Z M 11,4 L 11,21 M 3,8 L 11,12 L 20,8",
             _ => throw new ArgumentOutOfRangeException(nameof(name))
         };
-        return new SvgPath
-        {
-            Data = StreamGeometry.Parse(data), Width = 18, Height = 18,
-            Stroke = EditorButtonPalette.Foreground,
-            StrokeThickness = 1.7, StrokeLineCap = PenLineCap.Round,
-            StrokeJoin = PenLineJoin.Round, Fill = Brushes.Transparent,
-            Stretch = Stretch.Uniform, IsHitTestVisible = false
-        };
+        return EditorIconGlyphs.Create(data, 18, EditorButtonPalette.Foreground, 1.7);
     }
 }
