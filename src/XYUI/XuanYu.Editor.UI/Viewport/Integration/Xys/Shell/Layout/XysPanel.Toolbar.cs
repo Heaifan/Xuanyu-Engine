@@ -53,7 +53,12 @@ internal sealed partial class XysPanel
     private Control BuildFileCommands()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
-        void Add(string tip, string geometry, Action action) => bar.Children.Add(IconCommand(tip, geometry, action));
+        void Add(string tip, string geometry, Action action)
+        {
+            var button = Command("", action, tip);
+            EditorToolStyles.Configure(button, tip, geometry, toolbar: true, iconOnly: true);
+            bar.Children.Add(button);
+        }
         Add("打开 JSON", EditorIconPaths.Open, () => _ = OpenAsync());
         Add("保存 Ctrl+S", EditorIconPaths.Save, () => _ = SaveAsync(false));
         Add("另存为", EditorIconPaths.SaveAs, () => _ = SaveAsync(true));
