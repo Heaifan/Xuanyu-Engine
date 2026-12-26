@@ -217,7 +217,7 @@
 | 020 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftSceneTree.Shortcuts.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 021 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftTreeNode.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 022 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/LeftTreeRow.Rename.cs` | 编辑器 UI | 已扫 输16 字19,43,44,45 色20,27,28,31,32,59,75 排21,22,23,26,31,33,38,48,49,50,56,60 险71 硬色75 交76,84,92 | — |
-| 023 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftMenuStyle.cs` | 编辑器 UI | 已扫 排14,36,37,48,49 字15,43 硬字15,43 色38,40,50 | I-009  R10-D04-B-02 |
+| 023 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftMenuStyle.cs` | 编辑器 UI | 已扫 排14,36,37,48,49 字15,43 硬字15,43 色38,40,50 | I-009  R10-D04-B-02 R10-D04-E-02 |
 | 024 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.Menu.cs` | 编辑器 UI | 已扫 交30,34,55,58,63,69 | — |
 | 025 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.UnifiedMenu.cs` | 编辑器 UI | 已扫 交13,15,29,33,41 | — |
 | 026 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.Organization.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -275,7 +275,7 @@
 | 078 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Rows.cs` | 编辑器 UI | 已扫 排12,33,35,50 字39 硬字39 色51 交53,63,64 | I-010 |
 | 079 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftWorkspacePanel.Terrain.cs` | 编辑器 UI | 已扫 交33,44 | — |
 | 080 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/Search/LeftTerrainPanel.Search.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 081 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Entries.cs` | 编辑器 UI | 已扫 钮12,14,17,23,43 排15,17,33,35,39,44 色15 交18,19,20,46,48 字26 | —  R10-D04-B-02 |
+| 081 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Entries.cs` | 编辑器 UI | 已扫 钮12,14,17,23,43 排15,17,33,35,39,44 色15 交18,19,20,46,48 字26 | —  R10-D04-B-02 R10-D04-E-02 |
 | 082 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.Graphics.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 083 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylCompositePreview.cs` | 编辑器 UI | 已扫 排12 | — |
 | 084 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylModelPreview.cs` | 编辑器 UI | 已扫 排19 | — |
@@ -293,7 +293,7 @@
 | 096 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Browse.cs` | 编辑器 UI | 已扫 排14,18,19,23,29,41,50,52,60 色18,23 字21 硬字21 输43,44,45,47,49 交48,51 钮54,55 | — |
 | 097 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.cs` | 编辑器 UI | 已扫 色23,24,50,72,90 排25,26,46,49,74 钮72,73 交75 字86,90 硬字86,90 | — |
 | 098 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Preview.cs` | 编辑器 UI | 已扫 排15,43,66,67,78 险35,59 色66 交68 | — |
-| 099 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Startup.cs` | 编辑器 UI | 已扫 排14,19,26,36,39,41,49,52,59,60,61 字18,27,50 色18,26,36 硬字18,27,50 钮20,21,22,29,33,39,40,47,57,58 交43,63,64 | —  R10-D04-B-02 |
+| 099 | `src/XYUI/XuanYu.Editor.UI/Project/WorkspaceCenter/ProjectWorkspaceCenter.Startup.cs` | 编辑器 UI | 已扫 排14,19,26,36,39,41,49,52,59,60,61 字18,27,50 色18,26,36 硬字18,27,50 钮20,21,22,29,33,39,40,47,57,58 交43,63,64 | —  R10-D04-B-02 R10-D04-E-02 |
 | 100 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightInspectorSnapshot.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 101 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightObjectHeader.cs` | 编辑器 UI | 已扫 排14,15,21,22,24,30,39 色23,33,34,53,66 字33,34,48,54,55,65 硬字33,34,65 交58 | I-015 |
 | 102 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPreviewInspector.cs` | 编辑器 UI | 已扫 排79,83 字81 硬字81 | — |
@@ -406,7 +406,7 @@
 | 208 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutInput.cs` | 编辑器 UI | 已扫 输14 | — |
 | 209 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutPreferences.cs` | 编辑器 UI | 已扫 险91 | — |
 | 210 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.cs` | 编辑器 UI | 已扫 排13,14,16,18,38,42,43,46,48,58,81 色14,20,37,46,76 输16 字20 硬字20 钮35,37,41,58,59,73 交36,37,61,62,63,74,75 | — |
-| 211 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.Visuals.cs` | 编辑器 UI | 已扫 排12,16,17,25,26,37,38,43,46 色12,17,24,31,36,37,43,46 字31 硬字31 钮41,43,44 交48 | —  R10-D04-B-02 |
+| 211 | `src/XYUI/XuanYu.Editor.UI/Top/Shortcuts/ShortcutSettingsDialog.Visuals.cs` | 编辑器 UI | 已扫 排12,16,17,25,26,37,38,43,46 色12,17,24,31,36,37,43,46 字31 硬字31 钮41,43,44 交48 | —  R10-D04-B-02 R10-D04-E-02 |
 | 212 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.cs` | 编辑器 UI | 已扫 交29,34 | — |
 | 213 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Items.cs` | 编辑器 UI | 已扫 交18,19,20,21,22,23,46 | — |
 | 214 | `src/XYUI/XuanYu.Editor.UI/Top/Simulation/SimulationMenu.Random.cs` | 编辑器 UI | 已扫 排17,28,30,41 输19,52 色23,24 钮25,26,34,35,36,37 交27,38,39,40 险66 | — |
@@ -557,7 +557,7 @@
 | 359 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.History.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 360 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Controls/XyvPanel.Layers.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 361 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Drag.cs` | 编辑器 UI | 已扫 交24,25,26,30,39,60 输32 排55,57,73,81,85 色71,86,92 | — |
-| 362 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Rows.cs` | 编辑器 UI | 已扫 排34,35,40,58,61,62 交53,64,65 钮56,60,61,62 色58,59 | —  R10-D04-B-02 |
+| 362 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Rows.cs` | 编辑器 UI | 已扫 排34,35,40,58,61,62 交53,64,65 钮56,60,61,62 色58,59 | —  R10-D04-B-02 R10-D04-E-02 |
 | 363 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvLayerManagementProbe.cs` | 编辑器 UI | 已扫 险27 排38 | — |
 | 364 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerFocus.cs` | 编辑器 UI | 已扫 钮10,14,15,18,21,37 交19,22,23,24 | —  R10-I01  R10-D04-B-01 |
 | 365 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerToolbar.cs` | 编辑器 UI | 已扫 排12,13,14,24,25,31 色13,15,25 字15 硬字15 钮21,22,29,35,36,45 交37 | —  R10-I01 |
@@ -707,7 +707,7 @@
 | 509 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Forms/XylPanel.FormSync.cs` | 编辑器 UI | 已扫 险22 | — |
 | 510 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Forms/XylPanel.LegacyAutoSave.cs` | 编辑器 UI | 已扫 输8 交10,11 险23 | — |
 | 511 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCardLayout.cs` | 编辑器 UI | 已扫 排11,12,14,15,19,23,24,26,28,29,31,34,37,39,40,53 字33,49,50,61 硬字49,50,61 交52,63 色57,61 | — |
-| 512 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCards.cs` | 编辑器 UI | 已扫 排16,17,25,27,28,32,39,41,52 色27,31,41,42 钮36,38 交43 输52 | —  R10-D04-B-02 |
+| 512 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCards.cs` | 编辑器 UI | 已扫 排16,17,25,27,28,32,39,41,52 色27,31,41,42 钮36,38 交43 输52 | —  R10-D04-B-02 R10-D04-E-02 |
 | 513 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphLayout.cs` | 编辑器 UI | 已扫 排14 | — |
 | 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | 已扫 排22,38,41,42,57,58,59,60,61,63,64,67,70,73,75 字23,42,61,66,72,82 色23,61,71,75,81 硬字23,42,66,72,82 钮37,59,62 输41 交44,45,46,68 险81 | — |
 | 515 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Persistence/XylMathPanel.AutoSave.cs` | 编辑器 UI | 已扫 险25 | — |
@@ -1628,3 +1628,11 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - D04: 0614688 本地 Release 与三项几何测试 PASS；后续提交未重跑，主题 GUI 待 H。
 - D05: 当前树 751 个 C# 文件，索引 754 条稳定记录，缺失 3，历史路径/多余 6。仅路径覆盖核对，不等于全维度审计。
 - E/F/G/H 尚未收官；Gallery 待 G 同步；不得以本记录代替最终验收。
+
+
+### R10-D04-E-02 | Local scan closure
+
+- Local HEAD bfa60058 scan exit 0: 12 direct parse calls (9 static brand, 2 dynamic document, 1 public parser); no remaining repeated static command parsing identified.
+- Seven local path constructors reviewed: five migrated to shared renderer, timeline PathIcon and filled selection check retained with cached geometry. Menu Add/Close now share public paths; internal symbol dispatch retained.
+- Numeric step calls verified: Add/Minus only. D03 scan has no confirmed visible character command icon remaining. Scope is supplied scan, not proof against all possible characters.
+- Release and GUI pending.

@@ -42,9 +42,8 @@ internal static partial class ShortcutSettingsDialog
     {
         var button = new Button { Width = 32, Background = EditorTheme.TabIdle, Foreground = EditorTheme.TextSub };
         EditorControlStyles.ApplyButton(button);
-        button.Content = new Avalonia.Controls.Shapes.Path { Data = EditorSvgGeometry.Parse("M13 5A6 6 0 1 0 14 10 M9 5H14V1"),
-            Width = 14, Height = 14, Stretch = Stretch.Uniform, Stroke = EditorTheme.TextSub,
-            StrokeThickness = 1.4, StrokeLineCap = PenLineCap.Round, IsHitTestVisible = false };
+        button.Content = EditorIconGlyphs.Create(EditorIconPaths.Rotate, 14, EditorTheme.TextSub, 1.4);
+        EditorToolStyles.TrackGlyph(button);
         Avalonia.Automation.AutomationProperties.SetName(button, "恢复默认快捷键");
         return button;
     }

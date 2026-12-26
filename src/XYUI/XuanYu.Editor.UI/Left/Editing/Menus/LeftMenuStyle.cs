@@ -27,9 +27,9 @@ internal static class LeftMenuStyle
         {
             Data = EditorSvgGeometry.Parse(symbol switch
             {
-                "＋" => "M8 2 V14 M2 8 H14",
+                "＋" => EditorIconPaths.Add,
                 "✎" => "M3 11 L11 3 L13 5 L5 13 L2 14 Z",
-                "×" => "M3 3 L13 13 M13 3 L3 13",
+                "×" => EditorIconPaths.Close,
                 _ => "M8 1 L14 4.5 V11.5 L8 15 L2 11.5 V4.5 Z " +
                      "M2 4.5 L8 8 L14 4.5 M8 8 V15"
             }),

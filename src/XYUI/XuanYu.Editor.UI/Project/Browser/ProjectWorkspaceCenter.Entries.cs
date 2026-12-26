@@ -11,11 +11,9 @@ internal sealed partial class ProjectWorkspaceCenter
 {
     private Button ViewButton(bool tiles, string label, string geometry)
     {
-        var button = new Button { Content = new Avalonia.Controls.Shapes.Path { Data = EditorSvgGeometry.Parse(geometry),
-            Width = 14, Height = 14, Stretch = Stretch.Uniform, Stroke = _tiles == tiles ? EditorTheme.Accent : EditorTheme.TextMain,
-            StrokeThickness = 1.2 } };
+        var button = new Button { Content = EditorIconGlyphs.Create(geometry, 14, _tiles == tiles ? EditorTheme.Accent : EditorTheme.TextMain, 1.2) };
         EditorControlStyles.ApplyButton(button); button.Width = 28; button.Padding = new Thickness(0);
-        EditorToolStyles.Paint(button, _tiles == tiles); ToolTip.SetTip(button, label);
+        EditorToolStyles.TrackGlyph(button); EditorToolStyles.Paint(button, _tiles == tiles); ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);
         button.Click += (_, _) => { _tiles = tiles; Refresh(); }; return button;
     }
