@@ -23,8 +23,12 @@ public static class EditorIconPaths
     public const string KeyCopy = "M8 2L14 8L8 14L2 8Z M16 10L22 16L16 22L10 16Z";
     public const string KeyPaste = "M3 4H8 M16 4H21V22H3V4 M8 2H16V6H8Z M12 9L17 14L12 19L7 14Z";
     public const string Isolate = "M2 7V2H7 M17 2H22V7 M22 17V22H17 M7 22H2V17 M6 12L12 8L18 12L12 16Z";
-    public const string AddInput = "M12 3H22V21H12 M2 12H17 M12 7L17 12L12 17 M4.5 0.5V7.5 M1 4H8";
-    public const string AddOutput = "M2 3H12V21H2 M7 12H22 M17 7L22 12L17 17 M21 0V6 M18 3H24";
+    internal const string AddInputOutline = "M12 3H22V21H12 M2 12H17 M12 7L17 12L12 17";
+    internal const string AddInputPlus = "M4.5 0.5V7.5 M1 4H8";
+    public const string AddInput = AddInputOutline + " " + AddInputPlus;
+    internal const string AddOutputOutline = "M2 3H12V21H2 M7 12H22 M17 7L22 12L17 17";
+    internal const string AddOutputPlus = "M21 0V6 M18 3H24";
+    public const string AddOutput = AddOutputOutline + " " + AddOutputPlus;
     public const string Add = "M8 2V14 M2 8H14";
     public const string Close = "M3 3L13 13 M13 3L3 13";
     public const string File = "M2 1 H10 L14 5 V15 H2 Z M10 1 V5 H14 M5 8 H11 M5 11 H11";

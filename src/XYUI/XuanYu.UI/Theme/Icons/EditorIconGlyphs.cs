@@ -21,15 +21,21 @@ public static class EditorIconGlyphs
             EditorIconPaths.Float => EditorIconPaths.FloatFill,
             EditorIconPaths.Curve => EditorIconPaths.CurveFill,
             EditorIconPaths.Convert => EditorIconPaths.ConvertFill,
-            EditorIconPaths.AddInput => "M4.5 0.5V7.5 M1 4H8",
-            EditorIconPaths.AddOutput => "M21 0V6 M18 3H24",
+            EditorIconPaths.AddInput => EditorIconPaths.AddInputPlus,
+            EditorIconPaths.AddOutput => EditorIconPaths.AddOutputPlus,
             _ => null
         };
         if (fill is null)
             return Shape(data, size, brush, data == EditorIconPaths.Refresh ? 2.3 : stroke, false);
 
         var canvas = new Canvas { Width = 26, Height = 26, IsHitTestVisible = false };
-        var outline = Shape(port ? data[..^(fill.Length + 1)] : data, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
+        string outlineData = data switch
+        {
+            EditorIconPaths.AddInput => EditorIconPaths.AddInputOutline,
+            EditorIconPaths.AddOutput => EditorIconPaths.AddOutputOutline,
+            _ => data
+        };
+        var outline = Shape(outlineData, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
         var solid = Shape(fill, 24, brush, port ? 2.3 : 0, !port);
         foreach (var layer in new[] { outline, solid })
         {
