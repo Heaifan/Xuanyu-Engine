@@ -14,7 +14,7 @@ public static partial class EditorToolStyles
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 44 : 0;
-        button.Padding = toolbar ? new Thickness(2, 1) : new Thickness(6, 0);
+        button.Padding = toolbar ? new Thickness(2, 0) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var icon = EditorIconGlyphs.Create(path, toolbar ? 20 : 16, button.Foreground, toolbar ? 1.5 : 1.3);
@@ -32,7 +32,7 @@ public static partial class EditorToolStyles
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
         button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
-            Spacing = toolbar ? 0 : 4, VerticalAlignment = VerticalAlignment.Center,
+            Spacing = 4, VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);

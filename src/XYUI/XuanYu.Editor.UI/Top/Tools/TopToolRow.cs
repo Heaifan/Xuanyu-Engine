@@ -47,7 +47,7 @@ internal sealed partial class TopToolRow : Border
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
         var strip = CreateScrollableStrip(scroll);
-        var row = new Grid { ColumnDefinitions = new("*,Auto"), Children = { strip } };
+        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Children = { strip } };
         Grid.SetColumn(_globalSimulation, 1);
         row.Children.Add(_globalSimulation); Child = row;
         wb.Project.Changed += RefreshSimulationTimeControls;
@@ -77,7 +77,12 @@ internal sealed partial class TopToolRow : Border
 
     internal static void StyleButton(Button button) => EditorToolStyles.ApplyButton(button);
     private static void AddUnavailable(StackPanel panel, params string[] labels) { foreach (string label in labels) Add(panel, label).IsVisible = false; }
-    private static void Divide(StackPanel panel) => panel.Children.Add(EditorContainerLayout.Divider());
+    private static void Divide(StackPanel panel)
+    {
+        var divider = EditorContainerLayout.Divider();
+        divider.Margin = new Thickness(0);
+        panel.Children.Add(divider);
+    }
 
     internal static Border CreateWorkspaceEntryHost(Control content) => new()
     {
