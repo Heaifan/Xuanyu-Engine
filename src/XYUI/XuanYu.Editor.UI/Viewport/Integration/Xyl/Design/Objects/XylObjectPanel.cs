@@ -37,12 +37,14 @@ internal sealed partial class XylObjectPanel : Grid
         _search.Margin = new Thickness(6, 0, 6, 4);
         _search.BorderBrush = XylExperimentPalette.Object.Border;
         Grid.SetRow(_search, 1); body.Children.Add(_search);
-        var headings = Cells(); headings.Background = XylExperimentPalette.Zebra; headings.MinHeight = 26; headings.Margin = new Thickness(2, 0, 0, 0);
+        var headings = Cells(); headings.Background = XylExperimentPalette.Zebra; headings.MinHeight = 26; headings.Margin = new Thickness(6, 0, 6, 0);
         Cell(headings, Caption("属性名称"), 0); Cell(headings, Caption("类型"), 1);
         Cell(headings, Caption("数值"), 2); Cell(headings, Caption("单位"), 3);
         Grid.SetRow(headings, 2); body.Children.Add(headings);
         var scroll = EditorInspectorStyles.Scroll(_rows);
+        scroll.Margin = new Thickness(6, 0, 6, 0);
         Grid.SetRow(scroll, 3); body.Children.Add(scroll);
+        _empty.Margin = new Thickness(6, 0, 6, 0);
         Grid.SetRow(_empty, 3); body.Children.Add(_empty);
         Children.Add(BuildEditorArea(XylWorkspaceVisuals.Pane("对象工作台", "Types/xyl-object", body, XylExperimentPalette.Object)));
         Grid.SetColumn(_sourceSplit, 1); Children.Add(_sourceSplit);
