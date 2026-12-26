@@ -21,13 +21,8 @@ internal sealed partial class XyrWorkflowPanel
         XysReadIcon = Geometry.Parse("M2 3H10V13H2Z M5 8H15 M11 4L15 8L11 12"),
         XysWriteIcon = Geometry.Parse("M6 3H14V13H6Z M1 8H11 M7 4L11 8L7 12"),
         GenericIcon = Geometry.Parse("M2 2H14V14H2Z M5 8H11");
-    private static Control WorkflowGlyph(string geometry, double size = 12) => new Path
-    {
-        Data = Geometry.Parse(geometry), Stroke = EditorTheme.TextSub, StrokeThickness = 1.5,
-        Width = size, Height = size, Stretch = Stretch.Uniform,
-        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-        IsHitTestVisible = false
-    };
+    private static Control WorkflowGlyph(string geometry, double size = 12) =>
+        EditorIconGlyphs.Create(geometry, size, EditorTheme.TextSub, 1.5);
     private static Control WorkflowDots(bool grip)
     {
         if (!grip) return EditorIconGlyphs.Create(EditorIconPaths.More, 16, EditorTheme.TextSub);
