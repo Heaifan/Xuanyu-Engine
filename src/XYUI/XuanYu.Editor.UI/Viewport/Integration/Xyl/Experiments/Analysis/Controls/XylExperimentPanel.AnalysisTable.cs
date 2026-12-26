@@ -17,9 +17,9 @@ internal sealed partial class XylExperimentPanel
             () => { _analysisSplit = false; _analysisPage = 0; RenderResults(); }));
         options.Children.Add(AnalysisButton("按参数组合", _analysisSplit,
             () => { _analysisSplit = true; _analysisPage = 0; RenderResults(); }));
-        options.Children.Add(AnalysisButton("‹ 上一页", false, () => { _analysisPage--; RenderResults(); }));
+        options.Children.Add(ExperimentTool("上一页", EditorIconPaths.Previous, () => { _analysisPage--; RenderResults(); }));
         options.Children.Add(AnalysisLabel($"{_analysisPage + 1} / {pages} · {report.Groups.Count} 组"));
-        options.Children.Add(AnalysisButton("下一页 ›", false, () => { _analysisPage++; RenderResults(); }));
+        options.Children.Add(ExperimentTool("下一页", EditorIconPaths.Next, () => { _analysisPage++; RenderResults(); }));
         tools.Children.Add(options);
         if (report.Groups.Count == 0) { _results.Children.Add(AnalysisLabel("尚无已完成样本。")); return; }
         var groups = report.Groups.Skip(_analysisPage * AnalysisGroupsPerPage).Take(AnalysisGroupsPerPage).ToArray();

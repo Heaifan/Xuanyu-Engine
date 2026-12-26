@@ -221,7 +221,7 @@
 | 024 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.Menu.cs` | 编辑器 UI | 已扫 交30,34,55,58,63,69 | — |
 | 025 | `src/XYUI/XuanYu.Editor.UI/Left/Editing/Menus/LeftSceneTree.UnifiedMenu.cs` | 编辑器 UI | 已扫 交13,15,29,33,41 | — |
 | 026 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.Organization.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 027 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.OrganizationMenu.cs` | 编辑器 UI | 已扫 字32 色32 硬字32 交33 | — |
+| 027 | `src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.OrganizationMenu.cs` | 编辑器 UI | 已扫 字32 色32 硬字32 交33 | — R10-D03-03 |
 | 028 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Commands.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 029 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.Create.cs` | 编辑器 UI | 已扫 输14,15,16 排14,21,23,27,32 色17,18,27 钮19,20,29,30,31 字28 硬字28 险38,54,68 交44,56,57 | — |
 | 030 | `src/XYUI/XuanYu.Editor.UI/Left/Project/LeftProjectPanel.cs` | 编辑器 UI | 已扫 字16 硬字16 排23,24 交28,29,30,60 险37,72,88 | — |
@@ -562,7 +562,7 @@
 | 364 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerFocus.cs` | 编辑器 UI | 已扫 钮10,14,15,18,21,37 交19,22,23,24 | —  R10-I01  R10-D04-B-01 |
 | 365 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerToolbar.cs` | 编辑器 UI | 已扫 排12,13,14,24,25,31 色13,15,25 字15 硬字15 钮21,22,29,35,36,45 交37 | —  R10-I01 |
 | 366 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvTimelineView.Visibility.cs` | 编辑器 UI | 已扫 排13,70 色71,73 | — |
-| 367 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs` | 编辑器 UI | 已扫 排12,13,21,26,65,70 钮14,23,33,67,69,77,80 交23,35 色25,26 输65 | — |
+| 367 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs` | 编辑器 UI | 已扫 排12,13,21,26,65,70 钮14,23,33,67,69,77,80 交23,35 色25,26 输65 | — R10-D03-03 |
 | 368 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/LayerImport/XyvPanel.SourceLayer.cs` | 编辑器 UI | 已扫 输14 排17,18,24,57,58,59,68 色17,25,60,61,69 钮26,27,28,54,56 交43,44,62,63 险91 | — |
 | 369 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvCodeLine.cs` | 编辑器 UI | 已扫 色12,13,14,15,21,26,32,34,36,40,44 硬色14 排18,22,35,37,38,40 字20,33 | — |
 | 370 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.LivePreview.cs` | 编辑器 UI | 已扫 输20 险44 | — |
@@ -644,7 +644,7 @@
 | 446 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisLegend.cs` | 编辑器 UI | 已扫 硬色11,16,19,24 色16,19,24,47 排36,38,39,46,47 钮38,40 交49 | — |
 | 447 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisPlotTools.cs` | 编辑器 UI | 已扫 钮11,12,13,14,22 交15,17,18,19,24 | — |
 | 448 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisSelection.cs` | 编辑器 UI | 已扫 排20,29,30,42 输21,23 交26,27 钮31,41,43 | — |
-| 449 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisTable.cs` | 编辑器 UI | 已扫 钮16,18,20,22 输48,54 排75,82 交79 字80 硬字80 色81,82,83 | — |
+| 449 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisTable.cs` | 编辑器 UI | 已扫 钮16,18,20,22 输48,54 排75,82 交79 字80 硬字80 色81,82,83 | — R10-D03-03 |
 | 450 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Execution.cs` | 编辑器 UI | 已扫 险8,14,39 | — |
 | 451 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.History.cs` | 编辑器 UI | 已扫 钮12,34,36,38,42,46 排19,32,51,52 交22 险30,66 输32 色51 | — |
 | 452 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.MatchReason.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -1494,7 +1494,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 | 编号 | 路径 | 归属 | 专项状态 | 问题 |
 |---|---|---|---|---|
-| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 |
+| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 |
 | 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
@@ -1593,3 +1593,10 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - User approved A port design; shared AddInput/AddOutput geometry revised, math graph commands use public icons. Numeric step, toolbar scroll, experiment zoom and workflow command labels updated.
 - Changed files: src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs, src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Inspector.cs, src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs.
 - Remaining scan candidates and gallery/manifest synchronization pending; Release and GUI pending.
+
+
+### R10-D03-03 | Page and organization command glyphs
+
+- XYV page add/delete, experiment pagination and organization selection checkmark use shared glyphs; callbacks retained.
+- Files: src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.OrganizationMenu.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisTable.cs, src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs.
+- Release and GUI pending; remaining character scan candidates not closed.

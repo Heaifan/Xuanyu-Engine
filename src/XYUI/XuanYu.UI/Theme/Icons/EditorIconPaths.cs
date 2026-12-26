@@ -79,6 +79,7 @@ public static class EditorIconPaths
     public const string Pause = "M4 2H7V14H4Z M10 2H13V14H10Z";
     public const string Step = "M3 2L11 8L3 14Z M12 2H14V14H12Z";
     public const string Minus = "M2 8H14";
+    public const string CheckMark = "M3 8L6 11L13 4";
     public const string Check = Stop + " M5 8L7 10L11 6";
     public const string Info = "M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1 M8 7V12 M8 4V4.5";
     public const string Maximize = "M2 2H14V14H2Z";

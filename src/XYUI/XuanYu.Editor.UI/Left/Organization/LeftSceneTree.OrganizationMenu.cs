@@ -29,7 +29,7 @@ internal sealed partial class LeftSceneTree
                 menu.Items.Add(LeftMenuStyle.Divider());
             var choice = LeftMenuStyle.Item(option.Name, "↳");
             if (option.Id == info.ParentId)
-                choice.Icon = new TextBlock { Text = "✓", Foreground = EditorTheme.Accent, FontSize = 13 };
+                choice.Icon = EditorIconGlyphs.Create(EditorIconPaths.CheckMark, 13, EditorTheme.Accent);
             choice.Click += (_, _) => _scene.SetOrganizationParent(child, option.Id);
             menu.Items.Add(choice);
         }
