@@ -20,8 +20,8 @@ internal sealed partial class XylObjectPanel
         }
         if (!_experimentCopy)
         {
-            Tool("保存 Ctrl+S", EditorIconPaths.Save, SaveSelected);
-            Tool("另存为", EditorIconPaths.SaveAs, SaveSelectedAs);
+            Tool("保存 Ctrl+S", EditorIconPaths.Save, SaveSelected, toolbar: true);
+            Tool("另存为", EditorIconPaths.SaveAs, SaveSelectedAs, toolbar: true);
             var create = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
                 Children = { new TextBlock { Text = "新建对象", VerticalAlignment = VerticalAlignment.Center }, EditorSelectionGlyphs.CreateDropDownIcon() } } };
             TopToolRow.StyleButton(create);
