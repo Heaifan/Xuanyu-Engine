@@ -33,7 +33,10 @@ internal static class TopWindowChrome
 
     private static Button Button(string content, string label, Action action)
     {
-        var button = new Button { Content = EditorIconGlyphs.Create(content, 12, EditorTheme.TextSub) };
+        Control glyph = content == EditorIconPaths.Minus
+            ? new Border { Width = 12, Height = 2, CornerRadius = new CornerRadius(1), Background = EditorTheme.TextSub }
+            : EditorIconGlyphs.Create(content, 12, EditorTheme.TextSub);
+        var button = new Button { Content = glyph };
         EditorControlStyles.ApplyButton(button);
         EditorGhostButtonStyle.Apply(button);
         button.Width = button.MinWidth = 32;
