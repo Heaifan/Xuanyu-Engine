@@ -157,3 +157,11 @@ G06-V2-C VectorEdit; G07-V2-B VectorAnimation; G08-B NewElement; G09-B Focus (so
 ### H-R02-E01 | Approved geometry gallery sync
 
 All ten H-R02 command cards synchronized from EditorIconPaths at 6f841b60; 7 existing cards refreshed and 3 missing cards added. Focus solid overlay preserved. Static design preview at 1.65 design units, not runtime stroke evidence. Global production caller audit and acceptance remain pending.
+
+
+### R10-H-R02-F07 | Final toolbar caller audit and shared sizing alignment
+
+- User local audit at HEAD 9be704f9: three EditorCodeStyles.Toolbar() hosts; XYS file command toolbar used 28 DIP buttons with 16 DIP glyphs; source editor command buttons used the same 28/16 DIP local sizing. Local ToolGlyph callers in XYS are semantic illustrations/type indicators (empty-state cards, enum/struct identity, property notes), not duplicate public command glyphs.
+- XYR branch/output/absolute/read/write/generic node geometry and time-event glyphs remain domain-specific. XYV source view/edit state glyphs remain distinct. No forced substitutions were made.
+- Updated EditorCodeStyles.Icon and XysPanel.BuildFileCommands to call EditorToolStyles.Configure(toolbar: true, iconOnly: true), adopting the frozen 36 DIP button, 12 DIP glyph in a 16 DIP slot, 6x2 DIP padding and shared state tracking. Existing paths, actions, tooltips and accessibility labels retained. Compact XYS context-action factories and standalone ApplyIcon remain unchanged.
+- Commits: 2f20828c (EditorCodeStyles); 7a1fae98 (XYS file toolbar). Source-only; Release, automated gates and GUI review pending. Do not infer visual acceptance from commit success.
