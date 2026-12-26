@@ -12,7 +12,7 @@ internal sealed partial class ProjectWorkspaceInspector : Border
 {
     private readonly Workbench _wb;
     private readonly LeftProjectPanel _commands;
-    private readonly StackPanel _body = new() { Spacing = EditorSpacing.InspectorRowGap };
+    private readonly StackPanel _body = EditorInspectorStyles.CreateBody();
     private readonly TextBlock _header = WorkspacePanelHeader.CreateLabel("项目属性");
 
     internal ProjectWorkspaceInspector(Workbench wb, LeftProjectPanel commands)
@@ -21,7 +21,7 @@ internal sealed partial class ProjectWorkspaceInspector : Border
         Background = EditorTheme.PanelBg; BorderBrush = EditorTheme.Border;
         BorderThickness = new Thickness(1); CornerRadius = EditorControlStyles.Radius;
         var grid = new Grid { RowDefinitions = new("Auto,*") };
-        var scroll = new ScrollViewer { Content = _body };
+        var scroll = EditorInspectorStyles.Scroll(_body);
         grid.Children.Add(WorkspacePanelHeader.Create(_header)); Grid.SetRow(scroll, 1); grid.Children.Add(scroll);
         Child = grid; commands.ResourceSelectionChanged += Refresh; Refresh();
     }
