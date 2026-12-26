@@ -41,7 +41,8 @@ public static class EditorIconPaths
     internal const string SmoothGroundFill = "M3.2 3A1.8 1.8 0 1 0 6.8 3A1.8 1.8 0 1 0 3.2 3Z M17.2 3A1.8 1.8 0 1 0 20.8 3A1.8 1.8 0 1 0 17.2 3Z M3.2 13A1.8 1.8 0 1 0 6.8 13A1.8 1.8 0 1 0 3.2 13Z M17.2 13A1.8 1.8 0 1 0 20.8 13A1.8 1.8 0 1 0 17.2 13Z";
     public const string Constant = "M7 4H4V20H7 M17 4H20V20H17 M15 8Q8 5 8 12Q8 19 15 16";
     public const string Integer = "M8 3L6 21 M16 3L14 21 M3 9H21 M2 15H20";
-    public const string Float = "M8 3L6 21 M16 3L14 21 M3 9H21 M2 15H20";
+    // Distinct path text selects the float overlay without changing the base geometry.
+    public const string Float = "M8 3L6 21 M16 3L14 21 M3 9H21 M2 15L20 15";
     internal const string FloatFill = "M21.1 20A1.9 1.9 0 1 0 24.9 20A1.9 1.9 0 1 0 21.1 20Z";
     public const string Boolean = "M10 5A7 7 0 1 0 10 19A7 7 0 1 0 10 5 M15 5A7 7 0 1 0 15 19A7 7 0 1 0 15 5";
     public const string String = "M6 3H2V21H6 M18 3H22V21H18 M8 8H10V11L8 14 M14 8H16V11L14 14";
