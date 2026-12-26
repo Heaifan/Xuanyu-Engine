@@ -15,7 +15,7 @@ internal sealed partial class XyvPanel
     private Button? _soloLayerButton;
     private void ConfigureVectorFocus(Panel bar)
     {
-        ConfigureTopButton(_focusVector, "聚焦", "M1 5 V1 H5 M11 1 H15 V5 M15 11 V15 H11 M5 15 H1 V11 M5 5 H11 V11 H5 Z");
+        ConfigureTopButton(_focusVector, "聚焦", EditorIconPaths.Focus);
         _focusVector.Click += (_, _) => { _vectorFocusEnabled = !_vectorFocusEnabled; ApplyLayerFocus(); };
         bar.Children.Add(_focusVector);
         ConfigureTopButton(_soloVector, "隔离", EditorIconPaths.Isolate);

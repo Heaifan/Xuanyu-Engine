@@ -13,6 +13,9 @@ public static class EditorIconPaths
     internal const string SculptFill = "M10 11L18 2Q20 0 22 2Q24 4 22 6L13 14Z";
     public const string Sky = "M6 11A5 5 0 0 1 16 11 M11 2V4 M3 5L5 7 M19 5L17 7 M5 21A4 4 0 0 1 5 13A5 5 0 0 1 14 12A4.5 4.5 0 1 1 18 21Z";
     public const string Engineering = "M2 19H22 M4 19V11H20V19 M4 11L12 4L20 11 M8 19V14 M16 19V14 M12 4V1";
+    public const string VectorEdit = "M3 21L8 3L21 15Z M3 21L13 11";
+    public const string Focus = "M2 8V2H8 M16 2H22V8 M22 16V22H16 M8 22H2V16 M8 8H16V16H8Z";
+    public const string NewElement = "M3 3H21V21H3Z M12 7V17 M7 12H17";
     public const string VectorAnimation = "M3 19C3 5 16 19 16 5 M3 19V10 M16 5H9 M1 17H5V21H1Z M14 3H18V7H14Z M15 14L22 18L15 22Z";
     public const string Refresh = "M20 9A8.5 8.5 0 0 0 5 6L3 9 M3 3V9H9 M4 15A8.5 8.5 0 0 0 19 18L21 15 M15 15H21V21";
     public const string Rotate = "M20 7A9 9 0 1 0 21 16 M20 2V7H15";

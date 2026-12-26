@@ -14,7 +14,7 @@ internal sealed partial class XyvPanel
             button.Click += (_, _) => Run(action); bar.Children.Add(button); return button;
         }
         Tool("新建", EditorIconPaths.NewFile, AddBlankPage);
-        Tool("新建元素", "M2 2H14V14H2Z M8 5V11 M5 8H11",
+        Tool("新建元素", EditorIconPaths.NewElement,
             () => CreateSymbolPage(XuanYu.Editor.Xyv.SymbolDocumentKind.Primitive, XuanYu.Editor.Xyv.VectorAssetLibrary.Elements));
         Tool("新建组合", EditorIconPaths.Group,
             ()=>CreateSymbolPage(XuanYu.Editor.Xyv.SymbolDocumentKind.Composite, XuanYu.Editor.Xyv.VectorAssetLibrary.Composites));

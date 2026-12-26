@@ -556,7 +556,7 @@
 | 361 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Drag.cs` | 编辑器 UI | 已扫 交24,25,26,30,39,60 输32 排55,57,73,81,85 色71,86,92 | — |
 | 362 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/List/XyvLayerList.Rows.cs` | 编辑器 UI | 已扫 排34,35,40,58,61,62 交53,64,65 钮56,60,61,62 色58,59 | —  R10-D04-B-02 R10-D04-E-02 |
 | 363 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvLayerManagementProbe.cs` | 编辑器 UI | 已扫 险27 排38 | — |
-| 364 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerFocus.cs` | 编辑器 UI | 已扫 钮10,14,15,18,21,37 交19,22,23,24 | —  R10-I01  R10-D04-B-01 |
+| 364 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerFocus.cs` | 编辑器 UI | 已扫 钮10,14,15,18,21,37 交19,22,23,24 | —  R10-I01  R10-D04-B-01 R10-H-R02-D01 |
 | 365 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvPanel.LayerToolbar.cs` | 编辑器 UI | 已扫 排12,13,14,24,25,31 色13,15,25 字15 硬字15 钮21,22,29,35,36,45 交37 | —  R10-I01 |
 | 366 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvTimelineView.Visibility.cs` | 编辑器 UI | 已扫 排13,70 色71,73 | — |
 | 367 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs` | 编辑器 UI | 已扫 排12,13,21,26,65,70 钮14,23,33,67,69,77,80 交23,35 色25,26 输65 | — R10-D03-03 |
@@ -568,12 +568,12 @@
 | 374 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvCurveView.ContextMenu.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 375 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.KeyMenu.cs` | 编辑器 UI | 已扫 交20 | — |
 | 376 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.TimeInput.cs` | 编辑器 UI | 已扫 钮20,31 排21,30,33 交23,24,42,43,56,57,58 输30 | — |
-| 377 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.Toolbar.cs` | 编辑器 UI | 已扫 钮7,11,13,21,23,26,27,30,33,34,39,45,46,48 交14,22,24,28,31,34,46 | —  R10-I01 |
+| 377 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvPanel.Toolbar.cs` | 编辑器 UI | 已扫 钮7,11,13,21,23,26,27,30,33,34,39,45,46,48 交14,22,24,28,31,34,46 | —  R10-I01 R10-H-R02-D01 |
 | 378 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Workspace/XyvTimelineView.ContextMenu.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 379 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvGrid.cs` | 编辑器 UI | 已扫 色9,10 排15,16,17,18 | — |
 | 380 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.cs` | 编辑器 UI | 已扫 钮17,19,20,22,83,84 输18 排18,23,24,26 色36 交42,43,84 险90 | — |
 | 381 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Files.cs` | 编辑器 UI | 已扫 险18 | — |
-| 382 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Layout.cs` | 编辑器 UI | 已扫 排11,12,15,18,19,20,21,22,36,47,48,50,59,65,69,70,71,72,85 钮38,39,86 色81,85 字84 硬字84 | —  R10-I01 |
+| 382 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Layout.cs` | 编辑器 UI | 已扫 排11,12,15,18,19,20,21,22,36,47,48,50,59,65,69,70,71,72,85 钮38,39,86 色81,85 字84 硬字84 | —  R10-I01 R10-H-R02-D01 |
 | 383 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/XyvPanel.Properties.cs` | 编辑器 UI | 已扫 交29,30 输31,32,59 排31,33,67,72 字64 硬字64 色65 | — |
 | 384 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ExternalDrop/EditorWindow.DropResources.cs` | 编辑器 UI | 已扫 钮27 排29 | — |
 | 385 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Workspace/ExternalDrop/EditorWindow.ExternalDrop.cs` | 编辑器 UI | 已扫 险55 | — |
@@ -1488,7 +1488,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 | 编号 | 路径 | 归属 | 专项状态 | 问题 |
 |---|---|---|---|---|
-| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 R10-H-R02-A |
+| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 R10-H-R02-A R10-H-R02-D01 |
 | 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-H-R01 R10-H-R02-B |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
@@ -1709,3 +1709,8 @@ G01–G03 C approved; G04/G05 save family derived from C badge style. Shared com
 ### H-R02-B | Toolbar padding and production path migration
 
 TopBar second row and TopToolRow 44 DIP, vertical padding 4 DIP. Project dock four commands and XYS browser three commands migrated; XYL object/experiment save-as and experiment import/export/stop/check and row delete migrated. Layered stroke follows caller. XYV specialized geometry and Gallery pending. Tests updated for revised paths; execution pending.
+
+
+### H-R02-D01 | XYV toolbar glyph migration
+
+VectorEdit, Focus and NewElement centralized; three XYV production callers migrated. Existing command behavior preserved. Release/GUI pending.
