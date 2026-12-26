@@ -35,7 +35,7 @@ internal sealed partial class EditorChoicePopup
         row.Children.Add(glyph); Grid.SetColumn(labels, 1); row.Children.Add(labels);
         if (current)
         {
-            var check = new PathIcon { Data = Geometry.Parse("M0 4 L2 2 L5 5 L10 0 L12 2 L5 9 Z"),
+            var check = new PathIcon { Data = EditorSvgGeometry.Parse("M0 4 L2 2 L5 5 L10 0 L12 2 L5 9 Z"),
                 Width = 12, Height = 12, Foreground = EditorTheme.Accent };
             Grid.SetColumn(check, 2); row.Children.Add(check);
         }
