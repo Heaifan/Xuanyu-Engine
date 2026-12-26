@@ -37,7 +37,7 @@ internal sealed partial class XysPanel
         {
             _document.Edit(root => XysV2Edits.AddProperty(XysResourceEdits.Resource(root, "components", componentId), id));
             SelectAttachedProperty(componentId, id, entityContext);
-        }, () => CreateContextProperty(componentId, entityContext), "＋ 新建属性…",
+        }, () => CreateContextProperty(componentId, entityContext), "新建属性…",
             "没有可添加的独立属性。", ComponentEditNote(componentId));
     });
 

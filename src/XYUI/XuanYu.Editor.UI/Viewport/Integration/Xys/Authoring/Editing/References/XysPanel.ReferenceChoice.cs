@@ -10,8 +10,7 @@ internal sealed partial class XysPanel
             .Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var choices = entries.Select((e, i) => (Name: e.Label, Path: duplicate.Contains(e.Label)
             ? ReferenceChoiceDetail(e.Id, i) : null)).ToList();
-        if (createLabel is not null) choices.Add((createLabel, null));
-        var choice = EditorAssetChoices.Create(choices);
+        var choice = EditorAssetChoices.Create(choices, createLabel);
         choice.SelectedIndex = selected;
         return choice;
     }

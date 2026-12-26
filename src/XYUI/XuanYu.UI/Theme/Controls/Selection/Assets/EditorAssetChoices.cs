@@ -9,14 +9,15 @@ namespace XuanYu.Editor.UI;
 
 public static class EditorAssetChoices
 {
-    private sealed record Entry(string Name, string? Path)
+    private sealed record Entry(string Name, string? Path, bool IsCommand)
     {
         public override string ToString() => Name;
     }
 
-    public static ComboBox Create(IEnumerable<(string Name, string? Path)> assets)
+    public static ComboBox Create(IEnumerable<(string Name, string? Path)> assets, string? createLabel = null)
     {
-        var entries = assets.Select(a => new Entry(a.Name, a.Path)).ToArray();
+        var items = assets.Select(a => new Entry(a.Name, a.Path, false));
+        var entries = (createLabel is null ? items : items.Append(new Entry(createLabel, null, true))).ToArray();
         var combo = new ComboBox { ItemsSource = entries, SelectedIndex = entries.Length == 0 ? -1 : 0 };
         EditorSelectionStyles.ApplyCombo(combo);
         combo.ItemTemplate = new FuncDataTemplate<Entry>((entry, _) =>
@@ -26,9 +27,7 @@ public static class EditorAssetChoices
             var detail = new TextBlock { Text = entry.Path, FontSize = 10,
                 Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis, IsVisible = false };
             var text = new StackPanel { Spacing = 2, Margin = new Thickness(0, 2), Children = { label, detail } };
-            var icon = new Avalonia.Controls.Shapes.Path { Data = EditorSvgGeometry.Parse(EditorIconPaths.File),
-                Width = 14, Height = 14, Stroke = EditorTheme.TextSub, StrokeThickness = 1.3,
-                StrokeLineCap = PenLineCap.Round, Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+            var icon = EditorIconGlyphs.Create(entry.IsCommand ? EditorIconPaths.Add : EditorIconPaths.File, 14, EditorTheme.TextSub, 1.3);
             var row = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 6, Children = { icon, text } };
             Grid.SetColumn(text, 1);
             ToolTip.SetTip(row, entry.Path ?? entry.Name);

@@ -41,7 +41,7 @@ internal sealed partial class XysPanel
     {
         var entries = _document.Package.Components.Where(p => !excluded.Contains(p.Key))
             .Select(p => (Id: p.Key, Label: p.Value.Name)).ToArray();
-        ChooseContextResource("选择组件", entries, apply, create, "＋ 新建组件…",
+        ChooseContextResource("选择组件", entries, apply, create, "新建组件…",
             "没有可添加的组件，请先创建组件定义。");
     }
     private void EditMember(bool adding, bool batch = true) => Run(() =>

@@ -794,10 +794,10 @@
 | 596 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.cs` | 编辑器 UI | 已扫 排17,18,20,21,55,56,57,58,59,64 交18,50 输20,30 色21,29,59,71 险76 | — |
 | 597 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.Preview.cs` | 编辑器 UI | 已扫 险19,21,23 | — |
 | 598 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/XyrWorkflowPanel.Registry.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 599 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/References/XysPanel.ReferenceChoice.cs` | 编辑器 UI | 已扫 输11,18 排21,22,35 字39 硬字39 色40 | — |
+| 599 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/References/XysPanel.ReferenceChoice.cs` | 编辑器 UI | 已扫 输11,18 排21,22,35 字39 硬字39 色40 | — R10-D03-05 |
 | 600 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/ValueTypes/XysPanel.ValueTypeInspector.cs` | 编辑器 UI | 已扫 排19,32,38,43 色41 | — |
 | 601 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/ValueTypes/XysPanel.ValueTypeTable.cs` | 编辑器 UI | 已扫 排20,21,26,28,34,41,42,43,45,49,51,52,56,58,65,74,88 色20,21,38,41,42,44,46,47,51,78,79,80,81,82,83,88 字26 硬字26 | D-007 |
-| 602 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.ContextResources.cs` | 编辑器 UI | 已扫 排13 | — |
+| 602 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.ContextResources.cs` | 编辑器 UI | 已扫 排13 | — R10-D03-05 |
 | 603 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.EntryForm.cs` | 编辑器 UI | 已扫 输13,28,33,51,54,56,62 排13,14,61 色62 钮65,71,73 险68 | —  R10-I01  R10-D04-B-01 |
 | 604 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Import.cs` | 编辑器 UI | 已扫 输16,18,48 字21 硬字21 钮22,23,73,84 排24,27,28,29 色36,43,66,82 险41,64,82 交50 | — |
 | 605 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Authoring/Editing/XysPanel.Inspector.cs` | 编辑器 UI | F04-03：属性 JSON TextBox 移除 FontSize=12 局部覆盖，继承公共 Body；Enter 提交与 JSON 解析保持 | I-049 |
@@ -813,7 +813,7 @@
 | 615 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/ViewportSharedHost.XysDeployment.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 616 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/XysPanel.Deployment.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 617 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Deployment/XyvPanel.XysDeployment.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 618 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Assembly.cs` | 编辑器 UI | 已扫 输54,55 排54,56 | — |
+| 618 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Assembly.cs` | 编辑器 UI | 已扫 输54,55 排54,56 | — R10-D03-05 |
 | 619 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Presentation.cs` | 编辑器 UI | 已扫 险20 钮22,23 交23,35 排24,36,41,67 色38,39 输65,66 | — |
 | 620 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.TemplateInspector.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 621 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Resources/Templates/XysPanel.Templates.cs` | 编辑器 UI | 已扫 排29,36,38,42 色35,37,38,41 | — |
@@ -1385,7 +1385,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 744 | `src/XYUI/XuanYu.Editor.UI/Theme/Foundation/EditorThemeManager.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 745 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/ThemeMenu.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 746 | `src/XYUI/XuanYu.UI/Theme/Controls/EditorControlStyles.Button.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
-| 747 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/Assets/EditorAssetChoices.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | —  R10-I01  R10-D04-B-02 |
+| 747 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/Assets/EditorAssetChoices.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | —  R10-I01  R10-D04-B-02 R10-D03-05 |
 | 748 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorRadioButtonStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 749 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.Popup.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | — |
 | 750 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorToggleSwitchStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
@@ -1614,3 +1614,8 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs`
 - `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs`
 - Release and GUI pending.
+
+
+### R10-D03-05 | XYS create command in asset choices
+
+- Asset choices distinguish command entries from file entries; optional create label appends a shared Add glyph row. XYS property/component creation labels no longer contain character icons. Selection indices and callbacks preserved. Release/GUI pending.
