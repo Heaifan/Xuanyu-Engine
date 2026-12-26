@@ -49,7 +49,7 @@ public static class EditorIconGlyphs
 
     private static Path Shape(string data, double size, IBrush? brush, double stroke, bool filled) => new()
     {
-        Data = StreamGeometry.Parse(data), Width = size, Height = size, Stretch = Stretch.Uniform,
+        Data = EditorSvgGeometry.Parse(data), Width = size, Height = size, Stretch = Stretch.Uniform,
         Stroke = filled ? null : brush, StrokeThickness = stroke,
         Fill = filled ? brush : Brushes.Transparent, Tag = filled,
         StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round,
