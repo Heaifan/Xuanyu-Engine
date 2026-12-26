@@ -1745,3 +1745,8 @@ Local governance at c117fe02: G005 cleared; G003 Editing direct source count 6/5
 ### R10-H-R02-F03 | TopBar host height
 
 GUI screenshots show bottom padding clipped across workspaces. Local scan confirms EditorWindow root fixed at 72 DIP while TopBar rows require 36+44 DIP plus 1 DIP border. Change root first row to Auto; preserve internal row heights, toolbar styles and workspace behavior. GUI and full gates pending.
+
+
+### R10-H-R02-F04 | Toolbar icon-to-frame breathing room
+
+Candidate visual adjustment: shared toolbar buttons increase horizontal content padding from 2 to 6 DIP; glyph drawing size reduces from 16 to 14 DIP and stroke from 1.1 to 0.95 DIP. The 16 DIP icon slot, 36 DIP button height, labels, actions and hit targets remain unchanged. Scope: shared EditorToolStyles Configure(toolbar: true) callers. This is a GUI evaluation candidate, not frozen: compare button-frame clearance, visual weight, label fit and toolbar width in XYA, XYS, XYL, XYR and XYV; retain or revert based on user GUI review. Release/GUI pending.

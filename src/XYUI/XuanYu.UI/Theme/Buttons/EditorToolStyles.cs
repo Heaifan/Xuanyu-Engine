@@ -14,10 +14,10 @@ public static partial class EditorToolStyles
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 36 : 0;
-        button.Padding = toolbar ? new Thickness(2, 0) : new Thickness(6, 0);
+        button.Padding = toolbar ? new Thickness(6, 0) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
-        var icon = EditorIconGlyphs.Create(path, 16, button.Foreground, 1.1);
+        var icon = EditorIconGlyphs.Create(path, 14, button.Foreground, 0.95);
         Control glyph = icon;
         if (toolbar)
         {
