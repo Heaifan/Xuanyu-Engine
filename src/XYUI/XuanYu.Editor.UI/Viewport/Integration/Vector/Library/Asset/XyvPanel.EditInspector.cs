@@ -24,7 +24,7 @@ internal sealed partial class XyvPanel
         var actions=new Grid { ColumnDefinitions=new("*,*,*,*,*,*,*"),RowDefinitions=new("25,25") };
         void AddIcon(string label,string path,Action action)
         { int i=actions.Children.Count; Place(actions,IconAction(label,path,action),i/7,i%7); }
-        AddIcon("转路径","M2 2 H5 V5 H2 Z M5 5 L12 12 M11 11 H15 V15 H11 Z",ConvertSelectedPath);
+        AddIcon("转路径",EditorIconPaths.Convert,ConvertSelectedPath);
         AddIcon("编辑节点",ToolPath(XyvTool.Nodes),()=> { _canvas.SetTool(XyvTool.Nodes); _canvas.Focus(); });
         AddIcon("设置轴心",ToolPath(XyvTool.Pivot),()=> { _canvas.SetTool(XyvTool.Pivot); _canvas.Focus(); });
         AddIcon("左对齐","M2 1 V15 M5 4 H14 V7 H5 Z M5 10 H10 V13 H5 Z",()=>AlignSelected(true,false));

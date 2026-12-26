@@ -44,4 +44,10 @@ public static class EditorIconPaths
     public const string Boolean = "M10 5A7 7 0 1 0 10 19A7 7 0 1 0 10 5 M15 5A7 7 0 1 0 15 19A7 7 0 1 0 15 5";
     public const string String = "M6 3H2V21H6 M18 3H22V21H18 M8 8H10V11L8 14 M14 8H16V11L14 14";
     public const string Reference = "M9 7L13 3A5 5 0 0 1 20 10L16 14 M15 17L11 21A5 5 0 0 1 4 14L8 10 M8 16L16 8";
+    public const string Curve = "M3 20C10 20 14 4 21 4";
+    internal const string CurveFill = "M0.8 20A2.2 2.2 0 1 0 5.2 20A2.2 2.2 0 1 0 0.8 20Z M18.8 4A2.2 2.2 0 1 0 23.2 4A2.2 2.2 0 1 0 18.8 4Z";
+    public const string Unbind = "M13 6L16 3A4 4 0 0 1 22 9L19 12 M11 18L8 21A4 4 0 0 1 2 15L5 12 M3 3L21 21";
+    public const string Inherit = "M2 2H13V9H2Z M2 15H10V22H2Z M13 5H21V18H13 M17 14L13 18L17 22";
+    public const string Convert = "M3 10V8Q3 3 9 3 M1 7L3 10L6 7 M21 14V16Q21 21 15 21 M18 17L21 14L23 17";
+    internal const string ConvertFill = "M14 2H21Q23 2 23 4V9Q23 11 21 11H14Q12 11 12 9V4Q12 2 14 2Z M3 13H10Q12 13 12 15V20Q12 22 10 22H3Q1 22 1 20V15Q1 13 3 13Z";
 }

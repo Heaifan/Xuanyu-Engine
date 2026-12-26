@@ -24,7 +24,7 @@ internal sealed partial class XysPanel
         }
         else
         {
-            _inspector.Children.Add(ComponentInspectorHead(ResourceName(component), "属性组件", "Types/data"));
+            _inspector.Children.Add(ComponentInspectorHead(ResourceName(component), "属性组件", "Types/blocks"));
             var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding) };
             body.Children.Add(PropertyFormRow("名称", ReadOnlyValue(ResourceName(component)), 74, 12));
             body.Children.Add(PropertyFormRow("稳定 ID", ReadOnlyValue(_resource), 74, 12));
@@ -50,7 +50,7 @@ internal sealed partial class XysPanel
         var card = PropertyCard("当前来源属性", "component.source", fields);
         _inspector.Children.Add(card);
         var tools = new WrapPanel { Margin = new Thickness(0, 0, 0, 14) };
-        var reset = LabeledCommand("恢复继承值", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () =>
+        var reset = LabeledCommand("恢复继承值", EditorIconPaths.Inherit, () =>
         {
             if (!overridden) { Status("当前属性已继承来源默认值。"); return; }
             Commit(r => XysV2Edits.SetPropertyDefault(Selected(r)!, id, null, true));

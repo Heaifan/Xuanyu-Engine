@@ -44,7 +44,7 @@ internal sealed partial class XylExperimentPanel
     {
         var row = new Grid { ColumnDefinitions = new("18,*,Auto,Auto,Auto"), Margin = new Thickness(2, 1), ColumnSpacing = 3 };
         var colors = model ? XylExperimentPalette.Model : XylExperimentPalette.Object;
-        Place(row, LeftSvgIcon.Create(model ? "Types/code" : "Types/xyl-object", 16), 0, 0);
+        Place(row, LeftSvgIcon.Create(model ? "Types/xyl-model" : "Types/xyl-object", 16), 0, 0);
         var field = Field(name, rename); field.Foreground = colors.Accent; field.FontWeight = FontWeight.SemiBold;
         field.Background = Brushes.Transparent; field.BorderBrush = Brushes.Transparent;
         ToolTip.SetTip(field, "编辑实验内名称，Enter 确认"); Place(row, field, 0, 1);

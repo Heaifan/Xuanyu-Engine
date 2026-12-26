@@ -27,6 +27,10 @@ internal sealed partial class XyvPanel
         Place(body, _animationPlot, 1);
         var bar = EditorTimelineChrome.Commands();
         foreach (var tab in new[] { _timelineTab, _curveTab }) { StyleButton(tab); bar.Children.Add(tab); }
+        _curveTab.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+            Children = { EditorIconGlyphs.Create(EditorIconPaths.Curve, 14, _curveTab.Foreground),
+                new TextBlock { Text = "曲线", VerticalAlignment = VerticalAlignment.Center } } };
+        EditorToolStyles.TrackGlyph(_curveTab);
         ToolTip.SetTip(_timelineTab, "关键帧时间轴"); ToolTip.SetTip(_curveTab, "曲线编辑器");
         _timelineTab.Click += (_, _) => Run(() => SetCurveMode(false));
         _curveTab.Click += (_, _) => Run(() => SetCurveMode(true));
@@ -34,7 +38,7 @@ internal sealed partial class XyvPanel
         var trailing = EditorTimelineChrome.Commands();
         SetTransportIcon(_focusAnimation, "M1 5 V1 H5 M11 1 H15 V5 M15 11 V15 H11 M5 15 H1 V11 M5 5 H11 V11 H5 Z", "聚焦动画目标");
         trailing.Children.Add(_focusAnimation);
-        SetTransportIcon(_soloChannel, "M2 2 H14 V14 H2 Z M5 5 H11 V11 H5 Z", "隔离选中的通道 / 恢复（小键盘 /）");
+        EditorTimelineChrome.StrokeIcon(_soloChannel, "隔离选中的通道 / 恢复（小键盘 /）", EditorIconPaths.Isolate);
         _soloChannel.Click += (_, _) => Run(_animationTracks.ToggleChannelSolo); trailing.Children.Add(_soloChannel);
         trailing.Children.Add(KeyTool("M1 8 Q8 0 15 8 Q8 16 1 8 Z M6 8 L8 6 10 8 8 10 Z", "显示选中通道", () => _animationTracks.SetSelectedVisible(true)));
         trailing.Children.Add(KeyTool("M1 8 Q8 0 15 8 Q8 16 1 8 Z M2 2 L14 14", "隐藏选中通道", () => _animationTracks.SetSelectedVisible(false)));

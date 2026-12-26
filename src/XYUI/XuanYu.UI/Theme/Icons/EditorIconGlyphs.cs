@@ -17,6 +17,8 @@ public static class EditorIconGlyphs
             EditorIconPaths.NodeEdit => EditorIconPaths.NodeEditFill,
             EditorIconPaths.SmoothGround => EditorIconPaths.SmoothGroundFill,
             EditorIconPaths.Float => EditorIconPaths.FloatFill,
+            EditorIconPaths.Curve => EditorIconPaths.CurveFill,
+            EditorIconPaths.Convert => EditorIconPaths.ConvertFill,
             _ => null
         };
         if (fill is null)

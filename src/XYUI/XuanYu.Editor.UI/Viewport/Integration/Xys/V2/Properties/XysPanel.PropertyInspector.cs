@@ -15,7 +15,7 @@ internal sealed partial class XysPanel
     {
         var refs = PropertyReferences();
         _inspector.Children.Add(new RightObjectHeader(ResourceName(property),
-            "独立属性 · " + DisplayJson(property["type"]), PropertyGlyph("Nodes/file", 16)));
+            "独立属性 · " + DisplayJson(property["type"]), PropertyGlyph("Types/tag", 16)));
         var settings = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding) };
         settings.Children.Add(PropertyFormRow("控件提示", ReadOnlyValue(property["editor"]?.GetValue<string>() ?? "auto"), 74, 12));
         settings.Children.Add(PropertyFormRow("最小值", ReadOnlyValue(property["min"]?.ToJsonString() ?? "未设置"), 74, 12));

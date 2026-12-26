@@ -1,9 +1,9 @@
-# R10 全局公共图标统一 · 第一批源码清单
+# R10 全局公共图标统一 · 第一、二批源码清单
 
 - 分支：XYUI；审计基线：`4ae417770d86eca381480304303f32d9b932f829`（R09 冻结）。
-- 本批清单不是 G01–G23 全量冻结证明。已恢复可确认的 SVG 路径和明确选型，未能恢复完整 G 编号到最终设计的映射；不猜测缺失设计。
+- 当前清单不是 G01–G23 全量冻结证明。已恢复可确认的 SVG 路径和明确选型，未能恢复完整 G 编号到最终设计的映射；不猜测缺失设计。
 - 公共工具路径：`XuanYu.UI/Theme/Icons/EditorIconPaths.cs`；渲染：`EditorIconGlyphs.cs`；共享 SVG 载入：`EditorSvgGeometry.cs`。树资源保持现有语义颜色及占位。
-- [本批 Gallery（SVG）](references/R10-icon-gallery.svg) 仅展示有实际调用的资源；不是运行态截图。
+- [当前 Gallery（SVG）](references/R10-icon-gallery.svg) 仅展示有实际调用的资源；不是运行态截图。
 
 ## 已接入（待验收）
 
@@ -57,14 +57,17 @@
 | `Nodes/scene` | 场景 | LeftSvgIcon.ForFileName (.xyscn) |
 | `Nodes/project` | 项目 | LeftSvgIcon.ForFileName (.xyprj) |
 
+| `Curve` | 曲线 | XyvPanel.Curves.cs |
+| `Unbind` | 解除绑定 | XysPanel.ComponentTable.cs |
+| `Inherit` | 继承 | XysPanel.ComponentInspector.cs |
+| `Convert` | 转换 | XyvPanel.EditInspector.cs |
+
+第二批同义资源补接入：XYV 动画通道隔离共用 Isolate；XYS 属性/组件身份复用已有 tag/blocks；XYL 实验模型材料条目复用 xyl-model。
+
 ## 已知批准、尚未确认入口或未接入
 
 | 键 | 语义 | 可恢复的 SVG 路径（24×24） | 状态 |
 |---|---|---|---|
-| Curve | 曲线 | `M3 20C10 20 14 4 21 4`；端点 r2.2，(3,20)/(21,4) | BLOCKED：实际调用与最终设计细节待复核 |
-| Unbind | 解除绑定 | `M13 6L16 3A4 4 0 0 1 22 9L19 12 M11 18L8 21A4 4 0 0 1 2 15L5 12 M3 3L21 21` | BLOCKED：实际调用与最终设计细节待复核 |
-| Inherit | 继承 | `M2 2H13V9H2Z M2 15H10V22H2Z M13 5H21V18H13 M17 14L13 18L17 22` | BLOCKED：实际调用与最终设计细节待复核 |
-| Convert | 转换 | `M3 10V8Q3 3 9 3 M1 7L3 10L6 7 M21 14V16Q21 21 15 21 M18 17L21 14L23 17`；填充 M14 2H21Q23 2 23 4V9Q23 11 21 11H14Q12 11 12 9V4Q12 2 14 2Z M3 13H10Q12 13 12 15V20Q12 22 10 22H3Q1 22 1 20V15Q1 13 3 13Z | BLOCKED：实际调用与最终设计细节待复核 |
 | Material | 材质 | `M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17` | BLOCKED：实际调用与最终设计细节待复核 |
 | Puzzle | 拼图 | `M3 6H8V4A4 4 0 0 1 16 4V6H21V11H22A3 3 0 0 1 22 17H21V22H15V20A3 3 0 0 0 9 20V22H3V16H5A3 3 0 0 0 5 10H3Z`；填充 | BLOCKED：实际调用与最终设计细节待复核 |
 | Brush | 画笔 | `M9 13L18 3Q20 1 22 3Q24 5 22 7L12 16Z M9 13Q3 12 4 18Q4 21 1 22Q11 24 12 16` | BLOCKED：实际调用与最终设计细节待复核 |

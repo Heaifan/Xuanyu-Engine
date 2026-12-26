@@ -18,7 +18,7 @@ internal sealed partial class XysPanel
             crumb.Children.Add(PropertyText(label, 11, EditorTheme.TextSub));
         }
         var icon = new Border { Width = 40, Height = 40, CornerRadius = EditorControlStyles.Radius,
-            Background = EditorTheme.AccentSoft, Child = PropertyGlyph("Types/data", 20) };
+            Background = EditorTheme.AccentSoft, Child = PropertyGlyph("Types/blocks", 20) };
         var name = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         name.Children.Add(PropertyText(ResourceName(component), 20, EditorTheme.TextMain, true));
         var line = new Grid { ColumnDefinitions = new("40,*,Auto"), ColumnSpacing = 12, Height = 48 };
@@ -31,13 +31,13 @@ internal sealed partial class XysPanel
     private Control ComponentTableTools()
     {
         var bar = new WrapPanel { Margin = new Thickness(12, 12, 12, 10) };
-        var add = LabeledCommand("添加属性", "M8 2 V14 M2 8 H14", AddV2Property);
+        var add = LabeledCommand("添加属性", EditorIconPaths.Add, AddV2Property);
         add.Margin = new Thickness(0, 0, 6, 0); bar.Children.Add(add);
         foreach (var (tip, path, action) in new (string, string, Action)[]
         {
             ("上移", "M8 14 V2 M3 7 L8 2 13 7", () => MoveV2Property(-1)),
             ("下移", "M8 2 V14 M3 9 L8 14 13 9", () => MoveV2Property(1)),
-            ("移除引用", "M3 7 H13 V9 H3 Z", RemoveV2Property)
+            ("移除引用", EditorIconPaths.Unbind, RemoveV2Property)
         })
         {
             var button = IconCommand(tip, path, action);

@@ -32,7 +32,7 @@ internal sealed partial class XysPanel
     private static Border PropertyIcon(double size) => new()
     {
         Width = size, Height = size, CornerRadius = EditorControlStyles.Radius,
-        Background = EditorTheme.AccentSoft, Child = PropertyGlyph("Nodes/file", size > 30 ? 20 : 16)
+        Background = EditorTheme.AccentSoft, Child = PropertyGlyph("Types/tag", size > 30 ? 20 : 16)
     };
     private static Control PropertyGlyph(string key, int size)
     {
