@@ -335,7 +335,7 @@
 | 138 | `src/XYUI/XuanYu.Editor.UI/Right/Zoc/RightPreviewInspector.Zoc.cs` | 编辑器 UI | 已扫 排29,30,39,41,50,53 输38,57 字40,49,58 硬字40,49,58 交59 | — |
 | 139 | `src/XYUI/XuanYu.Editor.UI/Shell/Containers/SideCard.cs` | 编辑器 UI | 已扫 色12,24,25 字14 硬字14 排15,19,26,27,30 | — |
 | 140 | `src/XYUI/XuanYu.Editor.UI/Shell/Containers/ViewportBox.cs` | 编辑器 UI | 已扫 排12,75,76 色73,74 | — |
-| 141 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.cs` | 编辑器 UI | 已扫 排26,41 色27 | — |
+| 141 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.cs` | 编辑器 UI | 已扫 排26,41 色27 | — R10-H-R02-F03 |
 | 142 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.Layout.cs` | 编辑器 UI | 已扫 排16,17,18,20,21,22,23,24,25,26,76,77,78,83,84,85,86,87,92,93,94 交51 色71 | — |
 | 143 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.Maximize.cs` | 编辑器 UI | 已扫 排8,9,21,23,24,25,32,34,46,48 | — |
 | 144 | `src/XYUI/XuanYu.Editor.UI/Shell/Window/EditorWindow.SidePanels.cs` | 编辑器 UI | 已扫 排10,18,20,21,27,29,30 | — |
@@ -1740,3 +1740,8 @@ Local governance at dd28a713: 2413 source files, one G005 violation (Rows.cs 105
 ### R10-H-R02-F02 | G003 correction
 
 Local governance at c117fe02: G005 cleared; G003 Editing direct source count 6/5. Move RowSelection unchanged into Editing/Selection (new directory). Stable index ID 758 retained; previous path: `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowSelection.cs`. Direct source counts after move: Editing 5, Selection 1; file content unchanged (34 lines). Full governance rerun pending.
+
+
+### R10-H-R02-F03 | TopBar host height
+
+GUI screenshots show bottom padding clipped across workspaces. Local scan confirms EditorWindow root fixed at 72 DIP while TopBar rows require 36+44 DIP plus 1 DIP border. Change root first row to Auto; preserve internal row heights, toolbar styles and workspace behavior. GUI and full gates pending.

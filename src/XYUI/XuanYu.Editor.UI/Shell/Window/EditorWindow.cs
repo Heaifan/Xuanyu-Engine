@@ -38,7 +38,7 @@ public sealed partial class EditorWindow : Window
         _inspector.BindZoc(_wb);
         _leftPanel.OrganizationFocusRequested += _inspector.RevealOrganization;
         Control viewport = new TerrainWorkspaceToolbar(_wb, CreateViewport(vk));
-        var root = new Grid { RowDefinitions = new($"72,*,{EditorContainerStyles.StatusHeight}") };
+        var root = new Grid { RowDefinitions = new($"Auto,*,{EditorContainerStyles.StatusHeight}") };
         var workspace = BuildWorkspace(viewport);
         Grid.SetRow(workspace, 1); Grid.SetRow(_statusBar, 2);
         root.Children.Add(_topBar); root.Children.Add(workspace); root.Children.Add(_statusBar);
