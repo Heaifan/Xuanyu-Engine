@@ -357,7 +357,7 @@
 | 163 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNavigationLayout.cs` | 编辑器 UI | 已扫 钮10,12,30,31 排13,14,16,21,30 色15,17,19,20,22,44 字18 硬字18 交33 | —  R10-I01 |
 | 164 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CenteredEditorDialog.cs` | 编辑器 UI | 已扫 排22,23,24,27,28,34,41,42 色35,43 输49 交52 | — |
 | 165 | `src/XYUI/XuanYu.UI/Theme/Controls/CompactCheckBoxTheme.cs`（原路径：`XuanYu.Editor.UI/Theme/Controls/CompactCheckBoxTheme.cs`） | 公共 UI | 已迁入 XuanYu.UI；保留 Fluent 模板 13×13 glyph 适配及 24 DIP 行高 | — |
-| 166 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserLayout.cs` | 编辑器 UI | 已扫 输12,57 排15,17,18,21,24,35,39,41,47,48,60,61,64,70 色32,40,71,72 字35 硬字35 钮44,46 交52,53,54 | —  R10-I01 R10-E01 |
+| 166 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserLayout.cs` | 编辑器 UI | 已扫 输12,57 排15,17,18,21,24,35,39,41,47,48,60,61,64,70 色32,40,71,72 字35 硬字35 钮44,46 交52,53,54 | —  R10-I01 R10-E01 R10-H-R02-A |
 | 167 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/ResourceBrowserTabs.cs` | 编辑器 UI | 已扫 钮9,16,22,23,35,36 排17,24,27 字26 硬字26 交29 色44,45,46,47,48,49 | — |
 | 168 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/WorkspacePanelHeader.cs` | 编辑器 UI | 已扫 字13,22,23 硬字13,23 色14,24,30,31 排29,32,33 | — |
 | 169 | `src/XYUI/XuanYu.Editor.UI/Theme/Display/EditorDisplayStyles.cs` | 编辑器 UI | 已扫 色18,24,31,35,36 排37 | — |
@@ -912,7 +912,7 @@
 | 719 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorDangerButtonStyle.cs` | 公共 UI | 已扫 钮5,7 色9,10,11 | — |
 | 720 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorGhostButtonStyle.cs` | 公共 UI | 已扫 钮6,8 色11,12,13,16,17,18,19,20,21 | — |
 | 721 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorPrimaryButtonStyle.cs` | 公共 UI | 已扫 钮5,7 色9,10 | — |
-| 722 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 公共 UI | 已扫 钮11,13,45,47,55,68,77,78,79,82 排15,16,17,22,29,30,33,37 色23,36,49,50,57,58,59,62,63,64,65,84,88,93 字35 硬字35 交41,42,48 | I-001  R10-I01 R10-E01 |
+| 722 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 公共 UI | 已扫 钮11,13,45,47,55,68,77,78,79,82 排15,16,17,22,29,30,33,37 色23,36,49,50,57,58,59,62,63,64,65,84,88,93 字35 硬字35 交41,42,48 | I-001  R10-I01 R10-E01 R10-H-R02-A |
 | 723 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.cs` | 公共 UI | F04 收敛：保留 Button/TextBox 基础样式与 Install 总入口；Slider 与 ApplyButton 已拆至独立 partial 文件 | — |
 | 731 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.Slider.cs` | 公共 UI 样式 | 从 EditorControlStyles 拆出 Slider Fluent 资源令牌及 InstallSlider；运行时安装顺序与原公共入口保持 | C07 |
 | 724 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorTheme.cs` | 公共 UI | 已扫 色5,44,46 硬色7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,44,46 | — |
@@ -1488,7 +1488,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 | 编号 | 路径 | 归属 | 专项状态 | 问题 |
 |---|---|---|---|---|
-| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 |
+| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 R10-H-R02-A |
 | 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-H-R01 |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
@@ -1699,3 +1699,8 @@ Local scan 238a14c identified remaining legacy chevrons. Five actual disclosure/
 ## H-R01 | 基础图标 B 方案
 
 用户批准七项基础图标 B 方案。公共 Open、Refresh、NewFile、Import、Export 更新，新增语义独立 CloseProject、NewFolder；顶部项目工具栏接入，普通 Close 保持不变。Gallery 69 卡片。资源浏览器剩余本地几何及依赖旧坐标的调用点、测试需本地核销；Release/GUI 待复验。
+
+
+### H-R02-A | Approved C glyphs and shared command proportions
+
+G01–G03 C approved; G04/G05 save family derived from C badge style. Shared command glyph 16 DIP, stroke 1.1 DIP, vertical label gap 2, toolbar minimum width 36; resource browser glyph 14 DIP stroke 1.0. Outer toolbar host and XYV local paths pending targeted local scan. Gallery and manifest pending final sync. Release and GUI pending.

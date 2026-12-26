@@ -13,17 +13,17 @@ public static partial class EditorToolStyles
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
-        button.MinWidth = toolbar ? 44 : 0;
+        button.MinWidth = toolbar ? 36 : 0;
         button.Padding = toolbar ? new Thickness(2, 0) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
-        var icon = EditorIconGlyphs.Create(path, toolbar ? 20 : 16, button.Foreground, toolbar ? 1.5 : 1.3);
+        var icon = EditorIconGlyphs.Create(path, 16, button.Foreground, 1.1);
         Control glyph = icon;
         if (toolbar)
         {
             // Toolbar commands use a fixed icon slot above their readable text label.
-            icon.Width = 14;
-            icon.Height = 14;
+            icon.Width = 16;
+            icon.Height = 16;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
             glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
@@ -32,7 +32,7 @@ public static partial class EditorToolStyles
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
         button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
-            Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center,
+            Spacing = toolbar ? 2 : EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);

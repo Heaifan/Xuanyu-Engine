@@ -36,13 +36,13 @@ public static class EditorIconPaths
     public const string Close = "M3 3L13 13 M13 3L3 13";
     public const string File = "M2 1 H10 L14 5 V15 H2 Z M10 1 V5 H14 M5 8 H11 M5 11 H11";
     public const string Open = "M3 18V5A1 1 0 0 1 4 4H9L12 7H20V10 M3 18L6 10H22L19 20H4Q2 20 3 18Z";
-    internal const string SaveBody = "M2 2H12L14 4V14H2Z M5 2V6H11V2";
-    public const string Save = SaveBody + " M5 14V9H11V14";
+    internal const string SaveBody = "M3 20V4Q3 3 4 3H16L21 8V12 M7 3V9H15V3";
+    public const string Save = SaveBody + " M21 12V20Q21 21 20 21H4Q3 21 3 20 M7 21V14H17V21";
     public const string Undo = "M6 2L1 7L6 12 M1 7H10Q15 7 15 13";
     public const string Redo = "M10 2L15 7L10 12 M15 7H6Q1 7 1 13";
-    public const string CloseProject = "M5 3.5H19A1.5 1.5 0 0 1 20.5 5V19A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5Z M8.5 8.5L15.5 15.5 M15.5 8.5L8.5 15.5";
-    public const string NewFolder = "M3 19V5Q3 4 4 4H9L12 7H20Q21 7 21 8V19Q21 20 20 20H4Q3 20 3 19Z M12 10V17 M8.5 13.5H15.5";
-    public const string NewFile = "M5 3H14L19 8V20Q19 21 18 21H6Q5 21 5 20Z M14 3V8H19 M12 11V18 M8.5 14.5H15.5";
+    public const string CloseProject = "M5 5L19 19 M19 5L5 19";
+    public const string NewFolder = "M12 19H3V5H9L12 8H21V12 M18 13A5 5 0 1 1 18 23A5 5 0 1 1 18 13Z M18 15V21 M15 18H21";
+    public const string NewFile = "M12 21H4V3H14L20 9V12 M14 3V9H20 M18 13A5 5 0 1 1 18 23A5 5 0 1 1 18 13Z M18 15V21 M15 18H21";
     public const string Back = "M6 2L1 7L6 12 M1 7H14";
     public const string Group = "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z";
     public const string Delete = "M3 4H13 M6 4V2H10V4 M4 4L5 14H11L12 4";
@@ -77,7 +77,7 @@ public static class EditorIconPaths
     internal const string TransferTray = "M3 12V20H21V12";
     public const string Export = TransferTray + " M12 15V3 M7 8L12 3L17 8";
     public const string Import = TransferTray + " M12 3V15 M7 10L12 15L17 10";
-    public const string SaveAs = SaveBody + " M5 11H11 M8 8V14";
+    public const string SaveAs = SaveBody + " M3 20Q3 21 4 21H12 M7 21V14H12 M18 13A5 5 0 1 1 18 23A5 5 0 1 1 18 13Z M18 15V21 M15 18H21";
     public const string Pause = "M4 2H7V14H4Z M10 2H13V14H10Z";
     public const string Step = "M3 2L11 8L3 14Z M12 2H14V14H12Z";
     public const string Minus = "M2 8H14";

@@ -45,7 +45,7 @@ internal static class ResourceBrowserLayout
         var button = new Button(); EditorToolStyles.ApplyButton(button);
         button.Width = 24; button.MinWidth = 0; button.Height = button.MinHeight = 24;
         button.Padding = new Thickness(4, 0);
-        var icon = EditorIconGlyphs.Create(geometry, 16, EditorTheme.TextSub);
+        var icon = EditorIconGlyphs.Create(geometry, 14, EditorTheme.TextSub, 1.0);
         button.Content = icon;
         EditorToolStyles.TrackGlyph(button);
         ToolTip.SetTip(button, label);
