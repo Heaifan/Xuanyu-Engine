@@ -19,7 +19,7 @@ internal sealed partial class XyvPanel
         var columns = new Grid { ColumnDefinitions = new("260,6,*,6,240") };
         columns.ColumnDefinitions[0].MinWidth = 180;
         columns.ColumnDefinitions[2].MinWidth = 320;
-        _inspectorColumn = columns.ColumnDefinitions[4]; _inspectorColumn.MinWidth = 180;
+        _inspectorColumn = columns.ColumnDefinitions[4]; _inspectorColumn.MinWidth = 220;
         Place(_leftLayout, _rig, 0); Place(_leftLayout, _leftMode, 1);
         _rightLayers = BuildLayers(); _rightLayersSplit = Split(GridResizeDirection.Rows);
         Place(_rightLayout, _rightLayers, 0); Place(_rightLayout, _rightLayersSplit, 1);
