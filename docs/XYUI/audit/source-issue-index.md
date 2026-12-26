@@ -779,7 +779,7 @@
 | 581 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/Rows/XyrWorkflowPanel.Rows.cs` | 编辑器 UI | 已扫 排21,22,27,28,29,50,51,54,56,57,70,84 色26,27,48,50,56,64,65,67,69,89 字28,48,69 硬字28,48,69 硬色49,50 钮91 输91 | — |
 | 582 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.NumericPorts.cs` | 编辑器 UI | 已扫 输8,9,14,15,16,17 | — |
 | 583 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TickConversion.cs` | 编辑器 UI | 已扫 输11,17,18 钮13,14,20 排13,21,23,38 交15,24 | — |
-| 584 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs` | 编辑器 UI | 已扫 色16,30 排26,31,32,41 交39 输55 钮56 | —  R10-D04-B-02 |
+| 584 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs` | 编辑器 UI | 已扫 色16,30 排26,31,32,41 交39 输55 钮56 | —  R10-D04-B-02 R10-D03-01 |
 | 585 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/EditorWindow.XyrWorkspace.cs` | 编辑器 UI | 已扫 排23,24,25 | — |
 | 586 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Assets.cs` | 编辑器 UI | 已扫 输57 | — |
 | 587 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Documents.cs` | 编辑器 UI | 已扫 排13,17,23,37,39 钮20,34,35,36,37 交21,35,38 色22,23 | — |
@@ -1580,3 +1580,9 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - Indexed rows 189 and 728: timeline PathIcon commands now participate in the existing public glyph foreground/disabled-state tracking; geometry, sizing and callbacks unchanged.
 - Public layered glyphs already repaint both outline and fill via EditorIconGlyphs.Paint. Terrain accent glyph remains a semantic color.
 - Source change only; Release and light/dark GUI verification pending consolidated H gate.
+
+
+### R10-D03-01 | Workflow create-variable command labels
+
+- Inspected 12 indexed workflow binding/time-event files. Removed redundant full-width plus prefix from 1 files: src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs.
+- EditorChoicePopup.Rows already renders public EditorIconPaths.Add for IsCommand; keep command behavior and keyboard hints unchanged. Release/GUI pending.
