@@ -1566,3 +1566,10 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - Local evidence at d0e561d: Release build succeeded in 98.9 s; all three geometry tests failed because IPlatformRenderInterface was not registered. No performance measurements obtained.
 - Initialize the existing Avalonia Skia render backend once in the geometry test class, without opening a window or changing production cache code. No new package or mock.
 - Retest pending; do not mark performance PASS.
+
+
+### R10-D04-D-02 | Local geometry benchmark PASS
+
+- Evidence: user local Release log, 2026-12-26, HEAD `0614688369a95bedb9c7aeb90ae6c451594a9084`; build succeeded in 36.6 s, geometry tests 3 passed / 0 failed / 0 skipped, exit 0.
+- Seven measured rounds, 10,000 calls each: median baseline 9055.03 ns/call, median cached 60.46 ns/call; 1147.20 versus 0.00 managed bytes/call in every round.
+- D04-D specialized benchmark PASS; warm cache only, not whole-editor memory or rendering performance. D04-E light/dark visual regression remains pending consolidated H acceptance. No other gate inferred from this log.
