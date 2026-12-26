@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Input;
 using Avalonia.Media;
+using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.UI.Right;
 
 namespace XuanYu.Editor.UI;
 
@@ -10,7 +12,8 @@ internal sealed partial class XylObjectPanel
 {
     private Action? _commitDescription;
     private Func<bool>? _descriptionPending;
-    private TextBlock _itemName = null!, _parentName = null!, _itemType = null!,
+    private RightObjectHeader _identity = null!;
+    private TextBlock _parentName = null!,
         _itemId = null!, _itemValue = null!, _itemUnit = null!, _itemCount = null!;
 
     private void Inspect()
@@ -19,11 +22,10 @@ internal sealed partial class XylObjectPanel
         if (_selected is not { } id)
         { _inspector.Children.Add(EditorInspectorStyles.Empty("请选择对象或属性")); return; }
         Guid? property = _property;
-        _itemName = Detail(); _parentName = Detail(); _itemType = Detail(); _itemId = Detail();
+        _parentName = Detail(); _itemId = Detail();
         _itemValue = Detail(); _itemUnit = Detail(); _itemCount = Detail();
-        _itemName.FontSize = EditorFontStyles.Body; _itemName.FontWeight = FontWeight.SemiBold;
-        _inspector.Children.Add(new Border { Padding = new Thickness(8, 5), Background = EditorTheme.PanelBg,
-            Child = new StackPanel { Spacing = 3, Children = { _itemName, _itemType } } });
+        _identity = new RightObjectHeader("", "", property is null ? LeftSvgIcon.Create("Types/xyl-object", 16) : null);
+        _inspector.Children.Add(_identity);
         _inspector.Children.Add(Group("对象信息", property is null ? Row("属性数量", _itemCount) : Row("所属对象", _parentName)));
         if (property is not null && Bound(id))
             _inspector.Children.Add(Group("属性值", Row("数值", _itemValue), Row("单位", _itemUnit)));
@@ -69,9 +71,9 @@ internal sealed partial class XylObjectPanel
         var obj = _objects.Get(id);
         _parentName.Text = obj.Name; _itemCount.Text = obj.Properties.Count.ToString();
         if (_property is not { } key)
-        { _itemName.Text = obj.Name; _itemType.Text = "Object · 对象"; _itemId.Text = obj.Id.ToString(); return; }
+        { _identity.UpdateIdentity(obj.Name, "Object · 对象"); _itemId.Text = obj.Id.ToString(); return; }
         var p = _objects.GetProperty(id, key);
-        _itemName.Text = p.Name; _itemType.Text = "Property · " + DisplayPropertyType(id, key, p.Value.IsBoolean);
+        _identity.UpdateIdentity(p.Name, "Property · " + DisplayPropertyType(id, key, p.Value.IsBoolean));
         _itemId.Text = p.Id.ToString(); _itemValue.Text = XylEditRow.FormatValue(p.Value);
         _itemUnit.Text = string.IsNullOrEmpty(p.Unit) ? "—" : p.Unit;
     }
