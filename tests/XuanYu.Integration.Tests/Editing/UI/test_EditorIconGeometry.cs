@@ -8,6 +8,8 @@ namespace XuanYu.Integration.Tests;
 
 public sealed class test_EditorIconGeometry(ITestOutputHelper output)
 {
+    static test_EditorIconGeometry() => Avalonia.Skia.SkiaPlatform.Initialize();
+
     [Fact]
     public void RepeatedPaths_ReuseGeometry()
     {

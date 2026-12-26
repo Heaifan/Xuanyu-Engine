@@ -1559,3 +1559,10 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCards.cs`
 - `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs`
 - `src/XYUI/XuanYu.UI/Theme/Controls/Selection/Assets/EditorAssetChoices.cs`
+
+
+### R10-D04-D-01 | Geometry test render initialization
+
+- Local evidence at d0e561d: Release build succeeded in 98.9 s; all three geometry tests failed because IPlatformRenderInterface was not registered. No performance measurements obtained.
+- Initialize the existing Avalonia Skia render backend once in the geometry test class, without opening a window or changing production cache code. No new package or mock.
+- Retest pending; do not mark performance PASS.
