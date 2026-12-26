@@ -18,6 +18,8 @@ internal sealed partial class XylExperimentPanel
         crosshair.Click += (_, _) =>
         { crosshair.Content = plot.Crosshair ? "准线：开" : "准线：关"; plot.Focus(); };
         ToolTip.SetTip(smaller, "缩小横轴"); ToolTip.SetTip(larger, "放大横轴");
+        Avalonia.Automation.AutomationProperties.SetName(smaller, "缩小横轴");
+        Avalonia.Automation.AutomationProperties.SetName(larger, "放大横轴");
         ToolTip.SetTip(reset, "恢复完整图表（Home / 双击绘图区）");
         ToolTip.SetTip(crosshair, "显示或隐藏十字准线，读数仍可查看");
         row.Children.Add(smaller); row.Children.Add(larger); row.Children.Add(reset); row.Children.Add(crosshair);
