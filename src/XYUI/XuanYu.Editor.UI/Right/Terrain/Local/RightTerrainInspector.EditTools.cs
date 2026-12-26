@@ -10,8 +10,10 @@ internal sealed partial class RightTerrainInspector
 {
     private void AddEditToolSummary()
     {
-        AddGroup("笔刷设置 / TERRAIN EDIT", _showBrush, () => _showBrush = !_showBrush);
-        if (!_showBrush) return;
+        var group = new RightPropertyGroup("笔刷设置 / TERRAIN EDIT");
+        group.SetExpanded(_showBrush);
+        group.ExpandedChanged += expanded => _showBrush = expanded;
+        _rows.Children.Add(group); _groupRows = group.Rows;
         AddPair("当前笔刷", _wb.IsTerrainElevationTool ? "指定高程" :
             _wb.IsTerrainSmoothTool ? "平滑笔刷" : _wb.IsTerrainFlattenTool ? "整平笔刷" :
             _wb.IsTerrainMountainTool ? "自然造山" : _wb.IsTerrainThermalTool ? "热力崩塌" :
