@@ -264,13 +264,13 @@
 | 067 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftSceneTree.cs` | 编辑器 UI | 已扫 排31,38 字35,36 硬字35,36 色37 交48,80,90 | I-009 |
 | 068 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftSvgIcon.cs` | 编辑器 UI | 已扫 色15,16,25,49 硬色15,16,43,44,45,49 排23 | I-021  R10-I01 |
 | 069 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeGuide.cs` | 编辑器 UI | 已扫 色10 排22,30,41 | — |
-| 070 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeRow.cs` | 编辑器 UI | 已扫 钮8 字10,14,24,25,29,30,31,78 硬字24,25,78 色32,61,77,80 排39,43 交65 | I-009 |
+| 070 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftTreeRow.cs` | 编辑器 UI | 已扫 钮8 字10,14,24,25,29,30,31,78 硬字24,25,78 色32,61,77,80 排39,43 交65 | I-009 R10-F03 |
 | 071 | `src/XYUI/XuanYu.Editor.UI/Left/SceneTree/LeftWorkspacePanel.cs` | 编辑器 UI | 已扫 字8,16 排14,27,28,29,34 硬字16 色17,25,26,30 | I-009 |
 | 072 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/LeftWorkspacePanel.RuntimeTabs.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 073 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/RuntimeEntityTree.cs` | 编辑器 UI | 已扫 字53 排55 交58 | — |
 | 074 | `src/XYUI/XuanYu.Editor.UI/Left/Simulation/RuntimeEntityTree.Search.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 075 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.cs` | 编辑器 UI | 已扫 字16,18 硬字16,18 排24 交45 色48,49 | I-010 |
-| 076 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Dataset.cs` | 编辑器 UI | 已扫 字14,55 硬字14,55 交58 色66 | I-010  R10-I01 |
+| 075 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.cs` | 编辑器 UI | 已扫 字16,18 硬字16,18 排24 交45 色48,49 | I-010 R10-F03 |
+| 076 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Dataset.cs` | 编辑器 UI | 已扫 字14,55 硬字14,55 交58 色66 | I-010  R10-I01 R10-F03 |
 | 077 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Menu.cs` | 编辑器 UI | 已扫 交13 | — |
 | 078 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftTerrainPanel.Rows.cs` | 编辑器 UI | 已扫 排12,33,35,50 字39 硬字39 色51 交53,63,64 | I-010 |
 | 079 | `src/XYUI/XuanYu.Editor.UI/Left/Terrain/LeftWorkspacePanel.Terrain.cs` | 编辑器 UI | 已扫 交33,44 | — |
@@ -691,7 +691,7 @@
 | 497 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.Artifacts.cs` | 编辑器 UI | 已扫 险10,27,30,39,42,53 | — |
 | 498 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectExport.cs` | 编辑器 UI | 已扫 险9,22 | — |
 | 499 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectImport.cs` | 编辑器 UI | 已扫 险8,32 | — |
-| 500 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Disclosure.cs` | 编辑器 UI | 已扫 钮11,20 排13,20,21 色21 交22,23 | — |
+| 500 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Disclosure.cs` | 编辑器 UI | 已扫 钮11,20 排13,20,21 色21 交22,23 | — R10-F03 |
 | 501 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Layout.cs` | 编辑器 UI | 已扫 排17,18,19,33 色24,30 | — |
 | 502 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.OperationNotice.cs` | 编辑器 UI | 已扫 字12 硬字12 色13,21 排14 交22 | — |
 | 503 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Visuals.cs` | 编辑器 UI | 已扫 钮12,14 排16,18,19,20,27,28,33,34,35,36,41,45,46,50,51,60 色21,27,30,35,36,40,44,46,50 交22,62 字30,32,40,44 硬字30,32,40,44 输58,60 | — R10-E01 |
@@ -823,7 +823,7 @@
 | 629 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs` | 编辑器 UI | 已扫 色12,14,19,24,25,34,36,37 排13,14,20,23,24,30,35,36,37 钮21,23 交26 | — R10-D03-04 |
 | 630 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyWorkspace.cs` | 编辑器 UI | 已扫 排12,14,23,37,42 色37,43,50 字49 硬字49 | — |
 | 631 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.Toolbar.cs` | 编辑器 UI | 已扫 排13,22,23,24,26,30,31,37,48,55 色14,24,39,45,47 钮28,35,43 字47 | —  R10-I01 R10-E03 |
-| 632 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/Rendering/XysTreeGuideRow.cs` | 编辑器 UI | 已扫 排19,22,26,27,56 钮26 色27,29,74 交30,35,37,38,39 字52,53 硬字53 硬色63,64,65,66,67,68,69,70,71,74 | — |
+| 632 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/Rendering/XysTreeGuideRow.cs` | 编辑器 UI | 已扫 排19,22,26,27,56 钮26 色27,29,74 交30,35,37,38,39 字52,53 硬字53 硬色63,64,65,66,67,68,69,70,71,74 | — R10-F03 |
 | 633 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.DefinitionTree.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 634 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.NodeTree.cs` | 编辑器 UI | 已扫 排43,44,47 交50 | — |
 | 635 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/XysPanel.TreeRows.cs` | 编辑器 UI | 空文件 | I-024 |
@@ -1681,3 +1681,8 @@ Local scan 42e39a52, 751 tracked sources, exit 0. Common fold caption, default i
 ### R10-F02 / E05 | Bottom panel and unit expander disposition
 
 Log action spacing 6 to 4 DIP. Preserve separate bottom-panel fold commands because headers contain independent tabs and controls. Simulation timeline already uses vector fold glyph; native composite unit Expander retains header and confirmation behavior. No replacement component. Source editor search toolbar remains unverified; Release and GUI pending H.
+
+
+### R10-F03 | Production tree and disclosure glyphs
+
+Local scan 238a14c identified remaining legacy chevrons. Five actual disclosure/tree files migrated to shared selection glyph; preserve rotation, click targets, tree guides and selection. Breadcrumb and navigation arrows are not fold controls and remain unchanged. Inspector optional factory remains compatible. Source editor filename scan returned no matches; E closure not inferred. Release/GUI pending.

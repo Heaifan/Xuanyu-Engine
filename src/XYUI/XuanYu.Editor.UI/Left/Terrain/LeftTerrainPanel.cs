@@ -24,7 +24,7 @@ internal sealed partial class LeftTerrainPanel : StackPanel
         Spacing = 0;
         _mapText.VerticalAlignment = VerticalAlignment.Center;
         _demText.VerticalAlignment = VerticalAlignment.Center;
-        _chevron = LeftSvgIcon.Create("Controls/chevron-down", 12);
+        _chevron = EditorSelectionGlyphs.CreateChevronIcon(true);
         _mapRow = BuildMapRow();
         _demRow = BuildDemRow();
         Children.Add(_mapRow);

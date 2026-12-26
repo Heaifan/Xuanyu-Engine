@@ -56,8 +56,7 @@ internal sealed partial class LeftTreeRow : Button
         var arrow = new Border
         {
             Background = Brushes.Transparent,
-            Child = LeftSvgIcon.Create(node.IsExpanded
-                ? "Controls/chevron-down" : "Controls/chevron-right", 12)
+            Child = EditorSelectionGlyphs.CreateChevronIcon(node.IsExpanded)
         };
         arrow.PointerPressed += (_, e) =>
         {

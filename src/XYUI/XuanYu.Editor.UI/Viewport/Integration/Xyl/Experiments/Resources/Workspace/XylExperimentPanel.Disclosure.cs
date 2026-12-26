@@ -14,7 +14,7 @@ internal sealed partial class XylExperimentPanel
         void Paint(bool open)
         {
             content.Children.Clear();
-            content.Children.Add(LeftSvgIcon.Create(open ? "Controls/chevron-down" : "Controls/chevron-right", 12));
+            content.Children.Add(EditorSelectionGlyphs.CreateChevronIcon(open));
             if (title.Length > 0) content.Children.Add(Label(title));
         }
         var button = new Button { Content = content, Padding = new Thickness(4), Height = 28, MinWidth = 0,

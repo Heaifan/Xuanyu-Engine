@@ -25,7 +25,7 @@ internal sealed class ResourceBrowserTreeRow : Border
         {
             var expander = new Button { MinWidth = 0, MinHeight = 0, Width = 17, Height = Height,
                 Padding = new Thickness(0), Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                Content = LeftSvgIcon.Create(node.Expanded ? "Controls/chevron-down" : "Controls/chevron-right", 12) };
+                Content = EditorSelectionGlyphs.CreateChevronIcon(node.Expanded) };
             expander.Resources["ButtonBackgroundPointerOver"] = Brushes.Transparent;
             expander.Click += (_, e) => { ExpandToggled?.Invoke(); e.Handled = true; };
             Grid.SetColumn(expander, 1); cells.Children.Add(expander);

@@ -20,7 +20,7 @@ internal sealed partial class LeftTerrainPanel
 
     private void BuildDatasetTree()
     {
-        Control arrow = LeftSvgIcon.Create("Controls/chevron-down", 12);
+        Control arrow = EditorSelectionGlyphs.CreateChevronIcon(true);
         arrow.RenderTransformOrigin = RelativePoint.Center;
         arrow.RenderTransform = _folderRotation;
         _folderRow = DatasetRow(1, true, arrow, "Nodes/folder", _folderText, () =>
