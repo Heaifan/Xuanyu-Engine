@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前登记源码文件：730（新增 EditorFontStyles.cs、RightNumberField.Layout.cs、EditorToolStyles.Glyph.cs、EditorNumericGestureCore.cs、EditorSpacing.cs）
+- 初始基线文件总数：725；当前有效登记源码文件：751；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -348,10 +348,7 @@
 | 151 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvas2D.DotGrid.cs` | 编辑器 UI | 已扫 色10 硬色10 排18,19,29 | — |
 | 152 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasGrid.cs` | 编辑器 UI | 已扫 色9,10 排15 | — |
 | 153 | `src/XYUI/XuanYu.Editor.UI/Theme/Canvas/Navigation/EditorCanvasNavigator.cs` | 编辑器 UI | 已扫 色16,17,18,41,43,53 排21,29,30,31,39 交23,56,65,71 | — |
-| 154 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeGutter.cs` | 编辑器 UI | 已扫 输13,16,28 排42,50,51,60,62,63,64,72,76 色49,50,72,75 字73,74 硬字74 | — |
 | 155 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs` | 编辑器 UI | F04-03：公共代码编辑器包装器启用 AcceptsTab，统一支持 Tab 缩进 | I-002 I-051  R10-I01 |
-| 156 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.Confirmation.cs` | 编辑器 UI | 已扫 输9 交13 | — |
-| 157 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.cs` | 编辑器 UI | F04-03：XYS JSON 源码编辑器通过共享 Wrap 获得 Tab 缩进；Enter/JSON 确认行为不变 | I-051 |
 | 158 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorAxisPalette.cs` | 编辑器 UI | 已扫 色7,8,9,13 硬色7,8,9 | — |
 | 159 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorRows.cs` | 编辑器 UI | 已扫 排10,11,12,16,18,19,21,23 色26 字27 交31 | — |
 | 160 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorStyles.cs` | 编辑器 UI | 已扫 排12,15,26,33,56,61 字27,52,53 色27,53 硬字27,53 钮44,50,59 | I-004 |
@@ -564,7 +561,6 @@
 | 366 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/LayerManagement/XyvTimelineView.Visibility.cs` | 编辑器 UI | 已扫 排13,70 色71,73 | — |
 | 367 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs` | 编辑器 UI | 已扫 排12,13,21,26,65,70 钮14,23,33,67,69,77,80 交23,35 色25,26 输65 | — R10-D03-03 |
 | 368 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/LayerImport/XyvPanel.SourceLayer.cs` | 编辑器 UI | 已扫 输14 排17,18,24,57,58,59,68 色17,25,60,61,69 钮26,27,28,54,56 交43,44,62,63 险91 | — |
-| 369 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvCodeLine.cs` | 编辑器 UI | 已扫 色12,13,14,15,21,26,32,34,36,40,44 硬色14 排18,22,35,37,38,40 字20,33 | — |
 | 370 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.LivePreview.cs` | 编辑器 UI | 已扫 输20 险44 | — |
 | 371 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.Source.cs` | 编辑器 UI | F04-03：XYV SVG 源码编辑器通过共享 Wrap 获得 Tab 缩进 | I-034 I-051 |
 | 372 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvPanel.SourceBrowser.cs` | 编辑器 UI | 已扫 钮13 色16,76,80 排21,40,44,84,85 交45 险68 | — |
@@ -849,7 +845,6 @@
 | 651 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyInspector.cs` | 编辑器 UI | 已扫 排16,19,21,22,23,31,32,34,41,43,47 色17,18,22,34,35,42,49,50 | —  R10-I01  R10-D04-B-01 |
 | 652 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.V2Property.cs` | 编辑器 UI | 已扫 排15,17,26,28 输38,44 交39 | — |
 | 653 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Resources/XysPanel.V2ResourceMembers.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 654 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysCodeCurrentLine.cs` | 编辑器 UI | 已扫 输12,13,20 排34,35,38 色35 | — |
 | 655 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceDocument.cs` | 编辑器 UI | 已扫 色25,34,38 险38 硬色38 | — |
 | 656 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 交80 | — |
 | 657 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysPanel.SourceProperty.cs` | 编辑器 UI | 已扫 色16,35 交25 | — |
@@ -920,7 +915,6 @@
 | 722 | `src/XYUI/XuanYu.UI/Theme/Buttons/EditorToolStyles.cs` | 公共 UI | 已扫 钮11,13,45,47,55,68,77,78,79,82 排15,16,17,22,29,30,33,37 色23,36,49,50,57,58,59,62,63,64,65,84,88,93 字35 硬字35 交41,42,48 | I-001  R10-I01 |
 | 723 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.cs` | 公共 UI | F04 收敛：保留 Button/TextBox 基础样式与 Install 总入口；Slider 与 ApplyButton 已拆至独立 partial 文件 | — |
 | 731 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.Slider.cs` | 公共 UI 样式 | 从 EditorControlStyles 拆出 Slider Fluent 资源令牌及 InstallSlider；运行时安装顺序与原公共入口保持 | C07 |
-| 732 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.Button.cs` | 公共 UI 样式 | 从 EditorControlStyles 拆出 ApplyButton；保留原方法签名及按钮样式赋值 | I-052 |
 | 724 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorTheme.cs` | 公共 UI | 已扫 色5,44,46 硬色7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,44,46 | — |
 | 725 | `src/XYUI/XuanYu.UI/Theme/Overlay/EditorViewportButtonStyle.cs` | 公共 UI | 已扫 钮5,7,15 色17,18,21,22 | — |
 
@@ -1384,7 +1378,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 743 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/Highlighting/EditorSourceCore.Syntax.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 744 | `src/XYUI/XuanYu.Editor.UI/Theme/Foundation/EditorThemeManager.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 745 | `src/XYUI/XuanYu.Editor.UI/Top/Navigation/ThemeMenu.cs` | 编辑器 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
-| 746 | `src/XYUI/XuanYu.UI/Theme/Controls/EditorControlStyles.Button.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
+| 746 | `src/XYUI/XuanYu.UI/Theme/Controls/EditorControlStyles.Button.cs` | 公共 UI | 当前有效按钮样式路径；历史记录 732 保留；其他维度未复核 | — |
 | 747 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/Assets/EditorAssetChoices.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | —  R10-I01  R10-D04-B-02 R10-D03-05 |
 | 748 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorRadioButtonStyles.cs` | 公共 UI | C01 无 ComboBox 命中；其他维度未复核 | — |
 | 749 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.Popup.cs` | 公共 UI | 公共选择器实现；待 Release/GUI | — |
@@ -1498,6 +1492,9 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
+| 755 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.Folders.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
+| 756 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
+| 757 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowVisuals.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
 
 
 ### R10-I01 第二批真实入口补接入
@@ -1636,3 +1633,21 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - Seven local path constructors reviewed: five migrated to shared renderer, timeline PathIcon and filled selection check retained with cached geometry. Menu Add/Close now share public paths; internal symbol dispatch retained.
 - Numeric step calls verified: Add/Minus only. D03 scan has no confirmed visible character command icon remaining. Scope is supplied scan, not proof against all possible characters.
 - Release and GUI pending.
+
+
+## 历史失效路径（R10-D05）
+
+原编号及审计内容保留；以下路径在 01820874 当前跟踪树中不存在。未取得具体删除或迁移提交，不推断原因。732 的同名有效路径见 746。
+
+| 原编号 | 历史路径 | 分类 | 历史证据 | 关联问题 |
+|---|---|---|---|---|
+| 154 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeGutter.cs` | 编辑器 UI | 已扫 输13,16,28 排42,50,51,60,62,63,64,72,76 色49,50,72,75 字73,74 硬字74 | — |
+| 156 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.Confirmation.cs` | 编辑器 UI | 已扫 输9 交13 | — |
+| 157 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorJsonSourceView.cs` | 编辑器 UI | F04-03：XYS JSON 源码编辑器通过共享 Wrap 获得 Tab 缩进；Enter/JSON 确认行为不变 | I-051 |
+| 369 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Source/XyvCodeLine.cs` | 编辑器 UI | 已扫 色12,13,14,15,21,26,32,34,36,40,44 硬色14 排18,22,35,37,38,40 字20,33 | — |
+| 654 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Source/XysCodeCurrentLine.cs` | 编辑器 UI | 已扫 输12,13,20 排34,35,38 色35 | — |
+| 732 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorControlStyles.Button.cs` | 公共 UI 样式 | 从 EditorControlStyles 拆出 ApplyButton；保留原方法签名及按钮样式赋值 | I-052 |
+
+### R10-D05 | 路径覆盖核销
+
+用户本地 01820874：Git 跟踪 751，磁盘 757，差异仅两个项目 obj/Release/net10.0 各三份生成文件；无缺失跟踪文件。补录 755–757，归档六条失效路径，当前有效唯一记录 751。路径覆盖完成；不等于全维度审计或 Release/GUI 验收。D03/D04 源码施工按已知扫描范围关闭，运行验收留 H。
