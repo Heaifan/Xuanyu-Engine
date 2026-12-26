@@ -9,7 +9,7 @@ public static class EditorIconGlyphs
 {
     public static Control Create(string data, double size, IBrush? brush, double stroke = 1.3)
     {
-        if (data == EditorIconPaths.More || data == EditorIconPaths.Debug)
+        if (data == EditorIconPaths.More || data == EditorIconPaths.Debug || data == EditorIconPaths.Puzzle)
             return Shape(data, size, brush, 0, true);
         string? fill = data switch
         {
