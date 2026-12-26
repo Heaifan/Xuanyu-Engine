@@ -19,9 +19,9 @@ internal static class TopWindowChrome
             else owner.BeginMoveDrag(e);
             e.Handled = true;
         };
-        var minimize = Button("—", "最小化", () => owner.WindowState = WindowState.Minimized);
-        var maximize = Button("□", "最大化 / 还原", () => ToggleMaximize(owner));
-        var close = Button("×", "关闭", () => owner.Close());
+        var minimize = Button(EditorIconPaths.Minus, "最小化", () => owner.WindowState = WindowState.Minimized);
+        var maximize = Button(EditorIconPaths.Maximize, "最大化 / 还原", () => ToggleMaximize(owner));
+        var close = Button(EditorIconPaths.Close, "关闭", () => owner.Close());
         return new StackPanel { Orientation = Orientation.Horizontal,
             VerticalAlignment = VerticalAlignment.Center, Spacing = 2,
             Children = { minimize, maximize, close } };
@@ -33,13 +33,14 @@ internal static class TopWindowChrome
 
     private static Button Button(string content, string label, Action action)
     {
-        var button = new Button { Content = content };
+        var button = new Button { Content = EditorIconGlyphs.Create(content, 12, EditorTheme.TextSub) };
         EditorControlStyles.ApplyButton(button);
         EditorGhostButtonStyle.Apply(button);
         button.Width = button.MinWidth = 32;
         button.Height = button.MinHeight = 28;
         button.Padding = new Thickness(0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
+        EditorToolStyles.TrackGlyph(button);
         ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);
         button.Click += (_, _) => action();

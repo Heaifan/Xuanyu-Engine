@@ -17,9 +17,10 @@ internal sealed partial class XyvPanel
         var fit = new Button { Content = "适合" }; StyleButton(fit);
         ToolTip.SetTip(fit, "适合当前画布");
         fit.Click += (_, _) => { if (_animationMode) _canvas.FitAnimationPage(); else _canvas.FitAll(); };
-        var fold = new Button { Content = "−" }; StyleButton(fold);
+        var fold = new Button { Content = EditorIconGlyphs.Create(EditorIconPaths.Minus, 12, EditorTheme.TextSub) }; StyleButton(fold);
+        EditorToolStyles.TrackGlyph(fold);
         ToolTip.SetTip(fold, "展开 / 收起导航窗");
-        fold.Click += (_, _) => { map.IsVisible = !map.IsVisible; fold.Content = map.IsVisible ? "−" : "+"; };
+        fold.Click += (_, _) => { map.IsVisible = !map.IsVisible; fold.Content = EditorIconGlyphs.Create(map.IsVisible ? EditorIconPaths.Minus : EditorIconPaths.Add, 12, EditorTheme.TextSub); };
         foreach (var button in new[] { fit, fold }) { button.Height = 22; button.Padding = new Thickness(4,0); }
         Place(header, fit, 0, 1); Place(header, fold, 0, 2);
         var panel = new StackPanel { Children = { header, map } };

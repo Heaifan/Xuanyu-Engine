@@ -71,4 +71,5 @@ public static class EditorIconPaths
     public const string Minus = "M2 8H14";
     public const string Check = "M3 3H13V13H3Z M5 8L7 10L11 6";
     public const string Info = "M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1 M8 7V12 M8 4V4.5";
+    public const string Maximize = "M2 2H14V14H2Z";
 }
