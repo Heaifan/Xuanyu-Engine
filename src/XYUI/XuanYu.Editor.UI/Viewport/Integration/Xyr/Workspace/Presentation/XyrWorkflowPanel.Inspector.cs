@@ -41,7 +41,7 @@ internal sealed partial class XyrWorkflowPanel
                 var result = await OpenConditionDialog(box.Text ?? "", _selectedLine, id);
                 if (result is not null) { box.Text = result; Run(Apply); }
             }) : XyrWorkflowChoice.Build(box, () => _draft.AssignedNames(step.InstructionId), () => Run(Apply),
-                instruction.WritesVariable ? "＋ 新建变量" : "＋ 新建输出名称");
+                instruction.WritesVariable ? "新建变量" : "新建输出名称");
             value = NumericTimeEventPort(instruction, parameter, box, value, null);
             ToolTip.SetTip(box, parameter.Help + " 默认值为 " + parameter.DefaultValue);
             parameters.Children.Add(InspectorField(parameter.DisplayName, value));

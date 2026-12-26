@@ -376,7 +376,7 @@
 | 179 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Library.cs` | 编辑器 UI | 已扫 排13,20,30,36,43,44,55,56,66,72 钮19,29,52,69,71 输42 字59 硬字59 色60 | — |
 | 180 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Suggestions.cs` | 编辑器 UI | 已扫 钮26 | — |
 | 181 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericGesture.cs` | 数值输入适配器 | F04-04：通过公共 EditorNumericGestureCore 处理指针手势；键盘倍率共用核心 | I-022 |
-| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 专业数值适配器 | F04-02：包装器、输入框及步进按钮高度统一引用 EditorControlStyles.Height（28 DIP）；F04-04：手势接入公共核心；H01：按钮/输入框/单位字体统一公共令牌；F04-05：单位与加减按钮融入共享单一外框 | I-019、I-020、I-022、I-045、I-052、I-054 |
+| 182 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs` | 专业数值适配器 | F04-02：包装器、输入框及步进按钮高度统一引用 EditorControlStyles.Height（28 DIP）；F04-04：手势接入公共核心；H01：按钮/输入框/单位字体统一公共令牌；F04-05：单位与加减按钮融入共享单一外框 | I-019、I-020、I-022、I-045、I-052、I-054 R10-D03-02 |
 | 183 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericSteps.cs` | 数值类型适配器 | Int32/Int64/Float32/Float64 类型步进保留；F04-04 地形种子接入 Int32 步进 | I-020 |
 | 729 | `src/XYUI/XuanYu.UI/Theme/Properties/Numeric/EditorNumericGestureCore.cs` | 公共 UI 数值交互核心 | F04-04：统一指针捕获、4 DIP 起拖阈值、5 DIP 步进及 Shift/Ctrl 倍率；业务适配器独立处理编辑与提交 | I-022 |
 | 184 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorBreakpointMarker.cs` | 编辑器 UI | 已扫 色11,12,13,25,26,27,28,43 硬色11,12,13 钮15,17,18 排19,20,38,42,52 交30,31,32 | —  R10-D04-B-02 |
@@ -420,7 +420,7 @@
 | 222 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TopToolRow.Terrain.cs` | 编辑器 UI | 已扫 输8 字10 排10 硬字10 钮13,14,15 交49 | — |
 | 223 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.cs` | 编辑器 UI | 已扫 色21,22 排23,24,37,54 钮56,58,65,69 交60 | — |
 | 224 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Icons.cs` | 编辑器 UI | 已扫 钮7 | —  R10-I01 |
-| 225 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs` | 编辑器 UI | 已扫 钮10,11,14 排14,15,16,21,22,27,28,31 字16 硬字16 交19,20,21 | — |
+| 225 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs` | 编辑器 UI | 已扫 钮10,11,14 排14,15,16,21,22,27,28,31 字16 硬字16 交19,20,21 | — R10-D03-02 |
 | 226 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Workspaces.cs` | 编辑器 UI | 已扫 钮11,12,13,14,15,26,27,28,29,30,31,32,33,34,35,38,40,44,82 交19,20,41 | —  R10-I01 |
 | 227 | `src/XYUI/XuanYu.Editor.UI/Top/View/GeoOverlayViewMenu.cs` | 编辑器 UI | 已扫 输12,22 交34 | — |
 | 228 | `src/XYUI/XuanYu.Editor.UI/Top/View/ViewportEnvironmentViewMenu.cs` | 编辑器 UI | 已扫 输39 | — |
@@ -651,7 +651,7 @@
 | 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 已扫 险15 排16,20,54,61,62,68 色17,22,24,27,58,61,64,67,68,76 字25,59 硬字25,59 交60 | — |
 | 454 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeCards.cs` | 编辑器 UI | 已扫 排10,33,35,36,38,39,45 字32 色32,33,35 硬字32 交34,47,58,75 | — |
 | 455 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeContent.cs` | 编辑器 UI | 已扫 排50,52,54,58,59 色51,53,58,59,70 交63 字70 硬字70 | — |
-| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — |
+| 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — R10-D03-02 |
 | 457 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeActions.cs` | 编辑器 UI | 已扫 输13,23,35 排23,36,39,41 色52 | — |
 | 458 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeBackgroundMenu.cs` | 编辑器 UI | 已扫 交13 | — |
 | 459 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Commands/XylExperimentPanel.NodeClipboard.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -736,7 +736,7 @@
 | 538 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWireDrag.cs` | 编辑器 UI | 已扫 交16,25,30,41 | — |
 | 539 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWirePorts.cs` | 编辑器 UI | 已扫 险26 排45,46,53,61,63,64 色47,53,61 交67 | — |
 | 540 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.cs` | 编辑器 UI | 已扫 排19,20,31,32,33,35 字20 硬字20 色40,44 险62 | — |
-| 541 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs` | 编辑器 UI | 已扫 钮15,22,38,39,40,41,42,43,44,57 排35,37,48,52,76,85 色35,36 交58 | — |
+| 541 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs` | 编辑器 UI | 已扫 钮15,22,38,39,40,41,42,43,44,57 排35,37,48,52,76,85 色35,36 交58 | — R10-D03-02 |
 | 542 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.cs` | 编辑器 UI | 已扫 输19 排35 交43,54 钮51,53,54 险76 | — |
 | 543 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Operations.cs` | 编辑器 UI | 已扫 交37,44 | — |
 | 544 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Rendering.cs` | 编辑器 UI | 已扫 交29 | — |
@@ -785,7 +785,7 @@
 | 587 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Documents.cs` | 编辑器 UI | 已扫 排13,17,23,37,39 钮20,34,35,36,37 交21,35,38 色22,23 | — |
 | 588 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.Source.cs` | 编辑器 UI | 已扫 输12 排26,28 钮28 交30 险49 色79 | — |
 | 589 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Documents/XyrWorkflowPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 590 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Inspector.cs` | 编辑器 UI | 已扫 排18,24,31,34,63,76,80,81,83 字20,22,63 色20,22,24,62 硬字20,22,63 交22,46,57,58,82,91 输29,30,34,45,73 钮55,77,80,81 | — |
+| 590 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Inspector.cs` | 编辑器 UI | 已扫 排18,24,31,34,63,76,80,81,83 字20,22,63 色20,22,24,62 硬字20,22,63 交22,46,57,58,82,91 输29,30,34,45,73 钮55,77,80,81 | — R10-D03-02 |
 | 591 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Layout.cs` | 编辑器 UI | 已扫 排13,18,19,23,24,25,29,30,35,36,39,51,52,56,58,60,62,64 字20,44 硬字20,44 色21,22,23,30,33,44 交25,26,33 | — |
 | 592 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Palette.cs` | 编辑器 UI | 已扫 钮19 排19,28,36,43,44,45 交22,46,47,48 字30,32,37 硬字30,32,37 色31,32,38,43,44,46,47 | — |
 | 593 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Right.cs` | 编辑器 UI | 已扫 钮11,26,46 排18,19,28,32 色18,31,32 交29 | — |
@@ -1494,7 +1494,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 | 编号 | 路径 | 归属 | 专项状态 | 问题 |
 |---|---|---|---|---|
-| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
+| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 |
 | 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
@@ -1586,3 +1586,10 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 - Inspected 12 indexed workflow binding/time-event files. Removed redundant full-width plus prefix from 1 files: src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Editing/TimeEvents/XyrWorkflowPanel.TimeEventRows.cs.
 - EditorChoicePopup.Rows already renders public EditorIconPaths.Add for IsCommand; keep command behavior and keyboard hints unchanged. Release/GUI pending.
+
+
+### R10-D03-02 | Approved port A revision and character icon cleanup
+
+- User approved A port design; shared AddInput/AddOutput geometry revised, math graph commands use public icons. Numeric step, toolbar scroll, experiment zoom and workflow command labels updated.
+- Changed files: src/XYUI/XuanYu.Editor.UI/Theme/Properties/Numeric/EditorNumericInput.cs, src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Workspace/Presentation/XyrWorkflowPanel.Inspector.cs, src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs.
+- Remaining scan candidates and gallery/manifest synchronization pending; Release and GUI pending.

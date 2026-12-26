@@ -7,13 +7,14 @@ internal sealed partial class TopToolRow
 {
     private static Grid CreateScrollableStrip(ScrollViewer scroll)
     {
-        var previous = new Button { Content = "‹" };
-        var next = new Button { Content = "›" };
+        var previous = new Button { Content = EditorIconGlyphs.Create(EditorIconPaths.Previous, 16, EditorTheme.TextSub) };
+        var next = new Button { Content = EditorIconGlyphs.Create(EditorIconPaths.Next, 16, EditorTheme.TextSub) };
         foreach (var button in new[] { previous, next })
         {
             StyleButton(button); button.Height = button.MinHeight = 36;
             button.Width = button.MinWidth = 26;
             button.FontSize = 20; button.Padding = new Thickness(0);
+            EditorToolStyles.TrackGlyph(button);
             button.IsVisible = false;
         }
         ToolTip.SetTip(previous, "向左滚动工具栏"); ToolTip.SetTip(next, "向右滚动工具栏");

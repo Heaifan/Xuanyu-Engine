@@ -32,8 +32,8 @@ internal static class EditorNumericInput
             ColumnDefinitions = new ColumnDefinitions("24,*,Auto,24"),
             Height = EditorControlStyles.Height - 2
         };
-        var minus = CreateStepButton("−", decrease);
-        var plus = CreateStepButton("+", increase);
+        var minus = CreateStepButton(EditorIconPaths.Minus, decrease);
+        var plus = CreateStepButton(EditorIconPaths.Add, increase);
         Grid.SetColumn(value, 1);
         content.Children.Add(minus);
         content.Children.Add(value);
@@ -65,7 +65,7 @@ internal static class EditorNumericInput
 
     internal static Button CreateStepButton(string caption, Action click)
     {
-        var button = new Button { Content = caption };
+        var button = new Button { Content = EditorIconGlyphs.Create(caption, 12, EditorTheme.TextSub) };
         EditorControlStyles.ApplyButton(button);
         button.Width = 20;
         button.Height = EditorControlStyles.Height - 6;
@@ -76,6 +76,7 @@ internal static class EditorNumericInput
         button.CornerRadius = new CornerRadius(3);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.Focusable = false;
+        EditorToolStyles.TrackGlyph(button);
         button.Click += (_, _) => click();
         return button;
     }
