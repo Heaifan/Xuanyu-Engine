@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -46,7 +45,7 @@ internal static class ResourceBrowserLayout
         var button = new Button(); EditorToolStyles.ApplyButton(button);
         button.Width = 24; button.MinWidth = 0; button.Height = button.MinHeight = 24;
         button.Padding = new Thickness(4, 0);
-        var icon = Glyph(geometry);
+        var icon = EditorIconGlyphs.Create(geometry, 16, EditorTheme.TextSub);
         button.Content = icon;
         EditorToolStyles.TrackGlyph(button);
         ToolTip.SetTip(button, label);
@@ -65,12 +64,6 @@ internal static class ResourceBrowserLayout
         return new Grid { Children = { search, icon } };
     }
 
-    private static Path Glyph(string geometry) => new()
-    {
-        Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16,
-        Stretch = Stretch.Uniform, Stroke = EditorTheme.TextSub, StrokeThickness = 1.3,
-        Fill = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false
-    };
 
     private static void Add(Grid host, Control child, int row)
     { Grid.SetRow(child, row); host.Children.Add(child); }

@@ -33,9 +33,9 @@ internal sealed partial class XylResourceBrowser : Grid
             ["项目", "XYL 资产库"], SelectPage);
         for (int i = 0; i < _trees.Length; i++) BindTree(_trees[i], i);
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
-        var create = ResourceBrowserLayout.Tool("新建与导入", "M8 2 V14 M2 8 H14", ShowCreation);
+        var create = ResourceBrowserLayout.Tool("新建与导入", EditorIconPaths.Add, ShowCreation);
         tools.Children.Add(create);
-        tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", "M13 6 A5 5 0 1 0 13 11 M13 2 V6 H9", () => _ = commands.RefreshProjectAsync()));
+        tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", EditorIconPaths.Refresh, () => _ = commands.RefreshProjectAsync()));
         ResourceBrowserLayout.Compose(this, tools, _tabs, _search, _scroll, _count);
         _scroll.Content = _trees[0];
         _scroll.ContextRequested += BlankMenu;
