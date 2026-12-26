@@ -21,7 +21,7 @@ public static class EditorIconGlyphs
             EditorIconPaths.Curve => EditorIconPaths.CurveFill,
             EditorIconPaths.Convert => EditorIconPaths.ConvertFill,
             EditorIconPaths.AddInput => "M4.5 0.5V7.5 M1 4H8",
-            EditorIconPaths.AddOutput => "M19.5 0.5V7.5 M16 4H23",
+            EditorIconPaths.AddOutput => "M21 0V6 M18 3H24",
             _ => null
         };
         if (fill is null)

@@ -166,7 +166,7 @@
   <g transform="translate(10 400)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
     <svg x="76" y="5" width="38" height="38" viewBox="-1 -1 27 27" stroke="#33475a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M2 3H12V21H2 M7 12H22 M17 7L22 12L17 17 M19.5 0.5V7.5 M16 4H23"/>
+      <path d="M2 3H12V21H2 M7 12H22 M17 7L22 12L17 17 M21 0V6 M18 3H24"/>
     </svg>
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">添加输出 A</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">AddOutput</text>
