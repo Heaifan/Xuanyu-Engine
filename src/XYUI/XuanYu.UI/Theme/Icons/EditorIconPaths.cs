@@ -4,7 +4,8 @@ public static class EditorIconPaths
 {
     public const string More = "M3 12A2 2 0 1 0 7 12A2 2 0 1 0 3 12Z M10 12A2 2 0 1 0 14 12A2 2 0 1 0 10 12Z M17 12A2 2 0 1 0 21 12A2 2 0 1 0 17 12Z";
     public const string Search = "M10 3A7 7 0 1 0 10 17A7 7 0 1 0 10 3 M15 15L21 21";
-    public const string Variable = "M7 4H4V20H7 M17 4H20V20H17 M9 9L12 15L15 9";
+    internal const string ValueBrackets = "M7 4H4V20H7 M17 4H20V20H17";
+    public const string Variable = ValueBrackets + " M9 9L12 15L15 9";
     public const string Formula = "M3 10H13 M5 21L9 5Q10 1 15 4 M15 12L21 19 M21 12L15 19";
     public const string GroundMove = "M5 2H19V10H5Z M12 12V17 M8 14L12 18L16 14 M2 22H22";
     public const string Generate = "M2 21L8 10L13 16L18 8L22 21Z M5 2V8 M2 5H8 M17 1V5 M15 3H19";
@@ -31,7 +32,7 @@ public static class EditorIconPaths
     internal const string AddOutputOutline = "M2 3H12V21H2 M7 12H22 M17 7L22 12L17 17";
     internal const string AddOutputPlus = "M21 0V6 M18 3H24";
     public const string AddOutput = AddOutputOutline + " " + AddOutputPlus;
-    public const string Add = "M8 2V14 M2 8H14";
+    public const string Add = "M8 2V14 " + Minus;
     public const string Close = "M3 3L13 13 M13 3L3 13";
     public const string File = "M2 1 H10 L14 5 V15 H2 Z M10 1 V5 H14 M5 8 H11 M5 11 H11";
     public const string Open = "M1 5H6L8 7H15L12 14H1Z M1 5V2H7L9 5H14";
@@ -46,10 +47,11 @@ public static class EditorIconPaths
     public const string Debug = "F0 M4 1H20Q23 1 23 4V20Q23 23 20 23H4Q1 23 1 20V4Q1 1 4 1Z M6 4H8V9H6Z M6 14H8V20H6Z M16 4H18V12H16Z M16 17H18V20H16Z M4.7 11.5A2.3 2.3 0 1 0 9.3 11.5A2.3 2.3 0 1 0 4.7 11.5Z M6.1 11.5A0.9 0.9 0 1 0 7.9 11.5A0.9 0.9 0 1 0 6.1 11.5Z M14.7 14.5A2.3 2.3 0 1 0 19.3 14.5A2.3 2.3 0 1 0 14.7 14.5Z M16.1 14.5A0.9 0.9 0 1 0 17.9 14.5A0.9 0.9 0 1 0 16.1 14.5Z";
     public const string SmoothGround = "M5 3H19 M5 3Q12 3 19 13 M19 3Q12 3 5 13 M7 16H17L22 23H2Z";
     internal const string SmoothGroundFill = "M3.2 3A1.8 1.8 0 1 0 6.8 3A1.8 1.8 0 1 0 3.2 3Z M17.2 3A1.8 1.8 0 1 0 20.8 3A1.8 1.8 0 1 0 17.2 3Z M3.2 13A1.8 1.8 0 1 0 6.8 13A1.8 1.8 0 1 0 3.2 13Z M17.2 13A1.8 1.8 0 1 0 20.8 13A1.8 1.8 0 1 0 17.2 13Z";
-    public const string Constant = "M7 4H4V20H7 M17 4H20V20H17 M15 8Q8 5 8 12Q8 19 15 16";
-    public const string Integer = "M8 3L6 21 M16 3L14 21 M3 9H21 M2 15H20";
+    public const string Constant = ValueBrackets + " M15 8Q8 5 8 12Q8 19 15 16";
+    internal const string NumberBody = "M8 3L6 21 M16 3L14 21 M3 9H21";
+    public const string Integer = NumberBody + " M2 15H20";
     // Distinct path text selects the float overlay without changing the base geometry.
-    public const string Float = "M8 3L6 21 M16 3L14 21 M3 9H21 M2 15L20 15";
+    public const string Float = NumberBody + " M2 15L20 15";
     internal const string FloatFill = "M21.1 20A1.9 1.9 0 1 0 24.9 20A1.9 1.9 0 1 0 21.1 20Z";
     public const string Boolean = "M10 5A7 7 0 1 0 10 19A7 7 0 1 0 10 5 M15 5A7 7 0 1 0 15 19A7 7 0 1 0 15 5";
     public const string String = "M6 3H2V21H6 M18 3H22V21H18 M8 8H10V11L8 14 M14 8H16V11L14 14";

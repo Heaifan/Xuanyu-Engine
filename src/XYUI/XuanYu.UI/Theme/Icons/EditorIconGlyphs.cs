@@ -31,6 +31,7 @@ public static class EditorIconGlyphs
         var canvas = new Canvas { Width = 26, Height = 26, IsHitTestVisible = false };
         string outlineData = data switch
         {
+            EditorIconPaths.Float => EditorIconPaths.Integer,
             EditorIconPaths.AddInput => EditorIconPaths.AddInputOutline,
             EditorIconPaths.AddOutput => EditorIconPaths.AddOutputOutline,
             _ => data
