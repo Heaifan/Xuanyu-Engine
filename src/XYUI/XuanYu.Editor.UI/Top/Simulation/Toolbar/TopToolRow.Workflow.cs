@@ -31,7 +31,7 @@ internal sealed partial class TopToolRow
             navigate(mode);
         };
         _workflowTools.Children.Add(selector);
-        var back = new Button(); XyrWorkflowPanel.ConfigureWorkflowTool(back, "模拟视口", "M6 2L1 7L6 12 M1 7H14");
+        var back = new Button(); XyrWorkflowPanel.ConfigureWorkflowTool(back, "模拟视口", EditorIconPaths.Back);
         back.Click += (_, _) => close(); _workflowTools.Children.Add(back); Divide(_workflowTools);
         _workflowTools.Children.Add(_workflowToolbar); RefreshWorkflowVisibility();
     }
