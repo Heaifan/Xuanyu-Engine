@@ -28,7 +28,7 @@ internal sealed partial class XyrWorkflowPanel
         Tool("粘贴", "M4 3H12V14H4Z M6 2H10V5H6Z", Paste);
         Tool("删除", EditorIconPaths.Delete, DeleteSelected);
         tools.Children.Add(EditorContainerLayout.Divider());
-        Tool("检查", "M3 3H13V13H3Z M5 8L7 10L11 6", () =>
+        Tool("检查", EditorIconPaths.Check, () =>
         { XyrWorkflowCompiler.Compile(_draft.Steps, _registry); Notice("流程结构与表达式语法检查通过（未运行）。"); });
         return tools;
     }

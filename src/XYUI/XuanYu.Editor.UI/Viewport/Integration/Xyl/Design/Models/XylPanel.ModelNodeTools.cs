@@ -19,7 +19,7 @@ internal sealed partial class XylPanel
         var view = NodeToolGroup();
         view.Children.Add(NodeIcon("适应视图 · Home", "M1 6 V1 H6 M10 1 H15 V6 M15 10 V15 H10 M6 15 H1 V10", _nodeCanvas.FitAll));
         view.Children.Add(EditorPropertyChoices.Button("1:1", "实际大小", _nodeCanvas.ResetZoom));
-        view.Children.Add(NodeIcon("缩小", "M3 8 H13", () => _nodeCanvas.ZoomBy(1 / 1.2)));
+        view.Children.Add(NodeIcon("缩小", EditorIconPaths.Minus, () => _nodeCanvas.ZoomBy(1 / 1.2)));
         _nodeZoom.Width = 54; _nodeZoom.TextAlignment = TextAlignment.Center;
         view.Children.Add(_nodeZoom);
         view.Children.Add(NodeIcon("放大", EditorIconPaths.Add, () => _nodeCanvas.ZoomBy(1.2)));

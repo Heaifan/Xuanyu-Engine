@@ -21,12 +21,12 @@ internal sealed partial class XylMathPanel
         {
             Tool("新建模型", EditorIconPaths.NewFile, newModel);
             Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => Save(false));
-            Tool("另存为", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => Save(true));
+            Tool("另存为", EditorIconPaths.SaveAs, () => Save(true));
         }
-        Tool("放弃无效草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
+        Tool("放弃无效草稿", EditorIconPaths.Close, () => Refresh(true));
         Tool("撤销", EditorIconPaths.Undo, () => History(false));
         Tool("重做", EditorIconPaths.Redo, () => History(true));
-        Tool("检查模型", "M3 3 H13 V13 H3 Z M5 8 L7 10 L11 6", Evaluate);
+        Tool("检查模型", EditorIconPaths.Check, Evaluate);
         tools.Children.Add(EditorContainerLayout.Divider());
         _tableMode = GraphButton("表格", () => SwitchGraph(false));
         _graphMode = GraphButton("节点", () => SwitchGraph(true));

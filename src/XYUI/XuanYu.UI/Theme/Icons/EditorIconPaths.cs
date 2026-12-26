@@ -68,4 +68,7 @@ public static class EditorIconPaths
     public const string SaveAs = "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 11H11 M8 8V14";
     public const string Pause = "M4 2H7V14H4Z M10 2H13V14H10Z";
     public const string Step = "M3 2L11 8L3 14Z M12 2H14V14H12Z";
+    public const string Minus = "M2 8H14";
+    public const string Check = "M3 3H13V13H3Z M5 8L7 10L11 6";
+    public const string Info = "M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1 M8 7V12 M8 4V4.5";
 }
