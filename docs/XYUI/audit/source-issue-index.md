@@ -1495,7 +1495,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 755 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.Folders.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
 | 756 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
 | 757 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowVisuals.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
-| 758 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowSelection.cs` | 编辑器 UI | 行选择及选中状态绘制，从 Rows 原样迁移 | R10-H-R02-F01 |
+| 758 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/Selection/XylObjectPanel.RowSelection.cs` | 编辑器 UI | 行选择及选中状态绘制，从 Rows 原样迁移 | R10-H-R02-F01 |
 
 
 ### R10-I01 第二批真实入口补接入
@@ -1735,3 +1735,8 @@ All ten H-R02 command cards synchronized from EditorIconPaths at 6f841b60; 7 exi
 ### R10-H-R02-F01 | G005 correction
 
 Local governance at dd28a713: 2413 source files, one G005 violation (Rows.cs 105 lines). Move PaintRows and Select unchanged into RowSelection partial; Rows 85 lines, RowSelection 34 lines. No behavior changes. Governance rerun pending.
+
+
+### R10-H-R02-F02 | G003 correction
+
+Local governance at c117fe02: G005 cleared; G003 Editing direct source count 6/5. Move RowSelection unchanged into Editing/Selection (new directory). Stable index ID 758 retained; previous path: `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowSelection.cs`. Direct source counts after move: Editing 5, Selection 1; file content unchanged (34 lines). Full governance rerun pending.
