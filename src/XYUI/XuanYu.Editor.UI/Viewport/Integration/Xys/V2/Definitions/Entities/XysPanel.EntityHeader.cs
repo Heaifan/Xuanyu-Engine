@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.UI.Right;
 using XuanYu.World.Xys;
 
 namespace XuanYu.Editor.UI;
@@ -34,13 +35,6 @@ internal sealed partial class XysPanel
         Width = frame, Height = frame, CornerRadius = EditorControlStyles.Radius,
         Background = EditorTheme.AccentSoft, Child = EntityGlyph(template, size)
     };
-    private Control EntityInspectorHead(string name, string detail, XysTemplate template)
-    {
-        var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
-        labels.Children.Add(PropertyText(name, 16, EditorTheme.TextMain, true));
-        labels.Children.Add(PropertyText(detail, 11, EditorTheme.TextSub));
-        var row = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 8 };
-        Place(row, EntityIconFrame(template, 28, 20), 0); Place(row, labels, 0, 1);
-        var frame = EditorContainerLayout.Frame(row); frame.Height = 52; frame.Padding = new Thickness(12, 6); return frame;
-    }
+    private Control EntityInspectorHead(string name, string detail, XysTemplate template) =>
+        new RightObjectHeader(name, detail, EntityGlyph(template, 16));
 }
