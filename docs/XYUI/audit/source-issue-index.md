@@ -1686,3 +1686,11 @@ Log action spacing 6 to 4 DIP. Preserve separate bottom-panel fold commands beca
 ### R10-F03 | Production tree and disclosure glyphs
 
 Local scan 238a14c identified remaining legacy chevrons. Five actual disclosure/tree files migrated to shared selection glyph; preserve rotation, click targets, tree guides and selection. Breadcrumb and navigation arrows are not fold controls and remain unchanged. Inspector optional factory remains compatible. Source editor filename scan returned no matches; E closure not inferred. Release/GUI pending.
+
+
+## G01 | 资源同步检查点
+
+- 基线 350aa50a；Gallery 67 张生产资源卡片，公共命令路径从当前 EditorIconPaths 常量展开，端口加号独立线宽 2.3，新增 D 阶段 16 项命令卡片。保留原树资源预览，未重新验证其几何；Gallery 为静态预览，不等同运行态。
+- D05 路径索引已于 b6856f05 核对为 751 活跃记录、6 历史记录；此前缺失统计为历史检查点。
+- E01–E05、F01–F03 已提交；源码编辑器查找工具栏及剩余本地路径尚待核销，不能宣称全局穷尽。
+- H 门禁待本地执行；历史批准缺口继续 BLOCKED。
