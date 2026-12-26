@@ -14,13 +14,13 @@ internal sealed partial class XyrWorkflowPanel
     private static readonly IBrush TimeEventColor = new SolidColorBrush(Color.Parse("#C58A32"));
     private static readonly IBrush ModelColor = new SolidColorBrush(Color.Parse("#8056AE"));
     private static readonly IBrush WorkflowRowBorder = EditorTheme.Border;
-    private static readonly Geometry VariableIcon = Geometry.Parse(EditorIconPaths.Variable),
-        BranchIcon = Geometry.Parse("M8 1L13 5L8 9L3 5Z M8 9V12 M3 15V12H13V15"), OutputIcon = Geometry.Parse("M7 2H2V14H7 M6 8H15 M11 4L15 8L11 12"),
-        AbsoluteIcon = Geometry.Parse("M2 1V15 M14 1V15 M5 5L11 11 M5 11L11 5"),
-        ModelIcon = Geometry.Parse(EditorIconPaths.Formula),
-        XysReadIcon = Geometry.Parse("M2 3H10V13H2Z M5 8H15 M11 4L15 8L11 12"),
-        XysWriteIcon = Geometry.Parse("M6 3H14V13H6Z M1 8H11 M7 4L11 8L7 12"),
-        GenericIcon = Geometry.Parse("M2 2H14V14H2Z M5 8H11");
+    private static readonly Geometry VariableIcon = EditorSvgGeometry.Parse(EditorIconPaths.Variable),
+        BranchIcon = EditorSvgGeometry.Parse("M8 1L13 5L8 9L3 5Z M8 9V12 M3 15V12H13V15"), OutputIcon = EditorSvgGeometry.Parse("M7 2H2V14H7 M6 8H15 M11 4L15 8L11 12"),
+        AbsoluteIcon = EditorSvgGeometry.Parse("M2 1V15 M14 1V15 M5 5L11 11 M5 11L11 5"),
+        ModelIcon = EditorSvgGeometry.Parse(EditorIconPaths.Formula),
+        XysReadIcon = EditorSvgGeometry.Parse("M2 3H10V13H2Z M5 8H15 M11 4L15 8L11 12"),
+        XysWriteIcon = EditorSvgGeometry.Parse("M6 3H14V13H6Z M1 8H11 M7 4L11 8L7 12"),
+        GenericIcon = EditorSvgGeometry.Parse("M2 2H14V14H2Z M5 8H11");
     private static Control WorkflowGlyph(string geometry, double size = 12) =>
         EditorIconGlyphs.Create(geometry, size, EditorTheme.TextSub, 1.5);
     private static Control WorkflowDots(bool grip)

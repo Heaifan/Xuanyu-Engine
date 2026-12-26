@@ -21,7 +21,7 @@ internal sealed partial class SimulationTimelinePanel
         var tab = new Button { Content = "时间轴" }; TopToolRow.StyleButton(tab); TopToolRow.Paint(tab, true);
         tab.Click += (_, _) => { if (IsFolded) ToggleFold(); else _view.Focus(); };
         tools.Children.Add(tab); tools.Children.Add(_eventFilter); tools.Children.Add(_follow);
-        EditorTimelineChrome.Icon(_eventFilter, "筛选预约事件", Geometry.Parse("M2 2H14L9 8V14L7 12V8Z"));
+        EditorTimelineChrome.Icon(_eventFilter, "筛选预约事件", EditorSvgGeometry.Parse("M2 2H14L9 8V14L7 12V8Z"));
         _eventFilter.Click += (_, _) => OpenEventFilter();
         tools.Children.Add(EditorTimelineChrome.Button("缩小", EditorTimelineChrome.ZoomOutGlyph, () => _view.Zoom(1.25)));
         tools.Children.Add(EditorTimelineChrome.Button("放大", EditorTimelineChrome.ZoomInGlyph, () => _view.Zoom(.8)));

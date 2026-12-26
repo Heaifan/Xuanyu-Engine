@@ -10,7 +10,7 @@ internal sealed partial class XysPanel
 {
     private static Path ToolGlyph(string geometry) => new()
     {
-        Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16, Stretch = Stretch.Uniform,
+        Data = EditorSvgGeometry.Parse(geometry), Width = 16, Height = 16, Stretch = Stretch.Uniform,
         Stroke = EditorTheme.TextSub, StrokeThickness = 1.3, Fill = Brushes.Transparent,
         VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false
     };

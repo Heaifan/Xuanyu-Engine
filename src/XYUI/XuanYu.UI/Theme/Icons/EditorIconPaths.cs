@@ -35,7 +35,8 @@ public static class EditorIconPaths
     public const string Close = "M3 3L13 13 M13 3L3 13";
     public const string File = "M2 1 H10 L14 5 V15 H2 Z M10 1 V5 H14 M5 8 H11 M5 11 H11";
     public const string Open = "M1 5H6L8 7H15L12 14H1Z M1 5V2H7L9 5H14";
-    public const string Save = "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 14V9H11V14";
+    internal const string SaveBody = "M2 2H12L14 4V14H2Z M5 2V6H11V2";
+    public const string Save = SaveBody + " M5 14V9H11V14";
     public const string Undo = "M6 2L1 7L6 12 M1 7H10Q15 7 15 13";
     public const string Redo = "M10 2L15 7L10 12 M15 7H6Q1 7 1 13";
     public const string NewFile = "M3 1H10L14 5V15H3Z M8 6V12 M5 9H11";
@@ -69,9 +70,10 @@ public static class EditorIconPaths
     public const string Stop = "M3 3H13V13H3Z";
     public const string Previous = "M10 3L5 8L10 13";
     public const string Next = "M6 3L11 8L6 13";
-    public const string Export = "M2 6V14H14V6 M8 1V11 M4 5L8 1L12 5";
-    public const string Import = "M2 6V14H14V6 M8 11V1 M4 7L8 11L12 7";
-    public const string SaveAs = "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 11H11 M8 8V14";
+    internal const string TransferTray = "M2 6V14H14V6";
+    public const string Export = TransferTray + " M8 1V11 M4 5L8 1L12 5";
+    public const string Import = TransferTray + " M8 11V1 M4 7L8 11L12 7";
+    public const string SaveAs = SaveBody + " M5 11H11 M8 8V14";
     public const string Pause = "M4 2H7V14H4Z M10 2H13V14H10Z";
     public const string Step = "M3 2L11 8L3 14Z M12 2H14V14H12Z";
     public const string Minus = "M2 8H14";
