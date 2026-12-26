@@ -147,3 +147,8 @@ Material、Puzzle、Brush、Bucket 保留已批准的公共几何及现有渲染
 ## H-R01 | 基础图标 B 方案
 
 用户批准七项基础图标 B 方案。公共 Open、Refresh、NewFile、Import、Export 更新，新增语义独立 CloseProject、NewFolder；顶部项目工具栏接入，普通 Close 保持不变。Gallery 69 卡片。资源浏览器剩余本地几何及依赖旧坐标的调用点、测试需本地核销；Release/GUI 待复验。
+
+
+### H-R02-D02 | Final XYV design approval
+
+G06-V2-C VectorEdit; G07-V2-B VectorAnimation; G08-B NewElement; G09-B Focus (solid center); G10-B Isolate. Approved paths replace provisional geometry in shared resources. Existing callers inherit the update; global caller audit, Gallery synchronization and Release/GUI remain pending.

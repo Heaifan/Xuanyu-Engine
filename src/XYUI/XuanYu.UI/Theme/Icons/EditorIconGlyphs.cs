@@ -15,6 +15,7 @@ public static class EditorIconGlyphs
         bool port = data == EditorIconPaths.AddInput || data == EditorIconPaths.AddOutput;
         string? fill = data switch
         {
+            EditorIconPaths.Focus => EditorIconPaths.FocusFill,
             EditorIconPaths.Sculpt => EditorIconPaths.SculptFill,
             EditorIconPaths.NodeEdit => EditorIconPaths.NodeEditFill,
             EditorIconPaths.SmoothGround => EditorIconPaths.SmoothGroundFill,

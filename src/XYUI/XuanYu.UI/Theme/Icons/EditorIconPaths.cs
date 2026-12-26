@@ -13,10 +13,11 @@ public static class EditorIconPaths
     internal const string SculptFill = "M10 11L18 2Q20 0 22 2Q24 4 22 6L13 14Z";
     public const string Sky = "M6 11A5 5 0 0 1 16 11 M11 2V4 M3 5L5 7 M19 5L17 7 M5 21A4 4 0 0 1 5 13A5 5 0 0 1 14 12A4.5 4.5 0 1 1 18 21Z";
     public const string Engineering = "M2 19H22 M4 19V11H20V19 M4 11L12 4L20 11 M8 19V14 M16 19V14 M12 4V1";
-    public const string VectorEdit = "M3 21L8 3L21 15Z M3 21L13 11";
-    public const string Focus = "M2 8V2H8 M16 2H22V8 M22 16V22H16 M8 22H2V16 M8 8H16V16H8Z";
-    public const string NewElement = "M3 3H21V21H3Z M12 7V17 M7 12H17";
-    public const string VectorAnimation = "M3 19C3 5 16 19 16 5 M3 19V10 M16 5H9 M1 17H5V21H1Z M14 3H18V7H14Z M15 14L22 18L15 22Z";
+    public const string VectorEdit = "M4 18L12 5L20 18 M4 18Q12 10 20 18 M2 16H6V20H2Z M10 3H14V7H10Z M18 16H22V20H18Z";
+    public const string Focus = "M3 8V3H8 M16 3H21V8 M21 16V21H16 M8 21H3V16 M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z";
+    internal const string FocusFill = "M11 11H13V13H11Z";
+    public const string NewElement = "M12 20H4V4H20V12 M18 13A5 5 0 1 1 18 23A5 5 0 1 1 18 13Z M18 15V21 M15 18H21";
+    public const string VectorAnimation = "M7 3H21V17 M4 6H18V20H4Z M9 10L14 13L9 16Z";
     public const string Refresh = "M20 9A8.5 8.5 0 0 0 5 6L3 9 M3 3V9H9 M4 15A8.5 8.5 0 0 0 19 18L21 15 M15 15H21V21";
     public const string Rotate = "M20 7A9 9 0 1 0 21 16 M20 2V7H15";
     public const string NodeEdit = "M3 4H9C17 4 7 20 15 20H21";
@@ -28,7 +29,7 @@ public static class EditorIconPaths
     public const string KeyDelete = KeyFrame + " " + KeyFrameMinus;
     public const string KeyCopy = "M8 2L14 8L8 14L2 8Z M16 10L22 16L16 22L10 16Z";
     public const string KeyPaste = "M3 4H8 M16 4H21V22H3V4 M8 2H16V6H8Z M12 9L17 14L12 19L7 14Z";
-    public const string Isolate = "M2 7V2H7 M17 2H22V7 M22 17V22H17 M7 22H2V17 M6 12L12 8L18 12L12 16Z";
+    public const string Isolate = "M2 7V2H7 M17 2H22V7 M22 17V22H17 M7 22H2V17 M6 9L12 6L18 9L12 12Z M6 12L12 15L18 12 M6 15L12 18L18 15";
     internal const string AddInputOutline = "M13.5 5.5H18.5V18.5H13.5 M3.5 12H15 M11.5 8.5L15 12L11.5 15.5";
     internal const string AddInputPlus = "M6 3.5V8.5 M3.5 6H8.5";
     public const string AddInput = AddInputOutline + " " + AddInputPlus;

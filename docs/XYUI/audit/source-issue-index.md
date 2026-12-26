@@ -1488,8 +1488,8 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 | 编号 | 路径 | 归属 | 专项状态 | 问题 |
 |---|---|---|---|---|
-| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 R10-H-R02-A R10-H-R02-D01 |
-| 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-H-R01 R10-H-R02-B |
+| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 R10-H-R02-A R10-H-R02-D01 R10-H-R02-D02 |
+| 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-H-R01 R10-H-R02-B R10-H-R02-D02 |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
 | 755 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.Folders.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
@@ -1714,3 +1714,8 @@ TopBar second row and TopToolRow 44 DIP, vertical padding 4 DIP. Project dock fo
 ### H-R02-D01 | XYV toolbar glyph migration
 
 VectorEdit, Focus and NewElement centralized; three XYV production callers migrated. Existing command behavior preserved. Release/GUI pending.
+
+
+### H-R02-D02 | Final XYV design approval
+
+G06-V2-C VectorEdit; G07-V2-B VectorAnimation; G08-B NewElement; G09-B Focus (solid center); G10-B Isolate. Approved paths replace provisional geometry in shared resources. Existing callers inherit the update; global caller audit, Gallery synchronization and Release/GUI remain pending.
