@@ -17,7 +17,7 @@ internal static class ResourceBrowserLayout
         header.Padding = new Thickness(5, 0, 3, 0);
         var title = (Control)header.Child!;
         header.Child = null;
-        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 2 };
+        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs };
         row.Children.Add(title); Grid.SetColumn(tools, 1); row.Children.Add(tools);
         header.Child = row; Add(host, header, 0);
         var filters = new StackPanel { Spacing = 4, Margin = new Thickness(6, 4) };

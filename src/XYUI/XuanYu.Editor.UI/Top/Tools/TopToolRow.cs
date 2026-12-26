@@ -16,7 +16,7 @@ internal sealed partial class TopToolRow : Border
     private readonly StackPanel _globalSimulation = MakePanel();
     private readonly Grid _simulationEntryGrid = new()
     {
-        ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 4
+        ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = EditorSpacing.Xs
     };
     private readonly Border _simulationEntryHost = new()
     {
@@ -47,7 +47,7 @@ internal sealed partial class TopToolRow : Border
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
         var strip = CreateScrollableStrip(scroll);
-        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Children = { strip } };
+        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Md, Children = { strip } };
         Grid.SetColumn(_globalSimulation, 1);
         row.Children.Add(_globalSimulation); Child = row;
         wb.Project.Changed += RefreshSimulationTimeControls;
@@ -64,7 +64,7 @@ internal sealed partial class TopToolRow : Border
     }
 
     internal void SetToolsContent(Control content) { _tools.Children.Clear(); _tools.Children.Add(content); }
-    private static StackPanel MakePanel() => new() { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
+    private static StackPanel MakePanel() => new() { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
 
     private static Button Add(StackPanel panel, string label, Action? action = null)
     {

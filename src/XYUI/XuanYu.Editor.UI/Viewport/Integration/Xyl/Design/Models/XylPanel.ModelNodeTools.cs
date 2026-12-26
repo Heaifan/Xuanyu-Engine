@@ -35,7 +35,7 @@ internal sealed partial class XylPanel
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 1) } } };
     }
     private static StackPanel NodeToolGroup() => new() { Orientation = Orientation.Horizontal,
-        Spacing = 4, Margin = new Thickness(0, 0, 8, 3), VerticalAlignment = VerticalAlignment.Center };
+        Spacing = EditorSpacing.Xs, Margin = new Thickness(0, 0, EditorSpacing.Md, 3), VerticalAlignment = VerticalAlignment.Center };
     private static Button NodeCommand(string label, string tip, string geometry, Action action)
     {
         var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, geometry);
@@ -44,7 +44,7 @@ internal sealed partial class XylPanel
     private static Button NodeIcon(string tip, string geometry, Action action)
     {
         var button = EditorPropertyChoices.Button("", tip, action);
-        button.Width = 28; button.Padding = new Thickness(4, 0);
+        button.Width = button.Height = button.MinHeight = 28; button.Padding = new Thickness(4, 0);
         var icon = EditorIconGlyphs.Create(geometry, 16, button.Foreground);
         button.Content = icon;
         EditorToolStyles.TrackGlyph(button);

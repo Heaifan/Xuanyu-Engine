@@ -13,9 +13,9 @@ internal sealed partial class XylExperimentPanel
     {
         var button = new Button(); TopToolRow.ConfigureCompactTool(button, title, path);
         var content = (StackPanel)button.Content!;
-        content.Orientation = Orientation.Horizontal; content.Spacing = 5;
+        content.Orientation = Orientation.Horizontal; content.Spacing = EditorSpacing.Xs;
         content.Children[1].IsVisible = !iconOnly;
-        button.Height = 28; button.MinHeight = 0; button.MinWidth = 0;
+        button.Height = button.MinHeight = 28; button.MinWidth = 0;
         button.Width = iconOnly ? 28 : double.NaN;
         button.Padding = iconOnly ? new Thickness(0) : new Thickness(7, 2);
         if (accent is not null) { button.Foreground = accent; button.BorderBrush = accent; }

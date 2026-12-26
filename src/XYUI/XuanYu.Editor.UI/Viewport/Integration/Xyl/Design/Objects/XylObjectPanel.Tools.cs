@@ -10,22 +10,22 @@ internal sealed partial class XylObjectPanel
     private readonly WrapPanel _professionalTools = new();
     private Control BuildTools()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Tool(string name, string icon, Action action, bool local = false)
         {
             var button = new Button(); EditorToolStyles.Configure(button, name, icon, iconOnly: true);
             button.Width = 28; button.Padding = new Thickness(0);
-            if (local) button.Margin = new Thickness(0, 0, 4, 0);
+            if (local) button.Margin = new Thickness(0, 0, EditorSpacing.Xs, 0);
             button.Click += (_, _) => Run(action); if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
         if (!_experimentCopy)
         {
             Tool("保存 Ctrl+S", EditorIconPaths.Save, SaveSelected);
             Tool("另存为", "M2 2 H11 L14 5 V14 H2 Z M5 5 H10 M5 8 H9 M9 14 L14 9", SaveSelectedAs);
-            var create = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+            var create = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
                 Children = { new TextBlock { Text = "新建对象", VerticalAlignment = VerticalAlignment.Center }, EditorSelectionGlyphs.CreateDropDownIcon() } } };
             TopToolRow.StyleButton(create);
-            create.Height = create.MinHeight = 28; create.Margin = new Thickness(0, 0, 4, 0);
+            create.Height = create.MinHeight = 28; create.Margin = new Thickness(0, 0, EditorSpacing.Xs, 0);
             var independent = new MenuItem { Header = "新建独立对象" };
             var linked = new MenuItem { Header = "绑定 XYS 对象" };
             independent.Click += (_, _) => Run(AddObject); linked.Click += (_, _) => Run(AddBoundObject);
@@ -44,10 +44,12 @@ internal sealed partial class XylObjectPanel
         for (int i = 0; i < names.Length; i++)
         {
             int mode = i; var button = new Button { Content = names[i] }; TopToolRow.StyleButton(button);
+            button.Height = button.MinHeight = 28;
             button.Click += (_, _) => { SetViewMode(mode); PersistWorkspace(); };
             _viewButtons[i] = button; bar.Children.Add(button);
         }
         var inspector = new Button { Content = "检查器" }; TopToolRow.StyleButton(inspector);
+        inspector.Height = inspector.MinHeight = 28;
         inspector.Click += (_, _) => { CaptureRightWidth(); _inspectorCollapsed = !_inspectorCollapsed; SetViewMode(_viewMode); };
         bar.Children.Add(inspector);
         return bar;
