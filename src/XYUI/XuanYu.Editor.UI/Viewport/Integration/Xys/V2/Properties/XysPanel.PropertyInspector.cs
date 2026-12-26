@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using System.Text.Json.Nodes;
 using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.UI.Right;
 using XuanYu.World.Xys;
 
 namespace XuanYu.Editor.UI;
@@ -13,13 +14,8 @@ internal sealed partial class XysPanel
     private void InspectV2Property(JsonObject root, JsonObject property)
     {
         var refs = PropertyReferences();
-        var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
-        labels.Children.Add(PropertyText(ResourceName(property), 14, EditorTheme.TextMain, true));
-        labels.Children.Add(PropertyText("独立属性", 11, EditorTheme.TextSub));
-        var header = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 10, Height = 40 };
-        Place(header, PropertyIcon(28), 0); Place(header, labels, 0, 1);
-        _inspector.Children.Add(new Border { Child = header, Padding = new Thickness(0,0,0,10),
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,0,0,1), Margin = new Thickness(0,0,0,14) });
+        _inspector.Children.Add(new RightObjectHeader(ResourceName(property),
+            "独立属性 · " + DisplayJson(property["type"]), PropertyGlyph("Nodes/file", 16)));
         var settings = new StackPanel { Spacing = 8, Margin = new Thickness(11, 11, 11, 13) };
         settings.Children.Add(PropertyFormRow("控件提示", ReadOnlyValue(property["editor"]?.GetValue<string>() ?? "auto"), 74, 12));
         settings.Children.Add(PropertyFormRow("最小值", ReadOnlyValue(property["min"]?.ToJsonString() ?? "未设置"), 74, 12));
