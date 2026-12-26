@@ -60,7 +60,7 @@ public static class EditorInspectorStyles
         Grid.SetColumn(caption, 1); heading.Children.Add(arrow); heading.Children.Add(caption);
         var button = new Button { Content = heading };
         EditorContainerLayout.ConfigureFoldHeader(button);
-        button.Height = 24;
+        button.Height = 26;
         return button;
     }
 }
