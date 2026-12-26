@@ -56,7 +56,7 @@ internal sealed partial class XysPanel
         void Add(string tip, string geometry, Action action)
         {
             var button = Command("", action, tip);
-            EditorToolStyles.Configure(button, tip, geometry, toolbar: true, iconOnly: true);
+            EditorToolStyles.Configure(button, tip, geometry, toolbar: true);
             bar.Children.Add(button);
         }
         Add("打开 JSON", EditorIconPaths.Open, () => _ = OpenAsync());
