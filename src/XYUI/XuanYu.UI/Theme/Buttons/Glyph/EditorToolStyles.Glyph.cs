@@ -32,6 +32,7 @@ public static partial class EditorToolStyles
         }
         if (glyph is Grid frame && frame.Children.Count == 1) glyph = frame.Children[0];
         if (glyph is Path icon) EditorIconGlyphs.Paint(icon, brush);
+        else if (glyph is PathIcon pathIcon) pathIcon.Foreground = brush;
         else if (glyph is Viewbox vector) EditorIconGlyphs.Paint(vector, brush);
         else if (glyph is Border bar) bar.Background = brush;
         else if (glyph is Canvas dots)

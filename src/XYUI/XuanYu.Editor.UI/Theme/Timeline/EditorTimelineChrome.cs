@@ -59,6 +59,7 @@ internal static class EditorTimelineChrome
         button.Padding = new Thickness(0);
         if (button.Content is PathIcon icon) icon.Data = geometry;
         else button.Content = new PathIcon { Data = geometry, Width = 14, Height = 14 };
+        EditorToolStyles.TrackGlyph(button);
         ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);
     }

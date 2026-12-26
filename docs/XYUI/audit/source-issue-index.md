@@ -384,7 +384,7 @@
 | 186 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionGlyphs.cs`（原路径：`XuanYu.Editor.UI/Theme/Selection/EditorSelectionGlyphs.cs`） | 公共 UI | F04-05：原生选择控件 glyph 与 RadioButton/ToggleSwitch 全局样式；100 行 | — |
 | 187 | `src/XYUI/XuanYu.UI/Theme/Controls/Selection/EditorSelectionStyles.cs`（原路径：`XuanYu.Editor.UI/Theme/Selection/EditorSelectionStyles.cs`） | 公共 UI | F04-05：ComboBox 统一 28 DIP、字体/圆角/候选项样式；ApplyCombo 保留兼容入口 | I-045 |
 | 188 | `src/XYUI/XuanYu.Editor.UI/Theme/Styles/EditorContainerStyles.cs` | 编辑器 UI | 已扫 排12,43,55,56,57,58 色19,23,27,59,60,63,64,65,66,71,72,73,74,75,76,77 字44,49 钮53,69 | — |
-| 189 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineChrome.cs` | 编辑器 UI | 已扫 排11,22,28,30,49,57,58,59,61 钮26,47,54,56,66,68 色29 交62,63,70 | —  R10-I01 |
+| 189 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineChrome.cs` | 编辑器 UI | 已扫 排11,22,28,30,49,57,58,59,61 钮26,47,54,56,66,68 色29 交62,63,70 | —  R10-I01 R10-D04-E-01 |
 | 190 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineScroll.cs` | 编辑器 UI | 已扫 排14 | — |
 | 191 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/EditorTimelineSurface.cs` | 编辑器 UI | 已扫 排10,27,36,47,48,51,58,59,78,79 字11,85 硬字11 色12,13,14,15,19,20,38,46,71,77,81 | I-003 |
 | 192 | `src/XYUI/XuanYu.Editor.UI/Theme/Timeline/View/EditorTimelineView.cs` | 编辑器 UI | 已扫 排11,19,27,55,58 交26,50,70,80,89 | — |
@@ -926,7 +926,7 @@
 
 | 726 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorFontStyles.cs` | 公共 UI | 新增共享字体族与字号语义令牌 | — |
 | 727 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/Layout/RightNumberField.Layout.cs` | 编辑器 UI | F04-02：紧凑数值显示/编辑 Padding 4/3 DIP；F04-05：非紧凑字段内层透明化，外框由共享 CreateFrame 承载；compact XYZ 字段单独恢复输入背景、边框与圆角，保留轴色条且不使用普通步进器 | I-046、I-054、I-058 |
-| 728 | `src/XYUI/XuanYu.UI/Theme/Buttons/Glyph/EditorToolStyles.Glyph.cs` | 公共 UI | 目录迁移登记；工具按钮 Glyph 状态监听与绘制；其他维度扫描状态沿用迁移前记录 | —  R10-I01 |
+| 728 | `src/XYUI/XuanYu.UI/Theme/Buttons/Glyph/EditorToolStyles.Glyph.cs` | 公共 UI | 目录迁移登记；工具按钮 Glyph 状态监听与绘制；其他维度扫描状态沿用迁移前记录 | —  R10-I01 R10-D04-E-01 |
 | 730 | `src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` | 公共 UI 布局令牌 | F04-05：4 DIP 基础间距及 Compact/Standard 属性检查器密度参数 | I-053 |
 
 ## 维护记录
@@ -1573,3 +1573,10 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - Evidence: user local Release log, 2026-12-26, HEAD `0614688369a95bedb9c7aeb90ae6c451594a9084`; build succeeded in 36.6 s, geometry tests 3 passed / 0 failed / 0 skipped, exit 0.
 - Seven measured rounds, 10,000 calls each: median baseline 9055.03 ns/call, median cached 60.46 ns/call; 1147.20 versus 0.00 managed bytes/call in every round.
 - D04-D specialized benchmark PASS; warm cache only, not whole-editor memory or rendering performance. D04-E light/dark visual regression remains pending consolidated H acceptance. No other gate inferred from this log.
+
+
+### R10-D04-E-01 | Timeline theme state audit
+
+- Indexed rows 189 and 728: timeline PathIcon commands now participate in the existing public glyph foreground/disabled-state tracking; geometry, sizing and callbacks unchanged.
+- Public layered glyphs already repaint both outline and fill via EditorIconGlyphs.Paint. Terrain accent glyph remains a semantic color.
+- Source change only; Release and light/dark GUI verification pending consolidated H gate.
