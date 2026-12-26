@@ -142,3 +142,8 @@ Material、Puzzle、Brush、Bucket 保留已批准的公共几何及现有渲染
 - D05 路径索引已于 b6856f05 核对为 751 活跃记录、6 历史记录；此前缺失统计为历史检查点。
 - E01–E05、F01–F03 已提交；源码编辑器查找工具栏及剩余本地路径尚待核销，不能宣称全局穷尽。
 - H 门禁待本地执行；历史批准缺口继续 BLOCKED。
+
+
+## H-R01 | 基础图标 B 方案
+
+用户批准七项基础图标 B 方案。公共 Open、Refresh、NewFile、Import、Export 更新，新增语义独立 CloseProject、NewFolder；顶部项目工具栏接入，普通 Close 保持不变。Gallery 69 卡片。资源浏览器剩余本地几何及依赖旧坐标的调用点、测试需本地核销；Release/GUI 待复验。

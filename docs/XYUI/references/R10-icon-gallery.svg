@@ -84,9 +84,7 @@
   </g>
   <g transform="translate(10 220)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
-    <svg x="76" y="5" width="38" height="38" viewBox="-1 -1 27 27" stroke="#33475a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 8A10 10 0 0 1 21 8 M21 2V8H15 M21 16A10 10 0 0 1 3 16 M3 22V16H9"/>
-    </svg>
+    <svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9A8.5 8.5 0 0 0 5 6L3 9 M3 3V9H9 M4 15A8.5 8.5 0 0 0 19 18L21 15 M15 15H21V21"/></svg>
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">刷新</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">Refresh</text>
   </g>
@@ -199,9 +197,7 @@
   </g>
   <g transform="translate(794 400)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
-    <svg x="76" y="5" width="38" height="38" viewBox="0 0 16 16" stroke="#33475a" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M1 5H6L8 7H15L12 14H1Z M1 5V2H7L9 5H14"/>
-    </svg>
+    <svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V5A1 1 0 0 1 4 4H9L12 7H20V10 M3 18L6 10H22L19 20H4Q2 20 3 18Z"/></svg>
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">打开</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">Open</text>
   </g>
@@ -231,9 +227,7 @@
   </g>
   <g transform="translate(598 490)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
-    <svg x="76" y="5" width="38" height="38" viewBox="0 0 16 16" stroke="#33475a" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 1H10L14 5V15H3Z M8 6V12 M5 9H11"/>
-    </svg>
+    <svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H14L19 8V20Q19 21 18 21H6Q5 21 5 20Z M14 3V8H19 M12 11V18 M8.5 14.5H15.5"/></svg>
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">新建文件</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">NewFile</text>
   </g>
@@ -484,17 +478,13 @@
   </g>
   <g transform="translate(794 1030)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
-    <svg x="76" y="5" width="38" height="38" viewBox="0 0 16 16" stroke="#33475a" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M2 6V14H14V6 M8 1V11 M4 5L8 1L12 5"/>
-    </svg>
+    <svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V20H21V12 M12 15V3 M7 8L12 3L17 8"/></svg>
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">导出</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">Export</text>
   </g>
   <g transform="translate(10 1120)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
-    <svg x="76" y="5" width="38" height="38" viewBox="0 0 16 16" stroke="#33475a" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M2 6V14H14V6 M8 11V1 M4 7L8 11L12 7"/>
-    </svg>
+    <svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V20H21V12 M12 3V15 M7 10L12 15L17 10"/></svg>
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">导入</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">Import</text>
   </g>
@@ -546,4 +536,6 @@
     <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">勾选</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">CheckMark</text>
   </g>
+  <g transform="translate(402 1210)"><rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/><svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5H19A1.5 1.5 0 0 1 20.5 5V19A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5Z M8.5 8.5L15.5 15.5 M15.5 8.5L8.5 15.5"/></svg><text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">关闭项目</text><text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">CloseProject</text></g>
+  <g transform="translate(598 1210)"><rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/><svg x="76" y="5" width="38" height="38" viewBox="0 0 24 24" stroke="#33475a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5Q3 4 4 4H9L12 7H20Q21 7 21 8V19Q21 20 20 20H4Q3 20 3 19Z M12 10V17 M8.5 13.5H15.5"/></svg><text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">新目录</text><text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">NewFolder</text></g>
 </svg>

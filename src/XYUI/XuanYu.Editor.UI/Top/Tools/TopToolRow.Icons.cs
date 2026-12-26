@@ -51,7 +51,7 @@ internal sealed partial class TopToolRow
         "B 槽" => "M4 2V14H9Q14 14 14 11Q14 8 9 8H4H9Q13 8 13 5Q13 2 9 2Z",
         "清除槽" => EditorIconPaths.Close,
         "编组" or "新建组合" => EditorIconPaths.Group,
-        "新建文件夹" => "M1 5H6L8 7H15V14H1Z M8 8V12 M6 10H10",
+        "新建文件夹" => EditorIconPaths.NewFolder,
         "重命名目录" => "M2 13L3 9L11 1L15 5L7 13Z M2 15H14",
         "删除空目录" => EditorIconPaths.Delete,
         "刷新" => EditorIconPaths.Refresh,

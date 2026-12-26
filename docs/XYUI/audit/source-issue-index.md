@@ -416,9 +416,9 @@
 | 221 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TerrainFileMenu.Offline.cs` | 编辑器 UI | 已扫 险48 | — |
 | 222 | `src/XYUI/XuanYu.Editor.UI/Top/Terrain/TopToolRow.Terrain.cs` | 编辑器 UI | 已扫 输8 字10 排10 硬字10 钮13,14,15 交49 | — |
 | 223 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.cs` | 编辑器 UI | 已扫 色21,22 排23,24,37,54 钮56,58,65,69 交60 | — R10-E01 R10-E03 |
-| 224 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Icons.cs` | 编辑器 UI | 已扫 钮7 | —  R10-I01 |
+| 224 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Icons.cs` | 编辑器 UI | 已扫 钮7 | —  R10-I01 R10-H-R01 |
 | 225 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Scroll.cs` | 编辑器 UI | 已扫 钮10,11,14 排14,15,16,21,22,27,28,31 字16 硬字16 交19,20,21 | — R10-D03-02 |
-| 226 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Workspaces.cs` | 编辑器 UI | 已扫 钮11,12,13,14,15,26,27,28,29,30,31,32,33,34,35,38,40,44,82 交19,20,41 | —  R10-I01 |
+| 226 | `src/XYUI/XuanYu.Editor.UI/Top/Tools/TopToolRow.Workspaces.cs` | 编辑器 UI | 已扫 钮11,12,13,14,15,26,27,28,29,30,31,32,33,34,35,38,40,44,82 交19,20,41 | —  R10-I01 R10-H-R01 |
 | 227 | `src/XYUI/XuanYu.Editor.UI/Top/View/GeoOverlayViewMenu.cs` | 编辑器 UI | 已扫 输12,22 交34 | — |
 | 228 | `src/XYUI/XuanYu.Editor.UI/Top/View/ViewportEnvironmentViewMenu.cs` | 编辑器 UI | 已扫 输39 | — |
 | 229 | `src/XYUI/XuanYu.Editor.UI/Top/World/TopToolRow.WorldEntity.cs` | 编辑器 UI | 已扫 钮12,16,17,31 交18,19,33 | D-003 |
@@ -1488,8 +1488,8 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 
 | 编号 | 路径 | 归属 | 专项状态 | 问题 |
 |---|---|---|---|---|
-| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 |
-| 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
+| 751 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-D03-02 R10-D03-03 R10-H-R01 |
+| 752 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorIconGlyphs.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 R10-H-R01 |
 | 753 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorChoicePopup.Rows.cs` | 编辑器 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01  R10-D04-B-01 |
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
 | 755 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.Folders.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
@@ -1694,3 +1694,8 @@ Local scan 238a14c identified remaining legacy chevrons. Five actual disclosure/
 - D05 路径索引已于 b6856f05 核对为 751 活跃记录、6 历史记录；此前缺失统计为历史检查点。
 - E01–E05、F01–F03 已提交；源码编辑器查找工具栏及剩余本地路径尚待核销，不能宣称全局穷尽。
 - H 门禁待本地执行；历史批准缺口继续 BLOCKED。
+
+
+## H-R01 | 基础图标 B 方案
+
+用户批准七项基础图标 B 方案。公共 Open、Refresh、NewFile、Import、Export 更新，新增语义独立 CloseProject、NewFolder；顶部项目工具栏接入，普通 Close 保持不变。Gallery 69 卡片。资源浏览器剩余本地几何及依赖旧坐标的调用点、测试需本地核销；Release/GUI 待复验。
