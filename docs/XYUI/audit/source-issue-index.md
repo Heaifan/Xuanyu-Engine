@@ -1755,3 +1755,8 @@ Candidate visual adjustment: shared toolbar buttons increase horizontal content 
 ### R10-H-R02-F05 | Toolbar glyph inset candidate v2
 
 F04 GUI review: actual screenshots showed insufficient top/bottom clearance; horizontal padding alone did not solve the perceived edge proximity. F05 candidate: toolbar content padding 6 DIP horizontal / 2 DIP vertical; glyph drawing 12 DIP with 0.9 DIP stroke inside a 14 DIP slot (previous candidate 14 DIP in 16 DIP slot). Button height 36 DIP, label typography, action, hit target and workspace layout unchanged. This remains provisional pending repeat GUI review across XYA and XYB plus other applicable workspaces; compare visual breathing room, legibility, label fit and toolbar width. Do not freeze until user approval.
+
+
+### R10-H-R02-F06 | Toolbar glyph slot actually overrides requested size
+
+Source review of F05 and the GUI screenshots found the concrete cause: Configure created the glyph at 12 DIP, then the toolbar branch overwrote both icon.Width/Height to 14 DIP and placed it in a 14 DIP slot. The requested 12 DIP drawing size therefore never reached the rendered toolbar. Corrected the toolbar branch to retain a 12 DIP glyph inside a 16 DIP slot, yielding 2 DIP internal clearance on each side. Kept the 36 DIP button height, 6x2 DIP button padding, 0.9 DIP stroke, labels, actions and hit targets unchanged. This is a focused GUI candidate, not frozen; Release and GUI review pending.
