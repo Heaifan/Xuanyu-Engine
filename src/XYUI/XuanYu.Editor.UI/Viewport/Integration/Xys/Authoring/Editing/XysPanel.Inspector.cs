@@ -19,7 +19,7 @@ internal sealed partial class XysPanel
         bool property = _section == "properties" && resource is not null;
         bool component = _section == "components" && resource is not null;
         bool valueType = _section == "types" && resource is not null;
-        _inspector.Margin = resource is not null ? new Thickness(11, 6, 11, 12) : new Thickness(0);
+        _inspector.Margin = new Thickness(0);
         if (resource is null) { _inspector.Children.Add(EditorInspectorStyles.Empty("未选中资源")); return; }
         if (property) { InspectV2Property(root, resource); return; }
         if (component) { InspectV2Component(root, resource); return; }
