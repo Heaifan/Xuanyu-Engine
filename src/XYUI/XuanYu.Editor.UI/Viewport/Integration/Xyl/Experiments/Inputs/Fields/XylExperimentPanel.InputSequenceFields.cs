@@ -20,7 +20,7 @@ internal sealed partial class XylExperimentPanel
             _initial = initial;
             var scroll = new ScrollViewer { Content = _rows, MaxHeight = 210, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalContentAlignment = HorizontalAlignment.Stretch };
-            var add = ButtonFor("+ 添加一个值", () => Add(_initial));
+            var add = ExperimentTool("添加一个值", EditorIconPaths.Add, () => Add(_initial));
             View = new StackPanel { Spacing = 5, Children = { Label("按顺序使用每个值。一个输入框只填写一个值，可以重复。"), scroll, add } };
             foreach (var value in values) Add(value);
             if (_items.Count == 0) Add(initial);
