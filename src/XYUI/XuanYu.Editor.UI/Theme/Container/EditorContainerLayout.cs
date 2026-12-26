@@ -49,11 +49,11 @@ internal static class EditorContainerLayout
 
     internal static Control FoldCaption(string title, bool expanded)
     {
-        var icon = LeftSvgIcon.Create(expanded ? "Controls/chevron-down" : "Controls/chevron-right", 12);
+        var icon = EditorSelectionGlyphs.CreateChevronIcon(expanded);
         var text = new TextBlock { Text = title, FontSize = EditorControlStyles.FontSize,
             FontWeight = FontWeight.SemiBold, Foreground = EditorTheme.TextMain,
             VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
-        var grid = new Grid { ColumnDefinitions = new("14,*"), ColumnSpacing = 4,
+        var grid = new Grid { ColumnDefinitions = new("14,*"), ColumnSpacing = EditorSpacing.Xs,
             VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         Grid.SetColumn(text, 1); grid.Children.Add(text);
         return grid;

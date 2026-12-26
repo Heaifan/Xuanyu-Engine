@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using XuanYu.Editor.UI.Left;
 
 namespace XuanYu.Editor.UI;
 
@@ -40,7 +39,7 @@ public static class EditorInspectorStyles
         Func<string, int, Control>? factory = null)
     {
         string key = expanded ? "Controls/chevron-down" : "Controls/chevron-right";
-        arrow.Content = factory?.Invoke(key, 12) ?? LeftSvgIcon.Create(key, 12);
+        arrow.Content = factory?.Invoke(key, 12) ?? EditorSelectionGlyphs.CreateChevronIcon(expanded);
     }
 
     internal static Button Heading(string title, bool expanded)
@@ -55,12 +54,12 @@ public static class EditorInspectorStyles
             FontSize = EditorControlStyles.FontSize, Foreground = EditorTheme.TextMain,
             FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis };
-        var heading = new Grid { ColumnDefinitions = new("14,*"), ColumnSpacing = 4,
+        var heading = new Grid { ColumnDefinitions = new("14,*"), ColumnSpacing = EditorSpacing.Xs,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(caption, 1); heading.Children.Add(arrow); heading.Children.Add(caption);
         var button = new Button { Content = heading };
         EditorContainerLayout.ConfigureFoldHeader(button);
-        button.Height = 26;
+        button.Height = button.MinHeight = 26;
         return button;
     }
 }

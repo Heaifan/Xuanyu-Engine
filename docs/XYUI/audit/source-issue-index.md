@@ -326,7 +326,7 @@
 | 129 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.cs` | 编辑器 UI | 已扫 排13,25,26,28,33,34 色23,24,31,32,39 字38 硬字38 | — |
 | 130 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Details.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 131 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/RightTerrainInspector.Rows.cs` | 编辑器 UI | 已扫 交13 字23 硬字23 色25 | — |
-| 132 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/TerrainUiGlyphs.cs` | 编辑器 UI | 已扫 排14,15,27,28 色18,31 | —  R10-I01 |
+| 132 | `src/XYUI/XuanYu.Editor.UI/Right/Terrain/TerrainUiGlyphs.cs` | 编辑器 UI | 已扫 排14,15,27,28 色18,31 | —  R10-I01 R10-F01 |
 | 133 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/Geographic/RightGeographicPositionEditor.cs` | 编辑器 UI | 已扫 输12,13,45,46 字14,41 硬字14,41 排24,34,40,43,55,58,71,74,78 钮29,30,31 交30 色41 险85,86 | — |
 | 134 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/RightTransformEditor.cs` | 编辑器 UI | F04-02 补充修复：Transform 属性名称列 74→44 DIP；F04-05-H03 保留 XYZ 上置轴标签与色条，compact 数值框接入共享 Frame | I-046、I-054、I-057 |
 | 135 | `src/XYUI/XuanYu.Editor.UI/Right/Transform/TransformEuler.cs` | 编辑器 UI | 已扫 输1 | — |
@@ -351,8 +351,8 @@
 | 155 | `src/XYUI/XuanYu.Editor.UI/Theme/Code/EditorCodeStyles.cs` | 编辑器 UI | F04-03：公共代码编辑器包装器启用 AcceptsTab，统一支持 Tab 缩进 | I-002 I-051  R10-I01 |
 | 158 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorAxisPalette.cs` | 编辑器 UI | 已扫 色7,8,9,13 硬色7,8,9 | — |
 | 159 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorRows.cs` | 编辑器 UI | 已扫 排10,11,12,16,18,19,21,23 色26 字27 交31 | — |
-| 160 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorStyles.cs` | 编辑器 UI | 已扫 排12,15,26,33,56,61 字27,52,53 色27,53 硬字27,53 钮44,50,59 | I-004 |
-| 161 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorContainerLayout.cs` | 编辑器 UI | 已扫 色13,14,28,39,40,41,44,45,46,47,54 排14,15,20,28,29,35,36,42,43,56 钮32,34 字53,54 硬字54 | — R10-E03 |
+| 160 | `src/XYUI/XuanYu.Editor.UI/Theme/Composition/EditorInspectorStyles.cs` | 编辑器 UI | 已扫 排12,15,26,33,56,61 字27,52,53 色27,53 硬字27,53 钮44,50,59 | I-004 R10-F01 |
+| 161 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorContainerLayout.cs` | 编辑器 UI | 已扫 色13,14,28,39,40,41,44,45,46,47,54 排14,15,20,28,29,35,36,42,43,56 钮32,34 字53,54 硬字54 | — R10-E03 R10-F01 |
 | 162 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNativeTreeLayout.cs` | 编辑器 UI | 已扫 排15,21,22,34,35,36,37,55,59,60,61,71 色17,18,19,20,23,24,25,26,27,60,63,72,73 字52,53,62,63 硬字53,62,63 | I-005 |
 | 163 | `src/XYUI/XuanYu.Editor.UI/Theme/Container/EditorNavigationLayout.cs` | 编辑器 UI | 已扫 钮10,12,30,31 排13,14,16,21,30 色15,17,19,20,22,44 字18 硬字18 交33 | —  R10-I01 |
 | 164 | `src/XYUI/XuanYu.Editor.UI/Theme/Controls/CenteredEditorDialog.cs` | 编辑器 UI | 已扫 排22,23,24,27,28,34,41,42 色35,43 输49 交52 | — |
@@ -1671,3 +1671,8 @@ Divider callers identified by local scan at 33f60ff and factory at 0e2826ac. A 1
 ### R10-E04 | Wrap toolbar and mode heights
 
 Experiment node and object professional wrap commands use 4 DIP trailing and row margins; experiment node buttons and math mode buttons set 28 DIP. Model actual-size button set 28 DIP and wrap row margin 4 DIP. Existing command order and wrap behavior retained. Release and GUI pending H; remaining toolbar audit not certified by this batch.
+
+
+### R10-F01 | Shared fold glyphs
+
+Local scan 42e39a52, 751 tracked sources, exit 0. Common fold caption, default inspector arrow and terrain chevrons use EditorSelectionGlyphs. Inspector custom factory retained; 26 DIP height and minimum aligned. XYR palette inherits common caption. Native expander and bottom panel layout retained. Source editor search toolbar not covered by filename scan; E final closure pending. Release/GUI pending H.
