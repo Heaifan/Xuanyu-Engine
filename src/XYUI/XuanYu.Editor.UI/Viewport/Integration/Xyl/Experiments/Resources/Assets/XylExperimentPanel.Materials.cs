@@ -49,8 +49,8 @@ internal sealed partial class XylExperimentPanel
         field.Background = Brushes.Transparent; field.BorderBrush = Brushes.Transparent;
         ToolTip.SetTip(field, "编辑实验内名称，Enter 确认"); Place(row, field, 0, 1);
         Place(row, ExperimentTool("定位原始资产", "M8 1 V4 M8 12 V15 M1 8 H4 M12 8 H15 M8 4 L12 8 L8 12 L4 8 Z", () => Run(() => _commands?.LocateToolResource(AssetPath(assetId))), true), 0, 2);
-        Place(row, ExperimentTool("打开原始资产", "M2 3 H7 L9 5 H14 V13 H2 Z M2 7 H15 L12 13", () => Run(() => { if (model) _openModel(AssetPath(assetId)); else _openObject(AssetPath(assetId)); }), true), 0, 3);
-        Place(row, ExperimentTool("移出实验", "M4 4 L12 12 M12 4 L4 12", () => Run(() => Edit(remove)), true), 0, 4);
+        Place(row, ExperimentTool("打开原始资产", EditorIconPaths.Open, () => Run(() => { if (model) _openModel(AssetPath(assetId)); else _openObject(AssetPath(assetId)); }), true), 0, 3);
+        Place(row, ExperimentTool("移出实验", EditorIconPaths.Close, () => Run(() => Edit(remove)), true), 0, 4);
         var menu = new ContextMenu(); var item = new MenuItem { Header = "移出实验（不删除资产）" };
         item.Click += (_, _) => Run(() => Edit(remove)); menu.Items.Add(item); row.ContextMenu = menu;
         return row;
