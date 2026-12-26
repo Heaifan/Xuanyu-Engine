@@ -35,8 +35,8 @@ internal sealed partial class XysPanel
         add.Margin = new Thickness(0, 0, 6, 0); bar.Children.Add(add);
         foreach (var (tip, path, action) in new (string, string, Action)[]
         {
-            ("上移", "M8 14 V2 M3 7 L8 2 13 7", () => MoveV2Property(-1)),
-            ("下移", "M8 2 V14 M3 9 L8 14 13 9", () => MoveV2Property(1)),
+            ("上移", EditorSelectionGlyphs.ArrowUp, () => MoveV2Property(-1)),
+            ("下移", EditorSelectionGlyphs.ArrowDown, () => MoveV2Property(1)),
             ("移除引用", EditorIconPaths.Unbind, RemoveV2Property)
         })
         {

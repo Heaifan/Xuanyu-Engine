@@ -9,8 +9,8 @@ namespace XuanYu.Editor.UI;
 internal static class EditorTimelineChrome
 {
     public const double TrackWidth = 250, TrackHeight = 28, ToolbarHeight = 34, ButtonSize = 28;
-    public const string PlayGlyph = EditorIconPaths.Play, PauseGlyph = "M4 2H7V14H4Z M10 2H13V14H10Z";
-    public const string StopGlyph = EditorIconPaths.Stop, NextStepGlyph = "M3 2L11 8L3 14Z M12 2H14V14H12Z";
+    public const string PlayGlyph = EditorIconPaths.Play, PauseGlyph = EditorIconPaths.Pause;
+    public const string StopGlyph = EditorIconPaths.Stop, NextStepGlyph = EditorIconPaths.Step;
     public const string PreviousStepGlyph = "M13 2L5 8L13 14Z M2 2H4V14H2Z";
     public const string FirstGlyph = "M1 2H3V14H1Z M9 3L4 8L9 13Z M15 3L10 8L15 13Z", LastGlyph = "M13 2H15V14H13Z M1 3L6 8L1 13Z M7 3L12 8L7 13Z";
     public const string PreviousKeyGlyph = "M8 2L2 8L8 14L9.5 12.5L5 8L9.5 3.5Z M12 4L16 8L12 12L8 8Z";

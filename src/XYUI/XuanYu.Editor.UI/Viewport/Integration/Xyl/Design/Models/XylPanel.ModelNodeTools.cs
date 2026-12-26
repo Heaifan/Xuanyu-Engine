@@ -22,7 +22,7 @@ internal sealed partial class XylPanel
         view.Children.Add(NodeIcon("缩小", "M3 8 H13", () => _nodeCanvas.ZoomBy(1 / 1.2)));
         _nodeZoom.Width = 54; _nodeZoom.TextAlignment = TextAlignment.Center;
         view.Children.Add(_nodeZoom);
-        view.Children.Add(NodeIcon("放大", "M3 8 H13 M8 3 V13", () => _nodeCanvas.ZoomBy(1.2)));
+        view.Children.Add(NodeIcon("放大", EditorIconPaths.Add, () => _nodeCanvas.ZoomBy(1.2)));
         view.Children.Add(EditorContainerLayout.Divider()); bar.Children.Add(view);
         var helpers = NodeToolGroup();
         helpers.Children.Add(NodeToggle("网格", EditorIconPaths.Grid, _nodeCanvas.ToggleGrid, () => _nodeCanvas.GridVisible));

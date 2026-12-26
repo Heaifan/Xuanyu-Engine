@@ -22,12 +22,12 @@ internal sealed partial class TopToolRow
     {
         _start = Add(_globalSimulation, "开始", simulation.Start);
         _pauseSimulation = Add(_globalSimulation, "暂停", simulation.TogglePause);
-        ConfigureCompactTool(_pauseSimulation, "暂停", "M5 2V14 M11 2V14", toolbar: true);
+        ConfigureCompactTool(_pauseSimulation, "暂停", EditorIconPaths.Pause, toolbar: true);
         _resumeSimulation = Add(_globalSimulation, "恢复", simulation.TogglePause);
         ConfigureCompactTool(_resumeSimulation, "恢复", EditorIconPaths.Play, toolbar: true);
         _stop = Add(_globalSimulation, "停止", simulation.Stop);
         _stepSimulation = Add(_globalSimulation, "单步", simulation.Step);
-        ConfigureCompactTool(_stepSimulation, "单步", "M3 2L11 8L3 14Z M13 2V14", toolbar: true);
+        ConfigureCompactTool(_stepSimulation, "单步", EditorIconPaths.Step, toolbar: true);
         _simulationSpeed.ItemsSource = SimulationMenu.SpeedOptions.Select(value => $"{value}×").ToArray();
         ToolTip.SetTip(_simulationSpeed, "模拟倍速");
         _simulationSpeed.SelectionChanged += (_, _) =>
