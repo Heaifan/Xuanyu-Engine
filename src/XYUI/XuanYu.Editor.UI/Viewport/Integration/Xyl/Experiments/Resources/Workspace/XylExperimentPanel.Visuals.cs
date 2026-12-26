@@ -9,15 +9,20 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylExperimentPanel
 {
-    private static Button ExperimentTool(string title, string path, Action action, bool iconOnly = false, IBrush? accent = null)
+    private static Button ExperimentTool(string title, string path, Action action, bool iconOnly = false, IBrush? accent = null, bool toolbar = false)
     {
-        var button = new Button(); TopToolRow.ConfigureCompactTool(button, title, path);
-        var content = (StackPanel)button.Content!;
-        content.Orientation = Orientation.Horizontal; content.Spacing = EditorSpacing.Xs;
-        content.Children[1].IsVisible = !iconOnly;
-        button.Height = button.MinHeight = 28; button.MinWidth = 0;
-        button.Width = iconOnly ? 28 : double.NaN;
-        button.Padding = iconOnly ? new Thickness(0) : new Thickness(7, 2);
+        var button = new Button();
+        if (toolbar) TopToolRow.ConfigureCompactTool(button, title, path, toolbar: true);
+        else
+        {
+            TopToolRow.ConfigureCompactTool(button, title, path);
+            var content = (StackPanel)button.Content!;
+            content.Orientation = Orientation.Horizontal; content.Spacing = EditorSpacing.Xs;
+            content.Children[1].IsVisible = !iconOnly;
+            button.Height = button.MinHeight = 28; button.MinWidth = 0;
+            button.Width = iconOnly ? 28 : double.NaN;
+            button.Padding = iconOnly ? new Thickness(0) : new Thickness(7, 2);
+        }
         if (accent is not null) { button.Foreground = accent; button.BorderBrush = accent; }
         ToolTip.SetTip(button, title); button.Click += (_, _) => action(); return button;
     }
