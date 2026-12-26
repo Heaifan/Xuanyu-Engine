@@ -45,14 +45,14 @@ internal sealed partial class XysPanel
         var button = Command(label, action); var icon = CommandGlyph(geometry, compact, button.Foreground);
         if (compact) CompactCommand(button, 6);
         var text = new TextBlock { Text = label, Foreground = button.Foreground, VerticalAlignment = VerticalAlignment.Center, FontSize = compact ? 12 : 13 };
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             Children = { icon, text } };
         EditorToolStyles.TrackGlyph(button);
         return button;
     }
     private Control BuildFileCommands()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Add(string tip, string geometry, Action action) => bar.Children.Add(IconCommand(tip, geometry, action));
         Add("打开 JSON", EditorIconPaths.Open, () => _ = OpenAsync());
         Add("保存 Ctrl+S", EditorIconPaths.Save, () => _ = SaveAsync(false));

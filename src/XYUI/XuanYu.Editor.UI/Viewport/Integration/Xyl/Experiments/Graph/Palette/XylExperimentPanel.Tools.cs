@@ -11,7 +11,7 @@ internal sealed partial class XylExperimentPanel
 {
     private Control BuildTools()
     {
-        var bar = Line();
+        var bar = Line(); bar.Spacing = EditorSpacing.Xs;
         bar.Children.Add(ExperimentTool("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), true));
         bar.Children.Add(ExperimentTool("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), true));
         bar.Children.Add(ExperimentTool("另存为", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => SaveExperiment(true), true));
@@ -29,6 +29,7 @@ internal sealed partial class XylExperimentPanel
         bar.Children.Add(ExperimentTool("取消", "M4 4 H12 V12 H4 Z", () => _running?.Cancel()));
         bar.Children.Add(EditorContainerLayout.Divider());
         _tableMode = ButtonFor("表格", () => SwitchNodes(false)); _nodeMode = ButtonFor("网格", () => SwitchNodes(true));
+        _tableMode.Height = _tableMode.MinHeight = _nodeMode.Height = _nodeMode.MinHeight = 28;
         bar.Children.Add(_tableMode); bar.Children.Add(_nodeMode); TopToolRow.Paint(_tableMode, true);
         return bar;
     }

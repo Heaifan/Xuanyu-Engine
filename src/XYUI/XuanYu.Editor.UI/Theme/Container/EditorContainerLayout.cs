@@ -26,7 +26,7 @@ internal static class EditorContainerLayout
     internal static Border Divider(double height = 20) => new()
     {
         Width = 1, Height = height, Background = EditorTheme.Border,
-        VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0)
+        VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(-0.5, 0)
     };
 
     internal static void ConfigureFoldHeader(Button button)

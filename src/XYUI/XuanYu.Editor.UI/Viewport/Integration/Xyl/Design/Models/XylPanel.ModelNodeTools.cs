@@ -35,7 +35,7 @@ internal sealed partial class XylPanel
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 1) } } };
     }
     private static StackPanel NodeToolGroup() => new() { Orientation = Orientation.Horizontal,
-        Spacing = EditorSpacing.Xs, Margin = new Thickness(0, 0, EditorSpacing.Md, 3), VerticalAlignment = VerticalAlignment.Center };
+        Spacing = EditorSpacing.Xs, Margin = new Thickness(0, 0, EditorSpacing.Xs, 3), VerticalAlignment = VerticalAlignment.Center };
     private static Button NodeCommand(string label, string tip, string geometry, Action action)
     {
         var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, geometry);

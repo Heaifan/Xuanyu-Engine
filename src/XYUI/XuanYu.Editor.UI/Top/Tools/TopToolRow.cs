@@ -80,7 +80,6 @@ internal sealed partial class TopToolRow : Border
     private static void Divide(StackPanel panel)
     {
         var divider = EditorContainerLayout.Divider();
-        divider.Margin = new Thickness(0);
         panel.Children.Add(divider);
     }
 
