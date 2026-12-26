@@ -95,3 +95,12 @@
 ## D-01｜预留图标处置（2026-12-26）
 
 Material、Puzzle、Brush、Bucket 保留已批准的公共几何及现有渲染支持。已复查 XYS 组件、XYV 绘制与颜色、XYL 实验资产、地形工具栏及表现形式检查器；未确认必须替换的同义生产入口。此结论不代表全仓库无调用。四项登记为预留，不强制接入，不计为 D-01 阻塞；后续发现明确同义入口时按正常公共资源复用规则接入。D-01 处置完成；全局调用点清查与运行验收仍独立待办。
+
+## R10 D-04 — geometry reuse checkpoint (2026-12-26)
+
+- d8f94df4: shared path cache in EditorSvgGeometry; resource SVG and EditorIconGlyphs use the same parser.
+- 9f84a204, 454e1ad1: selector, terrain, timeline, XYS and XYR command geometry cache adoption; existing brand static geometry and dynamic asset previews retained.
+- 1d1cdd6a: value brackets, numeric outline and add/minus composition; float outline reuses integer geometry. Save, transfer, keyframe and port composition retain approved path definitions.
+- 8752f952, d02cb03b: integration regression and allocation/time comparison tests; plot zoom automation names restored.
+- Shared geometry must not be mutated by consumers; control transforms and brushes remain per instance. Cache coverage and mutation audit are not yet exhaustive.
+- Source checkpoint only. Release, test execution, actual allocation/time measurements, native parser, governance and GUI light/dark regression remain BLOCKED pending evidence. No measured editor memory reduction is claimed.
