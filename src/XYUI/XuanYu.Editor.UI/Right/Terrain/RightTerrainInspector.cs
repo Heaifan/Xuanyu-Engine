@@ -8,10 +8,8 @@ namespace XuanYu.Editor.UI.Right;
 internal sealed partial class RightTerrainInspector : Border
 {
     private readonly Workbench _wb;
-    private readonly StackPanel _rows = new()
-    {
-        Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, 5)
-    };
+    private readonly StackPanel _rows = EditorInspectorStyles.CreateBody();
+    private bool _showBrush = true;
     private bool _showMapInfo = true;
     private bool _showHeightField = true;
     private bool _showSource = true;
