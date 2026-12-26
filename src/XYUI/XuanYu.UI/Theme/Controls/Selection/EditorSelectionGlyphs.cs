@@ -19,13 +19,13 @@ public static class EditorSelectionGlyphs
 
     public static PathIcon CreateChevronIcon(bool expanded) => new()
     {
-        Data = Geometry.Parse(expanded ? Down : Right), Width = 12, Height = 12,
+        Data = EditorSvgGeometry.Parse(expanded ? Down : Right), Width = 12, Height = 12,
         Foreground = EditorTheme.TextSub, IsHitTestVisible = false
     };
 
     public static PathIcon CreateDropDownIcon() => new()
     {
-        Data = Geometry.Parse(Down), Width = DropDownSize, Height = DropDownSize,
+        Data = EditorSvgGeometry.Parse(Down), Width = DropDownSize, Height = DropDownSize,
         Foreground = EditorTheme.TextSub, IsHitTestVisible = false
     };
 
@@ -54,20 +54,20 @@ public static class EditorSelectionGlyphs
         app.Styles.Add(new Style(s => s.OfType<ComboBox>().Template()
             .OfType<PathIcon>().Name("DropDownGlyph"))
         {
-            Setters = { new Setter(PathIcon.DataProperty, Geometry.Parse(Down)),
+            Setters = { new Setter(PathIcon.DataProperty, EditorSvgGeometry.Parse(Down)),
                 new Setter(PathIcon.WidthProperty, DropDownSize), new Setter(PathIcon.HeightProperty, DropDownSize) }
         });
         // Fluent 的树箭头使用填充路径；保留原有 ToggleButton 与展开绑定。
         app.Styles.Add(new Style(s => s.OfType<ToggleButton>().Name("PART_ExpandCollapseChevron")
             .Template().OfType<Path>().Name("ChevronPath"))
         {
-            Setters = { new Setter(Path.DataProperty, Geometry.Parse(Right)),
+            Setters = { new Setter(Path.DataProperty, EditorSvgGeometry.Parse(Right)),
                 new Setter(Path.WidthProperty, 8d), new Setter(Path.HeightProperty, 8d) }
         });
         app.Styles.Add(new Style(s => s.OfType<ToggleButton>().Name("PART_ExpandCollapseChevron")
             .Class(":checked").Template().OfType<Path>().Name("ChevronPath"))
         {
-            Setters = { new Setter(Path.DataProperty, Geometry.Parse(Down)) }
+            Setters = { new Setter(Path.DataProperty, EditorSvgGeometry.Parse(Down)) }
         });
         EditorRadioButtonStyles.Install(app);
         EditorToggleSwitchStyles.Install(app);

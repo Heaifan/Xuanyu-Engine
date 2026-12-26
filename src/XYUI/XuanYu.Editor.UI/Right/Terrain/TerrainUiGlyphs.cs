@@ -24,6 +24,6 @@ internal static class TerrainUiGlyphs
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
         Stroke = EditorTheme.TextMuted,
         StrokeThickness = 1.4,
-        Data = PathGeometry.Parse(data)
+        Data = EditorSvgGeometry.Parse(data)
     };
 }

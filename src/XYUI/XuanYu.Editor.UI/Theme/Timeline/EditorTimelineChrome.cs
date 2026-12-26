@@ -78,7 +78,7 @@ internal static class EditorTimelineChrome
     public static Button Button(string label, string geometry, Action execute)
     {
         var button = new Button();
-        Icon(button, label, Geometry.Parse(geometry));
+        Icon(button, label, EditorSvgGeometry.Parse(geometry));
         button.Click += (_, _) => execute();
         return button;
     }

@@ -18,8 +18,10 @@ public static class EditorIconPaths
     public const string NodeEdit = "M3 4H9C17 4 7 20 15 20H21";
     internal const string NodeEditFill = "M1.2 4A1.8 1.8 0 1 0 4.8 4A1.8 1.8 0 1 0 1.2 4Z M19.2 20A1.8 1.8 0 1 0 22.8 20A1.8 1.8 0 1 0 19.2 20Z";
     public const string Pen = "M3 21L7 8L16 3L21 8L16 17L3 21 M3 21L11 13 M14 2L22 10 M11 11A2 2 0 1 0 11 15A2 2 0 1 0 11 11";
-    public const string KeyInsert = "M10 2L18 10L10 18L2 10Z M19 15V23 M15 19H23";
-    public const string KeyDelete = "M10 2L18 10L10 18L2 10Z M15 19H23";
+    internal const string KeyFrame = "M10 2L18 10L10 18L2 10Z";
+    internal const string KeyFrameMinus = "M15 19H23";
+    public const string KeyInsert = KeyFrame + " M19 15V23 " + KeyFrameMinus;
+    public const string KeyDelete = KeyFrame + " " + KeyFrameMinus;
     public const string KeyCopy = "M8 2L14 8L8 14L2 8Z M16 10L22 16L16 22L10 16Z";
     public const string KeyPaste = "M3 4H8 M16 4H21V22H3V4 M8 2H16V6H8Z M12 9L17 14L12 19L7 14Z";
     public const string Isolate = "M2 7V2H7 M17 2H22V7 M22 17V22H17 M7 22H2V17 M6 12L12 8L18 12L12 16Z";
@@ -73,7 +75,7 @@ public static class EditorIconPaths
     public const string Pause = "M4 2H7V14H4Z M10 2H13V14H10Z";
     public const string Step = "M3 2L11 8L3 14Z M12 2H14V14H12Z";
     public const string Minus = "M2 8H14";
-    public const string Check = "M3 3H13V13H3Z M5 8L7 10L11 6";
+    public const string Check = Stop + " M5 8L7 10L11 6";
     public const string Info = "M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1 M8 7V12 M8 4V4.5";
     public const string Maximize = "M2 2H14V14H2Z";
 }
