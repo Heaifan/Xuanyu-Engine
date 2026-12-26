@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using System.Text.Json.Nodes;
 using XuanYu.Editor.UI.Left;
+using XuanYu.Editor.UI.Right;
 
 namespace XuanYu.Editor.UI;
 
@@ -44,17 +45,12 @@ internal sealed partial class XysPanel
     };
     private Control PropertyCard(string title, string key, StackPanel body)
     {
-        var arrow = EditorInspectorStyles.Arrow();
-        var header = EditorInspectorStyles.Heading(title, arrow);
-        void Paint()
-        {
-            body.IsVisible = !_collapsedInspector.Contains(key);
-            EditorInspectorStyles.SetArrow(arrow, body.IsVisible);
-        }
-        header.Click += (_, _) => { if (!_collapsedInspector.Add(key)) _collapsedInspector.Remove(key); Paint(); };
-        Paint();
-        var panel = new StackPanel { Children = { header, body } };
-        var frame = EditorContainerLayout.Frame(panel); frame.ClipToBounds = true; return frame;
+        var group = new RightPropertyGroup(title);
+        group.AddControl(body);
+        group.SetExpanded(!_collapsedInspector.Contains(key));
+        group.ExpandedChanged += expanded =>
+        { if (expanded) _collapsedInspector.Remove(key); else _collapsedInspector.Add(key); };
+        return group;
     }
     private static Control DefinitionRow(string label, Control input)
     {
