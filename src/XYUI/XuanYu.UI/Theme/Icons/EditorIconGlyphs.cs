@@ -25,7 +25,7 @@ public static class EditorIconGlyphs
             _ => null
         };
         if (fill is null)
-            return Shape(data, size, brush, stroke, false);
+            return Shape(data, size, brush, data == EditorIconPaths.Refresh ? 2.3 : stroke, false);
 
         var canvas = new Canvas { Width = 26, Height = 26, IsHitTestVisible = false };
         var outline = Shape(port ? data[..^(fill.Length + 1)] : data, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
