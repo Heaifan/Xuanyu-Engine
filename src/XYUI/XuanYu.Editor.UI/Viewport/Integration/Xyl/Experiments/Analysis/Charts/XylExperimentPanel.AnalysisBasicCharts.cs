@@ -13,9 +13,9 @@ internal sealed partial class XylExperimentPanel
         _analysisChartPage = Math.Clamp(_analysisChartPage, 0, pages - 1);
         if (pages > 1)
         {
-            tools.Children.Add(AnalysisButton("‹ 上一页", false, () => { _analysisChartPage--; RenderResults(); }));
+            tools.Children.Add(ExperimentTool("上一页", EditorIconPaths.Previous, () => { _analysisChartPage--; RenderResults(); }));
             tools.Children.Add(AnalysisLabel($"{_analysisChartPage + 1} / {pages}"));
-            tools.Children.Add(AnalysisButton("下一页 ›", false, () => { _analysisChartPage++; RenderResults(); }));
+            tools.Children.Add(ExperimentTool("下一页", EditorIconPaths.Next, () => { _analysisChartPage++; RenderResults(); }));
         }
         var page = groups.Skip(_analysisChartPage * AnalysisBarsPerPage).Take(AnalysisBarsPerPage).ToArray();
         var means = page.Select(g => g.Numeric.FirstOrDefault(n => n.Name == output)).ToArray();

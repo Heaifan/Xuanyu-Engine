@@ -16,8 +16,8 @@ internal sealed partial class XysPanel
         var label = EmptyText(title, 14, true); label.TextAlignment = TextAlignment.Left; label.VerticalAlignment = VerticalAlignment.Center;
         Place(head, label, 0, 1);
         var detail = EmptyText(description, 11); detail.TextAlignment = TextAlignment.Left;
-        var create = EmptyText("＋ 创建", 12); create.TextAlignment = TextAlignment.Left; create.Foreground = EditorTheme.Accent;
-        var body = new StackPanel { Spacing = 8, Children = { head, detail, create } };
+        var create = EmptyText("创建", 12); create.TextAlignment = TextAlignment.Left; create.Foreground = EditorTheme.Accent;
+        var body = new StackPanel { Spacing = 8, Children = { head, detail, new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Children = { EditorIconGlyphs.Create(EditorIconPaths.Add, 14, EditorTheme.Accent), create } } } };
         var button = new Button { Content = body, HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Top };
         TopToolRow.StyleButton(button); button.Height = double.NaN; button.MinHeight = 110; button.MinWidth = 0;
@@ -37,7 +37,7 @@ internal sealed partial class XysPanel
                 BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius }, 0, i*2);
             if (i < labels.Length - 1)
             {
-                var arrow = EmptyText("›", 20); arrow.VerticalAlignment = VerticalAlignment.Center;
+                var arrow = EditorIconGlyphs.Create(EditorIconPaths.Next, 16, EditorTheme.TextSub); arrow.VerticalAlignment = VerticalAlignment.Center;
                 Place(grid, arrow, 0, i*2+1);
             }
         }

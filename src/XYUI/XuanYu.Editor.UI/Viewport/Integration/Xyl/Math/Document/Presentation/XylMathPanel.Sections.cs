@@ -18,7 +18,7 @@ internal sealed partial class XylMathPanel
             RowSection("输入参数", _inputRows, false, () => AddRow(false)),
             RowSection("自由公式", _formulaRows, true, () => AddRow(true)),
             XylWorkspaceVisuals.Pane("模型引用", "Types/code", _referenceRows,
-                XylWorkspaceVisuals.Math(XylMathNodeKind.Reference), GraphButton("+ 引用", PickMathReference)),
+                XylWorkspaceVisuals.Math(XylMathNodeKind.Reference), GraphButton("添加引用", EditorIconPaths.Reference, PickMathReference)),
             XylWorkspaceVisuals.Pane("公开输出", "Types/data", _outputRows, XylWorkspaceVisuals.Math(XylMathNodeKind.Output))
         ];
         var tabs = new Grid { ColumnDefinitions = new("*,*,*,*"), ColumnSpacing = 5 };

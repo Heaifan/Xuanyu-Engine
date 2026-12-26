@@ -26,9 +26,9 @@ internal sealed partial class XylExperimentPanel
         summary.Children.Add(success); summary.Children.Add(failure); summary.Children.Add(Label($"种子 {result.Seed}"));
         if (_session.ResultIsStale) { var stale = Label("旧配置结果"); stale.Foreground = XylExperimentPalette.Warning; summary.Children.Add(stale); }
         var pagesBar = Line();
-        pagesBar.Children.Add(ButtonFor("‹ 上一页", () => { _page--; RenderResults(); }));
+        pagesBar.Children.Add(ExperimentTool("上一页", EditorIconPaths.Previous, () => { _page--; RenderResults(); }));
         pagesBar.Children.Add(Label($"{_page + 1} / {pages}"));
-        pagesBar.Children.Add(ButtonFor("下一页 ›", () => { _page++; RenderResults(); }));
+        pagesBar.Children.Add(ExperimentTool("下一页", EditorIconPaths.Next, () => { _page++; RenderResults(); }));
         Place(bar, summary, 0, 0); Place(bar, pagesBar, 0, 1); _resultTools.Content = bar;
         var samples = result.Samples.Skip(_page * PageSize).Take(PageSize).ToArray();
         var inputs = state.Models.SelectMany(m => m.Model.Parameters.Select(p => p.Name)).Distinct().ToArray();

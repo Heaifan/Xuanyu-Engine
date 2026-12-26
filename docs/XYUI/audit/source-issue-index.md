@@ -622,7 +622,7 @@
 | 424 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Reconciliation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 425 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Assets.cs` | 编辑器 UI | 已扫 输59 | — |
 | 426 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.AutoSave.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | 已扫 排15,17,20,25,27,33,34,35,41,53,54,55,60,62,63 色25,32,34,35,42,48,54,59,63,64 字47 硬字47 钮60,62 交65,73 | — |
+| 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | 已扫 排15,17,20,25,27,33,34,35,41,53,54,55,60,62,63 色25,32,34,35,42,48,54,59,63,64 字47 硬字47 钮60,62 交65,73 | — R10-D03-04 |
 | 428 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Creation.cs` | 编辑器 UI | 已扫 输13 | — |
 | 429 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Session.cs` | 编辑器 UI | 已扫 排10,30,31,45,49,51,52 险47 | — |
 | 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | F04-05-H02：检查器输入恢复公共字体/边框；增加数值提交委托，工作表内联编辑保持原样 | I-055、I-056 |
@@ -636,9 +636,9 @@
 | 438 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.cs` | 编辑器 UI | 已扫 排19,30,31,33,34,35,39,76,79 色19,40,42,54,55,56,80 输20 钮37 交37,55,56 险74 | — |
 | 439 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 440 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/XylObjectPanel.Tools.cs` | 编辑器 UI | 已扫 钮9,15,24,39,41 排12,17 交18,27,29,40 | —  R10-I01 |
-| 441 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisBasicCharts.cs` | 编辑器 UI | 已扫 钮16,18,28,31,32 输21 排28,29 | D-005 I-023 |
+| 441 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisBasicCharts.cs` | 编辑器 UI | 已扫 钮16,18,28,31,32 输21 排28,29 | D-005 I-023 R10-D03-04 |
 | 442 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisCharts.cs` | 编辑器 UI | 已扫 输15,19,59,61 排52,61,62 字62 硬字62 | — |
-| 443 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisDistributions.cs` | 编辑器 UI | 已扫 钮72,74 输77 | D-005 I-023 |
+| 443 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisDistributions.cs` | 编辑器 UI | 已扫 钮72,74 输77 | D-005 I-023 R10-D03-04 |
 | 444 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisMultivariate.cs` | 编辑器 UI | 已扫 输8,16,63 排53,56,68 色57 | — |
 | 445 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/Sidebar/XylExperimentPanel.ResultSidebars.cs` | 编辑器 UI | 已扫 排12,13,32 钮18,26 交22 险22 | — |
 | 446 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisLegend.cs` | 编辑器 UI | 已扫 硬色11,16,19,24 色16,19,24,47 排36,38,39,46,47 钮38,40 交49 | — |
@@ -648,7 +648,7 @@
 | 450 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Execution.cs` | 编辑器 UI | 已扫 险8,14,39 | — |
 | 451 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.History.cs` | 编辑器 UI | 已扫 钮12,34,36,38,42,46 排19,32,51,52 交22 险30,66 输32 色51 | — |
 | 452 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.MatchReason.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 已扫 险15 排16,20,54,61,62,68 色17,22,24,27,58,61,64,67,68,76 字25,59 硬字25,59 交60 | — |
+| 453 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs` | 编辑器 UI | 已扫 险15 排16,20,54,61,62,68 色17,22,24,27,58,61,64,67,68,76 字25,59 硬字25,59 交60 | — R10-D03-04 |
 | 454 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeCards.cs` | 编辑器 UI | 已扫 排10,33,35,36,38,39,45 字32 色32,33,35 硬字32 交34,47,58,75 | — |
 | 455 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.NodeContent.cs` | 编辑器 UI | 已扫 排50,52,54,58,59 色51,53,58,59,70 交63 字70 硬字70 | — |
 | 456 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Graph/Cards/XylExperimentPanel.Nodes.cs` | 编辑器 UI | 已扫 钮13 排19,21,22,24,35 色21 字24 硬字24 交44 | — R10-D03-02 |
@@ -674,7 +674,7 @@
 | 476 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ModelEditing.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 477 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ModelInputs.cs` | 编辑器 UI | 已扫 排17,22,29 | — |
 | 478 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 479 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectEditing.cs` | 编辑器 UI | 已扫 排16,22,29,58 钮44 色48 输53,58 | — |
+| 479 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectEditing.cs` | 编辑器 UI | 已扫 排16,22,29,58 钮44 色48 输53,58 | — R10-D03-04 |
 | 480 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.cs` | 编辑器 UI | 已扫 输26 交39 排40,71,72,88,89,98 色54,95 字94,95 | — |
 | 481 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Export.cs` | 编辑器 UI | 已扫 排15,16,20,21,32,36,37 色36 | — |
 | 482 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Plot/Interaction/XylExperimentResultPlot.Inspection.cs` | 编辑器 UI | 已扫 排26,41,42,44,45,56,60 色27,30,49,72 字53 硬色72 | — |
@@ -712,12 +712,12 @@
 | 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | 已扫 排22,38,41,42,57,58,59,60,61,63,64,67,70,73,75 字23,42,61,66,72,82 色23,61,71,75,81 硬字23,42,66,72,82 钮37,59,62 输41 交44,45,46,68 险81 | — |
 | 515 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Persistence/XylMathPanel.AutoSave.cs` | 编辑器 UI | 已扫 险25 | — |
 | 516 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Inspector.cs` | 编辑器 UI | 已扫 字26,27 硬字26,27 排27,29,30,48 色27,29 输31,32,33,51 交41 钮53,55,56 | — |
-| 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | 已扫 钮11,21,29,31,39,52 排24,34,43,62 色44 输61,70 交72,73 | — |
+| 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | 已扫 钮11,21,29,31,39,52 排24,34,43,62 色44 输61,70 交72,73 | — R10-D03-04 |
 | 518 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.ViewModes.cs` | 编辑器 UI | 已扫 钮13,21,22,24,43 排17,30,31,32,33,38,41,49,50,51 | — |
 | 519 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.GraphPersistence.cs` | 编辑器 UI | 已扫 险17 | — |
 | 520 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs` | 编辑器 UI | 已扫 输10 字11,13 硬字11,13 险42 色80 | — |
 | 521 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 输15 交15 色57 | — |
-| 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | 已扫 输13 排15,22,23,57 字25 硬字25 色27,39,57 钮38 | — |
+| 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | 已扫 输13 排15,22,23,57 字25 硬字25 色27,39,57 钮38 | — R10-D03-04 |
 | 523 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.TableEditing.cs` | 编辑器 UI | 已扫 险57,92 输81 排81 交82 | — |
 | 524 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathNodePalette.cs` | 编辑器 UI | 已扫 硬色8,9,10,11,12,25 色12,25 | — |
 | 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | 已扫 交14,33,34 输25 排25,26 险47 | — |
@@ -824,7 +824,7 @@
 | 626 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.BrowserOperations.cs` | 编辑器 UI | 已扫 交24 险43 | — |
 | 627 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Browser/XysPanel.BrowserRendering.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 628 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.AssemblyLayout.cs` | 编辑器 UI | 已扫 排14,21,22,31,32,35,36,42,43,44,45,46,47,56,61,62,63,69 钮33 | — |
-| 629 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs` | 编辑器 UI | 已扫 色12,14,19,24,25,34,36,37 排13,14,20,23,24,30,35,36,37 钮21,23 交26 | — |
+| 629 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs` | 编辑器 UI | 已扫 色12,14,19,24,25,34,36,37 排13,14,20,23,24,30,35,36,37 钮21,23 交26 | — R10-D03-04 |
 | 630 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyWorkspace.cs` | 编辑器 UI | 已扫 排12,14,23,37,42 色37,43,50 字49 硬字49 | — |
 | 631 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.Toolbar.cs` | 编辑器 UI | 已扫 排13,22,23,24,26,30,31,37,48,55 色14,24,39,45,47 钮28,35,43 字47 | —  R10-I01 |
 | 632 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Tree/Rendering/XysTreeGuideRow.cs` | 编辑器 UI | 已扫 排19,22,26,27,56 钮26 色27,29,74 交30,35,37,38,39 字52,53 硬字53 硬色63,64,65,66,67,68,69,70,71,74 | — |
@@ -1600,3 +1600,17 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - XYV page add/delete, experiment pagination and organization selection checkmark use shared glyphs; callbacks retained.
 - Files: src/XYUI/XuanYu.Editor.UI/Left/Organization/LeftSceneTree.OrganizationMenu.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Vector/Shell/Pages/XyvPanel.Pages.cs, src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Controls/XylExperimentPanel.AnalysisTable.cs, src/XYUI/XuanYu.UI/Theme/Icons/EditorIconPaths.cs.
 - Release and GUI pending; remaining character scan candidates not closed.
+
+
+### R10-D03-04 | Welcome cards, math table and experiment paging
+
+- Shared glyphs replace visible command characters in the following files; existing actions retained.
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisBasicCharts.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Charts/XylExperimentPanel.AnalysisDistributions.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Analysis/Execution/XylExperimentPanel.Results.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Inputs/Models/XylExperimentPanel.ObjectEditing.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs`
+- `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/Shell/Layout/XysPanel.EmptyCards.cs`
+- Release and GUI pending.

@@ -18,8 +18,8 @@ internal sealed partial class XylObjectPanel
         body.Children.Add(WelcomeText("建立可复用的实验对象", 22, true));
         body.Children.Add(WelcomeText("定义实验所需的数据、属性、数值及单位。", 12));
         var cards = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 10, Margin = new Thickness(0,16,0,18) };
-        Cell(cards, WelcomeCard("新建对象", "从空白对象开始定义属性", "＋ 创建对象", "Types/xyl-object", () => Run(AddObject), true), 0);
-        Cell(cards, WelcomeCard("录入 JSON", "通过源码快速创建多个对象", "→ 编辑源码", "Types/code",
+        Cell(cards, WelcomeCard("新建对象", "从空白对象开始定义属性", "创建对象", EditorIconPaths.Add, "Types/xyl-object", () => Run(AddObject), true), 0);
+        Cell(cards, WelcomeCard("录入 JSON", "通过源码快速创建多个对象", "编辑源码", EditorIconPaths.Next, "Types/code",
             () => { SetViewMode(1); _json.Focus(); PersistWorkspace(); }, false), 1);
         body.Children.Add(cards);
         body.Children.Add(new Border { Height = 1, Background = XylExperimentPalette.GridLine });
@@ -33,7 +33,7 @@ internal sealed partial class XylObjectPanel
             var step = new StackPanel { Spacing = 7, Children = { LeftSvgIcon.Create(icons[i], 20), label } };
             Cell(flow, new Border { Child = step, Padding = new Thickness(5,10), Background = colors[i].Header,
                 BorderBrush = colors[i].Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius }, i*2);
-            if (i < 2) Cell(flow, WelcomeText("›", 20), i*2+1);
+            if (i < 2) Cell(flow, EditorIconGlyphs.Create(EditorIconPaths.Next, 16, EditorTheme.TextSub), i*2+1);
         }
         body.Children.Add(flow);
         body.Children.Add(WelcomeText("定义对象数据，建立数学模型，开展实验并记录结果。", 11));
@@ -48,7 +48,7 @@ internal sealed partial class XylObjectPanel
         Foreground = heading ? XylExperimentPalette.Object.Accent : EditorTheme.TextSub,
         TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center
     };
-    private static Control WelcomeCard(string title, string description, string actionText, string icon, Action action, bool primary)
+    private static Control WelcomeCard(string title, string description, string actionText, string actionIcon, string icon, Action action, bool primary)
     {
         var head = new Grid { ColumnDefinitions = new("34,*"), ColumnSpacing = 8 };
         Cell(head, new Border { Width = 34, Height = 34, Background = XylExperimentPalette.Object.Header,
@@ -57,7 +57,7 @@ internal sealed partial class XylObjectPanel
         Cell(head,name,1);
         var detail = WelcomeText(description,11); detail.TextAlignment = TextAlignment.Left;
         var link = WelcomeText(actionText,12); link.TextAlignment = TextAlignment.Left; link.Foreground = XylExperimentPalette.Object.Accent;
-        var button = new Button { Content = new StackPanel { Spacing = 8, Children = { head, detail, link } },
+        var button = new Button { Content = new StackPanel { Spacing = 8, Children = { head, detail, new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Children = { EditorIconGlyphs.Create(actionIcon, 14, XylExperimentPalette.Object.Accent), link } } } },
             HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
         TopToolRow.StyleButton(button); button.Height = double.NaN; button.MinHeight = 110; button.MinWidth = 0;
         button.Padding = new Thickness(12); button.Background = primary ? XylExperimentPalette.Object.Header : EditorTheme.PanelBg;

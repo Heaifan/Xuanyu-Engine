@@ -20,7 +20,7 @@ internal sealed partial class XylExperimentPanel
         body.Children.Add(header);
         foreach (var property in item.Properties) body.Children.Add(PropertyEditorRow(item.Id, property));
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
-        tools.Children.Add(ButtonFor("+ 属性", () => ChangeObject(item.Id, d => d.AddProperty(item.Id))));
+        tools.Children.Add(ExperimentTool("添加属性", EditorIconPaths.Add, () => ChangeObject(item.Id, d => d.AddProperty(item.Id))));
         tools.Children.Add(ButtonFor("描述", () => EditDescription(item)));
         tools.Children.Add(ButtonFor("编辑实验对象…", () => Run(() => EditObjectCopy(material))));
         body.Children.Add(tools);

@@ -35,7 +35,7 @@ internal sealed partial class XylMathPanel
     private Control RowSection(string title, StackPanel rows, bool formula, Action add)
     {
         var colors = XylWorkspaceVisuals.Math(formula ? XylMathNodeKind.Formula : XylMathNodeKind.Input);
-        var button = EditorPropertyChoices.Button(formula ? "+ 公式" : "+ 参数", title, () => Run(add));
+        var button = GraphButton(formula ? "添加公式" : "添加参数", formula ? EditorIconPaths.Formula : EditorIconPaths.AddInput, add);
         button.Foreground = EditorTheme.TextMain; button.BorderBrush = EditorTheme.Border;
         var body = new StackPanel { Children = { XylEditRow.Header(formula), rows } };
         return XylWorkspaceVisuals.Pane(title, formula ? "Types/code" : "Types/data", body, colors, button);
