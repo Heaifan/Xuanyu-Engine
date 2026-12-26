@@ -14,18 +14,18 @@ public static partial class EditorToolStyles
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 36 : 0;
-        button.Padding = toolbar ? new Thickness(6, 0) : new Thickness(6, 0);
+        button.Padding = toolbar ? new Thickness(6, 2) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
-        var icon = EditorIconGlyphs.Create(path, 14, button.Foreground, 0.95);
+        var icon = EditorIconGlyphs.Create(path, 12, button.Foreground, 0.9);
         Control glyph = icon;
         if (toolbar)
         {
             // Toolbar commands use a fixed icon slot above their readable text label.
-            icon.Width = 16;
-            icon.Height = 16;
+            icon.Width = 14;
+            icon.Height = 14;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
-            glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
+            glyph = new Grid { Width = 14, Height = 14, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { IsVisible = !iconOnly, Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
             FontSize = toolbar ? 11 : EditorFontStyles.Secondary,

@@ -1750,3 +1750,8 @@ GUI screenshots show bottom padding clipped across workspaces. Local scan confir
 ### R10-H-R02-F04 | Toolbar icon-to-frame breathing room
 
 Candidate visual adjustment: shared toolbar buttons increase horizontal content padding from 2 to 6 DIP; glyph drawing size reduces from 16 to 14 DIP and stroke from 1.1 to 0.95 DIP. The 16 DIP icon slot, 36 DIP button height, labels, actions and hit targets remain unchanged. Scope: shared EditorToolStyles Configure(toolbar: true) callers. This is a GUI evaluation candidate, not frozen: compare button-frame clearance, visual weight, label fit and toolbar width in XYA, XYS, XYL, XYR and XYV; retain or revert based on user GUI review. Release/GUI pending.
+
+
+### R10-H-R02-F05 | Toolbar glyph inset candidate v2
+
+F04 GUI review: actual screenshots showed insufficient top/bottom clearance; horizontal padding alone did not solve the perceived edge proximity. F05 candidate: toolbar content padding 6 DIP horizontal / 2 DIP vertical; glyph drawing 12 DIP with 0.9 DIP stroke inside a 14 DIP slot (previous candidate 14 DIP in 16 DIP slot). Button height 36 DIP, label typography, action, hit target and workspace layout unchanged. This remains provisional pending repeat GUI review across XYA and XYB plus other applicable workspaces; compare visual breathing room, legibility, label fit and toolbar width. Do not freeze until user approval.
