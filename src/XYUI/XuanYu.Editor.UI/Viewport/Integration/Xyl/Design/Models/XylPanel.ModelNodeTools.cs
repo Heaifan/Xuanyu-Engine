@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -36,7 +35,7 @@ internal sealed partial class XylPanel
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 1) } } };
     }
     private static StackPanel NodeToolGroup() => new() { Orientation = Orientation.Horizontal,
-        Spacing = 3, Margin = new Thickness(0, 0, 10, 3), VerticalAlignment = VerticalAlignment.Center };
+        Spacing = 4, Margin = new Thickness(0, 0, 8, 3), VerticalAlignment = VerticalAlignment.Center };
     private static Button NodeCommand(string label, string tip, string geometry, Action action)
     {
         var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, geometry);
@@ -46,9 +45,7 @@ internal sealed partial class XylPanel
     {
         var button = EditorPropertyChoices.Button("", tip, action);
         button.Width = 28; button.Padding = new Thickness(4, 0);
-        var icon = new Path { Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16,
-            StrokeThickness = 1.3, Stretch = Stretch.Uniform,
-            Fill = Brushes.Transparent, IsHitTestVisible = false };
+        var icon = EditorIconGlyphs.Create(geometry, 16, button.Foreground);
         button.Content = icon;
         EditorToolStyles.TrackGlyph(button);
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;

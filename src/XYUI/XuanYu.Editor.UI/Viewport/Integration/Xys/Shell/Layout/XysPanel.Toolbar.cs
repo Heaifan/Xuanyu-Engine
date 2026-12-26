@@ -23,7 +23,7 @@ internal sealed partial class XysPanel
                 IsHitTestVisible = false, Children = { new Border { Width = size - 4, Height = 2,
                     CornerRadius = new CornerRadius(1), Background = foreground,
                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } } };
-        var icon = ToolGlyph(geometry); icon.Stroke = foreground; icon.Width = icon.Height = size; return icon;
+        return EditorIconGlyphs.Create(geometry, size, foreground);
     }
     private static void CompactCommand(Button button, double horizontalPadding)
     {
@@ -45,7 +45,7 @@ internal sealed partial class XysPanel
         var button = Command(label, action); var icon = CommandGlyph(geometry, compact, button.Foreground);
         if (compact) CompactCommand(button, 6);
         var text = new TextBlock { Text = label, Foreground = button.Foreground, VerticalAlignment = VerticalAlignment.Center, FontSize = compact ? 12 : 13 };
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = compact ? 4 : 6,
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
             Children = { icon, text } };
         EditorToolStyles.TrackGlyph(button);
         return button;
