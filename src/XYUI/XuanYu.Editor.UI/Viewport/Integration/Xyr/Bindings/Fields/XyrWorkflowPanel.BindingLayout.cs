@@ -41,15 +41,13 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control BindingSource(TextBox box, Func<IReadOnlyList<string>> choices, string? defaultValue = null)
     {
-        var label = Text(""); label.FontSize = 12; label.FontStyle = FontStyle.Italic;
-        label.HorizontalAlignment = HorizontalAlignment.Center;
+        var label = new Border { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         void Update()
         {
             string value = box.Text ?? "";
             bool constant = IsModelConstant(value, false) || IsModelConstant(value, true);
             bool variable = !constant && choices().Contains(value, StringComparer.Ordinal);
-            label.Text = variable ? "v" : constant ? "#" : "fx";
-            label.Foreground = VariableColor;
+            label.Child = EditorIconGlyphs.Create(variable ? EditorIconPaths.Variable : constant ? EditorIconPaths.Constant : EditorIconPaths.Formula, 14, VariableColor);
             ToolTip.SetTip(label, value == defaultValue ? "与模型当前默认值一致（非动态绑定）" :
                 variable ? "工作流变量" : constant ? "固定值" : "数学表达式");
         }

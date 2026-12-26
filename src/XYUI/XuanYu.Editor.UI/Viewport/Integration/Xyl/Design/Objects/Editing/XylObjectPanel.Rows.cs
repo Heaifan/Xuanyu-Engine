@@ -50,8 +50,10 @@ internal sealed partial class XylObjectPanel
     }
     private void AddPropertyRow(Guid id)
     {
-        var button = new Button { Content = "＋ 添加属性", HorizontalAlignment = HorizontalAlignment.Left };
-        TopToolRow.StyleButton(button);
+        var button = new Button { HorizontalAlignment = HorizontalAlignment.Left, Content = new StackPanel
+            { Orientation = Orientation.Horizontal, Spacing = 4, Children = { EditorIconGlyphs.Create(EditorIconPaths.Add, 14, EditorTheme.TextSub),
+                new TextBlock { Text = "添加属性", VerticalAlignment = VerticalAlignment.Center } } } };
+        TopToolRow.StyleButton(button); EditorToolStyles.TrackGlyph(button);
         button.Click += (_, _) => Run(() => AddProperty(id));
         _rows.Children.Add(GuidedName(button, true));
     }

@@ -54,12 +54,12 @@ internal sealed partial class XysPanel
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         void Add(string tip, string geometry, Action action) => bar.Children.Add(IconCommand(tip, geometry, action));
-        Add("打开 JSON", "M1 4 H6 L8 6 H15 L12 14 H1 Z M1 4 V2 H7 L9 4 H14 V6", () => _ = OpenAsync());
-        Add("保存 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => _ = SaveAsync(false));
+        Add("打开 JSON", EditorIconPaths.Open, () => _ = OpenAsync());
+        Add("保存 Ctrl+S", EditorIconPaths.Save, () => _ = SaveAsync(false));
         Add("另存为", "M2 2 H11 L14 5 V14 H2 Z M5 5 H10 M5 8 H9 M9 14 L14 9", () => _ = SaveAsync(true));
         Add("批量导入", "M2 7 V14 H14 V7 M8 1 V10 M4 6 L8 10 12 6", ShowImport);
-        Add("撤销 Ctrl+Z", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => History(false));
-        Add("重做 Ctrl+Y", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
+        Add("撤销 Ctrl+Z", EditorIconPaths.Undo, () => History(false));
+        Add("重做 Ctrl+Y", EditorIconPaths.Redo, () => History(true));
         return bar;
     }
     private Control BuildSource() => _source.BuildView(_sourceFeedback, _sourcePosition, () => Run(() => { if (FlushSource()) SyncSource(); }),

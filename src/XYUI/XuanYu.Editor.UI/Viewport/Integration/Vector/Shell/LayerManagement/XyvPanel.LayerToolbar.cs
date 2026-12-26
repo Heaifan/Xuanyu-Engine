@@ -17,7 +17,7 @@ internal sealed partial class XyvPanel
         var up = IconAction("上移一层",EditorSelectionGlyphs.ArrowUp,()=>MoveSelected(1));
         var down = IconAction("下移一层",EditorSelectionGlyphs.ArrowDown,()=>MoveSelected(-1));
         var delete = IconAction("删除图层","M3 4 H13 M5 4 V14 H11 V4 M6 2 H10",DeleteSelected);
-        var solo = IconAction("隔离选中图层 / 恢复","M1 5 V1 H5 M11 1 H15 V5 M15 11 V15 H11 M5 15 H1 V11",ToggleLayerSolo);
+        var solo = IconAction("隔离选中图层 / 恢复",EditorIconPaths.Isolate,ToggleLayerSolo);
         _soloLayerButton = solo;
         Button[] actions = [group,up,down,delete,solo,BuildLayerOverflow()];
         for (int i=0;i<actions.Length;i++)
@@ -43,7 +43,7 @@ internal sealed partial class XyvPanel
         Item("显示选中图层",()=>SetSelectedLayerVisibility(true));
         Item("隐藏选中图层",()=>SetSelectedLayerVisibility(false));
         Button more=null!;
-        more=IconAction("更多图层操作","M3 4 H13 M3 8 H13 M3 12 H13",()=>flyout.ShowAt(more,true));
+        more=IconAction("更多图层操作",EditorIconPaths.More,()=>flyout.ShowAt(more,true));
         return more;
     }
 }

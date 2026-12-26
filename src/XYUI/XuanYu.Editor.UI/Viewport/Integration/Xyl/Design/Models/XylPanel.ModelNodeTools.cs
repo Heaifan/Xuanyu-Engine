@@ -12,8 +12,8 @@ internal sealed partial class XylPanel
     {
         var bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 4) };
         var edit = NodeToolGroup();
-        edit.Children.Add(NodeCommand("输入", "添加输入参数", "M2 2 H10 V14 H2 Z M10 8 H15 M12.5 5.5 V10.5", () => Run(() => { RequireClean(); AddDefaultParameter(); })));
-        edit.Children.Add(NodeCommand("输出", "添加输出表达式", "M6 2 H14 V14 H6 Z M1 8 H6 M3 5.5 V10.5", () => Run(() => { RequireClean(); AddDefaultOutput(); })));
+        edit.Children.Add(NodeCommand("输入", "添加输入参数", EditorIconPaths.AddInput, () => Run(() => { RequireClean(); AddDefaultParameter(); })));
+        edit.Children.Add(NodeCommand("输出", "添加输出表达式", EditorIconPaths.AddOutput, () => Run(() => { RequireClean(); AddDefaultOutput(); })));
         edit.Children.Add(NodeIcon("自动布局", "M1 2 H6 V6 H1 Z M1 10 H6 V14 H1 Z M10 6 H15 V10 H10 Z M6 4 H8 V12 H6 M8 8 H10", () =>
         { _nodePositions.Clear(); RefreshNodePreview(); _nodeCanvas.FitAll(); }));
         edit.Children.Add(EditorContainerLayout.Divider()); bar.Children.Add(edit);

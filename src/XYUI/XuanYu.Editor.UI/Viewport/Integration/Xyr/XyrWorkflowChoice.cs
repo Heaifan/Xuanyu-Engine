@@ -14,7 +14,7 @@ internal static class XyrWorkflowChoice
         Action selected, string? create = null) => Shell(field, anchor =>
     {
         var options = choices().Select(name => new EditorChoiceOption(name, null,
-            () => { field.Text = name; selected(); })).ToList();
+            () => { field.Text = name; selected(); }, IconPath: EditorIconPaths.Variable)).ToList();
         if (create is not null)
             options.Add(new EditorChoiceOption(create, null, () => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             { field.Focus(); field.SelectAll(); }), true));

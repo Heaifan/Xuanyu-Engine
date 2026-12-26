@@ -30,7 +30,7 @@ internal sealed partial class RightRepresentationEditor
     {
         _shownAsset = asset?.Id;
         var row = new DockPanel { LastChildFill = true };
-        var arrow = new TextBlock { Text = "⌄", VerticalAlignment = VerticalAlignment.Center };
+        var arrow = EditorSelectionGlyphs.CreateDropDownIcon();
         DockPanel.SetDock(arrow, Dock.Right); row.Children.Add(arrow);
         if (asset is not null)
         {

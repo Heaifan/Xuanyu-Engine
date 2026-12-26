@@ -60,7 +60,7 @@ internal static class ResourceBrowserLayout
         search.Height = search.MinHeight = 26; search.Padding = new Thickness(26, 0, 8, 0);
         search.Margin = new Thickness(0); search.HorizontalAlignment = HorizontalAlignment.Stretch;
         search.VerticalContentAlignment = VerticalAlignment.Center;
-        var icon = Glyph("M10 10 L14 14 M11 7 A4 4 0 1 1 3 7 A4 4 0 1 1 11 7");
+        var icon = EditorIconGlyphs.Create(EditorIconPaths.Search, 16, EditorTheme.TextSub, 1.6);
         icon.HorizontalAlignment = HorizontalAlignment.Left; icon.Margin = new Thickness(6, 0, 0, 0);
         return new Grid { Children = { search, icon } };
     }

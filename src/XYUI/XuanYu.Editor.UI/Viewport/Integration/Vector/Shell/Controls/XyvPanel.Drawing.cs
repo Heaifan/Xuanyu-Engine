@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using SvgPath = Avalonia.Controls.Shapes.Path;
 using XuanYu.Editor.Xyv;
 
 namespace XuanYu.Editor.UI;
@@ -44,7 +43,7 @@ internal sealed partial class XyvPanel
         TopToolRow.ConfigureCompactTool(button, label, path);
         var content = (StackPanel)button.Content!;
         content.Children[1].IsVisible = false;
-        var icon = (SvgPath)content.Children[0];
+        var icon = content.Children[0];
         icon.Width = icon.Height = 20;
         button.Width = button.Height = 32; button.MinHeight = 32; button.Padding = new Thickness(0);
         button.HorizontalAlignment = HorizontalAlignment.Center;
@@ -60,8 +59,8 @@ internal sealed partial class XyvPanel
         XyvTool.Line => "M2 14 L14 2", XyvTool.Move => TopToolRow.IconPath("平移"),
         XyvTool.Rotate => TopToolRow.IconPath("旋转"),
         XyvTool.Scale => TopToolRow.IconPath("缩放"),
-        XyvTool.Nodes => "M2 2 H5 V5 H2 Z M5 5 L12 12 M11 11 H15 V15 H11 Z",
-        XyvTool.Pen => "M2 14 L6 3 L14 11 L2 14 Z M2 14 L9 7",
+        XyvTool.Nodes => EditorIconPaths.NodeEdit,
+        XyvTool.Pen => EditorIconPaths.Pen,
         XyvTool.Pivot => "M8 1 V15 M1 8 H15 M5 5 H11 V11 H5 Z",
         _ => "M2 6 V2 H6 M10 14 H14 V10 M2 2 L14 14"
     };

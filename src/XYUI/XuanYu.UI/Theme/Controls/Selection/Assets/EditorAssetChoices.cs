@@ -26,7 +26,7 @@ public static class EditorAssetChoices
             var detail = new TextBlock { Text = entry.Path, FontSize = 10,
                 Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis, IsVisible = false };
             var text = new StackPanel { Spacing = 2, Margin = new Thickness(0, 2), Children = { label, detail } };
-            var icon = new Avalonia.Controls.Shapes.Path { Data = Geometry.Parse("M2 1 H10 L14 5 V15 H2 Z M10 1 V5 H14 M5 8 H11 M5 11 H11"),
+            var icon = new Avalonia.Controls.Shapes.Path { Data = Geometry.Parse(EditorIconPaths.File),
                 Width = 14, Height = 14, Stroke = EditorTheme.TextSub, StrokeThickness = 1.3,
                 StrokeLineCap = PenLineCap.Round, Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
             var row = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 6, Children = { icon, text } };

@@ -15,7 +15,7 @@ internal sealed partial class XyrWorkflowPanel
         if (inspector) _firstInspectorField = box;
         var commit = BindCompactModelPort(step, parameter, box, changed, !inspector);
         Func<IReadOnlyList<string>> choices = read ? () => _draft.AssignedNames(instruction.Id) : () => _draft.AvailableVariables(step.Id);
-        var value = XyrWorkflowChoice.Build(box, choices, () => Run(commit), read ? "＋ 新建变量" : null);
+        var value = XyrWorkflowChoice.Build(box, choices, () => Run(commit), read ? "新建变量" : null);
         if (read) return inspector ? InspectorField("输出变量", value) :
             BindingRow(BindingName("输出变量"), BindingOutput(), null, value);
         var formula = FormulaButton(() => OpenFormula(step.Id, box.Text ?? "",

@@ -36,7 +36,7 @@ internal sealed partial class XyvPanel
         var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
             VerticalAlignment = VerticalAlignment.Center };
         ConfigureTopButton(_vector, "矢量编辑", "M2 14 L6 2 14 10 2 14 Z M2 14 L9 7");
-        ConfigureTopButton(_animation, "动画编辑", "M2 3 H14 V13 H2 Z M6 5 L11 8 6 11 Z");
+        ConfigureTopButton(_animation, "动画编辑", EditorIconPaths.VectorAnimation);
         modes.Children.Add(_vector); modes.Children.Add(_animation);
         modes.Children.Add(EditorContainerLayout.Divider());
         modes.Children.Add(_toolbar); ConfigureVectorFocus(modes); return modes;

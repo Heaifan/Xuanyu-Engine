@@ -39,7 +39,7 @@ public sealed partial class LogPanel
         var run = new Button(); EditorToolStyles.Configure(run, "试运行", "M4 2L14 8L4 14Z");
         var fast = new Button(); EditorToolStyles.Configure(fast, "高速运行", "M9 1L3 9H8L7 15L13 7H8Z");
         ToolTip.SetTip(fast, "无逐指令追踪；使用编译执行器，非内置积木使用解释器。");
-        var debug = new Button(); EditorToolStyles.Configure(debug, "调试", "M5 3H11V13H5Z M2 6H5 M11 6H14 M2 10H5 M11 10H14 M8 1V3");
+        var debug = new Button(); EditorToolStyles.Configure(debug, "调试", EditorIconPaths.Debug);
         run.Click += (_, _) => _runMechanism?.Invoke(); debug.Click += (_, _) => _debugMechanism?.Invoke();
         fast.Click += (_, _) => _fastMechanism?.Invoke();
         _launchTools.Children.Add(run); _launchTools.Children.Add(fast); _launchTools.Children.Add(debug);

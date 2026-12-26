@@ -55,7 +55,7 @@ internal sealed partial class LeftTerrainPanel
     {
         var text = new TextBlock { Text = entry.TileId, FontSize = EditorFontStyles.Secondary,
             FontFamily = EditorFontStyles.Ui };
-        Border row = DatasetRow(2, last, null, "Terrain/heightfield", text,
+        Border row = DatasetRow(2, last, null, "Terrain/terrain-data", text,
             () => _wb.SelectTerrainDem(entry.TileId));
         ToolTip.SetTip(row, entry.Path);
         _tiles.Children.Add(row);

@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -18,11 +17,7 @@ public static partial class EditorToolStyles
         button.Padding = toolbar ? new Thickness(2, 1) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
-        var geometry = StreamGeometry.Parse(path);
-        var icon = new Path { Data = geometry,
-            Width = toolbar ? 20 : 16, Height = toolbar ? 20 : 16, Stretch = Stretch.Uniform,
-            Stroke = button.Foreground, StrokeThickness = toolbar ? 1.5 : 1.3, Fill = Brushes.Transparent,
-            VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        var icon = EditorIconGlyphs.Create(path, toolbar ? 20 : 16, button.Foreground, toolbar ? 1.5 : 1.3);
         Control glyph = icon;
         if (toolbar)
         {
@@ -30,7 +25,6 @@ public static partial class EditorToolStyles
             icon.Width = 14;
             icon.Height = 14;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
-            icon.StrokeLineCap = PenLineCap.Round; icon.StrokeJoin = PenLineJoin.Round;
             glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { IsVisible = !iconOnly, Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,

@@ -38,10 +38,7 @@ internal static class EditorCodeStyles
 
     internal static void ApplyIcon(Button button, string tip, string geometry)
     {
-        button.Content = new Avalonia.Controls.Shapes.Path
-        { Data = StreamGeometry.Parse(geometry), Width = 16, Height = 16, Stretch = Stretch.Uniform,
-            Stroke = EditorTheme.TextSub, StrokeThickness = 1.3, Fill = Brushes.Transparent,
-            VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        button.Content = EditorIconGlyphs.Create(geometry, 16, EditorTheme.TextSub);
         TopToolRow.StyleButton(button); button.Width = button.MinWidth = 28; button.Height = 28; button.Padding = new Thickness(4,0);
         ToolTip.SetTip(button, tip); Avalonia.Automation.AutomationProperties.SetName(button, tip);
     }

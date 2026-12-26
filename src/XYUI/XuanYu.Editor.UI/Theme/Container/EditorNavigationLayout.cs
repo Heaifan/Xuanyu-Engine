@@ -22,18 +22,27 @@ internal static class EditorNavigationLayout
             BorderBrush = selected ? EditorTheme.Accent : Brushes.Transparent };
     }
 
+    private static Control LeftChevron()
+    {
+        var icon = EditorSelectionGlyphs.CreateChevronIcon(false);
+        icon.RenderTransform = new ScaleTransform(-1, 1);
+        icon.RenderTransformOrigin = RelativePoint.Center;
+        return icon;
+    }
+
     internal static void FillPagination(StackPanel bar, int page, int pages, Action<int> select)
     {
         bar.Children.Clear();
-        void Add(string label, int target, bool active = false)
+        void Add(string label, int target, bool active = false, Control? glyph = null)
         {
             var button = new Button { Content = label, MinWidth = EditorControlStyles.Height };
             EditorControlStyles.ApplyButton(button);
             TopToolRow.Paint(button, active);
+            if (glyph is not null) { button.Content = glyph; ToolTip.SetTip(button, label); Avalonia.Automation.AutomationProperties.SetName(button, label); }
             button.Click += (_, _) => select(target);
             bar.Children.Add(button);
         }
-        if (page > 0) Add("‹", page - 1);
+        if (page > 0) Add("上一页", page - 1, glyph: LeftChevron());
         int[] visible = pages <= 5 ? Enumerable.Range(0, pages).ToArray() :
             new[] { 0, Math.Max(0, page - 1), page, Math.Min(pages - 1, page + 1), pages - 1 }
                 .Distinct().OrderBy(i => i).ToArray();
@@ -45,6 +54,6 @@ internal static class EditorNavigationLayout
             Add((i + 1).ToString(), i, i == page);
             previous = i;
         }
-        if (page + 1 < pages) Add("›", page + 1);
+        if (page + 1 < pages) Add("下一页", page + 1, glyph: EditorSelectionGlyphs.CreateChevronIcon(false));
     }
 }

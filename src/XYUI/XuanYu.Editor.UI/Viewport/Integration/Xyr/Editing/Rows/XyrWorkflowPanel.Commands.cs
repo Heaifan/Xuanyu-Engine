@@ -17,16 +17,16 @@ internal sealed partial class XyrWorkflowPanel
             var button = new Button(); ConfigureWorkflowTool(button, label, path);
             button.Click += (_, _) => Run(() => { FlushInline(); if (label != "新建") RequireSourceClean(); action(); }); tools.Children.Add(button); return button;
         }
-        Tool("新建", "M3 2H10L14 6V14H3Z M8 7V12 M5 9.5H11", NewAsset);
-        Tool("保存", "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 14V9H11V14", SaveDraft);
+        Tool("新建", EditorIconPaths.NewFile, NewAsset);
+        Tool("保存", EditorIconPaths.Save, SaveDraft);
         Tool("另存", "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 11H11 M8 8V14", SaveAsDraft);
-        Tool("清空草稿", "M3 4H13 M6 4V2H10V4 M4 4L5 14H11L12 4", () => Change(_draft.Clear));
+        Tool("清空草稿", EditorIconPaths.Delete, () => Change(_draft.Clear));
         tools.Children.Add(EditorContainerLayout.Divider());
-        Tool("撤销", "M6 2L1 7L6 12 M1 7H10Q15 7 15 13", UndoDraft);
-        Tool("重做", "M10 2L15 7L10 12 M15 7H6Q1 7 1 13", RedoDraft);
+        Tool("撤销", EditorIconPaths.Undo, UndoDraft);
+        Tool("重做", EditorIconPaths.Redo, RedoDraft);
         Tool("复制", "M2 2H10V10H2Z M6 6H14V14H6Z", CopySelected);
         Tool("粘贴", "M4 3H12V14H4Z M6 2H10V5H6Z", Paste);
-        Tool("删除", "M3 4H13 M6 4V2H10V4 M4 4L5 14H11L12 4", DeleteSelected);
+        Tool("删除", EditorIconPaths.Delete, DeleteSelected);
         tools.Children.Add(EditorContainerLayout.Divider());
         Tool("检查", "M3 3H13V13H3Z M5 8L7 10L11 6", () =>
         { XyrWorkflowCompiler.Compile(_draft.Steps, _registry); Notice("流程结构与表达式语法检查通过（未运行）。"); });

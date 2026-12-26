@@ -32,7 +32,7 @@ internal sealed partial class XyrWorkflowPanel
             value => { box.Text = value; Run(commit); }), 24);
         Func<IReadOnlyList<string>> choices = output ? () => _draft.AssignedNames(instruction.Id) :
             () => _draft.AvailableVariables(step.Id);
-        var value = XyrWorkflowChoice.Build(box, choices, () => Run(commit), output ? "＋ 新建变量" : null);
+        var value = XyrWorkflowChoice.Build(box, choices, () => Run(commit), output ? "新建变量" : null);
         ToolTip.SetTip(box, port.Help + (output ? "" : "；模型默认值：" + port.DefaultValue));
         return BindingRow(name, output ? BindingOutput() : BindingSource(box, choices, port.DefaultValue), formula, value);
     }

@@ -10,8 +10,10 @@ internal sealed partial class EditorChoicePopup
     private Control CreateHeader()
     {
         var title = new TextBlock { Text = "选择项目", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        var close = new Button { Content = "×", Width = 24, Height = 24 };
+        var close = new Button { Content = EditorIconGlyphs.Create(EditorIconPaths.Close, 12, EditorTheme.TextSub), Width = 24, Height = 24 };
         EditorToolStyles.ApplyButton(close);
+        EditorToolStyles.TrackGlyph(close);
+        Avalonia.Automation.AutomationProperties.SetName(close, "关闭选择器");
         close.MinWidth = 0; close.MinHeight = 0; close.Padding = new Thickness(0);
         close.Click += (_, _) => _flyout.Hide();
         var header = new Grid { ColumnDefinitions = new("*,Auto"), Children = { title, close } };
@@ -29,8 +31,7 @@ internal sealed partial class EditorChoicePopup
         if (!string.IsNullOrEmpty(option.Detail)) labels.Children.Add(new TextBlock { Text = option.Detail,
             FontSize = 10, Foreground = EditorTheme.TextSub, TextTrimming = TextTrimming.CharacterEllipsis });
         var glyph = new Border { Background = EditorTheme.PanelHeaderBg, CornerRadius = new CornerRadius(3),
-            Width = 24, Height = 24, Child = new TextBlock { Text = option.IsCommand ? "+" : "ƒ",
-                Foreground = EditorTheme.TextSub, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+            Width = 24, Height = 24, Child = EditorIconGlyphs.Create(option.IsCommand ? EditorIconPaths.Add : option.IconPath, 16, EditorTheme.TextSub) };
         row.Children.Add(glyph); Grid.SetColumn(labels, 1); row.Children.Add(labels);
         if (current)
         {

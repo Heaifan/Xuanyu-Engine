@@ -48,13 +48,7 @@ internal static class EditorSearchControls
         options.Children.Add(Option(owner, "Aa   区分大小写", SearchPanel.MatchCaseProperty));
         options.Children.Add(Option(owner, "ab   全字匹配", SearchPanel.WholeWordsProperty));
         options.Children.Add(Option(owner, ".*   正则表达式", SearchPanel.UseRegexProperty));
-        var more = Icon("高级搜索选项", "M3 7H5V9H3Z M7 7H9V9H7Z M11 7H13V9H11Z", () => { });
-        var dots = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3,
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        for (var i = 0; i < 3; i++)
-            dots.Children.Add(new Border { Width = 3, Height = 3, CornerRadius = new CornerRadius(1.5),
-                Background = EditorTheme.TextMain });
-        more.Content = dots;
+        var more = Icon("高级搜索选项", EditorIconPaths.More, () => { });
         more.Resources["FlyoutPresenterBackground"] = EditorTheme.PanelBg;
         more.Resources["FlyoutBorderThemeBrush"] = EditorTheme.Border;
         more.Resources["FlyoutContentThemePadding"] = new Thickness(4);

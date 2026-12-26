@@ -3,9 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using XuanYu.Editor.Xyv;
-
 namespace XuanYu.Editor.UI;
-
 internal sealed partial class XyvPanel
 {
     private (string Attribute, double[] Offsets, string[] Values)? _copiedKeys;
@@ -13,15 +11,17 @@ internal sealed partial class XyvPanel
     private Control BuildKeyTools()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
-        bar.Children.Add(KeyTool("M7 2 H9 V7 H14 V9 H9 V14 H7 V9 H2 V7 H7 Z", "插入关键帧 I", InsertKey));
-        bar.Children.Add(KeyTool("M3 7 H13 V9 H3 Z", "删除关键帧 Delete", DeleteKeys));
-        bar.Children.Add(KeyTool("M2 2 H10 V4 H4 V10 H2 Z M6 6 H14 V14 H6 Z", "复制关键帧 Ctrl+C", CopyKeys));
-        bar.Children.Add(KeyTool("M3 3 H6 V1 H10 V3 H13 V15 H3 Z M5 6 V13 H11 V6 Z", "粘贴关键帧 Ctrl+V", PasteKeys));
+        bar.Children.Add(KeyTool(EditorIconPaths.KeyInsert, "插入关键帧 I", InsertKey));
+        bar.Children.Add(KeyTool(EditorIconPaths.KeyDelete, "删除关键帧 Delete", DeleteKeys));
+        bar.Children.Add(KeyTool(EditorIconPaths.KeyCopy, "复制关键帧 Ctrl+C", CopyKeys));
+        bar.Children.Add(KeyTool(EditorIconPaths.KeyPaste, "粘贴关键帧 Ctrl+V", PasteKeys));
         return bar;
     }
     private Button KeyTool(string path, string tip, Action action)
     {
-        var b = new Button(); SetTransportIcon(b, path, tip); b.Click += (_, _) => Run(action); return b;
+        var b = new Button(); if (path is EditorIconPaths.KeyInsert or EditorIconPaths.KeyDelete or EditorIconPaths.KeyCopy or EditorIconPaths.KeyPaste) EditorTimelineChrome.StrokeIcon(b, tip, path);
+        else SetTransportIcon(b, path, tip);
+        b.Click += (_, _) => Run(action); return b;
     }
     private void CommitKeyEdit(int source, double[] selection, Func<bool> change)
     {

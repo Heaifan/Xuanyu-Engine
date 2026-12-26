@@ -25,7 +25,7 @@ internal sealed partial class XysPanel
         var type = FieldText(node, "type", true); var initial = FieldText(node, "default", true);
         var types = new[] { "Bool", "Int8", "UInt8", "Int16", "UInt16", "Int32", "UInt32", "Int64", "UInt64", "Float32", "Float64", "String", "Guid", "Vector2", "Vector3", "Vector4", "Quaternion", "EntityRef", "TemplateRef", "AssetRef" }
             .Concat(_document.Package.Types.Keys).ToArray();
-        var choice = EditorPropertyChoices.Choice(types, Array.IndexOf(types, node["type"] is JsonValue ? node["type"]!.GetValue<string>() : null));
+        var choice = EditorPropertyChoices.TypeChoice(types, Array.IndexOf(types, node["type"] is JsonValue ? node["type"]!.GetValue<string>() : null));
         choice.SelectionChanged += (_, _) => { if (choice.SelectedItem is string value) type.Text = JsonValue.Create(value)!.ToJsonString(); };
         AddInput(body, "常用类型（选择后更新类型表达式）", choice); AddInput(body, "类型 JSON（支持 list/map/optional）", type);
         AddInput(body, "默认值 JSON", initial);

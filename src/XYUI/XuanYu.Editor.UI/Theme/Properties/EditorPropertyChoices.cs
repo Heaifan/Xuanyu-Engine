@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Controls.Templates;
 
 namespace XuanYu.Editor.UI;
 
@@ -14,6 +15,28 @@ internal static class EditorPropertyChoices
         combo.Padding = new Thickness(5, 0);
         return combo;
     }
+    public static ComboBox TypeChoice(IEnumerable<string> values, int selected, double minimumWidth = 0)
+    {
+        var combo = Choice(values, selected, minimumWidth);
+        combo.ItemTemplate = new FuncDataTemplate<string>((value, _) =>
+        {
+            string? path = value switch
+            {
+                "float32" or "float64" or "Float32" or "Float64" => EditorIconPaths.Float,
+                "int32" or "int64" or "Int8" or "UInt8" or "Int16" or "UInt16" or "Int32" or "UInt32" or "Int64" or "UInt64" => EditorIconPaths.Integer,
+                "EntityRef" or "TemplateRef" or "AssetRef" => EditorIconPaths.Reference,
+                "boolean" or "Bool" => EditorIconPaths.Boolean,
+                "string" or "String" => EditorIconPaths.String,
+                _ => null
+            };
+            var label = new TextBlock { Text = value, VerticalAlignment = VerticalAlignment.Center };
+            if (path is null) return label;
+            return new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+                Children = { EditorIconGlyphs.Create(path, 14, EditorTheme.TextSub), label } };
+        });
+        return combo;
+    }
+
     public static Button DropDownButton(string tip, Action action)
     {
         var button = Button("", tip, action);

@@ -6,7 +6,7 @@ using Avalonia.VisualTree;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed record EditorChoiceOption(string Label, string? Detail, Action Select, bool IsCommand = false);
+internal sealed record EditorChoiceOption(string Label, string? Detail, Action Select, bool IsCommand = false, string IconPath = EditorIconPaths.File);
 
 internal sealed partial class EditorChoicePopup
 {

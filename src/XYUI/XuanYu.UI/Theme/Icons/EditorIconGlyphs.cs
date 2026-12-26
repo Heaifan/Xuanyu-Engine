@@ -1,0 +1,60 @@
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Path = Avalonia.Controls.Shapes.Path;
+
+namespace XuanYu.Editor.UI;
+
+public static class EditorIconGlyphs
+{
+    public static Control Create(string data, double size, IBrush? brush, double stroke = 1.3)
+    {
+        if (data == EditorIconPaths.More || data == EditorIconPaths.Debug)
+            return Shape(data, size, brush, 0, true);
+        string? fill = data switch
+        {
+            EditorIconPaths.Sculpt => EditorIconPaths.SculptFill,
+            EditorIconPaths.NodeEdit => EditorIconPaths.NodeEditFill,
+            EditorIconPaths.SmoothGround => EditorIconPaths.SmoothGroundFill,
+            EditorIconPaths.Float => EditorIconPaths.FloatFill,
+            _ => null
+        };
+        if (fill is null)
+            return Shape(data, size, brush, stroke, false);
+
+        var canvas = new Canvas { Width = 26, Height = 26, IsHitTestVisible = false };
+        var outline = Shape(data, 24, brush, data == EditorIconPaths.NodeEdit ? 1.7 : 2, false);
+        var solid = Shape(fill, 24, brush, 0, true);
+        foreach (var layer in new[] { outline, solid })
+        {
+            layer.Stretch = Stretch.None;
+            Canvas.SetLeft(layer, 1); Canvas.SetTop(layer, 1);
+            canvas.Children.Add(layer);
+        }
+        return new Viewbox { Width = size, Height = size, Child = canvas, Stretch = Stretch.Uniform,
+            VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+    }
+
+    private static Path Shape(string data, double size, IBrush? brush, double stroke, bool filled) => new()
+    {
+        Data = StreamGeometry.Parse(data), Width = size, Height = size, Stretch = Stretch.Uniform,
+        Stroke = filled ? null : brush, StrokeThickness = stroke,
+        Fill = filled ? brush : Brushes.Transparent, Tag = filled,
+        StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round,
+        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+        IsHitTestVisible = false
+    };
+
+    internal static void Paint(Path icon, IBrush? brush)
+    {
+        if (icon.Tag is true) icon.Fill = brush;
+        else icon.Stroke = brush;
+    }
+
+    internal static void Paint(Viewbox icon, IBrush? brush)
+    {
+        if (icon.Child is not Canvas canvas) return;
+        foreach (var child in canvas.Children)
+            if (child is Path layer) Paint(layer, brush);
+    }
+}

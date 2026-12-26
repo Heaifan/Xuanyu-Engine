@@ -63,6 +63,18 @@ internal static class EditorTimelineChrome
         Avalonia.Automation.AutomationProperties.SetName(button, label);
     }
 
+    public static void StrokeIcon(Button button, string label, string path)
+    {
+        TopToolRow.StyleButton(button);
+        button.Width = button.MinWidth = ButtonSize;
+        button.Height = ButtonSize;
+        button.Padding = new Thickness(0);
+        button.Content = EditorIconGlyphs.Create(path, 14, button.Foreground);
+        EditorToolStyles.TrackGlyph(button);
+        ToolTip.SetTip(button, label);
+        Avalonia.Automation.AutomationProperties.SetName(button, label);
+    }
+
     public static Button Button(string label, string geometry, Action execute)
     {
         var button = new Button();

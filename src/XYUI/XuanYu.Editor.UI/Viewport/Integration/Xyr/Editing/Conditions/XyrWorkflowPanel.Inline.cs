@@ -26,7 +26,7 @@ internal sealed partial class XyrWorkflowPanel
         WireInline(name, step, line, row, SaveName);
         WireInline(value, step, line, row, SaveValue);
         var names = XyrWorkflowChoice.Build(name, () => _draft.AssignedNames(step.InstructionId), SaveName,
-            instruction.WritesVariable ? "＋ 新建变量" : "＋ 新建输出名称");
+            instruction.WritesVariable ? "新建变量" : "新建输出名称");
         Func<IReadOnlyList<string>> choices = () => _draft.AvailableVariables(step.Id);
         var formula = FormulaButton(() =>
         {
@@ -75,10 +75,9 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Button FormulaButton(Action open, double width = 26)
     {
-        var button = new Button { Content = "ƒx" }; EditorToolStyles.ApplyButton(button);
+        var button = new Button { Content = EditorIconGlyphs.Create(EditorIconPaths.Formula, 16, VariableColor) }; EditorToolStyles.ApplyButton(button);
         button.Width = width; button.Height = button.MinHeight = 24; button.MinWidth = 0;
         button.Padding = new Thickness(0); button.Foreground = VariableColor;
-        button.FontSize = 13; button.FontStyle = FontStyle.Italic;
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         ToolTip.SetTip(button, "打开 XYL 公式编辑器");

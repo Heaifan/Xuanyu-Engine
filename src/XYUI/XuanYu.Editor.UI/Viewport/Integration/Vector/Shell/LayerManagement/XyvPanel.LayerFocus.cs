@@ -18,7 +18,7 @@ internal sealed partial class XyvPanel
         ConfigureTopButton(_focusVector, "聚焦", "M1 5 V1 H5 M11 1 H15 V5 M15 11 V15 H11 M5 15 H1 V11 M5 5 H11 V11 H5 Z");
         _focusVector.Click += (_, _) => { _vectorFocusEnabled = !_vectorFocusEnabled; ApplyLayerFocus(); };
         bar.Children.Add(_focusVector);
-        ConfigureTopButton(_soloVector, "隔离", "M1 8 Q8 0 15 8 Q8 16 1 8 Z M6 6 H10 V10 H6 Z");
+        ConfigureTopButton(_soloVector, "隔离", EditorIconPaths.Isolate);
         ToolTip.SetTip(_soloVector, "隔离选中图层 / 恢复（小键盘 /）");
         _soloVector.Click += (_, _) => ToggleLayerSolo(); bar.Children.Add(_soloVector);
         _canvas.KeyDown += (_, e) => { if (!ShortcutBlocked(e) && MatchesShortcut("xyv.solo", e)) { ToggleLayerSolo(); e.Handled = true; } };

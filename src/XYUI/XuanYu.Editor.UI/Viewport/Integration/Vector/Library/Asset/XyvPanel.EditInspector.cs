@@ -4,7 +4,6 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Editor.UI.Right;
 using XuanYu.Editor.Xyv;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -43,8 +42,7 @@ internal sealed partial class XyvPanel
     }
     private Button IconAction(string label,string geometry,Action action)
     {
-        var icon=new Path { Data=StreamGeometry.Parse(geometry),Width=14,Height=14,
-            StrokeThickness=1.4,Stretch=Stretch.Uniform };
+        var icon = EditorIconGlyphs.Create(geometry, 14, EditorTheme.TextSub, 1.4);
         var button=new Button { Content=icon }; StyleButton(button);
         EditorToolStyles.TrackGlyph(button);
         button.Padding=new Thickness(1); button.Height=23; button.MinWidth=0; button.MinHeight=0;

@@ -19,13 +19,13 @@ internal sealed partial class XylMathPanel
         }
         if (!_experimentCopy)
         {
-            Tool("新建模型", "M3 1 H10 L14 5 V15 H3 Z M8 6 V12 M5 9 H11", newModel);
-            Tool("保存模型 Ctrl+S", "M2 2 H12 L14 4 V14 H2 Z M5 2 V6 H11 V2 M5 14 V9 H11 V14", () => Save(false));
+            Tool("新建模型", EditorIconPaths.NewFile, newModel);
+            Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => Save(false));
             Tool("另存为", "M2 2 H11 V7 M2 2 V14 H8 M5 5 H8 M11 9 V15 M8 12 H14", () => Save(true));
         }
         Tool("放弃无效草稿", "M3 3 L13 13 M13 3 L3 13", () => Refresh(true));
-        Tool("撤销", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () => History(false));
-        Tool("重做", "M10 2 L15 7 10 12 M15 7 H6 Q1 7 1 13", () => History(true));
+        Tool("撤销", EditorIconPaths.Undo, () => History(false));
+        Tool("重做", EditorIconPaths.Redo, () => History(true));
         Tool("检查模型", "M3 3 H13 V13 H3 Z M5 8 L7 10 L11 6", Evaluate);
         tools.Children.Add(EditorContainerLayout.Divider());
         _tableMode = GraphButton("表格", () => SwitchGraph(false));

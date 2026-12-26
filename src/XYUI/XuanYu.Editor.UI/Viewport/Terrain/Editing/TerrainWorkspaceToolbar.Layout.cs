@@ -1,8 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media;
 using XuanYu.Editor.Pages;
-using SvgPath = Avalonia.Controls.Shapes.Path;
 
 namespace XuanYu.Editor.UI;
 
@@ -18,7 +16,7 @@ internal sealed partial class TerrainWorkspaceToolbar
             () => _wb.SelectTerrainElevationTool(false), () => !_wb.IsTerrainElevationTool &&
                 !_wb.IsTerrainSmoothTool && !_wb.IsTerrainFlattenTool);
         AddTool(TerrainToolGroup.Sculpt, "平滑 [2]",
-            "M 2 9 C 6 5 9 5 12 9 C 15 13 18 13 22 9 M 2 15 C 6 11 9 11 12 15 C 15 19 18 19 22 15",
+            EditorIconPaths.SmoothGround,
             _wb.SelectTerrainSmoothTool, () => _wb.IsTerrainSmoothTool);
         AddTool(TerrainToolGroup.Sculpt, "整平 [3]",
             "M 3 7 H 21 M 3 12 H 21 M 3 17 H 21",
@@ -36,9 +34,7 @@ internal sealed partial class TerrainWorkspaceToolbar
 
     private void AddTool(TerrainToolGroup group, string label, string path, Action action, Func<bool> selected)
     {
-        var icon = new SvgPath { Width = 18, Height = 18, Stretch = Stretch.Uniform,
-            Stroke = EditorTheme.TextSub, StrokeThickness = 1.7, Fill = Brushes.Transparent,
-            Data = PathGeometry.Parse(path) };
+        var icon = EditorIconGlyphs.Create(path, 18, EditorTheme.TextSub, 1.7);
         var button = new Button { Content = icon };
         EditorToolStyles.ApplyButton(button);
         EditorToolStyles.TrackGlyph(button);

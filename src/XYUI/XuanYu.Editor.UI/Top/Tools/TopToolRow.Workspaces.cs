@@ -24,12 +24,12 @@ internal sealed partial class TopToolRow
     internal void BindProject(LeftProjectPanel commands)
     {
         _projectStart = [ProjectButton("新建项目", "新建", "M2 4H6L8 6H14V14H2Z M8 8V12 M6 10H10", commands.NewProjectAsync),
-            ProjectButton("打开项目", "打开", "M1 5H6L8 7H15L12 14H1Z M1 5V2H7L9 5H14", commands.OpenProjectAsync)];
+            ProjectButton("打开项目", "打开", EditorIconPaths.Open, commands.OpenProjectAsync)];
         _projectOpen = [ProjectButton("关闭项目", "关闭", "M2 3H14V13H2Z M5 5L11 11 M11 5L5 11", commands.CloseProjectAsync),
             ProjectButton("打开项目目录", "目录", "M1 5H6L8 7H15L12 14H1Z", commands.ShowProjectDirectoryAsync),
-            ProjectButton("刷新资源", "刷新", "M13 5A6 6 0 1 0 14 10 M9 5H14V1", commands.RefreshProjectAsync),
+            ProjectButton("刷新资源", "刷新", EditorIconPaths.Refresh, commands.RefreshProjectAsync),
             ProjectButton("新建文件夹", "新目录", "M1 5H6L8 7H15V14H1Z M8 8V12 M6 10H10", commands.NewFolderAsync),
-            ProjectButton("新建文件", "新文件", "M3 1H10L14 5V15H3Z M8 6V12 M5 9H11", commands.NewResourceAsync),
+            ProjectButton("新建文件", "新文件", EditorIconPaths.NewFile, commands.NewResourceAsync),
             ProjectButton("导入文件", "导入", "M2 6V14H14V6 M8 11V1 M4 7L8 11L12 7", commands.ImportResourcesAsync),
             ProjectButton("导出原文件", "导出", "M2 6V14H14V6 M8 1V11 M4 5L8 1L12 5", commands.ExportResourcesAsync)];
         _wb.Project.Changed += RefreshProjectButtons; RefreshProjectButtons();

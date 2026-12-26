@@ -32,10 +32,12 @@ internal sealed partial class XylEditRow : Border
         _committedName = name;
         _name = Field(name, commitName ? () => { } : changed); Add(row, _name, 0);
         if (commitName) WireNameCommit(changed);
-        _type = EditorPropertyChoices.Choice(["float64", "boolean"], (booleanOutput ?? bool.TryParse(value, out _)) ? 1 : 0, 106);
+        _type = EditorPropertyChoices.TypeChoice(["float64", "boolean"], (booleanOutput ?? bool.TryParse(value, out _)) ? 1 : 0, 106);
         Add(row, _type, 1); _value = Field(value, changed);
         _booleanValue = EditorPropertyChoices.Choice(["false", "true"], bool.TryParse(value, out bool truth) && truth ? 1 : 0);
-        _formulaButton = EditorPropertyChoices.Button("ƒx", "打开公式编辑器", () => EditFormulaRequested?.Invoke(this));
+        _formulaButton = EditorPropertyChoices.Button("", "打开公式编辑器", () => EditFormulaRequested?.Invoke(this));
+        _formulaButton.Content = EditorIconGlyphs.Create(EditorIconPaths.Formula, 16, _formulaButton.Foreground);
+        EditorToolStyles.TrackGlyph(_formulaButton);
         Add(row, BuildValueCell(), 2);
         _unit = Field(unit, changed);
         _unitButton = EditorPropertyChoices.DropDownButton("选择单位", () => EditUnitRequested?.Invoke(this));

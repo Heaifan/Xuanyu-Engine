@@ -38,7 +38,7 @@ internal sealed partial class XyrWorkflowPanel
             var box = fields["out." + port.Name];
             outputs.Children.Add(BuildModelPortInfo(port.Name, port.IsBoolean, port.Unit, port.Description));
             outputs.Children.Add(InspectorField("写入变量", XyrWorkflowChoice.Build(box,
-                () => _draft.AssignedNames(instruction.Id), () => Run(Apply), "＋ 新建变量")));
+                () => _draft.AssignedNames(instruction.Id), () => Run(Apply), "新建变量")));
         }
         if (model.Inputs.Count == 0) inputs.Children.Add(Hint("该模型没有输入参数。"));
         if (model.Outputs.Count == 0) outputs.Children.Add(Hint("该模型没有输出参数。"));
