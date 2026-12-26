@@ -12,8 +12,8 @@ internal sealed partial class XylMathPanel
     private readonly StackPanel _mathInspector = EditorInspectorStyles.CreateBody();
     private Func<bool>? _inspectorPending;
     private Action? _commitInspector;
-    private Control BuildMathInspector() => XylWorkspaceVisuals.Pane("模型检查器", "Types/code",
-        EditorInspectorStyles.Scroll(_mathInspector), XylExperimentPalette.Model);
+    private Control BuildMathInspector() => EditorContainerLayout.Section("模型检查器",
+        EditorInspectorStyles.Scroll(_mathInspector));
 
     private void UpdateMathInspector()
     {
