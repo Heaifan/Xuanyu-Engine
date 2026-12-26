@@ -22,10 +22,10 @@ public static partial class EditorToolStyles
         if (toolbar)
         {
             // Toolbar commands use a fixed icon slot above their readable text label.
-            icon.Width = 14;
-            icon.Height = 14;
+            icon.Width = 12;
+            icon.Height = 12;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
-            glyph = new Grid { Width = 14, Height = 14, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
+            glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { IsVisible = !iconOnly, Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
             FontSize = toolbar ? 11 : EditorFontStyles.Secondary,
