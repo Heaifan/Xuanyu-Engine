@@ -152,3 +152,8 @@ Material、Puzzle、Brush、Bucket 保留已批准的公共几何及现有渲染
 ### H-R02-D02 | Final XYV design approval
 
 G06-V2-C VectorEdit; G07-V2-B VectorAnimation; G08-B NewElement; G09-B Focus (solid center); G10-B Isolate. Approved paths replace provisional geometry in shared resources. Existing callers inherit the update; global caller audit, Gallery synchronization and Release/GUI remain pending.
+
+
+### H-R02-E01 | Approved geometry gallery sync
+
+All ten H-R02 command cards synchronized from EditorIconPaths at 6f841b60; 7 existing cards refreshed and 3 missing cards added. Focus solid overlay preserved. Static design preview at 1.65 design units, not runtime stroke evidence. Global production caller audit and acceptance remain pending.
