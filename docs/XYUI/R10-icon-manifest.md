@@ -165,3 +165,14 @@ All ten H-R02 command cards synchronized from EditorIconPaths at 6f841b60; 7 exi
 - XYR branch/output/absolute/read/write/generic node geometry and time-event glyphs remain domain-specific. XYV source view/edit state glyphs remain distinct. No forced substitutions were made.
 - Updated EditorCodeStyles.Icon and XysPanel.BuildFileCommands to call EditorToolStyles.Configure(toolbar: true, iconOnly: true), adopting the frozen 36 DIP button, 12 DIP glyph in a 16 DIP slot, 6x2 DIP padding and shared state tracking. Existing paths, actions, tooltips and accessibility labels retained. Compact XYS context-action factories and standalone ApplyIcon remain unchanged.
 - Commits: 2f20828c (source editor command factory); 7a1fae98 (XYS file toolbar); 7a71878a (source editor state-toggle factory). Compact XYS context-action factories remain unchanged; EditorCodeStyles.ApplyIcon state-toggle caller also uses the shared toolbar style. Source-only; Release, automated gates and GUI review pending. Do not infer visual acceptance from commit success.
+
+
+### R10-H-R02-F08 | Cross-workspace command labels and title-bar minimize glyph
+
+- XYS file toolbar: Open JSON, Save, Save As, Batch Import, Undo and Redo now use the shared 36 DIP vertical icon+label toolbar style; existing command callbacks, shortcuts, tooltips and icon paths are retained.
+- XYL object workspace: Save and Save As now use the same labeled toolbar style. Context-only property/tree actions remain compact icon controls.
+- XYL experiment workspace: New, Save, Save As, Import, Export, Undo and Redo now use the shared labeled toolbar style. Other compact contextual controls retain their existing layout.
+- XYV primary toolbar already used the shared labeled compact-tool configuration; no unnecessary rewrite was made. XYV layer-header actions remain compact because they are local context actions, not file commands.
+- Window chrome: the minimize symbol used a zero-height horizontal SVG path, which could collapse under path layout. It is now rendered as a fixed 12 x 2 DIP rounded Border; glyph tracking still updates its foreground. Maximize/restore, close, drag and double-click behavior are unchanged.
+- Commits: a5be2447 (XYS labels); 976446bf and b25f996d (XYL object commands); 3a9cf5ad and fb89e0e1 (XYL experiment commands); baa0e4ee (shared experiment toolbar layout); 23969b31 (title-bar minimize glyph).
+- Source verification: PASS. Release, automated gates and GUI verification remain pending; no visual PASS is inferred from source commits.
