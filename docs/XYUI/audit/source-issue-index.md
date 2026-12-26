@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前有效登记源码文件：751；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
+- 初始基线文件总数：725；当前有效登记源码文件：752；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -624,7 +624,7 @@
 | 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | F04-05-H02：检查器输入恢复公共字体/边框；增加数值提交委托，工作表内联编辑保持原样 | I-055、I-056 |
 | 431 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Inspector.cs` | 编辑器 UI | F04-05-H02：Detail TextBlock 接入公共 UI 字体族与 Body 字号 | I-055 |
 | 432 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.InspectorFields.cs` | 编辑器 UI | F04-05-H02：float64 属性复用公共一体式数值输入，boolean 保持类型语义；步进复用原提交路径 | I-056 |
-| 433 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Rows.cs` | 编辑器 UI | 已扫 排37,44,56,57 字41 色41,44,56,70,71,72 硬字41 交58 | —  R10-I01 |
+| 433 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Rows.cs` | 编辑器 UI | 已扫 排37,44,56,57 字41 色41,44,56,70,71,72 硬字41 交58 | —  R10-I01 R10-H-R02-F01 |
 | 434 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Confirmation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 435 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.Source.cs` | 编辑器 UI | 已扫 输10 排15,26,38,42,43,45,46 色29 钮47 | — |
 | 436 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Source/XylObjectPanel.SourceLive.cs` | 编辑器 UI | 已扫 交22 险39 色89 | — |
@@ -1495,6 +1495,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 755 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.Folders.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
 | 756 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
 | 757 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowVisuals.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
+| 758 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowSelection.cs` | 编辑器 UI | 行选择及选中状态绘制，从 Rows 原样迁移 | R10-H-R02-F01 |
 
 
 ### R10-I01 第二批真实入口补接入
@@ -1729,3 +1730,8 @@ All ten H-R02 command cards synchronized from EditorIconPaths at 6f841b60; 7 exi
 ### H-R02-D03 | Production caller corrections
 
 19 replacements across 10 source files, based on local scan at 31640fff. Existing shared commands reused; distinct copy/paste and scene semantics retained. No layout or action changes. Release and GUI pending.
+
+
+### R10-H-R02-F01 | G005 correction
+
+Local governance at dd28a713: 2413 source files, one G005 violation (Rows.cs 105 lines). Move PaintRows and Select unchanged into RowSelection partial; Rows 85 lines, RowSelection 34 lines. No behavior changes. Governance rerun pending.
