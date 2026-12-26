@@ -19,7 +19,7 @@ internal sealed partial class RightTerrainInspector
         AddCheck("启用等高线", _wb.TerrainContoursEnabled, s => _wb.SetTerrainContoursEnabled(s), 0, 0);
         AddCheck("显示高程数值", _wb.TerrainContourLabelsEnabled, s => _wb.SetTerrainContourLabelsEnabled(s), 0, 1);
         AddCheck("地形晕渲", _wb.TerrainHillshadeEnabled, s => _wb.SetTerrainHillshadeEnabled(s), 1, 0);
-        _rows.Children.Add(options);
+        _groupRows.Children.Add(options);
         AddPair("当前间距", $"{_wb.TerrainContourInterval} m");
         AddPair("显示规则", _wb.IsGeoTerrainPreview
             ? "六档自适应 · 远景淡化" : "1m 起 · 自适应等高距");
