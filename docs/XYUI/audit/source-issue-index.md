@@ -1619,3 +1619,12 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 ### R10-D03-05 | XYS create command in asset choices
 
 - Asset choices distinguish command entries from file entries; optional create label appends a shared Add glyph row. XYS property/component creation labels no longer contain character icons. Selection indices and callbacks preserved. Release/GUI pending.
+
+
+## D 阶段证据汇总（基线 a2f296e09a84bda592fe6ae39e8d2447d867b8df）
+
+- D01: 四项预留处置完成；D02: 已知重复项整改，未证明全仓库穷尽。
+- D03: 8fc8b6ed、c89baa2a、9996eefe、a2f296e0 已处理端口、窗口/分页、欢迎卡片、数学表及 XYS 创建命令；原始扫描清单最终核销仍待完成。
+- D04: 0614688 本地 Release 与三项几何测试 PASS；后续提交未重跑，主题 GUI 待 H。
+- D05: 当前树 751 个 C# 文件，索引 754 条稳定记录，缺失 3，历史路径/多余 6。仅路径覆盖核对，不等于全维度审计。
+- E/F/G/H 尚未收官；Gallery 待 G 同步；不得以本记录代替最终验收。

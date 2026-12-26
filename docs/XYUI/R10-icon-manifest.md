@@ -1,4 +1,4 @@
-# R10 全局公共图标统一 · 第一、二批源码清单
+# R10 全局公共图标统一 · 公共资源与生产接入清单
 
 - 分支：XYUI；审计基线：`4ae417770d86eca381480304303f32d9b932f829`（R09 冻结）。
 - 当前清单不是 G01–G23 全量冻结证明。已恢复可确认的 SVG 路径和明确选型，未能恢复完整 G 编号到最终设计的映射；不猜测缺失设计。
@@ -28,8 +28,8 @@
 | `KeyCopy` | 复制关键帧 | XyvPanel.KeyCommands.cs |
 | `KeyPaste` | 粘贴关键帧 | XyvPanel.KeyCommands.cs |
 | `Isolate` | 隔离 | XyvPanel.LayerToolbar.cs、XyvPanel.LayerFocus.cs |
-| `AddInput` | 添加输入 A | XylPanel.ModelNodeTools.cs |
-| `AddOutput` | 添加输出 A | XylPanel.ModelNodeTools.cs |
+| `AddInput` | 添加输入 A | XylPanel.ModelNodeTools.cs、XylMathPanel.Graph.cs、XylMathPanel.Table.cs |
+| `AddOutput` | 添加输出 A | XylPanel.ModelNodeTools.cs、XylMathPanel.Graph.cs |
 | `Add` | 添加（现有路径复用） | XylPanel.ModelNodeTools.cs、EditorChoicePopup.Rows.cs、XylObjectPanel.Tools.cs、XylObjectPanel.Rows.cs |
 | `Close` | 关闭（现有路径复用） | TopToolRow.Icons.cs、EditorChoicePopup.Rows.cs |
 | `File` | 文件（现有路径复用） | EditorChoicePopup.cs、EditorAssetChoices.cs |
@@ -64,6 +64,20 @@
 
 第二批同义资源补接入：XYV 动画通道隔离共用 Isolate；XYS 属性/组件身份复用已有 tag/blocks；XYL 实验模型材料条目复用 xyl-model。
 
+## D 阶段新增公共命令接入（待验收）
+
+| 公共键 | 已确认入口 |
+|---|---|
+| Grid / Snap | XylPanel.ModelNodeTools.cs、XyvPanel.Toolbar.cs |
+| Play / Stop / Pause / Step | EditorTimelineChrome.cs、TopToolRow.SimulationTime.cs、XyrWorkflowPanel.DebugWindow.cs |
+| Previous / Next | TopToolRow.Scroll.cs、XyvPanel.LibraryBrowser.cs、XylExperimentPanel.AnalysisTable.cs |
+| Export / Import / SaveAs | TopToolRow.Icons.cs、XyvPanel.Toolbar.cs、XysPanel.Toolbar.cs、XyrWorkflowPanel.Commands.cs |
+| Minus / Maximize | EditorNumericInput.cs、TopWindowChrome.cs |
+| Check / Info | XylMathPanel.Tools.cs、XylExperimentPanel.AnalysisPlotTools.cs |
+| CheckMark | LeftSceneTree.OrganizationMenu.cs |
+| Add | EditorAssetChoices.cs、XysPanel.EmptyCards.cs、XylObjectPanel.Commands.cs、XyvPanel.Pages.cs |
+| Delete | XyvPanel.Pages.cs、TopToolRow.Icons.cs |
+
 ## 已知批准、尚未确认入口或未接入
 
 | 键 | 语义 | 可恢复的 SVG 路径（24×24） | 状态 |
@@ -81,7 +95,7 @@
 - G17–G21：贴地移动 A、生成 B、雕刻 V6 A、天空、工程、矢量动画、刷新、旋转、关键帧插入/删除/复制/粘贴、隔离、输入输出恢复；逐轮编号及部分单独批准缺失。
 - G22：既有资源读取范围恢复，原始路径展示不完整。
 - G23-R02：实验、地形、高度场最终几何覆盖旧提案；地形数据 B 明确批准。
-- 源码差异待整改：SmoothGroundFill 圆点半径 1.5，恢复值 1.8；AddInput/AddOutput 加号几何已一致，独立 2.3 线宽待核渲染入口。
+- 历史差异已整改：SmoothGroundFill 半径 1.8；AddInput/AddOutput 独立加号线宽 2.3，8fc8b6ed 按用户新批准 A 方案更新几何；GUI 待验收。
 - 四项预留几何与恢复档案一致；不等同于生产接入或 GUI 验收。
 - B 证据缺口保留 BLOCKED，不阻断有明确依据的 C/D/E/F 施工。
 
@@ -111,3 +125,12 @@ Material、Puzzle、Brush、Bucket 保留已批准的公共几何及现有渲染
 - Evidence: user local Release log, 2026-12-26, HEAD `0614688369a95bedb9c7aeb90ae6c451594a9084`; build succeeded in 36.6 s, geometry tests 3 passed / 0 failed / 0 skipped, exit 0.
 - Seven measured rounds, 10,000 calls each: median baseline 9055.03 ns/call, median cached 60.46 ns/call; 1147.20 versus 0.00 managed bytes/call in every round.
 - D04-D specialized benchmark PASS; warm cache only, not whole-editor memory or rendering performance. D04-E light/dark visual regression remains pending consolidated H acceptance. No other gate inferred from this log.
+
+
+## D 阶段证据汇总（基线 a2f296e09a84bda592fe6ae39e8d2447d867b8df）
+
+- D01: 四项预留处置完成；D02: 已知重复项整改，未证明全仓库穷尽。
+- D03: 8fc8b6ed、c89baa2a、9996eefe、a2f296e0 已处理端口、窗口/分页、欢迎卡片、数学表及 XYS 创建命令；原始扫描清单最终核销仍待完成。
+- D04: 0614688 本地 Release 与三项几何测试 PASS；后续提交未重跑，主题 GUI 待 H。
+- D05: 当前树 751 个 C# 文件，索引 754 条稳定记录，缺失 3，历史路径/多余 6。仅路径覆盖核对，不等于全维度审计。
+- E/F/G/H 尚未收官；Gallery 待 G 同步；不得以本记录代替最终验收。
