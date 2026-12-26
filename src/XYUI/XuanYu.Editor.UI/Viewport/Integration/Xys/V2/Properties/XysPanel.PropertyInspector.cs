@@ -16,7 +16,7 @@ internal sealed partial class XysPanel
         var refs = PropertyReferences();
         _inspector.Children.Add(new RightObjectHeader(ResourceName(property),
             "独立属性 · " + DisplayJson(property["type"]), PropertyGlyph("Nodes/file", 16)));
-        var settings = new StackPanel { Spacing = 8, Margin = new Thickness(11, 11, 11, 13) };
+        var settings = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding) };
         settings.Children.Add(PropertyFormRow("控件提示", ReadOnlyValue(property["editor"]?.GetValue<string>() ?? "auto"), 74, 12));
         settings.Children.Add(PropertyFormRow("最小值", ReadOnlyValue(property["min"]?.ToJsonString() ?? "未设置"), 74, 12));
         settings.Children.Add(PropertyFormRow("最大值", ReadOnlyValue(property["max"]?.ToJsonString() ?? "未设置"), 74, 12));
@@ -24,8 +24,8 @@ internal sealed partial class XysPanel
         edit.HorizontalAlignment = HorizontalAlignment.Stretch; edit.HorizontalContentAlignment = HorizontalAlignment.Left;
         settings.Children.Add(edit);
         var first = PropertyCard("编辑器设置", "property.settings", settings);
-        first.Margin = new Thickness(0,0,0,14); _inspector.Children.Add(first);
-        var body = new StackPanel { Margin = new Thickness(11,6,11,12) };
+        _inspector.Children.Add(first);
+        var body = new StackPanel { Margin = new Thickness(EditorSpacing.InspectorPadding) };
         foreach (var component in refs) body.Children.Add(PropertyReferenceRow(component));
         if (refs.Length > 0) body.Children.Add(new Border { Height = 1, Background = EditorTheme.Border, Margin = new Thickness(0,5,0,7) });
         body.Children.Add(PropertyText($"{refs.Length} 个组件使用此属性", 11, EditorTheme.TextSub));
