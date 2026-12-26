@@ -12,11 +12,11 @@ internal sealed partial class XylExperimentPanel
     private Control BuildTools()
     {
         var bar = Line(); bar.Spacing = EditorSpacing.Xs;
-        bar.Children.Add(ExperimentTool("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), true));
-        bar.Children.Add(ExperimentTool("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), true));
-        bar.Children.Add(ExperimentTool("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), true));
-        bar.Children.Add(ExperimentTool("导入实验工程 JSON / ZIP", EditorIconPaths.Import, ImportExperimentProject, true));
-        bar.Children.Add(ExperimentTool("导出实验工程 JSON / ZIP", EditorIconPaths.Export, ExportExperimentProject, true));
+        bar.Children.Add(ExperimentTool("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), toolbar: true));
+        bar.Children.Add(ExperimentTool("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), toolbar: true));
+        bar.Children.Add(ExperimentTool("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), toolbar: true));
+        bar.Children.Add(ExperimentTool("导入实验工程 JSON / ZIP", EditorIconPaths.Import, ImportExperimentProject, toolbar: true));
+        bar.Children.Add(ExperimentTool("导出实验工程 JSON / ZIP", EditorIconPaths.Export, ExportExperimentProject, toolbar: true));
         bar.Children.Add(EditorContainerLayout.Divider());
         bar.Children.Add(ExperimentTool("对象", EditorIconPaths.Add, () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent));
         bar.Children.Add(ExperimentTool("模型", EditorIconPaths.Add, () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent));
