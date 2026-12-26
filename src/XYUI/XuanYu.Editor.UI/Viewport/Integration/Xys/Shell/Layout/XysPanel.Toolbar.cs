@@ -56,8 +56,8 @@ internal sealed partial class XysPanel
         void Add(string tip, string geometry, Action action) => bar.Children.Add(IconCommand(tip, geometry, action));
         Add("打开 JSON", EditorIconPaths.Open, () => _ = OpenAsync());
         Add("保存 Ctrl+S", EditorIconPaths.Save, () => _ = SaveAsync(false));
-        Add("另存为", "M2 2 H11 L14 5 V14 H2 Z M5 5 H10 M5 8 H9 M9 14 L14 9", () => _ = SaveAsync(true));
-        Add("批量导入", "M2 7 V14 H14 V7 M8 1 V10 M4 6 L8 10 12 6", ShowImport);
+        Add("另存为", EditorIconPaths.SaveAs, () => _ = SaveAsync(true));
+        Add("批量导入", EditorIconPaths.Import, ShowImport);
         Add("撤销 Ctrl+Z", EditorIconPaths.Undo, () => History(false));
         Add("重做 Ctrl+Y", EditorIconPaths.Redo, () => History(true));
         return bar;

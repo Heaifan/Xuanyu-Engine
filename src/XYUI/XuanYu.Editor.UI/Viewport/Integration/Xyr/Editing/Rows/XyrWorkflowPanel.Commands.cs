@@ -19,7 +19,7 @@ internal sealed partial class XyrWorkflowPanel
         }
         Tool("新建", EditorIconPaths.NewFile, NewAsset);
         Tool("保存", EditorIconPaths.Save, SaveDraft);
-        Tool("另存", "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 11H11 M8 8V14", SaveAsDraft);
+        Tool("另存", EditorIconPaths.SaveAs, SaveAsDraft);
         Tool("清空草稿", EditorIconPaths.Delete, () => Change(_draft.Clear));
         tools.Children.Add(EditorContainerLayout.Divider());
         Tool("撤销", EditorIconPaths.Undo, UndoDraft);

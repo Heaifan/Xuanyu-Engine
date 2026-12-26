@@ -63,4 +63,6 @@ public static class EditorIconPaths
     public const string Previous = "M10 3L5 8L10 13";
     public const string Next = "M6 3L11 8L6 13";
     public const string Export = "M2 6V14H14V6 M8 1V11 M4 5L8 1L12 5";
+    public const string Import = "M2 6V14H14V6 M8 11V1 M4 7L8 11L12 7";
+    public const string SaveAs = "M2 2H12L14 4V14H2Z M5 2V6H11V2 M5 11H11 M8 8V14";
 }
