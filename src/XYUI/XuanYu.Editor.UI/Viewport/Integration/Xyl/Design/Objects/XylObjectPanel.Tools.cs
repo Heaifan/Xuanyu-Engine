@@ -10,11 +10,12 @@ internal sealed partial class XylObjectPanel
     private readonly WrapPanel _professionalTools = new();
     private Control BuildTools()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         void Tool(string name, string icon, Action action, bool local = false)
         {
             var button = new Button(); EditorToolStyles.Configure(button, name, icon, iconOnly: true);
             button.Width = 28; button.Padding = new Thickness(0);
+            if (local) button.Margin = new Thickness(0, 0, 4, 0);
             button.Click += (_, _) => Run(action); if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
         if (!_experimentCopy)
@@ -24,6 +25,7 @@ internal sealed partial class XylObjectPanel
             var create = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
                 Children = { new TextBlock { Text = "新建对象", VerticalAlignment = VerticalAlignment.Center }, EditorSelectionGlyphs.CreateDropDownIcon() } } };
             TopToolRow.StyleButton(create);
+            create.Height = create.MinHeight = 28; create.Margin = new Thickness(0, 0, 4, 0);
             var independent = new MenuItem { Header = "新建独立对象" };
             var linked = new MenuItem { Header = "绑定 XYS 对象" };
             independent.Click += (_, _) => Run(AddObject); linked.Click += (_, _) => Run(AddBoundObject);
@@ -31,7 +33,7 @@ internal sealed partial class XylObjectPanel
             create.Click += (_, _) => choices.Open(create); _professionalTools.Children.Add(create);
         }
         Tool("添加属性", EditorIconPaths.Add, AddProperty, true);
-        Tool(_experimentCopy ? "删除属性" : "移出 / 删除属性", "M3 4 H13 M5 4 V14 H11 V4 M6 2 H10", RemoveSelectedForMode, true);
+        Tool(_experimentCopy ? "删除属性" : "移出 / 删除属性", EditorIconPaths.Delete, RemoveSelectedForMode, true);
         Tool("撤销 Ctrl+Z", EditorIconPaths.Undo, () => ObjectHistory(false));
         Tool("重做 Ctrl+Y", EditorIconPaths.Redo, () => ObjectHistory(true));
         Tool("展开全部", "M3 3 H13 V13 H3 Z M5 8 H11 M8 5 V11", () => ExpandAll(true), true);

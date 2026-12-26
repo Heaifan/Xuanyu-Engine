@@ -39,6 +39,12 @@ internal sealed partial class XylObjectPanel
         var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("24,18,*") };
         var fold = new Button { Content = EditorSelectionGlyphs.CreateChevronIcon(_expanded.Contains(obj.Id)) }; TopToolRow.StyleButton(fold);
         fold.Width = 24; fold.MinWidth = 0; fold.Padding = new Thickness(0);
+        fold.Background = Brushes.Transparent; fold.BorderBrush = Brushes.Transparent;
+        fold.BorderThickness = new Thickness(0);
+        fold.Resources["ButtonBackgroundPointerOver"] = Brushes.Transparent;
+        fold.Resources["ButtonBackgroundPressed"] = Brushes.Transparent;
+        fold.Resources["ButtonBorderBrushPointerOver"] = Brushes.Transparent;
+        fold.Resources["ButtonBorderBrushPressed"] = Brushes.Transparent;
         fold.Click += (_, _) => Run(() => Toggle(obj.Id)); Cell(name, fold, 0);
         Cell(name, LeftSvgIcon.Create("Types/xyl-object", 14), 1);
         var field = Field(obj.Id, null, "name", () => _objects.Get(obj.Id).Name, text => _objects.Rename(obj.Id, text), true);

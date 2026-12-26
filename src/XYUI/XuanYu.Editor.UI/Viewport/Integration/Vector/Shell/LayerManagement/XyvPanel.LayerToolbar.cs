@@ -10,13 +10,13 @@ internal sealed partial class XyvPanel
     private Control BuildLayers()
     {
         var body = new Grid { RowDefinitions = new("26,*") }; Place(body,_layers,1);
-        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto,Auto,Auto,Auto,Auto"), Background = EditorTheme.PanelHeaderBg };
+        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto,Auto,Auto,Auto,Auto"), Background = EditorTheme.PanelHeaderBg, ColumnSpacing = 4 };
         var title = WorkspacePanelHeader.CreateLabel("图层"); title.Margin = new Thickness(8,0,0,0);
         title.Foreground=EditorTheme.TextMain; title.FontWeight=FontWeight.SemiBold; Place(header,title,0);
         var group = IconAction("组合选中图层","M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z",GroupSelected);
         var up = IconAction("上移一层",EditorSelectionGlyphs.ArrowUp,()=>MoveSelected(1));
         var down = IconAction("下移一层",EditorSelectionGlyphs.ArrowDown,()=>MoveSelected(-1));
-        var delete = IconAction("删除图层","M3 4 H13 M5 4 V14 H11 V4 M6 2 H10",DeleteSelected);
+        var delete = IconAction("删除图层",EditorIconPaths.Delete,DeleteSelected);
         var solo = IconAction("隔离选中图层 / 恢复",EditorIconPaths.Isolate,ToggleLayerSolo);
         _soloLayerButton = solo;
         Button[] actions = [group,up,down,delete,solo,BuildLayerOverflow()];
