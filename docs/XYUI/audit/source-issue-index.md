@@ -1515,3 +1515,10 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 - `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyCards.cs`
 - `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xys/V2/Properties/XysPanel.PropertyInspector.cs`
 - 状态：源码接入待验，剩余已批准设计及 G01–G23 完整对照仍 BLOCKED。
+
+### R10-D-01｜四项预留公共图标处置（2026-12-26）
+
+- 基线：`006762e12ac0243e503755ddf1df74217d5cada2`。
+- Material、Puzzle、Brush、Bucket：保留公共定义，未确认适用生产入口，登记为预留；不强制接入、不删除、不计入 D-01 阻塞。
+- 复核范围：XYS 组件表及检查器、XYV 绘制及颜色检查器、XYL 实验资产、地形工具栏、表现形式检查器。非全仓全文扫描。
+- D-01 处置完成；D 其余审计、Release、GUI 等门禁仍待证。本批仅更新审计文档，不修改生产源码或 Gallery。
