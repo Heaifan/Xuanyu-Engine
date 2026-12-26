@@ -25,7 +25,7 @@ internal sealed partial class XylExperimentPanel
         bar.Children.Add(ExperimentTool("撤销", EditorIconPaths.Undo, () => Run(() => Edit(() => _session.History(false))), true));
         bar.Children.Add(ExperimentTool("重做", EditorIconPaths.Redo, () => Run(() => Edit(() => _session.History(true))), true));
         bar.Children.Add(EditorContainerLayout.Divider());
-        bar.Children.Add(ExperimentTool("运行", "M4 2 L14 8 L4 14 Z", Start, accent: XylExperimentPalette.Experiment.Accent));
+        bar.Children.Add(ExperimentTool("运行", EditorIconPaths.Play, Start, accent: XylExperimentPalette.Experiment.Accent));
         bar.Children.Add(ExperimentTool("取消", "M4 4 H12 V12 H4 Z", () => _running?.Cancel()));
         bar.Children.Add(EditorContainerLayout.Divider());
         _tableMode = ButtonFor("表格", () => SwitchNodes(false)); _nodeMode = ButtonFor("网格", () => SwitchNodes(true));

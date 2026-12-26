@@ -24,7 +24,7 @@ internal sealed partial class TopToolRow
         _pauseSimulation = Add(_globalSimulation, "暂停", simulation.TogglePause);
         ConfigureCompactTool(_pauseSimulation, "暂停", "M5 2V14 M11 2V14", toolbar: true);
         _resumeSimulation = Add(_globalSimulation, "恢复", simulation.TogglePause);
-        ConfigureCompactTool(_resumeSimulation, "恢复", "M4 2L13 8L4 14Z", toolbar: true);
+        ConfigureCompactTool(_resumeSimulation, "恢复", EditorIconPaths.Play, toolbar: true);
         _stop = Add(_globalSimulation, "停止", simulation.Stop);
         _stepSimulation = Add(_globalSimulation, "单步", simulation.Step);
         ConfigureCompactTool(_stepSimulation, "单步", "M3 2L11 8L3 14Z M13 2V14", toolbar: true);

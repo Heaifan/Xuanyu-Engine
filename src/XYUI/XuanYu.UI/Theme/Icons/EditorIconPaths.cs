@@ -58,4 +58,6 @@ public static class EditorIconPaths
     public const string Bucket = "M3 10L10 3L19 12L11 20Z M3 10H17 M6 2L12 8 M21 14Q17 19 21 21Q25 19 21 14Z";
     public const string Grid = "M2 2 H14 V14 H2 Z M6 2 V14 M10 2 V14 M2 6 H14 M2 10 H14";
     public const string Snap = "M2 2 V10 Q2 15 8 15 Q14 15 14 10 V2 H10 V10 Q10 11 8 11 Q6 11 6 10 V2 Z M2 5 H6 M10 5 H14";
+    public const string Play = "M4 2L13 8L4 14Z";
+    public const string Stop = "M3 3H13V13H3Z";
 }
