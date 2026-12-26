@@ -8,7 +8,7 @@ internal sealed partial class RightTerrainInspector
 {
     public void Refresh()
     {
-        _rows.Children.Clear();
+        _rows.Children.Clear(); _groupRows = _rows;
         if (_wb.TerrainMultiSourceLabel is { } pair)
         {
             _rows.Children.Add(new RightObjectHeader(new RightInspectorSnapshot(pair,
