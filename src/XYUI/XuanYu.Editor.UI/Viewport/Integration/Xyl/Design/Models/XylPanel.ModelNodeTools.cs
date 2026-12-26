@@ -25,8 +25,8 @@ internal sealed partial class XylPanel
         view.Children.Add(NodeIcon("放大", "M3 8 H13 M8 3 V13", () => _nodeCanvas.ZoomBy(1.2)));
         view.Children.Add(EditorContainerLayout.Divider()); bar.Children.Add(view);
         var helpers = NodeToolGroup();
-        helpers.Children.Add(NodeToggle("网格", "M1 1 H15 V15 H1 Z M1 6 H15 M1 10 H15 M6 1 V15 M10 1 V15", _nodeCanvas.ToggleGrid, () => _nodeCanvas.GridVisible));
-        helpers.Children.Add(NodeToggle("网格吸附", "M2 2 V9 A6 6 0 0 0 14 9 V2 H10 V9 A2 2 0 0 1 6 9 V2 Z M2 5 H6 M10 5 H14", () => _snapNodes = !_snapNodes, () => _snapNodes));
+        helpers.Children.Add(NodeToggle("网格", EditorIconPaths.Grid, _nodeCanvas.ToggleGrid, () => _nodeCanvas.GridVisible));
+        helpers.Children.Add(NodeToggle("网格吸附", EditorIconPaths.Snap, () => _snapNodes = !_snapNodes, () => _snapNodes));
         var navigation = NodeToggle("导航小窗", "M1 2 H15 V14 H1 Z M3 4 H8 V7 H3 Z M9 9 H13 V12 H9 Z", () => map.IsVisible = !map.IsVisible, () => map.IsVisible);
         map.PropertyChanged += (_, e) => { if (e.Property == Control.IsVisibleProperty) PaintNodeIcon(navigation, map.IsVisible); };
         helpers.Children.Add(navigation); bar.Children.Add(helpers);

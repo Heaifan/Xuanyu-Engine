@@ -27,10 +27,10 @@ internal sealed partial class XyvPanel
         ConfigureTopButton(_redo, "重做", EditorIconPaths.Redo);
         _undo.Click += (_, _) => RunHistory(false); _redo.Click += (_, _) => RunHistory(true);
         bar.Children.Add(_undo); bar.Children.Add(_redo);
-        var grid = new Button(); ConfigureTopButton(grid, "网格", "M2 2 H14 V14 H2 Z M6 2 V14 M10 2 V14 M2 6 H14 M2 10 H14");
+        var grid = new Button(); ConfigureTopButton(grid, "网格", EditorIconPaths.Grid);
         grid.Click += (_, _) => { _canvas.ToggleGrid(); TopToolRow.Paint(grid, _canvas.ShowGrid); };
         bar.Children.Add(grid); TopToolRow.Paint(grid, _canvas.ShowGrid);
-        ConfigureTopButton(_snapButton, "吸附", "M2 2 V10 Q2 15 8 15 Q14 15 14 10 V2 H10 V10 Q10 11 8 11 Q6 11 6 10 V2 Z M2 5 H6 M10 5 H14");
+        ConfigureTopButton(_snapButton, "吸附", EditorIconPaths.Snap);
         _snapButton.Click += (_, _) =>
         {
             if (_animationMode) _snapAnimation = !_snapAnimation; else _canvas.SnapEnabled = !_canvas.SnapEnabled;

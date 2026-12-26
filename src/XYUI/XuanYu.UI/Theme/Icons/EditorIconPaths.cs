@@ -56,4 +56,6 @@ public static class EditorIconPaths
     public const string Puzzle = "M3 6H8V4A4 4 0 0 1 16 4V6H21V11H22A3 3 0 0 1 22 17H21V22H15V20A3 3 0 0 0 9 20V22H3V16H5A3 3 0 0 0 5 10H3Z";
     public const string Brush = "M9 13L18 3Q20 1 22 3Q24 5 22 7L12 16Z M9 13Q3 12 4 18Q4 21 1 22Q11 24 12 16";
     public const string Bucket = "M3 10L10 3L19 12L11 20Z M3 10H17 M6 2L12 8 M21 14Q17 19 21 21Q25 19 21 14Z";
+    public const string Grid = "M2 2 H14 V14 H2 Z M6 2 V14 M10 2 V14 M2 6 H14 M2 10 H14";
+    public const string Snap = "M2 2 V10 Q2 15 8 15 Q14 15 14 10 V2 H10 V10 Q10 11 8 11 Q6 11 6 10 V2 Z M2 5 H6 M10 5 H14";
 }
