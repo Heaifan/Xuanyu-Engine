@@ -196,7 +196,7 @@
 | 序号 | 源码文件 | 所属层 | 静态扫描与行号 | 问题及候选 ID |
 |---:|---|---|---|---|
 | 001 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.cs` | 编辑器 UI | F04-03：搜索 TextBox 移除 Caption 局部字号，继承公共 Body；宽度与实时过滤保持 | I-016 I-050 |
-| 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 已扫 排15,18,20,31,32,34,39,47,49,56 色19,33,40 钮29,55 字33,55 硬字33,55 交36,57,63 | I-017 I-018 |
+| 002 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Layout.cs` | 编辑器 UI | 已扫 排15,18,20,31,32,34,39,47,49,56 色19,33,40 钮29,55 字33,55 硬字33,55 交36,57,63 | I-017 I-018 R10-E05 R10-F02 |
 | 003 | `src/XYUI/XuanYu.Editor.UI/Bottom/Console/LogPanel.Tabs.cs` | 编辑器 UI | 已扫 色16,17 险35 | I-018 |
 | 004 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Mechanisms.cs` | 编辑器 UI | 已扫 钮19,33,39,40,42 排29,30,33,34,38,48 交36,37,41,43,44 | —  R10-I01 |
 | 005 | `src/XYUI/XuanYu.Editor.UI/Bottom/Diagnostics/LogPanel.Metrics.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -1676,3 +1676,8 @@ Experiment node and object professional wrap commands use 4 DIP trailing and row
 ### R10-F01 | Shared fold glyphs
 
 Local scan 42e39a52, 751 tracked sources, exit 0. Common fold caption, default inspector arrow and terrain chevrons use EditorSelectionGlyphs. Inspector custom factory retained; 26 DIP height and minimum aligned. XYR palette inherits common caption. Native expander and bottom panel layout retained. Source editor search toolbar not covered by filename scan; E final closure pending. Release/GUI pending H.
+
+
+### R10-F02 / E05 | Bottom panel and unit expander disposition
+
+Log action spacing 6 to 4 DIP. Preserve separate bottom-panel fold commands because headers contain independent tabs and controls. Simulation timeline already uses vector fold glyph; native composite unit Expander retains header and confirmation behavior. No replacement component. Source editor search toolbar remains unverified; Release and GUI pending H.

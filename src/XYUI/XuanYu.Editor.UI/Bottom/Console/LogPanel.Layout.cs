@@ -44,7 +44,7 @@ public sealed partial class LogPanel
         }
         var actions = new StackPanel
         {
-            Orientation = Orientation.Horizontal, Spacing = 6,
+            Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(0, 0, 8, 0)
         };
