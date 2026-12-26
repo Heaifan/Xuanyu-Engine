@@ -7,11 +7,14 @@ namespace XuanYu.Editor.UI.Right;
 
 internal sealed partial class RightTerrainInspector
 {
+    private StackPanel _groupRows = null!;
     private void AddGroup(string title, bool expanded, Action toggle)
     {
-        var row = EditorInspectorStyles.Heading(title, expanded);
-        row.Click += (_, _) => { toggle(); Refresh(); };
-        _rows.Children.Add(row);
+        var group = new RightPropertyGroup(title);
+        group.SetExpanded(expanded);
+        group.ExpandedChanged += _ => { toggle(); Refresh(); };
+        _rows.Children.Add(group);
+        _groupRows = group.Rows;
     }
 
     private void AddPair(string name, string value)
@@ -27,6 +30,6 @@ internal sealed partial class RightTerrainInspector
         };
         Grid.SetColumn(data, 1);
         row.Children.Add(data);
-        _rows.Children.Add(row);
+        _groupRows.Children.Add(row);
     }
 }
