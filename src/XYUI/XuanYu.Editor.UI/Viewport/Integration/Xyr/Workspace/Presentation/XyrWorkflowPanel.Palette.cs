@@ -16,7 +16,7 @@ internal sealed partial class XyrWorkflowPanel
         foreach (var group in matches.GroupBy(i => i.Category))
         {
             string category = group.Key; bool expanded = !_collapsedCategories.Contains(category);
-            var header = new Button { Margin = new Thickness(0, 6, 0, 0) };
+            var header = new Button { Margin = new Thickness(0, EditorSpacing.Sm, 0, 0) };
             EditorContainerLayout.ConfigureFoldHeader(header);
             header.Content = EditorContainerLayout.FoldCaption(category, expanded);
             header.Click += (_, _) =>
@@ -25,7 +25,7 @@ internal sealed partial class XyrWorkflowPanel
             if (!expanded) continue;
             foreach (var instruction in group)
             {
-                var content = new Grid { ColumnDefinitions = new("16,16,*,Auto"), ColumnSpacing = 6 };
+                var content = new Grid { ColumnDefinitions = new("16,16,*,Auto"), ColumnSpacing = EditorSpacing.Sm };
                 content.Children.Add(WorkflowDots(true)); Place(content, InstructionIcon(instruction.Id), 1);
                 var title = Text(instruction.DisplayName); title.FontWeight = FontWeight.SemiBold;
                 title.Foreground = InstructionColor(instruction.Id); Place(content, title, 2);
@@ -42,7 +42,7 @@ internal sealed partial class XyrWorkflowPanel
                 }
                 var row = new Border { Background = EditorTheme.PanelBg, CornerRadius = new CornerRadius(3),
                     BorderBrush = WorkflowRowBorder, BorderThickness = new Thickness(1), Height = instruction.ModelInfo is null ? 34 : 66,
-                    Margin = new Thickness(0, 2, 0, 0), Padding = new Thickness(7, 3), Child = content };
+                    Margin = new Thickness(0, EditorSpacing.Micro, 0, 0), Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Micro), Child = content };
                 row.PointerEntered += (_, _) => { row.Background = EditorTheme.Hover; row.BorderBrush = InstructionColor(instruction.Id); };
                 row.PointerExited += (_, _) => { row.Background = EditorTheme.PanelBg; row.BorderBrush = WorkflowRowBorder; };
                 ToolTip.SetTip(row, instruction.ModelInfo is { } info ?
