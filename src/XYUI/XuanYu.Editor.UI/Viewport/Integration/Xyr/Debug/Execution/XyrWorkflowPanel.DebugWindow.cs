@@ -54,7 +54,7 @@ internal sealed partial class XyrWorkflowPanel
 
         private Control BuildContent()
         {
-            var columns = new Grid { ColumnDefinitions = new("3*,6,7*"), Margin = new Thickness(4, 0, 4, 3) };
+            var columns = new Grid { ColumnDefinitions = new("3*,6,7*"), Margin = new Thickness(EditorSpacing.Xs, 0, EditorSpacing.Xs, EditorSpacing.Micro) };
             columns.ColumnDefinitions[0].MinWidth = 150; columns.ColumnDefinitions[2].MinWidth = 180;
             columns.Children.Add(EditorContainerLayout.Section("真实执行树", _tree));
             Place(columns, Split(), 1);
