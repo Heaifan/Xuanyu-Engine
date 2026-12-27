@@ -45,7 +45,7 @@ internal sealed class RightRuntimeInspector : RightWorkspacePanel
     {
         var components = world.GetXysComponents(id);
         if (components.Count == 0) return EditorInspectorStyles.Empty("此实体没有 XYS 组件");
-        var panel = new StackPanel { Spacing = EditorInspectorStyles.GroupGap };
+        var groups = new List<Control>(components.Count);
         foreach (var component in components)
         {
             var group = CreateGroup("运行属性 · " + component.Name);
@@ -54,8 +54,8 @@ internal sealed class RightRuntimeInspector : RightWorkspacePanel
                 var value = XysSceneValueCodec.Encode(world.ReadXysField(id, component, field));
                 group.AddText(field.Name, JsonSerializer.Serialize(value, FieldJson));
             }
-            panel.Children.Add(group);
+            groups.Add(group);
         }
-        return panel;
+        return EditorInspectorStyles.GroupStack(groups.ToArray());
     }
 }
