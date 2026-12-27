@@ -36,7 +36,7 @@ internal sealed partial class XyvPanel
         var target=EditorPropertyChoices.Choice(folders.Select(VectorAssetLibrary.FolderLabel),
             Math.Max(0,Array.IndexOf(folders,folder=="."?"":folder)));
         var error=new TextBlock { Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false };
-        var body=new StackPanel { Spacing=4,Children={Hint("复制资产"),name,target,error} };
+        var body=new StackPanel { Spacing=EditorSpacing.Xs,Children={Hint("复制资产"),name,target,error} };
         CenteredEditorDialog flyout=null!;
         var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
         var confirm=EditorDialogChrome.ActionButton("确认",()=>
@@ -54,7 +54,7 @@ internal sealed partial class XyvPanel
         flyout.ShowAt(anchor);
     }
     private static StackPanel AssetDialogButtons() => new()
-    { Orientation=Avalonia.Layout.Orientation.Horizontal, Spacing=6, HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right };
+    { Orientation=Avalonia.Layout.Orientation.Horizontal, Spacing=EditorSpacing.Sm, HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right };
 
     private void ShowAssetReferences(Button anchor,string path)
     {
