@@ -196,3 +196,7 @@ Release, 5+100, SRP, Native Parser, XYT CPU, run and GUI pending. No change to m
 ## H06-C-R02 | Readability and shared XYL controls
 
 User rejected R01 GUI and approved B input/output geometry, 16 DIP toolbar glyph in 20 DIP slot, 36 DIP toolbar height, 14 DIP local card glyph and 1.3 DIP stroke. R02 supersedes R01 sizing and the previous input/output geometry. Object, math, legacy model and experiment command call sites now share XYL command controls; object/math share mode controls, inspector groups, table cells and captions. Domain-specific columns and editing behavior remain separate. Source submissions through 26bf20a3. Experiment-specific inspector/table integration and full visual consistency remain unverified. Release, governance, SRP, Native Parser, XYT CPU, run and GUI pending.
+
+## H06-C-R03-V4 | Approved toolbar revision
+
+User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only commands, vertical icon/label, 16 DIP glyph in 20 DIP slot, 4 DIP intra-group and 8 DIP inter-group target. Local card actions remain 24 DIP. Shared toolbar and workspace paths split into partial files. Production changes include XYA asset commands, XYV drawing, terrain tools, XYL object/math/legacy/experiment and XYR return entry. ToolbarDivider connected to main, object, math and legacy node groups through 42f61ef2. Remaining group spacing and all runtime/automated gates require verification; no global PASS claimed.
