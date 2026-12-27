@@ -10,11 +10,11 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyrWorkflowPanel
 {
-    private readonly StackPanel _documentTabs = new() { Orientation = Orientation.Horizontal, Spacing = 3 };
+    private readonly StackPanel _documentTabs = new() { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
     private string _tabSignature = "";
     private Control BuildDocumentTabs()
     {
-        var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4, Margin = new Thickness(4, 2) };
+        var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs, Margin = new Thickness(EditorSpacing.Xs, EditorSpacing.Micro) };
         bar.Children.Add(new ScrollViewer { Content = _documentTabs,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled });
         var add = new Button(); EditorToolStyles.Configure(add, "新建机制", EditorIconPaths.Add, "");
