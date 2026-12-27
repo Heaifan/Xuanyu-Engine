@@ -57,9 +57,9 @@ internal sealed partial class XyvPanel
 
     private Button HubChoice(Grid grid, int mode, string label, int row, int column, int activeMode)
     {
-        var button = new Button { Margin = new Thickness(3), Focusable = true };
+        var button = new Button { Margin = new Thickness(EditorSpacing.Xs), Focusable = true };
         StyleButton(button);
-        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6,
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Sm,
             Children = { new ToolBrandIcon(mode) { Width = 22, Height = 25, VerticalAlignment = VerticalAlignment.Center },
                 new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center },
                 new TextBlock { Text = (mode + 1).ToString(), FontSize = 10, VerticalAlignment = VerticalAlignment.Center } } };
