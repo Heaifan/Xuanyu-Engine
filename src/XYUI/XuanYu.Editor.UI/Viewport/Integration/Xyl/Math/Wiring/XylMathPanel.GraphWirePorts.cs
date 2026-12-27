@@ -42,7 +42,7 @@ internal sealed partial class XylMathPanel
             double y = InputSocketY(node, i);
             if (node.Kind == XylMathNodeKind.Output) { layout.Children.Add(WireSocket(node, i, y)); continue; }
             var port = ports[i];
-            var row = new Grid { ColumnDefinitions = new("*,Auto"), Height = GraphPortHeight, ColumnSpacing = 6,
+            var row = new Grid { ColumnDefinitions = new("*,Auto"), Height = GraphPortHeight, ColumnSpacing = EditorSpacing.Sm,
                 VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(15, y - GraphPortHeight / 2, 12, 0), IsHitTestVisible = false };
             Place(row, GraphText(port.Label, EditorTheme.TextMain), 0, 0);
             if (node.Kind == XylMathNodeKind.Formula && port.Dependencies.Count == 1)
