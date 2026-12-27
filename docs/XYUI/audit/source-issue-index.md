@@ -1810,3 +1810,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 首批源码：`src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` 已补齐 0、2、24、32、40、48、64 DIP 令牌；原有 4、6、8、12、16、20 DIP 令牌及现有语义属性保持不变。
 - 当前边界：仅完成规范图鉴归档与基础尺度 API 补齐。尚未完成 828 条候选记录的上下文分类、语义映射、生产调用点迁移及 GUI 回归。
 - 验收状态：本次尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI；不得标记 PASS。
+
+## XYUI 全局间距体系 V1.0 | 源码审计第一轮
+
+- 审计输入：用户提供的 `XYE-spacing-audit.txt`，共 828 条候选记录，覆盖 300 个 C# 文件；原始扫描类别为 Spacing 288、Margin 262、Padding 166、ColumnSpacing 102、RowSpacing 5、spacing 5。候选记录是定位索引，不等于 828 个待修改项。
+- 当前源码核对：已对照 XYUI 当前分支逐文件读取 45 个生产源码文件，核对其中 130 条候选记录的真实上下文；覆盖 XYL 对象/实验节点与分析工作区、XYS 资源定义/预览/导入、XYR 绑定/模型/调试/条件编辑。
+- 初步分类原则：节点画布坐标、端口定位、树形缩进、动态偏移、渲染重叠补偿、控件尺寸与列定义不得误迁为间距令牌；容器 Gap、内容 Padding、同级元素 Margin 才进入语义映射。现阶段只完成上下文核查，尚未对这 130 条全部作出最终迁移判定。
+- 已确认的特殊保留候选：XYL 连线端口的动态 Y 偏移、节点画布导航器定位、节点 WrapPanel 的负向边框补偿；XYR 绑定明细的层级缩进由 `BindingDetailsMargin(depth)` 计算，不是普通组件间距。
+- 待审计：其余 255 个文件及 698 条候选记录；完成全部上下文分类后再按工作域实施，不执行全局数字替换。
+- 图鉴修复：原 SVG 使用样式表类选择器，GitHub Preview 报错；已改为纯 SVG 元素及内联属性，提交 `9e29f35d`。仍需用户确认 GitHub Preview 实际显示正常。
+- 本轮尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI，不标记 PASS。
