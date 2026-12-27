@@ -15,14 +15,14 @@ internal sealed partial class XylPanel
 
     private Control BuildModelModeTools()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
-        _tableMode = ModeButton("表格", "M2 2 H14 V14 H2 Z M2 6 H14 M2 10 H14 M7 2 V14", false);
-        _nodeMode = ModeButton("节点", "M1 2 H6 V7 H1 Z M10 9 H15 V14 H10 Z M6 4 H8 V11 H10", true);
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        _tableMode = ModeButton("表格", EditorIconPaths.TableView, false);
+        _nodeMode = ModeButton("节点", EditorIconPaths.NodeView, true);
         bar.Children.Add(_tableMode); bar.Children.Add(_nodeMode); return bar;
     }
     private Button ModeButton(string text, string icon, bool nodes)
     {
-        var button = new Button(); TopToolRow.ConfigureCompactTool(button, text, icon);
+        var button = new Button(); TopToolRow.ConfigureCompactTool(button, text, icon, toolbar: true);
         button.Click += (_, _) => SwitchModelMode(nodes); return button;
     }
     private void SwitchModelMode(bool nodes)
