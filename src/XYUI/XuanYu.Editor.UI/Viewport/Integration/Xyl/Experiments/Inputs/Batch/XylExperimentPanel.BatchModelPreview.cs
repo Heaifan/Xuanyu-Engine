@@ -45,7 +45,7 @@ internal sealed partial class XylExperimentPanel
         {
             var label = Label(values[i]); label.TextWrapping = TextWrapping.NoWrap; label.TextTrimming = TextTrimming.CharacterEllipsis;
             ToolTip.SetTip(label, values[i]);
-            Place(row, new Border { Padding = new Thickness(4), BorderBrush = XylExperimentPalette.GridLine,
+            Place(row, new Border { Padding = new Thickness(EditorSpacing.Xs), BorderBrush = XylExperimentPalette.GridLine,
                 BorderThickness = new Thickness(0, 0, 1, 1), Background = header ? XylExperimentPalette.Experiment.Header : EditorTheme.PanelBg,
                 Child = label }, 0, i);
         }
