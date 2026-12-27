@@ -36,7 +36,7 @@ internal sealed partial class XylObjectPanel
     }
     private void ObjectRow(XylExperimentObject obj)
     {
-        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8 }; var name = new Grid { ColumnDefinitions = new("24,18,*") };
+        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Md }; var name = new Grid { ColumnDefinitions = new("24,18,*") };
         var fold = new Button { Content = EditorSelectionGlyphs.CreateChevronIcon(_expanded.Contains(obj.Id)) }; TopToolRow.StyleButton(fold);
         fold.Width = 24; fold.MinWidth = 0; fold.Padding = new Thickness(0);
         fold.Background = Brushes.Transparent; fold.BorderBrush = Brushes.Transparent;
@@ -57,7 +57,7 @@ internal sealed partial class XylObjectPanel
     private void AddPropertyRow(Guid id)
     {
         var button = new Button { HorizontalAlignment = HorizontalAlignment.Left, Content = new StackPanel
-            { Orientation = Orientation.Horizontal, Spacing = 4, Children = { EditorIconGlyphs.Create(EditorIconPaths.Add, 14, EditorTheme.TextSub),
+            { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, Children = { EditorIconGlyphs.Create(EditorIconPaths.Add, 14, EditorTheme.TextSub),
                 new TextBlock { Text = "添加属性", VerticalAlignment = VerticalAlignment.Center } } } };
         TopToolRow.StyleButton(button); EditorToolStyles.TrackGlyph(button);
         button.Click += (_, _) => Run(() => AddProperty(id));
