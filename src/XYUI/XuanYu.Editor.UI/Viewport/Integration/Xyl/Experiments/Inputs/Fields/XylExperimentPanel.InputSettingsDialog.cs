@@ -19,10 +19,10 @@ internal sealed partial class XylExperimentPanel
         Guid?[] ids = objects.Length == 0 ? [null] : objects.Select(o => (Guid?)o.Object.Id).ToArray();
         string[] labels = objects.Length == 0 ? ["无对象"] : objects.Select(o => o.Object.Name).ToArray();
         var targets = ids.Select((id, i) => new CheckBox { Content = labels[i], IsChecked = true }).ToArray();
-        var body = new Grid { ColumnDefinitions = new("180,*,220"), ColumnSpacing = 10 };
+        var body = new Grid { ColumnDefinitions = new("180,*,220"), ColumnSpacing = EditorSpacing.Lg };
         var select = ButtonFor("全选", () => { foreach (var c in targets) c.IsChecked = true; });
         var clear = ButtonFor("取消全选", () => { foreach (var c in targets) c.IsChecked = false; });
-        var scope = new StackPanel { Spacing = 3 };
+        var scope = new StackPanel { Spacing = EditorSpacing.Micro };
         foreach (var target in targets) scope.Children.Add(target);
         var selectionTools = new WrapPanel { Children = { select, clear } };
         var template = EditorPropertyChoices.Choice(labels,
@@ -30,12 +30,12 @@ internal sealed partial class XylExperimentPanel
         var host = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
         var preview = Label(""); var drafts = new Dictionary<int, ExperimentBatchDraft>();
         var summary = Label("");
-        var left = new StackPanel { Spacing = 8, Children = { BatchHeading("应用对象"), selectionTools,
+        var left = new StackPanel { Spacing = EditorSpacing.Md, Children = { BatchHeading("应用对象"), selectionTools,
             new ScrollViewer { Content = scope, MaxHeight = 132, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled },
             BatchHeading("参考对象"), template, Label("参考配置用于批量草稿；切换保留草稿。"),
             BatchHeading("配置摘要"), summary, preview } };
         Place(body, BatchScroll(left), 0, 0);
-        var center = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = 8 };
+        var center = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Md };
         Place(center, BatchHeading("参数设置 · 一次配置全部参数"), 0, 0);
         Place(center, BatchScroll(host), 1, 0); Place(body, center, 0, 1);
         Place(body, BatchScroll(BuildBatchModelPreview(item)), 0, 2);
