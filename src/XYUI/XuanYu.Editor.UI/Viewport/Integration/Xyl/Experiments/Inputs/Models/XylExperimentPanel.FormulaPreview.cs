@@ -43,7 +43,7 @@ internal sealed partial class XylExperimentPanel
         caption.Foreground = XylExperimentPalette.Model.Accent; caption.FontWeight = FontWeight.SemiBold;
         var body = FormulaBody(equations, inNode);
         return new Border { Background = XylExperimentPalette.Model.Header, CornerRadius = EditorControlStyles.Radius,
-            Padding = new Thickness(7, 5), Child = new StackPanel { Spacing = EditorSpacing.Micro, Children = { caption, body } } };
+            Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Sm), Child = new StackPanel { Spacing = EditorSpacing.Micro, Children = { caption, body } } };
     }
 
     private static Control FormulaBody(StackPanel equations, bool inNode)
