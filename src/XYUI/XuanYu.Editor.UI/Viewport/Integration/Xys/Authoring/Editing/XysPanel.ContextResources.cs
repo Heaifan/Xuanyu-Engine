@@ -10,7 +10,7 @@ internal sealed partial class XysPanel
     {
         if (entries.Length == 0 && create is null) { Status(emptyMessage); return; }
         var choice = ReferenceChoiceBox(entries, 0, create is null ? null : createLabel);
-        var body = new StackPanel { Spacing = 4, Children = { choice } };
+        var body = new StackPanel { Spacing = EditorSpacing.Xs, Children = { choice } };
         if (note is not null) body.Children.Add(Hint(note));
         bool creating = false;
         ShowForm(title, body, () =>
