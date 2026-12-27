@@ -10,14 +10,14 @@ public static partial class EditorToolStyles
     public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false, bool iconOnly = false)
     {
         ApplyButton(button);
-        iconOnly |= toolbar && (path == EditorIconPaths.Close || path == EditorIconPaths.Undo || path == EditorIconPaths.Redo);
+        bool square = toolbar && (iconOnly || path == EditorIconPaths.Close || path == EditorIconPaths.Undo || path == EditorIconPaths.Redo || path == EditorIconPaths.Check);
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 36 : 0;
-        if (toolbar && iconOnly) button.Width = 36;
+        if (square) button.Width = 36;
         button.VerticalAlignment = VerticalAlignment.Center;
-        button.Padding = new Thickness(6, 0);
+        button.Padding = new Thickness(square ? 0 : 6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var icon = EditorIconGlyphs.Create(path, toolbar ? 16 : 14, button.Foreground, 1.3);
@@ -35,8 +35,9 @@ public static partial class EditorToolStyles
             FontSize = toolbar ? 11 : EditorFontStyles.Secondary,
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
+        if (toolbar) { text.Height = 14; text.LineHeight = 14; }
         button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
-            Spacing = toolbar ? 0 : EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center,
+            Spacing = toolbar ? 0 : EditorSpacing.Xs, VerticalAlignment = toolbar && !iconOnly ? VerticalAlignment.Top : VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);
