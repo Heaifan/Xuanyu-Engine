@@ -38,6 +38,6 @@ internal sealed partial class ProjectWorkspaceInspector
             open.Click += (_, _) => _commands.OpenGraphicInTool(node);
             group.AddControl(open);
         }
-        _body.Children.Add(group);
+        AddBody(group);
     }
 }
