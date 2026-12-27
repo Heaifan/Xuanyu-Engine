@@ -2005,3 +2005,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本批未改资源管理、自动保存、表单同步或业务状态行为。XYL 生产目录共 159 个 C# 文件；已按 Source Issue Index 对主要子域逐批核查，剩余需核对的根级/Workspace 入口将继续列入索引。自动化和 GUI 仍 PENDING。
 
 - 实验工作区 68 文件复核补充：最后 4 个入口文件 `XylExperimentPanel.Analysis.cs`、`XylExperimentPanel.AnalysisPresentation.cs`、`XylExperimentPanel.Parameters.cs`、`XylExperimentPanel.cs` 完成剩余 Token 接入，覆盖分析面板列间距、分析工具/按钮边距、参数编辑组和实验工具行。由此 Experiments 目录 68/68 文件上下文审阅完成；新增修改 4 个生产文件。
+
+## SPACING-D｜XYL 159/159 文件审计汇总与源码迁移基线
+
+- 以当前 XYUI 分支树重新计数：XYL 生产目录共 159 个 C# 文件，分类为 Experiments 68、Math 31、Design/Models 18、Design/Objects 20、Design/Composite 7、Forms 2、Workspace/根级 13；合计 159，分类互斥。
+- 上述 159 个文件均已逐文件读取并检查间距属性与调用职责；审计结论按具体行记录在本索引。未命中普通间距候选、已使用公共 Token、控件内部几何、树缩进、节点/端口坐标、渲染补偿与业务逻辑均不作机械替换。
+- 相较 XYL SPACING-D 基线 `4cca10790f4898c00e2db95ef75a8b6386c5288b`，当前比较结果为 54 个生产 C# 文件发生变更、2 个规范/索引文档更新。分域生产变更数：Experiments 33、Math 12、Design/Models 1、Design/Objects 1、Design/Composite 4、Forms 0、Workspace/根级 3；合计 54。
+- 源码审计与首轮 Token 接入完成，不等于自动化或 GUI 验收通过。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均 PENDING；待源码收敛后统一进行本地验收。
