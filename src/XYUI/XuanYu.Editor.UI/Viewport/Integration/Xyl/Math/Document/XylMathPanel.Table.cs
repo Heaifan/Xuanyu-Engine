@@ -12,7 +12,7 @@ internal sealed partial class XylMathPanel
 {
     private readonly TextBox _mathName = new(), _mathDescription = new();
     private readonly StackPanel _inputRows = new(), _formulaRows = new(), _referenceRows = new();
-    private readonly WrapPanel _outputRows = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(4, 0) };
+    private readonly WrapPanel _outputRows = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(EditorSpacing.Xs, 0) };
     private readonly List<XylEditRow> _inputs = [], _formulas = [];
     private readonly Dictionary<XylEditRow, string> _rowNames = [];
     private bool _formDraft;
@@ -20,7 +20,7 @@ internal sealed partial class XylMathPanel
     private Control BuildTable()
     {
         _table.MinWidth = 540;
-        var info = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 4, Margin = new Thickness(6) };
+        var info = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = EditorSpacing.Xs, Margin = new Thickness(EditorSpacing.Sm) };
         Place(info, _mathName, 0, 0); Place(info, _mathDescription, 0, 1);
         _mathName.FontSize = 13; _mathName.FontWeight = FontWeight.SemiBold;
         _mathName.PlaceholderText = "模型名称"; _mathDescription.PlaceholderText = "描述（可选）";
@@ -54,7 +54,7 @@ internal sealed partial class XylMathPanel
             _referenceRows.Children.Clear();
             foreach (var (alias, id) in model.References)
                 _referenceRows.Children.Add(ReferenceRow(alias, id));
-            if (model.References.Count == 0) _referenceRows.Children.Add(new TextBlock { Text = "暂无引用", Margin = new Thickness(8), Foreground = EditorTheme.TextSub });
+            if (model.References.Count == 0) _referenceRows.Children.Add(new TextBlock { Text = "暂无引用", Margin = new Thickness(EditorSpacing.Md), Foreground = EditorTheme.TextSub });
             RefreshOutputs(); SetTableReadOnly(false);
         }
         finally { _syncing = false; }
