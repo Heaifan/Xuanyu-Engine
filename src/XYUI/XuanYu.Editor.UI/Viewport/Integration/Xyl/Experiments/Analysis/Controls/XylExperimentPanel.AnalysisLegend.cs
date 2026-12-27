@@ -33,9 +33,9 @@ internal sealed partial class XylExperimentPanel
             foreach (var group in entries) tools.Children.Add(LegendItem(group.CaseIndex, group.ObjectId));
             return;
         }
-        var list = new StackPanel { Spacing = 4 };
+        var list = new StackPanel { Spacing = EditorSpacing.Xs };
         foreach (var group in entries) list.Children.Add(LegendItem(group.CaseIndex, group.ObjectId));
-        var button = new Button { Content = $"图例 ({entries.Length})", Margin = new Thickness(2),
+        var button = new Button { Content = $"图例 ({entries.Length})", Margin = new Thickness(EditorSpacing.Micro),
             Flyout = new Flyout { Content = new ScrollViewer { Content = list, MaxHeight = 300 } } };
         TopToolRow.StyleButton(button); tools.Children.Add(button);
     }
@@ -43,7 +43,7 @@ internal sealed partial class XylExperimentPanel
     private Control LegendItem(int caseIndex, Guid? objectId)
     {
         string name = _session.ResultState!.Objects.FirstOrDefault(o => o.Object.Id == objectId)?.Object.Name ?? "无对象";
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, VerticalAlignment = VerticalAlignment.Center,
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Micro, VerticalAlignment = VerticalAlignment.Center,
             Children = { new Border { Width = 10, Height = 10, Background = ObjectInk(objectId), VerticalAlignment = VerticalAlignment.Center },
                 AnalysisLabel($"#{caseIndex + 1} {name}") } };
         ToolTip.SetTip(row, AnalysisGroupName(caseIndex, objectId)); return row;
