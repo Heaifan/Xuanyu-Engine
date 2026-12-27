@@ -12,7 +12,7 @@ internal sealed partial class XyrWorkflowPanel
     private Control BuildModelBindingEditor(XyrWorkflowStep step, XyrWorkflowInstruction instruction, bool inspector)
     {
         var model = instruction.ModelInfo!;
-        var root = new StackPanel { Spacing = 4 };
+        var root = new StackPanel { Spacing = EditorSpacing.InspectorGroupGap - 2 * EditorSpacing.Xs };
         var inputs = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         var outputs = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         var fields = instruction.Parameters.ToDictionary(p => p.Id,
