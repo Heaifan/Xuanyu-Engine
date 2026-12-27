@@ -66,6 +66,7 @@ internal static class XylWorkspaceVisuals
         var button = new Button();
         EditorToolStyles.Configure(button, name, icon, shortLabel, toolbar: labeled, iconOnly: !labeled);
         if (!labeled) { button.Width = 28; button.Padding = new Thickness(0); }
+        button.VerticalAlignment = VerticalAlignment.Center;
         button.Click += (_, _) => action();
         return button;
     }
@@ -74,6 +75,9 @@ internal static class XylWorkspaceVisuals
     {
         var button = new Button { Content = name }; TopToolRow.StyleButton(button);
         button.Height = button.MinHeight = 28;
+        button.VerticalAlignment = VerticalAlignment.Center;
+        button.VerticalContentAlignment = VerticalAlignment.Center;
+        button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.Click += (_, _) => action(); return button;
     }
 
