@@ -46,6 +46,21 @@ internal static class XylWorkspaceVisuals
             CornerRadius = EditorControlStyles.Radius, ClipToBounds = true };
     }
 
+    internal static void ApplyEditorLayout(Grid grid, int mode, bool inspector, double rightWidth)
+    {
+        grid.Children[0].IsVisible = mode != 2;
+        grid.Children[1].IsVisible = mode == 1;
+        grid.Children[2].IsVisible = mode != 0;
+        grid.Children[3].IsVisible = grid.Children[4].IsVisible = inspector;
+        var columns = grid.ColumnDefinitions;
+        columns[0].Width = mode == 2 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        columns[1].Width = new GridLength(mode == 1 ? 6 : 0);
+        columns[2].Width = mode == 0 ? new GridLength(0) : new GridLength(mode == 2 ? 1 : .65, GridUnitType.Star);
+        columns[3].Width = new GridLength(inspector ? 6 : 0);
+        columns[4].MinWidth = inspector ? 220 : 0;
+        columns[4].Width = new GridLength(inspector ? rightWidth : 0);
+    }
+
     private static void Put(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
 }
