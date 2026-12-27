@@ -20,8 +20,8 @@ internal sealed class RightInspectorTabs : DockPanel
         _basicScroll = basicScroll;
         _entityScroll = EditorInspectorStyles.Scroll(_entityBody);
         LastChildFill = true;
-        var bar = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 4,
-            Margin = new Thickness(4, 4, 4, 2) };
+        var bar = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = EditorSpacing.Xs,
+            Margin = new Thickness(EditorSpacing.Xs, EditorSpacing.Xs, EditorSpacing.Xs, EditorSpacing.Micro) };
         foreach (var button in new[] { _basic, _entity })
         {
             EditorControlStyles.ApplyButton(button);
