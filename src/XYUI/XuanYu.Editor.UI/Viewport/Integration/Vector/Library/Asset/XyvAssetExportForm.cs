@@ -17,7 +17,7 @@ internal sealed class XyvAssetExportForm
     private readonly Control _secondsRow, _padRow, _customRow, _folderRow;
     private bool _animated, _references;
     public event Action? ScopeChanged;
-    public StackPanel Body { get; } = new() { Width=420, Spacing=5 };
+    public StackPanel Body { get; } = new() { Width=420, Spacing=EditorSpacing.Sm };
     public StackPanel Footer { get; }
     public TextBox Name { get; }
     public TextBox Seconds { get; }
