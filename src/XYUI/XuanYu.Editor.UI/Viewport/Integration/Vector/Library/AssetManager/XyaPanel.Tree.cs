@@ -9,7 +9,7 @@ internal sealed partial class XyaPanel
 {
     private readonly Dictionary<string,TreeViewItem> _nodes=new();
     private readonly TextBlock _pageInfo=new() { FontSize=11,VerticalAlignment=VerticalAlignment.Center };
-    private readonly StackPanel _pagination=new() { Orientation=Orientation.Horizontal,Spacing=4 };
+    private readonly StackPanel _pagination=new() { Orientation=Orientation.Horizontal,Spacing=EditorSpacing.Xs };
     private bool _buildingTree;
 
     public void Reload()
