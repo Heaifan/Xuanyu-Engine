@@ -26,7 +26,7 @@ internal sealed partial class XylMathPanel
             metadata.DoubleTapped += (_, e) => { e.Handled = true; Run(() => EditUnit(GraphRow(node))); };
             Place(grid, BuildGraphInputValue(node), 1, 0);
         }
-        else Place(grid, GraphResultText(node, 23), 1, 0);
+        else Place(grid, GraphResultText(node, 18), 1, 0);
         Place(grid, metadata, 0, 0); return grid;
     }
     private Control BuildGraphInputValue(XylMathGraphNode node)
@@ -56,9 +56,9 @@ internal sealed partial class XylMathPanel
     {
         var body = new Grid { RowDefinitions = new($"{GraphExpressionHeight},4,{GraphResultHeight},4"), Margin = new Thickness(8, 0) };
         var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 4 };
-        var fx = GraphButton("ƒx", () => EditGraphNode(node)); fx.MinWidth = 0; fx.Padding = new Thickness(0);
+        var fx = GraphIcon("公式编辑器", EditorIconPaths.Formula, () => EditGraphNode(node)); fx.MinWidth = 0; fx.Padding = new Thickness(0);
         fx.Width = 28; fx.MinWidth = 28; fx.HorizontalAlignment = HorizontalAlignment.Stretch;
-        fx.HorizontalContentAlignment = HorizontalAlignment.Center; fx.Height = 28; fx.MinHeight = 0; fx.FontStyle = FontStyle.Italic; fx.Foreground = XylMathNodePalette.For(node.Kind).Accent;
+        fx.HorizontalContentAlignment = HorizontalAlignment.Center; fx.Height = 28; fx.MinHeight = 0; fx.Foreground = XylMathNodePalette.For(node.Kind).Accent;
         var expression = GraphButton(node.Text, () => EditGraphNode(node));
         expression.MinWidth = 0; expression.MinHeight = 0; expression.Height = GraphExpressionHeight;
         expression.Padding = new Thickness(5, 1); expression.HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -70,7 +70,7 @@ internal sealed partial class XylMathPanel
         var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4, Margin = new Thickness(0, 0, 5, 0) };
         var caption = GraphText("计算结果", EditorTheme.TextSub);
         caption.FontSize = 11; caption.DoubleTapped += (_, e) => { e.Handled = true; Run(() => EditUnit(GraphRow(node))); };
-        var value = GraphResultText(node, 21); value.MaxWidth = 185;
+        var value = GraphResultText(node, 18); value.MaxWidth = 185;
         Place(result, caption, 0, 0); Place(result, value, 0, 1);
         Place(body, new Border { Child = result, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 0) }, 2, 0);
         return body;
