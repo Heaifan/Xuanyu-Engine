@@ -13,8 +13,8 @@ internal sealed partial class XylMathPanel
     {
         var header = BuildGraphHeader(node);
         var value = BuildGraphValue(node);
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3,
-            HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 0, 3) };
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
         if (node.Kind != XylMathNodeKind.Output)
         {
             actions.Children.Add(GraphIcon("编辑", EditorIconPaths.Edit, () => EditGraphNode(node)));
@@ -35,11 +35,9 @@ internal sealed partial class XylMathPanel
     }
     private Button GraphIcon(string tip, string geometry, Action action)
     {
-        var button = EditorPropertyChoices.Button("", tip, () => Run(action));
-        button.Width = 24; button.Height = 24; button.MinWidth = 0; button.MinHeight = 0; button.Padding = new Thickness(3, 0);
-        button.Content = EditorIconGlyphs.Create(geometry, 14, EditorTheme.TextMain, 1.3);
-        EditorToolStyles.TrackGlyph(button);
-        Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;
+        var button = XylWorkspaceVisuals.Command(tip, geometry, () => Run(action));
+        button.Width = button.Height = 24; button.MinHeight = 0;
+        return button;
     }
     private XylEditRow GraphRow(XylMathGraphNode node) => (node.Kind == XylMathNodeKind.Input ? _inputs : _formulas)
         .Single(r => r.Identifier == node.Name);
