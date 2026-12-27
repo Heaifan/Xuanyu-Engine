@@ -597,7 +597,7 @@
 | 403 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs` | 编辑器 UI | 已扫 字10,11 输10 硬字10,11 险33 色53 | — |
 | 404 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Table.cs` | 编辑器 UI | 已扫 排21,29,32,37,53 字22,30 硬字22,30 钮24 色32,33,37,48 交38 | — |
 | 405 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Creation/XylPanel.NewModel.cs` | 编辑器 UI | 已扫 输13 | — |
-| 406 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeCards.cs` | 编辑器 UI | 已扫 排15,23,32,44,45,47,50,58,61,70,71,73 钮17,33,34 色29,38,44,48,49,62,71,73 字38,60,61 硬字38,60,61 交53,63 险85 | — |
+| 406 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeCards.cs` | 编辑器 UI | SPACING-D：模型输出节点公式编辑器列间距 3 DIP → Xs；节点高度、端口轨道、端口行负向边界补偿、卡片宽度及坐标保持不变 | SPACING-D-B02-C |
 | 407 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeConnections.cs` | 编辑器 UI | 已扫 交44 | — |
 | 408 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeInteraction.cs` | 编辑器 UI | 已扫 交15,22,31,36 输65 排65 | — |
 | 409 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeNavigator.cs` | 编辑器 UI | 已扫 排12,13,14,19,21,22,23 色12,21,22 | — |
@@ -1981,3 +1981,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 
 - 数学工作区根容器补充：`XylMathPanel.cs` 的表格容器边距/间距 6 DIP → Sm，结果状态文本边界 8/4 DIP → Md/Xs；工作区 GridSplitter 及 6 DIP 分隔列/行属于布局几何，保留。
 - Math 目录 31 个生产 C# 文件已逐文件核查间距属性；本轮 B02-A/B 有修改的生产文件共 12 个（A 5 个、B 7 个），其余文件已使用 Inspector Token、无普通间距候选或属于源码/保存/交互/几何逻辑。
+
+## SPACING-D-B02-C｜XYL 传统模型节点卡片与模型工作区复核
+
+- 按 Source Issue Index 稳定编号 405–422 审阅 `Design/Models/` 目录 18 个生产 C# 文件；逐项核对 Spacing、Margin、Padding、ColumnSpacing、RowSpacing 的实际上下文。
+- 本轮唯一新增 Token 迁移：`Graph/XylPanel.ModelNodeCards.cs` 输出节点公式编辑器列间距 3 DIP → Xs。其余文件已使用 EditorSpacing/InspectorRowGap，或没有普通间距候选；无额外批量替换。
+- 保留端口轨道、节点宽高、端口行负向边界补偿、模型画布坐标、表格列宽、行高、输入控件 Padding、属性检查器布局及源代码编辑器行为。
+- 当前 Math 目录 31 个文件与传统 Model 目录 18 个文件均已逐文件完成间距属性核查；本轮 XYL 数学/模型工作域累计新增 13 个生产源码文件 Token 迁移（Math 12 + Model 1），仍需继续检查其他 XYL 生产子域及全局 Token 收敛。自动化与 GUI 未验收。
