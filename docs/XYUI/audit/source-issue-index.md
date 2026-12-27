@@ -1886,3 +1886,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮涉及生产源码：RightWorkspacePanel、ProjectWorkspaceInspector 及 3 个 partial、RightTerrainInspector.Rows、RightTerrainInspector.EditTools；均已提交到 XYUI。
 - 仍待施工：XYL / XYR / XYS / XYV 的独立工作区属性组与容器语义分类及适用接入；其节点坐标、画布偏移、树缩进、数值输入内部 Padding、控件尺寸不得误作通用间距。
 - 验收状态：仅完成远端源码提交和文件级复核；尚无用户本地 Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 验收证据。不得标记 PASS。
+
+## XYUI 全局间距统一 | SPACING-D · XYR 工作流工作域（进行中）
+
+- 施工基线：SPACING-C 收官 HEAD `ffd52bbd0a54bbc2c5042f1f5ff1cd73532d569b`。
+- 本批次首个生产修正：`XyrWorkflowPanel.XysRows.BuildXysInspector` 原有 `Spacing = 6`、垂直 Margin `5 DIP`；改为 `EditorSpacing.InspectorRowGap` 与 `EditorSpacing.Xs`，左右边距复用 `InspectorPadding`。
+- 保留 XYR 工作流行的 `_rows.Spacing = 3`、分支/模型展开详情 `Spacing = 2/3`、绑定表达式列间距 `4 DIP`：这些属于工作流行节奏、嵌套层级和字段几何，不是普通属性检查器组间距。
+- 已完成：XYR XYS 绑定检查器这一处公共间距迁移（1 项）。
+- 待施工：继续核查 XYR 其他属性检查器和工具区容器；完成后再转入 XYS、XYV、XYL。工作域未完成前不标记 XYR PASS。
+- 验收：本次仅远端源码提交；Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均待本地集中验收。
