@@ -21,7 +21,7 @@ internal sealed partial class TopToolRow : Border
     };
     private readonly Border _simulationEntryHost = new()
     {
-        Width = 176, Height = 36, Padding = new Thickness(4),
+        Width = 176, Height = 36, Padding = new Thickness(4, 0),
         VerticalAlignment = VerticalAlignment.Center, ClipToBounds = true
     };
 
@@ -86,7 +86,7 @@ internal sealed partial class TopToolRow : Border
 
     internal static Border CreateWorkspaceEntryHost(Control content) => new()
     {
-        Width = 176, Height = 36, Padding = new Thickness(4),
+        Width = 176, Height = 36, Padding = new Thickness(4, 0),
         VerticalAlignment = VerticalAlignment.Center,
         ClipToBounds = true, Child = content
     };
