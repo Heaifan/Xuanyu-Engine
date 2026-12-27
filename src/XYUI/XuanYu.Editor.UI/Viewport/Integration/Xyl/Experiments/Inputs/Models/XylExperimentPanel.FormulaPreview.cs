@@ -14,7 +14,7 @@ internal sealed partial class XylExperimentPanel
 
     private static Control FormulaPreview(XylExperimentModelEntry item, bool inNode = false)
     {
-        var equations = new StackPanel { Spacing = 5 };
+        var equations = new StackPanel { Spacing = EditorSpacing.Sm };
         switch (item.Model)
         {
             case XylCompiledMathModel math:
@@ -43,7 +43,7 @@ internal sealed partial class XylExperimentPanel
         caption.Foreground = XylExperimentPalette.Model.Accent; caption.FontWeight = FontWeight.SemiBold;
         var body = FormulaBody(equations, inNode);
         return new Border { Background = XylExperimentPalette.Model.Header, CornerRadius = EditorControlStyles.Radius,
-            Padding = new Thickness(7, 5), Child = new StackPanel { Spacing = 3, Children = { caption, body } } };
+            Padding = new Thickness(7, 5), Child = new StackPanel { Spacing = EditorSpacing.Micro, Children = { caption, body } } };
     }
 
     private static Control FormulaBody(StackPanel equations, bool inNode)
