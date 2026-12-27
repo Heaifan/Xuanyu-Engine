@@ -12,7 +12,7 @@ internal sealed partial class XylExperimentPanel
     private static Control BatchHeading(string text)
     {
         var title = Label(text); title.FontWeight = FontWeight.SemiBold; title.Foreground = EditorTheme.TextMain;
-        return new Border { Background = XylExperimentPalette.Model.Header, Padding = new Thickness(8, 5),
+        return new Border { Background = XylExperimentPalette.Model.Header, Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Sm),
             CornerRadius = EditorControlStyles.Radius, Child = title };
     }
 
@@ -30,14 +30,14 @@ internal sealed partial class XylExperimentPanel
         body.Width = Math.Max(760, width - 32);
         var viewport = new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            VerticalContentAlignment = VerticalAlignment.Stretch, Padding = new Thickness(12) };
+            VerticalContentAlignment = VerticalAlignment.Stretch, Padding = new Thickness(EditorSpacing.Lg) };
         viewport.SizeChanged += (_, _) => body.Width = Math.Max(760, viewport.Bounds.Width - 24);
         var window = new Window { Title = "实验输入设置 · " + name, Width = width, Height = height,
             MinWidth = Math.Min(800, width), MinHeight = Math.Min(440, height), CanResize = true, ShowInTaskbar = false,
             Background = EditorTheme.PanelBg, WindowStartupLocation = WindowStartupLocation.CenterOwner };
         var error = Label(""); error.Foreground = XylExperimentPalette.Error;
         var hint = Label("仅提交勾选参数；未勾选参数保持原配置。");
-        var footer = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Md, Margin = new Thickness(12, 6, 12, 10) };
+        var footer = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Md, Margin = new Thickness(EditorSpacing.Lg, EditorSpacing.Sm, EditorSpacing.Lg, EditorSpacing.Lg) };
         var cancel = ButtonFor("取消", () => window.Close());
         var apply = ButtonFor("应用全部设置", () =>
         {
