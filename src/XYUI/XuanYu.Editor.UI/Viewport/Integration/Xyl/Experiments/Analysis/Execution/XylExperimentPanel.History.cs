@@ -49,7 +49,7 @@ internal sealed partial class XylExperimentPanel
                 string time = info.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss") ?? "时间未知（旧版结果）";
                 string summary = $"{time} · {(result.Cancelled ? "已取消" : "完成")} {result.Samples.Count}/{result.PlannedRuns} · 失败 {result.Samples.Count(s => !s.Succeeded)} · 种子 {result.Seed}";
                 list.Children.Add(new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-                    Padding = new Thickness(8), Child = new StackPanel { Spacing = EditorSpacing.Sm,
+                    Padding = new Thickness(EditorSpacing.Md), Child = new StackPanel { Spacing = EditorSpacing.Sm,
                         Children = { name, Label(summary), actions } } });
             }
         }
