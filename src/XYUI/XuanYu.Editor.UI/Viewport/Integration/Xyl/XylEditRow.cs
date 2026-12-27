@@ -28,7 +28,7 @@ internal sealed partial class XylEditRow : Border
         bool? booleanOutput, Action changed, Action<XylEditRow> remove, bool commitName = false)
     {
         _output = booleanOutput.HasValue; _confirmFields = commitName; _changed = changed;
-        var row = new Grid { ColumnDefinitions = new(Columns), ColumnSpacing = 4 };
+        var row = XylWorkspaceVisuals.TableCells(Columns);
         _committedName = name;
         _name = Field(name, commitName ? () => { } : changed); Add(row, _name, 0);
         if (commitName) WireNameCommit(changed);
@@ -43,10 +43,9 @@ internal sealed partial class XylEditRow : Border
         _unitButton = EditorPropertyChoices.DropDownButton("选择单位", () => EditUnitRequested?.Invoke(this));
         Add(row, WithButton(_unit, _unitButton, false), 3);
         _description = Field(description, changed); Add(row, _description, 4);
-        var button = new Button(); TopToolRow.ConfigureCompactTool(button, "删除行", EditorIconPaths.Delete);
-        ((StackPanel)button.Content!).Children[1].IsVisible = false;
+        var button = XylWorkspaceVisuals.Command("删除行", EditorIconPaths.Delete, () => remove(this));
         button.Width = 28; button.Height = 28; button.MinHeight = 0; button.MinWidth = 0;
-        button.Padding = new Thickness(0); button.Click += (_, _) => remove(this); Add(row, button, 5);
+        button.Padding = new Thickness(0); Add(row, button, 5);
         Child = row; Padding = new Thickness(6, 2); BorderBrush = EditorTheme.Border; AcceptFields();
         BorderThickness = new Thickness(0, 0, 0, 1); WireType(changed);
     }
