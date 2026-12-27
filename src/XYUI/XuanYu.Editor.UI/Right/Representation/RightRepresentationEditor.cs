@@ -30,9 +30,8 @@ internal sealed partial class RightRepresentationEditor : StackPanel
 
     public RightRepresentationEditor(PreviewScene scene, Guid id)
     {
-        _scene = scene; _id = id; Spacing = 2; Margin = new Thickness(8, 3);
+        _scene = scene; _id = id; Spacing = 0; Margin = new Thickness(0);
         BuildRows();
-        Children.Add(CreateAnimationControl());
         _choice.SelectionChanged += (_, _) =>
         {
             if (!_refreshing && _choice.SelectedIndex >= 0)
