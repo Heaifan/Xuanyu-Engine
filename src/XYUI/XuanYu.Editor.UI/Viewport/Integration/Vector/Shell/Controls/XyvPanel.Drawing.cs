@@ -40,12 +40,7 @@ internal sealed partial class XyvPanel
     private static Button DrawingButton(string label, string path)
     {
         var button = new Button();
-        TopToolRow.ConfigureCompactTool(button, label, path);
-        var content = (StackPanel)button.Content!;
-        content.Children[1].IsVisible = false;
-        var icon = content.Children[0];
-        icon.Width = icon.Height = 20;
-        button.Width = button.Height = 32; button.MinHeight = 32; button.Padding = new Thickness(0);
+        EditorToolStyles.Configure(button, label, path, toolbar: true, iconOnly: true);
         button.HorizontalAlignment = HorizontalAlignment.Center;
         return button;
     }
