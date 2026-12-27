@@ -234,3 +234,14 @@ XYV 矢量工作域 132 个 C# 文件与共享 ProjectDock 的 4 个 XYV 相关�
 - SVG 文档 `letter-spacing` 是用户内容，不是 UI 布局；Probe 窗口是诊断用途，不作为生产工作域验收依据。
 - XYV 源码迁移状态：35 个生产源码文件已更新；自动化门禁与 GUI 尚未验收，不得标记 PASS。
 - 下一工作域：XYL。
+
+
+## 17. SPACING-D · XYL 复合模型编辑器首批接入
+
+- 本批次范围：`XylCompositePanel.cs` 与 `XylCompositePanel.Table.cs`，仅覆盖旧版复合模型装配表与模型信息/行布局。
+- `_rows` 的垂直行间距与内容边界统一采用 `EditorSpacing.Md`；计算结果文本边界采用相同的 `EditorSpacing.Md`。
+- 工具栏同级按钮间距与复合模型表格同级操作列间距采用 `EditorSpacing.Xs`。
+- 保留 `Section` 标题行与 `Selectable` 行的非对称 Padding/Margin，因其承担行高、分隔线及视觉对齐职责；未在缺少 GUI 证据时强行映射。
+- 保留 GridSplitter 的 6 DIP 分隔器几何、列宽及最小宽度，不作为通用间距迁移。
+- 本批次仅完成源码令牌接入，尚无 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。
+- 下一步：继续审计 XYL 实验工作区的工具栏、卡片、表格及检查器间距，并区分工作区间距与实验图表/画布几何。
