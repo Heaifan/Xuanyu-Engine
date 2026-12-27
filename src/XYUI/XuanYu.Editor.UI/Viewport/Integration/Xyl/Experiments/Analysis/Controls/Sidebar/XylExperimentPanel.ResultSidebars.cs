@@ -10,7 +10,7 @@ internal sealed partial class XylExperimentPanel
     {
         _analysisChartSettings.Content = null; _analysisChartSettings.IsVisible = false;
         _analysisLayout.ColumnDefinitions[2].Width = new GridLength(0);
-        var records = new StackPanel { Spacing = 5, Margin = new Thickness(4) };
+        var records = new StackPanel { Spacing = EditorSpacing.Sm, Margin = new Thickness(EditorSpacing.Xs) };
         if (_history.Records.Count == 0) records.Children.Add(Label("尚无运行记录"));
         foreach (var record in _history.Records.Reverse())
         {
