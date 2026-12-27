@@ -1820,3 +1820,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 待审计：其余 255 个文件及 698 条候选记录；完成全部上下文分类后再按工作域实施，不执行全局数字替换。
 - 图鉴修复：原 SVG 使用样式表类选择器，GitHub Preview 报错；已改为纯 SVG 元素及内联属性，提交 `9e29f35d`。仍需用户确认 GitHub Preview 实际显示正常。
 - 本轮尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI，不标记 PASS。
+
+### 第一轮工作域核查补充 | XYL / XYS / XYR
+
+- 已核查文件数：59 / 300；已逐项读取候选记录：175 / 828。
+- XYL：15 个文件、39 条记录；包含对象工作台、实验分析、节点卡片与数学节点图。
+- XYS：15 个文件、47 条记录；包含属性检查器、值类型表格、导入、预览和资产选择。
+- XYR：29 个文件、89 条记录；完成绑定、模型、调试、指令行、时间事件、工作区与条件编辑入口。
+- XYL 节点专项结论：节点卡片标题 Padding 8 DIP 属于卡片内边距；节点字段左右 Margin 4/2 DIP 是行内列边缘布局候选；GraphValues 的固定 4/6 DIP 行轨道是未被原 828 条属性扫描覆盖的额外间隔候选；GraphWirePorts 的 Y 偏移、端口位置和画布导航器定位属于几何定位，不迁移；节点工具 WrapPanel 的 4 DIP 子项 Margin 是真实同级间隔候选。
+- XYR 专项结论：`BindingDetailsMargin(depth)`、拖拽提示负向 Margin 属于层级/覆盖定位；指令页签组 Spacing=0 是刻意贴合；StackPanel 2/3 DIP、Trace 行 5/2 DIP、Palette 行 2 DIP 属于需按实际组件层级映射的紧凑间隔候选；控件自身 Padding=0 保留其按钮几何职责。
+- XYS 专项结论：检查器已有语义令牌调用；值类型卡片存在 11/13 DIP 内边距、9 DIP 列间距等非尺度候选；图标 40 DIP、行高 48 DIP、控件高度等尺寸保持组件合同，不迁移。
+- 当前未对上述候选作批量源码替换。下一步先完成其他工作域与公共主题的上下文审计，再集中按语义角色实施，避免把节点坐标、树缩进或控件尺寸误改成普通间距。
