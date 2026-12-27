@@ -32,13 +32,13 @@ public sealed partial class RightPreviewInspector
     private Control CreateXysFieldRow(Guid id, XysComponent component, XysField field)
     {
         var current = XysSceneValueCodec.Encode(_scene.World.ReadXysField(id, component, field));
-        var row = new Grid { ColumnDefinitions = new("74,*"), ColumnSpacing = 4 };
+        var row = new Grid { ColumnDefinitions = new("74,*"), ColumnSpacing = EditorSpacing.Xs };
         var name = new TextBlock { Text = field.Name, VerticalAlignment = VerticalAlignment.Center,
             Classes = { EditorDisplayStyles.HintClass }, TextTrimming = TextTrimming.CharacterEllipsis };
         ToolTip.SetTip(name, field.Name + " · " + field.Id);
         row.Children.Add(name);
         var error = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 11 };
-        var panel = new StackPanel { Margin = new Thickness(8, 2), Children = { row, error } };
+        var panel = new StackPanel { Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Micro), Children = { row, error } };
         if (field.Type.ValueType == typeof(bool))
         {
             var check = new CheckBox { IsChecked = current.GetBoolean() };
