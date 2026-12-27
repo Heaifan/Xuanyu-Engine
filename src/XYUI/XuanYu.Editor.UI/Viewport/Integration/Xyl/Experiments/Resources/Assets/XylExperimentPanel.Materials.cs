@@ -26,7 +26,7 @@ internal sealed partial class XylExperimentPanel
     private void ShowObject(XylExperimentObjectMaterial item)
     {
         var o = item.Object;
-        var body = new StackPanel { Margin = new Thickness(5, 2), Spacing = 1 };
+        var body = new StackPanel { Margin = new Thickness(EditorSpacing.Xs, EditorSpacing.Micro), Spacing = EditorSpacing.Micro };
         var header = MaterialHeader(o.Name, name => _session.RenameObject(o.Id, name), item.AssetId,
             false, () => _session.RemoveObject(o.Id));
         body.Children.Add(ObjectPropertyEditor(item));
@@ -36,13 +36,13 @@ internal sealed partial class XylExperimentPanel
     {
         var header = MaterialHeader(item.Name, name => _session.RenameModel(item.InstanceId, name), item.AssetId,
             true, () => _session.RemoveModel(item.InstanceId));
-        var body = new StackPanel { Margin = new Thickness(5, 3), Spacing = 2 };
+        var body = new StackPanel { Margin = new Thickness(EditorSpacing.Xs, EditorSpacing.Micro), Spacing = EditorSpacing.Micro };
         body.Children.Add(ModelInputs(item));
         _models.Children.Add(MaterialCard(item.InstanceId, header, body, true));
     }
     private Control MaterialHeader(string name, Action<string> rename, Guid assetId, bool model, Action remove)
     {
-        var row = new Grid { ColumnDefinitions = new("18,*,Auto,Auto,Auto"), Margin = new Thickness(2, 1), ColumnSpacing = 3 };
+        var row = new Grid { ColumnDefinitions = new("18,*,Auto,Auto,Auto"), Margin = new Thickness(EditorSpacing.Micro), ColumnSpacing = EditorSpacing.Micro };
         var colors = model ? XylExperimentPalette.Model : XylExperimentPalette.Object;
         Place(row, LeftSvgIcon.Create(model ? "Types/xyl-model" : "Types/xyl-object", 16), 0, 0);
         var field = Field(name, rename); field.Foreground = colors.Accent; field.FontWeight = FontWeight.SemiBold;
@@ -69,7 +69,7 @@ internal sealed partial class XylExperimentPanel
         });
         toggle.Width = 24;
         Place(head, toggle, 0, 0); Place(head, header, 0, 1);
-        return new Border { Margin = new Thickness(4, 3, 4, 0), BorderBrush = colors.Border,
+        return new Border { Margin = new Thickness(EditorSpacing.Xs, EditorSpacing.Micro, EditorSpacing.Xs, 0), BorderBrush = colors.Border,
             BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, ClipToBounds = true,
             Child = new StackPanel { Children = { head, body } } };
     }
