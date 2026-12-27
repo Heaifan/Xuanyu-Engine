@@ -11,11 +11,11 @@ internal sealed partial class XyvPanel
     private Control BuildStatusBar()
     {
         var row = new Grid { ColumnDefinitions = new("*,Auto"), Background = EditorTheme.PanelHeaderBg };
-        _status.Margin = new Thickness(8, 0); _status.TextTrimming = TextTrimming.CharacterEllipsis;
+        _status.Margin = new Thickness(EditorSpacing.Md, 0); _status.TextTrimming = TextTrimming.CharacterEllipsis;
         StyleButton(_problemButton); _problemButton.Height = 22; _problemButton.MinHeight = 0;
-        _problemButton.Padding = new Thickness(8, 0); _problemButton.VerticalAlignment = VerticalAlignment.Center;
+        _problemButton.Padding = new Thickness(EditorSpacing.Md, 0); _problemButton.VerticalAlignment = VerticalAlignment.Center;
         ToolTip.SetTip(_problemButton, "打开 SVG 动画解析问题");
-        var dialog = new CenteredEditorDialog { Title = "SVG 动画解析问题", Content = new StackPanel { Width = 340, Spacing = 5,
+        var dialog = new CenteredEditorDialog { Title = "SVG 动画解析问题", Content = new StackPanel { Width = 340, Spacing = EditorSpacing.Sm,
             Children = { _animationSummary, new ScrollViewer { MaxHeight = 250, Content = _animationIssues } } } };
         _problemButton.Click += (_, _) => Run(() => dialog.ShowAt(_problemButton));
         Place(row, _status, 0); Place(row, _problemButton, 0, 1); return row;
