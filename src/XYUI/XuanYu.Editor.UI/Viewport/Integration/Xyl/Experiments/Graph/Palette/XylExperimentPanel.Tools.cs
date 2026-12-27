@@ -29,7 +29,6 @@ internal sealed partial class XylExperimentPanel
         bar.Children.Add(ExperimentTool("取消", EditorIconPaths.Stop, () => _running?.Cancel()));
         bar.Children.Add(EditorContainerLayout.Divider());
         _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => SwitchNodes(false)); _nodeMode = XylWorkspaceVisuals.ModeButton("网格", () => SwitchNodes(true));
-        _tableMode.Height = _tableMode.MinHeight = _nodeMode.Height = _nodeMode.MinHeight = 28;
         bar.Children.Add(_tableMode); bar.Children.Add(_nodeMode); TopToolRow.Paint(_tableMode, true);
         return bar;
     }
