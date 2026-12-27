@@ -74,9 +74,8 @@ internal sealed partial class XylObjectPanel : Grid
     {
         try { action(); } catch (Exception error) { _status(error.Message); }
     }
-    private static Grid Cells() => new() { ColumnDefinitions = new("1.6*,0.9*,1.4*,0.8*"), ColumnSpacing = 2 };
+    private static Grid Cells() => XylWorkspaceVisuals.TableCells("1.6*,0.9*,1.4*,0.8*");
     private static void Cell(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
-    private static TextBlock Caption(string text) => new() { Text = text, Margin = new Thickness(5, 3),
-        Foreground = EditorTheme.TextMain, VerticalAlignment = VerticalAlignment.Center };
+    private static TextBlock Caption(string text) => XylWorkspaceVisuals.TableCaption(text);
 }
