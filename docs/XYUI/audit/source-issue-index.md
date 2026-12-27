@@ -595,7 +595,7 @@
 | 401 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.cs` | 编辑器 UI | 已扫 排17,18,31,36,37,40 钮32,33,34,35,39,54 色43 险53 | — |
 | 402 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Lifecycle.cs` | 编辑器 UI | 已扫 输12 排12 险30 | D-004 |
 | 403 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Source.cs` | 编辑器 UI | 已扫 字10,11 输10 硬字10,11 险33 色53 | — |
-| 404 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Table.cs` | 编辑器 UI | 已扫 排21,29,32,37,53 字22,30 硬字22,30 钮24 色32,33,37,48 交38 | — |
+| 404 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Composite/XylCompositePanel.Table.cs` | 编辑器 UI | SPACING-D：复合模型表格标题外边距与属性行内边距 6/3 DIP → Sm/Xs；列间距已使用 Xs | SPACING-D-B02-E |
 | 405 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Creation/XylPanel.NewModel.cs` | 编辑器 UI | 已扫 输13 | — |
 | 406 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeCards.cs` | 编辑器 UI | SPACING-D：模型输出节点公式编辑器列间距 3 DIP → Xs；节点高度、端口轨道、端口行负向边界补偿、卡片宽度及坐标保持不变 | SPACING-D-B02-C |
 | 407 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/Graph/XylPanel.ModelNodeConnections.cs` | 编辑器 UI | 已扫 交44 | — |
@@ -733,18 +733,18 @@
 | 539 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWirePorts.cs` | 编辑器 UI | SPACING-D：端口标签列间距 6 DIP → Sm；端口行定位 Margin、Socket Y 偏移属于连线几何，保持不变 | SPACING-D-B02-A |
 | 540 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.cs` | 编辑器 UI | SPACING-D：数学工作台表格根容器边距/间距 6 DIP → Sm；计算状态文本边界 8/4 DIP → Md/Xs；GridSplitter 与工作区列/行尺寸保留 | SPACING-D-B02-B |
 | 541 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs` | 编辑器 UI | SPACING-D：节点导航器外边距 8 DIP → Md；工具区外边距及子项右/下间距 4 DIP → Xs；缩放文本边距 6 DIP → Sm；WrapPanel 负向光学补偿保留 | SPACING-D-B02-A R10-D03-02 |
-| 542 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.cs` | 编辑器 UI | 已扫 输19 排35 交43,54 钮51,53,54 险76 | — |
+| 542 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.cs` | 编辑器 UI | SPACING-D：资源浏览器操作工具组间距 2 DIP → Micro；树/搜索/资源选择行为不变 | SPACING-D-B02-E |
 | 543 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Operations.cs` | 编辑器 UI | 已扫 交37,44 | — |
 | 544 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Rendering.cs` | 编辑器 UI | 已扫 交29 | — |
 | 545 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylClose.cs` | 编辑器 UI | 已扫 险34 | — |
 | 546 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/EditorWindow.XylWorkspace.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 547 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 色22,39 排24,35,41 | D-006 R10-E02 |
-| 548 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.WorkspaceLayout.cs` | 编辑器 UI | 已扫 排12,27,28,33,34,35 钮17 交18 | — |
+| 548 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylPanel.WorkspaceLayout.cs` | 编辑器 UI | SPACING-D：对象/模型/实验工作域切换工具组间距 4 DIP → Xs；工作区列宽及 6 DIP 分隔器保留 | SPACING-D-B02-E |
 | 549 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylEditRow.cs` | 编辑器 UI | 已扫 输13,14,75,77 钮15,38,41,42,44,73 排31,46,47,48,49,77,78 交47,54,55,79,80 色48 | —  R10-I01  R10-D04-B-01 R10-H-R02-B |
 | 550 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.cs` | 编辑器 UI | 已扫 排11 输12,13 字14 硬字14 钮18 色27 险70 | — |
 | 551 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Editing.cs` | 编辑器 UI | 已扫 险44 | — |
 | 552 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Layout.cs` | 编辑器 UI | 已扫 排14,19,35,36,37,38,48,55,56 钮17,81,83 交20,84 字86 硬字86 色87,89 | — R10-H-R02-D03 |
-| 553 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylWorkspaceVisuals.cs` | 编辑器 UI | 已扫 色15,24,33,36,43,45 排21,25,31,37,42,45,46 字33,34 硬字33,34 | — |
+| 553 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylWorkspaceVisuals.cs` | 编辑器 UI | SPACING-D：共享 Pane 标题列间距 7 DIP → Md、标题边距 8/4 DIP → Md/Xs；TableCells 默认 2 DIP → Micro；表格标题文本边距 5/3 DIP → Sm/Xs | SPACING-D-B02-E |
 | 554 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.BindingLayout.cs` | 编辑器 UI | 已扫 排13,14,31,36 字24,44 硬字24,44 交27,39,53 色38,52 输42 | —  R10-I01 |
 | 555 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysEditor.cs` | 编辑器 UI | 已扫 排17 输20,25,29,57 交65 | — |
 | 556 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysRows.cs` | 编辑器 UI | 已扫 色15,27 排27,28,37,58 交35,66,67 输60 钮63 | — |
@@ -1995,3 +1995,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮新增 Token 迁移 1 个生产文件：`Assets/XylObjectPanel.Commands.cs` 空状态工作流程容器外边距 8/4 DIP → Md/Xs；三列之间 18 DIP 的箭头槽保留为结构性列轨道。
 - 绑定对象组件树的 16 DIP 左缩进、引导线/轮廓边界属于层级与绘制定位，保留；树缩进、控件内部 Padding、已接入 InspectorRowGap 的检查器、已使用公共 Token 的工具栏与对象表格不重复修改。
 - 20 个对象工作台文件已逐文件审阅；本轮只改真实普通间距候选，不改绑定/保存/选择/数据行为。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均未验收。
+
+## SPACING-D-B02-E｜XYL 复合模型、资源浏览器与共享工作区容器
+
+- 按 Source Issue Index 稳定编号 398–404、509–553 对应调用点审阅复合模型、表单同步、资源浏览器、工作区布局、共享视觉工厂及根级编辑器文件。复合模型 7 个文件全部核查；Forms 2 个文件无普通间距候选；资源浏览器/Workspace 与共享视觉工厂按实际职责复核。
+- 本批生产源码新增/补齐 5 个文件：`Design/Composite/XylCompositePanel.Table.cs`、`Workspace/Browser/XylResourceBrowser.cs`、`Workspace/XylPanel.WorkspaceLayout.cs`、`XylWorkspaceVisuals.cs`、以及前批 `Design/Objects/Assets/XylObjectPanel.Commands.cs` 已单独记录。
+- 共享视觉工厂统一 Pane Header 的列间距 7 DIP → Md、标题边距 8/4 DIP → Md/Xs、TableCells 默认间距 2 DIP → Micro、TableCaption 边距 5/3 DIP → Sm/Xs；资源浏览器工具组 2 DIP → Micro；工作区切换组 4 DIP → Xs。
+- 保留：资源树缩进、绑定组件树 16 DIP 层级缩进、画布/节点/端口坐标、GridSplitter 分隔器尺寸、工作区列宽、输入控件 Padding 与命中几何、空状态箭头槽等结构性轨道。
+- 本批未改资源管理、自动保存、表单同步或业务状态行为。XYL 生产目录共 159 个 C# 文件；已按 Source Issue Index 对主要子域逐批核查，剩余需核对的根级/Workspace 入口将继续列入索引。自动化和 GUI 仍 PENDING。
