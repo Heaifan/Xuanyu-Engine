@@ -1899,3 +1899,15 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 已完成源码迁移：23/23 文件，67/67 处；XYR 源码阶段完成，不代表 GUI 或自动化验收通过。
 - 待验收：Release、5+100、SRP、XYT CPU、Native Parser、run 同步、XYR GUI（含积木库、分支展开、XYS/XYL/时间事件展开、条件编辑、调试追踪及浅/深色主题）均无本地证据，保持 PENDING。
 - 下一工作域：XYS；不得将本批次提交记录等同于整个 SPACING-D 全局工程完成。
+ 
+## XYUI 全局间距统一 | SPACING-D · XYS 实体工作域（源码迁移完成，待验收）
+
+- 施工基线：XYR 源码阶段 HEAD `f73aac46af35e38825a5308eade449edc2b51f84`。
+- 审计范围：XYS 相关 XYUI 生产 C# 文件 67 个，逐文件核对间距属性及周围布局职责；已区分生产工作区、公共 Right Inspector、资源浏览器、树行、弹窗、资产选择和世界部署入口。
+- 本批次生产源码变更：35 个文件；其余 32 个文件未发现本轮需要迁移的硬编码间距，或已使用公共 Token。
+- 迁移覆盖：XYS V2 属性/组件/实体/复合装配/值类型检查器与表格；实体与组件对象标题；资产导入/选择/实例预览；批量导入与定义弹窗；空状态卡片/工作区；资源树与节点树；工作区工具栏/右侧检查器页签/预览检查器；世界部署对话框。
+- 语义处理：普通检查器表单采用 `InspectorRowGap`、`InspectorPadding`；属性组间距结合 `RightPropertyGroup` 的既有上下边距，使用 `InspectorGroupGap - 2 * Xs` 计算额外间隔，避免重复贡献；普通卡片、工具栏、行内字段、树行和弹窗分别使用 Xs/Sm/Md/Lg/Xl/Xxl 等令牌。
+- 特殊处理：XYS 空状态工作区的三栏卡片固定间隔列从 10 DIP 调整为 Lg=12 DIP；树节点层级缩进、图标槽/列宽、行高、按钮高度、面板分隔器宽度、预览卡片尺寸及源码视口坐标均保留为组件几何。
+- 已完成源码迁移：35 个生产源码文件；XYS 源码阶段完成，不代表 GUI 或自动化门禁通过。
+- 待验收：Release、5+100、SRP、XYT CPU、Native Parser、run 同步、XYS GUI（属性/组件/实体/装配/值类型、资源树、空状态、资产选择、实例预览、深色主题）均无本地证据，保持 PENDING。
+- 下一工作域：XYV；不得将源码提交或文件级复核当作全局验收通过。
