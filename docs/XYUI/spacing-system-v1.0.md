@@ -255,3 +255,11 @@ XYV 矢量工作域 132 个 C# 文件与共享 ProjectDock 的 4 个 XYV 相关�
 - 保留：实验图节点宽度/高度/端口行高/节点间距、画布与分屏分隔器、批量窗口尺寸及滚动宽度、控件命中尺寸、混合方向 Padding/Margin、图表绘图区几何。它们不是通用间距 Token 的直接替换对象。
 - 本轮实验工作区源码接入覆盖 7 个文件；不是 159 个 XYL 文件全部完成。实验图节点、图表、分析表格、材料资源、输入弹窗及剩余工作区调用点继续审计。
 - Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均未由本轮远端源码提交证明，保持 PENDING。
+
+
+## 19. SPACING-D · XYL 实验结果、批量输入与材料工作区接入
+
+- 新增实验布局接入：`Inputs/Batch/XylExperimentPanel.BatchInputDraft.cs` 的参数卡片间距、参数头部列间距及卡片内部间距映射至 `Md`/`Sm`；`Inputs/Batch/XylExperimentPanel.BatchModelPreview.cs` 预览纵向节奏映射至 `Md`；`Analysis/Execution/XylExperimentPanel.Results.cs` 结果工具区同级列间距映射至 `Sm`。
+- 本批次保留固定表格列宽、样本行高、单元格 Padding、分析表格列宽和结果数据布局；这些是表格可读性合同，不应按通用间距值批量替换。
+- 实验工作区目前已完成首批布局/输入/批量/结果工具区 Token 接入；材料卡片主体、图节点卡片与端口、图表与分析工具、其余输入控件及资源导入/导出界面仍在审计。
+- 实验工作区尚未完成全域迁移与验收；Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均为 PENDING。
