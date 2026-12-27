@@ -22,7 +22,8 @@ internal static partial class XylWorkspaceVisuals
     internal static Button ModeButton(string name, Action action)
     {
         var button = new Button();
-        string? path = name switch { "表格" => EditorIconPaths.TableView, "节点" => EditorIconPaths.NodeView, "GUI" => EditorIconPaths.GuiView, "双栏" => EditorIconPaths.SplitView, "源码" => EditorIconPaths.SourceView, "检查器" => EditorIconPaths.InspectorView, "预览" => EditorIconPaths.PreviewView, "网格" => EditorIconPaths.Grid, "吸附" => EditorIconPaths.Snap, "导航" => EditorIconPaths.NavigatorView, _ => null };
+        string? path = name switch { "表格" => EditorIconPaths.TableView, "节点" => EditorIconPaths.NodeView, "GUI" => EditorIconPaths.GuiView, "双栏" => EditorIconPaths.SplitView, "源码" => EditorIconPaths.SourceView, "检查器" => EditorIconPaths.InspectorView, "预览" => EditorIconPaths.PreviewView, "网格" => EditorIconPaths.Grid, "吸附" => EditorIconPaths.Snap, "导航" => EditorIconPaths.NavigatorView, "实验准备" => EditorIconPaths.TableView,
+            "分屏" => EditorIconPaths.SplitView, "结果分析" => EditorIconPaths.ExperimentWorkspace, _ => null };
         if (path is not null) EditorToolStyles.Configure(button, name, path, toolbar: true);
         else { button.Content = name; TopToolRow.StyleButton(button); }
         button.Height = button.MinHeight = 36;
