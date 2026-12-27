@@ -17,8 +17,8 @@ internal sealed partial class XylMathPanel
             HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 0, 3) };
         if (node.Kind != XylMathNodeKind.Output)
         {
-            actions.Children.Add(GraphIcon("编辑", "M3 12 L3 15 H6 L14 7 11 4 Z M9 6 L12 9", () => EditGraphNode(node)));
-            actions.Children.Add(GraphIcon("单位", "M2 4 H14 V12 H2 Z M5 4 V8 M8 4 V7 M11 4 V8", () => EditUnit(GraphRow(node))));
+            actions.Children.Add(GraphIcon("编辑", EditorIconPaths.Edit, () => EditGraphNode(node)));
+            actions.Children.Add(GraphIcon("单位", EditorIconPaths.Ruler, () => EditUnit(GraphRow(node))));
             actions.Children.Add(GraphIcon("删除", EditorIconPaths.Delete, () => DeleteGraphNode(node)));
         }
         else actions.Children.Add(GraphIcon("取消输出", EditorIconPaths.Close, () => DeleteGraphNode(node)));
@@ -37,7 +37,7 @@ internal sealed partial class XylMathPanel
     {
         var button = EditorPropertyChoices.Button("", tip, () => Run(action));
         button.Width = 24; button.Height = 24; button.MinWidth = 0; button.MinHeight = 0; button.Padding = new Thickness(3, 0);
-        button.Content = EditorIconGlyphs.Create(geometry, 14, EditorTheme.TextMain, 1.3);
+        button.Content = EditorIconGlyphs.Create(geometry, 12, EditorTheme.TextMain, 0.9);
         EditorToolStyles.TrackGlyph(button);
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;
     }
