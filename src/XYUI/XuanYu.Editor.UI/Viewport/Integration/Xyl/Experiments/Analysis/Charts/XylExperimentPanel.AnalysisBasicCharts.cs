@@ -25,7 +25,7 @@ internal sealed partial class XylExperimentPanel
         for (int i = 0; i < page.Length; i++)
             details.Children.Add(AnalysisRow("260,80,80,100", [AnalysisGroupName(page[i].CaseIndex, page[i].ObjectId),
                 $"{means[i]?.Count ?? 0}", $"{page[i].Failed}", means[i] is { } n ? AnalysisNumber(n.Mean) : "—"]));
-        var detailButton = new Button { Content = $"组明细 ({groups.Length})", Margin = new Thickness(2),
+        var detailButton = new Button { Content = $"组明细 ({groups.Length})", Margin = new Thickness(EditorSpacing.Micro),
             Flyout = new Flyout { Content = new ScrollViewer { Content = details, MaxWidth = 560, MaxHeight = 340,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } } };
         TopToolRow.StyleButton(detailButton);
