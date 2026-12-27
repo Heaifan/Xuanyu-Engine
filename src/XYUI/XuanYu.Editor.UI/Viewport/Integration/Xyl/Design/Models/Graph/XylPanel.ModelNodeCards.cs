@@ -29,7 +29,7 @@ internal sealed partial class XylPanel
             if (!found) port.Background = EditorTheme.AccentSoft;
             body.Children.Add(port);
         }
-        var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 3, Margin = new Thickness(0, EditorSpacing.Sm, 0, EditorSpacing.Xs) };
+        var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = EditorSpacing.Xs, Margin = new Thickness(0, EditorSpacing.Sm, 0, EditorSpacing.Xs) };
         Place(formula, EditorPropertyChoices.Button("ƒx", "编辑公式", () => EditNodeFormula(key)), 0, 0);
         var expr = EditorPropertyChoices.Button(output.Expression, "编辑表达式", () => EditNodeFormula(key));
         expr.Content = new TextBlock { Text = output.Expression, TextTrimming = TextTrimming.CharacterEllipsis };
