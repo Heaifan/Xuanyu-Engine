@@ -2010,7 +2010,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 
 - 以当前 XYUI 分支树重新计数：XYL 生产目录共 159 个 C# 文件，分类为 Experiments 68、Math 31、Design/Models 18、Design/Objects 20、Design/Composite 7、Forms 2、Workspace/根级 13；合计 159，分类互斥。
 - 上述 159 个文件均已逐文件读取并检查间距属性与调用职责；审计结论按具体行记录在本索引。未命中普通间距候选、已使用公共 Token、控件内部几何、树缩进、节点/端口坐标、渲染补偿与业务逻辑均不作机械替换。
-- 相较 XYL SPACING-D 基线 `4cca10790f4898c00e2db95ef75a8b6386c5288b`，当前比较结果为 56 个生产 C# 文件发生变更、2 个规范/索引文档更新。分域生产变更数：Experiments 34、Math 12、Design/Models 1、Design/Objects 1、Design/Composite 4、Forms 0、Workspace/根级 4；合计 56。
+- 相较 XYL SPACING-D 基线 `4cca10790f4898c00e2db95ef75a8b6386c5288b`，当前比较结果为 60 个生产 C# 文件发生变更、2 个规范/索引文档更新。分域生产变更数：Experiments 34、Math 13、Design/Models 1、Design/Objects 4、Design/Composite 4、Forms 0、Workspace/根级 4；合计 60。
 - 源码审计与首轮 Token 接入完成，不等于自动化或 GUI 验收通过。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均 PENDING；待源码收敛后统一进行本地验收。
 
 ## SPACING-D-XYL-02｜本地残留审计 206 条命中分类与二轮 Token 收敛
