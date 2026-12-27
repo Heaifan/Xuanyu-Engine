@@ -57,7 +57,7 @@ internal sealed partial class XyvLayerList
         var icon = EditorIconGlyphs.Create(path, 14, EditorButtonPalette.Foreground, 1.2);
         var button = new Button { Content = icon };
         TopToolRow.StyleButton(button); button.MinWidth=0; button.MinHeight=0; button.Height=22;
-        button.Padding=new Thickness(1); EditorGhostButtonStyle.Apply(button); EditorToolStyles.TrackGlyph(button);
+        button.Padding=new Thickness(EditorSpacing.Micro); EditorGhostButtonStyle.Apply(button); EditorToolStyles.TrackGlyph(button);
         button.HorizontalContentAlignment=HorizontalAlignment.Center; button.VerticalContentAlignment=VerticalAlignment.Center;
         ToolTip.SetTip(button,title); Avalonia.Automation.AutomationProperties.SetName(button,title);
         button.Click+=(_,_)=>action(); return button;
