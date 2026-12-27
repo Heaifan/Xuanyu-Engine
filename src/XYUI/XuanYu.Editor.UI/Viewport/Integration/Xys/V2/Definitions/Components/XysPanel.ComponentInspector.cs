@@ -49,13 +49,13 @@ internal sealed partial class XysPanel
             overridden ? use["default"] : definition["default"], v => Commit(r => XysV2Edits.SetPropertyDefault(Selected(r)!, id, v, false))), 74, 12));
         var card = PropertyCard("当前来源属性", "component.source", fields);
         _inspector.Children.Add(card);
-        var tools = new WrapPanel { Margin = new Thickness(0, 0, 0, 14) };
+        var tools = new WrapPanel { Margin = new Thickness(0, 0, 0, EditorSpacing.Xl) };
         var reset = LabeledCommand("恢复继承值", EditorIconPaths.Inherit, () =>
         {
             if (!overridden) { Status("当前属性已继承来源默认值。"); return; }
             Commit(r => XysV2Edits.SetPropertyDefault(Selected(r)!, id, null, true));
         });
-        reset.Margin = new Thickness(0, 0, 6, 4); tools.Children.Add(reset);
+        reset.Margin = new Thickness(0, 0, EditorSpacing.Sm, EditorSpacing.Xs); tools.Children.Add(reset);
         var source = LabeledCommand("打开来源", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", OpenComponentProperty);
         source.Margin = new Thickness(0, 0, 0, 4); tools.Children.Add(source);
         _inspector.Children.Add(tools);
@@ -64,17 +64,17 @@ internal sealed partial class XysPanel
         new RightObjectHeader(title, detail, PropertyGlyph(key, 16));
     private Control ComponentEntityReference(XysTemplate template)
     {
-        var labels = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
+        var labels = new StackPanel { Spacing = EditorSpacing.Micro, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(template.Name, 13, EditorTheme.TextMain, true));
-        var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = 8 };
+        var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = EditorSpacing.Md };
         Place(row, EntityGlyph(template, 16), 0); Place(row, labels, 0, 1);
         Place(row, LeftSvgIcon.Create("Controls/chevron-right", 12), 0, 2);
         var button = Command("", () => SelectResource("templates", template.Id, 2), "打开实体模板 · " + template.Name);
-        button.Content = row; button.Height = 42; button.Padding = new Thickness(8, 2);
+        button.Content = row; button.Height = 42; button.Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Micro);
         button.HorizontalAlignment = HorizontalAlignment.Stretch; button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.Background = EditorTheme.AccentSoft; button.BorderBrush = Brushes.Transparent;
         button.Resources["ButtonBackgroundPointerOver"] = EditorTheme.Hover;
         button.Resources["ButtonBorderBrushPointerOver"] = Brushes.Transparent;
-        button.Margin = new Thickness(0, 0, 0, 4); return button;
+        button.Margin = new Thickness(0, 0, 0, EditorSpacing.Xs); return button;
     }
 }
