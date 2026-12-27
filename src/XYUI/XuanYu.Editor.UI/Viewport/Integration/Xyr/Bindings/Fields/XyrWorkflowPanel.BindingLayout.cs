@@ -11,7 +11,7 @@ internal sealed partial class XyrWorkflowPanel
     private static Grid BindingRow(Control name, Control? source, Control? formula, Control value, bool inline = false)
     {
         var row = new Grid { ColumnDefinitions = new(inline ? "100,16,24,*" : "64,16,24,*"),
-            ColumnSpacing = 4, MinHeight = 24 };
+            ColumnSpacing = EditorSpacing.Xs, MinHeight = 24 };
         row.Children.Add(name);
         if (source is not null) Place(row, source, 1);
         if (formula is not null) Place(row, formula, 2);
