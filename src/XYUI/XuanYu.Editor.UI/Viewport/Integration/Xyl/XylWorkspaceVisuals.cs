@@ -77,6 +77,15 @@ internal static class XylWorkspaceVisuals
         button.Click += (_, _) => action(); return button;
     }
 
+    internal static XuanYu.Editor.UI.Right.RightPropertyGroup InspectorGroup(string title, params Control[] fields)
+    {
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap,
+            Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
+        foreach (var field in fields) body.Children.Add(field);
+        var group = new XuanYu.Editor.UI.Right.RightPropertyGroup(title);
+        group.AddControl(body); return group;
+    }
+
     private static void Put(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
 }
