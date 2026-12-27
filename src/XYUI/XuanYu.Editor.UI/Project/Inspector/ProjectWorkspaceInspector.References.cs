@@ -16,9 +16,9 @@ internal sealed partial class ProjectWorkspaceInspector
             summary.AddText("异常", report.Issues.Count.ToString());
             summary.AddText("未发现引用", report.Unreferenced.Count.ToString());
             summary.AddText("范围", "SVG / XYS / 场景");
-            _body.Children.Add(summary);
+            AddBody(summary);
             AddIssues(report.Issues.Take(10).ToArray(), Relative, report.Issues.Count > 10);
-            _body.Children.Add(Note("未发现引用不代表无用资源；诊断仅覆盖项目内已保存的支持格式。"));
+            AddBody(Note("未发现引用不代表无用资源；诊断仅覆盖项目内已保存的支持格式。"));
             return;
         }
         if (node.IsDirectory || !ProjectResourceTypes.CanRegister(node.Kind)) return;
@@ -29,11 +29,11 @@ internal sealed partial class ProjectWorkspaceInspector
         foreach (var link in outgoing)
             references.AddText(link.LegacyPath ? "路径" : "GUID", link.TargetPath is { } path ? Relative(path) : link.TargetId?.ToString("D") ?? "无法解析");
         if (outgoing.Length == 0) references.AddText("状态", "未发现引用");
-        _body.Children.Add(references);
+        AddBody(references);
         var referenced = new RightPropertyGroup($"被引用 ({incoming.Length})");
         foreach (var link in incoming) referenced.AddText("来源", Relative(link.SourcePath));
         if (incoming.Length == 0) referenced.AddText("状态", "未发现引用");
-        _body.Children.Add(referenced);
+        AddBody(referenced);
         AddIssues(report.Issues.Where(i => comparer.Equals(i.Path, node.Path)).ToArray(), Relative, false);
     }
 
@@ -42,7 +42,7 @@ internal sealed partial class ProjectWorkspaceInspector
         if (issues.Length == 0) return;
         var group = new RightPropertyGroup("引用 / 身份异常");
         foreach (var issue in issues) group.AddText(relative(issue.Path), issue.Message);
-        _body.Children.Add(group);
-        _body.Children.Add(Note(more ? "仅展示前 10 项；刷新后日志包含完整诊断。" : "刷新后日志包含完整诊断。"));
+        AddBody(group);
+        AddBody(Note(more ? "仅展示前 10 项；刷新后日志包含完整诊断。" : "刷新后日志包含完整诊断。"));
     }
 }
