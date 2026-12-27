@@ -28,7 +28,7 @@ internal sealed partial class XysPanel
     {
         if (EntityCustomType(root, field)?["fields"] is not JsonArray fields || value is not JsonObject data)
             return V2Input(root, field, value, apply);
-        var body = new StackPanel { Spacing = 8 };
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap };
         foreach (var child in fields.OfType<JsonObject>())
         {
             string id = XysResourceEdits.Id(child);
