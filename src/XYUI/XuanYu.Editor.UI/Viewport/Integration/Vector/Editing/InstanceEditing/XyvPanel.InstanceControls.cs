@@ -8,7 +8,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XyvPanel
 {
-    private readonly StackPanel _instanceControls=new() { Spacing=4,IsVisible=false };
+    private readonly StackPanel _instanceControls=new() { Spacing=EditorSpacing.Xs,IsVisible=false };
     private readonly TextBox _instanceScaleX=new() { Text="1" }, _instanceScaleY=new() { Text="1" };
     private Control BuildInstanceControls()
     {
