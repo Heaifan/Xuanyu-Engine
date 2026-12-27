@@ -91,7 +91,7 @@ internal sealed partial class XylObjectPanel
     }
     private static Grid ComponentFrame(StackPanel body)
     {
-        var outline = new Border { Margin = new Thickness(16, 0, 0, 0),
+        var outline = new Border { Margin = new Thickness(EditorSpacing.Xl, 0, 0, 0),
             BorderBrush = XylExperimentPalette.GridLine, BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(3), IsHitTestVisible = false };
         return new Grid { Margin = new Thickness(0, EditorSpacing.Micro, 0, EditorSpacing.Xs), Children = { body, outline } };
