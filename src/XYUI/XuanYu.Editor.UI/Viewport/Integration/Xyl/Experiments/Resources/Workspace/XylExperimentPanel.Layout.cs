@@ -14,7 +14,7 @@ internal sealed partial class XylExperimentPanel
 
     private void BuildFixedLayout()
     {
-        Margin = new Thickness(6); ClipToBounds = true;
+        Margin = new Thickness(EditorSpacing.Sm); ClipToBounds = true;
         RowDefinitions = new("Auto,2*,6,3*");
         var materials = new Grid { ColumnDefinitions = new("2*,6,3*"), ColumnSpacing = 0, ClipToBounds = true };
         Place(materials, Pane("对象材料 · 实验副本", "Types/xyl-object", ScrollBody(_objects, true), XylExperimentPalette.Object,
