@@ -35,7 +35,7 @@ internal sealed partial class XylExperimentPanel
         {
             if (e.Key == Key.Enter && e.Source is TextBox) { Commit(); e.Handled = true; }
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
-        return new StackPanel { Spacing = 6, Children = { Label("输入参数 · " + PortName(parameter.Name, parameter.Unit)), field.View, apply, feedback } };
+        return new StackPanel { Spacing = EditorSpacing.Sm, Children = { Label("输入参数 · " + PortName(parameter.Name, parameter.Unit)), field.View, apply, feedback } };
     }
 
     private void ApplyExperimentParameter(XylExperimentPair pair, XylModelParameter parameter, XylExperimentInput? source)
@@ -59,7 +59,7 @@ internal sealed partial class XylExperimentPanel
         var type = Label("输入方式 · " + (boolean ? "boolean" : "float64") + (parameter.Unit.Length == 0 ? "" : " / " + parameter.Unit));
         if (compact)
         {
-            var line = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 8 };
+            var line = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = EditorSpacing.Md };
             Place(line, type, 0, 0); Place(line, mode, 0, 1); body.Children.Add(line);
         }
         else { body.Children.Add(type); body.Children.Add(mode); }
