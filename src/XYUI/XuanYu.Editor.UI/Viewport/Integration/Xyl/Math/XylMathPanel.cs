@@ -16,8 +16,8 @@ internal sealed partial class XylMathPanel : Grid
     private readonly XylMathEditSession _session = new();
     private readonly Action<string> _status;
     private readonly Action<string, Control, Action> _dialog;
-    private readonly StackPanel _table = new() { Margin = new Thickness(6), Spacing = 6 };
-    private readonly TextBlock _result = new() { Margin = new Thickness(8, 4), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+    private readonly StackPanel _table = new() { Margin = new Thickness(EditorSpacing.Sm), Spacing = EditorSpacing.Sm };
+    private readonly TextBlock _result = new() { Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
     private ProjectResources? _resources;
     private LeftProjectPanel? _commands;
     private ProjectResources ResourcesOfModel => _resources ?? throw new InvalidOperationException("请先打开项目。");
