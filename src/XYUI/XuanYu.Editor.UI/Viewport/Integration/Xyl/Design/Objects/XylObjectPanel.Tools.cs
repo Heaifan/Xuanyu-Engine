@@ -38,7 +38,7 @@ internal sealed partial class XylObjectPanel
         Tool("展开全部", "M3 3 H13 V13 H3 Z M5 8 H11 M8 5 V11", () => ExpandAll(true), true);
         Tool("折叠全部", "M3 3 H13 V13 H3 Z M5 8 H11", () => ExpandAll(false), true);
         Tool("仅当前", "M2 2 H6 M2 2 V6 M14 2 H10 M14 2 V6 M2 14 H6 M2 14 V10 M14 14 H10 M14 14 V10", () => { _expanded.Clear(); if (_selected is Guid id) _expanded.Add(id); RenderRows(); PersistWorkspace(); }, true);
-        bar.Children.Add(EditorContainerLayout.Divider());
+        bar.Children.Add(EditorContainerLayout.ToolbarDivider());
         string[] names = ["GUI", "双栏", "源码"];
         for (int i = 0; i < names.Length; i++)
         {
