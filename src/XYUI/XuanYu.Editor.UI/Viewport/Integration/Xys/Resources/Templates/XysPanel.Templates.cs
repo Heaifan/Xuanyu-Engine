@@ -33,13 +33,13 @@ internal sealed partial class XysPanel
             int mode = i + 2; bool active = _mode == mode;
             var button = Command(labels[i], () => SelectMode(mode));
             button.Background = Brushes.Transparent; button.BorderBrush = Brushes.Transparent;
-            button.BorderThickness = new Thickness(0); button.Height = 30; button.Padding = new Thickness(12,0);
+            button.BorderThickness = new Thickness(0); button.Height = 30; button.Padding = new Thickness(EditorSpacing.Lg,0);
             button.Foreground = active ? EditorTheme.Accent : EditorTheme.TextSub;
             var line = new Border { Height = 2, Background = active ? EditorTheme.Accent : Brushes.Transparent };
             bar.Children.Add(new StackPanel { Children = { button, line } });
         }
         _rows.Children.Add(new Border { Child = bar, BorderBrush = EditorTheme.Border,
-            BorderThickness = new Thickness(0,0,0,1), Margin = new Thickness(0,0,0,2) });
+            BorderThickness = new Thickness(0,0,0,1), Margin = new Thickness(0,0,0,EditorSpacing.Micro) });
     }
     private void SelectDefinitionNode(string field)
     { _field = field; _v2Field = ""; if (_mode == 3) RefreshResources(); RefreshInspector(Root); NavigateSource(); }
