@@ -60,7 +60,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control BuildModelPortInfo(string name, bool boolean, string unit, string description)
     {
-        var body = new StackPanel { Spacing = 2 };
+        var body = new StackPanel { Spacing = EditorSpacing.Micro };
         var title = Text($"{name} · {(boolean ? "Boolean" : "Float64")}"); title.FontWeight = FontWeight.SemiBold;
         body.Children.Add(title);
         body.Children.Add(Hint($"单位：{(string.IsNullOrWhiteSpace(unit) ? "—" : unit)}"));
