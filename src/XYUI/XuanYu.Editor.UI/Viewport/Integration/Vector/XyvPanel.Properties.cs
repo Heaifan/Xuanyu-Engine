@@ -64,7 +64,7 @@ internal sealed partial class XyvPanel
         var title=new TextBlock { Text="尚未选择图层",FontSize=12,FontWeight=FontWeight.SemiBold,
             Foreground=EditorTheme.TextMain,TextAlignment=TextAlignment.Center };
         var detail=Hint("从画布或图层树选择对象以编辑属性。"); detail.TextAlignment=TextAlignment.Center;
-        return new StackPanel { Margin=new Thickness(8,22),Spacing=4,Children={icon,title,detail} };
+        return new StackPanel { Margin=new Thickness(EditorSpacing.Md,EditorSpacing.Xxl),Spacing=EditorSpacing.Xs,Children={icon,title,detail} };
     }
     private static RightPropertyGroup Group(string title) => new(title, (key, size) => LeftSvgIcon.Create(key, size));
     private static Grid InspectorField(string label,Control input)
