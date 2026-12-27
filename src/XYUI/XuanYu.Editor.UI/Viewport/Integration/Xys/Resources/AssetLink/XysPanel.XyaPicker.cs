@@ -39,14 +39,14 @@ internal sealed partial class XysPanel
         var label = new TextBlock { Text = System.IO.Path.GetFileNameWithoutExtension(path), FontSize = 11,
             TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
         var preview = AssetThumbnail(_assetLibrary.GetOrCreateId(path), 80);
-        var body = new StackPanel { Width = 112, Spacing = 3, Children = { label } };
+        var body = new StackPanel { Width = 112, Spacing = EditorSpacing.Xs, Children = { label } };
         if (preview is not null)
         {
             preview.HorizontalAlignment = HorizontalAlignment.Center;
             body.Children.Insert(0, preview);
         }
         else label.Text += "（不可预览）";
-        var button = new Button { Content = body, Width = 124, Height = 126, Padding = new Thickness(3) };
+        var button = new Button { Content = body, Width = 124, Height = 126, Padding = new Thickness(EditorSpacing.Micro) };
         EditorCollectionStyles.ConfigureAssetCard(button);
         button.Click += (_, _) => select();
         ToolTip.SetTip(button, path);
