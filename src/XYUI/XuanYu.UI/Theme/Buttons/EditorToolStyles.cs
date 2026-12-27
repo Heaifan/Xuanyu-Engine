@@ -14,6 +14,8 @@ public static partial class EditorToolStyles
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 36 : 0;
+        if (toolbar && iconOnly) button.Width = 36;
+        button.VerticalAlignment = VerticalAlignment.Center;
         button.Padding = toolbar ? new Thickness(6, 0) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
@@ -25,6 +27,7 @@ public static partial class EditorToolStyles
             icon.Width = 16;
             icon.Height = 16;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
+            icon.VerticalAlignment = VerticalAlignment.Center;
             glyph = new Grid { Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { IsVisible = !iconOnly, Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
