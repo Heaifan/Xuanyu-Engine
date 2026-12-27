@@ -37,7 +37,7 @@ internal sealed partial class XylExperimentResultPlot : Control
         HorizontalAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalAlignment.Stretch;
         ClipToBounds = true; Focusable = true;
-        Margin = new Thickness(8, 2);
+        Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Micro);
         SizeChanged += (_, _) => InvalidateVisual();
         WireInteraction();
     }
