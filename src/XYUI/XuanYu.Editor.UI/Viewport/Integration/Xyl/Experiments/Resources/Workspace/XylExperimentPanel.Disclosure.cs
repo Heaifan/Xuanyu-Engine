@@ -17,7 +17,7 @@ internal sealed partial class XylExperimentPanel
             content.Children.Add(EditorSelectionGlyphs.CreateChevronIcon(open));
             if (title.Length > 0) content.Children.Add(Label(title));
         }
-        var button = new Button { Content = content, Padding = new Thickness(4), Height = 28, MinWidth = 0,
+        var button = new Button { Content = content, Padding = new Thickness(EditorSpacing.Xs), Height = 28, MinWidth = 0,
             Background = Brushes.Transparent, BorderThickness = new Thickness(0) };
         ToolTip.SetTip(button, "展开 / 折叠"); Paint(expanded);
         button.Click += (_, _) => Paint(toggle()); return button;
