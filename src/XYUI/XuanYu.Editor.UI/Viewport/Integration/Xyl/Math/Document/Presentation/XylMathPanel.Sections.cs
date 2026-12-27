@@ -10,7 +10,7 @@ internal sealed partial class XylMathPanel
 {
     private Control BuildTableSections()
     {
-        return new StackPanel { Spacing = 4, Children =
+        return new StackPanel { Spacing = EditorSpacing.Xs, Children =
         {
             RowSection("输入参数", _inputRows, false, () => AddRow(false)),
             RowSection("自由公式", _formulaRows, true, () => AddRow(true)),
@@ -21,7 +21,7 @@ internal sealed partial class XylMathPanel
     }
     private Control ReferenceRow(string alias, Guid id)
     {
-        var label = new TextBlock { Text = alias + " · " + id.ToString("D"), Margin = new Thickness(8, 4),
+        var label = new TextBlock { Text = alias + " · " + id.ToString("D"), Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs),
             Foreground = XylExperimentPalette.Model.Accent };
         var names = XylMathGraph.Build(_session.Definition).Nodes.Where(n => n.Aliases.Contains(alias))
             .Select(n => n.Name).ToHashSet(StringComparer.Ordinal);
