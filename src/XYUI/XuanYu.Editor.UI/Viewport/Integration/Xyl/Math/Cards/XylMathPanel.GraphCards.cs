@@ -13,7 +13,7 @@ internal sealed partial class XylMathPanel
     {
         var header = BuildGraphHeader(node);
         var value = BuildGraphValue(node);
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
         if (node.Kind != XylMathNodeKind.Output)
         {
@@ -25,7 +25,7 @@ internal sealed partial class XylMathPanel
         var body = new Grid { RowDefinitions = new($"{GraphHeaderHeight},{GraphPortCount(node) * GraphPortHeight},{GraphValueHeight(node)},{GraphActionHeight}") };
         Place(body, header, 0, 0); Place(body, value, 2, 0);
         Place(body, new Border { Child = actions, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 0),
-            Margin = new Thickness(8, 0, 8, 0) }, 3, 0);
+            Margin = new Thickness(EditorSpacing.Md, 0, EditorSpacing.Md, 0) }, 3, 0);
         var layout = new Grid { Children = { body } };
         AddWireSockets(layout, node);
         var card = new Border { Child = layout, Background = EditorTheme.PanelBg, BorderBrush = XylMathNodePalette.Border(node.Kind),
