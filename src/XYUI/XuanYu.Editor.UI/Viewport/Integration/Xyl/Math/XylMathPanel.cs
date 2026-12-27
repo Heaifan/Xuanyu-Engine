@@ -28,9 +28,9 @@ internal sealed partial class XylMathPanel : Grid
     internal XylMathPanel(Action<string> status, Action newModel, Action<string, Control, Action> dialog, bool experimentCopy = false)
     {
         _status = status; _dialog = dialog; _experimentCopy = experimentCopy; Toolbar = BuildTools(newModel);
-        ColumnDefinitions = new("*,6,300");
-        ColumnDefinitions[0].MinWidth = 260; ColumnDefinitions[2].MinWidth = 200;
-        var center = new Grid { RowDefinitions = new("*,6,112,Auto") };
+        ColumnDefinitions = new("*,6,*,6,240");
+        ColumnDefinitions[4].MinWidth = 220;
+        var center = new Grid { RowDefinitions = new("*,6,160") };
         _mathCenter = center;
         center.RowDefinitions[0].MinHeight = 120; center.RowDefinitions[2].MinHeight = 84;
         _tableView = BuildTable(); _graphView = BuildGraph();
@@ -44,9 +44,10 @@ internal sealed partial class XylMathPanel : Grid
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border }, 0, 1);
         _mathSourceView = XylWorkspaceVisuals.SourceFrame(BuildSource(), XylExperimentPalette.Model);
         _mathInspectorView = BuildMathInspector();
-        _mathRight = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            VerticalContentAlignment = VerticalAlignment.Stretch };
-        Place(this, _mathRight, 0, 2); SetMathView(0);
+        Place(this, _mathSourceView, 0, 2);
+        Place(this, new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
+            ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true, Background = EditorTheme.Border }, 0, 3);
+        Place(this, _mathInspectorView, 0, 4); SetMathView(0);
         WireSource(); Refresh(true);
     }
     internal void Bind(ProjectContext context, LeftProjectPanel commands)
