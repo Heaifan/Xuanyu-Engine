@@ -10,8 +10,8 @@ internal sealed partial class XysPanel
 {
     private StackPanel EntityInspectorCard(string title, string key)
     {
-        var body = new StackPanel { Spacing = 8, Margin = new Thickness(11,11,11,13) };
-        var card = PropertyCard(title, key, body); card.Margin = new Thickness(0,12,0,0); _inspector.Children.Add(card); return body;
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding) };
+        var card = PropertyCard(title, key, body); card.Margin = new Thickness(0, EditorSpacing.InspectorGroupGap - 2 * EditorSpacing.Xs, 0, 0); _inspector.Children.Add(card); return body;
     }
     private void InspectEntityRoot(XysTemplate definition)
     {
@@ -48,10 +48,10 @@ internal sealed partial class XysPanel
         var input = EntityValueEditor(root, field, value, v => SetTemplateValue(component, id, v, false, false));
         form.Children.Add(structured ? input : PropertyFormRow(overridden ? "覆盖值" : "当前值", input, 74, 12));
         form.Children.Add(PropertyFormRow("来源", ReadOnlyValue(use.Component.Name + (overridden ? " / 覆盖" : " / 继承")), 74, 12));
-        var tools = new WrapPanel { Margin = new Thickness(0,12,0,0) };
+        var tools = new WrapPanel { Margin = new Thickness(0, EditorSpacing.InspectorGroupGap - 2 * EditorSpacing.Xs, 0, 0) };
         var reset = LabeledCommand("恢复继承值", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", () =>
         { if (overridden) SetTemplateValue(component, id, null, true, false); else Status("当前值已继承组件。"); });
-        reset.Margin = new Thickness(0,0,6,4); tools.Children.Add(reset);
+        reset.Margin = new Thickness(0,0,EditorSpacing.Sm,EditorSpacing.Xs); tools.Children.Add(reset);
         tools.Children.Add(LabeledCommand("打开属性来源", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", () => SelectResource("properties", id, 0)));
         _inspector.Children.Add(tools); AddEntityContext(definition);
     }
