@@ -16,7 +16,7 @@ internal sealed partial class XyrWorkflowPanel
     {
         _rightViews = [palette, BuildSource(), EditorInspectorStyles.Scroll(_inspector)];
         var grid = new Grid { RowDefinitions = new("Auto,*"), Background = EditorTheme.PanelBg };
-        var bar = new Grid { ColumnDefinitions = new("*,*,*"), ColumnSpacing = 3, Margin = new Thickness(4) };
+        var bar = new Grid { ColumnDefinitions = new("*,*,*"), ColumnSpacing = EditorSpacing.Xs, Margin = new Thickness(EditorSpacing.Xs) };
         string[] names = ["积木库", "JSON", "检查器"];
         string[] icons = ["M1 2H7V7H1Z M9 2H15V7H9Z M1 9H7V14H1Z M9 9H15V14H9Z",
             "M5 2L2 5V7L1 8L2 9V11L5 14 M11 2L14 5V7L15 8L14 9V11L11 14",
