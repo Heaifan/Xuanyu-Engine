@@ -13,7 +13,7 @@ internal sealed partial class XyrWorkflowPanel
     {
         var ports = instruction.Parameters.Where(p => instruction.IsVariableTarget(p) == output).ToArray();
         var color = output ? OutputColor : VariableColor;
-        var body = new StackPanel { Spacing = 3 };
+        var body = new StackPanel { Spacing = EditorSpacing.Xs };
         var title = Text($"{(output ? "输出" : "输入")}（{ports.Length}）");
         title.Foreground = color; title.FontWeight = FontWeight.SemiBold; title.FontSize = 11;
         body.Children.Add(title);
