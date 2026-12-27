@@ -46,7 +46,7 @@ internal sealed partial class XylEditRow : Border
         var button = XylWorkspaceVisuals.Command("删除行", EditorIconPaths.Delete, () => remove(this), local: true);
         button.Width = 28; button.Height = 28; button.MinHeight = 0; button.MinWidth = 0;
         button.Padding = new Thickness(0); Add(row, button, 5);
-        Child = row; Padding = new Thickness(6, 2); BorderBrush = EditorTheme.Border; AcceptFields();
+        Child = row; Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro); BorderBrush = EditorTheme.Border; AcceptFields();
         BorderThickness = new Thickness(0, 0, 0, 1); WireType(changed);
     }
     public event Action<XylEditRow>? EditFormulaRequested, EditUnitRequested;
