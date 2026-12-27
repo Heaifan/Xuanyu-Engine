@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1960" viewBox="0 0 1200 1960">
+  <defs>
+    <style>
+      .title{font:700 30px sans-serif;fill:#1f2937}.sub{font:15px sans-serif;fill:#64748b}
+      .token{font:700 20px sans-serif;fill:#263548}.value{font:700 18px sans-serif;fill:#2563a6}
+      .body{font:15px sans-serif;fill:#34465a}.muted{font:13px sans-serif;fill:#718096}
+      .sample{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}.surface{fill:#edf2f7;stroke:#d5dde7}
+      .blue{fill:#dcecff;stroke:#4b91d1;stroke-width:1.5}.measure{fill:#438bd0}
+      .line{stroke:#cbd5e1;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1200" height="1960" fill="#f4f6f9"/>
+  <text x="48" y="58" class="title">XYUI · 全局间距应用图鉴</text>
+  <text x="48" y="88" class="sub">Spacing Application Gallery V1.0 · 单位：DIP · 固定样例尺寸，蓝色标记表示目标间距</text>
+  <rect x="48" y="112" width="1104" height="54" rx="8" fill="#e8eef5"/>
+  <text x="70" y="145" class="body">阅读方式：先看使用场景，再看令牌数值。相同数值可用于不同属性，但必须保持相同语义。</text>
+
+  <!-- 0 -->
+  <g transform="translate(48 190)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">None · 0 DIP</text><text x="20" y="62" class="body">无间距</text>
+    <text x="250" y="32" class="body">适用：一体式数值框、连续分段控件、需要边缘贴合的组合组件。</text>
+    <text x="250" y="57" class="muted">不适用：普通相邻按钮或独立内容组；不能为了省空间而默认贴合。</text>
+    <g transform="translate(800 22)"><rect width="260" height="38" rx="5" class="surface"/><rect width="54" height="38" rx="5" class="blue"/><rect x="54" width="152" height="38" class="sample"/><rect x="206" width="54" height="38" rx="5" class="blue"/><text x="27" y="24" text-anchor="middle" class="body">−</text><text x="130" y="24" text-anchor="middle" class="body">100.00</text><text x="233" y="24" text-anchor="middle" class="body">+</text></g>
+  </g>
+  <!-- 2 -->
+  <g transform="translate(48 316)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Micro · 2 DIP</text><text x="20" y="62" class="body">微调间距</text>
+    <text x="250" y="32" class="body">适用：图标光学修正、细线与相邻装饰元素的微小补偿。</text>
+    <text x="250" y="57" class="muted">不适用：常规按钮间距、字段间距；不可作为通用默认值。</text>
+    <g transform="translate(820 27)"><rect width="240" height="38" rx="5" class="sample"/><path d="M18 10h18v18H18z" fill="none" stroke="#52667f" stroke-width="2"/><rect x="38" y="12" width="2" height="14" class="measure"/><text x="52" y="24" class="body">图标与修正元素</text></g>
+  </g>
+  <!-- 4 -->
+  <g transform="translate(48 442)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Xs · 4 DIP</text><text x="20" y="62" class="body">紧邻元素</text>
+    <text x="250" y="32" class="body">适用：同组工具按钮、属性行之间、节点卡片内相邻信息。</text>
+    <text x="250" y="57" class="muted">不适用：独立功能组分隔、卡片外部留白、面板分区。</text>
+    <g transform="translate(800 22)"><rect width="70" height="38" rx="5" class="sample"/><rect x="74" width="70" height="38" rx="5" class="sample"/><rect x="148" width="70" height="38" rx="5" class="sample"/><text x="35" y="24" text-anchor="middle" class="body">新建</text><text x="109" y="24" text-anchor="middle" class="body">打开</text><text x="183" y="24" text-anchor="middle" class="body">保存</text><rect x="70" y="44" width="4" height="5" class="measure"/><text x="80" y="52" class="muted">4 DIP</text></g>
+  </g>
+  <!-- 6 -->
+  <g transform="translate(48 568)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Sm · 6 DIP</text><text x="20" y="62" class="body">紧凑内部间距</text>
+    <text x="250" y="32" class="body">适用：空间受限的复合控件内部，且 4 DIP 已被验证过紧。</text>
+    <text x="250" y="57" class="muted">不适用：通用布局默认值；使用前应有组件级依据。</text>
+    <g transform="translate(820 25)"><rect width="240" height="38" rx="5" class="sample"/><path d="M14 10h18v18H14z" fill="none" stroke="#52667f" stroke-width="2"/><rect x="32" y="12" width="6" height="14" class="measure"/><text x="48" y="24" class="body">紧凑复合控件</text></g>
+  </g>
+  <!-- 8 -->
+  <g transform="translate(48 694)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Md · 8 DIP</text><text x="20" y="62" class="body">常规组件间距</text>
+    <text x="250" y="32" class="body">适用：标签与输入框、卡片内边距、相邻功能组之间。</text>
+    <text x="250" y="57" class="muted">不适用：大型区域分隔；不应替代 16/24 DIP 的层级间距。</text>
+    <g transform="translate(800 22)"><rect width="110" height="42" rx="5" class="sample"/><text x="55" y="26" text-anchor="middle" class="body">标签</text><rect x="118" width="140" height="42" rx="5" class="sample"/><text x="188" y="26" text-anchor="middle" class="body">输入框</text><rect x="110" y="16" width="8" height="10" class="measure"/></g>
+  </g>
+  <!-- 12 -->
+  <g transform="translate(48 820)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Lg · 12 DIP</text><text x="20" y="62" class="body">内容分组</text>
+    <text x="250" y="32" class="body">适用：属性检查器中的相关字段组、紧凑模式的分组间隔。</text>
+    <text x="250" y="57" class="muted">不适用：同一组连续属性行；这类场景通常使用 4 DIP。</text>
+    <g transform="translate(800 18)"><rect width="110" height="70" rx="5" class="surface"/><text x="12" y="23" class="body">变换</text><path d="M12 31h86" class="line"/><text x="12" y="51" class="muted">位置 / 旋转</text><rect x="122" width="110" height="70" rx="5" class="surface"/><text x="134" y="23" class="body">渲染</text><path d="M134 31h86" class="line"/><text x="134" y="51" class="muted">材质 / 显示</text><rect x="110" y="28" width="12" height="10" class="measure"/></g>
+  </g>
+  <!-- 16 -->
+  <g transform="translate(48 946)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Xl · 16 DIP</text><text x="20" y="62" class="body">标准分组 / 面板内边距</text>
+    <text x="250" y="32" class="body">适用：面板内容内边距、独立功能区之间、舒适模式分组。</text>
+    <text x="250" y="57" class="muted">不适用：连续属性行、同组按钮之间。</text>
+    <g transform="translate(820 18)"><rect width="240" height="72" rx="5" class="surface"/><rect x="16" y="12" width="208" height="48" rx="4" class="sample"/><text x="120" y="40" text-anchor="middle" class="body">面板内容</text><rect x="0" y="30" width="16" height="10" class="measure"/></g>
+  </g>
+  <!-- 20 -->
+  <g transform="translate(48 1072)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Xxl · 20 DIP</text><text x="20" y="62" class="body">舒适分组间隔</text>
+    <text x="250" y="32" class="body">适用：舒适密度下，相关内容组之间需要更清楚分层时。</text>
+    <text x="250" y="57" class="muted">不适用：紧凑属性面板的连续行距；不作为常规控件间隔。</text>
+    <g transform="translate(820 18)"><rect width="105" height="70" rx="5" class="surface"/><rect x="125" width="105" height="70" rx="5" class="surface"/><text x="52" y="39" text-anchor="middle" class="body">设置组 A</text><text x="177" y="39" text-anchor="middle" class="body">设置组 B</text><rect x="105" y="29" width="20" height="10" class="measure"/></g>
+  </g>
+  <!-- 24 -->
+  <g transform="translate(48 1198)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Xxxl · 24 DIP</text><text x="20" y="62" class="body">卡片 / 区段分隔</text>
+    <text x="250" y="32" class="body">适用：独立卡片、表单区段、互不从属的内容块之间。</text>
+    <text x="250" y="57" class="muted">不适用：同一组件内部；会造成内容松散和无效留白。</text>
+    <g transform="translate(820 18)"><rect width="96" height="70" rx="5" class="surface"/><rect x="120" width="96" height="70" rx="5" class="surface"/><text x="48" y="39" text-anchor="middle" class="body">卡片 A</text><text x="168" y="39" text-anchor="middle" class="body">卡片 B</text><rect x="96" y="29" width="24" height="10" class="measure"/></g>
+  </g>
+  <!-- 32 -->
+  <g transform="translate(48 1324)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">Huge · 32 DIP</text><text x="20" y="62" class="body">主要面板分区</text>
+    <text x="250" y="32" class="body">适用：主面板内不同职责区域、编辑器主要内容区之间。</text>
+    <text x="250" y="57" class="muted">不适用：高密度工具栏、属性列表、节点内部布局。</text>
+    <g transform="translate(820 18)"><rect width="86" height="70" rx="5" class="surface"/><rect x="118" width="86" height="70" rx="5" class="surface"/><text x="43" y="39" text-anchor="middle" class="body">资源</text><text x="161" y="39" text-anchor="middle" class="body">预览</text><rect x="86" y="29" width="32" height="10" class="measure"/></g>
+  </g>
+  <!-- 40 -->
+  <g transform="translate(48 1450)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">XHuge · 40 DIP</text><text x="20" y="62" class="body">大型区域分隔</text>
+    <text x="250" y="32" class="body">适用：大型内容区、引导页或复杂页面中的主要区域分隔。</text>
+    <text x="250" y="57" class="muted">不适用：常规桌面编辑器工作区；需证明留白有助于层级表达。</text>
+    <g transform="translate(820 18)"><rect width="78" height="70" rx="5" class="surface"/><rect x="118" width="78" height="70" rx="5" class="surface"/><text x="39" y="39" text-anchor="middle" class="body">区域 A</text><text x="157" y="39" text-anchor="middle" class="body">区域 B</text><rect x="78" y="29" width="40" height="10" class="measure"/></g>
+  </g>
+  <!-- 48 -->
+  <g transform="translate(48 1576)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">XXHuge · 48 DIP</text><text x="20" y="62" class="body">工作区级分隔</text>
+    <text x="250" y="32" class="body">适用：独立工作区内容之间的宽阔分隔，或大型画布外围。</text>
+    <text x="250" y="57" class="muted">不适用：常规窗口内连续功能区；容易浪费有限屏幕空间。</text>
+    <g transform="translate(820 18)"><rect width="66" height="70" rx="5" class="surface"/><rect x="114" width="66" height="70" rx="5" class="surface"/><text x="33" y="39" text-anchor="middle" class="body">工作区 A</text><text x="147" y="39" text-anchor="middle" class="body">工作区 B</text><rect x="66" y="29" width="48" height="10" class="measure"/></g>
+  </g>
+  <!-- 64 -->
+  <g transform="translate(48 1702)">
+    <rect width="1104" height="112" rx="8" class="sample"/>
+    <text x="20" y="34" class="token">XXXHuge · 64 DIP</text><text x="20" y="62" class="body">大型构图留白</text>
+    <text x="250" y="32" class="body">适用：欢迎页、空状态页、独立展示页等大型构图留白。</text>
+    <text x="250" y="57" class="muted">不适用：常规生产工作台；不能把 64 DIP 当作普通布局间隔。</text>
+    <g transform="translate(820 18)"><rect width="54" height="70" rx="5" class="surface"/><rect x="118" width="54" height="70" rx="5" class="surface"/><text x="27" y="39" text-anchor="middle" class="body">内容</text><text x="145" y="39" text-anchor="middle" class="body">内容</text><rect x="54" y="29" width="64" height="10" class="measure"/></g>
+  </g>
+  <text x="48" y="1872" class="sub">规则：先判断组件关系，再选择语义令牌。不得仅按数值大小机械替换。</text>
+  <text x="48" y="1902" class="sub">本图为规范示意；实际控件尺寸、命中区域、图标槽与节点端口由各自组件规范管理。</text>
+</svg>
