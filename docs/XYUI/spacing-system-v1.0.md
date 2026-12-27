@@ -245,3 +245,13 @@ XYV 矢量工作域 132 个 C# 文件与共享 ProjectDock 的 4 个 XYV 相关�
 - 保留 GridSplitter 的 6 DIP 分隔器几何、列宽及最小宽度，不作为通用间距迁移。
 - 本批次仅完成源码令牌接入，尚无 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。
 - 下一步：继续审计 XYL 实验工作区的工具栏、卡片、表格及检查器间距，并区分工作区间距与实验图表/画布几何。
+
+
+## 18. SPACING-D · XYL 复合模型补充与实验工作区首批接入
+
+- 复合模型补充：`Structure/XylCompositePanel.Parameters.cs` 将信息编辑与参数编辑表单间距映射至 `Sm`/`Xs`；`Structure/XylCompositePanel.Steps.cs` 将嵌套步骤卡片间距映射至 `Micro`，卡片边界映射至 `Xs`，输出端口文本边界映射至 `Md`。端口选择逻辑、数据绑定及模型语义不变。
+- 复合模型已审阅文件：主面板、表格、参数、步骤、端口、生命周期、源码编辑区；本轮无布局候选的文件只记录审阅，不为迁移而迁移。复合模型间距源码首轮覆盖完成，仍待全域复查与 GUI。
+- 实验工作区首批：`XylExperimentPanel.cs` 行内工具组间距使用 `Sm`；`XylExperimentPanel.Parameters.cs` 参数编辑组与紧凑标签列使用 `Sm`/`Md`；`Resources/Workspace/XylExperimentPanel.WorkspaceLayout.cs` 工作区模式按钮使用 `Xs`；`Resources/Workspace/XylExperimentPanel.Visuals.cs` 空状态/端口列布局使用 `Xs`/`Md`/`Micro`/`Sm`；`Resources/Workspace/XylExperimentPanel.Layout.cs` 外层边距使用 `Sm`；`Inputs/Batch/XylExperimentPanel.BatchSettingsLayout.cs` 同级操作列使用 `Md`；`Inputs/Fields/XylExperimentPanel.InputSequenceFields.cs` 序列行与输入说明组使用 `Xs`/`Sm`。
+- 保留：实验图节点宽度/高度/端口行高/节点间距、画布与分屏分隔器、批量窗口尺寸及滚动宽度、控件命中尺寸、混合方向 Padding/Margin、图表绘图区几何。它们不是通用间距 Token 的直接替换对象。
+- 本轮实验工作区源码接入覆盖 7 个文件；不是 159 个 XYL 文件全部完成。实验图节点、图表、分析表格、材料资源、输入弹窗及剩余工作区调用点继续审计。
+- Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均未由本轮远端源码提交证明，保持 PENDING。
