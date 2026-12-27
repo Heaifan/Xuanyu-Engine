@@ -16,17 +16,17 @@ internal sealed partial class XyrWorkflowPanel
     private Control BuildWorkflowBody()
     {
         var body = new Grid { RowDefinitions = new("Auto,*,Auto,Auto") };
-        var heading = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(10, 7) };
+        var heading = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(EditorSpacing.Lg, EditorSpacing.Sm) };
         var name = _assetHeading; name.FontWeight = FontWeight.SemiBold;
         heading.Children.Add(name); _workflowCount.Foreground = EditorTheme.TextSub; Place(heading, _workflowCount, 1);
         body.Children.Add(new Border { Child = heading, Background = EditorTheme.TabIdle,
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1) });
-        var header = _columnHeader = WorkflowColumns(); header.Margin = new Thickness(16, 4, 16, 2);
+        var header = _columnHeader = WorkflowColumns(); header.Margin = new Thickness(EditorSpacing.Xl, EditorSpacing.Xs, EditorSpacing.Xl, EditorSpacing.Micro);
         header.Height = 22; header.Focusable = false;
         var marker = ColumnCaption("断"); ToolTip.SetTip(marker, "断点 · 单击切换 / F9");
         Place(header, marker, 0); Place(header, ColumnCaption("序号"), 2); Place(header, ColumnCaption("指令"), 4);
         Place(header, ColumnCaption("参数 / 表达式"), 5); Place(header, ColumnCaption("注释（可选）"), 6);
-        _rows.Spacing = 3;
+        _rows.Spacing = EditorSpacing.Xs;
         var content = _workflowContent = new Grid { RowDefinitions = new("Auto,Auto,*"), Background = Brushes.Transparent };
         content.Children.Add(header); Grid.SetRow(_rows, 1); content.Children.Add(_rows);
         Grid.SetRow(_blankDrop, 2); content.Children.Add(_blankDrop);
@@ -36,7 +36,7 @@ internal sealed partial class XyrWorkflowPanel
         _blankDrop.MinHeight = 32;
         WireBlankDrop(_blankDrop); WireBlankDrop(scroll);
         Grid.SetRow(scroll, 1); body.Children.Add(scroll);
-        var hint = Hint("单击圆点 / F9 切换断点 · 拖动调整顺序 · Enter / 离开提交 · Esc 取消 · 双击注释编辑"); hint.Margin = new Thickness(10, 5);
+        var hint = Hint("单击圆点 / F9 切换断点 · 拖动调整顺序 · Enter / 离开提交 · Esc 取消 · 双击注释编辑"); hint.Margin = new Thickness(EditorSpacing.Lg, EditorSpacing.Sm);
         Grid.SetRow(hint, 2); body.Children.Add(hint);
         var tabs = BuildDocumentTabs(); Grid.SetRow(tabs, 3); body.Children.Add(tabs); return body;
     }
@@ -48,7 +48,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private Grid WorkflowColumns(int depth = 0)
     {
-        var grid = new Grid { ColumnDefinitions = new("20,12,28,16,108,5*,1.4*,20,20"), ColumnSpacing = 6 };
+        var grid = new Grid { ColumnDefinitions = new("20,12,28,16,108,5*,1.4*,20,20"), ColumnSpacing = EditorSpacing.Sm };
         var column = grid.ColumnDefinitions[4]; column.Width = new GridLength(_instructionWidth - depth * 16);
         _instructionColumns.Add((column, depth)); return grid;
     }
