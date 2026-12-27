@@ -177,3 +177,16 @@ Xxxl, Huge, XHuge, XXHuge, XXXHuge
 各间距等级的适用场景、反例和实际 UI 组合示意，统一参阅 [XYUI 间距应用图鉴 V1.0](references/spacing-application-gallery.svg)。图鉴是本规范的视觉补充，与本文件的令牌数值和语义规则共同构成设计依据；若图示与本文发生冲突，以本文的数值和语义规则为准，并修订图鉴。
 
 ![XYUI 全局间距应用图鉴 V1.0](references/spacing-application-gallery.svg)
+
+## 12. Right 属性组容器迁移记录（实施前审计）
+
+当前 `RightWorkspacePanel` 的 `CreateBody()` 使用 `Spacing = 0`，而 `RightPropertyGroup` 自身使用 `Margin = new Thickness(InspectorPadding, 4)`。因此，属性组之间的纵向距离由相邻两个组各自的 4 DIP Margin 共同形成；它并不是由父容器的 `InspectorGroupGap` 直接控制。
+
+同时，部分嵌入式编辑器会在内部 StackPanel 使用 `EditorInspectorStyles.GroupGap`，并在子属性组上保留自己的 Margin。若直接把 `RightPropertyGroup` 的 Margin 改成完整的 `InspectorGroupGap`，或给检查器根容器增加 GroupGap，会将父级 Spacing 与子级 Margin 叠加，造成双倍留白。
+
+因此，在完成调用方容器层级核查之前：
+- 保留 `RightPropertyGroup` 当前 4 DIP 垂直 Margin，不进行无证据替换。
+- 保留 `InspectorPadding` 水平边距；它承担检查器内容左右 inset，不等同于相邻组 Gap。
+- 不给 `RightWorkspacePanel.CreateBody()` 增加 GroupGap。
+- 后续若要统一，必须先将属性组间距所有权迁移到单一父容器，并逐一处理嵌套编辑器，保证每对相邻组只贡献一次间距。
+- 此项属于已定位、待迁移的公共容器债务，不标记为已修复。
