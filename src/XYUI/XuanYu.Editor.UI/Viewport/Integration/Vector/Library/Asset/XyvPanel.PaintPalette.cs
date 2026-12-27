@@ -32,7 +32,7 @@ internal sealed partial class XyvPanel
         try { if(value!="none" && !value.StartsWith("url(") && value!="—") brush=new SolidColorBrush(Color.Parse(value)); }
         catch(FormatException) { }
         string label=value.StartsWith("url(")?"渐变/纹理":value=="none"?"无颜色":value;
-        return new StackPanel { Orientation=Orientation.Horizontal,Spacing=3,Children={
+        return new StackPanel { Orientation=Orientation.Horizontal,Spacing=EditorSpacing.Xs,Children={
             new Border { Width=18,Height=15,Background=brush,BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1) },
             new TextBlock { Text=label,FontSize=10,VerticalAlignment=VerticalAlignment.Center } } };
     }
@@ -49,20 +49,20 @@ internal sealed partial class XyvPanel
     {
         PrepareSourceEdit(); if(_animationMode) PauseAnimation(); if(_layers.SelectedIndex<0) throw new InvalidOperationException("请选择图层。");
         string current=_document.ReferencePaintValue(_layers.SelectedIndex,name);
-        var body=new StackPanel { Width=252,Spacing=5 };
+        var body=new StackPanel { Width=252,Spacing=EditorSpacing.Sm };
         var flyout=new CenteredEditorDialog { Title=name=="fill"?"填充颜色":"描边颜色", Content=body };
         var board=new WrapPanel { Width=252 };
         void Choose(string value) { flyout.Hide(); Run(()=>ApplyPaint(name,value)); }
         foreach(string color in PaletteColors())
         {
-            var tile=new Button { Width=23,Height=23,MinHeight=0,MinWidth=0,Padding=new Thickness(0),Margin=new Thickness(.6),
+            var tile=new Button { Width=23,Height=23,MinHeight=0,MinWidth=0,Padding=new Thickness(0),Margin=new Thickness(EditorSpacing.Micro),
                 Background=new SolidColorBrush(Color.Parse(color)),BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1) };
             ToolTip.SetTip(tile,color); tile.Click+=(_,_)=>Choose(color); board.Children.Add(tile);
         }
         body.Children.Add(board);
         var hex=new TextBox { Text=current,PlaceholderText="#RRGGBB",FontSize=12 };
         var error=new TextBlock { FontSize=11,Foreground=Brushes.IndianRed };
-        var actions=new StackPanel { Orientation=Orientation.Horizontal,Spacing=5 };
+        var actions=new StackPanel { Orientation=Orientation.Horizontal,Spacing=EditorSpacing.Sm };
         var apply=new Button { Content="应用 HEX" }; var none=new Button { Content="无颜色" };
         apply.Click+=(_,_)=>
         {
