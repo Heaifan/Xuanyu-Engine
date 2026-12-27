@@ -11,7 +11,7 @@ internal sealed partial class XysPanel
     private void ShowMemberNodes(XysTemplate definition)
     {
         var body = new StackPanel();
-        var bar = new WrapPanel { Margin = new Thickness(12,12,12,10) };
+        var bar = new WrapPanel { Margin = new Thickness(EditorSpacing.Lg) };
         bar.Children.Add(LabeledCommand("添加成员", "M8 2 V14 M2 8 H14", () => EditMember(true, false), compact: true));
         var batch = LabeledCommand("批量添加", "M2 2 H10 V10 H2 Z M6 6 H14 V14 H6 Z", () => EditMember(true), compact: true);
         batch.Margin = new Thickness(EditorSpacing.Xs,0,0,0); bar.Children.Add(batch);
@@ -31,13 +31,13 @@ internal sealed partial class XysPanel
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,1) });
         AddTree(body, [BuildDefinitionTree(definition)], _field, $"main/{_resource}/assembly", assemblyColumns: true);
         var note = Hint($"直接成员 {definition.Members.Count} · 展开实体 {definition.EntityCount}（含根节点）\n直接成员可独立编辑；嵌套节点可查看并跳转所属模板。");
-        note.Margin = new Thickness(12,8,12,10); note.FontSize = 11; body.Children.Add(note);
+        note.Margin = new Thickness(EditorSpacing.Lg,EditorSpacing.Md,EditorSpacing.Lg,EditorSpacing.Lg); note.FontSize = 11; body.Children.Add(note);
         var card = PropertyCard("组合结构", "entity.assembly", body);
-        card.Margin = new Thickness(0,12,0,16); _rows.Children.Add(card);
+        card.Margin = new Thickness(0,EditorSpacing.InspectorGroupGap - 2 * EditorSpacing.Xs,0,EditorSpacing.Xl); _rows.Children.Add(card);
         var tools = new WrapPanel();
         var edit = LabeledCommand("编辑成员", "M2 11 L10 3 13 6 5 14 H2 Z M8 5 L11 8", () =>
         { if (_field.Length == 0) Status("请先选择直接成员。"); else EditMember(false); });
-        edit.Margin = new Thickness(0,0,EditorSpacing.Xs,4); tools.Children.Add(edit);
+        edit.Margin = new Thickness(0,0,EditorSpacing.Xs,EditorSpacing.Xs); tools.Children.Add(edit);
         tools.Children.Add(LabeledCommand("打开来源模板", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", OpenSelectedMemberSource));
         _rows.Children.Add(tools); _rows.Children.Add(PropertyNote("成员名称与业务属性独立；批量添加生成独立成员 ID。"));
     }
