@@ -43,14 +43,17 @@ internal sealed partial class XylMathPanel
         tools.Children.Add(GraphButton("添加公式", EditorIconPaths.Formula, () => AddRow(true), toolbar: true));
         tools.Children.Add(GraphButton("添加引用", EditorIconPaths.Reference, AddSelectedReference, toolbar: true));
         tools.Children.Add(GraphButton("添加输出", EditorIconPaths.AddOutput, AddGraphOutput, toolbar: true));
+        tools.Children.Add(EditorContainerLayout.ToolbarDivider());
         tools.Children.Add(GraphButton("适应", EditorIconPaths.FitView, _graphCanvas.FitAll, toolbar: true));
         tools.Children.Add(XylWorkspaceVisuals.ModeButton("1:1", () => Run(_graphCanvas.ResetZoom)));
         tools.Children.Add(GraphButton("布局", EditorIconPaths.AutoLayout, ApplyAutoLayout, toolbar: true));
+        tools.Children.Add(EditorContainerLayout.ToolbarDivider());
         AddGraphToggle(tools, "网格", _graphCanvas.ToggleGrid, () => _graphCanvas.GridVisible);
         AddGraphToggle(tools, "吸附", () => _snapGraph = !_snapGraph, () => _snapGraph);
         AddGraphToggle(tools, "导航", () => navigator.IsVisible = !navigator.IsVisible, () => navigator.IsVisible);
         var zoom = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0) };
         _graphCanvas.ViewChanged += () => zoom.Text = $"{_graphCanvas.ZoomPercent:0}%"; tools.Children.Add(zoom);
+        foreach (var child in tools.Children) child.Margin = new Thickness(0, 0, 4, 4);
         WireReferenceDrop(); WireGraphCommands();
         var plot = new Grid { Children = { _graphCanvas, navigator }, ClipToBounds = true };
         var result = new Grid { RowDefinitions = new("Auto,*") }; Place(result, tools, 0, 0); Place(result, plot, 1, 0);
