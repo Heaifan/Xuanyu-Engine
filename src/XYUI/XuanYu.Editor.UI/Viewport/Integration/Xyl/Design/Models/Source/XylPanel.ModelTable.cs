@@ -15,7 +15,7 @@ internal sealed partial class XylPanel
 
     private Control BuildModelModeTools()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         _tableMode = ModeButton("表格", EditorIconPaths.TableView, false);
         _nodeMode = ModeButton("节点", EditorIconPaths.NodeView, true);
         bar.Children.Add(_tableMode); bar.Children.Add(_nodeMode); return bar;
@@ -35,14 +35,14 @@ internal sealed partial class XylPanel
     }
     private Control BuildModelTable()
     {
-        var table = new StackPanel { Spacing = 10, Margin = new Thickness(8), MinWidth = 676 };
+        var table = new StackPanel { Spacing = EditorSpacing.Lg, Margin = new Thickness(EditorSpacing.Md), MinWidth = 676 };
         table.Children.Add(BuildModelInfo());
         table.Children.Add(TableSection("输入参数", _parameters, false, AddDefaultParameter));
         table.Children.Add(TableSection("输出表达式", _outputs, true, AddDefaultOutput));
         var scroll = new ScrollViewer { Content = table,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             HorizontalContentAlignment = HorizontalAlignment.Stretch };
-        var body = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = 6 };
+        var body = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = EditorSpacing.Sm };
         Place(body, scroll, 0, 0);
         Place(body, BuildModelDiagnostics(), 1, 0);
         return EditorContainerLayout.Section("模型编辑 · 表格", body);
@@ -50,7 +50,7 @@ internal sealed partial class XylPanel
     private Control BuildModelInfo()
     {
         var info = new Grid { ColumnDefinitions = new("200,*"), RowDefinitions = new("Auto,Auto"),
-            ColumnSpacing = 8, RowSpacing = 4, Margin = new Thickness(8) };
+            ColumnSpacing = EditorSpacing.Md, RowSpacing = EditorSpacing.Xs, Margin = new Thickness(EditorSpacing.Md) };
         Place(info, Label("模型名称"), 0, 0); Place(info, Label("描述"), 0, 1);
         Place(info, _name, 1, 0); Place(info, _description, 1, 1);
         return ModelSection("模型信息", null, info);
@@ -63,20 +63,20 @@ internal sealed partial class XylPanel
     private Control BuildModelDiagnostics()
     {
         _modelResult.VerticalAlignment = VerticalAlignment.Top;
-        _modelResult.Margin = new Thickness(10, 8);
+        _modelResult.Margin = new Thickness(EditorSpacing.Lg, EditorSpacing.Md);
         var result = new ScrollViewer { Content = _modelResult, MinHeight = 56, MaxHeight = 104,
             HorizontalContentAlignment = HorizontalAlignment.Stretch };
         var panel = ModelSection("计算预览 / 诊断", Command("检查模型", CheckModel), result);
-        panel.Margin = new Thickness(8, 0, 8, 8); return panel;
+        panel.Margin = new Thickness(EditorSpacing.Md, 0, EditorSpacing.Md, EditorSpacing.Md); return panel;
     }
     private static Border ModelSection(string title, Control? action, Control content)
     {
-        var header = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8 };
+        var header = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Md };
         var label = Label(title); label.VerticalAlignment = VerticalAlignment.Center;
         Place(header, label, 0, 0);
         if (action is not null) Place(header, action, 0, 1);
         var bar = new Border { Child = header, Background = EditorTheme.PanelHeaderBg,
-            Padding = new Thickness(8, 3), MinHeight = 34, BorderBrush = EditorTheme.Border,
+            Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Micro), MinHeight = 34, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(0, 0, 0, 1) };
         var body = new StackPanel { Children = { bar, content } };
         return new Border { Child = body, Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border,
