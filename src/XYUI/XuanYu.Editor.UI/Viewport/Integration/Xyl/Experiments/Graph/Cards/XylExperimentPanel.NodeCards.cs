@@ -30,7 +30,7 @@ internal sealed partial class XylExperimentPanel
     {
         var colors = key.Model ? XylExperimentPalette.Model : XylExperimentPalette.Object;
         var title = NodeText(name); title.FontSize = 13; title.FontWeight = FontWeight.SemiBold; title.Foreground = colors.Accent;
-        var header = new Border { Height = NodeHeaderHeight, Child = title, Background = colors.Header, Padding = new Thickness(8, 0) };
+        var header = new Border { Height = NodeHeaderHeight, Child = title, Background = colors.Header, Padding = new Thickness(EditorSpacing.Md, 0) };
         ToolTip.SetTip(header, name + " · 右键操作");
         var card = new Border { Background = EditorTheme.PanelBg, BorderBrush = colors.Accent, BorderThickness = new Thickness(1),
             CornerRadius = EditorControlStyles.Radius, Child = new StackPanel { Children = { header, rows } }, ClipToBounds = true };
