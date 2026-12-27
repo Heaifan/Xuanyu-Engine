@@ -731,7 +731,7 @@
 | 537 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphReferences.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 538 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWireDrag.cs` | 编辑器 UI | 已扫 交16,25,30,41 | — |
 | 539 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWirePorts.cs` | 编辑器 UI | SPACING-D：端口标签列间距 6 DIP → Sm；端口行定位 Margin、Socket Y 偏移属于连线几何，保持不变 | SPACING-D-B02-A |
-| 540 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.cs` | 编辑器 UI | 已扫 排19,20,31,32,33,35 字20 硬字20 色40,44 险62 | — |
+| 540 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.cs` | 编辑器 UI | SPACING-D：数学工作台表格根容器边距/间距 6 DIP → Sm；计算状态文本边界 8/4 DIP → Md/Xs；GridSplitter 与工作区列/行尺寸保留 | SPACING-D-B02-B |
 | 541 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/XylMathPanel.Graph.cs` | 编辑器 UI | SPACING-D：节点导航器外边距 8 DIP → Md；工具区外边距及子项右/下间距 4 DIP → Xs；缩放文本边距 6 DIP → Sm；WrapPanel 负向光学补偿保留 | SPACING-D-B02-A R10-D03-02 |
 | 542 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.cs` | 编辑器 UI | 已扫 输19 排35 交43,54 钮51,53,54 险76 | — |
 | 543 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/Browser/XylResourceBrowser.Operations.cs` | 编辑器 UI | 已扫 交37,44 | — |
@@ -1978,3 +1978,6 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 生产源码变更 6 个文件：`Document/Presentation/XylMathPanel.Sections.cs`、`ViewModes.cs`、`Document/XylMathPanel.Table.cs`、`TableEditing.cs`、`Preview/XylMathPanel.Results.cs`、`Preview/XylGraphEquation.cs`。
 - 语义映射：3/4 DIP 紧凑相邻控件间距映射 Xs；6 DIP 容器/文本边距映射 Sm；8 DIP 外边界映射 Md。保留数学公式符号对齐、表格列宽、结果行高、视图分隔器与检查器列宽。
 - 本批源码接入不等于数学工作域全部完成；剩余 Math 源文件需继续依据索引逐文件核查。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 仍 PENDING。
+
+- 数学工作区根容器补充：`XylMathPanel.cs` 的表格容器边距/间距 6 DIP → Sm，结果状态文本边界 8/4 DIP → Md/Xs；工作区 GridSplitter 及 6 DIP 分隔列/行属于布局几何，保留。
+- Math 目录 31 个生产 C# 文件已逐文件核查间距属性；本轮 B02-A/B 有修改的生产文件共 12 个（A 5 个、B 7 个），其余文件已使用 Inspector Token、无普通间距候选或属于源码/保存/交互/几何逻辑。
