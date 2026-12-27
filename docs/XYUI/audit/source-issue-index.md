@@ -1839,3 +1839,17 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 需要映射的公共候选：公式编辑器 5/9 DIP 内部与列间距、单位选择器 3/5 DIP、搜索栏 1 DIP、选择弹窗 2/3 DIP、部分资产选择器 10 DIP，以及集合按钮 2 DIP 外边距。最终映射需结合对应布局密度，不作全局替换。
 - 明确保留的非间距职责：树控件模板列轨道/缩进、分割器负向光学补偿、数学公式指数/分数定位、搜索/按钮内部 Padding 与控件命中几何、Inspector 的零 Gap 容器（由子行自行管理间距）。
 - 本轮只完成源码上下文审计，没有修改这些公共组件的布局行为；待其他工作域完成分类后，按共享入口优先的顺序实施。
+
+### 第三轮分类审计 | Right 地形检查器首批
+
+- 基线：`ea8d10c571e81bc441c924c737706ac8770e3456`。
+- 已读取 12 个实际源码文件：公共 Inspector Rows/Styles、Right Terrain 根布局、Rows/Details、Local EditTools/LocalInputs/LocalSize/Mountain、Multi Contours/Multi。
+- 当前确认的 Token 使用：`EditorInspectorRows.ColumnSpacing` 使用 `InspectorLabelControlGap`；Right Terrain Rows 的水平内边距使用 `InspectorPadding`；Inspector 折叠标题使用 `EditorSpacing.Xs`。这些是公共入口，不应再引入局部 Token。
+- 需要进一步按 GUI 语义确认的候选：
+  - RightTerrainInspector 根容器 `Padding = new Thickness(10, 0)`：与当前 Compact InspectorPadding=8 / Standard=12 不一致；需确认它是否是面板内容边界，再决定迁移到 InspectorPadding，不能仅凭数值相近替换。
+  - Local EditTools / Mountain 的说明文本 `Margin = new Thickness(6, 4, 6, 6)`：属于说明文本与周边控件的布局间隔候选，需检查容器父级是否已提供间距，防止重复留白。
+  - LocalSize 的 `Margin = new Thickness(4, 4, 0, 2)` 与 `new Thickness(0, 3, 0, 0)`：分别涉及行内容边界和紧邻辅助元素的垂直微调，暂不迁移，需核对相邻控件与父容器。
+  - Multi Contours 的 `Margin = new Thickness(8, 0)`：水平内容留白候选，需确认父容器是否已有 Padding。
+- 明确排除：`BorderThickness` 是边框尺寸，不属于间距；行高、标签列宽、图标/控件尺寸不纳入本轮 Token 迁移。
+- 施工决定：本批只完成语义分类记录；尚未修改生产布局源码。先核实父容器是否重复提供 Padding/Spacing，再统一公共 Inspector 容器边界，避免出现双重留白。
+- 覆盖状态：本轮仅为 Right/Terrain 首批 12 文件；不能代表 Right 目录剩余调用点全部审计完成。
