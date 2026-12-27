@@ -14,7 +14,7 @@ internal sealed partial class XylMathPanel
     private Control BuildResults()
     {
         var body = new Grid { RowDefinitions = new("Auto,*") };
-        var status = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(3, 2) };
+        var status = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(EditorSpacing.Micro, EditorSpacing.Micro) };
         var calculate = GraphButton("计算", Evaluate);
         calculate.Foreground = calculate.BorderBrush = XylExperimentPalette.Experiment.Accent;
         Place(status, _result, 0, 0); Place(status, calculate, 0, 1);
