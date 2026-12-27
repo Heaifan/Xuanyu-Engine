@@ -11,15 +11,15 @@ internal sealed partial class XylObjectPanel
     private Control BuildTools()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
-        void Tool(string name, string icon, Action action, bool local = false, bool toolbar = false)
+        void Tool(string name, string icon, Action action, bool local = false, bool toolbar = false, string? shortLabel = null)
         {
-            var button = XylWorkspaceVisuals.Command(name, icon, () => Run(action), toolbar, local: local);
+            var button = XylWorkspaceVisuals.Command(name, icon, () => Run(action), toolbar, shortLabel, local: local);
             if (local) button.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
             if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
         if (!_experimentCopy)
         {
-            Tool("保存 Ctrl+S", EditorIconPaths.Save, SaveSelected, toolbar: true);
+            Tool("保存 Ctrl+S", EditorIconPaths.Save, SaveSelected, toolbar: true, shortLabel: "保存");
             Tool("另存为", EditorIconPaths.SaveAs, SaveSelectedAs, toolbar: true);
             var create = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
                 Children = { new TextBlock { Text = "新建对象", VerticalAlignment = VerticalAlignment.Center }, EditorSelectionGlyphs.CreateDropDownIcon() } } };
@@ -33,8 +33,8 @@ internal sealed partial class XylObjectPanel
         }
         Tool("添加属性", EditorIconPaths.Add, AddProperty, true);
         Tool(_experimentCopy ? "删除属性" : "移出 / 删除属性", EditorIconPaths.Delete, RemoveSelectedForMode, true);
-        Tool("撤销 Ctrl+Z", EditorIconPaths.Undo, () => ObjectHistory(false));
-        Tool("重做 Ctrl+Y", EditorIconPaths.Redo, () => ObjectHistory(true));
+        Tool("撤销 Ctrl+Z", EditorIconPaths.Undo, () => ObjectHistory(false), toolbar: true, shortLabel: "撤销");
+        Tool("重做 Ctrl+Y", EditorIconPaths.Redo, () => ObjectHistory(true), toolbar: true, shortLabel: "重做");
         Tool("展开全部", "M3 3 H13 V13 H3 Z M5 8 H11 M8 5 V11", () => ExpandAll(true), true);
         Tool("折叠全部", "M3 3 H13 V13 H3 Z M5 8 H11", () => ExpandAll(false), true);
         Tool("仅当前", "M2 2 H6 M2 2 V6 M14 2 H10 M14 2 V6 M2 14 H6 M2 14 V10 M14 14 H10 M14 14 V10", () => { _expanded.Clear(); if (_selected is Guid id) _expanded.Add(id); RenderRows(); PersistWorkspace(); }, true);
