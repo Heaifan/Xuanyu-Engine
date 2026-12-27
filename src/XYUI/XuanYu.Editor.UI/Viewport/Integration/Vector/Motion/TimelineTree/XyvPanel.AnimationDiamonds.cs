@@ -26,7 +26,7 @@ internal sealed partial class XyvPanel
         row.ColumnDefinitions = new("74,*,26");
         var button = KeyTool("M8 2 L14 8 8 14 2 8 Z M8 4 L4 8 8 12 12 8 Z", "选择当前关键帧，或在当前时刻插帧", () => PropertyKey(channel));
         button.Width = 24; button.Height = 24; button.MinWidth = 0; button.MinHeight = 0;
-        button.Padding = new Thickness(2); Place(row, button, 0, 2);
+        button.Padding = new Thickness(EditorSpacing.Micro); Place(row, button, 0, 2);
         _propertyRows.Add((channel, value, button)); return row;
     }
     private static int KeyAt(XyvTimelineChannel c, double time)
