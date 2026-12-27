@@ -14,8 +14,8 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylCompositePanel : Grid
 {
     private readonly XylCompositeEditSession _session = new();
-    private readonly StackPanel _rows = new() { Spacing = 10, Margin = new Thickness(8), MinWidth = 510 };
-    private readonly TextBlock _result = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8) };
+    private readonly StackPanel _rows = new() { Spacing = EditorSpacing.Md, Margin = new Thickness(EditorSpacing.Md), MinWidth = 510 };
+    private readonly TextBlock _result = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(EditorSpacing.Md) };
     private readonly Action<string> _status;
     private readonly Action<string, Control, Action> _dialog;
     private ProjectResources? _resources;
@@ -28,7 +28,7 @@ internal sealed partial class XylCompositePanel : Grid
     internal XylCompositePanel(Action<string> status, Action<string, Control, Action> dialog, Action newModel)
     {
         _status = status; _dialog = dialog;
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         tools.Children.Add(Button("新建模型", newModel));
         tools.Children.Add(Button("保存", () => Save(false))); tools.Children.Add(Button("另存为", () => Save(true)));
         tools.Children.Add(Button("撤销", () => History(false))); tools.Children.Add(Button("重做", () => History(true)));
