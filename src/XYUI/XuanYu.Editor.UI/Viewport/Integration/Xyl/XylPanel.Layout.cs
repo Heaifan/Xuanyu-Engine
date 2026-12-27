@@ -11,7 +11,7 @@ internal sealed partial class XylPanel
     private XylExperimentPanel Experiment => (XylExperimentPanel)_experimentPanel;
     private Control BuildToolbar()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Tool(string label, string icon, Action action, bool labeled = false, string? shortLabel = null)
         {
             bar.Children.Add(XylWorkspaceVisuals.Command(label, icon, () => Run(action), labeled, shortLabel));
@@ -42,7 +42,7 @@ internal sealed partial class XylPanel
         Place(_workspaceColumns, Split(), 0, 1); Place(_workspaceColumns, _workspace, 0, 2);
         _objectPanel.BeforeViewChanged = CaptureWorkspaceWidths;
         _objectPanel.ViewChanged = UpdateWorkspaceColumns;
-        var footer = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 8 };
+        var footer = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = EditorSpacing.Md };
         _status.TextTrimming = TextTrimming.CharacterEllipsis;
         Place(footer, _status, 0, 0); Place(footer, Experiment.OperationNotice, 0, 1);
         Place(root, _workspaceColumns, 0, 0); Place(root, footer, 1, 0); return root;
