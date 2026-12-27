@@ -25,7 +25,7 @@ internal sealed partial class XylPanel
         var map = BuildNavigator(navigator);
         var bar = BuildNodeTools(map);
         var plot = new Grid { ClipToBounds = true, Children = { _nodeCanvas, map } };
-        var info = new Border { Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(8, 4),
+        var info = new Border { Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Xs),
             Child = _nodeStatus, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 0) };
         var body = new Grid { RowDefinitions = new("Auto,*,Auto") };
         Place(body, bar, 0, 0); Place(body, plot, 1, 0); Place(body, info, 2, 0);
