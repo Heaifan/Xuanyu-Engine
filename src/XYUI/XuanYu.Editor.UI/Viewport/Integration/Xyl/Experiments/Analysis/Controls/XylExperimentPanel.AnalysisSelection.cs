@@ -17,7 +17,7 @@ internal sealed partial class XylExperimentPanel
         if (!ReferenceEquals(result, _selectionResult))
         { _selectionResult = result; _hiddenObjects.Clear(); }
         var objects = groups.DistinctBy(g => g.ObjectId).ToArray();
-        var list = new StackPanel { Spacing = 3 };
+        var list = new StackPanel { Spacing = EditorSpacing.Micro };
         var all = new CheckBox { Content = "全选", IsChecked = objects.All(g => IsObjectShown(g.ObjectId)) };
         list.Children.Add(all);
         var checks = objects.Select(g => new CheckBox { Content = LegendItem(g.CaseIndex, g.ObjectId),
@@ -26,7 +26,7 @@ internal sealed partial class XylExperimentPanel
         all.Click += (_, _) => { foreach (var check in checks) check.IsChecked = all.IsChecked == true; };
         foreach (var check in checks) check.Click += (_, _) => all.IsChecked = checks.All(c => c.IsChecked == true);
         var flyout = new Flyout();
-        flyout.Content = new StackPanel { Spacing = 5, Children = {
+        flyout.Content = new StackPanel { Spacing = EditorSpacing.Sm, Children = {
             new ScrollViewer { Content = list, MaxHeight = 300 },
             AnalysisButton("应用选择", false, () => {
                 for (int i = 0; i < objects.Length; i++)
@@ -39,7 +39,7 @@ internal sealed partial class XylExperimentPanel
             all.IsChecked = checks.All(c => c.IsChecked == true);
         };
         var button = new Button { Content = $"对象 ({objects.Count(g => IsObjectShown(g.ObjectId))}/{objects.Length})",
-            Flyout = flyout, Margin = new Thickness(2) };
+            Flyout = flyout, Margin = new Thickness(EditorSpacing.Micro) };
         TopToolRow.StyleButton(button); row.Children.Add(button);
     }
 }
