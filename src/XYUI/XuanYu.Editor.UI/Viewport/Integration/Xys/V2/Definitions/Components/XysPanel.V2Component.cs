@@ -24,15 +24,15 @@ internal sealed partial class XysPanel
             body.Children.Add(ComponentTableRow(XysResourceEdits.Resource(root, "properties", id), use, id));
         }
         var note = Hint(uses.Length == 0 ? "添加已有属性或新建属性，开始定义组件。" : "* 表示已覆盖属性库默认值；可从右侧检查器恢复继承。");
-        note.Margin = new Thickness(12, 8, 12, 10); note.FontSize = 11;
+        note.Margin = new Thickness(EditorSpacing.Lg, EditorSpacing.Md, EditorSpacing.Lg, EditorSpacing.Lg); note.FontSize = 11;
         body.Children.Add(note);
         var card = PropertyCard("组件定义", "component.definition", body);
-        card.Margin = new Thickness(0, 16, 0, 16); _rows.Children.Add(card);
+        card.Margin = new Thickness(0,EditorSpacing.Xl,0,EditorSpacing.Xl); _rows.Children.Add(card);
         var tools = new WrapPanel();
         var edit = LabeledCommand("完整组件编辑", "M3 2 H13 V14 H3 Z M5 5 H11 M5 8 H11 M5 11 H9", EditComponentDefinition);
-        edit.Margin = new Thickness(0, 0, 8, 4); tools.Children.Add(edit);
+        edit.Margin = new Thickness(0, 0, EditorSpacing.Md, EditorSpacing.Xs); tools.Children.Add(edit);
         var source = LabeledCommand("打开属性来源", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", OpenComponentProperty);
-        source.Margin = new Thickness(0, 0, 0, 4); tools.Children.Add(source);
+        source.Margin = new Thickness(0, 0, 0, EditorSpacing.Xs); tools.Children.Add(source);
         _rows.Children.Add(tools);
         _rows.Children.Add(PropertyNote("组件只记录属性引用与覆盖值，不复制属性定义。"));
     }
@@ -46,7 +46,7 @@ internal sealed partial class XysPanel
         RequireValidSource(); var component = Selected(Root)!;
         string id = _resource;
         var name = new TextBox { Text = ResourceName(component), MinWidth = 260 };
-        var body = new StackPanel { Spacing = 8 };
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap };
         body.Children.Add(DefinitionRow("名称", name));
         body.Children.Add(DefinitionRow("稳定 ID", ReadOnlyValue(id)));
         body.Children.Add(DefinitionRow("属性引用", ReadOnlyValue(component["properties"]!.AsArray().Count.ToString())));
