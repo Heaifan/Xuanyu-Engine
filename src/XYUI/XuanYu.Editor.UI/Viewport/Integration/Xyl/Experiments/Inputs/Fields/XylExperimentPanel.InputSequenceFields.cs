@@ -29,7 +29,7 @@ internal sealed partial class XylExperimentPanel
         private void Add(XylValue value)
         {
             var title = Label(""); var field = SingleValueField("数值", "", value);
-            var row = new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 5 };
+            var row = new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = EditorSpacing.Sm };
             Place(row, title, 0, 0); Place(row, field.View, 0, 1);
             var remove = ButtonFor("删除", () =>
             {
