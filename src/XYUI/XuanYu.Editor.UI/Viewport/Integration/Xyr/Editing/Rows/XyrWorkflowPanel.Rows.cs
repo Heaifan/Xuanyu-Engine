@@ -24,8 +24,8 @@ internal sealed partial class XyrWorkflowPanel
         _workflowCount.Text = $"{line} 条指令";
         _blankDrop.Child = line == 0 ? new TextBlock { Text = "将右侧积木拖入工作流任意空白处，或双击添加",
             Foreground = EditorTheme.TextSub, HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(12) } : new TextBlock { Text = "拖入空白区域可追加指令", Foreground = EditorTheme.TextSub,
-            HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(8), FontSize = 12 };
+            VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(EditorSpacing.Lg) } : new TextBlock { Text = "拖入空白区域可追加指令", Foreground = EditorTheme.TextSub,
+            HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(EditorSpacing.Md), FontSize = 12 };
         _blankDrop.MinHeight = line == 0 ? 180 : 32;
     }
     private void RenderBlock(StackPanel host, IReadOnlyList<XyrWorkflowStep> steps, XyrWorkflowSlot block, ref int line, int depth)
@@ -48,13 +48,13 @@ internal sealed partial class XyrWorkflowPanel
         var caption = Text(label); caption.Foreground = color; caption.FontWeight = FontWeight.SemiBold; caption.FontSize = 12;
         var tint = color == OutputColor ? "#F1F7F4" : "#FBF7EC";
         var header = new Border { Height = 22, Child = caption, Background = new SolidColorBrush(Color.Parse(tint)),
-            Padding = new Thickness(6, 0), CornerRadius = new CornerRadius(2) };
+            Padding = new Thickness(EditorSpacing.Sm, 0), CornerRadius = new CornerRadius(2) };
         header.Tapped += (_, _) => { _insertion = slot; _rows.Focus(); };
         WireDrop(header, _ => slot);
-        var children = new StackPanel { Spacing = 4, Children = { header } };
+        var children = new StackPanel { Spacing = EditorSpacing.Xs, Children = { header } };
         RenderBlock(children, steps, slot, ref line, depth);
         return new Border { Child = children, BorderBrush = color, BorderThickness = new Thickness(2, 0, 0, 0),
-            Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(4, 0, 0, 0) };
+            Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(EditorSpacing.Xs, 0, 0, 0) };
     }
     private static int CountSteps(IReadOnlyList<XyrWorkflowStep> steps) => steps.Sum(s =>
         1 + CountSteps(s.Then ?? []) + CountSteps(s.Else ?? []));
@@ -67,7 +67,7 @@ internal sealed partial class XyrWorkflowPanel
         var index = Text(line.ToString("D2")); index.Foreground = EditorTheme.TextMuted; Place(row, index, 2);
         Place(row, InstructionIcon(step.InstructionId), 3);
         var name = Text(instruction.DisplayName); name.FontSize = 12; if (instruction.ModelInfo is not null || instruction.XysComponents is not null || instruction.Category == XyrTimeEventInstructions.Category) name.Foreground = InstructionColor(instruction.Id); name.FontWeight = FontWeight.SemiBold; name.TextTrimming = TextTrimming.CharacterEllipsis; Place(row, name, 4); WireDrag(name, null, step.Id);
-        var border = new Border { Child = row, Height = 30, BorderThickness = new Thickness(1), Padding = new Thickness(7, 2), CornerRadius = new CornerRadius(3) };
+        var border = new Border { Child = row, Height = 30, BorderThickness = new Thickness(1), Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Micro), CornerRadius = new CornerRadius(3) };
         if (instruction.EditorKind == XyrWorkflowEditorKind.Condition) Place(row, BuildCondition(step, line, border), 5);
         else if (instruction.EditorKind is XyrWorkflowEditorKind.Variable or XyrWorkflowEditorKind.Absolute or XyrWorkflowEditorKind.Output) Place(row, BuildAssignment(step, line, border), 5);
         else if (instruction.ModelInfo is null && instruction.XysComponents is null && instruction.Category != XyrTimeEventInstructions.Category)
