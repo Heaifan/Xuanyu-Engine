@@ -37,7 +37,7 @@ internal sealed partial class XylMathPanel
     {
         var button = EditorPropertyChoices.Button("", tip, () => Run(action));
         button.Width = 24; button.Height = 24; button.MinWidth = 0; button.MinHeight = 0; button.Padding = new Thickness(3, 0);
-        button.Content = EditorIconGlyphs.Create(geometry, 12, EditorTheme.TextMain, 0.9);
+        button.Content = EditorIconGlyphs.Create(geometry, 14, EditorTheme.TextMain, 1.3);
         EditorToolStyles.TrackGlyph(button);
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;
     }
