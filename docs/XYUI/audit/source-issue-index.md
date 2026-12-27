@@ -1924,3 +1924,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 已完成源码迁移：35 个生产源码文件；XYV 源码阶段完成，不代表 GUI 或自动化门禁通过。
 - 待验收：Release、5+100、SRP、XYT CPU、Native Parser、run 同步、XYV GUI（矢量/动画模式、图层、导航窗、时间轴/曲线、资源库、资产管理、检查器及深色主题）均无本地证据，保持 PENDING。
 - 下一工作域：XYL；不得将源码提交或文件级复核当作全局验收通过。
+
+
+## XYUI 全局间距统一 | SPACING-D · XYL 复合模型编辑器首批接入
+
+- 本批次基线：XYUI 分支 `4cca10790f4898c00e2db95ef75a8b6386c5288b`；本轮连续提交后 HEAD 以 XYUI 分支实际引用为准。
+- 审计范围：旧版复合模型编辑器 `Design/Composite/XylCompositePanel.cs`、`XylCompositePanel.Table.cs`；不宣称覆盖整个 XYL 工作域。
+- 生产源码变更：2 个文件。`_rows` 的行间距与内容边界、计算结果文本边界改用 `EditorSpacing.Md`；工具栏按钮间距、模型表格行内操作列间距改用 `EditorSpacing.Xs`。
+- 保留项：Section 标题行与 Selectable 行非对称 Margin/Padding；GridSplitter 6 DIP 几何、列宽与最小宽度。上述值尚需结合组件合同与 GUI 验收，未机械替换。
+- 源码状态：本批次 2/2 文件完成首轮 Token 接入；不代表 XYL 复合模型/实验工作区全部完成。
+- 验收状态：Release、5+100、SRP、XYT CPU、Native Parser、run 同步及 GUI 均待本地执行并提供证据，保持 PENDING。
+- 下一步：审计 XYL 实验工作区及模型表格其余文件，按语义逐项迁移。
