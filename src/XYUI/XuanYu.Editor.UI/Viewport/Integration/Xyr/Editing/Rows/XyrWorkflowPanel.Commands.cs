@@ -11,7 +11,7 @@ internal sealed partial class XyrWorkflowPanel
 {
     private Control BuildToolbar()
     {
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
         Button Tool(string label, string path, Action action)
         {
             var button = new Button(); ConfigureWorkflowTool(button, label, path);
