@@ -11,7 +11,7 @@ internal sealed partial class XylExperimentPanel
     private static StackPanel FieldSection(string title, string description, Control field)
     {
         var label = Label(title); label.FontWeight = FontWeight.SemiBold; label.Foreground = EditorTheme.TextMain;
-        var body = new StackPanel { Spacing = 3 };
+        var body = new StackPanel { Spacing = EditorSpacing.Micro };
         if (title.Length > 0) body.Children.Add(label);
         if (description.Length > 0) body.Children.Add(Label(description));
         body.Children.Add(field); return body;
