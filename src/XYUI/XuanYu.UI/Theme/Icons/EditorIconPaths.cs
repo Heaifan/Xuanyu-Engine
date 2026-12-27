@@ -88,5 +88,9 @@ public static class EditorIconPaths
     public const string CheckMark = "M3 8L6 11L13 4";
     public const string Check = Stop + " M5 8L7 10L11 6";
     public const string Info = "M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1 M8 7V12 M8 4V4.5";
+    public const string Edit = "M3 16L3 21H8L21 8L16 3Z M13 6L18 11";
+    public const string Ruler = "M2 7H22V17H2Z M6 7V12 M10 7V10 M14 7V12 M18 7V10";
+    public const string AutoLayout = "M2 3H8V9H2Z M2 15H8V21H2Z M16 9H22V15H16Z M8 6H12V18H8 M12 12H16";
+    public const string FitView = "M3 8V3H8 M16 3H21V8 M21 16V21H16 M8 21H3V16 M8 8H16V16H8Z";
     public const string Maximize = "M2 2H14V14H2Z";
 }
