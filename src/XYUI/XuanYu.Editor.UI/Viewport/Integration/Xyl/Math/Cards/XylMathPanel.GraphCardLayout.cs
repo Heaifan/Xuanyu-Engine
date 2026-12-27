@@ -16,7 +16,7 @@ internal sealed partial class XylMathPanel
     private int GraphPortCount(XylMathGraphNode node) => IsGraphProcessor(node) ? _wirePorts[node].Count : 0;
     private Size GraphCardSize(XylMathGraphNode node, int ports)
     {
-        double width = TextWidth(node.Name, 14) + TextWidth(GraphCategory(node), 11) + 30;
+        double width = TextWidth(node.Name, 13) + TextWidth(GraphCategory(node), 11) + 30;
         double minimum = IsGraphProcessor(node) ? 260 : node.Kind == XylMathNodeKind.Input ? 188 : 174;
         if (IsGraphProcessor(node))
         {
@@ -46,15 +46,16 @@ internal sealed partial class XylMathPanel
     private Control BuildGraphHeader(XylMathGraphNode node)
     {
         var palette = XylMathNodePalette.For(node.Kind);
-        var name = GraphText(node.Name, palette.Accent); name.FontSize = 14; name.FontWeight = FontWeight.SemiBold;
-        var category = GraphText(GraphCategory(node), palette.Accent); category.FontSize = 11;
+        var name = GraphText(node.Name, palette.Accent); name.FontSize = 13; name.FontWeight = FontWeight.SemiBold;
+        var category = GraphText(GraphCategory(node), EditorTheme.TextSub); category.FontSize = 11;
         if (node.Kind == XylMathNodeKind.Reference)
             ToolTip.SetTip(category, "模型引用 · " + string.Join(", ", node.Aliases.Select(ReferenceDisplayName)));
         var grid = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8, 0) };
         var nameHost = new ContentControl { Content = name, VerticalContentAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Left, HorizontalContentAlignment = HorizontalAlignment.Stretch };
         Place(grid, nameHost, 0, 0); Place(grid, category, 0, 1); WireGraphName(nameHost, name, node);
-        return new Border { Background = palette.Header, Child = grid };
+        return new Border { Background = palette.Header, BorderBrush = palette.Accent,
+            BorderThickness = new Thickness(3, 0, 0, 0), Child = grid };
     }
     private static TextBlock GraphText(string text, IBrush brush)
     {
