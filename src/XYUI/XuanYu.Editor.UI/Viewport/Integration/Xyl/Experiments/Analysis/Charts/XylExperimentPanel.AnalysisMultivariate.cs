@@ -50,7 +50,7 @@ internal sealed partial class XylExperimentPanel
 
     private static void AddHeatScale(WrapPanel tools, double min, double max)
     {
-        var bar = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 1,
+        var bar = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = EditorSpacing.Micro,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
         bar.Children.Add(AnalysisLabel(AnalysisNumber(min)));
         for (int i = 0; i <= 5; i++) bar.Children.Add(new Border { Width = 12, Height = 10,
@@ -65,7 +65,7 @@ internal sealed partial class XylExperimentPanel
         var values = XylExperimentMultivariate.Correlations(result, modelId, inputs.Select(p => p.Name), output)
             .Where(c => IsObjectShown(c.ObjectId)).ToArray();
         AddObjectLegend(tools, values.Select(c => (c.CaseIndex, c.ObjectId)));
-        var body = new StackPanel { Spacing = 3 };
+        var body = new StackPanel { Spacing = EditorSpacing.Micro };
         body.Children.Add(AnalysisLabel($"{output} · Pearson 线性相关（按实验组独立计算）"));
         body.Children.Add(AnalysisRow("250,140,80,100", ["实验组", "输入参数", "有效配对", "相关系数 r"], true));
         foreach (var c in values)
