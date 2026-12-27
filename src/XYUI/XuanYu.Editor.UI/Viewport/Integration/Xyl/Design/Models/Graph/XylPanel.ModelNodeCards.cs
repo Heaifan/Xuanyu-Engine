@@ -12,7 +12,7 @@ internal sealed partial class XylPanel
 {
     private Border BuildInputNode(XylModelSourceSelection key, XylModelParameter parameter)
     {
-        var body = new StackPanel { Spacing = 4, Margin = new Thickness(8, 4) };
+        var body = new StackPanel { Spacing = EditorSpacing.Xs, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs) };
         body.Children.Add(PortRow(parameter.DefaultValue.IsBoolean ? "boolean" : "float64", parameter.Unit, false, true));
         var value = EditorPropertyChoices.Button(XylEditRow.FormatValue(parameter.DefaultValue), "编辑默认值", () => EditNodeParameter(key));
         value.HorizontalAlignment = HorizontalAlignment.Stretch; body.Children.Add(value);
@@ -20,7 +20,7 @@ internal sealed partial class XylPanel
     }
     private Border BuildOutputNode(XylModelSourceSelection key, XylModelOutput output, string[] dependencies)
     {
-        var body = new StackPanel { Spacing = 0, Margin = new Thickness(8, 4) };
+        var body = new StackPanel { Spacing = EditorSpacing.None, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs) };
         var parameters = _document.Model.Definition.Parameters.ToDictionary(p => p.Name, StringComparer.Ordinal);
         foreach (var name in dependencies)
         {
@@ -29,7 +29,7 @@ internal sealed partial class XylPanel
             if (!found) port.Background = EditorTheme.AccentSoft;
             body.Children.Add(port);
         }
-        var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 3, Margin = new Thickness(0, 6, 0, 4) };
+        var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 3, Margin = new Thickness(0, EditorSpacing.Sm, 0, EditorSpacing.Xs) };
         Place(formula, EditorPropertyChoices.Button("ƒx", "编辑公式", () => EditNodeFormula(key)), 0, 0);
         var expr = EditorPropertyChoices.Button(output.Expression, "编辑表达式", () => EditNodeFormula(key));
         expr.Content = new TextBlock { Text = output.Expression, TextTrimming = TextTrimming.CharacterEllipsis };
@@ -42,9 +42,9 @@ internal sealed partial class XylPanel
     private Border NodeCard(XylModelSourceSelection key, string category, Control body, bool input)
     {
         var header = new Grid { ColumnDefinitions = new("*,Auto"), Height = 28, Background = input ? EditorTheme.PanelHeaderBg : EditorTheme.AccentSoft };
-        var title = Label(key.Name); title.Margin = new Thickness(8, 0); title.VerticalAlignment = VerticalAlignment.Center;
+        var title = Label(key.Name); title.Margin = new Thickness(EditorSpacing.Md, 0); title.VerticalAlignment = VerticalAlignment.Center;
         Place(header, title, 0, 0);
-        Place(header, new TextBlock { Text = category, Margin = new Thickness(8, 0), VerticalAlignment = VerticalAlignment.Center,
+        Place(header, new TextBlock { Text = category, Margin = new Thickness(EditorSpacing.Md, 0), VerticalAlignment = VerticalAlignment.Center,
             Foreground = EditorTheme.TextSub }, 0, 1);
         var node = new Border { Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, ClipToBounds = true,
