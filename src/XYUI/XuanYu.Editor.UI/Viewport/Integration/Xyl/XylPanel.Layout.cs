@@ -14,9 +14,7 @@ internal sealed partial class XylPanel
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         void Tool(string label, string icon, Action action)
         {
-            var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, icon);
-            ((StackPanel)button.Content!).Children[1].IsVisible = false;
-            button.Width = 28; button.Padding = new Thickness(0);
+            var button = new Button(); EditorToolStyles.Configure(button, label, icon, toolbar: true);
             button.Click += (_, _) => Run(action); bar.Children.Add(button);
         }
         Tool("新建模型", EditorIconPaths.NewFile, NewUnifiedModel);
