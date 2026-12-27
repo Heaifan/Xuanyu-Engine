@@ -15,6 +15,6 @@ internal sealed partial class ProjectWorkspaceInspector
         }
         catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
         { group.AddText("状态", error.Message); }
-        _body.Children.Add(group);
+        AddBody(group);
     }
 }
