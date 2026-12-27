@@ -19,7 +19,7 @@ internal sealed partial class XyvPanel
         var info = _document.Animations[channel.SourceIndex];
         var tree = _document.Tree;
         var item = info.TargetLayerId is { } id ? tree.FirstOrDefault(x => x.Id == id) : null;
-        var body = new StackPanel { Spacing = 4 };
+        var body = new StackPanel { Spacing = EditorSpacing.Xs };
         body.Children.Add(AnimationObjectCard(item, channel));
         var channels = _playback!.Channels.Where(c => _document.Animations[c.SourceIndex].TargetPath == info.TargetPath);
         foreach (var set in channels.GroupBy(PropertyCategory).OrderBy(g => g.Key))
@@ -45,15 +45,15 @@ internal sealed partial class XyvPanel
     }
     private Control AnimationObjectCard(XyvTreeItem? item, XyvTimelineChannel channel)
     {
-        var card = new Grid { ColumnDefinitions = new("46,*"), ColumnSpacing = 8 };
+        var card = new Grid { ColumnDefinitions = new("46,*"), ColumnSpacing = EditorSpacing.Md };
         Control preview = new XyvThumbnail(item is null ? null : _document.Visual as XyvNativeScene, item?.Index ?? -1, item?.Kind ?? channel.Attribute,
             resource: item is null ? XyvResourcePreview.Gradient(XElement.Parse(_document.Svg), _document.Animations[channel.SourceIndex]) : null) { Width = 40, Height = 40 };
         Place(card, new Border { Child = preview, Width = 46, Height = 46, Background = EditorTheme.PanelBg, CornerRadius = new CornerRadius(4) }, 0);
         var title = new TextBlock { Text = item?.Label ?? channel.Target, FontSize = 13, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
         var subtitle = new TextBlock { Text = $"{item?.Kind ?? channel.Attribute} · 动画对象", FontSize = 11, Foreground = EditorTheme.TextSub };
         ToolTip.SetTip(title, title.Text);
-        Place(card, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 4, Children = { title, subtitle } }, 0, 1);
-        return new Border { Child = card, Margin = new Thickness(8, 7, 8, 3), Padding = new Thickness(7),
+        Place(card, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = EditorSpacing.Xs, Children = { title, subtitle } }, 0, 1);
+        return new Border { Child = card, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Sm, EditorSpacing.Md, EditorSpacing.Micro), Padding = new Thickness(EditorSpacing.Md),
             CornerRadius = new CornerRadius(5), Background = EditorTheme.PanelHeaderBg, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1) };
     }
     private static int PropertyCategory(XyvTimelineChannel c) => c.Attribute switch
