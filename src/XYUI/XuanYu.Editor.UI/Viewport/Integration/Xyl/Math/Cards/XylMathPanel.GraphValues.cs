@@ -39,7 +39,7 @@ internal sealed partial class XylMathPanel
             return choice;
         }
         var box = new TextBox { Text = node.Text, Height = GraphInputHeight, MinHeight = 0, MinWidth = 0,
-            FontSize = 15, Padding = new Thickness(6, 1), Margin = new Thickness(0, 0, 5, 0),
+            FontSize = 15, Padding = new Thickness(EditorSpacing.Sm, 1), Margin = new Thickness(0, 0, 5, 0),
             VerticalContentAlignment = VerticalAlignment.Center };
         ToolTip.SetTip(box, "编辑默认值 · Enter 提交 / Esc 或离开取消");
         box.LostFocus += (_, _) => box.Text = node.Text;
