@@ -37,18 +37,7 @@ internal sealed partial class XylObjectPanel
     {
         if (!_restoring) BeforeViewChanged?.Invoke();
         _viewMode = mode;
-        bool inspector = !_inspectorCollapsed;
-        _editorArea.IsVisible = mode != 2;
-        _sourceSplit.IsVisible = mode == 1;
-        _sourceView.IsVisible = mode != 0;
-        _inspectorView.IsVisible = inspector;
-        _inspectorSplit.IsVisible = inspector;
-        ColumnDefinitions[0].Width = mode == 2 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-        ColumnDefinitions[1].Width = new GridLength(mode == 1 ? 6 : 0);
-        ColumnDefinitions[2].Width = mode == 0 ? new GridLength(0) : new GridLength(mode == 2 ? 1 : .65, GridUnitType.Star);
-        ColumnDefinitions[3].Width = new GridLength(inspector ? 6 : 0);
-        ColumnDefinitions[4].MinWidth = inspector ? 220 : 0;
-        ColumnDefinitions[4].Width = new GridLength(inspector ? _rightWidth : 0);
+        XylWorkspaceVisuals.ApplyEditorLayout(this, mode, !_inspectorCollapsed, _rightWidth);
         for (int i = 0; i < _viewButtons.Length; i++) TopToolRow.Paint(_viewButtons[i], i == mode);
         ViewChanged?.Invoke();
     }
