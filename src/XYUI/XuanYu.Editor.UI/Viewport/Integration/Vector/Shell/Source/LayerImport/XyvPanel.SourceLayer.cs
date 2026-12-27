@@ -24,7 +24,7 @@ internal sealed partial class XyvPanel
         tabs = new ResourceBrowserTabs(new[] { "文档源码", "图层源码" }, index => Run(() => Show(index == 1)));
         var modes = new Grid { ColumnDefinitions = new("Auto,*") };
         var label = WorkspacePanelHeader.CreateLabel("XYV");
-        label.Margin = new Thickness(6, 0, 6, 0);
+        label.Margin = new Thickness(EditorSpacing.Sm, 0, EditorSpacing.Sm, 0);
         Place(modes, label, 0); Place(modes, tabs, 0, 1);
         bar.Children.Add(modes);
         bar.Children.Add(documentCommands); Place(root, bar, 0);
