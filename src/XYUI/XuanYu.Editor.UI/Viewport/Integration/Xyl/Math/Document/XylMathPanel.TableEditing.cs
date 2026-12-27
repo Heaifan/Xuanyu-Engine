@@ -78,7 +78,7 @@ internal sealed partial class XylMathPanel
         _outputRows.Children.Clear(); var model = _session.Definition;
         foreach (string name in model.Inputs.Select(p => p.Name).Concat(model.Formulas.Select(f => f.Name)))
         {
-            var check = new CheckBox { Content = name, IsChecked = model.Outputs.Contains(name), Margin = new Thickness(8, 0) };
+            var check = new CheckBox { Content = name, IsChecked = model.Outputs.Contains(name), Margin = new Thickness(EditorSpacing.Md, 0) };
             check.Click += (_, _) => Run(() =>
             {
                 try
