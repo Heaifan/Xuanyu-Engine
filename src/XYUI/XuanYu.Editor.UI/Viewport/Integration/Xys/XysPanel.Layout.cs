@@ -11,8 +11,8 @@ internal sealed partial class XysPanel
     private readonly TextBlock _resourceCount = Hint("0 项资源"), _packageCaption = Hint("当前资源包 · 尚未关联文件");
     private Control BuildToolbar()
     {
-        var layout = new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 6, VerticalAlignment = VerticalAlignment.Center };
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var layout = new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = EditorSpacing.Sm, VerticalAlignment = VerticalAlignment.Center };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         string[] labels = ["属性", "组件", "实体"];
         string[] icons = ["M4 2 H10 L13 5 V14 H4 Z M10 2 V5 H13 M6 8 H11 M6 11 H11", "M2 2 H14 V14 H2 Z M8 2 V14 M2 8 H14", "M8 1 L14 5 V11 L8 15 2 11 V5 Z M2 5 L8 9 14 5 M8 9 V15"];
         for (int i = 0; i < labels.Length; i++)
@@ -33,7 +33,7 @@ internal sealed partial class XysPanel
     private Control BuildResourceArea()
     {
         var area = new Grid();
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Micro };
         Button? create = null;
         create = ResourceBrowserLayout.Tool("新建资源", EditorIconPaths.Add, () => OpenBrowserCreationMenu(create!));
         tools.Children.Add(create);
@@ -41,7 +41,7 @@ internal sealed partial class XysPanel
         tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", EditorIconPaths.Refresh, ReloadResourceBrowser));
         _packageCaption.Margin = new Thickness(0); _packageCaption.FontSize = 11;
         _packageCaption.TextWrapping = TextWrapping.NoWrap; _packageCaption.TextTrimming = TextTrimming.CharacterEllipsis;
-        _resources.Margin = new Thickness(0,6,0,0);
+        _resources.Margin = new Thickness(0,EditorSpacing.Sm,0,0);
         var browserScroll = new ScrollViewer { Content = new StackPanel { Children = { _projectBrowser, _assetBrowser, _legacyBrowserCaption, _resources } } };
         BindBrowserBlankMenu(browserScroll);
         ResourceBrowserLayout.Compose(area, tools, BuildBrowserTabs(), _search, browserScroll, _resourceCount, _packageCaption);
@@ -62,7 +62,7 @@ internal sealed partial class XysPanel
     {
         var bar = new WrapPanel(); foreach (var command in commands) bar.Children.Add(Command(command.Text, command.Run, command.Tip)); return bar;
     }
-    private static TextBlock Hint(string text) => new() { Text = text, FontSize = 12, Margin = new Thickness(6, 3),
+    private static TextBlock Hint(string text) => new() { Text = text, FontSize = 12, Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro),
         Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap };
     private static ScrollViewer Scroll(Control child) => new() { Content = child, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
         HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
