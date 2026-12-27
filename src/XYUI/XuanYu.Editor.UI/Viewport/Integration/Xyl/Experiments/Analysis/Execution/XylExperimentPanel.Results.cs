@@ -17,7 +17,7 @@ internal sealed partial class XylExperimentPanel
             Background = XylExperimentPalette.Zebra, Child = Label("尚无实验结果 · 添加对象和模型后点击运行。\n如需调整输入，可展开模型卡片内的输入设置。") }); return; }
         int pages = Math.Max(1, (result.Samples.Count + PageSize - 1) / PageSize);
         _page = Math.Clamp(_page, 0, pages - 1);
-        var bar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(6, 2), ColumnSpacing = 6 };
+        var bar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(6, 2), ColumnSpacing = EditorSpacing.Sm };
         var summary = Line();
         var success = Label($"成功 {result.Samples.Count(s => s.Succeeded)}"); success.Foreground = XylExperimentPalette.Experiment.Accent;
         var failure = Label($"失败 {result.Samples.Count(s => !s.Succeeded)}");
