@@ -618,7 +618,7 @@
 | 424 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Reconciliation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 425 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Assets.cs` | 编辑器 UI | 已扫 输59 | — |
 | 426 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.AutoSave.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | 已扫 排15,17,20,25,27,33,34,35,41,53,54,55,60,62,63 色25,32,34,35,42,48,54,59,63,64 字47 硬字47 钮60,62 交65,73 | — R10-D03-04 |
+| 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | SPACING-D：空状态工作流程三步卡片容器外边距 8/4 DIP → Md/Xs；三列之间 18 DIP 箭头槽为布局结构保留 | SPACING-D-B02-D R10-D03-04 |
 | 428 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Creation.cs` | 编辑器 UI | 已扫 输13 | — |
 | 429 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Session.cs` | 编辑器 UI | 已扫 排10,30,31,45,49,51,52 险47 | — |
 | 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | F04-05-H02：检查器输入恢复公共字体/边框；增加数值提交委托，工作表内联编辑保持原样 | I-055、I-056 |
@@ -1988,3 +1988,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮唯一新增 Token 迁移：`Graph/XylPanel.ModelNodeCards.cs` 输出节点公式编辑器列间距 3 DIP → Xs。其余文件已使用 EditorSpacing/InspectorRowGap，或没有普通间距候选；无额外批量替换。
 - 保留端口轨道、节点宽高、端口行负向边界补偿、模型画布坐标、表格列宽、行高、输入控件 Padding、属性检查器布局及源代码编辑器行为。
 - 当前 Math 目录 31 个文件与传统 Model 目录 18 个文件均已逐文件完成间距属性核查；本轮 XYL 数学/模型工作域累计新增 13 个生产源码文件 Token 迁移（Math 12 + Model 1），仍需继续检查其他 XYL 生产子域及全局 Token 收敛。自动化与 GUI 未验收。
+
+## SPACING-D-B02-D｜XYL 对象工作台布局与绑定区审计
+
+- 按 Source Issue Index 稳定编号 423–440 审阅 `Design/Objects/` 目录 20 个生产 C# 文件，逐项检查 Spacing、Margin、Padding、ColumnSpacing、RowSpacing。
+- 本轮新增 Token 迁移 1 个生产文件：`Assets/XylObjectPanel.Commands.cs` 空状态工作流程容器外边距 8/4 DIP → Md/Xs；三列之间 18 DIP 的箭头槽保留为结构性列轨道。
+- 绑定对象组件树的 16 DIP 左缩进、引导线/轮廓边界属于层级与绘制定位，保留；树缩进、控件内部 Padding、已接入 InspectorRowGap 的检查器、已使用公共 Token 的工具栏与对象表格不重复修改。
+- 20 个对象工作台文件已逐文件审阅；本轮只改真实普通间距候选，不改绑定/保存/选择/数据行为。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均未验收。
