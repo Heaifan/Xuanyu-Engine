@@ -1875,3 +1875,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 当前分类结论：Right 目录已完成 40/40 文件上下文核查；其中多处已经复用公共 Token，主要风险不是缺少 Token，而是容器层级间重复留白，以及业务组件局部微间距缺少明确语义。暂不做批量数值替换。
 - 下一步实施顺序：先核查并收敛 `RightPropertyGroup` 外层 Margin 与父级 GroupGap 的双重间距；再统一公共 Inspector 组/行的容器职责；随后把 Representation、Geographic、XYS 等表单迁移到共享布局入口；Numeric 输入内部几何、Transform 三轴紧凑组、UnitIconSelector 卡片布局分别保留专项合同。
 - 本轮未修改生产 UI 源码；只更新全局审计索引。尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI。
+
+## XYUI 全局间距统一 | 公共 Inspector 与 Project / Terrain 首批生产接入
+
+- 当前生产基线：`1861a3068b7c6651cec3d92f8ca16df482ac60db`。
+- Right Inspector 第一批已接入共享组间距入口：`EditorInspectorStyles.GroupStack`；XYS 实例属性、Geographic、Runtime、Space、Representation 均已迁移。
+- 主 Right 检查器修正：`RightWorkspacePanel` 的根 StackPanel 不再对所有直接子控件统一施加 GroupGap；根 Spacing 保持 0，仅 `RightPropertyGroup` 获得左右 InspectorPadding 与上下 GroupGap/2。这样组与组之间形成一次 GroupGap，而对象头、独立编辑器等非属性组不被无差别拉开。
+- Project Inspector：`ProjectWorkspaceInspector` 及 Identity/Graphics/References partial 的直接子项统一经 `AddBody`；仅属性组应用公共水平 Padding 和垂直 GroupGap/2，说明文本保留自身 Margin。
+- Terrain Inspector：`RightTerrainInspector.AddGroup` 与笔刷设置组统一经 `AddGroupControl`；组间距采用公共 InspectorPadding 与 GroupGap/2，组内 AddPair 行距及控件几何保持不变。
+- 本轮涉及生产源码：RightWorkspacePanel、ProjectWorkspaceInspector 及 3 个 partial、RightTerrainInspector.Rows、RightTerrainInspector.EditTools；均已提交到 XYUI。
+- 仍待施工：XYL / XYR / XYS / XYV 的独立工作区属性组与容器语义分类及适用接入；其节点坐标、画布偏移、树缩进、数值输入内部 Padding、控件尺寸不得误作通用间距。
+- 验收状态：仅完成远端源码提交和文件级复核；尚无用户本地 Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 验收证据。不得标记 PASS。
