@@ -26,7 +26,7 @@ internal sealed partial class XylCompositePanel
     }
     private static Border Section(string title, Control? action, Control body)
     {
-        var head = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(6, 3) };
+        var head = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs) };
         head.Children.Add(new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center });
         if (action is not null) Place(head, 1, 0, action);
         return new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius,
@@ -34,7 +34,7 @@ internal sealed partial class XylCompositePanel
     }
     private Border Selectable(string[] path, Control content)
     {
-        var row = new Border { Child = content, Padding = new Thickness(6, 3), BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = EditorTheme.Border };
+        var row = new Border { Child = content, Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs), BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = EditorTheme.Border };
         row.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
         { if (e.GetCurrentPoint(row).Properties.IsLeftButtonPressed) Reveal(path); }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
         _selectionRows.Add((path, row)); return row;
