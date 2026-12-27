@@ -45,7 +45,7 @@ internal sealed partial class XyvPanel
         var icon = EditorIconGlyphs.Create(geometry, 14, EditorTheme.TextSub, 1.4);
         var button=new Button { Content=icon }; StyleButton(button);
         EditorToolStyles.TrackGlyph(button);
-        button.Padding=new Thickness(1); button.Height=23; button.MinWidth=0; button.MinHeight=0;
+        button.Padding=new Thickness(EditorSpacing.Micro); button.Height=23; button.MinWidth=0; button.MinHeight=0;
         button.Margin=new Thickness(0); button.HorizontalAlignment=HorizontalAlignment.Stretch;
         button.HorizontalContentAlignment=HorizontalAlignment.Center;
         button.VerticalContentAlignment=VerticalAlignment.Center;
