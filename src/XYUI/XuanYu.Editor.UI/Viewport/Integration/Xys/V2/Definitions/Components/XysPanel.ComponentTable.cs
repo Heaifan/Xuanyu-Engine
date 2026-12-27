@@ -11,7 +11,7 @@ internal sealed partial class XysPanel
 {
     private Control ComponentObjectHead(JsonObject component, int count)
     {
-        var crumb = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var crumb = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Md };
         foreach (string label in new[] { "XYS", "组件库", ResourceName(component) })
         {
             if (crumb.Children.Count > 0) crumb.Children.Add(LeftSvgIcon.Create("Controls/chevron-right", 12));
@@ -19,20 +19,20 @@ internal sealed partial class XysPanel
         }
         var icon = new Border { Width = 40, Height = 40, CornerRadius = EditorControlStyles.Radius,
             Background = EditorTheme.AccentSoft, Child = PropertyGlyph("Types/blocks", 20) };
-        var name = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
+        var name = new StackPanel { Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
         name.Children.Add(PropertyText(ResourceName(component), 20, EditorTheme.TextMain, true));
-        var line = new Grid { ColumnDefinitions = new("40,*,Auto"), ColumnSpacing = 12, Height = 48 };
+        var line = new Grid { ColumnDefinitions = new("40,*,Auto"), ColumnSpacing = EditorSpacing.Lg, Height = 48 };
         Place(line, icon, 0); Place(line, name, 0, 1);
         Place(line, PropertyText($"{count} 个属性引用", 12, EditorTheme.Accent), 0, 2);
-        var content = new StackPanel { Spacing = 10, Children = { crumb, line } };
+        var content = new StackPanel { Spacing = EditorSpacing.Lg, Children = { crumb, line } };
         return new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,0,0,1),
-            Padding = new Thickness(0,0,0,12), Child = content };
+            Padding = new Thickness(0,0,0,EditorSpacing.Lg), Child = content };
     }
     private Control ComponentTableTools()
     {
-        var bar = new WrapPanel { Margin = new Thickness(12, 12, 12, 10) };
+        var bar = new WrapPanel { Margin = new Thickness(EditorSpacing.Lg) };
         var add = LabeledCommand("添加属性", EditorIconPaths.Add, AddV2Property);
-        add.Margin = new Thickness(0, 0, 6, 0); bar.Children.Add(add);
+        add.Margin = new Thickness(0, 0, EditorSpacing.Sm, 0); bar.Children.Add(add);
         foreach (var (tip, path, action) in new (string, string, Action)[]
         {
             ("上移", EditorSelectionGlyphs.ArrowUp, () => MoveV2Property(-1)),
@@ -41,7 +41,7 @@ internal sealed partial class XysPanel
         })
         {
             var button = IconCommand(tip, path, action);
-            button.Margin = new Thickness(0, 0, 4, 0); bar.Children.Add(button);
+            button.Margin = new Thickness(0, 0, EditorSpacing.Xs, 0); bar.Children.Add(button);
         }
         return bar;
     }
@@ -50,7 +50,7 @@ internal sealed partial class XysPanel
         bool selected = _field == id, overridden = use.ContainsKey("default");
         var value = overridden ? use["default"] : definition["default"];
         var button = Command("", () => { _field = id; Refresh(false); NavigateSource(); }, id);
-        button.Height = 28; button.Padding = new Thickness(0); button.Margin = new Thickness(8, 5);
+        button.Height = 28; button.Padding = new Thickness(0); button.Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Sm);
         button.HorizontalAlignment = HorizontalAlignment.Stretch;
         button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.Content = ComponentColumns([ResourceName(definition) + (overridden ? " *" : ""),
@@ -66,8 +66,8 @@ internal sealed partial class XysPanel
     private static Control ComponentColumns(string[] values, bool selected, bool header)
     {
         // 表头与行内容使用相同有效宽度，选中边框不改变列位置。
-        var grid = new Grid { ColumnDefinitions = new("1.15*,*,1.05*"), ColumnSpacing = 6,
-            Margin = header ? new Thickness(16,0,16,0) : new Thickness(7,0,7,0) };
+        var grid = new Grid { ColumnDefinitions = new("1.15*,*,1.05*"), ColumnSpacing = EditorSpacing.Sm,
+            Margin = header ? new Thickness(EditorSpacing.Xl,0,EditorSpacing.Xl,0) : new Thickness(EditorSpacing.Md,0,EditorSpacing.Md,0) };
         for (int i = 0; i < values.Length; i++)
         {
             var text = PropertyText(values[i], header ? 12 : 13,
