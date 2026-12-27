@@ -9,7 +9,7 @@ internal sealed partial class XylPanel
     private Grid _workspaceColumns = null!;
     private Control BuildWorkspaceToolbar()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
         string[] names = ["对象", "模型", "实验"];
         string[] glyphs = [EditorIconPaths.ObjectWorkspace, EditorIconPaths.MathModel, EditorIconPaths.ExperimentWorkspace];
         for (int i = 0; i < names.Length; i++)
