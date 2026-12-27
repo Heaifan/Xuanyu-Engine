@@ -40,11 +40,11 @@ internal sealed partial class XysPanel
                 var name = (Control)row.Content!; row.Content = null;
                 row.Content = assemblyColumns ? AssemblyColumns(name, node.Value, node.Origin) : EntityColumns(name, node.Value, node.Origin);
                 row.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
-                row.BorderThickness = new Thickness(1); row.Margin = new Thickness(4, 0);
-                row.Padding = new Thickness(4, 0);
+                row.BorderThickness = new Thickness(1); row.Margin = new Thickness(EditorSpacing.Xs, 0);
+                row.Padding = new Thickness(EditorSpacing.Xs, 0);
             }
             if (ReferenceEquals(host, _resources))
-            { row.BorderThickness = new Thickness(1); row.Margin = new Thickness(4,0,4,0); }
+            { row.BorderThickness = new Thickness(1); row.Margin = new Thickness(EditorSpacing.Xs,0,EditorSpacing.Xs,0); }
             if (node.Menu is not null) row.ContextMenu = node.Menu();
             row.ExpandRequested += () => { if (!folded.Add(node.Key)) folded.Remove(node.Key); Paint(); };
             row.Click += (_, _) => { selected = node.Key; node.Select(); Paint(); };
