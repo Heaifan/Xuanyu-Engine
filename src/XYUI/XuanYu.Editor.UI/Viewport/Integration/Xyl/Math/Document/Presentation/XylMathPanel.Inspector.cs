@@ -12,7 +12,7 @@ internal sealed partial class XylMathPanel
     private readonly StackPanel _mathInspector = EditorInspectorStyles.CreateBody();
     private Func<bool>? _inspectorPending;
     private Action? _commitInspector;
-    private Control BuildMathInspector() => XylWorkspaceVisuals.Pane("属性检查器", "Types/code",
+    private Control BuildMathInspector() => XylWorkspaceVisuals.Pane("属性检查器", "Types/data",
         EditorInspectorStyles.Scroll(_mathInspector), XylExperimentPalette.Model);
 
     private void UpdateMathInspector()
@@ -44,7 +44,7 @@ internal sealed partial class XylMathPanel
             };
         _commitInspector = Commit;
         _inspectorPending = () => value.Text != row.Expression || unit.Text != row.Unit || description.Text != row.Description;
-        var fields = new StackPanel { Margin = new Thickness(EditorSpacing.InspectorPadding), Spacing = EditorSpacing.InspectorRowGap, Children =
+        var fields = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Children =
         {
             new TextBlock { Text = input ? "默认值" : "表达式" },
             input && !row.IsBoolean ? EditorNumericSteps.Typed(value, "Float64", row.Unit, null) : value,
@@ -53,8 +53,7 @@ internal sealed partial class XylMathPanel
         }};
         if (!input) fields.Children.Add(GraphButton("公式编辑器", () => EditFormula(row)));
         fields.Children.Add(GraphButton("单位选择", () => EditUnit(row)));
-        var group = new XuanYu.Editor.UI.Right.RightPropertyGroup("参数与说明");
-        group.AddControl(fields);
+        var group = XylWorkspaceVisuals.InspectorGroup("参数与说明", fields);
         _mathInspector.Children.Add(group);
     }
 }
