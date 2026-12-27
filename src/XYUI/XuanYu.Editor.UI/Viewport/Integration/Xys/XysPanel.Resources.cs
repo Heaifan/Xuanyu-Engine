@@ -55,7 +55,7 @@ internal sealed partial class XysPanel
         }
         var name = new TextBox { Text = section switch { "types" => "新类型", "components" => "新组件", "templates" => composite ? "新复合模板" : "新基础模板", _ => throw new InvalidOperationException("未知资源类别。") }, MinWidth = 230 };
         var kind = new ComboBox { ItemsSource = new[] { "枚举（Enum）", "结构体（Struct）" }, SelectedIndex = 0 };
-        var body = new StackPanel { Spacing = 5, Children = { Hint("名称"), name } };
+        var body = new StackPanel { Spacing = EditorSpacing.Sm, Children = { Hint("名称"), name } };
         if (section == "types") { body.Children.Add(Hint("类型种类")); body.Children.Add(kind); }
         if (composite) body.Children.Add(Hint("创建后进入组合结构，添加首个成员后自动归入复合模板目录。"));
         if (note is not null) body.Children.Add(Hint(note));
