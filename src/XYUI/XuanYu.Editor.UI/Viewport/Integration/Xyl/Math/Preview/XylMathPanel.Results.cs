@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylMathPanel
 {
-    private readonly StackPanel _resultRows = new() { Margin = new Thickness(6, 0, 6, 4) };
+    private readonly StackPanel _resultRows = new() { Margin = new Thickness(EditorSpacing.Sm, 0, EditorSpacing.Sm, EditorSpacing.Xs) };
     private readonly Dictionary<string, string> _graphValues = new(StringComparer.Ordinal);
     private Control BuildResults()
     {
@@ -63,12 +63,12 @@ internal sealed partial class XylMathPanel
     private void AddResultRow(string name, string value, string unit, string type, XylMathNodeKind? kind)
     {
         bool header = kind is null, output = kind == XylMathNodeKind.Output;
-        var row = new Grid { ColumnDefinitions = new("1.1*,1*,0.7*,92"), ColumnSpacing = 8, MinHeight = 24 };
+        var row = new Grid { ColumnDefinitions = new("1.1*,1*,0.7*,92"), ColumnSpacing = EditorSpacing.Md, MinHeight = 24 };
         string[] cells = [name, value, unit.Length == 0 ? "—" : unit, type];
         for (int i = 0; i < cells.Length; i++)
         {
             var text = new TextBlock { Text = cells[i], FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis,
-                Margin = new Thickness(6, 0), VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(EditorSpacing.Sm, 0), VerticalAlignment = VerticalAlignment.Center,
                 TextAlignment = i == 1 ? TextAlignment.Right : TextAlignment.Left,
                 FontWeight = header || output && i < 2 ? FontWeight.SemiBold : FontWeight.Normal,
                 Foreground = i == 3 && kind is { } k ? XylMathNodePalette.For(k).Accent : i >= 2 ? EditorTheme.TextSub : EditorTheme.TextMain };
