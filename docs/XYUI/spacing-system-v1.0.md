@@ -190,3 +190,14 @@ Xxxl, Huge, XHuge, XXHuge, XXXHuge
 - 不给 `RightWorkspacePanel.CreateBody()` 增加 GroupGap。
 - 后续若要统一，必须先将属性组间距所有权迁移到单一父容器，并逐一处理嵌套编辑器，保证每对相邻组只贡献一次间距。
 - 此项属于已定位、待迁移的公共容器债务，不标记为已修复。
+
+## 13. 公共 Inspector / Project / Terrain 生产接入记录
+
+本节为第 12 节“实施前审计”的后续实施结果；如第 12 节与本节的状态描述不同，以本节当前实施记录为准。
+
+- `EditorInspectorStyles.GroupStack` 作为嵌套属性组容器入口，统一使用 `InspectorGroupGap`。
+- `RightWorkspacePanel` 混合承载对象头、编辑器和属性组，不得对整个根 StackPanel 直接设置 GroupGap。根 Spacing 保持 0；只有 `RightPropertyGroup` 通过上下各 `GroupGap / 2` 参与组间距，左右使用 `InspectorPadding`。
+- `ProjectWorkspaceInspector` 的直接子项统一经过 `AddBody`；属性组采用相同的左右 Padding 与上下半间距，说明文本及对象头不套用属性组间距。
+- `RightTerrainInspector` 的普通属性组和笔刷设置组统一通过 `AddGroupControl`；属性组外部间距复用公共 Token，组内数据行和输入控件几何不变。
+- 本次迁移只覆盖已列明的调用点，不代表 XYL、XYR、XYS、XYV 全部完成；其他工作域仍需分类后接入。
+- 源码已提交，Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收仍待用户本地执行并提供证据。
