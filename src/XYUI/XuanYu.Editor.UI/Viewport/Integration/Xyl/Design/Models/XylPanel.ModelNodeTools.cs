@@ -13,11 +13,11 @@ internal sealed partial class XylPanel
         var edit = NodeToolGroup();
         edit.Children.Add(NodeCommand("输入", "添加输入参数", EditorIconPaths.AddInput, () => Run(() => { RequireClean(); AddDefaultParameter(); })));
         edit.Children.Add(NodeCommand("输出", "添加输出表达式", EditorIconPaths.AddOutput, () => Run(() => { RequireClean(); AddDefaultOutput(); })));
-        edit.Children.Add(NodeIcon("自动布局", "M1 2 H6 V6 H1 Z M1 10 H6 V14 H1 Z M10 6 H15 V10 H10 Z M6 4 H8 V12 H6 M8 8 H10", () =>
+        edit.Children.Add(NodeIcon("自动布局", EditorIconPaths.AutoLayout, () =>
         { _nodePositions.Clear(); RefreshNodePreview(); _nodeCanvas.FitAll(); }));
         edit.Children.Add(EditorContainerLayout.Divider()); bar.Children.Add(edit);
         var view = NodeToolGroup();
-        view.Children.Add(NodeIcon("适应视图 · Home", "M1 6 V1 H6 M10 1 H15 V6 M15 10 V15 H10 M6 15 H1 V10", _nodeCanvas.FitAll));
+        view.Children.Add(NodeIcon("适应视图 · Home", EditorIconPaths.FitView, _nodeCanvas.FitAll));
         var actualSize = EditorPropertyChoices.Button("1:1", "实际大小", _nodeCanvas.ResetZoom);
         actualSize.Height = actualSize.MinHeight = 28; view.Children.Add(actualSize);
         view.Children.Add(NodeIcon("缩小", EditorIconPaths.Minus, () => _nodeCanvas.ZoomBy(1 / 1.2)));
@@ -46,7 +46,7 @@ internal sealed partial class XylPanel
     {
         var button = EditorPropertyChoices.Button("", tip, action);
         button.Width = button.Height = button.MinHeight = 28; button.Padding = new Thickness(4, 0);
-        var icon = EditorIconGlyphs.Create(geometry, 16, button.Foreground);
+        var icon = EditorIconGlyphs.Create(geometry, 12, button.Foreground, 0.9);
         button.Content = icon;
         EditorToolStyles.TrackGlyph(button);
         Avalonia.Automation.AutomationProperties.SetName(button, tip); return button;
