@@ -24,7 +24,7 @@ internal sealed partial class XylMathPanel
         Tool("撤销", EditorIconPaths.Undo, () => History(false));
         Tool("重做", EditorIconPaths.Redo, () => History(true));
         Tool("检查模型", EditorIconPaths.Check, Evaluate);
-        tools.Children.Add(EditorContainerLayout.Divider());
+        tools.Children.Add(EditorContainerLayout.ToolbarDivider());
         _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => Run(() => SwitchGraph(false)));
         _graphMode = XylWorkspaceVisuals.ModeButton("节点", () => Run(() => SwitchGraph(true)));
         tools.Children.Add(_tableMode); tools.Children.Add(_graphMode);
