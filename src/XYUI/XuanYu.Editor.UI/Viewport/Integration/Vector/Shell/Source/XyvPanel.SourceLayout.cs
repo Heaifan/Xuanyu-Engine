@@ -9,7 +9,7 @@ internal sealed partial class XyvPanel
 {
     private bool _sourceOpen;
     private readonly Button _sourceToggle = new() { Content = "SVG 源码" };
-    private readonly StackPanel _viewCommands = new() { Orientation = Orientation.Horizontal, Spacing = 2 };
+    private readonly StackPanel _viewCommands = new() { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Micro };
     private readonly Grid _sourceWorkspace = new() { ColumnDefinitions = new("*,0,0") };
     private readonly Grid _canvasArea = new() { ColumnDefinitions = new("46,*") };
     private readonly GridSplitter _sourceSplit = Split(GridResizeDirection.Columns);
@@ -20,7 +20,7 @@ internal sealed partial class XyvPanel
         var layout = new Grid { RowDefinitions = new("26,*,30") };
         Place(layout, BuildCanvasHeader(), 0);
         Place(_canvasArea, new Border { Background = EditorTheme.PanelHeaderBg,
-            Padding = new Thickness(4, 4), Child = new ScrollViewer { Content = _drawing, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled } }, 0);
+            Padding = new Thickness(EditorSpacing.Xs), Child = new ScrollViewer { Content = _drawing, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled } }, 0);
         Place(_canvasArea, BuildCanvasViewport(), 0, 1);
         _sourceArea = BuildSourceModes();
         Place(_sourceWorkspace, _canvasArea, 0);
@@ -35,7 +35,7 @@ internal sealed partial class XyvPanel
     {
         var row = new Grid { ColumnDefinitions = new("Auto,*,Auto") };
         Place(row, WorkspacePanelHeader.CreateLabel("SVG 文档 · 画布"), 0);
-        row.Children[0].Margin = new Thickness(8, 0, 4, 0);
+        row.Children[0].Margin = new Thickness(EditorSpacing.Md, 0, EditorSpacing.Xs, 0);
         StyleButton(_sourceToggle); _sourceToggle.Height = 24;
         _sourceToggle.HorizontalAlignment = HorizontalAlignment.Left;
         _sourceToggle.Click += (_, _) => { _sourceOpen = !_sourceOpen; UpdateSourceView(); if(_sourceOpen && _editingSource) _source.Focus(); };
