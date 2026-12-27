@@ -11,7 +11,7 @@ internal sealed partial class XyvPanel
     private sealed record ClipChoice(int Index,string Label) { public override string ToString()=>Label; }
     private Control BuildReferenceOptions()
     {
-        var body=new StackPanel { Spacing=4 };
+        var body=new StackPanel { Spacing=EditorSpacing.Xs };
         var form=RightRepresentationEditor.FormBody();
         form.Children.Add(RightRepresentationEditor.Field("裁剪对象",_clipTarget));
         form.Children.Add(RightRepresentationEditor.Field("动画倍速",_clockSpeed));
