@@ -22,10 +22,7 @@ internal sealed partial class XylMathPanel
     private Button GraphButton(string text, Action action) => EditorPropertyChoices.Button(text, text, () => Run(action));
     private Button GraphButton(string text, string geometry, Action action, bool toolbar = false)
     {
-        var button = new Button();
-        EditorToolStyles.Configure(button, text, geometry, toolbar: toolbar);
-        button.Click += (_, _) => Run(action);
-        return button;
+        return XylWorkspaceVisuals.Command(text, geometry, () => Run(action), toolbar);
     }
     private void SwitchGraph(bool nodes)
     {
@@ -47,7 +44,7 @@ internal sealed partial class XylMathPanel
         tools.Children.Add(GraphButton("添加引用", EditorIconPaths.Reference, AddSelectedReference, toolbar: true));
         tools.Children.Add(GraphButton("添加输出", EditorIconPaths.AddOutput, AddGraphOutput, toolbar: true));
         tools.Children.Add(GraphButton("适应", EditorIconPaths.FitView, _graphCanvas.FitAll, toolbar: true));
-        tools.Children.Add(GraphButton("1:1", _graphCanvas.ResetZoom));
+        tools.Children.Add(XylWorkspaceVisuals.ModeButton("1:1", () => Run(_graphCanvas.ResetZoom)));
         tools.Children.Add(GraphButton("布局", EditorIconPaths.AutoLayout, ApplyAutoLayout, toolbar: true));
         AddGraphToggle(tools, "网格", _graphCanvas.ToggleGrid, () => _graphCanvas.GridVisible);
         AddGraphToggle(tools, "吸附", () => _snapGraph = !_snapGraph, () => _snapGraph);
