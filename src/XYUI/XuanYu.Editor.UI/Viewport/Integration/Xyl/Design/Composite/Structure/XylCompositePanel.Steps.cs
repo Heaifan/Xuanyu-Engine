@@ -11,7 +11,7 @@ internal sealed partial class XylCompositePanel
         for (int i = 0; i < Definition.Steps.Count; i++)
         {
             var step = Definition.Steps[i]; var model = _models[step.Id];
-            var card = new StackPanel { Spacing = 3, Margin = new Avalonia.Thickness(4) };
+            var card = new StackPanel { Spacing = EditorSpacing.Micro, Margin = new Avalonia.Thickness(EditorSpacing.Xs) };
             string[] path = ["steps", i.ToString()];
             card.Children.Add(Selectable([..path, "name"], Row(step.Name, Button("移除", () => RemoveStep(step.Id)))));
             if (step.InlineFormula is { } formula)
@@ -29,7 +29,7 @@ internal sealed partial class XylCompositePanel
                         Button("断开", () => Disconnect(step.Id, parameter.Name)))));
             }
             foreach (var output in model.OutputPorts)
-                card.Children.Add(new TextBlock { Text = $"输出 · {output.Name}  ({(output.IsBoolean ? "boolean" : "float64")})", Margin = new Avalonia.Thickness(8, 0) });
+                card.Children.Add(new TextBlock { Text = $"输出 · {output.Name}  ({(output.IsBoolean ? "boolean" : "float64")})", Margin = new Avalonia.Thickness(EditorSpacing.Md, 0) });
             string kind = step.InlineFormula is null ? "子模型实例 " : "自由公式 ";
             body.Children.Add(Section(kind + (i + 1), null, card));
         }
