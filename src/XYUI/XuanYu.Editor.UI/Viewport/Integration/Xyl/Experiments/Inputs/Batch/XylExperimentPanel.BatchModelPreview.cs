@@ -12,7 +12,7 @@ internal sealed partial class XylExperimentPanel
 {
     private Control BuildBatchModelPreview(XylExperimentModelEntry item)
     {
-        var body = new StackPanel { Spacing = 8, Children = { BatchHeading("模型"), Label("模型名称：" + item.Name),
+        var body = new StackPanel { Spacing = EditorSpacing.Md, Children = { BatchHeading("模型"), Label("模型名称：" + item.Name),
             FormulaPreview(item), Label("输入：" + string.Join("、", item.Model.Parameters.Select(p => p.Name))),
             Label("输出：" + string.Join("、", item.Model.OutputPorts.Select(p => p.Name))), BatchHeading("结果 · 上次运行") } };
         if (_session.Result is not { } result || _session.ResultState is not { } state)
