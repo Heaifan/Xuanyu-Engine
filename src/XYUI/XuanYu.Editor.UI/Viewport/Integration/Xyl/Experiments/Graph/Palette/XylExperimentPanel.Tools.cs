@@ -12,9 +12,9 @@ internal sealed partial class XylExperimentPanel
     private Control BuildTools()
     {
         var bar = Line(); bar.Spacing = EditorSpacing.Xs;
-        bar.Children.Add(ExperimentTool("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), toolbar: true));
-        bar.Children.Add(ExperimentTool("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), toolbar: true));
-        bar.Children.Add(ExperimentTool("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), toolbar: true));
+        bar.Children.Add(XylWorkspaceVisuals.Command("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), true, "新建"));
+        bar.Children.Add(XylWorkspaceVisuals.Command("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), true, "保存"));
+        bar.Children.Add(XylWorkspaceVisuals.Command("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), true));
         bar.Children.Add(ExperimentTool("导入实验工程 JSON / ZIP", EditorIconPaths.Import, ImportExperimentProject, toolbar: true));
         bar.Children.Add(ExperimentTool("导出实验工程 JSON / ZIP", EditorIconPaths.Export, ExportExperimentProject, toolbar: true));
         bar.Children.Add(EditorContainerLayout.Divider());
@@ -22,13 +22,13 @@ internal sealed partial class XylExperimentPanel
         bar.Children.Add(ExperimentTool("模型", EditorIconPaths.Add, () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent));
         bar.Children.Add(ExperimentTool("添加选中项", "M2 3 H7 L9 5 H14 V13 H2 Z M8 6 V12 M5 9 H11", () => Run(AddSelected)));
         bar.Children.Add(EditorContainerLayout.Divider());
-        bar.Children.Add(ExperimentTool("撤销", EditorIconPaths.Undo, () => Run(() => Edit(() => _session.History(false))), toolbar: true));
-        bar.Children.Add(ExperimentTool("重做", EditorIconPaths.Redo, () => Run(() => Edit(() => _session.History(true))), toolbar: true));
+        bar.Children.Add(XylWorkspaceVisuals.Command("撤销", EditorIconPaths.Undo, () => Run(() => Edit(() => _session.History(false)))));
+        bar.Children.Add(XylWorkspaceVisuals.Command("重做", EditorIconPaths.Redo, () => Run(() => Edit(() => _session.History(true)))));
         bar.Children.Add(EditorContainerLayout.Divider());
         bar.Children.Add(ExperimentTool("运行", EditorIconPaths.Play, Start, accent: XylExperimentPalette.Experiment.Accent));
         bar.Children.Add(ExperimentTool("取消", EditorIconPaths.Stop, () => _running?.Cancel()));
         bar.Children.Add(EditorContainerLayout.Divider());
-        _tableMode = ButtonFor("表格", () => SwitchNodes(false)); _nodeMode = ButtonFor("网格", () => SwitchNodes(true));
+        _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => SwitchNodes(false)); _nodeMode = XylWorkspaceVisuals.ModeButton("网格", () => SwitchNodes(true));
         _tableMode.Height = _tableMode.MinHeight = _nodeMode.Height = _nodeMode.MinHeight = 28;
         bar.Children.Add(_tableMode); bar.Children.Add(_nodeMode); TopToolRow.Paint(_tableMode, true);
         return bar;
