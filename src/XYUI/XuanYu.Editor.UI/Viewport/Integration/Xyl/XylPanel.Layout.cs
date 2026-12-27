@@ -12,14 +12,13 @@ internal sealed partial class XylPanel
     private Control BuildToolbar()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
-        void Tool(string label, string icon, Action action)
+        void Tool(string label, string icon, Action action, bool labeled = false, string? shortLabel = null)
         {
-            var button = new Button(); EditorToolStyles.Configure(button, label, icon, toolbar: true);
-            button.Click += (_, _) => Run(action); bar.Children.Add(button);
+            bar.Children.Add(XylWorkspaceVisuals.Command(label, icon, () => Run(action), labeled, shortLabel));
         }
-        Tool("新建模型", EditorIconPaths.NewFile, NewUnifiedModel);
-        Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => SaveModel());
-        Tool("另存为", EditorIconPaths.SaveAs, () => SaveModel(true));
+        Tool("新建模型", EditorIconPaths.NewFile, NewUnifiedModel, true, "新建");
+        Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => SaveModel(), true, "保存");
+        Tool("另存为", EditorIconPaths.SaveAs, () => SaveModel(true), true);
         Tool("放弃草稿", EditorIconPaths.Close, () => Refresh(true));
         Tool("撤销", EditorIconPaths.Undo, () => History(false));
         Tool("重做", EditorIconPaths.Redo, () => History(true));
