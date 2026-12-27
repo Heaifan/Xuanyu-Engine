@@ -33,7 +33,7 @@ internal sealed partial class XyrWorkflowPanel
         SetExpanded(_expandedModels.Contains(step.Id));
         toggle.Click += (_, _) => Run(() => { FlushInline(); SetExpanded(!detail.IsVisible); });
         Place(row, toggle, 5);
-        return new StackPanel { Spacing = 2, Children = { border, detail } };
+        return new StackPanel { Spacing = EditorSpacing.Micro, Children = { border, detail } };
     }
 
     private Control BuildModelRowDetails(XyrWorkflowStep step, XyrWorkflowInstruction instruction, int depth)
@@ -57,7 +57,7 @@ internal sealed partial class XyrWorkflowPanel
         body.Children.Add(new Border { Height = 1, Background = EditorTheme.Border });
         body.Children.Add(BuildCompactModelPorts(step, instruction, true));
         return new Border { Child = body, BorderBrush = ModelColor, BorderThickness = new Thickness(1, 0, 0, 0),
-            Padding = new Thickness(6, 2), Margin = BindingDetailsMargin(depth) };
+            Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro), Margin = BindingDetailsMargin(depth) };
     }
 
     private static Control ModelRowLine(string label, string value, IBrush color)
