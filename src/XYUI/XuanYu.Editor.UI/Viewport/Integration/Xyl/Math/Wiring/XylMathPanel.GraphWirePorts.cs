@@ -61,7 +61,8 @@ internal sealed partial class XylMathPanel
         var socket = new Border { Width = 14, Height = 18, Background = Brushes.Transparent,
             HorizontalAlignment = port < 0 ? HorizontalAlignment.Right : HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, y - 9, 0, 0),
-            Child = new Avalonia.Controls.Shapes.Ellipse { Width = 8, Height = 8, Fill = XylMathNodePalette.For(node.Kind).Accent,
+            Child = new Avalonia.Controls.Shapes.Ellipse { Width = 8, Height = 8, Fill = port < 0 ? XylMathNodePalette.For(node.Kind).Accent : EditorTheme.PanelBg,
+                Stroke = XylMathNodePalette.For(node.Kind).Accent, StrokeThickness = 1.5,
                 HorizontalAlignment = port < 0 ? HorizontalAlignment.Right : HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false } };
         ToolTip.SetTip(socket, port < 0 ? "拖动输出：" + node.Name : "连接输入：" + _wirePorts[node][port].Label);
