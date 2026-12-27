@@ -25,13 +25,13 @@ internal sealed partial class XysPanel
             "选择表格中的项目，在右侧编辑；支持复制、排序和删除。");
         note.Margin = new Thickness(12,8,12,10); note.FontSize = 11; body.Children.Add(note);
         var card = PropertyCard(isEnum ? "枚举定义" : "结构体定义", "type.definition", body);
-        card.Margin = new Thickness(0,16,0,16); _rows.Children.Add(card);
+        card.Margin = new Thickness(0,EditorSpacing.Xl,0,EditorSpacing.Xl); _rows.Children.Add(card);
         _rows.Children.Add(LabeledCommand("重命名类型", "M2 11 L10 3 13 6 5 14 H2 Z M8 5 L11 8", () => ResourceName("types", _resource)));
         _rows.Children.Add(PropertyNote(isEnum ? "枚举值必须唯一；成员 ID 用于引用。" : "结构体字段可引用基础类型或其他合法的自定义类型。"));
     }
     private Control ValueTypeHead(JsonObject type, bool isEnum, int count)
     {
-        var crumb = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var crumb = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Md };
         foreach (string label in new[] { "XYS", "值类型", ResourceName(type) })
         {
             if (crumb.Children.Count > 0) crumb.Children.Add(LeftSvgIcon.Create("Controls/chevron-right", 12));
@@ -40,29 +40,29 @@ internal sealed partial class XysPanel
         var glyph = ToolGlyph(isEnum ? "M2 3 H4 M7 3 H14 M2 8 H4 M7 8 H14 M2 13 H4 M7 13 H14" : "M6 2 H4 V6 L2 8 4 10 V14 H6 M10 2 H12 V6 L14 8 12 10 V14 H10");
         glyph.Stroke = EditorTheme.Accent; glyph.Width = glyph.Height = 20;
         var icon = new Border { Width = 40, Height = 40, CornerRadius = EditorControlStyles.Radius, Background = EditorTheme.AccentSoft, Child = glyph };
-        var name = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center, Children = {
+        var name = new StackPanel { Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center, Children = {
             PropertyText(ResourceName(type), 20, EditorTheme.TextMain, true) } };
-        var meta = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center, Children = {
+        var meta = new StackPanel { Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center, Children = {
             PropertyText(isEnum ? "枚举（Enum）" : "结构体（Struct）", 12, EditorTheme.Accent),
             PropertyText($"{count} 个{(isEnum ? "成员" : "字段")}", 11, EditorTheme.TextSub) } };
         foreach (var child in meta.Children.OfType<TextBlock>()) child.TextAlignment = TextAlignment.Right;
-        var line = new Grid { ColumnDefinitions = new("40,*,Auto"), ColumnSpacing = 12, Height = 48 };
+        var line = new Grid { ColumnDefinitions = new("40,*,Auto"), ColumnSpacing = EditorSpacing.Lg, Height = 48 };
         Place(line, icon, 0); Place(line, name, 0, 1); Place(line, meta, 0, 2);
-        return new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,0,0,1), Padding = new Thickness(0,0,0,12),
-            Child = new StackPanel { Spacing = 10, Children = { crumb, line } } };
+        return new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,0,0,1), Padding = new Thickness(0,0,0,EditorSpacing.Lg),
+            Child = new StackPanel { Spacing = EditorSpacing.Lg, Children = { crumb, line } } };
     }
     private Control ValueTypeTools(bool isEnum)
     {
-        var bar = new WrapPanel { Margin = new Thickness(12,12,12,10) };
+        var bar = new WrapPanel { Margin = new Thickness(EditorSpacing.Lg) };
         var add = LabeledCommand(isEnum ? "添加成员" : "添加字段", "M8 2 V14 M2 8 H14", AddEntry);
-        add.Margin = new Thickness(0,0,6,0); bar.Children.Add(add);
+        add.Margin = new Thickness(0,0,EditorSpacing.Sm,0); bar.Children.Add(add);
         foreach (var (tip, path, action) in new (string, string, Action)[] {
             ("编辑", "M2 11 L10 3 13 6 5 14 H2 Z M8 5 L11 8", EditEntry),
             ("上移", "M8 14 V2 M3 7 L8 2 13 7", () => MoveEntry(-1)),
             ("下移", "M8 2 V14 M3 9 L8 14 13 9", () => MoveEntry(1)),
             ("删除", "M3 7 H13 V9 H3 Z", DeleteEntry) })
         {
-            var button = IconCommand(tip, path, action); button.Margin = new Thickness(0,0,4,0); bar.Children.Add(button);
+            var button = IconCommand(tip, path, action); button.Margin = new Thickness(0,0,EditorSpacing.Xs,0); bar.Children.Add(button);
         }
         return bar;
     }
@@ -71,7 +71,7 @@ internal sealed partial class XysPanel
         string id = XysResourceEdits.Id(entry); bool selected = _field == id;
         void Select() { _field = id; Refresh(false); NavigateSource(); }
         var button = Command("", Select, id);
-        button.Height = 28; button.Margin = new Thickness(6,3); button.Padding = new Thickness(2,0);
+        button.Height = 28; button.Margin = new Thickness(EditorSpacing.Sm,EditorSpacing.Micro); button.Padding = new Thickness(EditorSpacing.Micro,0);
         button.HorizontalAlignment = HorizontalAlignment.Stretch; button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.Content = ComponentColumns(isEnum ? [ResourceName(entry), id, DisplayJson(entry["value"])] :
             [ResourceName(entry), DisplayJson(entry["type"]), DisplayJson(entry["default"])], selected, false);
