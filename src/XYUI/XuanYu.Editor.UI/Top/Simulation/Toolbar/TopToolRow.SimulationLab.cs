@@ -14,9 +14,9 @@ internal sealed partial class TopToolRow
     internal void BindSimulationLab(Action open, Action close, Action<int> navigate)
     {
         var labEntry = new Button { Content = new ToolBrandIcon(3) { Width = 20, Height = 22 },
-            Height = 28, MinHeight = 28, HorizontalAlignment = HorizontalAlignment.Stretch };
+            Height = 36, MinHeight = 36, HorizontalAlignment = HorizontalAlignment.Stretch };
         StyleButton(labEntry);
-        labEntry.Height = labEntry.MinHeight = 28;
+        labEntry.Height = labEntry.MinHeight = 36;
         ToolTip.SetTip(labEntry, "打开数学实验视图");
         labEntry.Click += (_, _) => open();
         _openSimulationLab = labEntry;
