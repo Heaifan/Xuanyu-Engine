@@ -80,7 +80,7 @@ internal sealed partial class TopToolRow : Border
     private static void AddUnavailable(StackPanel panel, params string[] labels) { foreach (string label in labels) Add(panel, label).IsVisible = false; }
     private static void Divide(StackPanel panel)
     {
-        var divider = EditorContainerLayout.Divider();
+        var divider = EditorContainerLayout.ToolbarDivider();
         panel.Children.Add(divider);
     }
 
