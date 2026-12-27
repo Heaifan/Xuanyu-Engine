@@ -52,7 +52,7 @@ internal sealed partial class XylExperimentPanel
                 VerticalAlignment = VerticalAlignment.Center }, 0, 0);
             Place(row, text, 0, 1); body.Children.Add(row);
         }
-        return new Border { Background = background, Padding = new Thickness(5, 3),
+        return new Border { Background = background, Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs),
             CornerRadius = EditorControlStyles.Radius, Child = body };
     }
     private string AssetPath(Guid id)
