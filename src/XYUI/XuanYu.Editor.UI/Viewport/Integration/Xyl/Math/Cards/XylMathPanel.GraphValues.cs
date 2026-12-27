@@ -54,7 +54,7 @@ internal sealed partial class XylMathPanel
     }
     private Control BuildProcessorValue(XylMathGraphNode node)
     {
-        var body = new Grid { RowDefinitions = new($"{GraphExpressionHeight},{EditorSpacing.Xs},{GraphResultHeight},{EditorSpacing.Xs}"), Margin = new Thickness(8, 0) };
+        var body = new Grid { RowDefinitions = new($"{GraphExpressionHeight},{EditorSpacing.Xs},{GraphResultHeight},{EditorSpacing.Xs}"), Margin = new Thickness(EditorSpacing.Md, 0) };
         var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = EditorSpacing.Xs };
         var fx = GraphIcon("公式编辑器", EditorIconPaths.Formula, () => EditGraphNode(node)); fx.MinWidth = 0; fx.Padding = new Thickness(0);
         fx.Width = 28; fx.MinWidth = 28; fx.HorizontalAlignment = HorizontalAlignment.Stretch;
