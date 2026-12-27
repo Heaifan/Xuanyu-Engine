@@ -1831,3 +1831,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - XYR 专项结论：`BindingDetailsMargin(depth)`、拖拽提示负向 Margin 属于层级/覆盖定位；指令页签组 Spacing=0 是刻意贴合；StackPanel 2/3 DIP、Trace 行 5/2 DIP、Palette 行 2 DIP 属于需按实际组件层级映射的紧凑间隔候选；控件自身 Padding=0 保留其按钮几何职责。
 - XYS 专项结论：检查器已有语义令牌调用；值类型卡片存在 11/13 DIP 内边距、9 DIP 列间距等非尺度候选；图标 40 DIP、行高 48 DIP、控件高度等尺寸保持组件合同，不迁移。
 - 当前未对上述候选作批量源码替换。下一步先完成其他工作域与公共主题的上下文审计，再集中按语义角色实施，避免把节点坐标、树缩进或控件尺寸误改成普通间距。
+
+### 第二轮公共主题核查 | Editor UI 基础组件
+
+- 本轮新增核查：31 个公共主题/基础组件文件，103 条候选记录；累计 90 / 300 个文件、278 / 828 条记录完成上下文核对。
+- 已确认复用中的令牌入口：`EditorInspectorRows`、`EditorInspectorStyles`、`EditorContainerLayout`、`ResourceBrowserLayout`、`EditorToolStyles` 已有语义令牌调用，不另建局部尺度。
+- 需要映射的公共候选：公式编辑器 5/9 DIP 内部与列间距、单位选择器 3/5 DIP、搜索栏 1 DIP、选择弹窗 2/3 DIP、部分资产选择器 10 DIP，以及集合按钮 2 DIP 外边距。最终映射需结合对应布局密度，不作全局替换。
+- 明确保留的非间距职责：树控件模板列轨道/缩进、分割器负向光学补偿、数学公式指数/分数定位、搜索/按钮内部 Padding 与控件命中几何、Inspector 的零 Gap 容器（由子行自行管理间距）。
+- 本轮只完成源码上下文审计，没有修改这些公共组件的布局行为；待其他工作域完成分类后，按共享入口优先的顺序实施。
