@@ -13,11 +13,11 @@ internal sealed partial class XylExperimentPanel
     {
         _results.Children.Clear(); _resultTools.Content = null;
         if (_session.Result is not { } result || _session.ResultState is not { } state)
-        { _results.Children.Add(new Border { Margin = new Thickness(8), Padding = new Thickness(12),
+        { _results.Children.Add(new Border { Margin = new Thickness(EditorSpacing.Md), Padding = new Thickness(EditorSpacing.Lg),
             Background = XylExperimentPalette.Zebra, Child = Label("尚无实验结果 · 添加对象和模型后点击运行。\n如需调整输入，可展开模型卡片内的输入设置。") }); return; }
         int pages = Math.Max(1, (result.Samples.Count + PageSize - 1) / PageSize);
         _page = Math.Clamp(_page, 0, pages - 1);
-        var bar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(6, 2), ColumnSpacing = EditorSpacing.Sm };
+        var bar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro), ColumnSpacing = EditorSpacing.Sm };
         var summary = Line();
         var success = Label($"成功 {result.Samples.Count(s => s.Succeeded)}"); success.Foreground = XylExperimentPalette.Experiment.Accent;
         var failure = Label($"失败 {result.Samples.Count(s => !s.Succeeded)}");
@@ -58,7 +58,7 @@ internal sealed partial class XylExperimentPanel
             label.Foreground = ResultInk(i, values.Length, inputs, header, succeeded);
             if (header || i > 4 + inputs && i < values.Length - 1) label.FontWeight = FontWeight.SemiBold;
             ToolTip.SetTip(label, values[i]);
-            var cell = new Border { Child = label, Padding = new Thickness(8, 3), BorderBrush = XylExperimentPalette.GridLine,
+            var cell = new Border { Child = label, Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Xs), BorderBrush = XylExperimentPalette.GridLine,
                 BorderThickness = new Thickness(0, 0, 1, 0) };
             if (header && i >= 5 && i < values.Length - 1)
                 cell.Background = i < 5 + inputs ? XylExperimentPalette.Object.Header : XylExperimentPalette.Experiment.Header;
