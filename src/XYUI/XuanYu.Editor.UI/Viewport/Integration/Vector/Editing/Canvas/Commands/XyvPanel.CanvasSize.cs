@@ -12,7 +12,7 @@ internal sealed partial class XyvPanel
     {
         PrepareSourceEdit(); if (_animationMode) PauseAnimation();
         var box = _document.ViewBox;
-        var panel = new StackPanel { Spacing=6, Width=310 };
+        var panel = new StackPanel { Spacing=EditorSpacing.Sm, Width=310 };
         var values = new double[] { box.X, box.Y, box.Width, box.Height };
         var names = new[] { "原点 X", "原点 Y", "宽度", "高度" };
         var inputs = new TextBox[4];
@@ -35,7 +35,7 @@ internal sealed partial class XyvPanel
         var fit=new Button { Content="采用当前工作画布范围" }; StyleButton(fit); panel.Children.Add(fit);
         var apply=new Button { Content="应用尺寸" }; StyleButton(apply); TopToolRow.Paint(apply,true);
         var cancel=new Button { Content="取消" }; StyleButton(cancel);
-        var footer=new StackPanel { Orientation=Orientation.Horizontal,Spacing=6,HorizontalAlignment=HorizontalAlignment.Right,Children={cancel,apply} };
+        var footer=new StackPanel { Orientation=Orientation.Horizontal,Spacing=EditorSpacing.Sm,HorizontalAlignment=HorizontalAlignment.Right,Children={cancel,apply} };
         var dialog=new CenteredEditorDialog { Title="画布尺寸",Content=panel,Footer=footer };
         void Commit(float[] size)
         {
