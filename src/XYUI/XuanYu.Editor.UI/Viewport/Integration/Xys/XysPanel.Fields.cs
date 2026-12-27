@@ -10,7 +10,7 @@ internal sealed partial class XysPanel
     {
         _rows.Children.Clear(); var selected = Selected(root);
         _heading.IsVisible = false;
-        _rows.Margin = selected is not null ? new Thickness(15, 10, 15, 12) : new Thickness(0);
+        _rows.Margin = selected is not null ? new Thickness(EditorSpacing.Xl, EditorSpacing.Lg, EditorSpacing.Xl, EditorSpacing.Lg) : new Thickness(0);
         if (selected is null)
         {
             _emptyWorkspace.Content = BuildEmptyWorkspace();
