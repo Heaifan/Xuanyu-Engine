@@ -16,7 +16,7 @@ internal sealed partial class XylExperimentPanel
     {
         RequireExperimentIdle();
         var commands = _commands ?? throw new InvalidOperationException("请先打开项目。");
-        var list = new StackPanel { Spacing = 6, Width = 480 };
+        var list = new StackPanel { Spacing = EditorSpacing.Sm, Width = 480 };
         var footer = ButtonFor("关闭", () => { });
         var dialog = new CenteredEditorDialog { Title = "实验历史记录", Content = list, Footer = footer };
         footer.Click += (_, _) => dialog.Hide();
@@ -49,7 +49,7 @@ internal sealed partial class XylExperimentPanel
                 string time = info.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss") ?? "时间未知（旧版结果）";
                 string summary = $"{time} · {(result.Cancelled ? "已取消" : "完成")} {result.Samples.Count}/{result.PlannedRuns} · 失败 {result.Samples.Count(s => !s.Succeeded)} · 种子 {result.Seed}";
                 list.Children.Add(new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-                    Padding = new Thickness(8), Child = new StackPanel { Spacing = 5,
+                    Padding = new Thickness(8), Child = new StackPanel { Spacing = EditorSpacing.Sm,
                         Children = { name, Label(summary), actions } } });
             }
         }
