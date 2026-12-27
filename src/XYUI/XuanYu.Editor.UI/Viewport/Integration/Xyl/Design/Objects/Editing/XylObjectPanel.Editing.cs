@@ -12,7 +12,7 @@ internal sealed partial class XylObjectPanel
         var box = new TextBox { Text = current(), MinWidth = 0, FontWeight = bold ? FontWeight.SemiBold : FontWeight.Normal };
         if (!inspector)
         {
-            box.Padding = new Thickness(4, 0); box.BorderThickness = EditorControlStyles.BorderThicknessNone;
+            box.Padding = new Thickness(EditorSpacing.Xs, 0); box.BorderThickness = EditorControlStyles.BorderThicknessNone;
             box.Background = Brushes.Transparent;
             foreach (var key in new[] { "TextControlBackground", "TextControlBackgroundPointerOver", "TextControlBackgroundFocused" }) box.Resources[key] = Brushes.Transparent;
         }
