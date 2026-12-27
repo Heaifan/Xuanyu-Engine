@@ -10,8 +10,8 @@ internal sealed partial class XyvPanel
     private Control BuildLayers()
     {
         var body = new Grid { RowDefinitions = new("26,*") }; Place(body,_layers,1);
-        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto,Auto,Auto,Auto,Auto"), Background = EditorTheme.PanelHeaderBg, ColumnSpacing = 4 };
-        var title = WorkspacePanelHeader.CreateLabel("图层"); title.Margin = new Thickness(8,0,0,0);
+        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto,Auto,Auto,Auto,Auto"), Background = EditorTheme.PanelHeaderBg, ColumnSpacing = EditorSpacing.Xs };
+        var title = WorkspacePanelHeader.CreateLabel("图层"); title.Margin = new Thickness(EditorSpacing.Md,0,0,0);
         title.Foreground=EditorTheme.TextMain; title.FontWeight=FontWeight.SemiBold; Place(header,title,0);
         var group = IconAction("组合选中图层",EditorIconPaths.Group,GroupSelected);
         var up = IconAction("上移一层",EditorSelectionGlyphs.ArrowUp,()=>MoveSelected(1));
@@ -28,7 +28,7 @@ internal sealed partial class XyvPanel
 
     private Button BuildLayerOverflow()
     {
-        var commands = new StackPanel { Spacing=2, MinWidth=136 };
+        var commands = new StackPanel { Spacing=EditorSpacing.Micro, MinWidth=136 };
         var flyout = new Flyout { Content=commands };
         void Item(string text,Action action)
         {
