@@ -10,7 +10,7 @@ internal sealed partial class XyvPanel
 {
     private static XyvDocument NewDocument() => XyvDocument.CreateBlank(XyvNativeScene.Compile);
     private readonly Grid _pageBar = new() { ColumnDefinitions = new("*,Auto") };
-    private readonly StackPanel _pageTabs = new() { Orientation=Orientation.Horizontal, Spacing=2 };
+    private readonly StackPanel _pageTabs = new() { Orientation=Orientation.Horizontal, Spacing=EditorSpacing.Micro };
     private readonly Button _removePage = new();
 
     private Control BuildPageTabs()
@@ -18,7 +18,7 @@ internal sealed partial class XyvPanel
         Place(_pageBar,new ScrollViewer { Content=_pageTabs,
             HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility=ScrollBarVisibility.Disabled },0);
-        var actions=new StackPanel { Orientation=Orientation.Horizontal, Spacing=2 };
+        var actions=new StackPanel { Orientation=Orientation.Horizontal, Spacing=EditorSpacing.Micro };
         actions.Children.Add(IconAction("添加页面", EditorIconPaths.Add, AddBlankPage)); Add(actions,"重命名",RenamePage);
         StyleButton(_removePage); _removePage.Content = EditorIconGlyphs.Create(EditorIconPaths.Delete, 14, EditorTheme.TextSub);
         EditorToolStyles.TrackGlyph(_removePage); ToolTip.SetTip(_removePage, "删除页面");
@@ -69,7 +69,7 @@ internal sealed partial class XyvPanel
         var save=EditorDialogChrome.ActionButton("确认",()=>Run(()=>
         { _pages.Rename(input.Text??""); flyout.Hide(); RefreshPageTabs(); }));
         var cancel=EditorDialogChrome.ActionButton("取消",()=>flyout.Hide());
-        flyout=new CenteredEditorDialog { Title="重命名页面", Content=new StackPanel { Spacing=4, Children={Hint("请输入新的页面名称。"),input} },
+        flyout=new CenteredEditorDialog { Title="重命名页面", Content=new StackPanel { Spacing=EditorSpacing.Xs, Children={Hint("请输入新的页面名称。"),input} },
             Footer=EditorDialogChrome.Actions(save,cancel) };
         flyout.ShowAt(_pageBar);
     }
