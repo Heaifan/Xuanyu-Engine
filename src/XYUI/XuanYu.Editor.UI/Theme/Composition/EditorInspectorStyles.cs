@@ -14,6 +14,18 @@ public static class EditorInspectorStyles
     public static StackPanel CreateBody() => new()
     { Spacing = 0, HorizontalAlignment = HorizontalAlignment.Stretch };
 
+    public static StackPanel GroupStack(params Control[] children)
+    {
+        var stack = new StackPanel { Spacing = GroupGap, HorizontalAlignment = HorizontalAlignment.Stretch };
+        foreach (var child in children)
+        {
+            if (child is Right.RightPropertyGroup group)
+                group.Margin = new Thickness(EditorSpacing.InspectorPadding, 0);
+            stack.Children.Add(child);
+        }
+        return stack;
+    }
+
     public static ScrollViewer Scroll(Control body) => new()
     {
         Content = body, HorizontalContentAlignment = HorizontalAlignment.Stretch,
