@@ -12,7 +12,7 @@ internal sealed partial class XyaPanel
 {
     private void ShowEmptyDetails()
     {
-        var body=new StackPanel { Spacing=10,Margin=new Thickness(16),VerticalAlignment=VerticalAlignment.Center };
+        var body=new StackPanel { Spacing=EditorSpacing.Lg,Margin=new Thickness(EditorSpacing.Xl),VerticalAlignment=VerticalAlignment.Center };
         body.Children.Add(new ToolBrandIcon(1) { Width=58,Height=66,HorizontalAlignment=HorizontalAlignment.Center });
         body.Children.Add(DetailNote("尚未选择资产",true));
         body.Children.Add(DetailNote("从左侧选择资源目录，再从资产列表选择图形查看详情。"));
@@ -30,12 +30,12 @@ internal sealed partial class XyaPanel
         try
         {
             var doc=new XyvDocument(XyvNativeScene.Compile); _library.OpenAsset(path,doc);
-            body.Children.Add(new Border { Margin=new Thickness(8,4),Height=148,Background=EditorTheme.PanelBg,
+            body.Children.Add(new Border { Margin=new Thickness(EditorSpacing.Md,EditorSpacing.Xs),Height=148,Background=EditorTheme.PanelBg,
                 BorderBrush=EditorTheme.Border,BorderThickness=new Thickness(1),CornerRadius=EditorControlStyles.Radius,
                 Child=new XyvThumbnail(doc.Visual as XyvNativeScene) });
         }
         catch(Exception ex) { body.Children.Add(DetailNote($"无法预览：{ex.Message}")); }
-        var actions=new StackPanel { Margin=new Thickness(8,2,8,8),Spacing=6 };
+        var actions=new StackPanel { Margin=new Thickness(EditorSpacing.Md,EditorSpacing.Micro,EditorSpacing.Md,EditorSpacing.Md),Spacing=EditorSpacing.Sm };
         actions.Children.Add(DetailButton("打开 XYV 编辑",()=>_open(path),true));
         actions.Children.Add(DetailButton("在资源树定位",()=>LocateAssetInTree(path)));
         actions.Children.Add(DetailButton("在资源管理器中定位",()=>LocateAssetInManager(path)));
@@ -50,7 +50,7 @@ internal sealed partial class XyaPanel
             int incoming=report.References.Count(r=>r.TargetId==id || r.TargetPath==path);
             refs.AddText("已保存引用",incoming.ToString()); refs.AddText("打开的引用",_inUse(id)?"存在":"未发现");
             if(report.Issues.Count>0) refs.AddControl(DetailNote($"项目引用报告存在 {report.Issues.Count} 项异常，结果可能不完整。"));
-            var identity=new TextBox { Text=id.ToString("D"),IsReadOnly=true,Margin=new Thickness(8,3),FontSize=11 };
+            var identity=new TextBox { Text=id.ToString("D"),IsReadOnly=true,Margin=new Thickness(EditorSpacing.Md,EditorSpacing.Micro),FontSize=11 };
             ToolTip.SetTip(identity,"资源 GUID · 可选中复制"); refs.AddSubheading("资源 ID"); refs.AddControl(identity);
         }
         catch(Exception ex) { refs.AddControl(DetailNote($"引用读取失败：{ex.Message}")); }
@@ -68,5 +68,5 @@ internal sealed partial class XyaPanel
     private static TextBlock DetailNote(string text,bool title=false)=>new()
     { Text=text,FontSize=title?14:11,FontWeight=title?FontWeight.SemiBold:FontWeight.Normal,
         Foreground=title?EditorTheme.TextMain:EditorTheme.TextSub,TextAlignment=TextAlignment.Center,TextWrapping=TextWrapping.Wrap,
-        Margin=new Thickness(8,2) };
+        Margin=new Thickness(EditorSpacing.Md,EditorSpacing.Micro) };
 }
