@@ -27,20 +27,20 @@ internal sealed partial class XysPanel
         _inspector.Children.Add(first);
         var body = new StackPanel { Margin = new Thickness(EditorSpacing.InspectorPadding) };
         foreach (var component in refs) body.Children.Add(PropertyReferenceRow(component));
-        if (refs.Length > 0) body.Children.Add(new Border { Height = 1, Background = EditorTheme.Border, Margin = new Thickness(0,5,0,7) });
+        if (refs.Length > 0) body.Children.Add(new Border { Height = 1, Background = EditorTheme.Border, Margin = new Thickness(0,EditorSpacing.Sm,0,EditorSpacing.Lg) });
         body.Children.Add(PropertyText($"{refs.Length} 个组件使用此属性", 11, EditorTheme.TextSub));
         _inspector.Children.Add(PropertyCard("引用来源", "property.references", body));
         _inspector.Children.Add(PropertyNote("修改默认值只影响未覆盖的引用。"));
     }
     private Control PropertyReferenceRow(XysComponent component)
     {
-        var labels = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
+        var labels = new StackPanel { Spacing = EditorSpacing.Micro, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(component.Name, 13, EditorTheme.TextMain));
-        var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = 8 };
+        var row = new Grid { ColumnDefinitions = new("16,*,12"), ColumnSpacing = EditorSpacing.Md };
         Place(row, LeftSvgIcon.Create("Types/data"), 0); Place(row, labels, 0, 1);
         Place(row, LeftSvgIcon.Create("Controls/chevron-right",12), 0, 2);
         var button = Command("", () => SelectResource("components", component.Schema.Id, 1), "打开引用组件 · " + component.Name);
-        button.Content = row; button.Height = 40; button.Padding = new Thickness(0,2);
+        button.Content = row; button.Height = 40; button.Padding = new Thickness(0,EditorSpacing.Micro);
         button.HorizontalAlignment = HorizontalAlignment.Stretch; button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.Background = Avalonia.Media.Brushes.Transparent; button.BorderBrush = Avalonia.Media.Brushes.Transparent;
         button.Resources["ButtonBorderBrushPointerOver"] = Avalonia.Media.Brushes.Transparent;
