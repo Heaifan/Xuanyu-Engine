@@ -43,7 +43,7 @@ internal sealed partial class XyvPanel
     {
         var label = new TextBlock { Text = Path.GetFileNameWithoutExtension(path), FontSize = 11,
             TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
-        var body = new StackPanel { Spacing = 3, Width = size - 12 }; body.Children.Add(label);
+        var body = new StackPanel { Spacing = EditorSpacing.Xs, Width = size - 12 }; body.Children.Add(label);
         try
         {
             var document = NewDocument(); ReadLibraryDocument(path, document);
@@ -51,7 +51,7 @@ internal sealed partial class XyvPanel
             { Width = size - 12, Height = size * .68, HorizontalAlignment = HorizontalAlignment.Center });
             if (document.Animations.Count > 0)
             {
-                var caption = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, HorizontalAlignment = HorizontalAlignment.Center };
+                var caption = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, HorizontalAlignment = HorizontalAlignment.Center };
                 caption.Children.Add(EditorIconGlyphs.Create(EditorIconPaths.Play, 10, EditorTheme.TextSub));
                 body.Children.Remove(label); caption.Children.Add(label); body.Children.Add(caption);
             }
