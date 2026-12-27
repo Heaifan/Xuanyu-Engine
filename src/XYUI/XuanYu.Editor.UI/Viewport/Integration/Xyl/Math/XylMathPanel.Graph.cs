@@ -38,7 +38,7 @@ internal sealed partial class XylMathPanel
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(8), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
             Background = EditorTheme.PanelBg };
-        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
+        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
         tools.Children.Add(GraphButton("添加输入", EditorIconPaths.AddInput, () => AddRow(false), toolbar: true));
         tools.Children.Add(GraphButton("添加公式", EditorIconPaths.Formula, () => AddRow(true), toolbar: true));
         tools.Children.Add(GraphButton("添加引用", EditorIconPaths.Reference, AddSelectedReference, toolbar: true));
@@ -58,7 +58,7 @@ internal sealed partial class XylMathPanel
     }
     private void AddGraphToggle(Panel tools, string text, Action action, Func<bool> state)
     {
-        var button = GraphButton(text, () => { action(); });
+        var button = XylWorkspaceVisuals.ModeButton(text, () => Run(action));
         button.Click += (_, _) => TopToolRow.Paint(button, state());
         TopToolRow.Paint(button, state()); tools.Children.Add(button);
     }
