@@ -13,7 +13,7 @@ internal sealed partial class XyrWorkflowPanel
     private Control BuildCondition(XyrWorkflowStep step, int line, Border row)
     {
         string source = step.Arguments["condition"];
-        var fields = new Grid { ColumnDefinitions = new("*,26"), ColumnSpacing = 4 };
+        var fields = new Grid { ColumnDefinitions = new("*,26"), ColumnSpacing = EditorSpacing.Xs };
         Func<string> current;
         Control name, value, sourceIcon;
         Func<IReadOnlyList<string>> choices = () => _draft.AvailableVariables(step.Id);
@@ -28,7 +28,7 @@ internal sealed partial class XyrWorkflowPanel
                 (item, (Action)(() => { Select(step.Id, line, row, false); relation.Text = item; Save(); }))));
             name = XyrWorkflowChoice.Build(left, choices, Save);
             sourceIcon = BindingSource(right, choices);
-            var compare = new Grid { ColumnDefinitions = new("52,*"), ColumnSpacing = 4 };
+            var compare = new Grid { ColumnDefinitions = new("52,*"), ColumnSpacing = EditorSpacing.Xs };
             compare.Children.Add(symbol); Place(compare, XyrWorkflowChoice.Build(right, choices, Save), 1);
             value = compare;
         }
