@@ -22,7 +22,7 @@ internal sealed partial class ResourceBrowserTree
         if (_roots.Count == 0)
         {
             var empty = WorkspacePanelHeader.CreateLabel(_query.Length == 0 ? "暂无资源" : "未找到匹配的资源");
-            empty.Margin = new Avalonia.Thickness(10, 6);
+            empty.Margin = new Avalonia.Thickness(EditorSpacing.Lg, EditorSpacing.Sm);
             Children.Add(empty);
         }
         for (int i = 0; i < _roots.Count; i++) AddNode(_roots[i], 0, [], i == _roots.Count - 1);
