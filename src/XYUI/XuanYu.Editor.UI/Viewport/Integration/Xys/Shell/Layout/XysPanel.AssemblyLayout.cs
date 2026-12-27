@@ -66,7 +66,7 @@ internal sealed partial class XysPanel
             for (int i = 0; i < buttons.Length; i++) TopToolRow.Paint(buttons[i], i == mode);
             UpdateInspector();
         }
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Micro };
         string[] labels = ["GUI", "双栏", "源码"];
         for (int i = 0; i < labels.Length; i++)
         { int index = i; buttons[i] = Command(labels[i], () => SetMode(index)); bar.Children.Add(buttons[i]); TopToolRow.Paint(buttons[i], i == mode); }
