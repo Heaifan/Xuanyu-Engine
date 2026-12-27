@@ -30,7 +30,7 @@ internal sealed partial class XylExperimentPanel
     {
         var colors = model ? XylExperimentPalette.Model : XylExperimentPalette.Object;
         var icon = new Border { Width = 34, Height = 34, Background = colors.Header,
-            CornerRadius = EditorControlStyles.Radius, Child = LeftSvgIcon.Create(model ? "Types/code" : "Types/xyl-object", 20) };
+            CornerRadius = EditorControlStyles.Radius, Child = LeftSvgIcon.Create(model ? "Types/xyl-model" : "Types/xyl-object", 20) };
         var title = Label(model ? "尚未添加模型" : "尚未添加对象");
         title.Foreground = colors.Accent; title.FontWeight = FontWeight.SemiBold;
         var detail = Label(model ? "从 LEFT 拖入模型，或使用添加按钮。" : "从 LEFT 拖入对象，也可直接运行模型。");
