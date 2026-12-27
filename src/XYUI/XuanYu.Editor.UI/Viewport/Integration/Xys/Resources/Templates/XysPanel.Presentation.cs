@@ -33,12 +33,12 @@ internal sealed partial class XysPanel
         }
         var menu = new ContextMenu { ItemsSource = items };
         image.ContextMenu = menu; image.Click += (_, _) => menu.Open(image);
-        var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
+        var labels = new StackPanel { Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(thumbnail is not null && path is not null ? System.IO.Path.GetFileNameWithoutExtension(path) :
             representation is null ? "未绑定资产" : "资产无法预览 · 点击替换", 13, EditorTheme.TextMain));
         labels.Children.Add(PropertyText("从 XYA 选择 / 在 XYV 中编辑", 11, EditorTheme.TextSub));
         if (representation is not null) labels.Children.Add(Hint(representation.Size + (representation.SizeMode == "pixels" ? " px" : " m")));
-        var row = new Grid { ColumnDefinitions = new("52,*"), ColumnSpacing = 9 };
+        var row = new Grid { ColumnDefinitions = new("52,*"), ColumnSpacing = EditorSpacing.Lg };
         Place(row, image, 0); Place(row, labels, 0, 1); return row;
     }
     private void BeginRepresentationEdit(string? path) => Run(() =>
@@ -64,7 +64,7 @@ internal sealed partial class XysPanel
         RequireValidSource(); var current = _document.Package.Templates[_resource].Representation!;
         var mode = EditorPropertyChoices.Choice(new[] { "固定像素", "米制" }, current.SizeMode == "meters" ? 1 : 0);
         var size = new TextBox { Text = current.Size.ToString(CultureInfo.InvariantCulture) };
-        var body = new StackPanel { Spacing = 4 }; AddInput(body, "尺寸模式", mode); AddInput(body, "尺寸", size);
+        var body = new StackPanel { Spacing = EditorSpacing.Xs }; AddInput(body, "尺寸模式", mode); AddInput(body, "尺寸", size);
         ShowForm("表现尺寸", body, () =>
         {
             double number = double.Parse(size.Text ?? "", CultureInfo.InvariantCulture);
