@@ -202,8 +202,13 @@ Xxxl, Huge, XHuge, XXHuge, XXXHuge
 - 本次迁移只覆盖已列明的调用点，不代表 XYL、XYR、XYS、XYV 全部完成；其他工作域仍需分类后接入。
 - 源码已提交，Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收仍待用户本地执行并提供证据。
 
-## 14. SPACING-D · XYR 工作流工作域首批接入
+## 14. SPACING-D · XYR 工作流工作域接入记录
 
-- XYR 的 XYS 字段绑定检查器采用 `InspectorRowGap` 作为表单字段行距，采用 `InspectorPadding` 与 `Xs` 作为内容边界间距。
-- 工作流积木列表的 `3 DIP` 行距、嵌套详情的 `2/3 DIP` 间距、绑定字段列间距 `4 DIP` 分别承担工作流行节奏、嵌套详情密度和字段几何职责，保留原值，不套用属性检查器 Token。
-- 本节仅记录首个接入点，不代表 XYR 工作域整体完成。
+本工作域 45 个 C# 文件完成逐文件间距候选审计；生产源码迁移覆盖 23 个文件、67 处间距表达式。具体映射与例外以 Source Issue Index 的 SPACING-D 记录为准。
+
+- XYS 字段绑定、模型端口、模型绑定与属性检查器：使用 `InspectorRowGap`、`InspectorPadding`、`InspectorGroupGap` 等职责 Token；模型绑定组容器扣除相邻 `RightPropertyGroup` 的既有上下边距，避免密度切换时组间距失真。
+- 工作流工具栏、行内字段、分支标题、模型/时间事件端口、文档页签、调试工具及追踪表格：按相邻控件与容器职责映射至 `Xs`、`Sm`、`Md` 等基础 Token。
+- 嵌套展开卡片之间的微小间隔使用 `Micro`；积木库父容器取消额外 Spacing，由卡片 Margin 单独拥有相邻卡片间距，避免双重叠加。
+- 分支左缩进、动态层级缩进、列宽、图标槽、分隔器宽度、控件/行高、视口坐标及按钮零 Padding 属于布局几何或组件尺寸，不作为通用间距迁移。
+- XYR 源码迁移状态：23/23 文件、67/67 处；自动化门禁与 GUI 尚未验收，不得标记 PASS。
+- 下一工作域：XYS。
