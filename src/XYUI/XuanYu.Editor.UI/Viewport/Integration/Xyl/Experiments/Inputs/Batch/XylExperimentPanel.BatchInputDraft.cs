@@ -53,7 +53,7 @@ internal sealed partial class XylExperimentPanel
             }
             section.Children.Add(editor.View);
             body.Children.Add(new Border { BorderBrush = XylExperimentPalette.Model.Border, BorderThickness = new Thickness(1),
-                CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(8), Child = section });
+                CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(EditorSpacing.Md), Child = section });
             fields.Add(new(name, apply, editor.Read));
         }
         return new(body, fields);
