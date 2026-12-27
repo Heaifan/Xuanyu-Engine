@@ -59,7 +59,7 @@ internal sealed partial class XylExperimentPanel
     private static ComboBox AnalysisSelect(string[] labels, int selected, Action<int> change)
     {
         var box = EditorPropertyChoices.Choice(labels, selected, 135);
-        box.MaxWidth = 320; box.Margin = new Thickness(2);
+        box.MaxWidth = 320; box.Margin = new Thickness(EditorSpacing.Micro);
         box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0 && box.SelectedIndex != selected) change(box.SelectedIndex); };
         return box;
     }
