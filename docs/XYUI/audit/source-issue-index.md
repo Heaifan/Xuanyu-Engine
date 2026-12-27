@@ -1887,11 +1887,15 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 仍待施工：XYL / XYR / XYS / XYV 的独立工作区属性组与容器语义分类及适用接入；其节点坐标、画布偏移、树缩进、数值输入内部 Padding、控件尺寸不得误作通用间距。
 - 验收状态：仅完成远端源码提交和文件级复核；尚无用户本地 Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 验收证据。不得标记 PASS。
 
-## XYUI 全局间距统一 | SPACING-D · XYR 工作流工作域（进行中）
+## XYUI 全局间距统一 | SPACING-D · XYR 工作流工作域（源码迁移完成，待验收）
 
-- 施工基线：SPACING-C 收官 HEAD `ffd52bbd0a54bbc2c5042f1f5ff1cd73532d569b`。
-- 本批次首个生产修正：`XyrWorkflowPanel.XysRows.BuildXysInspector` 原有 `Spacing = 6`、垂直 Margin `5 DIP`；改为 `EditorSpacing.InspectorRowGap` 与 `EditorSpacing.Xs`，左右边距复用 `InspectorPadding`。
-- 保留 XYR 工作流行的 `_rows.Spacing = 3`、分支/模型展开详情 `Spacing = 2/3`、绑定表达式列间距 `4 DIP`：这些属于工作流行节奏、嵌套层级和字段几何，不是普通属性检查器组间距。
-- 已完成：XYR XYS 绑定检查器这一处公共间距迁移（1 项）。
-- 待施工：继续核查 XYR 其他属性检查器和工具区容器；完成后再转入 XYS、XYV、XYL。工作域未完成前不标记 XYR PASS。
-- 验收：本次仅远端源码提交；Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均待本地集中验收。
+- 本批次施工基线：SPACING-C HEAD `ffd52bbd0a54bbc2c5042f1f5ff1cd73532d569b`；本批次当前远端 HEAD 以 XYUI 分支最新提交为准。
+- 审计范围：XYR Integration 目录全部 45 个 C# 文件均已逐文件读取并检查 Spacing、Margin、Padding、ColumnSpacing、RowSpacing 候选；不是仅凭纯文本全局替换。
+- 本批次累计：23 个生产源码文件、67 处有上下文依据的间距迁移，覆盖 XYS 字段绑定、模型端口与模型绑定、时间事件、积木行与分支、工作流布局、调试工具栏与执行追踪、条件配置对话框、右侧页签、积木库、文档页签及选择器。
+- 语义映射：行内/紧凑相邻控件使用 Xs；嵌套展开区的细微间隔使用 Micro；调试/条件区段按 Md/Lg/Xl 等语义 Token；检查器表单使用 InspectorRowGap、InspectorPadding；模型绑定组容器按 `InspectorGroupGap - 2 * Xs` 补偿 RightPropertyGroup 两侧既有 Xs 垂直 Margin，使紧凑/舒适密度均得到目标组间距。
+- 修正了积木库父容器 Spacing 与卡片 Margin 同时贡献空隙的问题：父容器改为 None，卡片只保留 Micro 上边距，避免重复叠加。
+- 保留的非间距几何：分支层级左缩进、列宽/图标槽、分隔器宽度、控件高度、行高、按钮零 Padding、树与视口定位；这些不属于通用间距令牌。
+- 保留的明确紧凑层级：工作流行与展开详情之间使用 Micro；分支/模型/时间事件的展开结构保持业务层级，不把所有层级压成同一组间距。
+- 已完成源码迁移：23/23 文件，67/67 处；XYR 源码阶段完成，不代表 GUI 或自动化验收通过。
+- 待验收：Release、5+100、SRP、XYT CPU、Native Parser、run 同步、XYR GUI（含积木库、分支展开、XYS/XYL/时间事件展开、条件编辑、调试追踪及浅/深色主题）均无本地证据，保持 PENDING。
+- 下一工作域：XYS；不得将本批次提交记录等同于整个 SPACING-D 全局工程完成。
