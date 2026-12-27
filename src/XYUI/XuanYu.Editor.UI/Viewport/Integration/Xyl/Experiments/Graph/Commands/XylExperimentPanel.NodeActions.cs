@@ -34,9 +34,9 @@ internal sealed partial class XylExperimentPanel
         Guid?[] ids = objects.Length == 0 ? [null] : objects.Select(o => (Guid?)o.Object.Id).ToArray();
         var choice = EditorPropertyChoices.Choice(objects.Length == 0 ? new[] { "无对象" } : objects.Select(o => o.Object.Name).ToArray(),
             Math.Max(0, Array.IndexOf(ids, _inputObjects.GetValueOrDefault(item.InstanceId))));
-        var body = new StackPanel { MaxWidth = 320, Margin = new Thickness(8, 4), Spacing = 8,
+        var body = new StackPanel { MaxWidth = 320, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs), Spacing = EditorSpacing.Md,
             HorizontalAlignment = HorizontalAlignment.Stretch, Children = { Label("当前对象 · 仅修改该组合"), choice } };
-        var details = new StackPanel { Spacing = 4 }; body.Children.Add(details);
+        var details = new StackPanel { Spacing = EditorSpacing.Xs }; body.Children.Add(details);
         void Render()
         {
             if (choice.SelectedIndex < 0) return;
