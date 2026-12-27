@@ -19,10 +19,10 @@ internal sealed partial class XylMathPanel
 
     private Control BuildTable()
     {
-        _table.MinWidth = 676;
-        var info = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 8, Margin = new Thickness(8) };
+        _table.MinWidth = 540;
+        var info = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = 4, Margin = new Thickness(6) };
         Place(info, _mathName, 0, 0); Place(info, _mathDescription, 0, 1);
-        _mathName.FontSize = 18; _mathName.FontWeight = FontWeight.SemiBold;
+        _mathName.FontSize = 13; _mathName.FontWeight = FontWeight.SemiBold;
         _mathName.PlaceholderText = "模型名称"; _mathDescription.PlaceholderText = "描述（可选）";
         _mathName.BorderBrush = _mathDescription.BorderBrush = EditorTheme.Border;
         WireModelCommit(_mathName); WireModelCommit(_mathDescription);
