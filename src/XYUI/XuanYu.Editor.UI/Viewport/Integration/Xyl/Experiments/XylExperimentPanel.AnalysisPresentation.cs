@@ -9,15 +9,15 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylExperimentPanel
 {
     private static WrapPanel AnalysisLine() => new() { Orientation = Orientation.Horizontal,
-        Margin = new Thickness(5, 1) };
+        Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro) };
 
     private static TextBlock AnalysisLabel(string text) => new() { Text = text, FontSize = 13,
-        Foreground = EditorTheme.TextMain, Margin = new Thickness(5, 3),
+        Foreground = EditorTheme.TextMain, Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs),
         VerticalAlignment = VerticalAlignment.Center };
 
     private static Button AnalysisButton(string text, bool selected, Action action)
     {
-        var button = ButtonFor(text, action); button.Margin = new Thickness(2);
+        var button = ButtonFor(text, action); button.Margin = new Thickness(EditorSpacing.Micro);
         button.Padding = new Thickness(9, 3); button.MinHeight = 28;
         TopToolRow.Paint(button, selected);
         return button;
