@@ -44,7 +44,6 @@ internal sealed partial class XylMathPanel
         _selectedField = path.Length > 2 ? path[2] == "value" ? "defaultValue" : path[2] : path[0] == "inputs" ? "defaultValue" : "expression";
         PaintRows(); UpdateMathInspector();
         SelectGraphPath(path, range.Scalar);
-        if (!_showGraph && _selectedRow is { } selected) { SetSection(_inputs.Contains(selected) ? 0 : 1); }
         if (!_showGraph && _selectedRow is { } selectedRow) Dispatcher.UIThread.Post(() => selectedRow.BringIntoView(), DispatcherPriority.Loaded);
     }
     private void PaintRows()
