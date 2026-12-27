@@ -88,10 +88,7 @@ internal sealed partial class XylObjectPanel
 
     private Control Group(string title, params Control[] fields)
     {
-        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
-        foreach (var field in fields) body.Children.Add(field);
-        var group = new XuanYu.Editor.UI.Right.RightPropertyGroup(title);
-        group.AddControl(body);
+        var group = XylWorkspaceVisuals.InspectorGroup(title, fields);
         group.SetExpanded(_inspectorExpanded.TryGetValue(title, out bool expanded) ? expanded : title != "资源身份");
         group.ExpandedChanged += value => _inspectorExpanded[title] = value;
         return group;
