@@ -12,7 +12,7 @@ internal sealed partial class XylMathPanel
     private const double GraphMetaHeight = 20, GraphInputHeight = 28, GraphExpressionHeight = 36, GraphResultHeight = 36;
     private static bool IsGraphProcessor(XylMathGraphNode node) => node.Kind is XylMathNodeKind.Formula or XylMathNodeKind.Reference;
     private static double GraphValueHeight(XylMathGraphNode node) => IsGraphProcessor(node)
-        ? GraphExpressionHeight + GraphResultHeight + 8 : GraphMetaHeight + GraphInputHeight + 6;
+        ? GraphExpressionHeight + GraphResultHeight + EditorSpacing.Md : GraphMetaHeight + GraphInputHeight + EditorSpacing.Sm;
     private int GraphPortCount(XylMathGraphNode node) => IsGraphProcessor(node) ? _wirePorts[node].Count : 0;
     private Size GraphCardSize(XylMathGraphNode node, int ports)
     {
@@ -36,7 +36,7 @@ internal sealed partial class XylMathPanel
     private double InputSocketY(XylMathGraphNode node, int index) => node.Kind == XylMathNodeKind.Output
         ? OutputSocketY(node) : GraphHeaderHeight + GraphPortHeight * (index + 0.5);
     private double OutputSocketY(XylMathGraphNode node) => IsGraphProcessor(node)
-        ? GraphHeaderHeight + GraphPortHeight * GraphPortCount(node) + GraphExpressionHeight + 4 + GraphResultHeight / 2
+        ? GraphHeaderHeight + GraphPortHeight * GraphPortCount(node) + GraphExpressionHeight + EditorSpacing.Xs + GraphResultHeight / 2
         : GraphHeaderHeight + GraphMetaHeight + GraphInputHeight / 2;
     private static string GraphCategory(XylMathGraphNode node) => node.Kind switch
     {
@@ -50,7 +50,7 @@ internal sealed partial class XylMathPanel
         var category = GraphText(GraphCategory(node), EditorTheme.TextSub); category.FontSize = 11;
         if (node.Kind == XylMathNodeKind.Reference)
             ToolTip.SetTip(category, "模型引用 · " + string.Join(", ", node.Aliases.Select(ReferenceDisplayName)));
-        var grid = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8, 0) };
+        var grid = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Md, Margin = new Thickness(EditorSpacing.Md, 0) };
         var nameHost = new ContentControl { Content = name, VerticalContentAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Left, HorizontalContentAlignment = HorizontalAlignment.Stretch };
         Place(grid, nameHost, 0, 0); Place(grid, category, 0, 1); WireGraphName(nameHost, name, node);
