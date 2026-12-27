@@ -61,6 +61,22 @@ internal static class XylWorkspaceVisuals
         columns[4].Width = new GridLength(inspector ? rightWidth : 0);
     }
 
+    internal static Button Command(string name, string icon, Action action, bool labeled = false, string? shortLabel = null)
+    {
+        var button = new Button();
+        EditorToolStyles.Configure(button, name, icon, shortLabel, toolbar: labeled, iconOnly: !labeled);
+        if (!labeled) { button.Width = 28; button.Padding = new Thickness(0); }
+        button.Click += (_, _) => action();
+        return button;
+    }
+
+    internal static Button ModeButton(string name, Action action)
+    {
+        var button = new Button { Content = name }; TopToolRow.StyleButton(button);
+        button.Height = button.MinHeight = 28;
+        button.Click += (_, _) => action(); return button;
+    }
+
     private static void Put(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
 }
