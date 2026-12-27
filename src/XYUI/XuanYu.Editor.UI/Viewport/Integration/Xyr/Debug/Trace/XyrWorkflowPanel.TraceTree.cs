@@ -35,7 +35,7 @@ internal sealed partial class XyrWorkflowPanel
         if (breakpoints is null) return Text(label);
         bool current = showCurrent && entry.Status == XyrWorkflowTraceStatus.Waiting;
         bool marked = breakpoints.Contains(entry.StepId);
-        var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
+        var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         header.Children.Add(EditorBreakpointMarker.Glyph(marked, current, false));
         header.Children.Add(Text(label));
         return header;
