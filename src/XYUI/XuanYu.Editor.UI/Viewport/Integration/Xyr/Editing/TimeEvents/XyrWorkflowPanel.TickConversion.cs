@@ -10,7 +10,7 @@ internal sealed partial class XyrWorkflowPanel
 {
     private Control BuildTickConversion(TextBox box, Control value, Action commit)
     {
-        var convert = new Button { Content = "换算", Padding = new Thickness(4, 0), MinHeight = 24 };
+        var convert = new Button { Content = "换算", Padding = new Thickness(EditorSpacing.Xs, 0), MinHeight = 24 };
         TopToolRow.StyleButton(convert);
         convert.Click += async (_, _) =>
         {
@@ -20,7 +20,7 @@ internal sealed partial class XyrWorkflowPanel
             var ok = new Button { Content = "应用" };
             var dialog = new Window { Title = "时间换算", Width = 340, Height = 220,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
-                Content = new StackPanel { Margin = new Thickness(12), Spacing = 8, Children = { amount, units, tip, ok } } };
+                Content = new StackPanel { Margin = new Thickness(EditorSpacing.Lg), Spacing = EditorSpacing.Md, Children = { amount, units, tip, ok } } };
             ok.Click += (_, _) =>
             {
                 if (!decimal.TryParse(amount.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal input))
@@ -35,7 +35,7 @@ internal sealed partial class XyrWorkflowPanel
             string? result = await dialog.ShowDialog<string?>(owner);
             if (result is not null) { box.Text = result; Run(commit); }
         };
-        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
+        var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs };
         row.Children.Add(value); Place(row, convert, 1); return row;
     }
 }
