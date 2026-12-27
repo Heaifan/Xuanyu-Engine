@@ -15,12 +15,12 @@ internal sealed partial class XyrWorkflowPanel
         string elapsed = pending ? "尚未完成" : $"{entry.Elapsed.TotalMilliseconds:F3} ms";
         string branch = entry.Branches.Count == 0 ? "" : " · 分支 " + string.Join(" → ", entry.Branches);
         var info = Hint($"{entry.DisplayName} / {entry.InstructionId} · Tick {entry.Tick} · 深度 {entry.Depth} · {TraceStatus(entry)}{branch} · 耗时（含子指令）：{elapsed}");
-        info.Margin = new Thickness(5, 2);
+        info.Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro);
         if (debugging) ToolTip.SetTip(info, "调试耗时可能包含子指令暂停等待，不作为性能基准。");
         host.Children.Add(info);
         if (entry.Error is { } error)
         {
-            var failure = Hint(error); failure.Foreground = EditorTheme.Error; failure.Margin = new Thickness(5, 2);
+            var failure = Hint(error); failure.Foreground = EditorTheme.Error; failure.Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro);
             host.Children.Add(failure);
         }
         host.Children.Add(TraceValues(entry, pending));
@@ -28,7 +28,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control TraceValues(XyrWorkflowTraceEntry entry, bool pending)
     {
-        var body = new StackPanel { Margin = new Thickness(4, 0) };
+        var body = new StackPanel { Margin = new Thickness(EditorSpacing.Xs, 0) };
         body.Children.Add(ValueRow("类型", "名称", "执行前", "执行后", false, true));
         AppendTraceValues(body, "变量", entry.VariablesBefore, pending ? null : entry.VariablesAfter);
         AppendTraceValues(body, "输出", entry.OutputsBefore, pending ? null : entry.OutputsAfter);
@@ -50,7 +50,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control ValueRow(string type, string name, string before, string after, bool changed, bool header)
     {
-        var row = new Grid { ColumnDefinitions = new("56,1.2*,*,*"), ColumnSpacing = 6, MinHeight = 22 };
+        var row = new Grid { ColumnDefinitions = new("56,1.2*,*,*"), ColumnSpacing = EditorSpacing.Sm, MinHeight = 22 };
         var cells = new[] { Text(type), Text(name), Text(before), Text(after) };
         for (int i = 0; i < cells.Length; i++)
         {
@@ -59,7 +59,7 @@ internal sealed partial class XyrWorkflowPanel
             Place(row, cells[i], i);
         }
         if (changed) { cells[3].Foreground = EditorTheme.Accent; cells[3].FontWeight = FontWeight.SemiBold; }
-        return new Border { Child = row, Padding = new Thickness(4, 0), BorderBrush = EditorTheme.Border,
+        return new Border { Child = row, Padding = new Thickness(EditorSpacing.Xs, 0), BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(0, 0, 0, 1), Background = header ? EditorTheme.PanelHeaderBg : EditorTheme.PanelBg };
     }
 }
