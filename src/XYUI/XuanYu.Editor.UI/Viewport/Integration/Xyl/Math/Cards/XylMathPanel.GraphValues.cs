@@ -19,7 +19,7 @@ internal sealed partial class XylMathPanel
     private Control BuildGraphValue(XylMathGraphNode node)
     {
         if (IsGraphProcessor(node)) return BuildProcessorValue(node);
-        var grid = new Grid { RowDefinitions = new($"{GraphMetaHeight},{GraphInputHeight},6"), Margin = new Thickness(8, 0) };
+        var grid = new Grid { RowDefinitions = new($"{GraphMetaHeight},{GraphInputHeight},{EditorSpacing.Sm}"), Margin = new Thickness(EditorSpacing.Md, 0) };
         var metadata = GraphText(GraphMetadata(node), EditorTheme.TextSub); metadata.FontSize = 11;
         if (node.Kind == XylMathNodeKind.Input)
         {
@@ -54,8 +54,8 @@ internal sealed partial class XylMathPanel
     }
     private Control BuildProcessorValue(XylMathGraphNode node)
     {
-        var body = new Grid { RowDefinitions = new($"{GraphExpressionHeight},4,{GraphResultHeight},4"), Margin = new Thickness(8, 0) };
-        var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = 4 };
+        var body = new Grid { RowDefinitions = new($"{GraphExpressionHeight},{EditorSpacing.Xs},{GraphResultHeight},{EditorSpacing.Xs}"), Margin = new Thickness(8, 0) };
+        var formula = new Grid { ColumnDefinitions = new("28,*"), ColumnSpacing = EditorSpacing.Xs };
         var fx = GraphIcon("公式编辑器", EditorIconPaths.Formula, () => EditGraphNode(node)); fx.MinWidth = 0; fx.Padding = new Thickness(0);
         fx.Width = 28; fx.MinWidth = 28; fx.HorizontalAlignment = HorizontalAlignment.Stretch;
         fx.HorizontalContentAlignment = HorizontalAlignment.Center; fx.Height = 28; fx.MinHeight = 0; fx.Foreground = XylMathNodePalette.For(node.Kind).Accent;
@@ -67,7 +67,7 @@ internal sealed partial class XylMathPanel
             MaxHeight = 32, ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center };
         ToolTip.SetTip(expression, node.Name + " = " + node.Text);
         Place(formula, fx, 0, 0); Place(formula, expression, 0, 1); Place(body, formula, 0, 0);
-        var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4, Margin = new Thickness(0, 0, 5, 0) };
+        var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs, Margin = new Thickness(0, 0, 5, 0) };
         var caption = GraphText("计算结果", EditorTheme.TextSub);
         caption.FontSize = 11; caption.DoubleTapped += (_, e) => { e.Handled = true; Run(() => EditUnit(GraphRow(node))); };
         var value = GraphResultText(node, 18); value.MaxWidth = 185;
