@@ -201,3 +201,9 @@ Xxxl, Huge, XHuge, XXHuge, XXXHuge
 - `RightTerrainInspector` 的普通属性组和笔刷设置组统一通过 `AddGroupControl`；属性组外部间距复用公共 Token，组内数据行和输入控件几何不变。
 - 本次迁移只覆盖已列明的调用点，不代表 XYL、XYR、XYS、XYV 全部完成；其他工作域仍需分类后接入。
 - 源码已提交，Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收仍待用户本地执行并提供证据。
+
+## 14. SPACING-D · XYR 工作流工作域首批接入
+
+- XYR 的 XYS 字段绑定检查器采用 `InspectorRowGap` 作为表单字段行距，采用 `InspectorPadding` 与 `Xs` 作为内容边界间距。
+- 工作流积木列表的 `3 DIP` 行距、嵌套详情的 `2/3 DIP` 间距、绑定字段列间距 `4 DIP` 分别承担工作流行节奏、嵌套详情密度和字段几何职责，保留原值，不套用属性检查器 Token。
+- 本节仅记录首个接入点，不代表 XYR 工作域整体完成。
