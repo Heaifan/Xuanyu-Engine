@@ -67,10 +67,10 @@ internal sealed partial class XylExperimentPanel
     }
     private static Control InputFieldsLayout(bool compact, string help, params Control[] fields)
     {
-        var body = new StackPanel { Spacing = 5 };
+        var body = new StackPanel { Spacing = EditorSpacing.Sm };
         if (compact)
         {
-            var row = new Grid { ColumnDefinitions = new(string.Join(",", fields.Select(_ => "*"))), ColumnSpacing = 8 };
+            var row = new Grid { ColumnDefinitions = new(string.Join(",", fields.Select(_ => "*"))), ColumnSpacing = EditorSpacing.Md };
             for (int i = 0; i < fields.Length; i++) Place(row, fields[i], 0, i);
             body.Children.Add(row);
         }
