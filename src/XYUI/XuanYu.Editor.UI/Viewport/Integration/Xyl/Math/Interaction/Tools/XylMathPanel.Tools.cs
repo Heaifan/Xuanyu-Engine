@@ -12,9 +12,7 @@ internal sealed partial class XylMathPanel
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Tool(string name, string icon, Action action)
         {
-            var button = new Button(); TopToolRow.ConfigureCompactTool(button, name, icon);
-            ((StackPanel)button.Content!).Children[1].IsVisible = false;
-            button.Width = 28; button.Padding = new Thickness(0);
+            var button = new Button(); EditorToolStyles.Configure(button, name, icon, toolbar: true);
             button.Click += (_, _) => Run(action); tools.Children.Add(button);
         }
         if (!_experimentCopy)
