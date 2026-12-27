@@ -10,7 +10,7 @@ internal sealed partial class XylObjectPanel
     private static void AddPropertyDivider(Grid grid, int depth)
     {
         var line = new Border { Height = 1, Background = XylExperimentPalette.GridLine,
-            Margin = new Thickness(depth * EditorContainerStyles.TreeIndent + 12, 0, 0, 0),
+            Margin = new Thickness(depth * EditorContainerStyles.TreeIndent + EditorSpacing.Lg, 0, 0, 0),
             VerticalAlignment = VerticalAlignment.Bottom, IsHitTestVisible = false };
         Grid.SetColumnSpan(line, 4); grid.Children.Add(line);
     }
