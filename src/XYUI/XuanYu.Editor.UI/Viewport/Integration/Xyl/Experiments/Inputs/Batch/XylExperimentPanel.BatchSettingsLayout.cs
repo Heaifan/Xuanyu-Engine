@@ -37,7 +37,7 @@ internal sealed partial class XylExperimentPanel
             Background = EditorTheme.PanelBg, WindowStartupLocation = WindowStartupLocation.CenterOwner };
         var error = Label(""); error.Foreground = XylExperimentPalette.Error;
         var hint = Label("仅提交勾选参数；未勾选参数保持原配置。");
-        var footer = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(12, 6, 12, 10) };
+        var footer = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Md, Margin = new Thickness(12, 6, 12, 10) };
         var cancel = ButtonFor("取消", () => window.Close());
         var apply = ButtonFor("应用全部设置", () =>
         {
