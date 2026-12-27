@@ -14,25 +14,25 @@ public static partial class EditorToolStyles
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 36 : 0;
-        button.Padding = toolbar ? new Thickness(6, 2) : new Thickness(6, 0);
+        button.Padding = toolbar ? new Thickness(6, 0) : new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
-        var icon = EditorIconGlyphs.Create(path, 12, button.Foreground, 0.9);
+        var icon = EditorIconGlyphs.Create(path, toolbar ? 16 : 14, button.Foreground, 1.3);
         Control glyph = icon;
         if (toolbar)
         {
             // Toolbar commands use a fixed icon slot above their readable text label.
-            icon.Width = 12;
-            icon.Height = 12;
+            icon.Width = 16;
+            icon.Height = 16;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
-            glyph = new Grid { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
+            glyph = new Grid { Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center, Children = { icon } };
         }
         var text = new TextBlock { IsVisible = !iconOnly, Text = shortLabel ?? label, FontFamily = EditorFontStyles.Ui,
             FontSize = toolbar ? 11 : EditorFontStyles.Secondary,
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
         button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
-            Spacing = toolbar ? 2 : EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center,
+            Spacing = toolbar ? 0 : EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);
