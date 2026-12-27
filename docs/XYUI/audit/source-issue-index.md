@@ -614,14 +614,14 @@
 | 420 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelAssets.cs` | 编辑器 UI | 已扫 输82 | — |
 | 421 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelNodeTools.cs` | 编辑器 UI | 已扫 排13,24,35,36,39,48,49 钮22,40,42,45,47,56,62 色35,36,51 交43,54,59 | —  R10-I01 R10-E01 R10-E03 R10-E04 |
 | 422 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Models/XylPanel.ModelPropertyEditors.cs` | 编辑器 UI | 已扫 输21,36 色26 排27,28 钮30,35 险33 | — |
-| 423 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Binding.cs` | 编辑器 UI | 已扫 输22,23 排27 险45 交61 | — |
+| 423 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Binding.cs` | 编辑器 UI | SPACING-D：组件框左侧层级边距 16 DIP → Xl；绑定属性行内边距保留 | SPACING-D-XYL-03 |
 | 424 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/Binding/XylObjectPanel.Reconciliation.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 425 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Assets.cs` | 编辑器 UI | 已扫 输59 | — |
 | 426 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.AutoSave.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 427 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Commands.cs` | 编辑器 UI | SPACING-D：空状态工作流程三步卡片容器外边距 8/4 DIP → Md/Xs；三列之间 18 DIP 箭头槽为布局结构保留 | SPACING-D-B02-D R10-D03-04 |
 | 428 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Creation.cs` | 编辑器 UI | 已扫 输13 | — |
 | 429 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Assets/XylObjectPanel.Session.cs` | 编辑器 UI | 已扫 排10,30,31,45,49,51,52 险47 | — |
-| 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | F04-05-H02：检查器输入恢复公共字体/边框；增加数值提交委托，工作表内联编辑保持原样 | I-055、I-056 |
+| 430 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Editing.cs` | 编辑器 UI | F04-05-H02：检查器输入恢复公共字体/边框；增加数值提交委托，工作表内联编辑保持原样；SPACING-D：输入框 4 DIP 内边距改用等值 Xs Token | I-055、I-056、SPACING-D-XYL-03 |
 | 431 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Inspector.cs` | 编辑器 UI | F04-05-H02：Detail TextBlock 接入公共 UI 字体族与 Body 字号 | I-055 |
 | 432 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.InspectorFields.cs` | 编辑器 UI | F04-05-H02：float64 属性复用公共一体式数值输入，boolean 保持类型语义；步进复用原提交路径 | I-056 |
 | 433 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.Rows.cs` | 编辑器 UI | 已扫 排37,44,56,57 字41 色41,44,56,70,71,72 硬字41 交58 | —  R10-I01 R10-H-R02-F01 |
@@ -691,7 +691,7 @@
 | 497 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.Artifacts.cs` | 编辑器 UI | 已扫 险10,27,30,39,42,53 | — |
 | 498 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectExport.cs` | 编辑器 UI | 已扫 险9,22 | — |
 | 499 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Exchange/XylExperimentPanel.ProjectImport.cs` | 编辑器 UI | 已扫 险8,32 | — |
-| 500 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Disclosure.cs` | 编辑器 UI | 已扫 钮11,20 排13,20,21 色21 交22,23 | — R10-F03 |
+| 500 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Disclosure.cs` | 编辑器 UI | SPACING-D：折叠按钮 4 DIP 内边距改用等值 Xs Token；按钮高度与命中区域不变 | SPACING-D-XYL-03 R10-F03 |
 | 501 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Layout.cs` | 编辑器 UI | 已扫 排17,18,19,33 色24,30 | — R10-H-R02-D03 |
 | 502 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.OperationNotice.cs` | 编辑器 UI | 已扫 字12 硬字12 色13,21 排14 交22 | — |
 | 503 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Experiments/Resources/Workspace/XylExperimentPanel.Visuals.cs` | 编辑器 UI | SPACING-D：端口列信息卡片内边距 5/3 DIP → Sm/Xs；按钮/文本框内部 Padding 保留为控件命中及编辑几何 | SPACING-D-XYL-02 R10-E01 |
@@ -705,7 +705,7 @@
 | 511 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCardLayout.cs` | 编辑器 UI | SPACING-D：GraphValueHeight 的 8/6 DIP 间距改为 Md/Sm；处理节点输出端口偏移 4 DIP 改为 Xs；标题列间距/左右边界 8 DIP 改为 Md；节点尺寸计算保持等值 | SPACING-D-B02-A |
 | 512 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphCards.cs` | 编辑器 UI | SPACING-D：节点卡片操作按钮间距 4 DIP → Xs；底部操作行左右边界 8 DIP → Md；卡片尺寸/按钮命中尺寸不变 | SPACING-D-B02-A R10-D04-B-02 R10-D04-E-02 |
 | 513 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphLayout.cs` | 编辑器 UI | 已审阅：仅调用自动布局算法与画布适配；无普通间距候选，节点排列算法保持不变 | SPACING-D-B02-A |
-| 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | SPACING-D：6 DIP 行轨道 → Sm；处理卡片内容边界 8 DIP → Md；公式/结果区 4 DIP 行列间距 → Xs；输入框内 Padding 与 5 DIP 右边界保留为控件/端口对齐合同 | SPACING-D-B02-A |
+| 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | SPACING-D：6 DIP 行轨道 → Sm；处理卡片内容边界 8 DIP → Md；公式/结果区 4 DIP 行列间距 → Xs；输入框 6 DIP 水平内边距改用等值 Sm，垂直基线及 5 DIP 端口/内容边界保留 | SPACING-D-B02-A SPACING-D-XYL-03 |
 | 515 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Persistence/XylMathPanel.AutoSave.cs` | 编辑器 UI | 已扫 险25 | — |
 | 516 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Inspector.cs` | 编辑器 UI | 已扫 字26,27 硬字26,27 排27,29,30,48 色27,29 输31,32,33,51 交41 钮53,55,56 | — |
 | 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | SPACING-D：章节组间距 4 DIP → Xs；模型引用行边界 8/4 DIP → Md/Xs | SPACING-D-B02-B R10-D03-04 |
@@ -716,7 +716,7 @@
 | 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | SPACING-D：输出标签组边界 4 DIP → Xs；模型信息列间距 4 DIP → Xs、容器边距 6 DIP → Sm；空引用状态边距 8 DIP → Md | SPACING-D-B02-B R10-D03-04 |
 | 523 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.TableEditing.cs` | 编辑器 UI | SPACING-D：公开输出 CheckBox 行内外边距 8 DIP → Md；输出选择/数据行为不变 | SPACING-D-B02-B |
 | 524 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathNodePalette.cs` | 编辑器 UI | 已扫 硬色8,9,10,11,12,25 色12,25 | — |
-| 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | 已扫 交14,33,34 输25 排25,26 险47 | — |
+| 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | SPACING-D：重命名输入框 2 DIP 水平内边距改用等值 Micro Token；垂直基线不变 | SPACING-D-XYL-03 |
 | 526 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.PropertyEditors.cs` | 编辑器 UI | 已扫 输11 | — |
 | 527 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.Tools.cs` | 编辑器 UI | 已扫 排12,17 钮15,31,32 交18 输46 险55 | D-004  R10-I01 R10-E04 |
 | 528 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphCommands.cs` | 编辑器 UI | 已扫 交19,31,36 输28 钮38 | — |
@@ -1494,7 +1494,7 @@ C01 状态：历史入口及新增路径专项审计已记录；全量差异复�
 | 754 | `src/XYUI/XuanYu.UI/Theme/Icons/EditorSvgGeometry.cs` | 公共 UI | R10 专项源码接入；Release/GUI 待验 | R10-I01 |
 | 755 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.Folders.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
 | 756 | `src/XYUI/XuanYu.Editor.UI/Theme/Selection/EditorProjectAssetPicker.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
-| 757 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowVisuals.cs` | 编辑器 UI | R10-D05 路径补录；组件维度待复核 | R10-D05 |
+| 757 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/XylObjectPanel.RowVisuals.cs` | 编辑器 UI | SPACING-D：树形分割线基础缩进 12 DIP → Lg；深度缩进继续复用 EditorContainerStyles.TreeIndent | SPACING-D-XYL-03 R10-D05 |
 | 758 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Design/Objects/Editing/Selection/XylObjectPanel.RowSelection.cs` | 编辑器 UI | 行选择及选中状态绘制，从 Rows 原样迁移 | R10-H-R02-F01 |
 
 
@@ -2020,3 +2020,9 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 语义映射：8→Md、12→Lg、6→Sm、4→Xs、2→Micro；复合值依最近公共 Token 归一。7/5、5/3 等卡片内容边距归并至 Md/Sm 或 Sm/Xs；3/2 状态栏边距归并 Micro/Micro。
 - 明确保留：TextBox/Button 内部 Padding、编辑器输入区 5/1 与 5/2 对齐、Graph 端口 Margin/Y 偏移、节点负向光学补偿、绑定树 16 DIP 层级缩进、固定行高/列宽/命中区域/画布几何。
 - 目前仍需根据本地审计结果复查是否有漏报/未纳入模式的其他间距写法；本轮源码 Token 迁移尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收。
+
+## SPACING-D-XYL-03｜精确数值 Token 化与例外确认
+
+- 依据 XYL 159 文件 / 206 属性命中报告复核后，再将仍以数字书写但与现有 Token 数值完全相等的普通间距替换为 Token：组件框 16→Xl、树形分割线基础缩进 12→Lg、输入框/折叠按钮内边距 4→Xs、数值输入水平 Padding 6→Sm、重命名输入水平 Padding 2→Micro。所有改动保持原数值，未改变布局尺寸。
+- 明确保留非通用间距/控制几何：34 DIP 端口标题偏移、负向节点卡片补偿、7/2 与 9/3 的专用按钮内边距、5 DIP 文本框/图表边界、端口坐标与 y 偏移、树形连接线绘制边界。这些值不具备直接等值 Token 或属于局部绘制/控件对齐合同，不为追求零数字而强行替换。
+- 本轮六个生产文件已提交；源码变更不代表 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 已通过。
