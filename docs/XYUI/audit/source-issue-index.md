@@ -2043,3 +2043,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 第二次 XYT 治理实测：`Right/Inspector` 直接 C# 文件 6/5；超限来源为本轮新增的 `RightWorkspacePanel.FoldActions.cs`。此项为目录级 G003，不是 G005。
 - 已将折叠/展开 partial 原样移动至 `Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs`，保留命名空间、类型、方法与文件 Blob；Inspector 直接源码文件数由 6 降至 5。
 - 需在最新 HEAD 重新执行完整治理门禁；此前 XYL 根目录 G003 与两个 G005 的静态修复仍保留，尚未宣告全局门禁 PASS。
+
+## XYT-FINAL-01｜XYL 间距整改完整模式自动化验收证据
+
+- 验收分支：`XYUI`；验收 HEAD：`b75dfe51c45b0b7aada286f1b9f167f3175c9786`；基线：`4cca10790f4898c00e2db95ef75a8b6386c5288b`；模式：`-Full -Run`。
+- 工程治理：源码文件 2418，违规记录 0，影响文件 0；治理门禁 PASS。
+- Release：构建成功，0 Warning / 0 Error。
+- XYT CPU Jobs：Core 381/381、ECS 112/112、World 472/472、Render 13/13、Simulation 243/243、Integration 1019/1019；合计 2240/2240 PASS，失败 0、跳过 0，TRX 均有效。
+- 范围说明：World Job Filter 排除了真实 HGT/地形数据专项测试；Render Job Filter 排除了 GPU/Vulkan 专项测试。因此本结果只证明当前 CPU 路由范围通过，不证明真实 HGT 或 GPU 专项通过。
+- 本证据不包含独立 Native Parser 验收、`run.bat` 启动及 GUI 视觉验收；这些保持 PENDING。SRP 如有独立门禁，应以其专门报告记录，不从 5+100 统计或 CPU 结果推断。
