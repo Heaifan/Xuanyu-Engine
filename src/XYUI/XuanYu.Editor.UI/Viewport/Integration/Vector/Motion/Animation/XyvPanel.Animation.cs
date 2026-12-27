@@ -24,7 +24,7 @@ internal sealed partial class XyvPanel
     private readonly Button _animationLibrary = new() { Content = "图形资源库" };
     private Control BuildRig()
     {
-        var tabs = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var tabs = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         foreach (var b in new[] { _animationLayers, _animationLibrary }) { StyleButton(b); tabs.Children.Add(b); }
         _animationLayers.Click += (_, _) => ShowAnimationLayers(true);
         _animationLibrary.Click += (_, _) => ShowAnimationLayers(false);
