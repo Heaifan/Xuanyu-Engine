@@ -278,7 +278,7 @@ XYV 矢量工作域 132 个 C# 文件与共享 ProjectDock 的 4 个 XYV 相关�
 
 - XYL `Viewport/Integration/Xyl/` 当前分支共 159 个生产 C# 文件；按子域逐文件核对 `Spacing`、`Margin`、`Padding`、`ColumnSpacing`、`RowSpacing`，覆盖 Experiments 68、Math 31、Design/Models 18、Design/Objects 20、Design/Composite 7、Forms 2，以及 Workspace/根级剩余 13 个文件。计数互斥且合计 159。
 - 前序实验与复合模型接入之后，本轮补充数学工作台：Math 节点卡片/值区/画布工具/端口 5 个文件；数学表格/章节/视图模式/结果预览/公式表达式及根容器 7 个文件；传统模型节点卡片 1 个文件；对象空状态工作流 1 个文件；复合表格 1 个文件；资源浏览器、工作区切换和共享 `XylWorkspaceVisuals` 3 个文件。
-- 当前 SPACING-D 相对 XYL 起始基线的生产源码变更覆盖 54 个 C# 文件；另有 `spacing-system-v1.0.md` 与 `audit/source-issue-index.md` 两份治理文档持续同步。文件级审阅不等于所有 159 个文件都需要修改：无普通间距候选、已使用公共 Token、控件内部几何或业务/坐标职责的调用点保持不变。
+- 当前 SPACING-D 相对 XYL 起始基线的生产源码变更覆盖 56 个 C# 文件；另有 `spacing-system-v1.0.md` 与 `audit/source-issue-index.md` 两份治理文档持续同步。文件级审阅不等于所有 159 个文件都需要修改：无普通间距候选、已使用公共 Token、控件内部几何或业务/坐标职责的调用点保持不变。
 - Math 节点图语义映射：8 DIP → Md，6 DIP → Sm，4 DIP → Xs；`GraphValueHeight` 与节点尺寸测量使用同一 Token 常量，避免布局测量高度漂移。端口标签列间距纳入 Sm；端口 Y 偏移、Socket 命中范围、节点坐标及自动布局算法保留。
 - 数学表格/预览映射：3/4 DIP 紧凑间距 → Xs；6 DIP → Sm；8 DIP → Md；检查器已采用 `InspectorRowGap` 不重复修改。公式符号对齐、列宽、结果行高和分隔器尺寸保留。
 - 传统模型/对象/复合工作区：模型节点公式列间距 3 DIP → Xs；对象空状态流程容器边距 8/4 DIP → Md/Xs；复合表格行边距 6/3 DIP → Sm/Xs。树缩进、绑定层级、端口轨道、18 DIP 箭头槽、负向边界补偿保留。
