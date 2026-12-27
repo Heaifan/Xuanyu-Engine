@@ -10,7 +10,7 @@ internal sealed partial class XyvPanel
     private XyvTimelineChannel RequireChannel() => _animationTracks.SelectedChannel ?? throw new InvalidDataException("请先选择动画通道。");
     private Control BuildKeyTools()
     {
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
         bar.Children.Add(KeyTool(EditorIconPaths.KeyInsert, "插入关键帧 I", InsertKey));
         bar.Children.Add(KeyTool(EditorIconPaths.KeyDelete, "删除关键帧 Delete", DeleteKeys));
         bar.Children.Add(KeyTool(EditorIconPaths.KeyCopy, "复制关键帧 Ctrl+C", CopyKeys));
