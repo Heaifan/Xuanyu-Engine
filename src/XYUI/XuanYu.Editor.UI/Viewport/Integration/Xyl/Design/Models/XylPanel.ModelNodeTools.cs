@@ -15,7 +15,7 @@ internal sealed partial class XylPanel
         edit.Children.Add(NodeCommand("输出", "添加输出表达式", EditorIconPaths.AddOutput, () => Run(() => { RequireClean(); AddDefaultOutput(); })));
         edit.Children.Add(NodeIcon("自动布局", EditorIconPaths.AutoLayout, () =>
         { _nodePositions.Clear(); RefreshNodePreview(); _nodeCanvas.FitAll(); }));
-        edit.Children.Add(EditorContainerLayout.Divider()); bar.Children.Add(edit);
+        edit.Children.Add(EditorContainerLayout.ToolbarDivider()); bar.Children.Add(edit);
         var view = NodeToolGroup();
         view.Children.Add(NodeIcon("适应视图 · Home", EditorIconPaths.FitView, _nodeCanvas.FitAll));
         var actualSize = EditorPropertyChoices.Button("1:1", "实际大小", _nodeCanvas.ResetZoom);
@@ -24,7 +24,7 @@ internal sealed partial class XylPanel
         _nodeZoom.Width = 54; _nodeZoom.TextAlignment = TextAlignment.Center;
         view.Children.Add(_nodeZoom);
         view.Children.Add(NodeIcon("放大", EditorIconPaths.Add, () => _nodeCanvas.ZoomBy(1.2)));
-        view.Children.Add(EditorContainerLayout.Divider()); bar.Children.Add(view);
+        view.Children.Add(EditorContainerLayout.ToolbarDivider()); bar.Children.Add(view);
         var helpers = NodeToolGroup();
         helpers.Children.Add(NodeToggle("网格", EditorIconPaths.Grid, _nodeCanvas.ToggleGrid, () => _nodeCanvas.GridVisible));
         helpers.Children.Add(NodeToggle("网格吸附", EditorIconPaths.Snap, () => _snapNodes = !_snapNodes, () => _snapNodes));
@@ -36,7 +36,7 @@ internal sealed partial class XylPanel
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 1) } } };
     }
     private static StackPanel NodeToolGroup() => new() { Orientation = Orientation.Horizontal,
-        Spacing = EditorSpacing.Xs, Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs), VerticalAlignment = VerticalAlignment.Center };
+        Spacing = 4, Margin = new Thickness(0, 0, 4, 4), VerticalAlignment = VerticalAlignment.Center };
     private static Button NodeCommand(string label, string tip, string geometry, Action action)
     {
         var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, geometry, toolbar: true);
