@@ -10,7 +10,9 @@ internal sealed partial class XylMathPanel
     private Grid _mathCenter = null!;
     private Control _mathSourceView = null!, _mathInspectorView = null!;
     private readonly Button[] _mathViewButtons = new Button[3];
-    private bool _previewCollapsed;
+    private bool _previewCollapsed, _mathInspectorCollapsed;
+    private int _mathViewMode;
+    private double _mathRightWidth = 240, _previewHeight = 160;
     private Control BuildMathViewModes()
     {
         var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
@@ -20,19 +22,32 @@ internal sealed partial class XylMathPanel
             int mode = i; var button = GraphButton(names[i], () => SetMathView(mode));
             _mathViewButtons[i] = button; modes.Children.Add(button);
         }
+        modes.Children.Add(GraphButton("检查器", ToggleMathInspector));
         modes.Children.Add(GraphButton("折叠 / 展开预览", TogglePreview)); return modes;
     }
     private void SetMathView(int mode)
     {
-        XylWorkspaceVisuals.ApplyEditorLayout(this, mode, true, 240);
+        if (!_mathInspectorCollapsed && ColumnDefinitions[4].ActualWidth >= 220)
+            _mathRightWidth = ColumnDefinitions[4].ActualWidth;
+        _mathViewMode = mode;
+        XylWorkspaceVisuals.ApplyEditorLayout(this, mode, !_mathInspectorCollapsed, _mathRightWidth);
         for (int i = 0; i < _mathViewButtons.Length; i++) TopToolRow.Paint(_mathViewButtons[i], i == mode);
         UpdateMathInspector();
     }
+    private void ToggleMathInspector()
+    {
+        if (!_mathInspectorCollapsed && ColumnDefinitions[4].ActualWidth >= 220)
+            _mathRightWidth = ColumnDefinitions[4].ActualWidth;
+        _mathInspectorCollapsed = !_mathInspectorCollapsed;
+        SetMathView(_mathViewMode);
+    }
     private void TogglePreview()
     {
+        if (!_previewCollapsed && _mathCenter.RowDefinitions[2].ActualHeight >= 84)
+            _previewHeight = _mathCenter.RowDefinitions[2].ActualHeight;
         _previewCollapsed = !_previewCollapsed;
         _mathCenter.RowDefinitions[2].MinHeight = _previewCollapsed ? 0 : 84;
-        _mathCenter.RowDefinitions[2].Height = new GridLength(_previewCollapsed ? 0 : 160);
+        _mathCenter.RowDefinitions[2].Height = new GridLength(_previewCollapsed ? 0 : _previewHeight);
         _mathCenter.RowDefinitions[1].Height = new GridLength(_previewCollapsed ? 0 : 6);
         _mathCenter.Children[1].IsVisible = _mathCenter.Children[2].IsVisible = !_previewCollapsed;
     }
