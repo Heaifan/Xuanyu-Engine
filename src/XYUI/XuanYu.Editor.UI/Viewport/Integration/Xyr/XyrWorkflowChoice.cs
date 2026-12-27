@@ -44,7 +44,7 @@ internal static class XyrWorkflowChoice
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         field.Height = field.MinHeight = EditorSelectionStyles.SelectorHeight; field.MinWidth = 0; field.FontSize = 12;
-        field.Padding = new Thickness(4, 0); field.VerticalContentAlignment = VerticalAlignment.Center;
+        field.Padding = new Thickness(EditorSpacing.Xs, 0); field.VerticalContentAlignment = VerticalAlignment.Center;
         field.CornerRadius = new CornerRadius(3, 0, 0, 3);
         button.CornerRadius = new CornerRadius(0, 3, 3, 0);
         button.BorderThickness = new Thickness(0, 1, 1, 1);
@@ -66,7 +66,7 @@ internal static class XyrWorkflowChoice
     {
         var content = new Grid { ColumnDefinitions = new("*,22") };
         caption.HorizontalAlignment = HorizontalAlignment.Stretch;
-        caption.Margin = new Thickness(4, 0, 0, 0); caption.FontSize = 12;
+        caption.Margin = new Thickness(EditorSpacing.Xs, 0, 0, 0); caption.FontSize = 12;
         content.Children.Add(caption);
         var divider = new Border { Child = arrow, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1, 0, 0, 0) };
