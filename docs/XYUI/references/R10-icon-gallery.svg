@@ -152,19 +152,19 @@
   <g transform="translate(794 310)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
     <svg x="76" y="5" width="38" height="38" viewBox="-1 -1 27 27" stroke="#33475a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M13.5 5.5H18.5V18.5H13.5 M3.5 12H15 M11.5 8.5L15 12L11.5 15.5"/>
-      <path d="M6 3.5V8.5 M3.5 6H8.5" stroke-width="2.3"/>
+      <path d="M3 12H16 M11 7L16 12L11 17 M21 4V20"/>
+      <path d="M5 3V9 M2 6H8"/>
     </svg>
-    <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">添加输入 A</text>
+    <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">添加输入 B</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">AddInput</text>
   </g>
   <g transform="translate(10 400)">
     <rect width="190" height="84" rx="4" fill="#ffffff" stroke="#dce2e8"/>
     <svg x="76" y="5" width="38" height="38" viewBox="-1 -1 27 27" stroke="#33475a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10.5 5.5H5.5V18.5H10.5 M9 12H20.5 M17 8.5L20.5 12L17 15.5"/>
-      <path d="M18 3.5V8.5 M15.5 6H20.5" stroke-width="2.3"/>
+      <path d="M3 4V20 M8 12H21 M16 7L21 12L16 17"/>
+      <path d="M10 2V8 M7 5H13"/>
     </svg>
-    <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">添加输出 A</text>
+    <text x="95" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#233041">添加输出 B</text>
     <text x="95" y="76" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#657486">AddOutput</text>
   </g>
   <g transform="translate(206 400)">
