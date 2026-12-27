@@ -14,7 +14,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private Control BuildXysEditor(XyrWorkflowStep step, XyrWorkflowInstruction instruction, bool inspector, Action changed)
     {
-        var args = step.Arguments; var body = new StackPanel { Spacing = 3 };
+        var args = step.Arguments; var body = new StackPanel { Spacing = EditorSpacing.Xs };
         var world = _world(); var catalog = instruction.XysComponents!;
         var entities = _entities().OrderBy(e => e.Name, StringComparer.Ordinal).ThenBy(e => e.Id).ToArray();
         var entity = FieldPicker(entities.Select(e => new XysOption(e.Id.ToString("D"), e.Name, e.Id.ToString("D"))),
