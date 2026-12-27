@@ -9,7 +9,7 @@ internal sealed partial class XylPanel
 {
     private Control BuildNodeTools(Border map)
     {
-        var bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 4) };
+        var bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs) };
         var edit = NodeToolGroup();
         edit.Children.Add(NodeCommand("输入", "添加输入参数", EditorIconPaths.AddInput, () => Run(() => { RequireClean(); AddDefaultParameter(); })));
         edit.Children.Add(NodeCommand("输出", "添加输出表达式", EditorIconPaths.AddOutput, () => Run(() => { RequireClean(); AddDefaultOutput(); })));
@@ -32,11 +32,11 @@ internal sealed partial class XylPanel
         map.PropertyChanged += (_, e) => { if (e.Property == Control.IsVisibleProperty) PaintNodeIcon(navigation, map.IsVisible); };
         helpers.Children.Add(navigation); bar.Children.Add(helpers);
         return new StackPanel { Children = { bar, new Border { Child = _previewTitle,
-            Padding = new Thickness(8, 4), Background = EditorTheme.PanelHeaderBg,
+            Padding = new Thickness(EditorSpacing.Md, EditorSpacing.Xs), Background = EditorTheme.PanelHeaderBg,
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 1, 0, 1) } } };
     }
     private static StackPanel NodeToolGroup() => new() { Orientation = Orientation.Horizontal,
-        Spacing = 4, Margin = new Thickness(0, 0, 4, 4), VerticalAlignment = VerticalAlignment.Center };
+        Spacing = EditorSpacing.Xs, Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs), VerticalAlignment = VerticalAlignment.Center };
     private static Button NodeCommand(string label, string tip, string geometry, Action action)
     {
         var button = new Button(); TopToolRow.ConfigureCompactTool(button, label, geometry, toolbar: true);
