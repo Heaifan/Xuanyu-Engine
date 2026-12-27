@@ -14,19 +14,19 @@ internal sealed partial class XylExperimentPanel
 
     private Control ModelInputs(XylExperimentModelEntry item)
     {
-        var body = new StackPanel { Spacing = 3 };
+        var body = new StackPanel { Spacing = EditorSpacing.Micro };
         var objects = _session.State.Objects;
         Guid?[] ids = objects.Length == 0 ? [null] : objects.Select(o => (Guid?)o.Object.Id).ToArray();
         var pairs = ids.Select(id => new XylExperimentPair(id, item.InstanceId)).ToArray();
         var inputs = pairs.Select(pair => _session.EffectiveInputsFor(pair)).ToArray();
-        var ports = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = 4 };
+        var ports = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = EditorSpacing.Xs };
         Place(ports, PortColumn("输入 · 实际来源", item.Model.Parameters.Select(p =>
             InputOverview(p, inputs)), XylExperimentPalette.Object.Accent, XylExperimentPalette.Object.Header), 0, 0);
         Place(ports, PortColumn($"输出 · {item.Model.OutputPorts.Count}", item.Model.OutputPorts.Select(p =>
             $"{p.Name} {p.Unit}"), XylExperimentPalette.Experiment.Accent, XylExperimentPalette.Experiment.Header), 0, 1);
         body.Children.Add(ports);
         body.Children.Add(FormulaPreview(item));
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         var edit = ButtonFor("编辑实验模型…", () => Run(() => EditModelCopy(item)));
         body.Children.Add(actions);
         if (item.Model.Parameters.Count > 0)
