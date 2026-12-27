@@ -36,9 +36,19 @@ public static partial class EditorToolStyles
             Foreground = button.Foreground, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center };
         if (toolbar) { text.Height = 14; text.LineHeight = 14; }
-        button.Content = new StackPanel { Orientation = toolbar ? Orientation.Vertical : Orientation.Horizontal,
-            Spacing = toolbar ? 0 : EditorSpacing.Xs, VerticalAlignment = toolbar && !iconOnly ? VerticalAlignment.Top : VerticalAlignment.Center,
-            HorizontalAlignment = HorizontalAlignment.Center, Children = { glyph, text } };
+        if (toolbar && !iconOnly)
+        {
+            var content = new Grid { RowDefinitions = new("20,14"), HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center };
+            glyph.HorizontalAlignment = HorizontalAlignment.Center;
+            Grid.SetRow(text, 1);
+            content.Children.Add(glyph); content.Children.Add(text);
+            button.Content = content;
+        }
+        else
+            button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
+                Children = { glyph, text } };
         TrackGlyph(button);
         ToolTip.SetTip(button, label);
         Avalonia.Automation.AutomationProperties.SetName(button, label);
