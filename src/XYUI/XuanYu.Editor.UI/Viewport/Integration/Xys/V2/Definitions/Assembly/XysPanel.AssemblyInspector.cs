@@ -22,7 +22,7 @@ internal sealed partial class XysPanel
         var actions = new WrapPanel();
         var edit = LabeledCommand("\u7F16\u8F91\u5F15\u7528", "M2 11 L10 3 13 6 5 14 H2 Z M8 5 L11 8", () => EditMember(false), compact: true);
         ToolTip.SetTip(edit, "\u7F16\u8F91\u6765\u6E90\u6A21\u677F\u4E0E\u6210\u5458\u540D\u79F0");
-        edit.Margin = new Thickness(0,0,6,4); actions.Children.Add(edit);
+        edit.Margin = new Thickness(0,0,EditorSpacing.Sm,EditorSpacing.Xs); actions.Children.Add(edit);
         var add = LabeledCommand("\u6DFB\u52A0/\u6062\u590D\u7EC4\u4EF6", "M8 2 V14 M2 8 H14", () => AddMemberComponent(member), compact: true);
         add.Margin = new Thickness(0,0,0,4); actions.Children.Add(add); info.Children.Add(actions);
         foreach (var use in member.Components)
@@ -33,11 +33,11 @@ internal sealed partial class XysPanel
             var remove = LabeledCommand("\u79FB\u9664\u7EC4\u4EF6", "M3 7 H13 V9 H3 Z", () => ChangeMemberComponent(member, id, false), compact: true);
             remove.HorizontalAlignment = HorizontalAlignment.Right;
             fields.Children.Add(new Border { BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0,1,0,0),
-                Padding = new Thickness(0,8,0,0), Child = remove });
+                Padding = new Thickness(0,EditorSpacing.Md,0,0), Child = remove });
         }
-        var tools = new WrapPanel { Margin = new Thickness(0,12,0,0) };
+        var tools = new WrapPanel { Margin = new Thickness(0,EditorSpacing.Lg,0,0) };
         var reset = LabeledCommand("恢复模板值", "M6 2 L1 7 6 12 M1 7 H10 Q15 7 15 13", ResetAssemblyValues);
-        reset.Margin = new Thickness(0,0,6,4); tools.Children.Add(reset);
+        reset.Margin = new Thickness(0,0,EditorSpacing.Sm,EditorSpacing.Xs); tools.Children.Add(reset);
         tools.Children.Add(LabeledCommand("打开来源模板", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", () => OpenAssemblySource(source)));
         _inspector.Children.Add(tools);
         AddAssemblyContext(owner, source);
@@ -52,7 +52,7 @@ internal sealed partial class XysPanel
             var input = EntityValueEditor(root, definition, value, v => SetTemplateValue(component, id, v, false, true));
             var title = field.Name + (overridden ? " *" : "");
             bool structured = EntityCustomType(root, definition)?["fields"] is JsonArray;
-            var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
+            var row = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs };
             Place(row, structured ? PropertyText(title, 12, EditorTheme.TextMain, true) : PropertyFormRow(title, input, 74, 12), 0);
             if (overridden)
                 Place(row, IconCommand("恢复来源值：" + EntityValueText(root, definition, inherited),
@@ -75,10 +75,10 @@ internal sealed partial class XysPanel
         context.Children.Add(PropertyFormRow("名称", ReadOnlyValue(owner.Name), 74, 12));
         context.Children.Add(PropertyFormRow("资源 ID", ReadOnlyValue(owner.Id), 74, 12));
         var asset = EntityInspectorCard("表现资产", "assembly.asset");
-        var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
+        var labels = new StackPanel { Spacing = EditorSpacing.Xs, VerticalAlignment = VerticalAlignment.Center };
         labels.Children.Add(PropertyText(source.Representation is null ? "默认实体图标" : "继承来源模板资产", 12, EditorTheme.TextMain));
         labels.Children.Add(PropertyText(source.Name, 11, EditorTheme.TextSub));
-        var row = new Grid { ColumnDefinitions = new("40,*"), ColumnSpacing = 8 };
+        var row = new Grid { ColumnDefinitions = new("40,*"), ColumnSpacing = EditorSpacing.Md };
         Place(row, EntityIconFrame(source,40,30), 0); Place(row, labels, 0, 1); asset.Children.Add(row);
         asset.Children.Add(Command("打开来源模板", () => OpenAssemblySource(source)));
     }
