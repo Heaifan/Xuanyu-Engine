@@ -20,10 +20,10 @@ internal sealed partial class XylMathPanel
             Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => Save(false), true, "保存");
             Tool("另存为", EditorIconPaths.SaveAs, () => Save(true), true);
         }
-        Tool("放弃无效草稿", EditorIconPaths.Close, () => Refresh(true));
-        Tool("撤销", EditorIconPaths.Undo, () => History(false));
-        Tool("重做", EditorIconPaths.Redo, () => History(true));
-        Tool("检查模型", EditorIconPaths.Check, Evaluate);
+        Tool("放弃无效草稿", EditorIconPaths.Close, () => Refresh(true), true, "关闭");
+        Tool("撤销", EditorIconPaths.Undo, () => History(false), true);
+        Tool("重做", EditorIconPaths.Redo, () => History(true), true);
+        Tool("检查模型", EditorIconPaths.Check, Evaluate, true, "校验");
         tools.Children.Add(EditorContainerLayout.ToolbarDivider());
         _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => Run(() => SwitchGraph(false)));
         _graphMode = XylWorkspaceVisuals.ModeButton("节点", () => Run(() => SwitchGraph(true)));
