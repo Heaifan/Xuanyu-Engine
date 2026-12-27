@@ -32,7 +32,7 @@ internal sealed partial class XyaPanel
         var folders=_library.Folders().Where(f=>VectorAssetLibrary.FolderKind(f)==kind).ToArray();
         var box=new TextBox { Text=initial,MinWidth=240 };
         var combo=EditorPropertyChoices.Choice(folders.Select(VectorAssetLibrary.FolderLabel),Math.Max(0,Array.IndexOf(folders,source)));
-        var body=new StackPanel { Spacing=4,Children={new TextBlock { Text=title },box} };
+        var body=new StackPanel { Spacing=EditorSpacing.Xs,Children={new TextBlock { Text=title },box} };
         if(chooseFolder) body.Children.Add(combo);
         var error=new TextBlock { MaxWidth=300,Classes={EditorFeedbackStyles.ErrorClass},IsVisible=false }; body.Children.Add(error);
         CenteredEditorDialog dialog=null!;
