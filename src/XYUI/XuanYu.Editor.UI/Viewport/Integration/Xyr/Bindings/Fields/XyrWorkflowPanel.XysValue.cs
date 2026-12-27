@@ -21,7 +21,7 @@ internal sealed partial class XyrWorkflowPanel
         var formula = FormulaButton(() => OpenFormula(step.Id, box.Text ?? "",
             field is null ? null : field.Type.ValueType == typeof(bool), result => { box.Text = result; Run(commit); }), inspector ? 26 : 24);
         if (!inspector) return BindingRow(BindingName("写入值"), BindingSource(box, choices), formula, value);
-        var expression = new Grid { ColumnDefinitions = new("26,*"), ColumnSpacing = 4 };
+        var expression = new Grid { ColumnDefinitions = new("26,*"), ColumnSpacing = EditorSpacing.Xs };
         expression.Children.Add(formula);
         Place(expression, value, 1);
         return InspectorField("写入值", expression);
