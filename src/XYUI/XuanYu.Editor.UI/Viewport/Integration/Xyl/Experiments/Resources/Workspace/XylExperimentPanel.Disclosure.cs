@@ -10,7 +10,7 @@ internal sealed partial class XylExperimentPanel
 {
     private static Button Disclosure(bool expanded, string title, Func<bool> toggle)
     {
-        var content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        var content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Paint(bool open)
         {
             content.Children.Clear();
