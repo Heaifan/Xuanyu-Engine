@@ -1,171 +1,173 @@
-# XYUI Spacing System V1.0
+# XYUI 全局间距体系 V1.0
 
-- Status: **Design baseline approved; implementation not yet started**
-- Applies to: XYE desktop UI and all XYUI production workspaces
-- Branch at authoring: `XYUI`
-- Baseline: `98e95beeb4549a2ea0116e8d5f57afa8f6488c3f`
-- Unit: DIP (Avalonia device-independent pixels), not physical screen pixels
-- Owner: XYUI shared UI system
+- 状态：**设计基线已批准；尚未开始实施**
+- 适用范围：玄域引擎桌面 UI 及所有 XYUI 生产工作区
+- 编写分支：`XYUI`
+- 审计基线：`98e95beeb4549a2ea0116e8d5f57afa8f6488c3f`
+- 单位：DIP（Avalonia 设备无关像素），不是物理屏幕像素
+- 归属：XYUI 公共 UI 系统
 
-## 1. Goals and non-goals
+## 1. 目标与非目标
 
-This standard defines a single semantic spacing vocabulary for margins, padding, gaps, and layout separation. It prevents each workspace from inventing local values while preserving deliberate compact layouts.
+本规范为外边距、内边距、元素间距和布局分隔定义一套统一的语义词汇，避免各工作区自行创造局部数值，同时保留有明确目的的紧凑布局。
 
-It does not define control dimensions, icon geometry, border thickness, typography, hit targets, viewport coordinates, graph coordinates, or animation distances. Those belong to their respective component/layout contracts.
+本规范不定义控件尺寸、图标几何、边框厚度、字体排版、点击命中区域、视口坐标、图节点坐标或动画距离。这些内容分别由对应的组件或布局规范管理。
 
-The scale is a design vocabulary, not permission to mechanically replace every numeric literal.
+间距尺度是一套设计词汇，不代表可以机械替换每一个数字常量。
 
-## 2. Base scale
+## 2. 基础间距尺度
 
-The system uses a 4-DIP rhythm with a 2-DIP micro-adjustment tier. Values are selected by semantic role, not by visual guesswork.
+本体系以 4 DIP 为基础节奏，并提供 2 DIP 的微调等级。具体数值必须根据语义角色选择，不得凭视觉感觉随意填写。
 
-| Token | Value | Intended meaning |
+| 令牌 | 数值 | 语义用途 |
 |---|---:|---|
-| None | 0 | No separation; explicitly intentional |
-| Micro | 2 | Optical correction or hairline-adjacent micro spacing only |
-| Xs | 4 | Icon/text adjacency, compact inline separation |
-| Sm | 6 | Dense control-internal separation where 4 is too tight |
-| Md | 8 | Default component gap and compact content inset |
-| Lg | 12 | Related field/row grouping |
-| Xl | 16 | Standard group or panel content inset |
-| Xxl | 20 | Separation between related groups in comfortable layouts |
-| Xxxl | 24 | Card/section separation |
-| Huge | 32 | Major panel subsection separation |
-| XHuge | 40 | Large content-region separation |
-| XXHuge | 48 | Workspace-level separation |
-| XXXHuge | 64 | Rare large composition separation |
+| None（无） | 0 | 明确需要贴合、不留间隔 |
+| Micro（微调） | 2 | 仅用于光学对齐修正或紧邻细线的微小间距 |
+| Xs（超小） | 4 | 图标与文字相邻、紧凑的行内间隔 |
+| Sm（小） | 6 | 4 DIP 过于紧凑时使用的控件内部间隔 |
+| Md（中） | 8 | 默认组件间隔、紧凑内容内边距 |
+| Lg（大） | 12 | 相关字段或内容行分组 |
+| Xl（超大） | 16 | 标准分组间隔或面板内容内边距 |
+| Xxl（特大） | 20 | 舒适布局中相关分组之间的间隔 |
+| Xxxl（三倍大） | 24 | 卡片或内容区段之间的间隔 |
+| Huge（巨大） | 32 | 面板主要子区域之间的间隔 |
+| XHuge（超巨大） | 40 | 大型内容区域之间的间隔 |
+| XXHuge（双倍超巨大） | 48 | 工作区级别的区域间隔 |
+| XXXHuge（三倍超巨大） | 64 | 少量大型组合布局使用的间隔 |
 
-Allowed scale values are therefore: **0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64 DIP**.
+因此，允许的间距尺度为：**0、2、4、6、8、12、16、20、24、32、40、48、64 DIP**。
 
-Values 2 and 6 are deliberate exceptions to the 4-DIP rhythm. They must not become generic defaults. Values 10, 14, 18, 22, 28, etc. are not spacing tokens; if a real component needs such a value, classify it as a component dimension or propose a reviewed scale change.
+2 和 6 是对 4 DIP 基础节奏的有意例外，不得将它们扩展为通用默认值。10、14、18、22、28 等数值不属于间距令牌；如果真实组件确实需要这些数值，应将其归类为组件尺寸，或提交经过评审的尺度变更提案。
 
-## 3. Semantic rules
+## 3. 语义规则
 
-| Semantic role | Compact | Comfortable |
+| 语义角色 | 紧凑模式 | 舒适模式 |
 |---|---:|---:|
-| Icon to label | 4 | 8 |
-| Adjacent inline controls | 4 | 8 |
-| Rows within one field group | 4 | 8 |
-| Related field groups | 8 | 16 |
-| Card content inset | 8 | 16 |
-| Panel content inset | 8 | 16 |
-| Independent sections | 16 | 24 |
-| Major workspace regions | 24 | 32 |
+| 图标与文字之间 | 4 | 8 |
+| 相邻行内控件之间 | 4 | 8 |
+| 同一字段组内的行间距 | 4 | 8 |
+| 相关字段组之间 | 8 | 16 |
+| 卡片内容内边距 | 8 | 16 |
+| 面板内容内边距 | 8 | 16 |
+| 独立内容区段之间 | 16 | 24 |
+| 主要工作区之间 | 24 | 32 |
 
-Additional rules:
+补充规则：
 
-1. A semantic role selects a token; callers must not choose an arbitrary number.
-2. Compact and Comfortable change spacing only. They must not silently change control heights, icon sizes, font sizes, hit targets, or data semantics.
-3. Dense specialist surfaces (property inspectors, asset lists, timelines, node graphs) may use Compact. Comfortable is for forms and surfaces where readability benefits from more breathing room.
-4. A component may own a documented local layout contract when its interaction or information density requires it. The contract must name the reason and be shared where reused.
-5. Zero spacing is valid only when touching edges are intentional and visually verified.
+1. 由语义角色选择对应令牌；调用方不得自行指定任意数值。
+2. 紧凑模式和舒适模式只改变间距，不得暗中改变控件高度、图标尺寸、字号、点击命中区域或数据语义。
+3. 属性检查器、资源列表、时间轴、节点图等高密度专业界面可以使用紧凑模式。舒适模式用于表单及需要更多阅读留白的界面。
+4. 如果组件的交互方式或信息密度确实需要专用布局合同，可以定义有文档记录的局部规范；必须说明原因，并在复用场景中共享该规范。
+5. 只有在边缘确实需要贴合且经过视觉验证时，才允许使用零间距。
 
-## 4. Margin, padding, and gap
+## 4. 外边距、内边距与元素间距
 
-These properties share the same token scale but have different meanings:
+这些属性共用同一间距尺度，但语义不同：
 
-- **Gap / Spacing**: distance between siblings in a layout container.
-- **Padding**: inset between a container boundary and its content.
-- **Margin**: external separation from neighboring layout elements; prefer parent Gap when the parent owns the relationship.
-- **Offsets / coordinates**: positioning, not spacing. Do not migrate them to spacing tokens.
+- **Gap / Spacing（元素间距）**：布局容器中同级子元素之间的距离。
+- **Padding（内边距）**：容器边界与其内部内容之间的距离。
+- **Margin（外边距）**：当前布局元素与相邻元素之间的外部距离；如果父容器拥有子元素之间的布局关系，优先使用父容器的元素间距。
+- **Offset / Coordinates（偏移量与坐标）**：属于定位，不属于间距，不得迁移到间距令牌。
 
-Do not add both parent Gap and child Margin for the same relationship. Avoid compensating negative margins unless a documented rendering constraint requires them.
+同一组元素之间不得同时叠加父容器元素间距和子元素外边距。除非存在有文档记录的渲染约束，否则避免使用负外边距进行补偿。
 
-For asymmetric Insets, each side must independently map to a semantic token. Do not round an entire Thickness to one value if its sides serve different roles.
+对于非对称内边距，各边必须分别映射到语义令牌。如果 Thickness 各边承担不同职责，不得为了统一而将整个 Thickness 强行四舍五入为同一个数值。
 
-## 5. Density profiles
+## 5. 密度配置
 
-The existing `EditorDensity.Compact` and `EditorDensity.Standard` API is the migration point. V1.0 names the user-facing profiles **Compact** and **Comfortable**; implementation may retain the existing enum member `Standard` for source compatibility until a separately reviewed API migration.
+现有的 `EditorDensity.Compact` 和 `EditorDensity.Standard` API 是本次迁移入口。V1.0 将面向用户的两种模式命名为 **紧凑模式** 与 **舒适模式**；为保持源代码兼容，在经过单独评审的 API 迁移之前，实现层可以继续保留现有枚举成员 `Standard`。
 
-| Area | Compact | Comfortable |
+| 区域 | 紧凑模式 | 舒适模式 |
 |---|---:|---:|
-| Inspector row gap | 4 | 8 |
-| Inspector group gap | 12 | 16 |
-| Inspector horizontal inset | 8 | 12 |
-| Inspector label/control gap | 8 | 8 |
-| General card inset | 8 | 16 |
-| General section gap | 16 | 24 |
+| 检查器属性行间距 | 4 | 8 |
+| 检查器属性组间距 | 12 | 16 |
+| 检查器水平内边距 | 8 | 12 |
+| 检查器标签与控件间距 | 8 | 8 |
+| 通用卡片内边距 | 8 | 16 |
+| 通用区段间距 | 16 | 24 |
 
-The existing inspector label widths (64 / 80 DIP) are component geometry and remain governed by the inspector contract, not this spacing scale.
+现有检查器标签列宽（64 / 80 DIP）属于组件几何尺寸，继续由检查器规范管理，不属于本间距尺度。
 
-No user-facing density switch is introduced by this specification. Existing profile selection remains configuration-driven.
+本规范不新增面向用户的密度切换界面。现有模式选择继续由配置驱动。
 
-## 6. Existing component contracts
+## 6. 现有组件规范
 
-The following are dimensions or component-specific contracts, not generic spacing tokens. They remain in force unless their own design review changes them:
+以下数值属于尺寸或组件专用合同，不属于通用间距令牌。除非对应组件经过独立设计评审并修改规范，否则继续有效：
 
-- Standard buttons and single-line inputs: 28 DIP high.
-- Main toolbar buttons: approved 36 DIP square where specified; toolbar row heights remain independently governed.
-- Inspector headers and group headers: 28 DIP.
-- Inspector object header: 40 DIP.
-- Toggle switch: 32 × 16 DIP; minimum row height 24 DIP.
-- Slider track: 4 DIP; handle: 12 DIP.
-- Splitter hit width: 6 DIP.
-- Scrollbar width: 6 DIP.
-- Status bar: 24 DIP.
-- Tree indentation and connector-line geometry: governed by the tree contract.
-- XYL node card header, input row, formula field, ports, and graph connections: governed by the approved node-card layout contract; use spacing tokens for their separations, not for their dimensions.
+- 标准按钮与单行输入框：高度 28 DIP。
+- 主工具栏按钮：已批准的指定场景使用 36 DIP 正方形；工具栏行高由各自规范独立管理。
+- 检查器标题与分组标题：高度 28 DIP。
+- 检查器对象标题区：高度 40 DIP。
+- 开关：32 × 16 DIP；最小行高 24 DIP。
+- 滑块轨道：厚度 4 DIP；手柄直径 12 DIP。
+- 分割器点击命中宽度：6 DIP。
+- 滚动条宽度：6 DIP。
+- 状态栏高度：24 DIP。
+- 树形缩进与连接线几何：由树控件规范管理。
+- XYL 节点卡片标题栏、输入行、公式编辑框、端口及节点连线：由已批准的节点卡片布局规范管理；这些元素之间的间隔使用本规范令牌，但其自身尺寸不由间距令牌定义。
 
-These values must not be mechanically changed merely because they are not multiples of four.
+不得仅仅因为上述数值不是 4 的倍数，就机械修改它们。
 
-## 7. Token API requirements
+## 7. 令牌 API 要求
 
-The shared `EditorSpacing` implementation must expose named constants for every scale value and semantic accessors for profile-dependent values.
+公共的 `EditorSpacing` 实现必须为尺度中的每个数值提供具名常量，并为依赖密度配置的语义间距提供访问属性。
 
-Requirements:
+要求：
 
-- One canonical definition in the XYUI shared UI assembly.
-- Production workspaces reference the shared API; no duplicate local spacing classes or repeated magic values for shared roles.
-- Keep the current public API source-compatible during migration where practical.
-- Do not introduce a second parallel spacing system.
-- Use `Thickness` helpers only when they improve reuse and preserve explicit per-side semantics.
-- Avoid helpers used once that merely wrap a literal.
-- The token API must not hide control dimensions behind spacing names.
+- 在 XYUI 公共 UI 程序集中保留唯一的规范定义。
+- 生产工作区统一引用公共 API；不得为相同语义重复建立局部间距类或散落重复的数字常量。
+- 在可行范围内，迁移期间保持现有公共 API 的源代码兼容性。
+- 不得引入第二套并行间距系统。
+- 只有在确实提升复用性且保留各边明确语义时，才使用 `Thickness` 辅助方法。
+- 不要为只使用一次、仅仅包装一个数字常量的场景提前抽取辅助方法。
+- 令牌 API 不得使用间距名称隐藏控件尺寸。
 
-Suggested canonical names:
+建议使用以下规范名称：
 
 ```csharp
 None, Micro, Xs, Sm, Md, Lg, Xl, Xxl,
 Xxxl, Huge, XHuge, XXHuge, XXXHuge
 ```
 
-Profile-specific semantic properties should use role names (for example `InspectorRowGap`, `InspectorGroupGap`, `PanelContentInset`) rather than generic `Gap1` / `Gap2` aliases.
+依赖模式的语义属性应使用具体职责名称，例如 `InspectorRowGap`、`InspectorGroupGap`、`PanelContentInset`，而不是笼统的 `Gap1`、`Gap2` 别名。
 
-## 8. Audit and migration rules
+## 8. 审计与迁移规则
 
-Every numeric match must be classified before modification:
+每一条数字匹配结果在修改前都必须分类：
 
-1. **Spacing**: sibling gap, margin, padding, section separation. Migrate to a semantic token.
-2. **Component dimension**: width, height, row height, icon slot, border, hit target. Keep in the component contract.
-3. **Positioning**: Canvas coordinates, transforms, offsets, graph coordinates, viewport placement. Do not migrate.
-4. **Data/business value**: numeric model values, units, timing, domain parameters. Do not migrate.
-5. **Rendering correction**: optical alignment, stroke compensation, negative overlap. Keep only with a documented reason and a narrow scope.
+1. **间距**：同级元素间隔、外边距、内边距、区段分隔。迁移到语义令牌。
+2. **组件尺寸**：宽度、高度、行高、图标槽、边框、点击命中区域。保留在组件尺寸规范中。
+3. **定位**：Canvas 坐标、变换、偏移量、节点图坐标、视口位置。不得迁移。
+4. **数据或业务数值**：数值模型、单位、时间、领域参数。不得迁移。
+5. **渲染修正**：光学对齐、描边补偿、负向重叠。只有在有明确原因且作用范围受限时才保留。
 
-Migration sequence:
+迁移顺序：
 
-1. Inventory all XYUI production spacing expressions and their owning layouts.
-2. Classify each occurrence using surrounding source context; raw text search is only a candidate generator.
-3. Map each true spacing occurrence to a semantic role and density profile.
-4. Update the shared token API and consumers in bounded work-domain batches.
-5. Remove duplicate local spacing definitions only after all consumers are migrated.
-6. Verify visual behavior in XYA, XYS, XYL, XYR, XYV, terrain, simulation, and shared shell surfaces.
-7. Run Release, existing tests, 5+100 governance, SRP, XYT CPU, Native Parser, run synchronization, and GUI regression. Record each result separately; no inferred PASS.
+1. 盘点 XYUI 所有生产间距表达式及其所属布局。
+2. 结合周围源码上下文分类每一处命中；纯文本搜索只能用于生成候选清单。
+3. 将每一处真实间距映射到语义角色和密度模式。
+4. 按限定的工作区批次更新公共令牌 API 及其调用方。
+5. 只有在所有调用方迁移完成后，才清理重复的局部间距定义。
+6. 验证 XYA、XYS、XYL、XYR、XYV、地形、模拟及公共主窗口区域的视觉表现。
+7. 分别执行 Release、现有测试、5+100 治理、SRP、XYT CPU、Native Parser、run 同步和 GUI 回归。逐项记录证据，不得推断或虚报 PASS。
 
-Do not perform global regex replacement of numeric literals. Do not alter approved icon geometry, frozen workspace layouts, control dimensions, business behavior, or data protocols as part of spacing migration.
+禁止对数字常量执行全局正则替换。间距迁移不得修改已批准的图标几何、冻结的工作区布局、控件尺寸、业务行为或数据协议。
 
-## 9. Acceptance criteria
+## 9. 验收标准
 
-- Every active production spacing call site is mapped to a token or has a documented component-specific exception.
-- No duplicated workspace-level spacing vocabulary remains for shared semantic roles.
-- Compact and Comfortable profiles resolve to the values in this document.
-- Existing approved component dimensions and interaction behavior remain unchanged.
-- Release and automated gates are evidenced independently.
-- GUI checks cover representative compact and comfortable surfaces in light and dark themes.
-- Source Issue Index records entry points, exceptions, migration state, and evidence.
-- This document's status changes from **Design baseline approved** to **Implemented and verified** only after all applicable gates and GUI checks pass.
+- 每个活跃生产间距调用点均已映射到令牌，或具有明确记录的组件专用例外。
+- 相同语义的间距不再由不同工作区重复定义。
+- 紧凑模式和舒适模式的实际取值与本规范一致。
+- 现有已批准组件尺寸与交互行为保持不变。
+- Release 和自动化门禁分别提供实际证据。
+- GUI 检查覆盖浅色、深色主题下有代表性的紧凑与舒适界面。
+- Source Issue Index 记录调用入口、例外、迁移状态及验收证据。
+- 只有所有适用门禁和 GUI 检查通过后，文档状态才能从**设计基线已批准**更新为**已实施并验证**。
 
-## 10. Relationship to existing standards
+## 10. 与现有规范的关系
 
-This document supersedes ad-hoc numeric choices for generic spacing roles. It does not silently override existing component-specific dimensions in `docs/XYUI/standards.md`. Where the older document specifies a spacing value (for example, inspector gaps or toolbar icon/text separation), the implementation migration must reconcile it with this semantic scale and update the older rule to reference the corresponding token.
+本规范取代通用间距语义中临时、随意的数字选择，但不会悄然覆盖 `docs/XYUI/standards.md` 中现有的组件专用尺寸合同。
 
-Until that reconciliation and implementation are complete, this document is an approved design baseline, not proof of global runtime adoption.
+旧规范中定义的间距数值（例如检查器间距或工具栏图文间距），必须在实施迁移时逐项协调，并更新旧规则，使其引用对应的语义令牌。
+
+在完成协调与实际迁移之前，本文件仅代表已批准的设计基线，不代表运行时已经全局采用。
