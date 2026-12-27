@@ -14,9 +14,9 @@ internal sealed partial class TopToolRow
     internal void BindWorkflow(Action open, Action close, Action<int> navigate)
     {
         var entry = new Button { Content = new ToolBrandIcon(4) { Width = 20, Height = 22 },
-            Height = 28, MinHeight = 28, HorizontalAlignment = HorizontalAlignment.Stretch };
+            Height = 36, MinHeight = 36, HorizontalAlignment = HorizontalAlignment.Stretch };
         StyleButton(entry);
-        entry.Height = entry.MinHeight = 28;
+        entry.Height = entry.MinHeight = 36;
         ToolTip.SetTip(entry, "打开机制工作流编辑视图");
         entry.Click += (_, _) => open();
         _openWorkflow = entry;
