@@ -10,7 +10,7 @@ internal sealed partial class XyvPanel
 {
     private readonly TextBox _opacity = new();
     private readonly TextBox[] _transformNumbers = [new(),new(),new(),new(),new()];
-    private readonly StackPanel _transformFields = new() { Spacing=2 };
+    private readonly StackPanel _transformFields = new() { Spacing=EditorSpacing.Micro };
     private readonly TextBlock _noTransform = Hint("当前图层没有可用轴心；显示图层后再编辑变换。");
 
     private Control BuildTransformFields()
