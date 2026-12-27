@@ -15,7 +15,7 @@ internal sealed partial class XylMathPanel
     private double _mathRightWidth = 240, _previewHeight = 160;
     private Control BuildMathViewModes()
     {
-        var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
+        var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         string[] names = ["GUI", "双栏", "源码"];
         for (int i = 0; i < names.Length; i++)
         {
