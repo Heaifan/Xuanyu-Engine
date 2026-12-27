@@ -708,13 +708,13 @@
 | 514 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Cards/XylMathPanel.GraphValues.cs` | 编辑器 UI | SPACING-D：6 DIP 行轨道 → Sm；处理卡片内容边界 8 DIP → Md；公式/结果区 4 DIP 行列间距 → Xs；输入框内 Padding 与 5 DIP 右边界保留为控件/端口对齐合同 | SPACING-D-B02-A |
 | 515 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Persistence/XylMathPanel.AutoSave.cs` | 编辑器 UI | 已扫 险25 | — |
 | 516 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Inspector.cs` | 编辑器 UI | 已扫 字26,27 硬字26,27 排27,29,30,48 色27,29 输31,32,33,51 交41 钮53,55,56 | — |
-| 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | 已扫 钮11,21,29,31,39,52 排24,34,43,62 色44 输61,70 交72,73 | — R10-D03-04 |
-| 518 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.ViewModes.cs` | 编辑器 UI | 已扫 钮13,21,22,24,43 排17,30,31,32,33,38,41,49,50,51 | — |
+| 517 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.Sections.cs` | 编辑器 UI | SPACING-D：章节组间距 4 DIP → Xs；模型引用行边界 8/4 DIP → Md/Xs | SPACING-D-B02-B R10-D03-04 |
+| 518 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/Presentation/XylMathPanel.ViewModes.cs` | 编辑器 UI | SPACING-D：GUI/双栏/源码模式按钮组间距 3 DIP → Xs；视图切换逻辑不变 | SPACING-D-B02-B |
 | 519 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.GraphPersistence.cs` | 编辑器 UI | 已扫 险17 | — |
 | 520 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Source.cs` | 编辑器 UI | 已扫 输10 字11,13 硬字11,13 险42 色80 | — |
 | 521 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.SourceNavigation.cs` | 编辑器 UI | 已扫 输15 交15 色57 | — |
-| 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | 已扫 输13 排15,22,23,57 字25 硬字25 色27,39,57 钮38 | — R10-D03-04 |
-| 523 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.TableEditing.cs` | 编辑器 UI | 已扫 险57,92 输81 排81 交82 | — |
+| 522 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.Table.cs` | 编辑器 UI | SPACING-D：输出标签组边界 4 DIP → Xs；模型信息列间距 4 DIP → Xs、容器边距 6 DIP → Sm；空引用状态边距 8 DIP → Md | SPACING-D-B02-B R10-D03-04 |
+| 523 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Document/XylMathPanel.TableEditing.cs` | 编辑器 UI | SPACING-D：公开输出 CheckBox 行内外边距 8 DIP → Md；输出选择/数据行为不变 | SPACING-D-B02-B |
 | 524 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathNodePalette.cs` | 编辑器 UI | 已扫 硬色8,9,10,11,12,25 色12,25 | — |
 | 525 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.GraphRename.cs` | 编辑器 UI | 已扫 交14,33,34 输25 排25,26 险47 | — |
 | 526 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.PropertyEditors.cs` | 编辑器 UI | 已扫 输11 | — |
@@ -724,10 +724,10 @@
 | 530 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphEditing.cs` | 编辑器 UI | 已扫 排26,50 | — |
 | 531 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphMenus.cs` | 编辑器 UI | 已扫 交14 | — |
 | 532 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Interaction/XylMathPanel.GraphSelection.cs` | 编辑器 UI | 已扫 色65,66 | — |
-| 533 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylGraphEquation.cs` | 编辑器 UI | 已扫 排12,13,25,26 色14,15,16,17,18,28,39 交40 | — |
+| 533 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylGraphEquation.cs` | 编辑器 UI | SPACING-D：公式表达式与单位列间距 4 DIP → Xs；公式符号、列宽与对齐不变 | SPACING-D-B02-B |
 | 534 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.AutoPreview.cs` | 编辑器 UI | 已扫 险28 | — |
 | 535 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.ExperimentCopy.cs` | 编辑器 UI | 已扫 无规则命中 | — |
-| 536 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.Results.cs` | 编辑器 UI | 已扫 排12,16,17,22,66,71,80 钮18 色19,21,29,38,43,74,77,79,80 字70,73 硬字70,73 交75 | — |
+| 536 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Preview/XylMathPanel.Results.cs` | 编辑器 UI | SPACING-D：结果列表容器边距 6/4 DIP → Sm/Xs；结果表格列间距 8 DIP → Md；单元格文本水平留白 6 DIP → Sm；行高与列宽不变 | SPACING-D-B02-B |
 | 537 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphReferences.cs` | 编辑器 UI | 已扫 无规则命中 | — |
 | 538 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWireDrag.cs` | 编辑器 UI | 已扫 交16,25,30,41 | — |
 | 539 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Math/Wiring/XylMathPanel.GraphWirePorts.cs` | 编辑器 UI | SPACING-D：端口标签列间距 6 DIP → Sm；端口行定位 Margin、Socket Y 偏移属于连线几何，保持不变 | SPACING-D-B02-A |
@@ -1971,3 +1971,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 语义映射：8 DIP → Md；6 DIP → Sm；4 DIP → Xs。节点操作按钮间距、公式/结果区轨道、卡片标题边界、端口标签列间距及画布工具区外缘统一映射至公共 Token。
 - 保留节点宽高、GraphHeader/Port/Input/Expression/Result 控件高度、节点自动布局算法、画布坐标、端口 Y 定位、Socket 命中区域、输入框 Padding/右侧对齐补偿、WrapPanel Border 负向光学补偿。GraphValueHeight 与 GraphCardSize 使用同一 Token 数值，避免节点卡片测量高度与实际布局分离。
 - 本批仅为数学节点图卡片/端口/工具栏间距源码接入；数学文档表格、检查器、章节布局与预览结果仍待单独审计。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 均未执行，保持 PENDING。
+
+## SPACING-D-B02-B｜XYL 数学模型表格、章节、预览与模式控件接入
+
+- 按 Source Issue Index 稳定编号 516–518、522–523、533、536 核查数学模型检查器、章节、模式切换、表格、公开输出、公式预览和结果列表。检查器已使用 `EditorSpacing.InspectorRowGap`，本批不重复修改；其余有普通间距职责的 6 个生产文件完成 Token 接入。
+- 生产源码变更 6 个文件：`Document/Presentation/XylMathPanel.Sections.cs`、`ViewModes.cs`、`Document/XylMathPanel.Table.cs`、`TableEditing.cs`、`Preview/XylMathPanel.Results.cs`、`Preview/XylGraphEquation.cs`。
+- 语义映射：3/4 DIP 紧凑相邻控件间距映射 Xs；6 DIP 容器/文本边距映射 Sm；8 DIP 外边界映射 Md。保留数学公式符号对齐、表格列宽、结果行高、视图分隔器与检查器列宽。
+- 本批源码接入不等于数学工作域全部完成；剩余 Math 源文件需继续依据索引逐文件核查。Release、5+100、SRP、XYT CPU、Native Parser、run、GUI 仍 PENDING。
