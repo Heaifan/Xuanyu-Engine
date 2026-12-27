@@ -49,9 +49,9 @@ internal sealed partial class XylExperimentPanel
     {
         var row = new Grid { ColumnDefinitions = new("8,*,*,8"), Height = NodeRowHeight,
             Background = Brushes.Transparent };
-        var label = NodeText(name); label.Margin = new Thickness(4, 0, 2, 0);
+        var label = NodeText(name); label.Margin = new Thickness(EditorSpacing.Xs, 0, EditorSpacing.Micro, 0);
         var detail = NodeText(value); detail.Foreground = EditorTheme.TextSub;
-        detail.TextAlignment = TextAlignment.Right; detail.Margin = new Thickness(2, 0, 4, 0);
+        detail.TextAlignment = TextAlignment.Right; detail.Margin = new Thickness(EditorSpacing.Micro, 0, EditorSpacing.Xs, 0);
         Place(row, label, 0, 1); Place(row, detail, 0, 2);
         if (input is bool left)
         {
