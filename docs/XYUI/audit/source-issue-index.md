@@ -1945,3 +1945,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 当前仅为 XYL 首轮源码接入；尚未完成 159 个 XYL C# 文件全域逐项审计。剩余重点：实验图节点卡片/端口、分析与结果表格、材料资产卡片、批量输入与参数对话框、数学模型图/表格、模型属性检查器。
 - 本轮变更文件：复合模型补充 2 个；实验工作区 7 个；加上前一轮复合主面板/表格 2 个，共 11 个源码文件。自动化与 GUI 未验收，保持 PENDING。
 - 下一步：继续实验工作区的结果/分析表格与材料资源布局，避免改动画布坐标、节点尺寸、图表数据映射及输入控件尺寸。
+
+
+## XYUI 全局间距统一 | SPACING-D · XYL 实验结果与批量输入补充
+
+- 新增源码接入 3 个文件：`Inputs/Batch/XylExperimentPanel.BatchInputDraft.cs`、`Inputs/Batch/XylExperimentPanel.BatchModelPreview.cs`、`Analysis/Execution/XylExperimentPanel.Results.cs`。
+- 参数批量编辑卡片使用 `Md`/`Sm` 语义 Token；模型预览纵向节奏使用 `Md`；结果工具区列间距使用 `Sm`。
+- 保留表格固定列宽、样本行高、单元格 Padding、图节点与画布几何；避免将组件尺寸合同误作通用间距。
+- XYL 实验工作区仍有材料卡片、节点/端口、图表/分析、输入控件和资源界面待审计；本批次源码提交不构成全域完成或验收通过。
