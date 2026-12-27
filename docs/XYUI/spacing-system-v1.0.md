@@ -175,3 +175,5 @@ Xxxl, Huge, XHuge, XXHuge, XXXHuge
 ## 11. 间距应用图鉴
 
 各间距等级的适用场景、反例和实际 UI 组合示意，统一参阅 [XYUI 间距应用图鉴 V1.0](references/spacing-application-gallery.svg)。图鉴是本规范的视觉补充，与本文件的令牌数值和语义规则共同构成设计依据；若图示与本文发生冲突，以本文的数值和语义规则为准，并修订图鉴。
+
+![XYUI 全局间距应用图鉴 V1.0](references/spacing-application-gallery.svg)
