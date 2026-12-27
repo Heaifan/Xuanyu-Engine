@@ -11,7 +11,7 @@ internal sealed partial class XyvPanel
 {
     internal void ShowProjectStartup(LeftProjectPanel commands)
     {
-        var body = new StackPanel { Spacing = 10, Width = 420 };
+        var body = new StackPanel { Spacing = EditorSpacing.Lg, Width = 420 };
         var logo = EditorBrand.CreateImage(58);
         logo.HorizontalAlignment = HorizontalAlignment.Center; body.Children.Add(logo);
         body.Children.Add(new TextBlock { Text = "玄域引擎 · 工具工作区", FontSize = 23,
@@ -25,11 +25,11 @@ internal sealed partial class XyvPanel
         body.Children.Add(actions);
         body.Children.Add(new Border { Height = 1, Background = EditorTheme.Border });
         body.Children.Add(new TextBlock { Text = "最近项目", FontWeight = FontWeight.SemiBold });
-        var recent = new StackPanel { Spacing = 4 };
+        var recent = new StackPanel { Spacing = EditorSpacing.Xs };
         if (commands.Recent.Count == 0) recent.Children.Add(StartupNote("暂无最近项目"));
         foreach (var project in commands.Recent)
         {
-            var button = new Button { Content = new StackPanel { Spacing = 2, Children = {
+            var button = new Button { Content = new StackPanel { Spacing = EditorSpacing.Micro, Children = {
                 new TextBlock { Text = project.Name, FontWeight = FontWeight.SemiBold },
                 new TextBlock { Text = project.RootPath, TextTrimming = TextTrimming.CharacterEllipsis,
                     FontSize = 11, Foreground = EditorTheme.TextSub } } } };
@@ -44,10 +44,10 @@ internal sealed partial class XyvPanel
         body.Children.Add(new ScrollViewer { Content = recent, MaxHeight = 176,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         body.Children.Add(StartupNote("所有专业工具共享当前项目资源。"));
-        var card = new Border { Child = body, Padding = new Thickness(24),
+        var card = new Border { Child = body, Padding = new Thickness(EditorSpacing.Huge),
             Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
             CornerRadius = EditorControlStyles.Radius, HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16) };
+            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(EditorSpacing.Xl) };
         Child = new ScrollViewer { Content = card, HorizontalContentAlignment = HorizontalAlignment.Stretch,
             VerticalContentAlignment = VerticalAlignment.Stretch, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
     }
