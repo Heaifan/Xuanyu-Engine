@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using XuanYu.Editor.UI.Right;
 using XuanYu.Editor.Xya;
 
 namespace XuanYu.Editor.UI;
