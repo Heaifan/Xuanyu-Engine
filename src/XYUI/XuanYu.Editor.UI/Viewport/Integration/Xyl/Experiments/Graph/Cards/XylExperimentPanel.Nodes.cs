@@ -16,10 +16,10 @@ internal sealed partial class XylExperimentPanel
     private Control BuildNodes()
     {
         WireNodeCommands();
-        var nav = new Border { Child = new EditorCanvasNavigator(_nodeCanvas), Margin = new Thickness(8),
+        var nav = new Border { Child = new EditorCanvasNavigator(_nodeCanvas), Margin = new Thickness(EditorSpacing.Md),
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
             Background = EditorTheme.PanelBg, BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1) };
-        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
+        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(EditorSpacing.Xs) };
         tools.Children.Add(ExperimentTool("缩小", EditorIconPaths.Minus, () => _nodeCanvas.ZoomBy(1 / 1.2), iconOnly: true));
         var zoom = Label("100%"); zoom.FontSize = 12; zoom.Margin = new Thickness(0);
         _nodeCanvas.ViewChanged += () => zoom.Text = $"{_nodeCanvas.ZoomPercent:0}%";
