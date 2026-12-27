@@ -12,7 +12,7 @@ internal sealed partial class TopToolRow
         foreach (var button in new[] { previous, next })
         {
             StyleButton(button); button.Height = button.MinHeight = 36;
-            button.Width = button.MinWidth = 26;
+            button.Width = button.MinWidth = 36;
             button.FontSize = 20; button.Padding = new Thickness(0);
             EditorToolStyles.TrackGlyph(button);
             button.IsVisible = false;
