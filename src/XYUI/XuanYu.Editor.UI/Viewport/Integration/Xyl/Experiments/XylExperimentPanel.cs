@@ -56,5 +56,5 @@ internal sealed partial class XylExperimentPanel : Grid
     { var b = new Button { Content = text }; TopToolRow.StyleButton(b); b.Click += (_, _) => action(); return b; }
     private static TextBlock Label(string text) => new() { Text = text, Foreground = EditorTheme.TextSub,
         VerticalAlignment = VerticalAlignment.Center, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-    private static StackPanel Line() => new() { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6, 3) };
+    private static StackPanel Line() => new() { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Sm, Margin = new Thickness(EditorSpacing.Sm, 3) };
 }
