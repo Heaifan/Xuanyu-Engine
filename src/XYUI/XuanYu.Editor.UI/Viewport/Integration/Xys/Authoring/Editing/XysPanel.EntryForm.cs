@@ -11,7 +11,7 @@ internal sealed partial class XysPanel
     {
         string id = XysResourceEdits.Id(original); var node = (JsonObject)original.DeepClone();
         var name = new TextBox { Text = ResourceName(node), MinWidth = 280 };
-        var body = new StackPanel { Spacing = 4, Children = { Hint("名称"), name, Hint("稳定 ID：" + id) } };
+        var body = new StackPanel { Spacing = EditorSpacing.Xs, Children = { Hint("名称"), name, Hint("稳定 ID：" + id) } };
         if (note is not null) body.Children.Add(Hint(note));
         var description = FieldText(node, "description", false);
         void Save() { if (save is null) SaveEntry(node, adding); else save(node); }
@@ -58,7 +58,7 @@ internal sealed partial class XysPanel
     private void ShowForm(string title, Control content, Action apply, Action? afterClose = null, bool dangerous = false)
     {
         var error = new TextBlock { Classes = { EditorFeedbackStyles.ErrorClass }, IsVisible = false };
-        var body = new StackPanel { Spacing = 6 };
+        var body = new StackPanel { Spacing = EditorSpacing.Sm };
         if (content is TextBox) body.Children.Add(new TextBlock { Text = "请输入新的名称。", Foreground = EditorTheme.TextSub });
         body.Children.Add(content); body.Children.Add(error);
         CenteredEditorDialog dialog = null!;
