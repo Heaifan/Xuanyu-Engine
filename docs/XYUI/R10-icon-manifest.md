@@ -176,3 +176,19 @@ All ten H-R02 command cards synchronized from EditorIconPaths at 6f841b60; 7 exi
 - Window chrome: the minimize symbol used a zero-height horizontal SVG path, which could collapse under path layout. It is now rendered as a fixed 12 x 2 DIP rounded Border; glyph tracking still updates its foreground. Maximize/restore, close, drag and double-click behavior are unchanged.
 - Commits: a5be2447 (XYS labels); 976446bf and b25f996d (XYL object commands); 3a9cf5ad and fb89e0e1 (XYL experiment commands); baa0e4ee (shared experiment toolbar layout); 23969b31 (title-bar minimize glyph).
 - Source verification: PASS. GUI verification: PASS (user confirmed acceptance with screenshots of XYS, XYL object workspace and XYV). Release and automated gates (5+100, SRP, XYT CPU, Native Parser, run synchronization) are not evidenced in this acceptance and remain pending.
+
+## H06-C-R01 | XYL icon review
+
+User approved Edit, Ruler, AutoLayout and FitView geometry. Source commits c39e3b9e, 3d2bbb70, f272296e, aa9e01ea, b6b86390, 1215188f, 249e9de9, 15c7fca1.
+
+| Issue | Entry | Source status |
+|---|---|---|
+| I01–I02 | Math/Cards/XylMathPanel.GraphCards.cs | Edit, Ruler public paths |
+| I03–I04 | Design/Models/XylPanel.ModelNodeTools.cs; Math/XylMathPanel.Graph.cs | AutoLayout, FitView public paths |
+| I05–I06 | Design/Models/Graph/XylPanel.ModelNodeNavigator.cs | Minus, Close |
+| I07–I08 | ModelNodeTools; GraphCards | 12 DIP, 0.9 stroke; local compact buttons retained |
+| I09–I10 | Math/Interaction/Tools/XylMathPanel.Tools.cs; XylPanel.Layout.cs | Shared labeled toolbar |
+| I11 | Experiments/Resources/Workspace/XylExperimentPanel.Visuals.cs | Types/xyl-model |
+| I12 | R10 manifest, static SVG, source index | Updated |
+
+Release, 5+100, SRP, Native Parser, XYT CPU, run and GUI pending. No change to model calculation or persistence. Existing R10 geometry unchanged.
