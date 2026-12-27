@@ -23,7 +23,7 @@ internal sealed partial class XyrWorkflowPanel
             if (expanded)
             {
                 _expandedTimeEvents.Add(step.Id);
-                var body = new StackPanel { Spacing = 3 };
+                var body = new StackPanel { Spacing = EditorSpacing.Xs };
                 foreach (var port in instruction.Parameters)
                     body.Children.Add(BuildTimeEventPort(_draft.Find(step.Id).Step, instruction, port,
                         () => caption.Text = Summary(_draft.Find(step.Id).Step, instruction)));
