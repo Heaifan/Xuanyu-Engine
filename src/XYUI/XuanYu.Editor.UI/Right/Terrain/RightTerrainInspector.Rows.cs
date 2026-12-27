@@ -13,8 +13,14 @@ internal sealed partial class RightTerrainInspector
         var group = new RightPropertyGroup(title);
         group.SetExpanded(expanded);
         group.ExpandedChanged += _ => { toggle(); Refresh(); };
-        _rows.Children.Add(group);
+        AddGroupControl(group);
         _groupRows = group.Rows;
+    }
+
+    private void AddGroupControl(RightPropertyGroup group)
+    {
+        group.Margin = new Thickness(EditorSpacing.InspectorPadding, EditorInspectorStyles.GroupGap / 2);
+        _rows.Children.Add(group);
     }
 
     private void AddPair(string name, string value)
