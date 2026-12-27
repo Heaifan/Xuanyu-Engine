@@ -40,12 +40,12 @@ internal sealed partial class XyrWorkflowPanel
 
         private Control BuildCommands()
         {
-            var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+            var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
             AddTool(actions, _continue, "继续", EditorIconPaths.Play, () => Resume(XyrWorkflowDebugCommand.Continue));
             AddTool(actions, _step, "单步", EditorIconPaths.Step, () => Resume(XyrWorkflowDebugCommand.Step));
             AddTool(actions, _stopButton, "停止", EditorIconPaths.Stop, Stop);
             AddTool(actions, new Button(), "定位", "M8 1V15 M1 8H15 M4 4H12V12H4Z", LocateSelected);
-            var header = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 8 };
+            var header = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = EditorSpacing.Md };
             header.Children.Add(actions); _heading.VerticalAlignment = VerticalAlignment.Center;
             _heading.TextWrapping = TextWrapping.NoWrap; _heading.TextTrimming = TextTrimming.CharacterEllipsis;
             _heading.Bind(ToolTip.TipProperty, new Binding(nameof(TextBlock.Text)) { Source = _heading });
