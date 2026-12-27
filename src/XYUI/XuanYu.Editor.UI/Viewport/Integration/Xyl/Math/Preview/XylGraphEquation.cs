@@ -10,7 +10,7 @@ internal sealed class XylGraphEquation : Grid
     public XylGraphEquation(string name, string expression, string result, string unit, Action editUnit)
     {
         ColumnDefinitions = new("Auto,Auto,*"); ColumnDefinitions[0].MaxWidth = 64;
-        RowDefinitions = new("*,*"); ColumnSpacing = 4;
+        RowDefinitions = new("*,*"); ColumnSpacing = EditorSpacing.Xs;
         Add(name, 0, 0, EditorTheme.TextMain, TextAlignment.Right);
         Add("=", 0, 1, EditorTheme.TextMain);
         Add(expression, 0, 2, EditorTheme.TextMain);
@@ -22,7 +22,7 @@ internal sealed class XylGraphEquation : Grid
     {
         var label = Label(value, brush);
         if (unit.Length == 0) return label;
-        var grid = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 4 };
+        var grid = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = EditorSpacing.Xs };
         grid.ColumnDefinitions[0].MaxWidth = 76;
         grid.Children.Add(label);
         var unitLabel = Label(unit, EditorTheme.TextSub);
