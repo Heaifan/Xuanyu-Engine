@@ -13,10 +13,9 @@ internal sealed partial class XylObjectPanel
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
         void Tool(string name, string icon, Action action, bool local = false, bool toolbar = false)
         {
-            var button = new Button(); EditorToolStyles.Configure(button, name, icon, toolbar: toolbar, iconOnly: !toolbar);
-            if (!toolbar) { button.Width = 28; button.Padding = new Thickness(0); }
+            var button = XylWorkspaceVisuals.Command(name, icon, () => Run(action), toolbar);
             if (local) button.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
-            button.Click += (_, _) => Run(action); if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
+            if (local) _professionalTools.Children.Add(button); else bar.Children.Add(button);
         }
         if (!_experimentCopy)
         {
@@ -43,14 +42,10 @@ internal sealed partial class XylObjectPanel
         string[] names = ["GUI", "双栏", "源码"];
         for (int i = 0; i < names.Length; i++)
         {
-            int mode = i; var button = new Button { Content = names[i] }; TopToolRow.StyleButton(button);
-            button.Height = button.MinHeight = 28;
-            button.Click += (_, _) => { SetViewMode(mode); PersistWorkspace(); };
+            int mode = i; var button = XylWorkspaceVisuals.ModeButton(names[i], () => { SetViewMode(mode); PersistWorkspace(); });
             _viewButtons[i] = button; bar.Children.Add(button);
         }
-        var inspector = new Button { Content = "检查器" }; TopToolRow.StyleButton(inspector);
-        inspector.Height = inspector.MinHeight = 28;
-        inspector.Click += (_, _) => { CaptureRightWidth(); _inspectorCollapsed = !_inspectorCollapsed; SetViewMode(_viewMode); };
+        var inspector = XylWorkspaceVisuals.ModeButton("检查器", () => { CaptureRightWidth(); _inspectorCollapsed = !_inspectorCollapsed; SetViewMode(_viewMode); });
         bar.Children.Add(inspector);
         return bar;
     }
