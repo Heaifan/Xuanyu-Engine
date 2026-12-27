@@ -53,7 +53,7 @@ internal sealed partial class XysPanel
         var choice = ReferenceChoiceBox(templates.Select(t => (t.Id, t.Name)).ToArray(), adding ? 0 : Array.FindIndex(templates, t => t.Id == member!["template"]!.GetValue<string>()));
         var name = new TextBox { Text = adding ? templates[0].Name : ResourceName(member!), MinWidth = 280 };
         var count = new TextBox { Text = "1" };
-        var body = new StackPanel { Spacing = 4 }; AddInput(body, "来源模板", choice); AddInput(body, "成员名称", name);
+        var body = new StackPanel { Spacing = EditorSpacing.Xs }; AddInput(body, "来源模板", choice); AddInput(body, "成员名称", name);
         if (adding && batch) AddInput(body, "批量添加数量（每个独立 ID）", count);
         if (adding) choice.SelectionChanged += (_, _) => { if (choice.SelectedIndex >= 0) name.Text = templates[choice.SelectedIndex].Name; };
         ShowForm(adding ? (batch ? "批量添加成员" : "添加成员") : "编辑成员", body, () =>
