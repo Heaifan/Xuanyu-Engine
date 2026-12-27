@@ -11,7 +11,7 @@ internal sealed partial class XylExperimentPanel
     {
         Text = "实验操作 · 等待导入对象或模型", FontSize = 11,
         Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center,
-        Margin = new Thickness(8, 0), TextTrimming = TextTrimming.CharacterEllipsis,
+        Margin = new Thickness(EditorSpacing.Md, 0), TextTrimming = TextTrimming.CharacterEllipsis,
         HorizontalAlignment = HorizontalAlignment.Stretch
     };
 
