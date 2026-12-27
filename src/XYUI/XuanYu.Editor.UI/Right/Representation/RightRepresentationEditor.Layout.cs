@@ -23,8 +23,7 @@ internal sealed partial class RightRepresentationEditor
         body.Children.Add(_style);
         StyleHint(_error);
         body.Children.Add(_error);
-        Children.Add(body);
-        Children.Add(CreateAdvanced());
+        Children.Add(EditorInspectorStyles.GroupStack(body, CreateAdvanced(), CreateAnimationControl()));
     }
 
     internal static StackPanel FormBody() => new() { Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs), Spacing = EditorSpacing.InspectorRowGap };
