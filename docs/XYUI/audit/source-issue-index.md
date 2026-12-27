@@ -280,7 +280,7 @@
 | 083 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylCompositePreview.cs` | 编辑器 UI | 已扫 排12 | — |
 | 084 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylModelPreview.cs` | 编辑器 UI | 已扫 排19 | — |
 | 085 | `src/XYUI/XuanYu.Editor.UI/Project/Browser/ProjectWorkspaceCenter.XylPreview.cs` | 编辑器 UI | 已扫 排16,22 | — |
-| 086 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.cs` | 编辑器 UI | 已扫 排15,22,23,42,97 色21,96 字41,42,96 硬字41,42,96 险91 | I-014 |
+| 086 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.cs` | 编辑器 UI | 已扫；G005 修复：AddFileTimes 拆分至 ProjectWorkspaceInspector.Files.cs，主文件 93 行，行为不变 | I-014 G005 |
 | 087 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Graphics.cs` | 编辑器 UI | 已扫 险31 钮35,37 排35 交38 | — |
 | 088 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Identity.cs` | 编辑器 UI | 已扫 险16 | — |
 | 089 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.References.cs` | 编辑器 UI | 已扫 无规则命中 | — |
@@ -298,7 +298,7 @@
 | 101 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightObjectHeader.cs` | 编辑器 UI | 已扫 排14,15,21,22,24,30,39 色23,33,34,53,66 字33,34,48,54,55,65 硬字33,34,65 交58 | I-015 |
 | 102 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPreviewInspector.cs` | 编辑器 UI | 已扫 排79,83 字81 硬字81 | — |
 | 103 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightPropertyGroup.cs` | 编辑器 UI | 已扫 排9 钮12 交22 色28,43 | — |
-| 104 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightWorkspacePanel.cs` | 编辑器 UI | 已扫 色16,17 排18,19,62 钮72,74,75 交76 | — |
+| 104 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightWorkspacePanel.cs` | 编辑器 UI | 已扫；G005 修复：CreateHeader/CreateFoldAction 拆分至 RightWorkspacePanel.FoldActions.cs，主文件 83 行，折叠行为不变 | G005 |
 | 105 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.cs` | 编辑器 UI | 已扫 输9,13,24,50,68 排31,32,33,48,53,54,56,62,64,65,75 字37,44,53 硬字37 色38,45,55,62,63,73,74 交78 | I-011 |
 | 106 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Input.cs` | 编辑器 UI | 已扫 输8 交12,13,14,15,16,17,18,54,83 色27,53,82 硬色53 | I-022 |
 | 107 | `src/XYUI/XuanYu.Editor.UI/Right/Numeric/RightNumberField.Pointer.cs` | 编辑器 UI | 已扫 输5 交7,19,35 | I-022 |
@@ -744,7 +744,7 @@
 | 550 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.cs` | 编辑器 UI | 已扫 排11 输12,13 字14 硬字14 钮18 色27 险70 | — |
 | 551 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Editing.cs` | 编辑器 UI | 已扫 险44 | — |
 | 552 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylPanel.Layout.cs` | 编辑器 UI | 已扫 排14,19,35,36,37,38,48,55,56 钮17,81,83 交20,84 字86 硬字86 色87,89 | — R10-H-R02-D03 |
-| 553 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylWorkspaceVisuals.cs` | 编辑器 UI | SPACING-D：共享 Pane 标题列间距 7 DIP → Md、标题边距 8/4 DIP → Md/Xs；TableCells 默认 2 DIP → Micro；表格标题文本边距 5/3 DIP → Sm/Xs | SPACING-D-B02-E |
+| 553 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/XylWorkspaceVisuals.cs` | 编辑器 UI | SPACING-D：共享 Pane 标题列间距 7 DIP → Md、标题边距 8/4 DIP → Md/Xs；TableCells 默认 2 DIP → Micro；表格标题文本边距 5/3 DIP → Sm/Xs；命令视觉拆至 Workspace 子目录 | SPACING-D-B02-E G003 |
 | 554 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.BindingLayout.cs` | 编辑器 UI | 已扫 排13,14,31,36 字24,44 硬字24,44 交27,39,53 色38,52 输42 | —  R10-I01 |
 | 555 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysEditor.cs` | 编辑器 UI | 已扫 排17 输20,25,29,57 交65 | — |
 | 556 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyr/Bindings/Fields/XyrWorkflowPanel.XysRows.cs` | 编辑器 UI | 已扫 色15,27 排27,28,37,58 交35,66,67 输60 钮63 | — |
@@ -2026,3 +2026,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 依据 XYL 159 文件 / 206 属性命中报告复核后，再将仍以数字书写但与现有 Token 数值完全相等的普通间距替换为 Token：组件框 16→Xl、树形分割线基础缩进 12→Lg、输入框/折叠按钮内边距 4→Xs、数值输入水平 Padding 6→Sm、重命名输入水平 Padding 2→Micro。所有改动保持原数值，未改变布局尺寸。
 - 明确保留非通用间距/控制几何：34 DIP 端口标题偏移、负向节点卡片补偿、7/2 与 9/3 的专用按钮内边距、5 DIP 文本框/图表边界、端口坐标与 y 偏移、树形连接线绘制边界。这些值不具备直接等值 Token 或属于局部绘制/控件对齐合同，不为追求零数字而强行替换。
 - 本轮六个生产文件已提交；源码变更不代表 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 已通过。
+
+| 759 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Files.cs` | 编辑器 UI | G005：从 ProjectWorkspaceInspector 拆出文件时间元数据读取，保持 FileInfo/异常处理/展示行为 | G005 I-014 |
+| 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建，保持按钮行为与事件绑定 | G005 |
+| 761 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylWorkspaceVisuals.Commands.cs` | 编辑器 UI | G003：从 XYL 根目录移入 Workspace 子目录，文件内容/命名空间不变，根级直接源码文件 6→5 | G003 SPACING-D |
+
+## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
+
+- 根据 XYT 实测：`ProjectWorkspaceInspector.cs` 108 物理行、`RightWorkspacePanel.cs` 108 物理行，均超过 G005 100 行上限；XYL 根目录直接 C# 文件 6 个，超过 G003 上限 5 个。
+- G005：将 `ProjectWorkspaceInspector.AddFileTimes` 拆入 `ProjectWorkspaceInspector.Files.cs`，原类本来就是 partial；主文件降至 93 行。将 `RightWorkspacePanel.CreateHeader/CreateFoldAction` 拆入 `RightWorkspacePanel.FoldActions.cs`，主类改为 partial，主文件降至 83 行。方法实现与事件行为原样迁移。
+- G003：将 `XylWorkspaceVisuals.Commands.cs` 原 blob 不改内容移动至 `Workspace/XylWorkspaceVisuals.Commands.cs`；保留原命名空间与类型名，仅改变物理目录。XYL 根目录直接 C# 文件由 6 降至 5。
+- 上述仅为源码结构治理修复，不修改间距数值、UI 布局、业务流程或公共 Token。完整 XYT 复跑、Release、5+100、SRP、Native Parser、run、GUI 均 PENDING。
