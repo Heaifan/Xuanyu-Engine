@@ -11,7 +11,7 @@ internal sealed partial class XylExperimentPanel
     private sealed class ExperimentSequenceFields
     {
         private readonly XylValue _initial;
-        private readonly StackPanel _rows = new() { Spacing = 4 };
+        private readonly StackPanel _rows = new() { Spacing = EditorSpacing.Xs };
         private readonly List<(Control View, TextBlock Title, Func<XylValue> Read)> _items = [];
         public Control View { get; }
 
@@ -21,7 +21,7 @@ internal sealed partial class XylExperimentPanel
             var scroll = new ScrollViewer { Content = _rows, MaxHeight = 210, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalContentAlignment = HorizontalAlignment.Stretch };
             var add = ExperimentTool("添加一个值", EditorIconPaths.Add, () => Add(_initial));
-            View = new StackPanel { Spacing = 5, Children = { Label("按顺序使用每个值。一个输入框只填写一个值，可以重复。"), scroll, add } };
+            View = new StackPanel { Spacing = EditorSpacing.Sm, Children = { Label("按顺序使用每个值。一个输入框只填写一个值，可以重复。"), scroll, add } };
             foreach (var value in values) Add(value);
             if (_items.Count == 0) Add(initial);
         }
