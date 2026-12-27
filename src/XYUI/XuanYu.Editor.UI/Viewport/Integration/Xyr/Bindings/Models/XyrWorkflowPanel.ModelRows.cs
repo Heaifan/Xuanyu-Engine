@@ -39,12 +39,12 @@ internal sealed partial class XyrWorkflowPanel
     private Control BuildModelRowDetails(XyrWorkflowStep step, XyrWorkflowInstruction instruction, int depth)
     {
         var model = instruction.ModelInfo!;
-        var body = new StackPanel { Spacing = 3 };
+        var body = new StackPanel { Spacing = EditorSpacing.Xs };
         if (model.Formulas.Count == 1 && model.References.Count == 0)
             body.Children.Add(ModelRowLine("原公式", model.Formulas[0], ModelColor));
         else
         {
-            var formulas = new StackPanel { Spacing = 3 };
+            var formulas = new StackPanel { Spacing = EditorSpacing.Xs };
             foreach (string formula in model.Formulas)
                 formulas.Children.Add(ModelRowLine("原公式", formula, ModelColor));
             foreach (string reference in model.References)
@@ -62,7 +62,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private static Control ModelRowLine(string label, string value, IBrush color)
     {
-        var row = new Grid { ColumnDefinitions = new("60,*"), ColumnSpacing = 4 };
+        var row = new Grid { ColumnDefinitions = new("60,*"), ColumnSpacing = EditorSpacing.Xs };
         var caption = Hint(label); caption.VerticalAlignment = VerticalAlignment.Top;
         var text = Text(value); text.FontSize = 12; text.Foreground = color;
         text.TextWrapping = TextWrapping.Wrap; text.VerticalAlignment = VerticalAlignment.Top;
