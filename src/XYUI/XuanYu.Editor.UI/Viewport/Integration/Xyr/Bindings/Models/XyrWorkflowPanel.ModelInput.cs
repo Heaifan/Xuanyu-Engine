@@ -14,10 +14,10 @@ internal sealed partial class XyrWorkflowPanel
         string[] modeNames = ["模型默认值", "固定值", "工作流变量", "数学表达式"];
         var modes = InlineBox("");
         bool updating = false;
-        var root = new StackPanel { Spacing = 4 };
+        var root = new StackPanel { Spacing = EditorSpacing.Xs };
         root.Children.Add(InspectorField("绑定方式", XyrWorkflowChoice.BuildSelection(modes, () =>
             modeNames.Select((label, index) => (label, (Action)(() => ChangeMode(index)))))));
-        var expression = new Grid { ColumnDefinitions = new("26,*"), ColumnSpacing = 4 };
+        var expression = new Grid { ColumnDefinitions = new("26,*"), ColumnSpacing = EditorSpacing.Xs };
         expression.Children.Add(FormulaButton(() => OpenFormula(id, box.Text ?? "", parameter.ExpectedBoolean,
             value => { box.Text = value; Run(apply); })));
         Place(expression, XyrWorkflowChoice.Build(box, () => _draft.AvailableVariables(id), () => { }), 1);
