@@ -35,7 +35,7 @@ internal sealed partial class XylMathPanel
     }
     private Button GraphIcon(string tip, string geometry, Action action)
     {
-        var button = XylWorkspaceVisuals.Command(tip, geometry, () => Run(action));
+        var button = XylWorkspaceVisuals.Command(tip, geometry, () => Run(action), local: true);
         button.Width = button.Height = 24; button.MinHeight = 0;
         return button;
     }
