@@ -28,7 +28,7 @@ internal sealed partial class XyrWorkflowPanel
         return label;
     }
 
-    private Thickness BindingDetailsMargin(int depth) => new(14 + (_visibleDepth - depth) * 16, 0, 0, 2);
+    private Thickness BindingDetailsMargin(int depth) => new(14 + (_visibleDepth - depth) * 16, 0, 0, EditorSpacing.Micro);
 
     private static Control BindingOutput()
     {
