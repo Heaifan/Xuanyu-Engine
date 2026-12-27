@@ -13,7 +13,7 @@ internal sealed partial class XylExperimentPanel
     private readonly Button[] _workspaceButtons = new Button[3];
     private Control BuildWorkspaceModes()
     {
-        var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+        var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             VerticalAlignment = VerticalAlignment.Center };
         string[] names = ["实验准备", "分屏", "结果分析"];
         for (int i = 0; i < names.Length; i++)
