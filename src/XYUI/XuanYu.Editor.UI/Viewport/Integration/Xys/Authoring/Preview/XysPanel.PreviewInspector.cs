@@ -37,11 +37,11 @@ internal sealed partial class XysPanel
             AddPreviewRow(identity, "GUID", item.Guid.ToString());
             if (item.Parent is { } parent && world!.TryGetGuid(parent, out var guid)) AddPreviewRow(identity, "\u7236 GUID", guid.ToString());
         }
-        var tools = new WrapPanel { Margin = new Thickness(0,12,0,0) };
+        var tools = new WrapPanel { Margin = new Thickness(0,EditorSpacing.Lg,0,0) };
         if (node.Owner is not null)
         {
             var owner = LabeledCommand("\u7F16\u8F91\u6240\u5C5E\u6A21\u677F", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", () => OpenPreviewOwner(node));
-            owner.Margin = new Thickness(0,0,6,4); tools.Children.Add(owner);
+            owner.Margin = new Thickness(0,0,EditorSpacing.Sm,EditorSpacing.Xs); tools.Children.Add(owner);
         }
         tools.Children.Add(LabeledCommand("\u6253\u5F00\u6765\u6E90\u6A21\u677F", "M6 3 H13 V10 M13 3 L6 10 M9 13 H3 V7", () => OpenAssemblySource(template)));
         _inspector.Children.Add(tools);
@@ -69,7 +69,7 @@ internal sealed partial class XysPanel
         {
             var title = PropertyText(ResourceName(field) + " \u00B7 " + DisplayJson(field["type"]), 12, EditorTheme.TextMain, true);
             panel.Children.Add(title);
-            var nested = new StackPanel { Spacing = 6, Margin = new Thickness(8,0,0,0) };
+            var nested = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.Md,0,0,0) };
             foreach (var child in fields.OfType<JsonObject>()) AddPreviewValue(nested, root, child, StructFieldValue(data, child));
             panel.Children.Add(nested); return;
         }
