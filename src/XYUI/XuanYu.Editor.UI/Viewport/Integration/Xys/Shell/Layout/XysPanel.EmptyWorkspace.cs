@@ -9,7 +9,7 @@ internal sealed partial class XysPanel
 {
     private Control BuildEmptyWorkspace()
     {
-        var body = new StackPanel { MaxWidth = 520, Margin = new Thickness(24,32), Spacing = 10,
+        var body = new StackPanel { MaxWidth = 520, Margin = new Thickness(EditorSpacing.Xxxl,EditorSpacing.Huge), Spacing = EditorSpacing.Lg,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
         body.Children.Add(new ToolBrandIcon(2) { Width = 58, Height = 66, HorizontalAlignment = HorizontalAlignment.Center });
         var (title, subtitle, note) = _mode switch
@@ -20,7 +20,7 @@ internal sealed partial class XysPanel
         };
         body.Children.Add(EmptyText(title, 22, true));
         body.Children.Add(EmptyText(subtitle, 12));
-        var cards = new Grid { ColumnDefinitions = new(_mode == 1 ? "*" : "*,10,*"), Margin = new Thickness(0,16,0,18) };
+        var cards = new Grid { ColumnDefinitions = new(_mode == 1 ? "*" : "*,12,*"), Margin = new Thickness(0,EditorSpacing.Xl,0,EditorSpacing.Xxl) };
         if (_mode == 0)
         {
             Place(cards, EmptyCard("自定义值类型", "定义数值、文本或枚举等类型", "M2 14 L8 2 14 14 M4 10 H12", () => NewResource("types"), true), 0);
@@ -39,7 +39,7 @@ internal sealed partial class XysPanel
         body.Children.Add(EmptyRelation(_mode == 0 ? ["值类型", "属性", "组件"] : _mode == 1 ? ["属性", "组件", "实体模板"] : ["基础模板", "复合模板", "场景实例"]));
         body.Children.Add(EmptyText(note, 11));
         var footer = EmptyText("选中资源后，在此编辑结构并显示属性检查器。", 11);
-        footer.Margin = new Thickness(0,28,0,0); body.Children.Add(footer);
+        footer.Margin = new Thickness(0,EditorSpacing.Huge,0,0); body.Children.Add(footer);
         return new ScrollViewer { Content = new Border { Child = body, Background = EditorTheme.WindowBg },
             HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
