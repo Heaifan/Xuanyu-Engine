@@ -39,7 +39,7 @@ internal sealed partial class XylMathPanel : Grid
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch, Background = EditorTheme.Border }, 1, 0);
         Place(center, BuildResults(), 2, 0);
-        Place(this, XylWorkspaceVisuals.Pane("模型工作台", "Types/code", center, XylExperimentPalette.Model), 0, 0);
+        Place(this, XylWorkspaceVisuals.Pane("模型工作台", "Types/xyl-model", center, XylExperimentPalette.Model), 0, 0);
         Place(this, new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border }, 0, 1);
         _mathSourceView = XylWorkspaceVisuals.SourceFrame(BuildSource(), XylExperimentPalette.Model);
