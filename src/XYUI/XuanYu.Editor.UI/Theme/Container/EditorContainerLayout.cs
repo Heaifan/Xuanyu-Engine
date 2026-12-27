@@ -29,6 +29,12 @@ internal static class EditorContainerLayout
         VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(-0.5, 0)
     };
 
+    internal static Border ToolbarDivider() => new()
+    {
+        Width = 1, Height = 24, Background = EditorTheme.Border,
+        VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(-0.5, 0)
+    };
+
     internal static void ConfigureFoldHeader(Button button)
     {
         EditorControlStyles.ApplyButton(button);
