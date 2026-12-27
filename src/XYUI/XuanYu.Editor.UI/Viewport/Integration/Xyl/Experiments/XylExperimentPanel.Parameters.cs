@@ -55,7 +55,7 @@ internal sealed partial class XylExperimentPanel
         int[] modes = boolean ? [0, 1, 2, 4, 6] : [0, 1, 2, 3, 4, 5, 6];
         var mode = EditorPropertyChoices.Choice(modes.Select(i => Modes[i]),
             Array.IndexOf(modes, input is null ? 6 : ModeOf(input)));
-        var body = new StackPanel { Spacing = 6 }; var host = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        var body = new StackPanel { Spacing = EditorSpacing.Sm }; var host = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
         var type = Label("输入方式 · " + (boolean ? "boolean" : "float64") + (parameter.Unit.Length == 0 ? "" : " / " + parameter.Unit));
         if (compact)
         {
