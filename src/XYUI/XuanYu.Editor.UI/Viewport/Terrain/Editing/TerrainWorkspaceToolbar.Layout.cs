@@ -34,12 +34,8 @@ internal sealed partial class TerrainWorkspaceToolbar
 
     private void AddTool(TerrainToolGroup group, string label, string path, Action action, Func<bool> selected)
     {
-        var icon = EditorIconGlyphs.Create(path, 18, EditorTheme.TextSub, 1.7);
-        var button = new Button { Content = icon };
-        EditorToolStyles.ApplyButton(button);
-        EditorToolStyles.TrackGlyph(button);
-        button.Width = button.Height = button.MinHeight = 32;
-        button.Padding = new Thickness(0);
+        var button = new Button();
+        EditorToolStyles.Configure(button, label, path, toolbar: true, iconOnly: true);
         button.BorderThickness = new Thickness(0);
         ToolTip.SetTip(button, label);
         button.Click += (_, _) => action();
