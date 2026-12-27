@@ -4,7 +4,7 @@ using Avalonia.Layout;
 
 namespace XuanYu.Editor.UI.Right;
 
-public class RightWorkspacePanel : Border
+public partial class RightWorkspacePanel : Border
 {
     private readonly StackPanel _body = EditorInspectorStyles.CreateBody();
     private readonly Dictionary<string, bool> _expanded = [];
