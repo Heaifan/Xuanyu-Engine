@@ -25,7 +25,7 @@ internal sealed partial class XyrWorkflowPanel
                 _expandedXys.Add(step.Id);
                 detail.Content = new Border { Child = BuildXysEditor(_draft.Find(step.Id).Step, instruction, false, UpdateSummary),
                     BorderBrush = OutputColor, BorderThickness = new Thickness(1, 0, 0, 0),
-                    Margin = BindingDetailsMargin(depth), Padding = new Thickness(6, 2) };
+                    Margin = BindingDetailsMargin(depth), Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro) };
             }
             else { _expandedXys.Remove(step.Id); detail.Content = null; }
             detail.IsVisible = expanded;
@@ -34,7 +34,7 @@ internal sealed partial class XyrWorkflowPanel
         Expand(_expandedXys.Contains(step.Id));
         toggle.Click += (_, _) => Run(() => { FlushInline(); Expand(!detail.IsVisible); });
         Place(row, toggle, 5);
-        return new StackPanel { Spacing = 2, Children = { border, detail } };
+        return new StackPanel { Spacing = EditorSpacing.Micro, Children = { border, detail } };
     }
 
     private string XysSummary(XyrWorkflowStep step, XyrWorkflowInstruction instruction)
