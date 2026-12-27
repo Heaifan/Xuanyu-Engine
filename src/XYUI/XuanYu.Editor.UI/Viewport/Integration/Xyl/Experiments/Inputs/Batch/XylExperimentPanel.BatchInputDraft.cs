@@ -27,7 +27,7 @@ internal sealed partial class XylExperimentPanel
 
     private ExperimentBatchDraft BuildBatchDraft(XylExperimentModelEntry item, Guid?[] ids, int reference)
     {
-        var body = new StackPanel { Spacing = 8 };
+        var body = new StackPanel { Spacing = EditorSpacing.Md };
         var fields = new List<ExperimentBatchField>();
         var pairs = ids.Select(id => new XylExperimentPair(id, item.InstanceId)).ToArray();
         var configured = pairs.Select(p => _session.InputsFor(p)).ToArray();
@@ -42,10 +42,10 @@ internal sealed partial class XylExperimentPanel
             var editor = BuildParameterEditor(parameter, source, actual, compact: true);
             var info = Label("参考来源：" + DescribeInput(actual, parameter));
             info.FontSize = 11;
-            var header = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 6, Background = XylExperimentPalette.Model.Header };
+            var header = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = EditorSpacing.Sm, Background = XylExperimentPalette.Model.Header };
             info.HorizontalAlignment = HorizontalAlignment.Right;
             Place(header, apply, 0, 0); Place(header, info, 0, 1);
-            var section = new StackPanel { Spacing = 5, Children = { header } };
+            var section = new StackPanel { Spacing = EditorSpacing.Sm, Children = { header } };
             if (mixed)
             {
                 var warning = Label("各对象已有配置不同；默认保留。要统一修改，请勾选本参数。");
