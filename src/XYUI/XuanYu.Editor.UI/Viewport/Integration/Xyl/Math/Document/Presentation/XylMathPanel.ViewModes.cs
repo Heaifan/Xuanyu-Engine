@@ -19,11 +19,11 @@ internal sealed partial class XylMathPanel
         string[] names = ["GUI", "双栏", "源码"];
         for (int i = 0; i < names.Length; i++)
         {
-            int mode = i; var button = GraphButton(names[i], () => SetMathView(mode));
+            int mode = i; var button = XylWorkspaceVisuals.ModeButton(names[i], () => Run(() => SetMathView(mode)));
             _mathViewButtons[i] = button; modes.Children.Add(button);
         }
-        modes.Children.Add(GraphButton("检查器", ToggleMathInspector));
-        modes.Children.Add(GraphButton("折叠 / 展开预览", TogglePreview)); return modes;
+        modes.Children.Add(XylWorkspaceVisuals.ModeButton("检查器", () => Run(ToggleMathInspector)));
+        modes.Children.Add(XylWorkspaceVisuals.ModeButton("预览", () => Run(TogglePreview))); return modes;
     }
     private void SetMathView(int mode)
     {
