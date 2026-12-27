@@ -27,7 +27,6 @@ internal sealed partial class XylMathPanel
         tools.Children.Add(EditorContainerLayout.Divider());
         _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => Run(() => SwitchGraph(false)));
         _graphMode = XylWorkspaceVisuals.ModeButton("节点", () => Run(() => SwitchGraph(true)));
-        _tableMode.Height = _tableMode.MinHeight = _graphMode.Height = _graphMode.MinHeight = 28;
         tools.Children.Add(_tableMode); tools.Children.Add(_graphMode);
         TopToolRow.Paint(_tableMode, true); tools.Children.Add(BuildMathViewModes()); return tools;
     }
