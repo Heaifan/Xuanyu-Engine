@@ -33,7 +33,7 @@ public class RightWorkspacePanel : Border
         Control? entityEditor = null)
     {
         _body.Children.Clear();
-        _body.Spacing = EditorInspectorStyles.GroupGap;
+        _body.Spacing = 0;
         if (snapshot is null)
         {
             _entityTabs?.SetContent(null, EditorInspectorStyles.Empty());
@@ -84,7 +84,7 @@ public class RightWorkspacePanel : Border
     private void AddBody(Control control)
     {
         if (control is RightPropertyGroup group)
-            group.Margin = new Thickness(EditorSpacing.InspectorPadding, 0);
+            group.Margin = new Thickness(EditorSpacing.InspectorPadding, EditorInspectorStyles.GroupGap / 2);
         _body.Children.Add(control);
     }
 
