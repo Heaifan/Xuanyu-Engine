@@ -36,9 +36,9 @@ internal sealed partial class XylMathPanel
     {
         var navigator = _graphNavigator = new Border { Child = new EditorCanvasNavigator(_graphCanvas),
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(8), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
+            Margin = new Thickness(EditorSpacing.Md), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
             Background = EditorTheme.PanelBg };
-        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
+        var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(EditorSpacing.Xs), VerticalAlignment = VerticalAlignment.Center };
         tools.Children.Add(GraphButton("添加输入", EditorIconPaths.AddInput, () => AddRow(false), toolbar: true));
         tools.Children.Add(GraphButton("添加公式", EditorIconPaths.Formula, () => AddRow(true), toolbar: true));
         tools.Children.Add(GraphButton("添加引用", EditorIconPaths.Reference, AddSelectedReference, toolbar: true));
@@ -51,10 +51,10 @@ internal sealed partial class XylMathPanel
         AddGraphToggle(tools, "网格", _graphCanvas.ToggleGrid, () => _graphCanvas.GridVisible);
         AddGraphToggle(tools, "吸附", () => _snapGraph = !_snapGraph, () => _snapGraph);
         AddGraphToggle(tools, "导航", () => navigator.IsVisible = !navigator.IsVisible, () => navigator.IsVisible);
-        var zoom = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0) };
+        var zoom = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(EditorSpacing.Sm, 0) };
         _graphCanvas.ViewChanged += () => zoom.Text = $"{_graphCanvas.ZoomPercent:0}%"; tools.Children.Add(zoom);
         foreach (var child in tools.Children)
-            child.Margin = child is Border ? new Thickness(-0.5, 0, 3.5, 4) : new Thickness(0, 0, 4, 4);
+            child.Margin = child is Border ? new Thickness(-0.5, 0, 3.5, EditorSpacing.Xs) : new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
         WireReferenceDrop(); WireGraphCommands();
         var plot = new Grid { Children = { _graphCanvas, navigator }, ClipToBounds = true };
         var result = new Grid { RowDefinitions = new("Auto,*") }; Place(result, tools, 0, 0); Place(result, plot, 1, 0);
