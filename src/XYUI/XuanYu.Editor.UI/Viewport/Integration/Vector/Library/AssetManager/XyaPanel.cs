@@ -60,7 +60,7 @@ internal sealed partial class XyaPanel : Grid
     private void Add(Panel panel,string name,Action action,bool command=false)
     {
         var button=new Button { Content=name };
-        if(command) { TopToolRow.ConfigureCompactTool(button,name, toolbar: true); button.Margin=new Thickness(0,0,4,0); }
+        if(command) { TopToolRow.ConfigureCompactTool(button,name, toolbar: true); button.Margin=new Thickness(0,0,EditorSpacing.Xs,0); }
         else TopToolRow.StyleButton(button);
         button.Click+=(_,_)=>Run(action); panel.Children.Add(button);
     }
