@@ -10,24 +10,23 @@ internal sealed partial class XylMathPanel
     private Control BuildTools(Action newModel)
     {
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
-        void Tool(string name, string icon, Action action)
+        void Tool(string name, string icon, Action action, bool labeled = false, string? shortLabel = null)
         {
-            var button = new Button(); EditorToolStyles.Configure(button, name, icon, toolbar: true);
-            button.Click += (_, _) => Run(action); tools.Children.Add(button);
+            tools.Children.Add(XylWorkspaceVisuals.Command(name, icon, () => Run(action), labeled, shortLabel));
         }
         if (!_experimentCopy)
         {
-            Tool("新建模型", EditorIconPaths.NewFile, newModel);
-            Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => Save(false));
-            Tool("另存为", EditorIconPaths.SaveAs, () => Save(true));
+            Tool("新建模型", EditorIconPaths.NewFile, newModel, true, "新建");
+            Tool("保存模型 Ctrl+S", EditorIconPaths.Save, () => Save(false), true, "保存");
+            Tool("另存为", EditorIconPaths.SaveAs, () => Save(true), true);
         }
         Tool("放弃无效草稿", EditorIconPaths.Close, () => Refresh(true));
         Tool("撤销", EditorIconPaths.Undo, () => History(false));
         Tool("重做", EditorIconPaths.Redo, () => History(true));
         Tool("检查模型", EditorIconPaths.Check, Evaluate);
         tools.Children.Add(EditorContainerLayout.Divider());
-        _tableMode = GraphButton("表格", () => SwitchGraph(false));
-        _graphMode = GraphButton("节点", () => SwitchGraph(true));
+        _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => Run(() => SwitchGraph(false)));
+        _graphMode = XylWorkspaceVisuals.ModeButton("节点", () => Run(() => SwitchGraph(true)));
         _tableMode.Height = _tableMode.MinHeight = _graphMode.Height = _graphMode.MinHeight = 28;
         tools.Children.Add(_tableMode); tools.Children.Add(_graphMode);
         TopToolRow.Paint(_tableMode, true); tools.Children.Add(BuildMathViewModes()); return tools;
