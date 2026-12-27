@@ -11,7 +11,7 @@ internal sealed partial class XylCompositePanel
         RequireSource();
         var name = new TextBox { Text = Definition.Name, MinWidth = 280 };
         var description = new TextBox { Text = Definition.Description };
-        _dialog("复合模型信息", new StackPanel { Spacing = 6, Children = { new TextBlock { Text = "名称" }, name, new TextBlock { Text = "描述" }, description } },
+        _dialog("复合模型信息", new StackPanel { Spacing = EditorSpacing.Sm, Children = { new TextBlock { Text = "名称" }, name, new TextBlock { Text = "描述" }, description } },
             () => Apply(Definition with { Name = name.Text ?? "", Description = description.Text ?? "" }));
     }
     private void BuildParameters()
@@ -40,7 +40,7 @@ internal sealed partial class XylCompositePanel
         var units = new EditorUnitPicker(p.Unit); var description = new TextBox { Text = p.Description };
         var unitRow = new Expander { Header = "选择 / 自定义单位", Content = units };
         units.ConfirmRequested += () => unitRow.IsExpanded = false;
-        var body = new StackPanel { Spacing = 4, Children = { new TextBlock { Text = "标识符" }, name,
+        var body = new StackPanel { Spacing = EditorSpacing.Xs, Children = { new TextBlock { Text = "标识符" }, name,
             new TextBlock { Text = "类型" }, type, new TextBlock { Text = "默认值" }, value, truth, unitRow,
             new TextBlock { Text = "描述" }, description } };
         _dialog("输入参数", body, () =>
