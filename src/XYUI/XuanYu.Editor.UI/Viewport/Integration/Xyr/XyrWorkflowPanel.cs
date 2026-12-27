@@ -14,11 +14,11 @@ internal sealed partial class XyrWorkflowPanel : UserControl
 {
     private XyrWorkflowDraft _draft => _active.Draft;
     private XyrWorkflowRegistry _registry;
-    private readonly StackPanel _palette = new() { Spacing = 2, Margin = new Thickness(8, 0) },
-        _rows = new() { Spacing = 4, Focusable = true, Margin = new Thickness(8, 4, 8, 8) };
+    private readonly StackPanel _palette = new() { Spacing = EditorSpacing.None, Margin = new Thickness(EditorSpacing.Md, 0) },
+        _rows = new() { Spacing = EditorSpacing.Xs, Focusable = true, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs, EditorSpacing.Md, EditorSpacing.Md) };
     private readonly StackPanel _inspector = EditorInspectorStyles.CreateBody();
-    private readonly TextBox _search = new() { PlaceholderText = "搜索指令…", Margin = new Thickness(8, 4) };
-    private readonly TextBlock _status = new() { Foreground = EditorTheme.TextSub, Margin = new Thickness(8, 3),
+    private readonly TextBox _search = new() { PlaceholderText = "搜索指令…", Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs) };
+    private readonly TextBlock _status = new() { Foreground = EditorTheme.TextSub, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Micro),
         TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _paletteCount = Text(""), _workflowCount = Text("");
     private readonly HashSet<Guid> _collapsed = [];
@@ -56,12 +56,12 @@ internal sealed partial class XyrWorkflowPanel : UserControl
         var columns = new Grid { ColumnDefinitions = new("*,6,300") };
         columns.ColumnDefinitions[0].MinWidth = 300; columns.ColumnDefinitions[2].MinWidth = 210;
         var palette = new Grid { RowDefinitions = new("Auto,Auto,*,Auto") };
-        _paletteCount.Foreground = EditorTheme.TextSub; _paletteCount.Margin = new Thickness(8, 8, 8, 0);
+        _paletteCount.Foreground = EditorTheme.TextSub; _paletteCount.Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Md, EditorSpacing.Md, 0);
         palette.Children.Add(_paletteCount); Grid.SetRow(_search, 1); palette.Children.Add(_search);
         var paletteScroll = new ScrollViewer { Content = _palette };
         Grid.SetRow(paletteScroll, 2); palette.Children.Add(paletteScroll);
         var hint = Hint("拖入工作流任意空白处，或双击添加。");
-        hint.Margin = new Thickness(10, 6); Grid.SetRow(hint, 3); palette.Children.Add(hint);
+        hint.Margin = new Thickness(EditorSpacing.Lg, EditorSpacing.Sm); Grid.SetRow(hint, 3); palette.Children.Add(hint);
         Place(columns, EditorContainerLayout.Section("工作流", BuildWorkflowBody()), 0);
         Place(columns, Split(), 1);
         Place(columns, BuildRight(palette), 2);
