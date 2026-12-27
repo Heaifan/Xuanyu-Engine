@@ -18,15 +18,15 @@ public sealed partial class RightPreviewInspector
     {
         var components = _scene.World.GetXysComponents(id);
         if (components.Count == 0) return EditorInspectorStyles.Empty("此实体没有 XYS 组件");
-        var panel = new StackPanel { Spacing = EditorInspectorStyles.GroupGap };
+        var groups = new List<Control>(components.Count);
         foreach (var component in components)
         {
             var group = CreateGroup("实例属性 · " + component.Name);
             foreach (var field in component.Fields.Values)
                 group.AddControl(CreateXysFieldRow(id, component, field));
-            panel.Children.Add(group);
+            groups.Add(group);
         }
-        return panel;
+        return EditorInspectorStyles.GroupStack(groups.ToArray());
     }
 
     private Control CreateXysFieldRow(Guid id, XysComponent component, XysField field)
