@@ -12,7 +12,7 @@ internal sealed partial class XylEditRow
     }
     private static Control WithButton(Control input, Button button, bool leading)
     {
-        var grid = new Grid { ColumnDefinitions = new(leading ? "28,*" : "*,28"), ColumnSpacing = 2 };
+        var grid = new Grid { ColumnDefinitions = new(leading ? "28,*" : "*,28"), ColumnSpacing = EditorSpacing.Micro };
         button.Width = button.MinWidth = 28;
         Add(grid, input, leading ? 1 : 0); Add(grid, button, leading ? 0 : 1); return grid;
     }
