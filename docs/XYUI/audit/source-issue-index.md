@@ -1853,3 +1853,25 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 明确排除：`BorderThickness` 是边框尺寸，不属于间距；行高、标签列宽、图标/控件尺寸不纳入本轮 Token 迁移。
 - 施工决定：本批只完成语义分类记录；尚未修改生产布局源码。先核实父容器是否重复提供 Padding/Spacing，再统一公共 Inspector 容器边界，避免出现双重留白。
 - 覆盖状态：本轮仅为 Right/Terrain 首批 12 文件；不能代表 Right 目录剩余调用点全部审计完成。
+
+### 第四轮分类审计 | Right 全工作域（40 个 C# 文件）
+
+- 基线：`ea8d10c571e81bc441c924c737706ac8770e3456`；本轮覆盖 Right 目录全部 40 个 C# 文件，包含前轮已读的 12 个 Terrain/公共 Inspector 文件及本轮补读的其余 28 个文件。
+- 覆盖范围：Inspector、Numeric、Organization、Representation（含 Animation/Selector/Space）、Rows、Simulation、Terrain、Transform、Xys、Zoc。
+- 已确认复用公共 Token 的调用：`RightNumberField.Layout` 标签-输入列间距、`RightRepresentationEditor.Layout` 的表单 Padding/行间距/标签列间距、`RightPropertyGroup.Rows` 属性行水平内边距、`RightPreviewInspector` 与 XYS/Simulation 面板的 GroupGap、`RightTerrainInspector.Rows` 的 InspectorPadding。
+- 需保留的组件几何/命中区域，不作为普通间距迁移：`RightObjectHeader` 的图标列 28 DIP 与标题列 7 DIP、对象头 Padding 8/3、Numeric 输入控件 Padding 1 DIP 与 BorderThickness、数字字段行高及输入控件尺寸、单位图标选择卡片 124×118 和其内部 Padding、控件的零 Margin/Spacing。
+- 真实布局候选与分类：
+  - `RightPropertyGroup` 外层 `Margin = new Thickness(InspectorPadding, 4)`：属性组与检查器边界/相邻组关系耦合；需核实父级 StackPanel GroupGap，存在潜在双重纵向留白，先不改。
+  - `RightPropertyGroup.Rows` 的子标题 `Margin = (8,3,0,1)`：标题行内部语义间距候选；可考虑使用 InspectorPadding 与 Micro/Xs，但须先核对组内子控件排列。
+  - `RightOrganizationEditor` 的根 `Spacing=1`、行 Margin 8/0、链接 Margin 8/2、值文本 Margin 6/0：局部紧凑布局，需按行内标签/值/链接职责保留或映射；不应统一成 GroupGap。
+  - `RightRepresentationEditor` 根 `Spacing=2`、Margin 8/3 与内部 Style StackPanel Spacing=2：编辑器内紧凑节奏；与 FormBody 的 InspectorRowGap 并存，需确认根与表单是否重复留白。
+  - `RightGeographicPositionEditor` 根 Margin 8/3、Spacing 2：作为嵌入式编辑器边界/字段间距候选；优先复用 FormBody/InspectorPadding/InspectorRowGap，前提是父容器没有重复 Padding。
+  - `RightTransformEditor` 轴向三列 ColumnSpacing=2、属性行 spacing=2：属于三轴数值字段紧凑组，需保留紧凑密度，不自动改成 8；如要 Token 化，应新增明确的语义 Token，而不是复用普通 InspectorRowGap。
+  - `RightInspectorTabs` 的 Tab 容器 Margin (4,4,4,2)、ColumnSpacing 4：属于页签栏内边距和双页签间距，适合对照 Xs/Micro 语义，但需维持页签视觉贴合。
+  - `RightPreviewInspector.XysFields` 字段列宽 74、ColumnSpacing 4、字段/错误面板 Margin 8/2：列宽是尺寸合同；列间距与字段面板边界为布局候选，需避免与外层 GroupGap 重复。
+  - `RightPreviewInspector.Zoc` 多处 Margin 8/0 与 8/3：ZOC 当前为停用实验 UI，保留历史实现，不纳入当前生产迁移及验收范围。
+  - `UnitIconSelector` 的 Footer Spacing=6、卡片 Spacing=3、Margin=2：属于选择器内部控件与卡片网格节奏，不能与属性检查器行间距混用；可作为后续公共选择器专项候选。
+  - `RightRepresentationEditor.Animation` 横向播放控制 Spacing=4：工具按钮组间距候选，需对照全局 Toolbar 语义而非 Inspector 语义。
+- 当前分类结论：Right 目录已完成 40/40 文件上下文核查；其中多处已经复用公共 Token，主要风险不是缺少 Token，而是容器层级间重复留白，以及业务组件局部微间距缺少明确语义。暂不做批量数值替换。
+- 下一步实施顺序：先核查并收敛 `RightPropertyGroup` 外层 Margin 与父级 GroupGap 的双重间距；再统一公共 Inspector 组/行的容器职责；随后把 Representation、Geographic、XYS 等表单迁移到共享布局入口；Numeric 输入内部几何、Transform 三轴紧凑组、UnitIconSelector 卡片布局分别保留专项合同。
+- 本轮未修改生产 UI 源码；只更新全局审计索引。尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI。
