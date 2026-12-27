@@ -285,3 +285,13 @@ XYV 矢量工作域 132 个 C# 文件与共享 ProjectDock 的 4 个 XYV 相关�
 - 共享 XYL 容器：Pane Header 列间距 7 DIP → Md，标题边距 8/4 DIP → Md/Xs；TableCells 默认间距 2 DIP → Micro；TableCaption 边距 5/3 DIP → Sm/Xs；资源浏览器工具组 2 DIP → Micro；工作区切换组 4 DIP → Xs。
 - XYL 159/159 文件上下文审阅完成；本阶段生产源码迁移仍需 Release、5+100、SRP、XYT CPU、Native Parser、run 同步及 GUI 验收，均保持 PENDING。
 - Experiments 68 个文件最后 4 个入口补充 Token：分析主列间距 5 DIP → Sm、分析工具组 2 DIP → Micro、分析文本/按钮边距映射至 Sm/Xs/Micro、参数编辑组 6 DIP → Sm、实验工具行纵向边距 3 DIP → Micro。实验目录 68/68 文件上下文核查至此完成；4 个文件新增源码变更。
+
+
+## 22. SPACING-D · XYL 完整模式自动化验收结果
+
+- 验收基线：`4cca10790f4898c00e2db95ef75a8b6386c5288b`；验收源码 HEAD：`b75dfe51c45b0b7aada286f1b9f167f3175c9786`；XYT 使用 `-Full -Run`。
+- 5+100 工程治理扫描：2418 个源码文件，0 条违规、0 个影响文件，PASS。
+- Release：0 Warning / 0 Error，PASS。
+- XYT CPU：Core 381、ECS 112、World 472、Render 13、Simulation 243、Integration 1019，合计 2240 项全部通过，0 失败、0 跳过；所有 TRX 有效。
+- World 测试过滤器排除真实 HGT 数据专项；Render 测试过滤器排除 GPU/Vulkan 专项。因此不得将 CPU PASS 扩大解释为真实地形或 GPU 验收通过。
+- 当前已取得源码、5+100、Release、XYT CPU 的本地验收证据。Native Parser、SRP 独立证据（如适用）、`run.bat` 启动与 GUI（浅色/深色及代表性工作域）仍待完成；本规范状态暂不标记为“已实施并验证”。
