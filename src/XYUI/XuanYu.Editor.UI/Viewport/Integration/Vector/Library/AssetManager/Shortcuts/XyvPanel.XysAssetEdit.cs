@@ -9,7 +9,7 @@ internal sealed partial class XyvPanel
     private sealed record XysAssetEdit(XyvDocument Document, Action<Guid> Bind);
     private XysAssetEdit? _xysAssetEdit;
     private readonly StackPanel _xysReturnCommands = new()
-    { Orientation = Orientation.Horizontal, Spacing = 3, IsVisible = false };
+    { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs, IsVisible = false };
 
     private Control BuildXysReturnCommands()
     {
