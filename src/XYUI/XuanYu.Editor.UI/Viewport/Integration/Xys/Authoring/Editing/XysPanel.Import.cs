@@ -20,11 +20,11 @@ internal sealed partial class XysPanel
         var details = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12 };
         var browse = new Button { Content = "浏览 JSON…" };
         EditorControlStyles.ApplyButton(browse);
-        var top = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 6 };
+        var top = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Sm };
         top.Children.Add(mode); Grid.SetColumn(browse, 1); top.Children.Add(browse);
         source.Height = 240; source.MinWidth = 440;
         var tools = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Children = { source.SearchButton() } };
-        var body = new StackPanel { Spacing = 6, Children = { top, tools, source, feedback, summary,
+        var body = new StackPanel { Spacing = EditorSpacing.Sm, Children = { top, tools, source, feedback, summary,
             new ScrollViewer { Content = details, MaxHeight = 100 } } };
         XysImportPreview? preview = null;
         void RefreshPreview()
