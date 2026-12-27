@@ -45,7 +45,7 @@ internal sealed partial class XylExperimentPanel
             catch (Exception ex) { error.Text = ex.Message; }
         });
         apply.Foreground = XylExperimentPalette.Experiment.Accent; apply.BorderBrush = XylExperimentPalette.Experiment.Accent;
-        Place(footer, new StackPanel { Spacing = 3, Children = { hint, error } }, 0, 0);
+        Place(footer, new StackPanel { Spacing = EditorSpacing.Micro, Children = { hint, error } }, 0, 0);
         Place(footer, cancel, 0, 1); Place(footer, apply, 0, 2);
         var layout = new Grid { RowDefinitions = new("*,Auto") };
         Place(layout, viewport, 0, 0); Place(layout, footer, 1, 0);
