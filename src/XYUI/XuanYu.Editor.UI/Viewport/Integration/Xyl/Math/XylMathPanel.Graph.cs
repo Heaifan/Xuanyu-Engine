@@ -20,10 +20,10 @@ internal sealed partial class XylMathPanel
     private (XylMathNodeKind Kind, string Name)? _graphSelection;
     private static (XylMathNodeKind, string) KeyOf(XylMathGraphNode n) => (n.Kind, n.Name);
     private Button GraphButton(string text, Action action) => EditorPropertyChoices.Button(text, text, () => Run(action));
-    private Button GraphButton(string text, string geometry, Action action)
+    private Button GraphButton(string text, string geometry, Action action, bool toolbar = false)
     {
         var button = new Button();
-        EditorToolStyles.Configure(button, text, geometry);
+        EditorToolStyles.Configure(button, text, geometry, toolbar: toolbar);
         button.Click += (_, _) => Run(action);
         return button;
     }
@@ -42,13 +42,13 @@ internal sealed partial class XylMathPanel
             Margin = new Thickness(8), BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
             Background = EditorTheme.PanelBg };
         var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
-        tools.Children.Add(GraphButton("添加输入", EditorIconPaths.AddInput, () => AddRow(false)));
-        tools.Children.Add(GraphButton("添加公式", EditorIconPaths.Formula, () => AddRow(true)));
-        tools.Children.Add(GraphButton("添加引用", EditorIconPaths.Reference, AddSelectedReference));
-        tools.Children.Add(GraphButton("添加输出", EditorIconPaths.AddOutput, AddGraphOutput));
-        tools.Children.Add(GraphButton("适应", _graphCanvas.FitAll));
+        tools.Children.Add(GraphButton("添加输入", EditorIconPaths.AddInput, () => AddRow(false), toolbar: true));
+        tools.Children.Add(GraphButton("添加公式", EditorIconPaths.Formula, () => AddRow(true), toolbar: true));
+        tools.Children.Add(GraphButton("添加引用", EditorIconPaths.Reference, AddSelectedReference, toolbar: true));
+        tools.Children.Add(GraphButton("添加输出", EditorIconPaths.AddOutput, AddGraphOutput, toolbar: true));
+        tools.Children.Add(GraphButton("适应", EditorIconPaths.FitView, _graphCanvas.FitAll, toolbar: true));
         tools.Children.Add(GraphButton("1:1", _graphCanvas.ResetZoom));
-        tools.Children.Add(GraphButton("布局", ApplyAutoLayout));
+        tools.Children.Add(GraphButton("布局", EditorIconPaths.AutoLayout, ApplyAutoLayout, toolbar: true));
         AddGraphToggle(tools, "网格", _graphCanvas.ToggleGrid, () => _graphCanvas.GridVisible);
         AddGraphToggle(tools, "吸附", () => _snapGraph = !_snapGraph, () => _snapGraph);
         AddGraphToggle(tools, "导航", () => navigator.IsVisible = !navigator.IsVisible, () => navigator.IsVisible);
