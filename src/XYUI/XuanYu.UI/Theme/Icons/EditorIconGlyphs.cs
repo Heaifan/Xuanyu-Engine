@@ -12,7 +12,6 @@ public static class EditorIconGlyphs
         if (data == EditorIconPaths.More || data == EditorIconPaths.Debug || data == EditorIconPaths.Puzzle ||
             data == EditorIconPaths.Pause || data == EditorIconPaths.Step)
             return Shape(data, size, brush, 0, true);
-        bool port = data == EditorIconPaths.AddInput || data == EditorIconPaths.AddOutput;
         string? fill = data switch
         {
             EditorIconPaths.Focus => EditorIconPaths.FocusFill,
@@ -22,8 +21,6 @@ public static class EditorIconGlyphs
             EditorIconPaths.Float => EditorIconPaths.FloatFill,
             EditorIconPaths.Curve => EditorIconPaths.CurveFill,
             EditorIconPaths.Convert => EditorIconPaths.ConvertFill,
-            EditorIconPaths.AddInput => EditorIconPaths.AddInputPlus,
-            EditorIconPaths.AddOutput => EditorIconPaths.AddOutputPlus,
             _ => null
         };
         if (fill is null)
@@ -33,12 +30,10 @@ public static class EditorIconGlyphs
         string outlineData = data switch
         {
             EditorIconPaths.Float => EditorIconPaths.Integer,
-            EditorIconPaths.AddInput => EditorIconPaths.AddInputOutline,
-            EditorIconPaths.AddOutput => EditorIconPaths.AddOutputOutline,
             _ => data
         };
         var outline = Shape(outlineData, 24, brush, stroke * 1.5, false);
-        var solid = Shape(fill, 24, brush, port ? stroke * 1.7 : 0, !port);
+        var solid = Shape(fill, 24, brush, 0, true);
         foreach (var layer in new[] { outline, solid })
         {
             layer.Stretch = Stretch.None;
