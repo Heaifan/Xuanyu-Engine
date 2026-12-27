@@ -34,7 +34,7 @@ internal sealed partial class XylObjectPanel
             name.Text = Path.GetFileNameWithoutExtension(templates[choice.SelectedIndex].Name);
         };
         commands.ShowPrompt("绑定 XYS 对象", "选择实体模板及 XYL 对象名称。",
-            new StackPanel { Spacing = 8, Children = { choice, name } }, "绑定", () =>
+            new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Children = { choice, name } }, "绑定", () =>
             {
                 if (!ReferenceEquals(_assets, assets)) throw new InvalidOperationException("当前项目已改变。");
                 RequireObjectClean();
@@ -84,7 +84,7 @@ internal sealed partial class XylObjectPanel
                 else
                 {
                     ToolTip.SetTip(grid, "此类型仅展示，不参与 XYL 运算 · " + field.Description);
-                    body.Children.Add(new Border { Padding = new Thickness(2, 0, 0, 0), MinHeight = 28, Child = grid });
+                    body.Children.Add(new Border { Padding = new Thickness(EditorSpacing.Micro, 0, 0, 0), MinHeight = 28, Child = grid });
                 }
             }
         }
@@ -94,6 +94,6 @@ internal sealed partial class XylObjectPanel
         var outline = new Border { Margin = new Thickness(16, 0, 0, 0),
             BorderBrush = XylExperimentPalette.GridLine, BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(3), IsHitTestVisible = false };
-        return new Grid { Margin = new Thickness(0, 3, 0, 4), Children = { body, outline } };
+        return new Grid { Margin = new Thickness(0, EditorSpacing.Micro, 0, EditorSpacing.Xs), Children = { body, outline } };
     }
 }
