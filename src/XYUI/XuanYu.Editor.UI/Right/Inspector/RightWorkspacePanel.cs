@@ -33,6 +33,7 @@ public class RightWorkspacePanel : Border
         Control? entityEditor = null)
     {
         _body.Children.Clear();
+        _body.Spacing = EditorInspectorStyles.GroupGap;
         if (snapshot is null)
         {
             _entityTabs?.SetContent(null, EditorInspectorStyles.Empty());
@@ -40,19 +41,19 @@ public class RightWorkspacePanel : Border
             return;
         }
         var header = new RightObjectHeader(snapshot, _iconFactory);
-        if (_entityTabs is null) _body.Children.Add(header);
+        if (_entityTabs is null) AddBody(header);
         else _entityTabs.SetContent(header, entityEditor ?? EditorInspectorStyles.Empty("此实体没有 XYS 组件"));
         if (displayEditor is not null) AddDisplay(snapshot, setVisible, displayEditor);
         if (transformEditor is not null)
-            _body.Children.Add(transformEditor);
+            AddBody(transformEditor);
         foreach (var section in snapshot.Sections)
         {
             var group = CreateGroup(section.Title);
             foreach (var field in section.Fields)
                 group.AddText(field.Name, field.Value);
-            _body.Children.Add(group);
+            AddBody(group);
         }
-        if (beforeDisplay is not null) _body.Children.Add(beforeDisplay);
+        if (beforeDisplay is not null) AddBody(beforeDisplay);
         if (displayEditor is null) AddDisplay(snapshot, setVisible, null);
     }
     private Border CreateHeader()
@@ -80,6 +81,13 @@ public class RightWorkspacePanel : Border
         };
         return button;
     }
+    private void AddBody(Control control)
+    {
+        if (control is RightPropertyGroup group)
+            group.Margin = new Thickness(EditorSpacing.InspectorPadding, 0);
+        _body.Children.Add(control);
+    }
+
     protected void ShowBasicProperties() => _entityTabs?.SelectBasic();
     private void AddDisplay(RightInspectorSnapshot snapshot, Action<bool>? setVisible, Control? editor)
     {
@@ -87,7 +95,7 @@ public class RightWorkspacePanel : Border
         var display = CreateGroup("显示设置");
         display.AddVisibility(visible, setVisible);
         if (editor is not null) display.AddControl(editor);
-        _body.Children.Add(display);
+        AddBody(display);
     }
     protected RightPropertyGroup CreateGroup(string title)
     {
