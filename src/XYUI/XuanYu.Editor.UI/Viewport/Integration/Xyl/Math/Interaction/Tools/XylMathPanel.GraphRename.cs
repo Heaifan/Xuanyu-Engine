@@ -23,7 +23,7 @@ internal sealed partial class XylMathPanel
     private void BeginGraphRename(ContentControl host, TextBlock label, XylMathGraphNode node)
     {
         var box = new TextBox { Text = node.Name, Height = 24, Width = 76, MinHeight = 0, MinWidth = 0,
-            Padding = new Thickness(2, 0), VerticalContentAlignment = VerticalAlignment.Center };
+            Padding = new Thickness(EditorSpacing.Micro, 0), VerticalContentAlignment = VerticalAlignment.Center };
         host.Content = box;
         Dispatcher.UIThread.Post(() =>
         {
