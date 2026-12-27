@@ -32,7 +32,7 @@ internal sealed partial class XylResourceBrowser : Grid
         _tabs = new ResourceBrowserTabs(
             ["项目", "XYL 资产库"], SelectPage);
         for (int i = 0; i < _trees.Length; i++) BindTree(_trees[i], i);
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 };
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Micro };
         var create = ResourceBrowserLayout.Tool("新建与导入", EditorIconPaths.Add, ShowCreation);
         tools.Children.Add(create);
         tools.Children.Add(ResourceBrowserLayout.Tool("刷新资源", EditorIconPaths.Refresh, () => _ = commands.RefreshProjectAsync()));
