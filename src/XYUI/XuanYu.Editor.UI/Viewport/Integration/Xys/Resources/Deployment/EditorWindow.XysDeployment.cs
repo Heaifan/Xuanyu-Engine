@@ -26,7 +26,7 @@ public sealed partial class EditorWindow
         var choice = new ComboBox { MinWidth = 280 };
         var error = new TextBlock { Classes = { EditorFeedbackStyles.ErrorClass }, IsVisible = false,
             TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-        var body = new StackPanel { Spacing = 6, Children = { new TextBlock { Text = "实体资源包" }, packages,
+        var body = new StackPanel { Spacing = EditorSpacing.Sm, Children = { new TextBlock { Text = "实体资源包" }, packages,
             new TextBlock { Text = "实体模板" }, choice,
             new TextBlock { Text = "使用项目中已保存的模板。部署位置：当前世界视口相机目标，离地 0 m。",
                 Foreground = EditorTheme.TextSub, TextWrapping = Avalonia.Media.TextWrapping.Wrap }, error } };
