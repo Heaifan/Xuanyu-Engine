@@ -18,7 +18,7 @@ internal sealed partial class XylCompositePanel
         var assets = Definition.Steps.Where(s => s.InlineFormula is null).Select(s => s.ModelId).Distinct()
             .ToDictionary(id => id, id => ResourcesOfModel.LoadXylModel(id));
         _models = Definition.Steps.ToDictionary(s => s.Id, s => s.ResolveModel(id => assets[id]));
-        var info = new StackPanel { Spacing = 4, Margin = new Thickness(8) };
+        var info = new StackPanel { Spacing = EditorSpacing.Xs, Margin = new Thickness(EditorSpacing.Md) };
         info.Children.Add(Selectable(["name"], new TextBlock { Text = Definition.Name, FontWeight = FontWeight.SemiBold }));
         info.Children.Add(Selectable(["description"], new TextBlock { Text = Definition.Description, TextWrapping = TextWrapping.Wrap }));
         _rows.Children.Add(Section("模型信息", Button("编辑", EditInfo), info));
@@ -50,7 +50,7 @@ internal sealed partial class XylCompositePanel
     }
     private static Control Row(string text, params Control[] controls)
     {
-        var grid = new Grid { ColumnDefinitions = new(string.Join(",", new[] { "*" }.Concat(controls.Select(_ => "Auto")))), ColumnSpacing = 4 };
+        var grid = new Grid { ColumnDefinitions = new(string.Join(",", new[] { "*" }.Concat(controls.Select(_ => "Auto")))), ColumnSpacing = EditorSpacing.Xs };
         grid.Children.Add(new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
         for (int i = 0; i < controls.Length; i++) Place(grid, i + 1, 0, controls[i]);
         return grid;
