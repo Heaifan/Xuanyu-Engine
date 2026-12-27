@@ -27,7 +27,7 @@ internal sealed partial class XyvPanel
         Place(body, _animationPlot, 1);
         var bar = EditorTimelineChrome.Commands();
         foreach (var tab in new[] { _timelineTab, _curveTab }) { StyleButton(tab); bar.Children.Add(tab); }
-        _curveTab.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4,
+        _curveTab.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             Children = { EditorIconGlyphs.Create(EditorIconPaths.Curve, 14, _curveTab.Foreground),
                 new TextBlock { Text = "曲线", VerticalAlignment = VerticalAlignment.Center } } };
         EditorToolStyles.TrackGlyph(_curveTab);
