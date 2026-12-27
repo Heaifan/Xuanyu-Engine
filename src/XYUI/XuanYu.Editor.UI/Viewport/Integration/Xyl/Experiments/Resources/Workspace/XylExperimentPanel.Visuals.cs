@@ -35,19 +35,19 @@ internal sealed partial class XylExperimentPanel
         title.Foreground = colors.Accent; title.FontWeight = FontWeight.SemiBold;
         var detail = Label(model ? "从 LEFT 拖入模型，或使用添加按钮。" : "从 LEFT 拖入对象，也可直接运行模型。");
         detail.FontSize = 11;
-        var row = new Grid { ColumnDefinitions = new("42,*"), ColumnSpacing = 8 };
-        Place(row, icon, 0, 0); Place(row, new StackPanel { Spacing = 4, Children = { title, detail } }, 0, 1);
-        return new Border { Margin = new Thickness(4), Padding = new Thickness(6), Background = XylExperimentPalette.Zebra,
+        var row = new Grid { ColumnDefinitions = new("42,*"), ColumnSpacing = EditorSpacing.Md };
+        Place(row, icon, 0, 0); Place(row, new StackPanel { Spacing = EditorSpacing.Xs, Children = { title, detail } }, 0, 1);
+        return new Border { Margin = new Thickness(EditorSpacing.Xs), Padding = new Thickness(EditorSpacing.Sm), Background = XylExperimentPalette.Zebra,
             BorderBrush = colors.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, Child = row };
     }
     private static Control PortColumn(string title, IEnumerable<string> ports, IBrush accent, IBrush background)
     {
         var caption = Label(title); caption.Foreground = accent; caption.FontWeight = FontWeight.SemiBold; caption.FontSize = 11;
-        var body = new StackPanel { Spacing = 2, Children = { caption } };
+        var body = new StackPanel { Spacing = EditorSpacing.Micro, Children = { caption } };
         foreach (string port in ports)
         {
             var text = Label(port); text.Foreground = EditorTheme.TextMain; text.FontSize = 12;
-            var row = new Grid { ColumnDefinitions = new("9,*"), ColumnSpacing = 4 };
+            var row = new Grid { ColumnDefinitions = new("9,*"), ColumnSpacing = EditorSpacing.Xs };
             Place(row, new Border { Width = 6, Height = 6, CornerRadius = new CornerRadius(3), Background = accent,
                 VerticalAlignment = VerticalAlignment.Center }, 0, 0);
             Place(row, text, 0, 1); body.Children.Add(row);
