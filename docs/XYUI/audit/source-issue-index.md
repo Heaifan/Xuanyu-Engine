@@ -1911,3 +1911,16 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 已完成源码迁移：35 个生产源码文件；XYS 源码阶段完成，不代表 GUI 或自动化门禁通过。
 - 待验收：Release、5+100、SRP、XYT CPU、Native Parser、run 同步、XYS GUI（属性/组件/实体/装配/值类型、资源树、空状态、资产选择、实例预览、深色主题）均无本地证据，保持 PENDING。
 - 下一工作域：XYV；不得将源码提交或文件级复核当作全局验收通过。
+ 
+## XYUI 全局间距统一 | SPACING-D · XYV 矢量与动画工作域（源码迁移完成，待验收）
+
+- 施工基线：XYS 源码阶段 HEAD `2a5b6d30102f382447e1f13e3c77cb4d4c45b416`。
+- 审计范围：Vector 工作域 132 个 C# 文件，以及共享 ProjectDock 中 4 个 XYV 相关 C# 文件，共 136 个文件；逐文件检查 Spacing、Margin、Padding、ColumnSpacing、RowSpacing。
+- 本批次生产源码变更：35 个文件；其余文件无需本轮迁移、已使用公共 Token，或属于画布/渲染/探针中的非布局参数。
+- 覆盖范围：矢量与动画工作区、画布尺寸/导航、图层工具栏/列表、关键帧与曲线切换、动画属性与问题对话框、资源库/资产管理器/调色板/导入导出、页面管理、源码栏、实例编辑、项目资源 Dock 启动页。
+- 语义映射：检查器继续使用 `InspectorPadding`、`InspectorRowGap`；工具栏/相邻控件使用 Xs/Sm；图层、树与嵌套内容的微小间距使用 Micro；弹窗、卡片和工作区容器使用 Md/Lg/Xl/Huge 等 Token。
+- 特殊处理：资产管理器筛选区把固定 4 DIP 空白列改为 Grid.ColumnSpacing=Xs，避免将间距伪装成列宽；调色板色块间距从 0.6 DIP 收敛至 Micro；保留时间轴/画布分隔器宽度、画布/缩放/缩略图尺寸、轨道行高、关键帧几何和零间距图层行列表等组件几何。
+- 排除项：SVG 样式中的 `letter-spacing` 是文档内容属性，不是 UI 布局间距；Probe 窗口属于诊断工具，不作为生产工作域接入依据。
+- 已完成源码迁移：35 个生产源码文件；XYV 源码阶段完成，不代表 GUI 或自动化门禁通过。
+- 待验收：Release、5+100、SRP、XYT CPU、Native Parser、run 同步、XYV GUI（矢量/动画模式、图层、导航窗、时间轴/曲线、资源库、资产管理、检查器及深色主题）均无本地证据，保持 PENDING。
+- 下一工作域：XYL；不得将源码提交或文件级复核当作全局验收通过。
