@@ -2028,7 +2028,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮六个生产文件已提交；源码变更不代表 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 已通过。
 
 | 759 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Files.cs` | 编辑器 UI | G005：从 ProjectWorkspaceInspector 拆出文件时间元数据读取，保持 FileInfo/异常处理/展示行为 | G005 I-014 |
-| 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建，保持按钮行为与事件绑定 | G005 |
+| 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建；归入 Actions 子目录以满足 Inspector G003，保持按钮行为与事件绑定 | G005 G003 |
 | 761 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylWorkspaceVisuals.Commands.cs` | 编辑器 UI | G003：从 XYL 根目录移入 Workspace 子目录，文件内容/命名空间不变，根级直接源码文件 6→5 | G003 SPACING-D |
 
 ## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
@@ -2037,3 +2037,9 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - G005：将 `ProjectWorkspaceInspector.AddFileTimes` 拆入 `ProjectWorkspaceInspector.Files.cs`，原类本来就是 partial；主文件降至 93 行。将 `RightWorkspacePanel.CreateHeader/CreateFoldAction` 拆入 `RightWorkspacePanel.FoldActions.cs`，主类改为 partial，主文件降至 83 行。方法实现与事件行为原样迁移。
 - G003：将 `XylWorkspaceVisuals.Commands.cs` 原 blob 不改内容移动至 `Workspace/XylWorkspaceVisuals.Commands.cs`；保留原命名空间与类型名，仅改变物理目录。XYL 根目录直接 C# 文件由 6 降至 5。
 - 上述仅为源码结构治理修复，不修改间距数值、UI 布局、业务流程或公共 Token。完整 XYT 复跑、Release、5+100、SRP、Native Parser、run、GUI 均 PENDING。
+
+### G003 复验补充｜Right/Inspector 目录
+
+- 第二次 XYT 治理实测：`Right/Inspector` 直接 C# 文件 6/5；超限来源为本轮新增的 `RightWorkspacePanel.FoldActions.cs`。此项为目录级 G003，不是 G005。
+- 已将折叠/展开 partial 原样移动至 `Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs`，保留命名空间、类型、方法与文件 Blob；Inspector 直接源码文件数由 6 降至 5。
+- 需在最新 HEAD 重新执行完整治理门禁；此前 XYL 根目录 G003 与两个 G005 的静态修复仍保留，尚未宣告全局门禁 PASS。
