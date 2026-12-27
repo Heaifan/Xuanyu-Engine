@@ -22,7 +22,7 @@ internal sealed partial class XylMathPanel
     private Button GraphButton(string text, Action action) => EditorPropertyChoices.Button(text, text, () => Run(action));
     private Button GraphButton(string text, string geometry, Action action, bool toolbar = false)
     {
-        return XylWorkspaceVisuals.Command(text, geometry, () => Run(action), toolbar);
+        return XylWorkspaceVisuals.Command(text, geometry, () => Run(action), toolbar, local: !toolbar);
     }
     private void SwitchGraph(bool nodes)
     {
@@ -53,7 +53,8 @@ internal sealed partial class XylMathPanel
         AddGraphToggle(tools, "导航", () => navigator.IsVisible = !navigator.IsVisible, () => navigator.IsVisible);
         var zoom = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0) };
         _graphCanvas.ViewChanged += () => zoom.Text = $"{_graphCanvas.ZoomPercent:0}%"; tools.Children.Add(zoom);
-        foreach (var child in tools.Children) child.Margin = new Thickness(0, 0, 4, 4);
+        foreach (var child in tools.Children)
+            child.Margin = child is Border ? new Thickness(-0.5, 0, 3.5, 4) : new Thickness(0, 0, 4, 4);
         WireReferenceDrop(); WireGraphCommands();
         var plot = new Grid { Children = { _graphCanvas, navigator }, ClipToBounds = true };
         var result = new Grid { RowDefinitions = new("Auto,*") }; Place(result, tools, 0, 0); Place(result, plot, 1, 0);
