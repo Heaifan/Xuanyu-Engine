@@ -86,6 +86,13 @@ internal static class XylWorkspaceVisuals
         group.AddControl(body); return group;
     }
 
+    internal static Grid TableCells(string columns, double spacing = 2) =>
+        new() { ColumnDefinitions = new(columns), ColumnSpacing = spacing };
+
+    internal static TextBlock TableCaption(string text) => new() { Text = text,
+        Margin = new Thickness(5, 3), Foreground = EditorTheme.TextMain,
+        VerticalAlignment = VerticalAlignment.Center };
+
     private static void Put(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
 }
