@@ -1802,3 +1802,11 @@ User rejected R01 GUI and approved B input/output geometry, 16 DIP toolbar glyph
 ## H06-C-R03-V4 | Approved toolbar revision
 
 User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only commands, vertical icon/label, 16 DIP glyph in 20 DIP slot, 4 DIP intra-group and 8 DIP inter-group target. Local card actions remain 24 DIP. Shared toolbar and workspace paths split into partial files. Production changes include XYA asset commands, XYV drawing, terrain tools, XYL object/math/legacy/experiment and XYR return entry. ToolbarDivider connected to main, object, math and legacy node groups through 42f61ef2. Remaining group spacing and all runtime/automated gates require verification; no global PASS claimed.
+
+## XYUI 全局间距体系 V1.0 | 首批实施记录
+
+- 设计基线：已批准；中文规范见 `docs/XYUI/spacing-system-v1.0.md`。
+- 视觉依据：`docs/XYUI/references/spacing-application-gallery.svg`，逐级列出适用场景与不适用场景。
+- 首批源码：`src/XYUI/XuanYu.UI/Theme/Foundation/EditorSpacing.cs` 已补齐 0、2、24、32、40、48、64 DIP 令牌；原有 4、6、8、12、16、20 DIP 令牌及现有语义属性保持不变。
+- 当前边界：仅完成规范图鉴归档与基础尺度 API 补齐。尚未完成 828 条候选记录的上下文分类、语义映射、生产调用点迁移及 GUI 回归。
+- 验收状态：本次尚未执行 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI；不得标记 PASS。
