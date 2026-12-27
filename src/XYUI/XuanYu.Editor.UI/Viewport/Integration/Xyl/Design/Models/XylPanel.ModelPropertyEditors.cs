@@ -24,8 +24,8 @@ internal sealed partial class XylPanel
     private void ShowModelEditor(string title, Control content, Action commit)
     {
         var error = new TextBlock { Foreground = EditorTheme.Error, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-        var body = new StackPanel { Spacing = 8, Children = { content, error } };
-        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Children = { content, error } };
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Md };
         var dialog = new CenteredEditorDialog { Title = title, Content = body, Footer = footer };
         footer.Children.Add(EditorPropertyChoices.Button("取消", "保留原值", dialog.Hide));
         void Confirm()
