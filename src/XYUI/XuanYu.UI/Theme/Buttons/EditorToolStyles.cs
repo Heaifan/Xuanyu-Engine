@@ -10,13 +10,14 @@ public static partial class EditorToolStyles
     public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false, bool iconOnly = false)
     {
         ApplyButton(button);
+        iconOnly |= toolbar && (path == EditorIconPaths.Close || path == EditorIconPaths.Undo || path == EditorIconPaths.Redo);
         if (!button.Classes.Contains("top-command")) button.Classes.Add("top-command");
         button.Width = double.NaN; button.MinWidth = 0;
         button.Height = button.MinHeight = toolbar ? 36 : 28;
         button.MinWidth = toolbar ? 36 : 0;
         if (toolbar && iconOnly) button.Width = 36;
         button.VerticalAlignment = VerticalAlignment.Center;
-        button.Padding = toolbar ? new Thickness(6, 0) : new Thickness(6, 0);
+        button.Padding = new Thickness(6, 0);
         button.HorizontalContentAlignment = HorizontalAlignment.Center;
         button.VerticalContentAlignment = VerticalAlignment.Center;
         var icon = EditorIconGlyphs.Create(path, toolbar ? 16 : 14, button.Foreground, 1.3);
