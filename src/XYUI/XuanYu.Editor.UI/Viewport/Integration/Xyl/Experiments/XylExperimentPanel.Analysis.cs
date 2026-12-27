@@ -28,7 +28,7 @@ internal sealed partial class XylExperimentPanel
     private Control BuildAnalysisBody()
     {
         _analysisRawBody = ScrollBody(_results, true);
-        _analysisLayout = new Grid { ColumnDefinitions = new("178,*,0"), ColumnSpacing = 5, ClipToBounds = true };
+        _analysisLayout = new Grid { ColumnDefinitions = new("178,*,0"), ColumnSpacing = EditorSpacing.Sm, ClipToBounds = true };
         Place(_analysisLayout, _analysisHistory, 0, 0);
         Place(_analysisLayout, _analysisRawBody, 0, 1); Place(_analysisLayout, _analysisChartBody, 0, 1);
         Place(_analysisLayout, _analysisChartSettings, 0, 2);
@@ -50,7 +50,7 @@ internal sealed partial class XylExperimentPanel
         else { _results.Children.Clear(); _resultTools.Content = null; }
         var previous = _resultTools.Content as Control;
         _resultTools.Content = null;
-        var tools = new StackPanel { Spacing = 2 };
+        var tools = new StackPanel { Spacing = EditorSpacing.Micro };
         var tabs = AnalysisLine();
         string[] names = ["样本明细", "统计汇总", "图表分析"];
         for (int i = 0; i < names.Length; i++)
