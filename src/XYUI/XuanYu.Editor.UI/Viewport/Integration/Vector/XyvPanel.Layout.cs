@@ -82,6 +82,6 @@ internal sealed partial class XyvPanel
     private static Border Frame(Control child) => EditorContainerLayout.Frame(child);
     private static Control Section(string title, Control body) => EditorContainerLayout.Section(title, body);
     private static TextBlock Hint(string value) => new() { Text = value, FontSize = 12,
-        Margin = new Thickness(6, 3), Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap };
+        Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro), Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap };
     private static void StyleButton(Button button) => TopToolRow.StyleButton(button);
 }
