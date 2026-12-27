@@ -24,7 +24,7 @@ internal sealed partial class XylObjectPanel
         body.Children.Add(cards);
         body.Children.Add(new Border { Height = 1, Background = XylExperimentPalette.GridLine });
         body.Children.Add(WelcomeText("实验工作流程", 12));
-        var flow = new Grid { ColumnDefinitions = new("*,18,*,18,*"), Margin = new Thickness(8,4) };
+        var flow = new Grid { ColumnDefinitions = new("*,18,*,18,*"), Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs) };
         string[] names = ["对象", "模型", "实验"], icons = ["Types/xyl-object", "Types/code", "Types/data"];
         var colors = new[] { XylExperimentPalette.Object, XylExperimentPalette.Model, XylExperimentPalette.Experiment };
         for (int i = 0; i < names.Length; i++)
