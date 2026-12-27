@@ -55,7 +55,7 @@ internal sealed partial class XyrWorkflowPanel
 
     private void BuildXysInspector(XyrWorkflowStep step, XyrWorkflowInstruction instruction)
     {
-        var body = new StackPanel { Spacing = 6, Margin = new Thickness(8, 5) };
+        var body = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Margin = new Thickness(EditorSpacing.InspectorPadding, EditorSpacing.Xs) };
         body.Children.Add(BuildXysEditor(step, instruction, true, RefreshRows));
         var comment = new TextBox { Text = step.Comment ?? "", PlaceholderText = "可选" };
         _commentField = comment;
