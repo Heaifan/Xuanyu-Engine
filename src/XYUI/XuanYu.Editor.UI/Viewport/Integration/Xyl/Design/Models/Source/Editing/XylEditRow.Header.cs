@@ -16,7 +16,7 @@ internal sealed partial class XylEditRow
             if (output && i == 2) caption.Margin = new Thickness(34, 0, 0, 0);
             Add(row, caption, i);
         }
-        return new Border { Child = row, Padding = new Thickness(6, 4), Background = EditorTheme.PanelHeaderBg,
+        return new Border { Child = row, Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs), Background = EditorTheme.PanelHeaderBg,
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 
