@@ -8,15 +8,16 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor
 {
+    private readonly ScrollViewer _libraryViewer = new()
+    {
+        VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
+        HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+    };
+
     private Control BuildLibraryScrollHost()
     {
-        var viewer = new ScrollViewer
-        {
-            Content = _libraryRows,
-            MinHeight = 0,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        };
+        var viewer = _libraryViewer;
+        viewer.Content = _libraryRows;
         var bar = new ScrollBar
         {
             Orientation = Orientation.Vertical,

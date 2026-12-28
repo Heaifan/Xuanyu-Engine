@@ -27,13 +27,15 @@ internal sealed partial class EditorFormulaEditor : UserControl
         _variables = variables; _boolean = boolean; _evaluate = evaluate; _modelNames = modelNames;
         _variableNames = variableNames ?? variables.Keys.ToArray();
         _deferMissingValues = deferMissingValues;
-        HorizontalAlignment = HorizontalAlignment.Stretch;
-        _expression.Text = expression; _expression.FontFamily = EditorFontStyles.Ui;
+        HorizontalAlignment = HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
+        _expression.Text = expression; _expression.FontFamily = EditorFontStyles.Code;
         Content = BuildEditorLayout();
-        _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); };
+        _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); ExpressionChanged?.Invoke(); };
         _expression.PropertyChanged += (_, e) => { if (e.Property == TextBox.CaretIndexProperty) RefreshSuggestions(); };
         Preview(); RefreshSuggestions();
     }
+    internal event Action? ExpressionChanged;
     public string Accept()
     {
         string source = _expression.Text ?? "";
@@ -47,7 +49,7 @@ internal sealed partial class EditorFormulaEditor : UserControl
         try { _preview.Content = EditorMathPreview.Build(XylMathPreview.Parse(source, _modelNames)); }
         catch (XylException error)
         {
-            _preview.Content = null;
+            _preview.Content = new TextBlock { Text = "请检查表达式", Foreground = EditorTheme.TextSub };
             Error(error, source);
             _advancedSource.Text = source;
             _advancedDiagnostics.Text = _feedback.Text;

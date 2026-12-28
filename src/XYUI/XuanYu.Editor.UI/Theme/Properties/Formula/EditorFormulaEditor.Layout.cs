@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 
@@ -9,62 +10,73 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildEditorLayout()
     {
-        var root = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = EditorSpacing.Md, ClipToBounds = true };
-        var workspace = new Grid { ColumnDefinitions = new("300,*"), ColumnSpacing = EditorSpacing.Md, MinHeight = 0, ClipToBounds = true };
-        workspace.ColumnDefinitions[0].MinWidth = 280;
-        workspace.ColumnDefinitions[1].MinWidth = 360;
+        var root = new Grid { RowDefinitions = new("*,112"), RowSpacing = EditorSpacing.Md };
+        var workspace = new Grid { ColumnDefinitions = new("300,*"), ColumnSpacing = EditorSpacing.Md };
         EditorPropertyChoices.Place(workspace, BuildLibrary(), 0);
+        EditorPropertyChoices.Place(workspace, BuildExpressionPane(), 1);
+        root.Children.Add(workspace);
+        EditorPropertyChoices.Place(root, BuildPreviewPanel(), 0, 1);
+        return root;
+    }
 
-        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto,Auto"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
-        EditorPropertyChoices.Place(editor, SectionLabel("表达式编辑"), 0);
-        _expression.MinHeight = 140;
-        _expression.MaxHeight = 260;
-        _expression.HorizontalAlignment = HorizontalAlignment.Stretch;
+    private Control BuildExpressionPane()
+    {
+        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs };
+        var header = new Grid { ColumnDefinitions = new("*,Auto") };
+        EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
+        EditorPropertyChoices.Place(header, new TextBlock
+        {
+            Text = _boolean switch { true => "输出 · 布尔值", false => "输出 · 数值", _ => "自动判断类型" },
+            Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption
+        }, 1);
+        EditorPropertyChoices.Place(editor, header, 0);
+        _expression.PlaceholderText = "输入表达式，或从左侧插入函数";
+        _expression.Padding = new Thickness(10);
+        _expression.FontSize = 15;
+        _expression.VerticalContentAlignment = VerticalAlignment.Top;
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
         EditorPropertyChoices.Place(editor, _expression, 0, 1);
-        EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 64 }, 0, 2);
-        var insert = new Expander { Header = "插入运算符与变量", IsExpanded = false, Content = BuildInsertBar() };
-        Grid.SetRow(insert, 3);
-        editor.Children.Add(insert);
-        EditorPropertyChoices.Place(editor, BuildAdvancedPanel(), 0, 4);
-        EditorPropertyChoices.Place(workspace, editor, 1);
-        root.Children.Add(workspace);
-        var preview = BuildPreviewPanel();
-        Grid.SetRow(preview, 1);
-        root.Children.Add(preview);
-        return root;
+        EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
+        var tools = BuildTools();
+        editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Clamp(editor.Bounds.Height - 140, 36, 132);
+        EditorPropertyChoices.Place(editor, tools, 0, 3);
+        return editor;
     }
 
     private Control BuildPreviewPanel()
     {
+        var bottom = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = EditorSpacing.Md };
         _preview.HorizontalContentAlignment = HorizontalAlignment.Center;
         _preview.VerticalContentAlignment = VerticalAlignment.Center;
-        var preview = new StackPanel { Spacing = EditorSpacing.Xs };
-        preview.Children.Add(SectionLabel("数学预览"));
-        preview.Children.Add(new Border
+        var math = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs };
+        EditorPropertyChoices.Place(math, SectionLabel("数学预览"), 0);
+        EditorPropertyChoices.Place(math, new ScrollViewer
         {
-            Background = EditorTheme.PanelHeaderBg,
-            Padding = new Thickness(EditorSpacing.Sm),
-            BorderBrush = EditorTheme.Border,
-            BorderThickness = new Thickness(1),
-            CornerRadius = EditorControlStyles.Radius,
-            Child = new ScrollViewer { Content = _preview, MinHeight = 64, MaxHeight = 100,
-                HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto }
-        });
-        var status = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Sm };
-        _feedback.VerticalAlignment = VerticalAlignment.Center;
-        EditorPropertyChoices.Place(status, _feedback, 0);
-        EditorPropertyChoices.Place(status, EditorPropertyChoices.Button("检查 / 试算",
+            Content = _preview, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+        }, 0, 1);
+        var trial = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm };
+        var header = new Grid { ColumnDefinitions = new("*,Auto") };
+        EditorPropertyChoices.Place(header, SectionLabel("实时试算"), 0);
+        EditorPropertyChoices.Place(header, EditorPropertyChoices.Button("检查 / 试算",
             _deferMissingValues ? "检查变量引用，已有值时试算" : "使用当前模型试算", Preview), 1);
-        preview.Children.Add(status);
-        return new Border { Child = preview, Background = EditorTheme.PanelBg,
-            Padding = new Thickness(EditorSpacing.Md), BorderBrush = EditorTheme.Border,
-            BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius };
+        EditorPropertyChoices.Place(trial, header, 0);
+        EditorPropertyChoices.Place(trial, new ScrollViewer { Content = _feedback }, 0, 1);
+        EditorPropertyChoices.Place(bottom, PanelFrame(math), 0);
+        EditorPropertyChoices.Place(bottom, PanelFrame(trial), 1);
+        return bottom;
     }
+
+    private static Border PanelFrame(Control child) => new()
+    {
+        Child = child, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Md),
+        BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius
+    };
 
     private static TextBlock SectionLabel(string text) => new()
     {
         Text = text, FontFamily = EditorFontStyles.Ui, FontWeight = FontWeight.SemiBold,
+        VerticalAlignment = VerticalAlignment.Center,
         Foreground = EditorTheme.TextMain, FontSize = EditorFontStyles.Secondary
     };
 }

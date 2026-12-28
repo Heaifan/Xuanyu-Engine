@@ -13,6 +13,6 @@ internal sealed partial class EditorFormulaEditor
             Padding = new Thickness(EditorSpacing.Sm), Child = _advancedSource });
         content.Children.Add(SectionLabel("解析与试算诊断"));
         content.Children.Add(_advancedDiagnostics);
-        return new Expander { Header = "高级模式 · 源码 / 诊断", IsExpanded = false, Content = content };
+        return content;
     }
 }

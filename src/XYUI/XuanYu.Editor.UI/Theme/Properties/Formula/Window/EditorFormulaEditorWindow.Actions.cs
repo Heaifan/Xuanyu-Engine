@@ -13,15 +13,22 @@ internal sealed partial class EditorFormulaEditorWindow
             Foreground = EditorTheme.Error,
             TextWrapping = Avalonia.Media.TextWrapping.Wrap
         };
-        var body = new StackPanel { Spacing = EditorSpacing.Sm };
+        // 纵向 StackPanel 会按全部函数的高度测量编辑器，导致列表失去有限视口。
+        var body = new Grid { RowDefinitions = new("Auto,*,Auto") };
         if (!string.IsNullOrWhiteSpace(description))
             body.Children.Add(new TextBlock { Text = description, TextWrapping = Avalonia.Media.TextWrapping.Wrap,
                 Foreground = EditorTheme.TextSub });
+        Grid.SetRow(editor, 1);
         body.Children.Add(editor);
-        body.Children.Add(error);
+        var messages = new ScrollViewer { Content = error, MaxHeight = 40, IsVisible = false };
+        Grid.SetRow(messages, 2);
+        body.Children.Add(messages);
+        editor.ExpressionChanged += () => messages.IsVisible = false;
 
         var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Md };
-        footer.Children.Add(EditorPropertyChoices.Button("取消", "保留原公式", Hide));
+        var cancel = EditorPropertyChoices.Button("取消", "保留原公式", Hide);
+        cancel.MinWidth = 72;
+        footer.Children.Add(cancel);
         var confirm = EditorPropertyChoices.Button("确定", "校验并应用公式", () =>
         {
             try
@@ -32,8 +39,10 @@ internal sealed partial class EditorFormulaEditorWindow
             catch (Exception exception)
             {
                 error.Text = exception.Message;
+                messages.IsVisible = true;
             }
         });
+        confirm.MinWidth = 72;
         EditorPrimaryButtonStyle.Apply(confirm);
         footer.Children.Add(confirm);
         ShowAt(anchor, title, body, footer);

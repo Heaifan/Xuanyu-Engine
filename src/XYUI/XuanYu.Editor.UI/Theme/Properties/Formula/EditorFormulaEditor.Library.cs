@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class EditorFormulaEditor
 {
     private readonly StackPanel _categoryButtons = new() { Spacing = EditorSpacing.Xs };
-    private readonly StackPanel _libraryRows = new() { Spacing = EditorSpacing.Xs };
+    private readonly StackPanel _libraryRows = new();
     private readonly TextBox _librarySearch = new() { PlaceholderText = "搜索函数名称或说明" };
     private readonly TextBlock _libraryCount = new() { Foreground = EditorTheme.TextSub };
     private string _selectedCategory = "全部";
@@ -29,8 +29,8 @@ internal sealed partial class EditorFormulaEditor
             _categoryButtons.Children.Add(button);
         }
         _librarySearch.TextChanged += (_, _) => RefreshLibrary();
-        var categoryPane = new Border { Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Sm),
-            Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("分类"), _categoryButtons } } };
+        var categoryPane = new Border { CornerRadius = EditorControlStyles.Radius, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Sm),
+            Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数库"), _categoryButtons } } };
         var list = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
@@ -51,14 +51,18 @@ internal sealed partial class EditorFormulaEditor
             button.Foreground = selected ? EditorButtonPalette.PrimaryForeground : EditorTheme.TextMain;
             button.BorderBrush = selected ? EditorButtonPalette.Primary : EditorTheme.Border;
         }
-        string query = _librarySearch.Text ?? "";
+        string query = _librarySearch.Text?.Trim() ?? "";
         var functions = XylFormulaCatalog.Functions.Where(f =>
             (_selectedCategory == "全部" || f.Category == _selectedCategory) &&
             (f.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
              f.Signature.Contains(query, StringComparison.OrdinalIgnoreCase) ||
              f.Description.Contains(query, StringComparison.OrdinalIgnoreCase))).ToArray();
-        _libraryCount.Text = $"{functions.Length} 个函数";
+        _libraryCount.Text = $"{functions.Length} 个函数 · 点击插入";
+        _libraryViewer.Offset = default;
         _libraryRows.Children.Clear();
+        if (functions.Length == 0)
+            _libraryRows.Children.Add(new TextBlock { Text = "无匹配项，请更换分类或关键词",
+                TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub });
         foreach (var function in functions)
         {
             var details = new StackPanel { Spacing = 2 };
@@ -69,10 +73,13 @@ internal sealed partial class EditorFormulaEditor
             var button = InsertButton("", function.Signature + " · " + function.Description,
                 () => Insert(function.Name + "()", function.Name.Length + 1));
             button.Content = details;
-            button.MinHeight = 48;
+            button.Height = double.NaN;
+            button.MinHeight = 44;
+            button.BorderThickness = new Thickness(0, 0, 0, 1);
+            button.BorderBrush = EditorTheme.Border;
             button.HorizontalAlignment = HorizontalAlignment.Stretch;
             button.HorizontalContentAlignment = HorizontalAlignment.Left;
-            button.Padding = new Thickness(EditorSpacing.Sm);
+            button.Padding = new Thickness(EditorSpacing.Sm, 3);
             _libraryRows.Children.Add(button);
         }
     }

@@ -2282,3 +2282,9 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 独立滚动条使用 12 DIP 宽度、固定展开、主题文本次级色滑块；无溢出内容时隐藏滑块控件。
 - 仅修改函数列表局部实现并新增 `EditorFormulaEditor.Library.Scroll.cs`；不修改全局滚动条样式、窗口/其他区域、Parser、业务协议、资产协议及通用弹窗。
 - 需本地 Release/GUI 验收确认：滚轮滚动、拖动滑块、分类过滤后最大值与滑块尺寸同步、右侧编辑区及底部预览不随列表滚动。
+
+## FE-V2-GUI-07｜公式窗口布局重建（2026-12-28）
+
+- XYL 模型、XYL 数学、XYR 工作流均调用 ShowFormulaAt。原纵向 StackPanel 以无限高度测量编辑器，函数列表撑大工作区，输入区下移，底部被裁切。宿主改用 Auto,*,Auto，编辑器与内容双向拉伸。
+- 保留初始 820×600、最小 760×520 DIP。左侧固定分类与搜索，列表过滤时回到顶部。右侧顶部输入，下方运算符、变量和高级诊断互斥展开。底部 112 DIP 并排展示数学预览和试算，长内容各自滚动。
+- 验收重点为默认首屏、最小尺寸、拖动滑块到末项、筛选复位、变量插入、错误修正、运行时延迟求值和取消/确定。run.bat 仅启动 Release DLL，需先构建。静态检查不替代 Release 与 GUI 验收。
