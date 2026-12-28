@@ -2391,3 +2391,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 根因确认：公式编辑区单独将 `_expression.FontSize` 覆盖为 15 DIP，而公共 `EditorSourceCore` 行号/代码字体统一使用 `EditorCodeStyles.FontSize`；局部字号覆盖破坏了公共编辑器原有的基线与行高关系。
 - 最小修复：移除公式编辑器局部 15 DIP 字号覆盖，完全继承公共源码编辑器字号令牌；不修改公共编辑器内核、行号绘制、行高、其他工作域或公式逻辑。
 - 当前提交为源码修复，须本地 Release 和 GUI 截图复验行号与首行文本垂直基线；未提前标记 GUI PASS。
+
+
+### FE-V2 G05-R02｜行号垂直基线修复（2026-12-28）
+
+- 复核 GUI 截图并放大确认：行号栏相对代码首行存在垂直偏移。
+- 根因：公式编辑器给 `TextArea.TextView` 单独设置 `Margin = new Thickness(10, 6)`，文本视图上下偏移 6 DIP，而 AvalonEdit 行号栏不随 TextView.Margin 一起偏移。
+- 修复：改为 `new Thickness(10, 0)`，保留左右 10 DIP 画布内边距，取消上下偏移，使文本行与行号栏共享同一垂直起点。
+- 不改公共编辑器内核、行号绘制、字号令牌、行高或其他工作域。源码修复后仍须本地 Release 与 GUI 截图复验。
