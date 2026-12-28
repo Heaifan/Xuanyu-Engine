@@ -2030,7 +2030,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 | 759 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Files.cs` | 编辑器 UI | G005：从 ProjectWorkspaceInspector 拆出文件时间元数据读取，保持 FileInfo/异常处理/展示行为 | G005 I-014 |
 | 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建；归入 Actions 子目录以满足 Inspector G003，保持按钮行为与事件绑定 | G005 G003 |
 | 761 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylWorkspaceVisuals.Commands.cs` | 编辑器 UI | G003：从 XYL 根目录移入 Workspace 子目录，文件内容/命名空间不变，根级直接源码文件 6→5 | G003 SPACING-D |
-| 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Window/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，1180×780 DIP、可缩放及最大化/还原 | FE-V2-C1 |
+| 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Window/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，当前初始 820×600 DIP、最小 760×520 DIP，可缩放及最大化/还原 | FE-V2-C1 |
 | 763 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Window/EditorFormulaEditorWindow.Actions.cs` | 编辑器 UI | FE-V2-C2：统一公式窗口确定/取消操作、原表达式 Parse 校验与提交回调 | FE-V2-C2 |
 | 764 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Sections/EditorFormulaEditor.InsertBar.cs` | 编辑器 UI | FE-V2-F：运算符和变量插入工具折叠区 | FE-V2-F |
 | 765 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Sections/EditorFormulaEditor.Advanced.cs` | 编辑器 UI | FE-V2-G：默认收起的表达式源码与解析/试算诊断展示 | FE-V2-G |
@@ -2081,7 +2081,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 结构冻结：标题栏；左侧函数库（固定分类导航 + 函数列表）；右侧单一表达式编辑区；底部数学预览/语法状态/试算结果；底部操作区。源码/诊断高级模式默认收起。
 - 宽度分配原则：函数分类和函数列表保持可用宽度，窗口缩放优先分配给右侧表达式编辑区；窄窗口必须有明确响应式行为，不允许控件重叠或函数列表被压扁。
 - 原先“仅公式编辑器专用尺寸策略”的建议现升级为独立可缩放窗口要求。不得扩大或改变其他通用对话框尺寸规则；需检查 Avalonia Window/Owner/模态调用与窗口生命周期，确保三个调用点行为兼容。
-- FE-V2 施工计划更新：FE-V2-A 源码/调用链审计（100%）；FE-V2-B Parser/业务/资产协议边界（100%）；FE-V2-C 窗口外壳、1180×780 DIP 初始尺寸及缩放/最大化/最小尺寸行为（0%）；FE-V2-D 左侧固定分类导航（0%）；FE-V2-E 函数列表、搜索与详情（0%）；FE-V2-F 右侧表达式编辑区（0%）；FE-V2-G 高级源码/诊断模式收纳（0%）；FE-V2-H 底部数学预览、校验及试算（0%）；FE-V2-I 三个调用场景兼容回归（0%）；FE-V2-J Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收（0%）。
+- FE-V2 初始计划快照记录当时的冻结尺寸 1180×780 DIP；其后用户根据首次 GUI 结果要求紧凑化，最新尺寸修订见本索引末尾 FE-V2-WIN 记录。当前实施进度以“FE-V2 当前源码施工状态”及最新验收记录为准。
 - 当前状态：设计（编辑器内部布局 + 独立窗口尺寸/行为）已冻结；施工尚未开始；未修改生产源码、Parser、业务协议、JSON/资产协议。
 
 
@@ -2205,7 +2205,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - C3/D/E/F/H 主体布局与函数库：`d4e3e5ca2fee7f12198803a40bd3a1df78690e37`；5+100 单文件拆分及布局修正：`ca17d867c61dcf298799fe692cb16ae3a746d8be`。
 - G 高级源码/诊断模式：`9ac9589b808e13b28ea9d77264e89841bed93173`。
 - I 静态兼容审查记录及文本修剪命名空间修正：`105a2de3f5d60bb1e838b8ea534bf18e62d143e6`。
-- 当前远端 HEAD：`105a2de3f5d60bb1e838b8ea534bf18e62d143e6`。
+- 当前远端 HEAD（源码主体完成、等待本地最终验收）：`bc460e8051dbe1942786f6899211bf1ab585390a`。
 - 上述提交均基于 XYUI 交接 HEAD 快进写入；未使用 Codex。源码比较范围未包含 Parser、业务协议、资产协议文件。
 
 
@@ -2227,3 +2227,15 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮为 GUI 反馈驱动的尺寸修订，尚待本地 Release 与 GUI 复验；若 820×600 仍显过大，继续依据实际截图微调。
 
 - 尺寸修订最终复核：窗口初始 820×600 DIP、最小 760×520 DIP；函数库列 300 DIP（最小 280）、编辑区最小 360、分类栏 96 DIP、表达式输入 140–260 DIP。仅修改公式编辑器专用窗口与内部布局，通用弹窗保持原行为。
+
+## FE-V2-J｜紧凑窗口源码复核与最终验收准备（2026-12-28）
+
+- 用户首次 GUI 验收明确反馈 1180×780 DIP 窗口过大，要求尺寸接近原版公式编辑器；该反馈覆盖此前 G01 初始尺寸。
+- 当前专用窗口尺寸：初始 820×600 DIP，最小 760×520 DIP；CanResize 保持 true，标题栏最大化/还原保留。
+- 当前内部布局：函数库主列 300 DIP、最小 280 DIP；表达式区最小 360 DIP；分类导航列 96 DIP；表达式输入高度 140–260 DIP。
+- 通用弹窗 CenteredEditorDialog 未修改；其 Owner 65%/68% 尺寸限制、不可缩放及 SizeToContent 默认行为保持原状。
+- 当前 FE-V2 相关 C# 源码文件复核：EditorFormulaEditorWindow.cs 91 行、EditorFormulaEditor.Layout.cs 71 行、EditorFormulaEditor.Library.cs 88 行；均未超过 100 行。FE-V2 变更未修改 Parser、表达式业务协议或 JSON/资产协议。
+- 最新相关提交：命名空间修复 2cb5842e6d40916aa28d970476339009a8146641；首次紧凑尺寸调整 9fbc744dcd420c38982167871b18d2b4d84671e8；最终尺寸及布局复核 bc460e8051dbe1942786f6899211bf1ab585390a。
+- 当前远端 HEAD：bc460e8051dbe1942786f6899211bf1ab585390a。
+- 源码施工：C1–C3、D–I 已完成；J 尚未通过本地 Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 证据闭环。
+- 验收状态：PENDING。此前本地日志显示的 CS0103 ScrollBarVisibility 错误来自 HEAD c0446836e1a638b2f8a2e157b45bda99e63e994e，发生在命名空间修复提交之前；不得将该旧日志视为当前 HEAD 的验收结果。需在同步最新 HEAD 后重新构建。
