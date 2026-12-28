@@ -42,7 +42,6 @@ internal sealed partial class EditorFormulaEditor
         };
         EditorPropertyChoices.Place(header, output, 1);
         EditorPropertyChoices.Place(editor, header, 0);
-        _expression.FontSize = 15;
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
         _expression.TextArea.TextView.Margin = new Thickness(10, 6);
         var sourceView = _expression.BuildView(_editorStatus, _editorPosition, message =>
