@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前有效登记源码文件：752；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
+- 初始基线文件总数：725；当前有效登记源码文件：753；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -2030,6 +2030,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 | 759 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Files.cs` | 编辑器 UI | G005：从 ProjectWorkspaceInspector 拆出文件时间元数据读取，保持 FileInfo/异常处理/展示行为 | G005 I-014 |
 | 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建；归入 Actions 子目录以满足 Inspector G003，保持按钮行为与事件绑定 | G005 G003 |
 | 761 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylWorkspaceVisuals.Commands.cs` | 编辑器 UI | G003：从 XYL 根目录移入 Workspace 子目录，文件内容/命名空间不变，根级直接源码文件 6→5 | G003 SPACING-D |
+| 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，1180×780 DIP、可缩放及最大化/还原 | FE-V2-C1 |
 
 ## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
 
@@ -2134,5 +2135,6 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - C1 施工范围：新增公式编辑器专用独立窗口宿主；初始尺寸 1180×780 DIP，最小尺寸 960×640 DIP；允许调整大小；标题栏提供最大化/还原与关闭；Owner 居中及模态生命周期；关闭时释放内容引用。
 - 通用窗口边界：`CenteredEditorDialog` 保持原样；`EditorDialogChrome.Frame` 新增默认关闭的窗口状态按钮选项，既有调用不显示新按钮，原有通用弹窗的固定尺寸/不可缩放策略不变。
 - 新增源码：`Theme/Properties/Formula/EditorFormulaEditorWindow.cs`。修改源码：`Theme/Interaction/EditorDialogChrome.cs`。
-- C1 首个源码提交：`9bd191630341d175a4b2d709d73dc4d53cf74457`。后续索引修订同时修正了通用窗口标题栏列定义：仅启用窗口状态按钮的公式窗口增加按钮列，其他通用窗口的标题栏列结构保持原样。
+- C1 首个源码提交：`9bd191630341d175a4b2d709d73dc4d53cf74457`；通用标题栏默认行为修正提交：`871c4feb1fb8342aae95332a45face02fa2bda45`。仅启用窗口状态按钮的公式窗口增加按钮列，其他通用窗口的标题栏列结构保持原样。
+- 索引登记提交：本次更新（将 FE-V2 新增源码登记为文件记录 762，并将有效登记源码文件数更新为 753）。
 - 当前进度：C1 窗口宿主源码已实现并提交；C2 三入口接入、C3 响应式布局及 D–J 均未开始。本提交尚无本地 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。
