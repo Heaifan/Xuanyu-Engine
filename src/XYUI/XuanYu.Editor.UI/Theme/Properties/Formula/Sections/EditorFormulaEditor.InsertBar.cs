@@ -8,10 +8,12 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildTools()
     {
-        var tools = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs };
+        var tools = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Sm };
         var symbols = BuildOperatorGroups();
-        var viewport = new ScrollViewer { Content = symbols, MaxHeight = 112, IsVisible = true };
+        var viewport = new ScrollViewer { Content = symbols, IsVisible = true, MinHeight = 0,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         var viewportFrame = new Border
         {
             Child = viewport,
@@ -19,7 +21,8 @@ internal sealed partial class EditorFormulaEditor
             BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1),
             CornerRadius = EditorControlStyles.Radius,
-            Padding = new Thickness(EditorSpacing.Sm)
+            Padding = new Thickness(EditorSpacing.Sm),
+            MinHeight = 0
         };
         void AddTool(string label, Control pane)
         {
