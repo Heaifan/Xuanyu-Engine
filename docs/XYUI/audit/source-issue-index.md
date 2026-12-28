@@ -2214,3 +2214,5 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 最终静态复核补丁：公式解析错误分支此前提前 return，导致高级模式中的源码/诊断视图没有刷新；已修正错误分支同步只读源码与诊断文本后再返回，提交待后续本地构建与 GUI 验证。
 
 - 最终交互静态复核：函数库搜索框先于公式输入框加入视觉树；窗口初始焦点已改为定位最后一个 TextBox，确保打开后焦点落在右侧公式编辑区而不是左侧函数搜索框。
+
+- Release 编译修复（本地验收反馈）：`EditorFormulaEditorWindow.cs` 缺少 `Avalonia.Controls.Primitives` 命名空间导入，导致 `ScrollBarVisibility` 两处 CS0103；已补充对应 using。待重新执行 Release / XYT。
