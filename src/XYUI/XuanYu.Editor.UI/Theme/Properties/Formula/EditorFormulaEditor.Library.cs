@@ -1,7 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Styling;
 using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
@@ -34,7 +36,12 @@ internal sealed partial class EditorFormulaEditor
         var list = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
-        var scroll = new ScrollViewer { Content = _libraryRows, MinHeight = 0, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Visible, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled, AllowAutoHide = false };
+        var scroll = new ScrollViewer { Content = _libraryRows, MinHeight = 0, VerticalScrollBarVisibility = ScrollBarVisibility.Visible, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, AllowAutoHide = false };
+        scroll.Resources["ScrollBarThumbBackgroundColor"] = EditorTheme.TextSub;
+        scroll.Styles.Add(new Style(s => s.OfType<ScrollBar>().PropertyEquals(ScrollBar.OrientationProperty, Orientation.Vertical))
+        {
+            Setters = { new Setter(ScrollBar.WidthProperty, 10d), new Setter(ScrollBar.MinWidthProperty, 10d) }
+        });
         EditorPropertyChoices.Place(list, scroll, 0, 2);
         var grid = new Grid { ColumnDefinitions = new("96,*"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(grid, categoryPane, 0);

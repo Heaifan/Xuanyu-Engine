@@ -2267,3 +2267,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 最小修复：仅对公式函数列表 ScrollViewer 增加 `AllowAutoHide=false`，使滚动条稳定显示并为滚动条预留独立布局空间；保持垂直 Visible、水平 Disabled。
 - 不再调整 Grid/窗口/UserControl 结构，不修改窗口尺寸、分类导航、搜索、表达式区、数学预览、Parser、业务协议、资产协议及通用弹窗。
 - 本轮针对上一条 GUI-03 记录补充根因：MinHeight/ClipToBounds 并非滚动条不可见的主要原因；直接原因是 ScrollViewer 自动隐藏策略。
+## FE-V2-GUI-05｜函数库滚动条可见性与可操作宽度（2026-12-28）
+
+- 用户截图确认 GUI-04 之后滚动条仍不可辨认。复查全局样式 `EditorContainerStyles.Install`：所有垂直 ScrollBar 被统一压至 `Width=6 DIP`、`MinWidth=0`；公式函数库未覆盖该全局尺寸。
+- Avalonia 12.1.6 Fluent ScrollBar 在展开态使用动态资源 `ScrollBarThumbBackgroundColor` 绘制滑块；仅设置 `AllowAutoHide=false` 不能解决全局窄宽度及滑块对比度问题。
+- 仅在公式函数库 ScrollViewer 的局部 Styles 中将垂直 ScrollBar 宽度与最小宽度设为 10 DIP，并在该 ScrollViewer 的局部 Resources 中将滑块颜色映射为 `EditorTheme.TextSub`。不修改全局滚动条样式，其他工作区保持原样。
+- 保留 `VerticalScrollBarVisibility.Visible`、水平 Disabled、`AllowAutoHide=false`；窗口尺寸、函数列表布局、Parser、业务协议及资产协议均不变。
+- 源码静态行数：`EditorFormulaEditor.Library.cs` 不超过 100 行。待本地 Release 与 GUI 复验。
