@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Media;
 using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
@@ -56,7 +57,7 @@ internal sealed partial class EditorFormulaEditor
             button.Background = selected ? EditorButtonPalette.Selected : EditorTheme.PanelBg;
             button.Foreground = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
             button.BorderBrush = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
-            button.FontWeight = selected ? FontWeight.SemiBold : FontWeight.Normal;
+            button.FontWeight = selected ? Avalonia.Media.FontWeight.SemiBold : Avalonia.Media.FontWeight.Normal;
             button.Height = 28;
         }
         string query = _librarySearch.Text?.Trim() ?? "";
