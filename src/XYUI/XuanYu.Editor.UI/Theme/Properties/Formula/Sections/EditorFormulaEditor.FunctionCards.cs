@@ -1,58 +1,83 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Layout;
 using Avalonia.Media;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor
 {
-    private Button BuildFunctionCard(string name, string signature, string description)
+    private string? _selectedFunction;
+    private Action? _refreshSelectedCard;
+
+    private Button BuildFunctionCard(string name, string signature, string description, string category)
     {
+        var title = new TextBlock
+        {
+            Text = signature, FontWeight = Avalonia.Media.FontWeight.SemiBold,
+            FontSize = 14, TextWrapping = TextWrapping.Wrap
+        };
         var details = new StackPanel { Spacing = 2 };
+        details.Children.Add(title);
         details.Children.Add(new TextBlock
         {
-            Text = signature,
-            FontWeight = FontWeight.SemiBold,
-            Foreground = EditorTheme.TextMain
+            Text = description, FontSize = EditorFontStyles.Caption,
+            Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap
         });
-        details.Children.Add(new TextBlock
+        var tag = new TextBlock
         {
-            Text = description,
-            FontSize = EditorFontStyles.Caption,
-            Foreground = EditorTheme.TextSub,
-            TextWrapping = TextWrapping.Wrap
-        });
-        var button = InsertButton("", signature + " · " + description,
-            () => Insert(name + "()", name.Length + 1));
-        button.Content = details;
-        button.Height = double.NaN;
-        button.MinHeight = 46;
-        button.Margin = new Thickness(0, 0, 0, EditorSpacing.Xs);
-        button.Background = EditorTheme.PanelBg;
-        button.BorderThickness = new Thickness(1);
-        button.BorderBrush = EditorTheme.Border;
-        button.CornerRadius = EditorControlStyles.Radius;
-        button.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
-        button.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Left;
-        button.Padding = new Thickness(EditorSpacing.Sm, 3);
-        button.PointerEntered += (_, _) => SetCardState(button, true);
-        button.PointerExited += (_, _) => SetCardState(button, false);
-        button.GotFocus += (_, _) => SetCardFocus(button, true);
-        button.LostFocus += (_, _) => SetCardFocus(button, false);
+            Text = category, FontSize = EditorFontStyles.Caption,
+            Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center
+        };
+        var insert = new Border
+        {
+            Background = EditorTheme.AccentSoft, CornerRadius = new CornerRadius(4),
+            Padding = new Thickness(5, 4),
+            Child = new TextBlock { Text = "插入", Foreground = EditorButtonPalette.SelectedForeground,
+                FontSize = EditorFontStyles.Caption }
+        };
+        var action = new Grid { VerticalAlignment = VerticalAlignment.Center, Children = { tag, insert } };
+        var body = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
+        EditorPropertyChoices.Place(body, details, 0);
+        EditorPropertyChoices.Place(body, action, 1);
+        var frame = new Border
+        {
+            Child = body, CornerRadius = new CornerRadius(6),
+            BorderThickness = new Thickness(1), Padding = new Thickness(8, 6)
+        };
+        var button = new Button
+        {
+            Padding = new Thickness(0), MinHeight = 52,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            Margin = new Thickness(0, 0, 0, EditorSpacing.Xs),
+            Template = new FuncControlTemplate<Button>((_, _) => frame)
+        };
+        void Refresh()
+        {
+            bool active = button.IsPointerOver || button.IsFocused || _selectedFunction == name;
+            frame.Background = active ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
+            frame.BorderBrush = active ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
+            title.Foreground = active ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
+            insert.IsVisible = active;
+            tag.IsVisible = !active;
+        }
+        button.PointerEntered += (_, _) => Refresh();
+        button.PointerExited += (_, _) => Refresh();
+        button.GotFocus += (_, _) => Refresh();
+        button.LostFocus += (_, _) => Refresh();
+        button.Click += (_, _) =>
+        {
+            var previous = _refreshSelectedCard;
+            _selectedFunction = name;
+            _refreshSelectedCard = Refresh;
+            previous?.Invoke();
+            Refresh();
+            Insert(name + "()", name.Length + 1);
+        };
+        Refresh();
         return button;
-    }
-
-    private static void SetCardState(Button button, bool hovered)
-    {
-        button.Background = hovered ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
-        button.BorderBrush = hovered ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
-    }
-
-    private static void SetCardFocus(Button button, bool focused)
-    {
-        if (!button.IsPointerOver)
-            button.Background = focused ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
-        button.BorderBrush = focused ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
     }
 }
