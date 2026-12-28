@@ -10,9 +10,13 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildVariables()
     {
-        var panel = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0 };
+        var panel = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         var search = new TextBox { PlaceholderText = "搜索变量名称" };
         var rows = new StackPanel { Spacing = EditorSpacing.Xs };
+        var headings = new Grid { ColumnDefinitions = new("*,64,Auto"), ColumnSpacing = EditorSpacing.Sm };
+        EditorPropertyChoices.Place(headings, new TextBlock { Text = "变量名", Foreground = EditorTheme.TextSub }, 0);
+        EditorPropertyChoices.Place(headings, new TextBlock { Text = "类型", Foreground = EditorTheme.TextSub }, 1);
+        EditorPropertyChoices.Place(headings, new TextBlock { Text = "当前值", Foreground = EditorTheme.TextSub }, 2);
         void Refresh()
         {
             rows.Children.Clear();
@@ -44,7 +48,8 @@ internal sealed partial class EditorFormulaEditor
         }
         search.TextChanged += (_, _) => Refresh();
         panel.Children.Add(search);
-        EditorPropertyChoices.Place(panel, new ScrollViewer { Content = rows, MinHeight = 0 }, 0, 1);
+        EditorPropertyChoices.Place(panel, headings, 0, 1);
+        EditorPropertyChoices.Place(panel, new ScrollViewer { Content = rows, MinHeight = 0 }, 0, 2);
         Refresh();
         return panel;
     }
