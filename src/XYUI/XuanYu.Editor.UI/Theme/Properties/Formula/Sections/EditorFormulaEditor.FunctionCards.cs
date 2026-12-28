@@ -1,32 +1,30 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Layout;
 using Avalonia.Media;
-using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor
 {
-    private Button BuildFunctionCard(XylFunction function)
+    private Button BuildFunctionCard(string name, string signature, string description)
     {
         var details = new StackPanel { Spacing = 2 };
         details.Children.Add(new TextBlock
         {
-            Text = function.Signature,
+            Text = signature,
             FontWeight = FontWeight.SemiBold,
             Foreground = EditorTheme.TextMain
         });
         details.Children.Add(new TextBlock
         {
-            Text = function.Description,
+            Text = description,
             FontSize = EditorFontStyles.Caption,
             Foreground = EditorTheme.TextSub,
             TextWrapping = TextWrapping.Wrap
         });
-        var button = InsertButton("", function.Signature + " · " + function.Description,
-            () => Insert(function.Name + "()", function.Name.Length + 1));
+        var button = InsertButton("", signature + " · " + description,
+            () => Insert(name + "()", name.Length + 1));
         button.Content = details;
         button.Height = double.NaN;
         button.MinHeight = 46;
@@ -35,8 +33,8 @@ internal sealed partial class EditorFormulaEditor
         button.BorderThickness = new Thickness(1);
         button.BorderBrush = EditorTheme.Border;
         button.CornerRadius = EditorControlStyles.Radius;
-        button.HorizontalAlignment = HorizontalAlignment.Stretch;
-        button.HorizontalContentAlignment = HorizontalAlignment.Left;
+        button.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
+        button.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Left;
         button.Padding = new Thickness(EditorSpacing.Sm, 3);
         button.PointerEntered += (_, _) => SetCardState(button, true);
         button.PointerExited += (_, _) => SetCardState(button, false);
