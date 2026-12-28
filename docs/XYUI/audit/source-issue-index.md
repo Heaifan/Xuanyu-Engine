@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前有效登记源码文件：756；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
+- 初始基线文件总数：725；当前有效登记源码文件：757；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -2034,6 +2034,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 | 763 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.Actions.cs` | 编辑器 UI | FE-V2-C2：统一公式窗口确定/取消操作、原表达式 Parse 校验与提交回调 | FE-V2-C2 |
 | 764 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.InsertBar.cs` | 编辑器 UI | FE-V2-F：运算符和变量插入工具折叠区 | FE-V2-F |
 | 765 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Advanced.cs` | 编辑器 UI | FE-V2-G：默认收起的表达式源码与解析/试算诊断展示 | FE-V2-G |
+| 766 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorDialogChrome.Header.cs` | 编辑器 UI | FE-V2-C1：窗口标题栏拖动、关闭及最大化/还原按钮 | FE-V2-C1 |
 
 ## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
 
@@ -2206,3 +2207,6 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - I 静态兼容审查记录及文本修剪命名空间修正：`105a2de3f5d60bb1e838b8ea534bf18e62d143e6`。
 - 当前远端 HEAD：`105a2de3f5d60bb1e838b8ea534bf18e62d143e6`。
 - 上述提交均基于 XYUI 交接 HEAD 快进写入；未使用 Codex。源码比较范围未包含 Parser、业务协议、资产协议文件。
+
+
+- XYUI 5+100 源码结构预审发现 `EditorDialogChrome.cs` 扩展后为 108 行；已将 Header 拆至 `EditorDialogChrome.Header.cs`，两文件分别低于 100 行，保留同一 partial 类型及行为。
