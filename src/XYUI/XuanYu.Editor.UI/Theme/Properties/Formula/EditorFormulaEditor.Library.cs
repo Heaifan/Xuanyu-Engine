@@ -72,7 +72,7 @@ internal sealed partial class EditorFormulaEditor
             _libraryRows.Children.Add(new TextBlock { Text = "无匹配项，请更换分类或关键词",
                 TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub });
         foreach (var function in functions)
-            _libraryRows.Children.Add(BuildFunctionCard(function));
+            _libraryRows.Children.Add(BuildFunctionCard(function.Name, function.Signature, function.Description));
     }
 
     private static Button InsertButton(string text, string tip, Action action)
