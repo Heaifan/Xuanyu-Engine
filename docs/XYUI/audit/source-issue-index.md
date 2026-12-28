@@ -2353,3 +2353,16 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮不修改 Parser、XylExpression、XylFormulaCatalog、业务协议、资产协议、通用弹窗默认行为及公共源码编辑器内核。
 - 源码提交不代表 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 已通过；所有运行验收统一留待 J 阶段。
 - 视觉状态与颜色全部使用现有主题令牌；是否满足深色主题对比度，必须通过实际 GUI 检查，不以静态源码推断 PASS。
+
+
+## FE-V2 Release 热修复｜编译错误收敛（2026-12-28）
+
+- 本地 Release 首轮报告 10 个编译错误：SectionLabel 未定义 7 处、FontWeight 静态成员访问 2 处、TextWrapping 未解析 1 处。
+- 根因：公式编辑器分部拆分时，SectionLabel 辅助方法未随拆分保留；Library 文件缺少 Avalonia.Media 引用且 FontWeight 解析与控件成员冲突。
+- 修复：
+  - 将 SectionLabel 提取到 `EditorFormulaEditor.SharedStyles.cs`，作为同一 partial 类型共享的单一私有辅助方法。
+  - `EditorFormulaEditor.cs` 恢复至 100 行。
+  - Library 增加 `using Avalonia.Media;`，FontWeight 使用 `Avalonia.Media.FontWeight` 完整限定。
+  - SectionLabel 使用已存在的 Caption 字体令牌。
+- 未修改 Parser、业务协议、资产协议、公共源码编辑器内核及通用弹窗默认行为。
+- 本次为源码热修复提交；必须由本地重新执行 Release 构建确认，不以源码检查推断构建 PASS。
