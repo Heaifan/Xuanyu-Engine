@@ -2030,10 +2030,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 | 759 | `src/XYUI/XuanYu.Editor.UI/Project/Inspector/ProjectWorkspaceInspector.Files.cs` | 编辑器 UI | G005：从 ProjectWorkspaceInspector 拆出文件时间元数据读取，保持 FileInfo/异常处理/展示行为 | G005 I-014 |
 | 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建；归入 Actions 子目录以满足 Inspector G003，保持按钮行为与事件绑定 | G005 G003 |
 | 761 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylWorkspaceVisuals.Commands.cs` | 编辑器 UI | G003：从 XYL 根目录移入 Workspace 子目录，文件内容/命名空间不变，根级直接源码文件 6→5 | G003 SPACING-D |
-| 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，1180×780 DIP、可缩放及最大化/还原 | FE-V2-C1 |
-| 763 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.Actions.cs` | 编辑器 UI | FE-V2-C2：统一公式窗口确定/取消操作、原表达式 Parse 校验与提交回调 | FE-V2-C2 |
-| 764 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.InsertBar.cs` | 编辑器 UI | FE-V2-F：运算符和变量插入工具折叠区 | FE-V2-F |
-| 765 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Advanced.cs` | 编辑器 UI | FE-V2-G：默认收起的表达式源码与解析/试算诊断展示 | FE-V2-G |
+| 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Window/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，1180×780 DIP、可缩放及最大化/还原 | FE-V2-C1 |
+| 763 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Window/EditorFormulaEditorWindow.Actions.cs` | 编辑器 UI | FE-V2-C2：统一公式窗口确定/取消操作、原表达式 Parse 校验与提交回调 | FE-V2-C2 |
+| 764 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Sections/EditorFormulaEditor.InsertBar.cs` | 编辑器 UI | FE-V2-F：运算符和变量插入工具折叠区 | FE-V2-F |
+| 765 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Sections/EditorFormulaEditor.Advanced.cs` | 编辑器 UI | FE-V2-G：默认收起的表达式源码与解析/试算诊断展示 | FE-V2-G |
 | 766 | `src/XYUI/XuanYu.Editor.UI/Theme/Interaction/EditorDialogChrome.Header.cs` | 编辑器 UI | FE-V2-C1：窗口标题栏拖动、关闭及最大化/还原按钮 | FE-V2-C1 |
 
 ## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
