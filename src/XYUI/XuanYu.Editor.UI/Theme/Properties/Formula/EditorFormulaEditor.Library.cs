@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
 using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
@@ -73,27 +72,7 @@ internal sealed partial class EditorFormulaEditor
             _libraryRows.Children.Add(new TextBlock { Text = "无匹配项，请更换分类或关键词",
                 TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub });
         foreach (var function in functions)
-        {
-            var details = new StackPanel { Spacing = 2 };
-            details.Children.Add(new TextBlock { Text = function.Signature, FontWeight = FontWeight.SemiBold,
-                Foreground = EditorTheme.TextMain });
-            details.Children.Add(new TextBlock { Text = function.Description, FontSize = EditorFontStyles.Caption,
-                Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap });
-            var button = InsertButton("", function.Signature + " · " + function.Description,
-                () => Insert(function.Name + "()", function.Name.Length + 1));
-            button.Content = details;
-            button.Height = double.NaN;
-            button.MinHeight = 46;
-            button.Margin = new Thickness(0, 0, 0, EditorSpacing.Xs);
-            button.Background = EditorTheme.PanelBg;
-            button.BorderThickness = new Thickness(1);
-            button.BorderBrush = EditorTheme.Border;
-            button.CornerRadius = EditorControlStyles.Radius;
-            button.HorizontalAlignment = HorizontalAlignment.Stretch;
-            button.HorizontalContentAlignment = HorizontalAlignment.Left;
-            button.Padding = new Thickness(EditorSpacing.Sm, 3);
-            _libraryRows.Children.Add(button);
-        }
+            _libraryRows.Children.Add(BuildFunctionCard(function));
     }
 
     private static Button InsertButton(string text, string tip, Action action)
