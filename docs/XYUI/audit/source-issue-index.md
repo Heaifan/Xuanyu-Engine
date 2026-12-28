@@ -58,7 +58,7 @@
 | I-057 | compact 变换控件与普通数值框的适用边界（已澄清） | `RightTransformEditor.cs`；`RightNumberField.Layout.cs`；`RightNumberField.Stepper.cs`；`EditorNumericInput.cs` | 初审将 XYZ 专用变换控件视为普通数值输入框，误判其未使用共享 Frame 为缺陷；实际 compact 分支承担轴标签、轴色条与紧凑交互，是独立复合控件。 | 用户确认 XYZ 变换属于特殊组件，不强制加入普通数值框的加减按钮与 Frame。已恢复原 compact 专用布局；普通数值输入仍统一使用共享 Frame。此项作为审计边界澄清保留，不作为待修缺陷。 |
 | I-058 | XYZ 专用变换字段恢复后缺少可见外边框 | `RightNumberField.Layout.cs`；`RightNumberField.Input.cs`；`RightTransformEditor.cs` | H04 恢复专用 compact 布局后，轴色条仍显示，但数值字段外围边框未恢复；用户 GUI 截图确认世界对象属性中的位置/旋转/缩放字段边框缺失。 | F04 全量收敛：仅为 compact 专用 Surface 恢复公共输入背景、1 DIP 边框及圆角；不引入普通数值框步进器、不压缩 XYZ 三列、不改变专用轴标签/色条及输入交互。源码已提交，待 Release 与 GUI 回归。 |
 | I-059 | XYZ 拖动中切换倍率产生数值跳变 | `RightNumberField.Pointer.cs`；`RightNumberField.cs`；`EditorNumericGestureCore.cs` | 专业变换字段按总位移乘当前倍率计算；拖动中途切换 Shift/Ctrl 时，已累计位移会被新倍率重新缩放，导致数值跳变。 | 已改为按每次增量位移乘当次倍率并累计有效步数；用户实测 Shift/Ctrl 中途切换、松开后数值停留位置及连续拖动均正常，GUI 验收 PASS。 |
-| I-060 | 重复编辑器实现 | `Theme/Properties/Formula/EditorFormulaEditor.cs`；`Theme/Code/EditorSourceCore.cs` | 公式编辑区使用独立 Avalonia TextBox，未复用统一 AvaloniaEdit 源码编辑器，导致撤销/重做、查找、换行、上下文菜单等编辑体验分叉。 | 公式编辑区复用 `EditorSourceCore(plain: true, showLineNumbers: false)`；保留公式补全/插入/预览/试算逻辑，关闭行号与语法高亮；原有调用默认显示行号不变。Release 与 GUI 待验收。 |
+| I-060 | 公式编辑器未复用完整代码编辑器组件 | `Theme/Properties/Formula/EditorFormulaEditor.cs`；`Theme/Code/EditorSourceCore.cs`；`Theme/Code/Editing/EditorSourceCore.View.cs` | 公式编辑区仅复用文本编辑内核，未嵌入完整代码编辑器视图，缺少完整工具栏与底部状态栏/位置栏，视觉和交互仍与统一源码编辑器分离。 | 已改为嵌入 `EditorSourceCore.BuildEmbeddedView` 完整视图：工具栏（查找、撤销、重做、复制、自动换行）、行号、编辑区、统一底部状态栏与行列位置；公式语义功能仍由 Formula Editor 承担。Release 与 GUI 待验收。 |
 | I-046 | Inspector 三轴数值裁切 | `RightTransformEditor.cs`；`RightNumberField.Layout.cs` | 变换行左右 Margin、三轴间距、轴色条与输入 Padding 共同挤占窄属性面板的数字显示宽度。 | H03 不再继续压缩布局；改用两位小数显示，保留字号、三列结构及数据精度；历史布局调整待 GUI 复核。 |
 | I-047 | 数值显示精度与编辑精度混用 | `TransformNumber.cs`；`RightNumberField.Input.cs`；`RightNumberField.Layout.cs` | Display 原为 0.######，且 BeginEdit/Apply 将 Display 文本回写编辑框，显示舍入会破坏底层 float 原始精度。 | Display 固定两位小数并规范负零；新增 Round-trip Edit 格式，编辑/步进继续保留 float 精度；验证 ±99999.99 显示与 GUI。 |
 | I-048 | Avalonia Visual Parent 生命周期 | `RightNumberField.Layout.cs`；`RightNumberField.cs`；`RightNumberField.Input.cs` | compact 数值字段每次切换编辑/显示态都会新建包装 Grid，旧 TextBlock 仍挂在旧 Grid 上，重新添加触发 InvalidOperationException。 | compact 模式复用单一包装 Grid；切换前清空其 Children，再挂载当前显示控件；验证多次 Enter/Esc/焦点切换。 |
@@ -2299,3 +2299,8 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 公式专属功能仍保留在 Formula Editor：函数/变量补全、函数插入、运算符插入、实时数学预览、试算、运行态延迟求值与诊断；插入改用 TextDocument.Replace，保留编辑器原生撤销历史。
 - 表达式区增加共享编辑器的查找与自动换行入口；不改 Parser、表达式协议、业务协议、资产协议及三个公式入口的提交委托。
 - 本次源码静态审查完成；Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI（撤销/重做、查找、补全、插入后撤销、三入口）待本地验收，不提前标记 PASS。
+
+
+### FE-V2-GUI-08 修订说明（2026-12-28）
+
+首轮接入仅复用了 AvaloniaEdit 内核，未满足完整代码编辑器组件嵌入的原始意图。第二轮已将公共编辑器视图整体嵌入表达式区，包含行号、完整工具栏、搜索面板、撤销/重做、复制、自动换行、统一底部状态栏和光标行列位置。公式库、补全、运算符/变量插入、数学预览、实时试算仍保留在外围工作区。

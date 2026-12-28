@@ -9,10 +9,11 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor : UserControl
 {
-    private readonly EditorSourceCore _expression = new(plain: true, showLineNumbers: false) { MinHeight = 56 };
-    private readonly TextBlock _expressionPlaceholder = new() { Text = "输入表达式，或从左侧插入函数", Foreground = EditorTheme.TextSub, FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption, Margin = new Thickness(12, 8), IsHitTestVisible = false };
+    private readonly EditorSourceCore _expression = new(plain: true) { MinHeight = 56 };
     private readonly ContentControl _preview = new();
     private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _editorStatus = new() { Text = "公式编辑器已就绪" };
+    private readonly TextBlock _editorPosition = new();
     private readonly TextBlock _advancedSource = new() { TextWrapping = TextWrapping.Wrap, FontFamily = EditorFontStyles.Code };
     private readonly TextBlock _advancedDiagnostics = new() { TextWrapping = TextWrapping.Wrap };
     private readonly IReadOnlyDictionary<string, XylValue> _variables;
@@ -32,12 +33,13 @@ internal sealed partial class EditorFormulaEditor : UserControl
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
         _expression.Text = expression;
         Content = BuildEditorLayout();
-        _expression.TextChanged += (_, _) => { _expressionPlaceholder.IsVisible = string.IsNullOrEmpty(_expression.Text); Preview(); RefreshSuggestions(); ExpressionChanged?.Invoke(); };
-        _expression.TextArea.Caret.PositionChanged += (_, _) => RefreshSuggestions();
-        _expressionPlaceholder.IsVisible = string.IsNullOrEmpty(_expression.Text);
+        _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); UpdateEditorPosition(); ExpressionChanged?.Invoke(); };
+        _expression.TextArea.Caret.PositionChanged += (_, _) => { RefreshSuggestions(); UpdateEditorPosition(); };
+        UpdateEditorPosition();
         Preview(); RefreshSuggestions();
     }
     internal event Action? ExpressionChanged;
+    private void UpdateEditorPosition() => _editorPosition.Text = _expression.PositionLabel("表达式");
     public string Accept()
     {
         string source = _expression.Text ?? "";

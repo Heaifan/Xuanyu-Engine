@@ -29,24 +29,15 @@ internal sealed partial class EditorFormulaEditor
             Text = _boolean switch { true => "输出 · 布尔值", false => "输出 · 数值", _ => "自动判断类型" },
             Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption
         }, 1);
-        EditorPropertyChoices.Place(header, _expression.SearchButton(), 2);
-        EditorPropertyChoices.Place(header, _expression.WrapButton(), 3);
         EditorPropertyChoices.Place(editor, header, 0);
         _expression.FontSize = 15;
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
         _expression.TextArea.TextView.Margin = new Thickness(10, 6);
-        var expressionSurface = new Grid();
-        expressionSurface.Children.Add(_expression);
-        expressionSurface.Children.Add(_expressionPlaceholder);
-        var expressionFrame = new Border
+        EditorPropertyChoices.Place(editor, _expression.BuildEmbeddedView(_editorStatus, _editorPosition, message =>
         {
-            Child = expressionSurface, Background = EditorTheme.InputBg,
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
-            CornerRadius = EditorControlStyles.Radius
-        };
-        _expression.GotFocus += (_, _) => expressionFrame.BorderBrush = EditorButtonPalette.Primary;
-        _expression.LostFocus += (_, _) => expressionFrame.BorderBrush = EditorTheme.Border;
-        EditorPropertyChoices.Place(editor, expressionFrame, 0, 1);
+            _editorStatus.Text = message;
+            _editorStatus.Foreground = EditorTheme.Error;
+        }), 0, 1);
         EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
         var tools = BuildTools();
         editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Clamp(editor.Bounds.Height - 140, 36, 132);
