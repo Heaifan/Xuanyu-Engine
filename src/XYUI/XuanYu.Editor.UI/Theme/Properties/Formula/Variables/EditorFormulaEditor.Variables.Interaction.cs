@@ -1,10 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
-using Avalonia.Layout;
-using Avalonia.Media;
-using XuanYu.Core.Xyl;
+using Avalonia.Interactivity;
 
 namespace XuanYu.Editor.UI;
 
@@ -25,13 +22,13 @@ internal sealed partial class EditorFormulaEditor
 
         void Paint()
         {
-            bool active = selection.Name == name || button.IsPointerOver || button.IsFocused;
-            frame.Background = active ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
+            bool active = selection.Name == name;
+            frame.Background = active || button.IsPointerOver ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
             frame.BorderBrush = active ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
             frame.BorderThickness = new Thickness(active ? 1.5 : 1);
         }
 
-        button.PointerPressed += (_, e) =>
+        button.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
         {
             if (!e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) return;
             button.Focus();
@@ -44,15 +41,15 @@ internal sealed partial class EditorFormulaEditor
             pointer.Capture(button);
             Paint();
             e.Handled = true;
-        };
-        button.PointerMoved += (_, e) =>
+        }, RoutingStrategies.Tunnel);
+        button.AddHandler(InputElement.PointerMovedEvent, (_, e) =>
         {
             if (pointer != e.Pointer) return;
             var delta = e.GetPosition(button) - start;
             if (!dragged && delta.X * delta.X + delta.Y * delta.Y >= 25) dragged = true;
             e.Handled = true;
-        };
-        button.PointerReleased += (_, e) =>
+        }, RoutingStrategies.Tunnel);
+        button.AddHandler(InputElement.PointerReleasedEvent, (_, e) =>
         {
             if (pointer != e.Pointer) return;
             bool wasDragged = dragged;
@@ -75,15 +72,15 @@ internal sealed partial class EditorFormulaEditor
             }
             Paint();
             e.Handled = true;
-        };
-        button.KeyDown += (_, e) =>
+        }, RoutingStrategies.Tunnel);
+        button.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
             if (e.Key == Key.Enter)
             {
                 Insert(name);
                 e.Handled = true;
             }
-        };
+        }, RoutingStrategies.Tunnel);
         button.PointerCaptureLost += (_, _) =>
         {
             pointer = null;

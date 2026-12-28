@@ -20,7 +20,7 @@ internal sealed partial class EditorFormulaEditor
             CornerRadius = EditorControlStyles.RadiusCompact,
             Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs)
         };
-        var columns = new Grid { ColumnDefinitions = new("*,64,Auto"), ColumnSpacing = EditorSpacing.Sm };
+        var columns = new Grid { ColumnDefinitions = new("*,64,64"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(columns, new TextBlock
         {
             Text = name,
@@ -47,13 +47,16 @@ internal sealed partial class EditorFormulaEditor
         {
             Content = frame,
             Padding = new Thickness(0),
-            MinHeight = 48,
+            Height = 34,
+            MinHeight = 34,
+            VerticalContentAlignment = VerticalAlignment.Stretch,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Focusable = true,
             IsTabStop = true,
             Background = Brushes.Transparent,
-            BorderBrush = Brushes.Transparent
+            BorderBrush = Brushes.Transparent,
+            BorderThickness = new Thickness(0)
         };
         WireVariableCard(button, frame, name, selection);
         return button;

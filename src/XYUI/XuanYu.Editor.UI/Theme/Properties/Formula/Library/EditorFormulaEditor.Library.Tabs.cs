@@ -28,6 +28,8 @@ internal sealed partial class EditorFormulaEditor
         };
         functionTab.HorizontalContentAlignment = HorizontalAlignment.Center;
         variableTab.HorizontalContentAlignment = HorizontalAlignment.Center;
+        functionTab.HorizontalAlignment = variableTab.HorizontalAlignment = HorizontalAlignment.Stretch;
+        functionTab.Height = variableTab.Height = 30;
         var tabs = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = EditorSpacing.Xs };
         EditorPropertyChoices.Place(tabs, functionTab, 0);
         EditorPropertyChoices.Place(tabs, variableTab, 1);

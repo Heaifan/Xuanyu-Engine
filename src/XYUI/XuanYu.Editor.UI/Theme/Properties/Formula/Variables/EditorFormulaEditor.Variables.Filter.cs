@@ -34,20 +34,7 @@ internal sealed partial class EditorFormulaEditor
         return categories.ToArray();
     }
 
-    private static void PaintVariableCategories(StackPanel categoryButtons, string selectedCategory)
-    {
-        foreach (var button in categoryButtons.Children.OfType<Button>())
-        {
-            bool selected = Equals(button.Content?.ToString(), selectedCategory);
-            button.Background = selected ? EditorButtonPalette.Selected : EditorTheme.PanelBg;
-            button.Foreground = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
-            button.BorderBrush = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
-            button.FontWeight = selected ? FontWeight.SemiBold : FontWeight.Normal;
-            button.Height = 26;
-        }
-    }
-
-    private void RefreshVariables(StackPanel rows, string? searchText, string selectedCategory, TextBlock count, VariableSelection selection, Action paintCategories)
+    private void RefreshVariables(StackPanel rows, string? searchText, string selectedCategory, TextBlock count, VariableSelection selection)
     {
         rows.Children.Clear();
         selection.Painters.Clear();
@@ -89,6 +76,5 @@ internal sealed partial class EditorFormulaEditor
 
         foreach (string name in names)
             rows.Children.Add(BuildVariableCard(name, selection));
-        paintCategories();
     }
 }

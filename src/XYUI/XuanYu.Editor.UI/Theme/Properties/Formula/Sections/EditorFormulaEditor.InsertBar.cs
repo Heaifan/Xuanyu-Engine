@@ -50,7 +50,6 @@ internal sealed partial class EditorFormulaEditor
             row.Children.Add(button);
         }
         AddTool("运算符", symbols);
-        AddTool($"变量 ({_variableNames.Count})", BuildVariables());
         AddTool("高级模式", BuildAdvancedPanel());
         tools.Children.Add(row);
         EditorPropertyChoices.Place(tools, viewportFrame, 0, 1);
