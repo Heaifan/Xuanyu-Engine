@@ -2236,6 +2236,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 通用弹窗 CenteredEditorDialog 未修改；其 Owner 65%/68% 尺寸限制、不可缩放及 SizeToContent 默认行为保持原状。
 - 当前 FE-V2 相关 C# 源码文件复核：EditorFormulaEditorWindow.cs 91 行、EditorFormulaEditor.Layout.cs 71 行、EditorFormulaEditor.Library.cs 88 行；均未超过 100 行。FE-V2 变更未修改 Parser、表达式业务协议或 JSON/资产协议。
 - 最新相关提交：命名空间修复 2cb5842e6d40916aa28d970476339009a8146641；首次紧凑尺寸调整 9fbc744dcd420c38982167871b18d2b4d84671e8；最终尺寸及布局复核 bc460e8051dbe1942786f6899211bf1ab585390a。
-- 当前远端 HEAD：bc460e8051dbe1942786f6899211bf1ab585390a。
+- FE-V2 紧凑窗口源码施工 HEAD（不含后续索引同步提交）：bc460e8051dbe1942786f6899211bf1ab585390a。
 - 源码施工：C1–C3、D–I 已完成；J 尚未通过本地 Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 证据闭环。
 - 验收状态：PENDING。此前本地日志显示的 CS0103 ScrollBarVisibility 错误来自 HEAD c0446836e1a638b2f8a2e157b45bda99e63e994e，发生在命名空间修复提交之前；不得将该旧日志视为当前 HEAD 的验收结果。需在同步最新 HEAD 后重新构建。
+
+- 最终静态差异复核：从交接 HEAD f0d548c87150080923bdd0d8c6b1d39c86c8b7cc 至 FE-V2 当前提交链，共 17 个快进提交、14 个变更文件；13 个 C# 文件均不超过 100 行。
+- 差异路径未包含 XylParser、XylLexer、XylExpression、XylFormulaCatalog、JSON、资产或协议文件；该结果为源码路径静态审查，不替代本地测试。
+- 当前唯一未闭环阶段为 J：必须同步最新 XYUI 后重新执行 Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收。
