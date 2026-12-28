@@ -12,6 +12,8 @@ internal sealed partial class EditorFormulaEditor : StackPanel
     private readonly TextBox _expression = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 56 };
     private readonly ContentControl _preview = new();
     private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _advancedSource = new() { TextWrapping = TextWrapping.Wrap, FontFamily = EditorFontStyles.Code };
+    private readonly TextBlock _advancedDiagnostics = new() { TextWrapping = TextWrapping.Wrap };
     private readonly IReadOnlyDictionary<string, XylValue> _variables;
     private readonly bool? _boolean;
     private readonly bool _deferMissingValues;
@@ -54,6 +56,7 @@ internal sealed partial class EditorFormulaEditor : StackPanel
         }
         catch (XylException error) { Error(error, source); }
         catch (XylModelException error) { _feedback.Text = error.Message; _feedback.Foreground = EditorTheme.Error; }
+        finally { _advancedSource.Text = source; _advancedDiagnostics.Text = _feedback.Text; }
     }
     private bool AwaitRuntimeValues(string source)
     {

@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前有效登记源码文件：755；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
+- 初始基线文件总数：725；当前有效登记源码文件：756；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -2033,6 +2033,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 | 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，1180×780 DIP、可缩放及最大化/还原 | FE-V2-C1 |
 | 763 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.Actions.cs` | 编辑器 UI | FE-V2-C2：统一公式窗口确定/取消操作、原表达式 Parse 校验与提交回调 | FE-V2-C2 |
 | 764 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.InsertBar.cs` | 编辑器 UI | FE-V2-F：运算符和变量插入工具折叠区 | FE-V2-F |
+| 765 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Advanced.cs` | 编辑器 UI | FE-V2-G：默认收起的表达式源码与解析/试算诊断展示 | FE-V2-G |
 
 ## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
 
@@ -2163,3 +2164,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 
 
 - C3/D/E/F/H 施工后续源码治理：将插入工具构建拆分到 `EditorFormulaEditor.InsertBar.cs`，使单文件保持 100 行以内；同时修正布局中预览面板重复构建及插入工具行定位。
+
+
+## FE-V2-G｜高级源码 / 诊断模式
+
+- 新增默认收起的“高级模式 · 源码 / 诊断”区域。
+- 源码展示为只读视图，直接从唯一表达式 TextBox 的当前内容刷新；不新增第二份可编辑表达式状态。
+- 诊断展示复用现有预览/试算反馈，不新增解析规则或诊断协议。
+- 当前源码完成，GUI 展开/折叠及内容同步仍待验收。
