@@ -50,9 +50,9 @@ internal sealed partial class EditorFormulaEditorWindow
         {
             Title = title,
             Width = 820,
-            Height = 780,
-            MinWidth = 960,
-            MinHeight = 640,
+            Height = 600,
+            MinWidth = 760,
+            MinHeight = 520,
             CanResize = true,
             ShowInTaskbar = false,
             SizeToContent = SizeToContent.Manual,
