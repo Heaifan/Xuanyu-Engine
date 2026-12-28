@@ -21,7 +21,7 @@ internal sealed partial class EditorSourceCore
         return ComposeView(tools, feedback, position);
     }
 
-    public Control BuildEmbeddedView(TextBlock feedback, TextBlock position, Action<string> report)
+    public Control BuildView(TextBlock feedback, TextBlock position, Action<string> report)
     {
         var tools = EditorCodeStyles.Toolbar();
         tools.Children.Add(SearchButton());

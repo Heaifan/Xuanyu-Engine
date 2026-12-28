@@ -33,7 +33,7 @@ internal sealed partial class EditorFormulaEditor
         _expression.FontSize = 15;
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
         _expression.TextArea.TextView.Margin = new Thickness(10, 6);
-        EditorPropertyChoices.Place(editor, _expression.BuildEmbeddedView(_editorStatus, _editorPosition, message =>
+        EditorPropertyChoices.Place(editor, _expression.BuildView(_editorStatus, _editorPosition, message =>
         {
             _editorStatus.Text = message;
             _editorStatus.Foreground = EditorTheme.Error;

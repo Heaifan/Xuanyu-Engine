@@ -11,7 +11,8 @@ internal sealed partial class EditorFormulaEditor
     {
         var tools = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs };
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Sm };
-        var viewport = new ScrollViewer { MaxHeight = 96, IsVisible = false };
+        var symbols = BuildSymbols();
+        var viewport = new ScrollViewer { Content = symbols, MaxHeight = 80, IsVisible = true };
         void AddTool(string label, Control pane)
         {
             var button = InsertButton(label, "点击展开或收起" + label, () =>
@@ -27,9 +28,14 @@ internal sealed partial class EditorFormulaEditor
                     item.Foreground = active ? EditorButtonPalette.PrimaryForeground : EditorTheme.TextMain;
                 }
             });
+            if (label == "运算符")
+            {
+                button.Background = EditorButtonPalette.Primary;
+                button.Foreground = EditorButtonPalette.PrimaryForeground;
+            }
             row.Children.Add(button);
         }
-        AddTool("运算符", BuildSymbols());
+        AddTool("运算符", symbols);
         AddTool($"变量 ({_variableNames.Count})", BuildVariables());
         AddTool("高级模式", BuildAdvancedPanel());
         tools.Children.Add(row);
