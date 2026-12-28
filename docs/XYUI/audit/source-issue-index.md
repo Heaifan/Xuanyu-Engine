@@ -2372,3 +2372,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 用户判定 G04 实际卡片与冻结设计不符；G06 运算符截断单独登记，暂不修改。
 - G04 使用独立卡片视觉模板，避免普通按钮悬停表面覆盖；补齐分类、插入提示、选中态和固定底部提示。保留原函数目录与 Insert 行为。
 - 本轮仅修改函数卡片、函数库布局及索引。Release 与实际 GUI 待复验；不得标记 PASS。
+
+
+## FE-V2 G05-A｜公共源码编辑器视觉融合施工（2026-12-28）
+
+- 用户正式批准 G05-A：表达式编辑区完整采用 JSON 公共源码编辑器的视觉与交互规范，保留公式专属能力；本轮按冻结设计施工。
+- 复核确认公式输入仍通过 `EditorSourceCore.BuildView(_editorStatus, _editorPosition, report)` 构建公共编辑器完整视图；其共享实现包含公共图标工具栏、搜索、撤销/重做、复制、自动换行及统一状态栏/行列位置。
+- 本轮仅移除公式工作区在公共编辑器视图外额外包裹的圆角 Border/背景/边框层，避免外围容器与公共编辑器自身工具栏、画布和状态栏形成双重表面；将 BuildView 作为表达式编辑区直接内容并拉伸填充。
+- 未重建编辑器内核、工具栏、行号、搜索或撤销重做；未修改 EditorSourceCore 公共实现，因此其他工作域不受本轮样式改动影响。
+- 公式表达式仍为 plain 模式；公式补全、函数/变量/运算符插入、数学预览、试算和诊断均保留在公式工作区外围。
+- 本轮源码变更仅涉及 `EditorFormulaEditor.Layout.cs`；不修改 Parser、业务协议、资产协议、通用弹窗或其他工作域。
+- 静态源码施工已提交；Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI 视觉/交互回归均待本地验收，不得以源码变更标记 PASS。
