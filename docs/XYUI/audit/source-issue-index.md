@@ -2366,3 +2366,9 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
   - SectionLabel 使用已存在的 Caption 字体令牌。
 - 未修改 Parser、业务协议、资产协议、公共源码编辑器内核及通用弹窗默认行为。
 - 本次为源码热修复提交；必须由本地重新执行 Release 构建确认，不以源码检查推断构建 PASS。
+
+## FE-V2 G04-R01｜GUI 返工（2026-12-28）
+
+- 用户判定 G04 实际卡片与冻结设计不符；G06 运算符截断单独登记，暂不修改。
+- G04 使用独立卡片视觉模板，避免普通按钮悬停表面覆盖；补齐分类、插入提示、选中态和固定底部提示。保留原函数目录与 Insert 行为。
+- 本轮仅修改函数卡片、函数库布局及索引。Release 与实际 GUI 待复验；不得标记 PASS。
