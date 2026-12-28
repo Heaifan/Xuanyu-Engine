@@ -2412,3 +2412,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本轮源码修改文件：EditorFormulaEditor.SharedStyles.cs、EditorFormulaEditor.Layout.cs、Sections/EditorFormulaEditor.InsertBar.cs、Window/EditorFormulaEditorWindow.Actions.cs。待 Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI 验收；不以静态源码变更宣称 G06 PASS。
 
 - G06 视口约束补充：表达式区内部 Grid 改为 `Auto,1.4*,Auto,1.2*`，编辑画布与工具面板按比例分配剩余高度；工具面板获得受约束的星号行，ScrollViewer 才能在未来内容增长超出可用高度时启用垂直滚动，而不是随内容无限撑高。
+
+
+### FE-V2 G06-R02-R01｜Release 编译阻断修复（2026-12-28）
+
+- 用户本地 Release 构建报告 `EditorFormulaEditor.InsertBar.cs` 中两处 `ScrollBarVisibility` 无法解析（CS0103）。
+- 根因：新增滚动条可见性配置后，文件未导入 `Avalonia.Controls.Primitives` 命名空间。
+- 最小修复：仅补充 `using Avalonia.Controls.Primitives;`，不改布局、滚动行为或业务逻辑。
+- 用户在同一终端序列中于 build 失败后继续执行 `run.bat`；因此该次运行启动的是上一次成功构建的旧产物，GUI 未变化不能用于评价 G06 新源码效果。
+- 修复已提交；Release 0W0E、GUI、自动化门禁均待用户重新构建和运行确认。
