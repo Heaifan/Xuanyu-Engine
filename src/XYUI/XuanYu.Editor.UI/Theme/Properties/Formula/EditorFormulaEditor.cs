@@ -38,6 +38,16 @@ internal sealed partial class EditorFormulaEditor : UserControl
         UpdateEditorPosition();
         Preview(); RefreshSuggestions();
     }
+    private static TextBlock SectionLabel(string text) => new()
+    {
+        Text = text,
+        FontFamily = EditorFontStyles.Ui,
+        FontWeight = Avalonia.Media.FontWeight.SemiBold,
+        FontSize = EditorFontStyles.Secondary,
+        Foreground = EditorTheme.TextMain,
+        VerticalAlignment = VerticalAlignment.Center
+    };
+
     internal event Action? ExpressionChanged;
     private void UpdateEditorPosition() => _editorPosition.Text = _expression.PositionLabel("表达式");
     public string Accept()
