@@ -11,7 +11,7 @@ internal sealed partial class EditorFormulaEditor
         Text = text,
         FontFamily = EditorFontStyles.Ui,
         FontWeight = FontWeight.SemiBold,
-        FontSize = EditorFontStyles.Secondary,
+        FontSize = EditorFontStyles.Caption,
         Foreground = EditorTheme.TextMain,
         VerticalAlignment = VerticalAlignment.Center
     };
