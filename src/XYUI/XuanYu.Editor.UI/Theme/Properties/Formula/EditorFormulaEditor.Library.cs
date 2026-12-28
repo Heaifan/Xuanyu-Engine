@@ -18,18 +18,20 @@ internal sealed partial class EditorFormulaEditor
     {
         var functionPane = BuildFunctionLibrary();
         var variablePane = BuildVariables();
-        var functionTab = EditorPropertyChoices.Button("函数库", "显示函数库", () =>
+        var functionTab = EditorPropertyChoices.Button("函数库", "显示函数库", () => { });
+        var variableTab = EditorPropertyChoices.Button("变量库", "显示变量库", () => { });
+        functionTab.Click += (_, _) =>
         {
             functionPane.IsVisible = true;
             variablePane.IsVisible = false;
             PaintLibraryTabs(functionTab, variableTab, true);
-        });
-        var variableTab = EditorPropertyChoices.Button("变量库", "显示变量库", () =>
+        };
+        variableTab.Click += (_, _) =>
         {
             functionPane.IsVisible = false;
             variablePane.IsVisible = true;
             PaintLibraryTabs(functionTab, variableTab, false);
-        });
+        };
         functionTab.HorizontalContentAlignment = HorizontalAlignment.Center;
         variableTab.HorizontalContentAlignment = HorizontalAlignment.Center;
         var tabs = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = EditorSpacing.Xs };
