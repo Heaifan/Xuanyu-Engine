@@ -2410,3 +2410,5 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 运算符 ScrollViewer 移除固定 112 DIP MaxHeight，设置 MinHeight=0、垂直 Auto、水平 Disabled；四个既有分组仍使用 WrapPanel 自适应排列，未来增加 token 时可换行并在实际溢出时垂直滚动。
 - 未改运算符 token、插入回调、函数目录、变量/高级模式逻辑、Parser、业务协议、资产协议或公共编辑器内核。
 - 本轮源码修改文件：EditorFormulaEditor.SharedStyles.cs、EditorFormulaEditor.Layout.cs、Sections/EditorFormulaEditor.InsertBar.cs、Window/EditorFormulaEditorWindow.Actions.cs。待 Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI 验收；不以静态源码变更宣称 G06 PASS。
+
+- G06 视口约束补充：表达式区内部 Grid 改为 `Auto,1.4*,Auto,1.2*`，编辑画布与工具面板按比例分配剩余高度；工具面板获得受约束的星号行，ScrollViewer 才能在未来内容增长超出可用高度时启用垂直滚动，而不是随内容无限撑高。
