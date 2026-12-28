@@ -15,7 +15,7 @@ internal sealed partial class EditorFormulaEditor
         workspace.ColumnDefinitions[1].MinWidth = 420;
         EditorPropertyChoices.Place(workspace, BuildLibrary(), 0);
 
-        var editor = new Grid { RowDefinitions = new("Auto,*,Auto"), RowSpacing = EditorSpacing.Sm };
+        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(editor, SectionLabel("表达式编辑"), 0);
         _expression.MinHeight = 180;
         _expression.MaxHeight = 360;
@@ -24,13 +24,14 @@ internal sealed partial class EditorFormulaEditor
         EditorPropertyChoices.Place(editor, _expression, 0, 1);
         EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 64 }, 0, 2);
         var insert = new Expander { Header = "插入运算符与变量", IsExpanded = false, Content = BuildInsertBar() };
-        Grid.SetRow(insert, 2);
+        Grid.SetRow(insert, 3);
         editor.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         editor.Children.Add(insert);
         EditorPropertyChoices.Place(workspace, editor, 1);
         root.Children.Add(workspace);
-        Grid.SetRow(BuildPreviewPanel(), 1);
-        root.Children.Add(BuildPreviewPanel());
+        var preview = BuildPreviewPanel();
+        Grid.SetRow(preview, 1);
+        root.Children.Add(preview);
         return root;
     }
 
