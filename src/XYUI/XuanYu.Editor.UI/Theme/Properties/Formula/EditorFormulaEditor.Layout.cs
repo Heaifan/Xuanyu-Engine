@@ -22,7 +22,7 @@ internal sealed partial class EditorFormulaEditor
     private Control BuildExpressionPane()
     {
         var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs };
-        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto,Auto") };
+        var header = new Grid { ColumnDefinitions = new("*,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
         EditorPropertyChoices.Place(header, new TextBlock
         {
