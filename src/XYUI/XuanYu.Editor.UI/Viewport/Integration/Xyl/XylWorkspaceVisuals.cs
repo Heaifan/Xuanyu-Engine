@@ -78,6 +78,19 @@ internal static partial class XylWorkspaceVisuals
         Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs), Foreground = EditorTheme.TextMain,
         VerticalAlignment = VerticalAlignment.Center };
 
+    // Static semantic palettes reuse these mutable brushes across live theme changes.
+    internal static IBrush ThemeBrush(string light, string dark)
+    {
+        var background = (SolidColorBrush)EditorTheme.PanelBg;
+        var lightColor = Color.Parse(light); var darkColor = Color.Parse(dark);
+        var brush = new SolidColorBrush(background.Color.R < 128 ? darkColor : lightColor);
+        background.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == SolidColorBrush.ColorProperty) brush.Color = background.Color.R < 128 ? darkColor : lightColor;
+        };
+        return brush;
+    }
+
     private static void Put(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }
 }
