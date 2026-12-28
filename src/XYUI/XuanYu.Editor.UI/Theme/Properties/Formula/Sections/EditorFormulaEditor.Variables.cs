@@ -16,6 +16,8 @@ internal sealed partial class EditorFormulaEditor
         var rows = new StackPanel { Spacing = EditorSpacing.Xs };
         var count = new TextBlock { Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption };
         var selectedCategory = "全部";
+        string? selectedName = null;
+        var painters = new List<Action>();
 
         var headings = new Grid { ColumnDefinitions = new("*,64,Auto"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(headings, new TextBlock { Text = "变量名", Foreground = EditorTheme.TextSub }, 0);
@@ -62,6 +64,7 @@ internal sealed partial class EditorFormulaEditor
         void Refresh()
         {
             rows.Children.Clear();
+            painters.Clear();
             string query = search.Text?.Trim() ?? "";
             var names = _variableNames.Where(name =>
             {
@@ -130,6 +133,7 @@ internal sealed partial class EditorFormulaEditor
                     TextAlignment = TextAlignment.Right
                 }, 2);
 
+                frame.Child = columns;
                 var button = new Button
                 {
                     Content = frame,
@@ -142,14 +146,14 @@ internal sealed partial class EditorFormulaEditor
                     Background = Brushes.Transparent,
                     BorderBrush = Brushes.Transparent
                 };
-                bool selected = false;
+                int clickCount = 0;
                 IPointer? pointer = null;
                 Point start = default;
                 bool dragged = false;
 
                 void Paint()
                 {
-                    bool active = selected || button.IsPointerOver || button.IsFocused;
+                    bool active = selectedName == name || button.IsPointerOver || button.IsFocused;
                     frame.Background = active ? EditorTheme.AccentSoft : EditorTheme.PanelBg;
                     frame.BorderBrush = active ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
                     frame.BorderThickness = new Thickness(active ? 1.5 : 1);
@@ -159,7 +163,9 @@ internal sealed partial class EditorFormulaEditor
                 {
                     if (!e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) return;
                     button.Focus();
-                    selected = true;
+                    selectedName = name;
+                    clickCount = e.ClickCount;
+                    foreach (var paint in painters) paint();
                     pointer = e.Pointer;
                     start = e.GetPosition(button);
                     dragged = false;
@@ -170,7 +176,7 @@ internal sealed partial class EditorFormulaEditor
                 button.PointerMoved += (_, e) =>
                 {
                     if (pointer != e.Pointer) return;
-                    Point delta = e.GetPosition(button) - start;
+                    var delta = e.GetPosition(button) - start;
                     if (!dragged && delta.X * delta.X + delta.Y * delta.Y >= 25) dragged = true;
                     e.Handled = true;
                 };
@@ -178,7 +184,7 @@ internal sealed partial class EditorFormulaEditor
                 {
                     if (pointer != e.Pointer) return;
                     bool wasDragged = dragged;
-                    bool doubleClick = e.ClickCount >= 2;
+                    bool doubleClick = clickCount >= 2;
                     Point expressionPoint = e.GetPosition(_expression);
                     pointer.Capture(null);
                     pointer = null;
@@ -217,6 +223,7 @@ internal sealed partial class EditorFormulaEditor
                 button.GotFocus += (_, _) => Paint();
                 button.LostFocus += (_, _) => Paint();
 
+                painters.Add(Paint);
                 rows.Children.Add(button);
             }
             PaintCategories();
@@ -235,16 +242,17 @@ internal sealed partial class EditorFormulaEditor
         }
 
         search.TextChanged += (_, _) => Refresh();
-        var panel = new Grid { RowDefinitions = new("Auto,Auto,Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
+        var panel = new Grid { RowDefinitions = new("Auto,Auto,Auto,Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         EditorPropertyChoices.Place(panel, search, 0);
         EditorPropertyChoices.Place(panel, categoryButtons, 0, 1);
         EditorPropertyChoices.Place(panel, count, 0, 2);
+        EditorPropertyChoices.Place(panel, headings, 0, 3);
         EditorPropertyChoices.Place(panel, new ScrollViewer
         {
             Content = rows,
             MinHeight = 0,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-        }, 0, 3);
+        }, 0, 4);
         Refresh();
         return panel;
     }
