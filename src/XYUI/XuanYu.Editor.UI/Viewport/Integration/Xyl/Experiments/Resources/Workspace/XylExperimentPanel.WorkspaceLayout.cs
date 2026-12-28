@@ -9,7 +9,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylExperimentPanel
 {
     private enum WorkspaceMode { Prepare, Split, Results }
-    private WorkspaceMode _workspaceMode = WorkspaceMode.Prepare;
+    private WorkspaceMode _workspaceMode = WorkspaceMode.Split;
     private readonly Button[] _workspaceButtons = new Button[3];
     private Control BuildWorkspaceModes()
     {

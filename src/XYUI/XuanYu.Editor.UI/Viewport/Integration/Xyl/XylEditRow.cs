@@ -11,7 +11,8 @@ internal sealed partial class XylEditRow : Border
 {
     private const string Columns = "96,112,2*,108,*,32";
     private readonly TextBox _name, _value, _unit, _description;
-    private readonly ComboBox _type, _booleanValue;
+    private readonly ComboBox _type;
+    private readonly CheckBox _booleanValue;
     private readonly Button _unitButton, _formulaButton;
     private readonly bool _output;
     private bool _changingType;
@@ -34,7 +35,8 @@ internal sealed partial class XylEditRow : Border
         if (commitName) WireNameCommit(changed);
         _type = EditorPropertyChoices.TypeChoice(["float64", "boolean"], (booleanOutput ?? bool.TryParse(value, out _)) ? 1 : 0, 106);
         Add(row, _type, 1); _value = Field(value, changed);
-        _booleanValue = EditorPropertyChoices.Choice(["false", "true"], bool.TryParse(value, out bool truth) && truth ? 1 : 0);
+        _booleanValue = new CheckBox { IsChecked = bool.TryParse(value, out bool truth) && truth,
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
         _formulaButton = EditorPropertyChoices.Button("", "打开公式编辑器", () => EditFormulaRequested?.Invoke(this));
         _formulaButton.Content = EditorIconGlyphs.Create(EditorIconPaths.Formula, 16, _formulaButton.Foreground);
         EditorToolStyles.TrackGlyph(_formulaButton);

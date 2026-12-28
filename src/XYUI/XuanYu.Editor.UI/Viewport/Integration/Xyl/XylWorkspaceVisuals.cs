@@ -30,8 +30,9 @@ internal static partial class XylWorkspaceVisuals
     {
         var grid = new Grid { ColumnDefinitions = new("18,*,Auto"), ColumnSpacing = EditorSpacing.Md, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs) };
         Put(grid, LeftSvgIcon.Create(icon, 16), 0);
-        Put(grid, new TextBlock { Text = title, Foreground = EditorTheme.TextMain, FontSize = 13,
-            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center }, 1);
+        var caption = new TextBlock { Text = title, Foreground = EditorTheme.TextMain, FontSize = EditorFontStyles.Body,
+            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        ToolTip.SetTip(caption, title); Put(grid, caption, 1);
         if (action is not null) Put(grid, action, 2);
         return new Border { Background = EditorTheme.PanelHeaderBg, Child = grid, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(0, 0, 0, 1) };

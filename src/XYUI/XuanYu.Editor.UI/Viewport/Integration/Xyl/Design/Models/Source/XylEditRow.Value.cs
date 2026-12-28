@@ -27,15 +27,15 @@ internal sealed partial class XylEditRow
             try
             {
                 _value.Text = IsBoolean ? "false" : "0";
-                _booleanValue.SelectedIndex = 0; UpdateValueVisibility();
+                _booleanValue.IsChecked = false; UpdateValueVisibility();
             }
             finally { _changingType = false; }
             changed();
         };
-        _booleanValue.SelectionChanged += (_, _) =>
+        _booleanValue.IsCheckedChanged += (_, _) =>
         {
             if (_changingType || _output || !IsBoolean) return;
-            _value.Text = _booleanValue.SelectedIndex == 1 ? "true" : "false";
+            _value.Text = _booleanValue.IsChecked == true ? "true" : "false";
             if (_confirmFields) changed();
         };
     }

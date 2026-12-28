@@ -76,7 +76,7 @@ internal sealed partial class XylExperimentPanel
     private void ResetNodes()
     {
         _localModelEditor = null; _nodeClipboard = null; _clipboardPositions.Clear(); _selectedNodes.Clear(); SwitchNodes(false); _nodesOpened = false;
-        _tableRatio = .4; _graphRatio = .7; _workspaceMode = WorkspaceMode.Prepare; ApplyMaterialLayout();
+        _tableRatio = .4; _graphRatio = .7; _workspaceMode = WorkspaceMode.Split; ApplyMaterialLayout();
         _nodePositions.Clear(); _nodeCards.Clear(); _nodeTargets.Clear(); _nodeWires.Clear(); _nodeCanvas.SetConnections([]);
         _nodeCanvas.SetItems([]); _nodeCanvas.ResetViewAtOrigin();
     }
