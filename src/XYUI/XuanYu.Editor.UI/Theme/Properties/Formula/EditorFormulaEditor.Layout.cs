@@ -24,11 +24,12 @@ internal sealed partial class EditorFormulaEditor
     private Control BuildExpressionPane()
     {
         var editor = new Grid { RowDefinitions = new("Auto,1.4*,Auto,1.2*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
-        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto") };
+        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Md };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
         var output = new Border
         {
             Background = EditorTheme.AccentSoft,
+            VerticalAlignment = VerticalAlignment.Center,
             CornerRadius = EditorControlStyles.RadiusCompact,
             Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro),
             Child = new TextBlock
@@ -41,6 +42,7 @@ internal sealed partial class EditorFormulaEditor
             }
         };
         EditorPropertyChoices.Place(header, output, 1);
+        _windowActions.VerticalAlignment = VerticalAlignment.Center;
         EditorPropertyChoices.Place(header, _windowActions, 2);
         EditorPropertyChoices.Place(editor, header, 0);
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
