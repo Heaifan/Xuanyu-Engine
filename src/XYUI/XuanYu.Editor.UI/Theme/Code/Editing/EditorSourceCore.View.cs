@@ -24,6 +24,7 @@ internal sealed partial class EditorSourceCore
     public Control BuildView(TextBlock feedback, TextBlock position, Action<string> report)
     {
         var tools = EditorCodeStyles.Toolbar();
+        tools.Background = EditorTheme.PanelBg;
         tools.Children.Add(SearchButton());
         var undo = EditorCodeStyles.Icon("撤销 (Ctrl+Z)", "M7 5L3 9L7 13 M3 9H10A4 4 0 0 1 10 17H8", () => Undo());
         var redo = EditorCodeStyles.Icon("重做 (Ctrl+Y)", "M9 5L13 9L9 13 M13 9H6A4 4 0 0 0 6 17H8", () => Redo());

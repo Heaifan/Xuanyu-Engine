@@ -13,6 +13,15 @@ internal sealed partial class EditorFormulaEditor
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Sm };
         var symbols = BuildSymbols();
         var viewport = new ScrollViewer { Content = symbols, MaxHeight = 80, IsVisible = true };
+        var viewportFrame = new Border
+        {
+            Child = viewport,
+            Background = EditorTheme.PanelHeaderBg,
+            BorderBrush = EditorTheme.Border,
+            BorderThickness = new Thickness(1),
+            CornerRadius = EditorControlStyles.Radius,
+            Padding = new Thickness(EditorSpacing.Sm)
+        };
         void AddTool(string label, Control pane)
         {
             var button = InsertButton(label, "点击展开或收起" + label, () =>
@@ -39,7 +48,7 @@ internal sealed partial class EditorFormulaEditor
         AddTool($"变量 ({_variableNames.Count})", BuildVariables());
         AddTool("高级模式", BuildAdvancedPanel());
         tools.Children.Add(row);
-        EditorPropertyChoices.Place(tools, viewport, 0, 1);
+        EditorPropertyChoices.Place(tools, viewportFrame, 0, 1);
         return tools;
     }
 
@@ -50,8 +59,13 @@ internal sealed partial class EditorFormulaEditor
         {
             string label = token switch { "*" => "×", "/" => "÷", "-" => "−", "pi" => "π", ">=" => "≥", "<=" => "≤", "!=" => "≠", _ => token };
             var button = InsertButton(label, "插入 " + token, () => Insert(token));
-            button.MinWidth = 28;
-            button.Margin = new Thickness(0, 0, 4, 4);
+            button.MinWidth = 30;
+            button.Height = 26;
+            button.Padding = new Thickness(EditorSpacing.Sm, 0);
+            button.Background = EditorTheme.PanelBg;
+            button.BorderBrush = EditorTheme.Border;
+            button.CornerRadius = EditorControlStyles.RadiusCompact;
+            button.Margin = new Thickness(0, 0, EditorSpacing.Xs, EditorSpacing.Xs);
             symbols.Children.Add(button);
         }
         return symbols;

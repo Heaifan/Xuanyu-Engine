@@ -29,8 +29,15 @@ internal sealed partial class EditorFormulaEditor
             _categoryButtons.Children.Add(button);
         }
         _librarySearch.TextChanged += (_, _) => RefreshLibrary();
-        var categoryPane = new Border { CornerRadius = EditorControlStyles.Radius, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Sm),
-            Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数库"), _categoryButtons } } };
+        var categoryPane = new Border
+        {
+            CornerRadius = EditorControlStyles.Radius,
+            Background = EditorTheme.PanelBg,
+            BorderBrush = EditorTheme.Border,
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(EditorSpacing.Sm),
+            Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数库"), _categoryButtons } }
+        };
         var list = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
@@ -47,9 +54,11 @@ internal sealed partial class EditorFormulaEditor
         foreach (var button in _categoryButtons.Children.OfType<Button>())
         {
             bool selected = Equals(button.Content?.ToString(), _selectedCategory);
-            button.Background = selected ? EditorButtonPalette.Primary : EditorTheme.PanelBg;
-            button.Foreground = selected ? EditorButtonPalette.PrimaryForeground : EditorTheme.TextMain;
-            button.BorderBrush = selected ? EditorButtonPalette.Primary : EditorTheme.Border;
+            button.Background = selected ? EditorButtonPalette.Selected : EditorTheme.PanelBg;
+            button.Foreground = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
+            button.BorderBrush = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
+            button.FontWeight = selected ? FontWeight.SemiBold : FontWeight.Normal;
+            button.Height = 28;
         }
         string query = _librarySearch.Text?.Trim() ?? "";
         var functions = XylFormulaCatalog.Functions.Where(f =>
@@ -74,9 +83,12 @@ internal sealed partial class EditorFormulaEditor
                 () => Insert(function.Name + "()", function.Name.Length + 1));
             button.Content = details;
             button.Height = double.NaN;
-            button.MinHeight = 44;
-            button.BorderThickness = new Thickness(0, 0, 0, 1);
+            button.MinHeight = 46;
+            button.Margin = new Thickness(0, 0, 0, EditorSpacing.Xs);
+            button.Background = EditorTheme.PanelBg;
+            button.BorderThickness = new Thickness(1);
             button.BorderBrush = EditorTheme.Border;
+            button.CornerRadius = EditorControlStyles.Radius;
             button.HorizontalAlignment = HorizontalAlignment.Stretch;
             button.HorizontalContentAlignment = HorizontalAlignment.Left;
             button.Padding = new Thickness(EditorSpacing.Sm, 3);

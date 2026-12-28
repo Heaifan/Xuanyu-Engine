@@ -11,7 +11,7 @@ internal sealed partial class EditorFormulaEditor
     private Control BuildEditorLayout()
     {
         var root = new Grid { RowDefinitions = new("*,112"), RowSpacing = EditorSpacing.Md };
-        var workspace = new Grid { ColumnDefinitions = new("300,*"), ColumnSpacing = EditorSpacing.Md };
+        var workspace = new Grid { ColumnDefinitions = new("276,*"), ColumnSpacing = EditorSpacing.Md };
         EditorPropertyChoices.Place(workspace, BuildLibrary(), 0);
         EditorPropertyChoices.Place(workspace, BuildExpressionPane(), 1);
         root.Children.Add(workspace);
@@ -24,20 +24,39 @@ internal sealed partial class EditorFormulaEditor
         var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs };
         var header = new Grid { ColumnDefinitions = new("*,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
-        EditorPropertyChoices.Place(header, new TextBlock
+        var output = new Border
         {
-            Text = _boolean switch { true => "输出 · 布尔值", false => "输出 · 数值", _ => "自动判断类型" },
-            Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption
-        }, 1);
+            Background = EditorTheme.AccentSoft,
+            CornerRadius = EditorControlStyles.RadiusCompact,
+            Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro),
+            Child = new TextBlock
+            {
+                Text = _boolean switch { true => "布尔输出", false => "数值输出", _ => "自动判断" },
+                Foreground = EditorButtonPalette.SelectedForeground,
+                FontFamily = EditorFontStyles.Ui,
+                FontSize = EditorFontStyles.Caption,
+                FontWeight = FontWeight.SemiBold
+            }
+        };
+        EditorPropertyChoices.Place(header, output, 1);
         EditorPropertyChoices.Place(editor, header, 0);
         _expression.FontSize = 15;
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
         _expression.TextArea.TextView.Margin = new Thickness(10, 6);
-        EditorPropertyChoices.Place(editor, _expression.BuildView(_editorStatus, _editorPosition, message =>
+        var sourceView = _expression.BuildView(_editorStatus, _editorPosition, message =>
         {
             _editorStatus.Text = message;
             _editorStatus.Foreground = EditorTheme.Error;
-        }), 0, 1);
+        });
+        EditorPropertyChoices.Place(editor, new Border
+        {
+            Child = sourceView,
+            Background = EditorTheme.PanelBg,
+            BorderBrush = EditorTheme.Border,
+            BorderThickness = new Thickness(1),
+            CornerRadius = EditorControlStyles.Radius,
+            ClipToBounds = true
+        }, 0, 1);
         EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
         var tools = BuildTools();
         editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Clamp(editor.Bounds.Height - 140, 36, 132);
@@ -71,8 +90,12 @@ internal sealed partial class EditorFormulaEditor
 
     private static Border PanelFrame(Control child) => new()
     {
-        Child = child, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Md),
-        BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius
+        Child = child,
+        Background = EditorTheme.PanelBg,
+        Padding = new Thickness(EditorSpacing.Md),
+        BorderBrush = EditorTheme.Border,
+        BorderThickness = new Thickness(1),
+        CornerRadius = EditorControlStyles.Radius
     };
 
     private static TextBlock SectionLabel(string text) => new()
