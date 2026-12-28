@@ -45,6 +45,7 @@ internal sealed partial class EditorFormulaEditorWindow
         confirm.MinWidth = 72;
         EditorPrimaryButtonStyle.Apply(confirm);
         footer.Children.Add(confirm);
-        ShowAt(anchor, title, body, footer);
+        editor.SetWindowActions(footer);
+        ShowAt(anchor, title, body);
     }
 }
