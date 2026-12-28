@@ -2429,3 +2429,18 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 根因：表达式标题行 Grid 的列间距未设置；输出标识与动作组分别处于相邻 Auto 列，默认无间隔。动作容器和输出标识也未显式声明垂直居中。
 - 修复：标题行增加 `ColumnSpacing = EditorSpacing.Md`；输出标识 Border 与 `_windowActions` 均设置 `VerticalAlignment.Center`。不改变按钮行为、输出类型判断或通用弹窗行为。
 - 待本地 Release 与 GUI 复验间距和垂直中心线。
+
+
+
+### FE-V2 G07｜变量面板施工（2026-12-29）
+
+- G07 设计听证结果已冻结：G01～G06 全部采用 A 方案。
+- 变量库与函数库在同一左侧工作区使用页签切换；表达式内容和右侧编辑区不随切换重建。
+- 变量面板沿用现有 `_variableNames` 与 `_variables` 数据入口，动态派生“全部、数值、布尔、当前可用、待运行”筛选项；不修改变量协议或 Parser。
+- 变量卡片保留名称、类型、当前值三列，增加整卡悬停/聚焦/选中视觉状态、搜索计数及空状态。
+- 变量插入支持双击、键盘 Enter，以及拖动到表达式区域；实际写入继续调用现有 `Insert(name)`，保留选区替换、光标移动、焦点恢复及编辑器撤销链路。
+- 本轮源码修改：
+  - `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.Library.cs`
+  - `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Sections/EditorFormulaEditor.Variables.cs`
+- 本轮未修改 Parser、XylExpression、XylFormulaCatalog、业务协议、资产协议或公共源码编辑器内核。
+- GitHub 直接施工已提交；Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收仍待本地执行，不以源码提交提前标记 PASS。
