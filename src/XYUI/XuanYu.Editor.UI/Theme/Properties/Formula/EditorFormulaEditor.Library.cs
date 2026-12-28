@@ -22,13 +22,13 @@ internal sealed partial class EditorFormulaEditor
         {
             functionPane.IsVisible = true;
             variablePane.IsVisible = false;
-            PaintLibraryTabs(functionTab, variableTab);
+            PaintLibraryTabs(functionTab, variableTab, true);
         });
         var variableTab = EditorPropertyChoices.Button("变量库", "显示变量库", () =>
         {
             functionPane.IsVisible = false;
             variablePane.IsVisible = true;
-            PaintLibraryTabs(functionTab, variableTab);
+            PaintLibraryTabs(functionTab, variableTab, false);
         });
         functionTab.HorizontalContentAlignment = HorizontalAlignment.Center;
         variableTab.HorizontalContentAlignment = HorizontalAlignment.Center;
@@ -40,7 +40,7 @@ internal sealed partial class EditorFormulaEditor
         content.Children.Add(functionPane);
         content.Children.Add(variablePane);
         variablePane.IsVisible = false;
-        PaintLibraryTabs(functionTab, variableTab);
+        PaintLibraryTabs(functionTab, variableTab, true);
 
         var root = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0 };
         EditorPropertyChoices.Place(root, tabs, 0);
@@ -48,9 +48,8 @@ internal sealed partial class EditorFormulaEditor
         return root;
     }
 
-    private void PaintLibraryTabs(Button functionTab, Button variableTab)
+    private void PaintLibraryTabs(Button functionTab, Button variableTab, bool functions)
     {
-        bool functions = functionTab.IsEffectivelyVisible;
         functionTab.Background = functions ? EditorButtonPalette.Selected : EditorTheme.PanelBg;
         functionTab.Foreground = functions ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
         functionTab.BorderBrush = functions ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
