@@ -31,10 +31,10 @@ internal sealed partial class EditorFormulaEditor
         _librarySearch.TextChanged += (_, _) => RefreshLibrary();
         var categoryPane = new Border { Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(EditorSpacing.Sm),
             Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("分类"), _categoryButtons } } };
-        var list = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Sm };
+        var list = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
-        var scroll = new ScrollViewer { Content = _libraryRows, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
+        var scroll = new ScrollViewer { Content = _libraryRows, MinHeight = 0, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Visible, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
         EditorPropertyChoices.Place(list, scroll, 0, 2);
         var grid = new Grid { ColumnDefinitions = new("96,*"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(grid, categoryPane, 0);

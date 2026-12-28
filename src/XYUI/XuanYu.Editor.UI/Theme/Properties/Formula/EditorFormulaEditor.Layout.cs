@@ -9,13 +9,13 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildEditorLayout()
     {
-        var root = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = EditorSpacing.Md };
-        var workspace = new Grid { ColumnDefinitions = new("300,*"), ColumnSpacing = EditorSpacing.Md };
+        var root = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = EditorSpacing.Md, ClipToBounds = true };
+        var workspace = new Grid { ColumnDefinitions = new("300,*"), ColumnSpacing = EditorSpacing.Md, MinHeight = 0, ClipToBounds = true };
         workspace.ColumnDefinitions[0].MinWidth = 280;
         workspace.ColumnDefinitions[1].MinWidth = 360;
         EditorPropertyChoices.Place(workspace, BuildLibrary(), 0);
 
-        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto,Auto"), RowSpacing = EditorSpacing.Sm };
+        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto,Auto"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(editor, SectionLabel("表达式编辑"), 0);
         _expression.MinHeight = 140;
         _expression.MaxHeight = 260;
