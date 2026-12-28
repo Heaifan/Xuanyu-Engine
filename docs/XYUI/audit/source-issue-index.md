@@ -2328,3 +2328,28 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 输出类型改为公共 AccentSoft 徽标；数学预览和试算面板使用统一白色表面与边框。
 - 运算符仍默认展开，按钮统一为紧凑尺寸并置于轻量面板中；不改变符号及插入行为。
 - 仅视觉与布局样式调整，待 Release 与 GUI 验收；不据源码提交宣称视觉验收通过。
+
+
+## FE-V2 G04–G11｜Professional UI 设计冻结与源码施工记录（2026-12-28）
+
+- 用户批准 G04–G11 全部采用本轮 A 方案；设计冻结覆盖函数卡片交互、公共编辑器视觉融合、运算符分组、变量表格、高级诊断、3:2 数学预览/试算、窗口响应布局及全局视觉合同。
+- G04：函数卡片抽离为独立构建器；采用主题令牌实现默认、悬停、键盘焦点状态，插入仍调用原 Insert，函数目录和签名不变。
+- G05：继续完整复用 EditorSourceCore.BuildView；公共编辑器内核、工具栏、搜索、撤销/重做、状态栏保持既有实现。公式外围不另建编辑器。
+- G06：运算符按算术、比较、逻辑、括号与其他分组；插入仍使用既有 Insert(token)，仅调整呈现。
+- G07：变量面板增加名称搜索、变量名/类型/当前值列；运行态缺值继续显示待运行/待计算，插入仍使用既有 Insert(name)。
+- G08：高级源码与诊断继续只读并默认折叠；两块内容采用主题化轻边框表面，诊断数据仍来自既有预览/试算反馈。
+- G09：数学预览与实时试算保持 3:2；试算反馈使用独立结果表面及正文层级，不改预览、求值、类型校验或错误定位逻辑。
+- G10：工作区函数库宽度随可用宽度在 230–276 DIP 之间收缩；保留 820×600 DIP 初始窗口及原有最小尺寸/缩放行为，底部 112 DIP 固定行继续保留。
+- G11：新增 UI 使用 EditorTheme、EditorFontStyles、EditorSpacing、EditorControlStyles 等现有公共令牌；不新增全局主题资源，不改变其他工作域样式。深色主题实际 GUI 回归仍属于 J 验收。
+- 本轮新增/修改源码：
+  - `EditorFormulaEditor.Layout.cs`（响应布局，70 行）
+  - `EditorFormulaEditor.Preview.cs`（新增，54 行）
+  - `EditorFormulaEditor.Library.cs`（85 行）
+  - `Sections/EditorFormulaEditor.InsertBar.cs`（56 行）
+  - `Sections/EditorFormulaEditor.FunctionCards.cs`（新增，59 行）
+  - `Sections/EditorFormulaEditor.OperatorGroups.cs`（新增，41 行）
+  - `Sections/EditorFormulaEditor.Variables.cs`（新增，57 行）
+  - `Sections/EditorFormulaEditor.Advanced.cs`（35 行）
+- 本轮不修改 Parser、XylExpression、XylFormulaCatalog、业务协议、资产协议、通用弹窗默认行为及公共源码编辑器内核。
+- 源码提交不代表 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 已通过；所有运行验收统一留待 J 阶段。
+- 视觉状态与颜色全部使用现有主题令牌；是否满足深色主题对比度，必须通过实际 GUI 检查，不以静态源码推断 PASS。
