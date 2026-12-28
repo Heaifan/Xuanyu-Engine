@@ -2399,3 +2399,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 根因：公式编辑器给 `TextArea.TextView` 单独设置 `Margin = new Thickness(10, 6)`，文本视图上下偏移 6 DIP，而 AvalonEdit 行号栏不随 TextView.Margin 一起偏移。
 - 修复：改为 `new Thickness(10, 0)`，保留左右 10 DIP 画布内边距，取消上下偏移，使文本行与行号栏共享同一垂直起点。
 - 不改公共编辑器内核、行号绘制、字号令牌、行高或其他工作域。源码修复后仍须本地 Release 与 GUI 截图复验。
+
+
+## FE-V2 G06-R02｜工作区纵向空间重分配与操作区迁移（2026-12-28）
+
+- 用户确认调整方向：底部数学预览/实时试算两栏整体下移并压缩高度，为 G06 运算符区释放空间；取消/确定统一放到右上角，不再占用窗口底部独立操作行；运算符分组保持可扩展，不冻结为固定 2×2。
+- 根布局底部预览行由 112 DIP 调整为 80 DIP，仍保留 3:2 并排、底部锚定和各自内容滚动。
+- 取消/确定仍由窗口动作层创建、保留原 Hide/Accept/commit 行为；通过 EditorFormulaEditor 的 header action host 放入表达式编辑标题行右侧，不新增独立布局行。通用 ShowAt footer 参数与其他通用窗口行为保持不变。
+- 移除表达式编辑区对工具面板的 36–132 DIP 人工 MaxHeight 限制；运算符面板随工作区剩余高度自然伸展。
+- 运算符 ScrollViewer 移除固定 112 DIP MaxHeight，设置 MinHeight=0、垂直 Auto、水平 Disabled；四个既有分组仍使用 WrapPanel 自适应排列，未来增加 token 时可换行并在实际溢出时垂直滚动。
+- 未改运算符 token、插入回调、函数目录、变量/高级模式逻辑、Parser、业务协议、资产协议或公共编辑器内核。
+- 本轮源码修改文件：EditorFormulaEditor.SharedStyles.cs、EditorFormulaEditor.Layout.cs、Sections/EditorFormulaEditor.InsertBar.cs、Window/EditorFormulaEditorWindow.Actions.cs。待 Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI 验收；不以静态源码变更宣称 G06 PASS。
