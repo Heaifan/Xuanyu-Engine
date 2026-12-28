@@ -2383,3 +2383,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 公式表达式仍为 plain 模式；公式补全、函数/变量/运算符插入、数学预览、试算和诊断均保留在公式工作区外围。
 - 本轮源码变更仅涉及 `EditorFormulaEditor.Layout.cs`；不修改 Parser、业务协议、资产协议、通用弹窗或其他工作域。
 - 静态源码施工已提交；Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI 视觉/交互回归均待本地验收，不得以源码变更标记 PASS。
+
+
+### FE-V2 G05-R01｜行号与代码基线对齐修复（2026-12-28）
+
+- 用户 GUI 截图指出公式编辑器行号与代码文本未对齐。
+- 根因确认：公式编辑区单独将 `_expression.FontSize` 覆盖为 15 DIP，而公共 `EditorSourceCore` 行号/代码字体统一使用 `EditorCodeStyles.FontSize`；局部字号覆盖破坏了公共编辑器原有的基线与行高关系。
+- 最小修复：移除公式编辑器局部 15 DIP 字号覆盖，完全继承公共源码编辑器字号令牌；不修改公共编辑器内核、行号绘制、行高、其他工作域或公式逻辑。
+- 当前提交为源码修复，须本地 Release 和 GUI 截图复验行号与首行文本垂直基线；未提前标记 GUI PASS。
