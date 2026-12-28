@@ -77,6 +77,7 @@ internal sealed partial class EditorFormulaEditor
             Refresh();
             Insert(name + "()", name.Length + 1);
         };
+        if (_selectedFunction == name) _refreshSelectedCard = Refresh;
         Refresh();
         return button;
     }
