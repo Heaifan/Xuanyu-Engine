@@ -2421,3 +2421,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 最小修复：仅补充 `using Avalonia.Controls.Primitives;`，不改布局、滚动行为或业务逻辑。
 - 用户在同一终端序列中于 build 失败后继续执行 `run.bat`；因此该次运行启动的是上一次成功构建的旧产物，GUI 未变化不能用于评价 G06 新源码效果。
 - 修复已提交；Release 0W0E、GUI、自动化门禁均待用户重新构建和运行确认。
+
+
+### FE-V2 G06-R02-R02｜右上角输出标识与窗口操作间距/垂直对齐（2026-12-28）
+
+- 用户 GUI 指出“数值输出”标识与取消/确定按钮几乎贴合，视觉上未形成统一居中对齐的操作组。
+- 根因：表达式标题行 Grid 的列间距未设置；输出标识与动作组分别处于相邻 Auto 列，默认无间隔。动作容器和输出标识也未显式声明垂直居中。
+- 修复：标题行增加 `ColumnSpacing = EditorSpacing.Md`；输出标识 Border 与 `_windowActions` 均设置 `VerticalAlignment.Center`。不改变按钮行为、输出类型判断或通用弹窗行为。
+- 待本地 Release 与 GUI 复验间距和垂直中心线。
