@@ -23,9 +23,9 @@ internal sealed partial class XysPanel
     private Control BuildLayout()
     {
         var root = new Grid { RowDefinitions = new($"*,{EditorContainerStyles.StatusHeight}") };
-        var columns = new Grid { ColumnDefinitions = new("260,6,*,6,0.55*") };
+        var columns = new Grid { ColumnDefinitions = new("260,6,*,6,0.55*,6,240") };
         columns.ColumnDefinitions[0].MinWidth = 180; columns.ColumnDefinitions[2].MinWidth = 250;
-        columns.ColumnDefinitions[4].MinWidth = 240;
+        columns.ColumnDefinitions[4].MinWidth = 240; columns.ColumnDefinitions[6].MinWidth = 220;
         Place(columns, EditorContainerLayout.Frame(BuildResourceArea()), 0, 0);
         Place(columns, Split(GridResizeDirection.Columns), 0, 1); BuildEditorColumns(columns);
         Place(root, columns, 0); Place(root, _status, 1); return root;

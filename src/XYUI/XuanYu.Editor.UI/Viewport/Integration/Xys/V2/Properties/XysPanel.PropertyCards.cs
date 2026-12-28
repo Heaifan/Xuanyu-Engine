@@ -63,12 +63,16 @@ internal sealed partial class XysPanel
         input.HorizontalAlignment = HorizontalAlignment.Stretch;
         Place(row, input, 0, 1); return row;
     }
-    private static Control ReadOnlyValue(string text) => new Border
+    private static Control ReadOnlyValue(string text)
     {
-        Height = 28, Background = EditorTheme.PanelHeaderBg, BorderBrush = EditorTheme.Border,
-        BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(EditorSpacing.Md,0),
-        Child = PropertyText(text, 13, EditorTheme.TextSub)
-    };
+        var field = new Border
+        {
+            Height = EditorControlStyles.Height, Background = EditorTheme.PanelHeaderBg, BorderBrush = EditorTheme.Border,
+            BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(EditorSpacing.Md,0),
+            Child = PropertyText(text, EditorFontStyles.Body, EditorTheme.TextSub)
+        };
+        ToolTip.SetTip(field, text); return field;
+    }
     private static Control PropertyNote(string text)
     {
         var note = Hint(text); note.Margin = new Thickness(0); note.FontSize = 11;
