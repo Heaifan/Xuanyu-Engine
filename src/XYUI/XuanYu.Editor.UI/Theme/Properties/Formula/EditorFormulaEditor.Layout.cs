@@ -10,8 +10,10 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildEditorLayout()
     {
-        var root = new Grid { RowDefinitions = new("*,112"), RowSpacing = EditorSpacing.Md };
-        var workspace = new Grid { ColumnDefinitions = new("276,*"), ColumnSpacing = EditorSpacing.Md };
+        var root = new Grid { RowDefinitions = new("*,112"), RowSpacing = EditorSpacing.Md, MinHeight = 0 };
+        var workspace = new Grid { ColumnDefinitions = new("276,*"), ColumnSpacing = EditorSpacing.Md, MinWidth = 0 };
+        workspace.SizeChanged += (_, _) =>
+            workspace.ColumnDefinitions[0].Width = new GridLength(Math.Clamp(workspace.Bounds.Width * 0.34, 230, 276));
         EditorPropertyChoices.Place(workspace, BuildLibrary(), 0);
         EditorPropertyChoices.Place(workspace, BuildExpressionPane(), 1);
         root.Children.Add(workspace);
@@ -21,7 +23,7 @@ internal sealed partial class EditorFormulaEditor
 
     private Control BuildExpressionPane()
     {
-        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs };
+        var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         var header = new Grid { ColumnDefinitions = new("*,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
         var output = new Border
@@ -66,23 +68,32 @@ internal sealed partial class EditorFormulaEditor
 
     private Control BuildPreviewPanel()
     {
-        var bottom = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = EditorSpacing.Md };
+        var bottom = new Grid { ColumnDefinitions = new("3*,2*"), ColumnSpacing = EditorSpacing.Md, MinWidth = 0 };
         _preview.HorizontalContentAlignment = HorizontalAlignment.Center;
         _preview.VerticalContentAlignment = VerticalAlignment.Center;
-        var math = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs };
+        var math = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         EditorPropertyChoices.Place(math, SectionLabel("数学预览"), 0);
         EditorPropertyChoices.Place(math, new ScrollViewer
         {
             Content = _preview, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         }, 0, 1);
-        var trial = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm };
+        var trial = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0 };
         var header = new Grid { ColumnDefinitions = new("*,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("实时试算"), 0);
         EditorPropertyChoices.Place(header, EditorPropertyChoices.Button("检查 / 试算",
             _deferMissingValues ? "检查变量引用，已有值时试算" : "使用当前模型试算", Preview), 1);
+        var result = new Border
+        {
+            Background = EditorTheme.PanelHeaderBg,
+            CornerRadius = EditorControlStyles.RadiusCompact,
+            Padding = new Thickness(EditorSpacing.Sm),
+            Child = _feedback
+        };
+        _feedback.FontSize = EditorFontStyles.Body;
+        _feedback.FontWeight = FontWeight.SemiBold;
         EditorPropertyChoices.Place(trial, header, 0);
-        EditorPropertyChoices.Place(trial, new ScrollViewer { Content = _feedback }, 0, 1);
+        EditorPropertyChoices.Place(trial, new ScrollViewer { Content = result }, 0, 1);
         EditorPropertyChoices.Place(bottom, PanelFrame(math), 0);
         EditorPropertyChoices.Place(bottom, PanelFrame(trial), 1);
         return bottom;
