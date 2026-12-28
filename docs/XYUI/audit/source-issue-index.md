@@ -2126,3 +2126,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 ### 新对话启动指令
 
 从本交接记录和本索引的 FE-V2 设计冻结章节继续。先核对 XYUI 当前 HEAD 与相关源码/委托调用，再按 C1→C2→C3 顺序施工；不得重复设计听证，不得先改 Parser 或业务协议。每次拆分任务均在进度汇报完整列出所有子任务及状态；索引同步记录实际源码入口、变更文件、提交 SHA 和验收证据。生产源码施工完成后再集中同步本地验收，不要求用户在中途反复拉取；若需要本地审计证据，提供可直接执行的命令。禁止 Codex，遵守 5+100、SRP 和既有 Release/XYT/run 门禁。
+
+
+## FE-V2-C1｜独立公式编辑器窗口宿主施工记录
+
+- 基线：XYUI 分支 HEAD `f0d548c87150080923bdd0d8c6b1d39c86c8b7cc`；该提交的父提交为 `1e4eeced29c95231a0fd1cfaabb280f64ceae04b`，确认交接提交本身就是当前 XYUI HEAD。
+- C1 施工范围：新增公式编辑器专用独立窗口宿主；初始尺寸 1180×780 DIP，最小尺寸 960×640 DIP；允许调整大小；标题栏提供最大化/还原与关闭；Owner 居中及模态生命周期；关闭时释放内容引用。
+- 通用窗口边界：`CenteredEditorDialog` 保持原样；`EditorDialogChrome.Frame` 新增默认关闭的窗口状态按钮选项，既有调用不显示新按钮，原有通用弹窗的固定尺寸/不可缩放策略不变。
+- 新增源码：`Theme/Properties/Formula/EditorFormulaEditorWindow.cs`。修改源码：`Theme/Interaction/EditorDialogChrome.cs`。
+- 当前进度：C1 窗口宿主源码已提交；C2 三入口接入、C3 响应式布局及 D–J 均未开始。本提交尚无本地 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。
