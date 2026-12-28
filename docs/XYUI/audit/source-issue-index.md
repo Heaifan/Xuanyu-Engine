@@ -2149,3 +2149,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 统一操作：新增 `EditorFormulaEditorWindow.Actions.cs`，确定操作调用既有 `EditorFormulaEditor.Accept()` 后仅执行原调用点 commit/apply；取消/关闭不提交；提交异常留在窗口中显示。
 - 保留边界：没有修改 Parser、公式表达式协议、业务协议、JSON/资产协议；XYL 数学模型原预览 evaluator、模型输出原提交、XYR apply 回调均保留。
 - 当前状态：C2 三个调用点已接入源码；尚未执行本地构建、三入口运行回归或 GUI 验收。C3 响应式布局及 D–J 未开始。
+
+
+## FE-V2-C3 / D / E / F / H｜编辑器主体布局施工记录
+
+- C3：移除公式编辑器原 720 DIP 固定宽度；编辑器根布局与表达式区改为 Stretch；独立窗口仍以 1180×780 DIP 为初始尺寸、960×640 DIP 为最小尺寸，工作区列设置最小可用宽度。
+- D：函数库迁移到左侧，固定分类导航由 `XylFormulaCatalog.Functions` 实际类别派生（全部、数值、指数对数、三角、逻辑）；未添加不存在的函数类别。
+- E：函数列表提供名称/签名/说明搜索、分类筛选、函数签名与简短说明；点击后插入函数调用并将光标放在参数位置。
+- F：右侧保留唯一表达式 TextBox；变量/运算符插入工具折叠收纳，建议补全仍复用现有单一表达式状态。
+- H：数学预览与语法/试算反馈移至窗口底部；保留原 `XylMathPreview.Parse`、`EditorMathPreview.Build`、类型检查、错误定位及 XYR 运行态延迟求值。
+- 本批仅调整编辑器 UI 结构，不修改 Parser、函数目录定义、表达式协议或资产协议。C3/D/E/F/H 源码完成不代表 GUI 验收通过；G 高级模式、I 三入口回归及 J 全部门禁仍待施工。

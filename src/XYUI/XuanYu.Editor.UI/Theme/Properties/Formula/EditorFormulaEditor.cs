@@ -25,15 +25,9 @@ internal sealed partial class EditorFormulaEditor : StackPanel
         _variables = variables; _boolean = boolean; _evaluate = evaluate; _modelNames = modelNames;
         _variableNames = variableNames ?? variables.Keys.ToArray();
         _deferMissingValues = deferMissingValues;
-        Spacing = 8; Width = 720;
+        Spacing = 8; HorizontalAlignment = HorizontalAlignment.Stretch;
         _expression.Text = expression; _expression.FontFamily = EditorFontStyles.Ui;
         Children.Add(BuildEditorLayout());
-        var result = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8 };
-        _feedback.VerticalAlignment = VerticalAlignment.Center;
-        EditorPropertyChoices.Place(result, _feedback, 0);
-        EditorPropertyChoices.Place(result, EditorPropertyChoices.Button("检查 / 试算", _deferMissingValues ? "检查变量引用，已有值时试算" : "使用当前模型试算", Preview), 1);
-        Children.Add(new Border { Child = result, Background = EditorTheme.PanelHeaderBg, Padding = new Thickness(8),
-            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius });
         _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); };
         _expression.PropertyChanged += (_, e) => { if (e.Property == TextBox.CaretIndexProperty) RefreshSuggestions(); };
         Preview(); RefreshSuggestions();
