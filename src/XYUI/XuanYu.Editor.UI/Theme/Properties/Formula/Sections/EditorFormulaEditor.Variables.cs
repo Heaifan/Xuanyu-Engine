@@ -16,7 +16,6 @@ internal sealed partial class EditorFormulaEditor
         var rows = new StackPanel { Spacing = EditorSpacing.Xs };
         var count = new TextBlock { Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption };
         var selectedCategory = "全部";
-        var painters = new List<Action>();
 
         var headings = new Grid { ColumnDefinitions = new("*,64,Auto"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(headings, new TextBlock { Text = "变量名", Foreground = EditorTheme.TextSub }, 0);
@@ -63,7 +62,6 @@ internal sealed partial class EditorFormulaEditor
         void Refresh()
         {
             rows.Children.Clear();
-            painters.Clear();
             string query = search.Text?.Trim() ?? "";
             var names = _variableNames.Where(name =>
             {
@@ -219,7 +217,6 @@ internal sealed partial class EditorFormulaEditor
                 button.GotFocus += (_, _) => Paint();
                 button.LostFocus += (_, _) => Paint();
 
-                painters.Add(Paint);
                 rows.Children.Add(button);
             }
             PaintCategories();
