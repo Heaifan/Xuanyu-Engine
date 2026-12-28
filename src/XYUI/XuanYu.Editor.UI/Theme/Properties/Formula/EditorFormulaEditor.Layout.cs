@@ -22,20 +22,31 @@ internal sealed partial class EditorFormulaEditor
     private Control BuildExpressionPane()
     {
         var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs };
-        var header = new Grid { ColumnDefinitions = new("*,Auto") };
+        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
         EditorPropertyChoices.Place(header, new TextBlock
         {
             Text = _boolean switch { true => "输出 · 布尔值", false => "输出 · 数值", _ => "自动判断类型" },
             Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption
         }, 1);
+        EditorPropertyChoices.Place(header, _expression.SearchButton(), 2);
+        EditorPropertyChoices.Place(header, _expression.WrapButton(), 3);
         EditorPropertyChoices.Place(editor, header, 0);
-        _expression.PlaceholderText = "输入表达式，或从左侧插入函数";
-        _expression.Padding = new Thickness(10);
         _expression.FontSize = 15;
-        _expression.VerticalContentAlignment = VerticalAlignment.Top;
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
-        EditorPropertyChoices.Place(editor, _expression, 0, 1);
+        _expression.TextArea.TextView.Margin = new Thickness(10, 6);
+        var expressionSurface = new Grid();
+        expressionSurface.Children.Add(_expression);
+        expressionSurface.Children.Add(_expressionPlaceholder);
+        var expressionFrame = new Border
+        {
+            Child = expressionSurface, Background = EditorTheme.InputBg,
+            BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
+            CornerRadius = EditorControlStyles.Radius
+        };
+        _expression.GotFocus += (_, _) => expressionFrame.BorderBrush = EditorButtonPalette.Primary;
+        _expression.LostFocus += (_, _) => expressionFrame.BorderBrush = EditorTheme.Border;
+        EditorPropertyChoices.Place(editor, expressionFrame, 0, 1);
         EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
         var tools = BuildTools();
         editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Clamp(editor.Bounds.Height - 140, 36, 132);

@@ -11,7 +11,7 @@ internal sealed partial class EditorFormulaEditor
     {
         _suggestions.Children.Clear();
         string source = _expression.Text ?? "";
-        int end = Math.Clamp(_expression.CaretIndex, 0, source.Length), start = end;
+        int end = Math.Clamp(_expression.CaretOffset, 0, source.Length), start = end;
         while (start > 0 && (char.IsLetterOrDigit(source[start - 1]) || source[start - 1] == '_')) start--;
         string prefix = source[start..end];
         if (prefix.Length == 0 || (!char.IsLetter(prefix[0]) && prefix[0] != '_')) return;
@@ -25,7 +25,7 @@ internal sealed partial class EditorFormulaEditor
             int caret = choice.Function ? text.Length - 1 : text.Length;
             _suggestions.Children.Add(InsertButton(text, "补全 " + prefix, () =>
             {
-                _expression.SelectionStart = start; _expression.SelectionEnd = end;
+                _expression.Select(start, end - start);
                 Insert(text, caret);
             }));
         }

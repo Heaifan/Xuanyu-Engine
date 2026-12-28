@@ -9,7 +9,8 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor : UserControl
 {
-    private readonly TextBox _expression = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 56 };
+    private readonly EditorSourceCore _expression = new(plain: true, showLineNumbers: false) { MinHeight = 56 };
+    private readonly TextBlock _expressionPlaceholder = new() { Text = "输入表达式，或从左侧插入函数", Foreground = EditorTheme.TextSub, FontFamily = EditorFontStyles.Ui, FontSize = EditorFontStyles.Caption, IsHitTestVisible = false };
     private readonly ContentControl _preview = new();
     private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _advancedSource = new() { TextWrapping = TextWrapping.Wrap, FontFamily = EditorFontStyles.Code };
@@ -29,10 +30,11 @@ internal sealed partial class EditorFormulaEditor : UserControl
         _deferMissingValues = deferMissingValues;
         HorizontalAlignment = HorizontalContentAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
-        _expression.Text = expression; _expression.FontFamily = EditorFontStyles.Code;
+        _expression.Text = expression;
         Content = BuildEditorLayout();
-        _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); ExpressionChanged?.Invoke(); };
-        _expression.PropertyChanged += (_, e) => { if (e.Property == TextBox.CaretIndexProperty) RefreshSuggestions(); };
+        _expression.TextChanged += (_, _) => { _expressionPlaceholder.IsVisible = string.IsNullOrEmpty(_expression.Text); Preview(); RefreshSuggestions(); ExpressionChanged?.Invoke(); };
+        _expression.TextArea.Caret.PositionChanged += (_, _) => RefreshSuggestions();
+        _expressionPlaceholder.IsVisible = string.IsNullOrEmpty(_expression.Text);
         Preview(); RefreshSuggestions();
     }
     internal event Action? ExpressionChanged;
@@ -86,10 +88,10 @@ internal sealed partial class EditorFormulaEditor : UserControl
     private void Insert(string value, int? caret = null)
     {
         string source = _expression.Text ?? "";
-        int start = Math.Min(_expression.SelectionStart, _expression.SelectionEnd);
-        int end = Math.Max(_expression.SelectionStart, _expression.SelectionEnd);
-        _expression.Text = source[..start] + value + source[end..];
+        int start = _expression.SelectionLength > 0 ? _expression.SelectionStart : _expression.CaretOffset;
+        int length = _expression.SelectionLength;
+        _expression.Document.Replace(start, length, value);
         int next = start + (caret ?? value.Length); _expression.Focus();
-        _expression.CaretIndex = _expression.SelectionStart = _expression.SelectionEnd = next;
+        _expression.CaretOffset = next;
     }
 }

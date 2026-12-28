@@ -2288,3 +2288,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - XYL 模型、XYL 数学、XYR 工作流均调用 ShowFormulaAt。原纵向 StackPanel 以无限高度测量编辑器，函数列表撑大工作区，输入区下移，底部被裁切。宿主改用 Auto,*,Auto，编辑器与内容双向拉伸。
 - 保留初始 820×600、最小 760×520 DIP。左侧固定分类与搜索，列表过滤时回到顶部。右侧顶部输入，下方运算符、变量和高级诊断互斥展开。底部 112 DIP 并排展示数学预览和试算，长内容各自滚动。
 - 验收重点为默认首屏、最小尺寸、拖动滑块到末项、筛选复位、变量插入、错误修正、运行时延迟求值和取消/确定。run.bat 仅启动 Release DLL，需先构建。静态检查不替代 Release 与 GUI 验收。
+
+
+## FE-V2-GUI-08｜表达式输入复用统一源码编辑器（2026-12-28）
+
+- 用户指出公式表达式输入区应复用 XYUI 已统一的源码编辑器，不应继续独立使用 Avalonia TextBox。
+- 将公式输入控件替换为 `EditorSourceCore(plain: true, showLineNumbers: false)`：复用 AvaloniaEdit 编辑内核、统一字体/主题、自动换行、原生撤销/重做、查找、上下文菜单及键盘编辑行为；plain 模式不启用 JSON/XML 语法高亮、折叠和缩进辅助线，关闭行号以符合公式编辑场景。
+- `EditorSourceCore` 新增可选 `showLineNumbers` 参数，默认 true，现有源码编辑器调用保持原行为。
+- 公式专属功能仍保留在 Formula Editor：函数/变量补全、函数插入、运算符插入、实时数学预览、试算、运行态延迟求值与诊断；插入改用 TextDocument.Replace，保留编辑器原生撤销历史。
+- 表达式区增加共享编辑器的查找与自动换行入口；不改 Parser、表达式协议、业务协议、资产协议及三个公式入口的提交委托。
+- 本次源码静态审查完成；Release、5+100、SRP、XYT CPU、Native Parser、run 和 GUI（撤销/重做、查找、补全、插入后撤销、三入口）待本地验收，不提前标记 PASS。

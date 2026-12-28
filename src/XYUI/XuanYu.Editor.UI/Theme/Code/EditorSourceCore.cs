@@ -12,7 +12,7 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class EditorSourceCore : TextEditor
 {
     protected override Type StyleKeyOverride => typeof(TextEditor);
-    public EditorSourceCore(bool xml = false, bool plain = false)
+    public EditorSourceCore(bool xml = false, bool plain = false, bool showLineNumbers = true)
     {
         Styles.Add(new StyleInclude(new Uri("avares://AvaloniaEdit/"))
         { Source = new Uri("avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml") });
@@ -21,7 +21,7 @@ internal sealed partial class EditorSourceCore : TextEditor
         FontSize = EditorCodeStyles.FontSize;
         Background = EditorTheme.InputBg;
         Foreground = EditorTheme.TextMain;
-        ShowLineNumbers = true;
+        ShowLineNumbers = showLineNumbers;
         LineNumbersForeground = EditorTheme.TextMuted;
         LineNumbersMargin = new Thickness(4, 0, 4, 0);
         TextArea.SelectionBrush = EditorTheme.AccentSoft;
