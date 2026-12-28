@@ -2313,3 +2313,8 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 运算符面板按用户要求默认展开，初始显示运算符按钮组并高亮“运算符”入口；变量与高级模式仍默认收起，切换入口可互斥展开。
 - 上一轮仅从源码静态检查判断嵌入完成，未核对运行截图与公共编辑器实际 BuildView 组装方式；本次改为复用现有 BuildView 组合入口，避免第二套独立视图包装。
 - 仍需本地 Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收。
+
+
+### FE-V2 GUI-08 构建热修复（2026-12-28）
+
+本地 Release 首次验证发现公式编辑器公共视图工具栏的 Undo/Redo 方法组返回 bool，与 Action 回调签名不兼容（CS0407）。已分别改为无返回值 lambda 调用，提交 `b8a14343c0d0e66f5405e5fc19a359d2346a2254`。此前 15:09 的 DLL 时间早于本次失败构建，不能作为最新源码的运行验证证据。修复后需重新执行 Release 构建，再核对新 DLL 时间及 GUI；构建结果尚待本地确认。
