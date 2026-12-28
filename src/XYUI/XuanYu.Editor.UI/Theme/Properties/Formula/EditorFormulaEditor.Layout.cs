@@ -10,7 +10,7 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildEditorLayout()
     {
-        var root = new Grid { RowDefinitions = new("*,112"), RowSpacing = EditorSpacing.Md, MinHeight = 0 };
+        var root = new Grid { RowDefinitions = new("*,80"), RowSpacing = EditorSpacing.Md, MinHeight = 0 };
         var workspace = new Grid { ColumnDefinitions = new("276,*"), ColumnSpacing = EditorSpacing.Md, MinWidth = 0 };
         workspace.SizeChanged += (_, _) =>
             workspace.ColumnDefinitions[0].Width = new GridLength(Math.Clamp(workspace.Bounds.Width * 0.34, 230, 276));
@@ -24,7 +24,7 @@ internal sealed partial class EditorFormulaEditor
     private Control BuildExpressionPane()
     {
         var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
-        var header = new Grid { ColumnDefinitions = new("*,Auto") };
+        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
         var output = new Border
         {
@@ -41,6 +41,7 @@ internal sealed partial class EditorFormulaEditor
             }
         };
         EditorPropertyChoices.Place(header, output, 1);
+        EditorPropertyChoices.Place(header, _windowActions, 2);
         EditorPropertyChoices.Place(editor, header, 0);
         _expression.VerticalAlignment = VerticalAlignment.Stretch;
         _expression.TextArea.TextView.Margin = new Thickness(10, 0);
@@ -55,7 +56,6 @@ internal sealed partial class EditorFormulaEditor
         EditorPropertyChoices.Place(editor, sourceView, 0, 1);
         EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
         var tools = BuildTools();
-        editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Clamp(editor.Bounds.Height - 140, 36, 132);
         EditorPropertyChoices.Place(editor, tools, 0, 3);
         return editor;
     }
