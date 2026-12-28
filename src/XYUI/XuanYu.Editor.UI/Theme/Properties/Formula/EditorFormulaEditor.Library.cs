@@ -38,10 +38,12 @@ internal sealed partial class EditorFormulaEditor
             Padding = new Thickness(EditorSpacing.Sm),
             Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数库"), _categoryButtons } }
         };
-        var list = new Grid { RowDefinitions = new("Auto,Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
+        var list = new Grid { RowDefinitions = new("Auto,Auto,*,Auto"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
         EditorPropertyChoices.Place(list, BuildLibraryScrollHost(), 0, 2);
+        EditorPropertyChoices.Place(list, new TextBlock { Text = "悬停显示插入 · 点击插入表达式", FontSize = EditorFontStyles.Caption,
+            Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap }, 0, 3);
         var grid = new Grid { ColumnDefinitions = new("96,*"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(grid, categoryPane, 0);
         EditorPropertyChoices.Place(grid, list, 1);
@@ -68,12 +70,13 @@ internal sealed partial class EditorFormulaEditor
              f.Description.Contains(query, StringComparison.OrdinalIgnoreCase))).ToArray();
         _libraryCount.Text = $"{functions.Length} 个函数 · 点击插入";
         _libraryViewer.Offset = default;
+        _refreshSelectedCard = null;
         _libraryRows.Children.Clear();
         if (functions.Length == 0)
             _libraryRows.Children.Add(new TextBlock { Text = "无匹配项，请更换分类或关键词",
                 TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub });
         foreach (var function in functions)
-            _libraryRows.Children.Add(BuildFunctionCard(function.Name, function.Signature, function.Description));
+            _libraryRows.Children.Add(BuildFunctionCard(function.Name, function.Signature, function.Description, function.Category));
     }
 
     private static Button InsertButton(string text, string tip, Action action)
