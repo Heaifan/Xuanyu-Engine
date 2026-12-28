@@ -28,7 +28,7 @@ internal sealed class EditorFormulaEditorWindow
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
-        var layout = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
+        var layout = new Grid { RowDefinitions = new("*,Auto") };
         layout.Children.Add(scroll);
 
         Border? footerBorder = null;

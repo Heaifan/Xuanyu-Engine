@@ -2134,4 +2134,5 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - C1 施工范围：新增公式编辑器专用独立窗口宿主；初始尺寸 1180×780 DIP，最小尺寸 960×640 DIP；允许调整大小；标题栏提供最大化/还原与关闭；Owner 居中及模态生命周期；关闭时释放内容引用。
 - 通用窗口边界：`CenteredEditorDialog` 保持原样；`EditorDialogChrome.Frame` 新增默认关闭的窗口状态按钮选项，既有调用不显示新按钮，原有通用弹窗的固定尺寸/不可缩放策略不变。
 - 新增源码：`Theme/Properties/Formula/EditorFormulaEditorWindow.cs`。修改源码：`Theme/Interaction/EditorDialogChrome.cs`。
-- 当前进度：C1 窗口宿主源码已提交；C2 三入口接入、C3 响应式布局及 D–J 均未开始。本提交尚无本地 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。
+- C1 首个源码提交：`9bd191630341d175a4b2d709d73dc4d53cf74457`。后续索引修订同时修正了通用窗口标题栏列定义：仅启用窗口状态按钮的公式窗口增加按钮列，其他通用窗口的标题栏列结构保持原样。
+- 当前进度：C1 窗口宿主源码已实现并提交；C2 三入口接入、C3 响应式布局及 D–J 均未开始。本提交尚无本地 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。

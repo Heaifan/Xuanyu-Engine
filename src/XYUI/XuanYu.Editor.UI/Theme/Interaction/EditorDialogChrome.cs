@@ -41,7 +41,7 @@ internal static class EditorDialogChrome
         ToolTip.SetTip(button, "关闭");
         Avalonia.Automation.AutomationProperties.SetName(button, "关闭");
         button.Click += (_, _) => close();
-        var grid = new Grid { ColumnDefinitions = new("*,Auto,Auto"), Children = { title } };
+        var grid = new Grid { ColumnDefinitions = new(showWindowState ? "*,Auto,Auto" : "*,Auto"), Children = { title } };
         if (showWindowState)
         {
             const string restorePath = "M8 2H22V16H8Z M2 8H16V22H2Z";
@@ -78,7 +78,7 @@ internal static class EditorDialogChrome
             grid.Children.Add(stateButton);
             RefreshWindowState();
         }
-        Grid.SetColumn(button, 2); grid.Children.Add(button);
+        Grid.SetColumn(button, showWindowState ? 2 : 1); grid.Children.Add(button);
         return new Border { Child = grid, Background = EditorTheme.PanelHeaderBg,
             BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(0, 0, 0, 1),
             Padding = new Thickness(0, 0, 4, 0) };
