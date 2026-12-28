@@ -16,6 +16,53 @@ internal sealed partial class EditorFormulaEditor
 
     private Control BuildLibrary()
     {
+        var functionPane = BuildFunctionLibrary();
+        var variablePane = BuildVariables();
+        var functionTab = EditorPropertyChoices.Button("函数库", "显示函数库", () =>
+        {
+            functionPane.IsVisible = true;
+            variablePane.IsVisible = false;
+            PaintLibraryTabs(functionTab, variableTab);
+        });
+        var variableTab = EditorPropertyChoices.Button("变量库", "显示变量库", () =>
+        {
+            functionPane.IsVisible = false;
+            variablePane.IsVisible = true;
+            PaintLibraryTabs(functionTab, variableTab);
+        });
+        functionTab.HorizontalContentAlignment = HorizontalAlignment.Center;
+        variableTab.HorizontalContentAlignment = HorizontalAlignment.Center;
+        var tabs = new Grid { ColumnDefinitions = new("*,*"), ColumnSpacing = EditorSpacing.Xs };
+        EditorPropertyChoices.Place(tabs, functionTab, 0);
+        EditorPropertyChoices.Place(tabs, variableTab, 1);
+
+        var content = new Grid { MinHeight = 0 };
+        content.Children.Add(functionPane);
+        content.Children.Add(variablePane);
+        variablePane.IsVisible = false;
+        PaintLibraryTabs(functionTab, variableTab);
+
+        var root = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0 };
+        EditorPropertyChoices.Place(root, tabs, 0);
+        EditorPropertyChoices.Place(root, content, 0, 1);
+        return root;
+    }
+
+    private void PaintLibraryTabs(Button functionTab, Button variableTab)
+    {
+        bool functions = functionTab.IsEffectivelyVisible;
+        functionTab.Background = functions ? EditorButtonPalette.Selected : EditorTheme.PanelBg;
+        functionTab.Foreground = functions ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
+        functionTab.BorderBrush = functions ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
+        variableTab.Background = functions ? EditorTheme.PanelBg : EditorButtonPalette.Selected;
+        variableTab.Foreground = functions ? EditorTheme.TextMain : EditorButtonPalette.SelectedForeground;
+        variableTab.BorderBrush = functions ? EditorTheme.Border : EditorButtonPalette.SelectedForeground;
+        functionTab.FontWeight = functions ? FontWeight.SemiBold : FontWeight.Normal;
+        variableTab.FontWeight = functions ? FontWeight.Normal : FontWeight.SemiBold;
+    }
+
+    private Grid BuildFunctionLibrary()
+    {
         var categories = new[] { "全部" }.Concat(XylFormulaCatalog.Functions.Select(f => f.Category).Distinct()).ToArray();
         foreach (string category in categories)
         {
@@ -36,15 +83,20 @@ internal sealed partial class EditorFormulaEditor
             BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1),
             Padding = new Thickness(EditorSpacing.Sm),
-            Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数库"), _categoryButtons } }
+            Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数分类"), _categoryButtons } }
         };
         var list = new Grid { RowDefinitions = new("Auto,Auto,*,Auto"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
         EditorPropertyChoices.Place(list, BuildLibraryScrollHost(), 0, 2);
-        EditorPropertyChoices.Place(list, new TextBlock { Text = "悬停显示插入 · 点击插入表达式", FontSize = EditorFontStyles.Caption,
-            Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap }, 0, 3);
-        var grid = new Grid { ColumnDefinitions = new("96,*"), ColumnSpacing = EditorSpacing.Sm };
+        EditorPropertyChoices.Place(list, new TextBlock
+        {
+            Text = "悬停显示插入 · 点击插入表达式",
+            FontSize = EditorFontStyles.Caption,
+            Foreground = EditorTheme.TextSub,
+            TextWrapping = TextWrapping.Wrap
+        }, 0, 3);
+        var grid = new Grid { ColumnDefinitions = new("96,*"), ColumnSpacing = EditorSpacing.Sm, MinHeight = 0 };
         EditorPropertyChoices.Place(grid, categoryPane, 0);
         EditorPropertyChoices.Place(grid, list, 1);
         RefreshLibrary();
@@ -59,7 +111,7 @@ internal sealed partial class EditorFormulaEditor
             button.Background = selected ? EditorButtonPalette.Selected : EditorTheme.PanelBg;
             button.Foreground = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.TextMain;
             button.BorderBrush = selected ? EditorButtonPalette.SelectedForeground : EditorTheme.Border;
-            button.FontWeight = selected ? Avalonia.Media.FontWeight.SemiBold : Avalonia.Media.FontWeight.Normal;
+            button.FontWeight = selected ? FontWeight.SemiBold : FontWeight.Normal;
             button.Height = 28;
         }
         string query = _librarySearch.Text?.Trim() ?? "";
@@ -73,8 +125,12 @@ internal sealed partial class EditorFormulaEditor
         _refreshSelectedCard = null;
         _libraryRows.Children.Clear();
         if (functions.Length == 0)
-            _libraryRows.Children.Add(new TextBlock { Text = "无匹配项，请更换分类或关键词",
-                TextWrapping = TextWrapping.Wrap, Foreground = EditorTheme.TextSub });
+            _libraryRows.Children.Add(new TextBlock
+            {
+                Text = "无匹配项，请更换分类或关键词",
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = EditorTheme.TextSub
+            });
         foreach (var function in functions)
             _libraryRows.Children.Add(BuildFunctionCard(function.Name, function.Signature, function.Description, function.Category));
     }
