@@ -2210,3 +2210,5 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 
 
 - XYUI 5+100 源码结构预审发现 `EditorDialogChrome.cs` 扩展后为 108 行；已将 Header 拆至 `EditorDialogChrome.Header.cs`，两文件分别低于 100 行，保留同一 partial 类型及行为。
+
+- 最终静态复核补丁：公式解析错误分支此前提前 return，导致高级模式中的源码/诊断视图没有刷新；已修正错误分支同步只读源码与诊断文本后再返回，提交待后续本地构建与 GUI 验证。

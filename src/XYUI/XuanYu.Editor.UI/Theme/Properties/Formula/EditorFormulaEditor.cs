@@ -45,7 +45,14 @@ internal sealed partial class EditorFormulaEditor : StackPanel
     {
         string source = _expression.Text ?? "";
         try { _preview.Content = EditorMathPreview.Build(XylMathPreview.Parse(source, _modelNames)); }
-        catch (XylException error) { _preview.Content = null; Error(error, source); return; }
+        catch (XylException error)
+        {
+            _preview.Content = null;
+            Error(error, source);
+            _advancedSource.Text = source;
+            _advancedDiagnostics.Text = _feedback.Text;
+            return;
+        }
         try
         {
             if (_deferMissingValues && AwaitRuntimeValues(source)) return;
