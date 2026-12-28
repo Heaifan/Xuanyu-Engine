@@ -2216,3 +2216,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 最终交互静态复核：函数库搜索框先于公式输入框加入视觉树；窗口初始焦点已改为定位最后一个 TextBox，确保打开后焦点落在右侧公式编辑区而不是左侧函数搜索框。
 
 - Release 编译修复（本地验收反馈）：`EditorFormulaEditorWindow.cs` 缺少 `Avalonia.Controls.Primitives` 命名空间导入，导致 `ScrollBarVisibility` 两处 CS0103；已补充对应 using。待重新执行 Release / XYT。
+
+
+## FE-V2-WIN｜窗口尺寸视觉验收修订（用户最新指示）
+
+- 用户依据首次 GUI 截图指出 1180×780 DIP 窗口过大，要求恢复到接近原版公式编辑器的紧凑尺度。
+- 本次最新决定覆盖此前 G01 的 1180×780 初始尺寸：专用窗口改为初始 820×600 DIP，最小 760×520 DIP；继续支持缩放、最大化/还原。
+- 工作区同步收窄：函数库列 380→300 DIP（最小 280）；表达式列最小宽度 420→360 DIP；分类导航 112→96 DIP；表达式输入高度 180–360→140–260 DIP。
+- 只修改公式编辑器专用窗口和内部布局，不改通用弹窗行为、Parser、业务协议或资产协议。
+- 本轮为 GUI 反馈驱动的尺寸修订，尚待本地 Release 与 GUI 复验；若 820×600 仍显过大，继续依据实际截图微调。

@@ -36,7 +36,7 @@ internal sealed partial class EditorFormulaEditor
         EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
         var scroll = new ScrollViewer { Content = _libraryRows, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
         EditorPropertyChoices.Place(list, scroll, 0, 2);
-        var grid = new Grid { ColumnDefinitions = new("112,*"), ColumnSpacing = EditorSpacing.Sm };
+        var grid = new Grid { ColumnDefinitions = new("96,*"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(grid, categoryPane, 0);
         EditorPropertyChoices.Place(grid, list, 1);
         RefreshLibrary();

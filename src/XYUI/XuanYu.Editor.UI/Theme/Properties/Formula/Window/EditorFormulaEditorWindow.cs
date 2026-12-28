@@ -49,7 +49,7 @@ internal sealed partial class EditorFormulaEditorWindow
         var dialog = new Window
         {
             Title = title,
-            Width = 1180,
+            Width = 820,
             Height = 780,
             MinWidth = 960,
             MinHeight = 640,

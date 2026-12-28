@@ -10,7 +10,7 @@ internal sealed partial class EditorFormulaEditor
     private Control BuildEditorLayout()
     {
         var root = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = EditorSpacing.Md };
-        var workspace = new Grid { ColumnDefinitions = new("380,*"), ColumnSpacing = EditorSpacing.Md };
+        var workspace = new Grid { ColumnDefinitions = new("300,*"), ColumnSpacing = EditorSpacing.Md };
         workspace.ColumnDefinitions[0].MinWidth = 340;
         workspace.ColumnDefinitions[1].MinWidth = 420;
         EditorPropertyChoices.Place(workspace, BuildLibrary(), 0);
