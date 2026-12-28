@@ -2195,3 +2195,14 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - I 三入口静态兼容审查：完成；运行回归待本地 GUI。
 - J Release、5+100、SRP、XYT CPU、Native Parser、run、GUI：待最终统一本地验收。
 - Parser、表达式业务协议及 JSON/资产协议均未修改。源码施工完成不等于自动化门禁或 GUI 验收通过。
+
+
+### FE-V2 源码施工提交链（XYUI）
+
+- C1 窗口宿主：`9bd191630341d175a4b2d709d73dc4d53cf74457`；通用标题栏兼容修正：`871c4feb1fb8342aae95332a45face02fa2bda45`；文件索引登记：`b5ec82187504524e2a8b3f8c2df999848cbf8116`。
+- C2 三入口接入：`2a2c838dcf009139981ebb8cf06472bece3d5154`。
+- C3/D/E/F/H 主体布局与函数库：`d4e3e5ca2fee7f12198803a40bd3a1df78690e37`；5+100 单文件拆分及布局修正：`ca17d867c61dcf298799fe692cb16ae3a746d8be`。
+- G 高级源码/诊断模式：`9ac9589b808e13b28ea9d77264e89841bed93173`。
+- I 静态兼容审查记录及文本修剪命名空间修正：`105a2de3f5d60bb1e838b8ea534bf18e62d143e6`。
+- 当前远端 HEAD：`105a2de3f5d60bb1e838b8ea534bf18e62d143e6`。
+- 上述提交均基于 XYUI 交接 HEAD 快进写入；未使用 Codex。源码比较范围未包含 Parser、业务协议、资产协议文件。
