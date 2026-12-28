@@ -2052,3 +2052,17 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - XYT CPU Jobs：Core 381/381、ECS 112/112、World 472/472、Render 13/13、Simulation 243/243、Integration 1019/1019；合计 2240/2240 PASS，失败 0、跳过 0，TRX 均有效。
 - 范围说明：World Job Filter 排除了真实 HGT/地形数据专项测试；Render Job Filter 排除了 GPU/Vulkan 专项测试。因此本结果只证明当前 CPU 路由范围通过，不证明真实 HGT 或 GPU 专项通过。
 - 本证据不包含独立 Native Parser 验收、`run.bat` 启动及 GUI 视觉验收；这些保持 PENDING。SRP 如有独立门禁，应以其专门报告记录，不从 5+100 统计或 CPU 结果推断。
+
+
+## XYL-FE- V2｜XYL Formula Editor V2 设计冻结与源码审计
+
+- 审计基线：分支 `XYUI`，HEAD `830ae523b1482ac9916c032d1d6857a805798386`；本次只读审计，未修改生产源码、解析器、表达式协议或资产协议。
+- 设计冻结：函数库移至左侧，采用“左侧固定分类 + 右侧函数列表”；右侧为单一表达式编辑区；底部为数学预览、语法状态与试算结果；源码/诊断高级模式默认收起。
+- 核心实现：`Theme/Properties/Formula/EditorFormulaEditor.cs` 持有唯一表达式 TextBox，输入变更触发预览与建议刷新，`Accept()` 通过 `XylMathPreview.Parse` 校验后返回原表达式字符串；不应另建第二份可编辑表达式状态。
+- 当前布局：`EditorFormulaEditor.Layout.cs` 将预览、源码输入、建议和插入工具放在左侧，将函数库放在右侧；函数库由 `EditorFormulaEditor.Library.cs` 构建，当前分类为 ComboBox + 搜索框 + 函数列表，列表固定高度 238 DIP。
+- 函数数据：`XylFormulaCatalog.Functions` 提供 23 个函数，当前类别为“数值、指数对数、三角、逻辑”；新固定分类导航应直接从 Catalog 派生，不虚构尚不存在的函数分类或函数。
+- 数学预览：`XylMathPreview.Parse` 复用现有 XylParser 生成预览节点；`EditorMathPreview.Build` 已支持序列、分数、乘方、根式。UI 改版可重排/增强现有节点渲染，但不得为显示效果修改语法规则。
+- 调用点：`XylMathPanel.PropertyEditors.cs`（XYL 数学模型公式）、`XylPanel.ModelPropertyEditors.cs`（XYL 模型输出公式）、`XyrWorkflowPanel.Formula.cs`（XYR 工作流公式）。这是共享编辑器，改版必须对三个调用域保持行为兼容；XYR 延迟运行态变量求值逻辑必须保留。
+- 对话框约束：`CenteredEditorDialog.ShowAt` 将最大宽度限制为 Owner ClientWidth 的 65%、最大高度限制为 68%；XYR 的 `ShowPrompt` 另传 maxWidth 740，但仍受上述窗口上限约束。B+C 左分类导航+函数列表+右表达式的组合比当前 720 DIP 编辑器更宽，需在实施前确定公式编辑器专用宽度策略及窄窗口响应式布局；不得无意扩大所有通用对话框。
+- 主要施工边界：仅调整共享公式编辑器 UI、函数分类/详情呈现、滚动与响应式布局、预览展示；保留 `XylExpression.Parse/Evaluate`、`XylParser/XylLexer`、`XylFormulaCatalog` 的既有语义、`Accept()` 返回的表达式字符串、三个调用点的提交回调、变量列表/模型名/布尔输出约束及 XYR deferMissingValues 行为。
+- 当前状态：设计冻结、源码审计完成；生产源码施工尚未开始；Parser、业务协议、JSON/资产协议未修改。
