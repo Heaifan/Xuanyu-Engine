@@ -50,15 +50,10 @@ internal sealed partial class EditorFormulaEditor
             _editorStatus.Text = message;
             _editorStatus.Foreground = EditorTheme.Error;
         });
-        EditorPropertyChoices.Place(editor, new Border
-        {
-            Child = sourceView,
-            Background = EditorTheme.PanelBg,
-            BorderBrush = EditorTheme.Border,
-            BorderThickness = new Thickness(1),
-            CornerRadius = EditorControlStyles.Radius,
-            ClipToBounds = true
-        }, 0, 1);
+        sourceView.MinHeight = 0;
+        sourceView.HorizontalAlignment = HorizontalAlignment.Stretch;
+        sourceView.VerticalAlignment = VerticalAlignment.Stretch;
+        EditorPropertyChoices.Place(editor, sourceView, 0, 1);
         EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
         var tools = BuildTools();
         editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Clamp(editor.Bounds.Height - 140, 36, 132);
