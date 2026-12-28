@@ -4,6 +4,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylMathPanel
 {
+    private readonly EditorFormulaEditorWindow _formulaEditorWindow = new();
     private void EditUnit(XylEditRow row) => Run(() =>
     {
         RequireSource(); var model = _session.Definition;
@@ -20,7 +21,7 @@ internal sealed partial class XylMathPanel
         var editor = new EditorFormulaEditor(row.Expression, values, row.IsBoolean,
             source => PreviewFormula(row.Identifier, source), model.References.Keys.ToHashSet(StringComparer.Ordinal),
             symbols.Keys.ToArray());
-        _dialog(title, editor, () => commit(editor.Accept()));
+        _formulaEditorWindow.ShowFormulaAt(this, title, editor, commit);
     });
     private XylValue PreviewFormula(string name, string expression)
     {

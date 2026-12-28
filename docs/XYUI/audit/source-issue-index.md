@@ -4,7 +4,7 @@
 - 分支：XYUI
 - 建立基线：06663f10c7f54c5383ac990476e97a048caabc8a
 - 清单范围：`src/XYUI/` 下全部 C# 源码文件
-- 初始基线文件总数：725；当前有效登记源码文件：753；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
+- 初始基线文件总数：725；当前有效登记源码文件：754；历史失效记录：6（保留原编号）。统计仅含 Git 跟踪 C# 源码，不含 obj 生成文件。
 - 当前用途：字体、按钮、输入控件、布局、主题资源、重复实现、SRP/职责边界及其他公共组件治理的统一定位入口。
 
 ## 使用规则
@@ -2031,6 +2031,7 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 | 760 | `src/XYUI/XuanYu.Editor.UI/Right/Inspector/Actions/RightWorkspacePanel.FoldActions.cs` | 编辑器 UI | G005：从 RightWorkspacePanel 拆出标题栏折叠/展开动作构建；归入 Actions 子目录以满足 Inspector G003，保持按钮行为与事件绑定 | G005 G003 |
 | 761 | `src/XYUI/XuanYu.Editor.UI/Viewport/Integration/Xyl/Workspace/XylWorkspaceVisuals.Commands.cs` | 编辑器 UI | G003：从 XYL 根目录移入 Workspace 子目录，文件内容/命名空间不变，根级直接源码文件 6→5 | G003 SPACING-D |
 | 762 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.cs` | 编辑器 UI | FE-V2-C1：独立公式编辑器窗口宿主，1180×780 DIP、可缩放及最大化/还原 | FE-V2-C1 |
+| 763 | `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditorWindow.Actions.cs` | 编辑器 UI | FE-V2-C2：统一公式窗口确定/取消操作、原表达式 Parse 校验与提交回调 | FE-V2-C2 |
 
 ## XYT-GOV-XYL-01｜G003 / G005 治理门禁整改
 
@@ -2138,3 +2139,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - C1 首个源码提交：`9bd191630341d175a4b2d709d73dc4d53cf74457`；通用标题栏默认行为修正提交：`871c4feb1fb8342aae95332a45face02fa2bda45`。仅启用窗口状态按钮的公式窗口增加按钮列，其他通用窗口的标题栏列结构保持原样。
 - 索引登记提交：本次更新（将 FE-V2 新增源码登记为文件记录 762，并将有效登记源码文件数更新为 753）。
 - 当前进度：C1 窗口宿主源码已实现并提交；C2 三入口接入、C3 响应式布局及 D–J 均未开始。本提交尚无本地 Release、5+100、SRP、XYT CPU、Native Parser、run 或 GUI 验收证据。
+
+
+## FE-V2-C2｜XYL / XYR 三入口接入施工记录
+
+- XYL 数学模型公式：`XylMathPanel.PropertyEditors.EditFormula` 已改为调用专用 `EditorFormulaEditorWindow`；单位选择仍走原 `_dialog` 通用弹窗。
+- XYL 模型输出公式：`XylPanel.ModelPropertyEditors.EditModelFormula` 已改为调用专用公式窗口；单位选择和其他模型编辑器仍走原 `CenteredEditorDialog`。
+- XYR 工作流公式：`XyrWorkflowPanel.Formula.OpenFormula` 已改为调用专用公式窗口；保留运行态变量延迟求值说明、`deferMissingValues: true`、变量目录及停止模拟后才能提交的约束。
+- 统一操作：新增 `EditorFormulaEditorWindow.Actions.cs`，确定操作调用既有 `EditorFormulaEditor.Accept()` 后仅执行原调用点 commit/apply；取消/关闭不提交；提交异常留在窗口中显示。
+- 保留边界：没有修改 Parser、公式表达式协议、业务协议、JSON/资产协议；XYL 数学模型原预览 evaluator、模型输出原提交、XYR apply 回调均保留。
+- 当前状态：C2 三个调用点已接入源码；尚未执行本地构建、三入口运行回归或 GUI 验收。C3 响应式布局及 D–J 未开始。

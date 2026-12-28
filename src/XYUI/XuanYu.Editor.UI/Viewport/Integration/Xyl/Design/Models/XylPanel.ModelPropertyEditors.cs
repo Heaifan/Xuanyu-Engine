@@ -5,6 +5,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylPanel
 {
+    private readonly EditorFormulaEditorWindow _formulaEditorWindow = new();
     private void EditModelFormula(XylEditRow row) => Run(() =>
     {
         RequireValidSource();
@@ -12,7 +13,7 @@ internal sealed partial class XylPanel
         var parameters = _parameterRows.Select(r => r.Snapshot()).ToArray();
         var values = parameters.ToDictionary(p => p.Name, p => p.ToParameter().DefaultValue, StringComparer.Ordinal);
         var editor = new EditorFormulaEditor(row.Expression, values, row.IsBoolean);
-        ShowModelEditor("公式编辑器 · " + row.Identifier, editor, () => row.SetExpression(editor.Accept()));
+        _formulaEditorWindow.ShowFormulaAt(this, "公式编辑器 · " + row.Identifier, editor, row.SetExpression);
     });
     private void EditModelUnit(XylEditRow row) => Run(() =>
     {

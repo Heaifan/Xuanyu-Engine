@@ -6,6 +6,7 @@ namespace XuanYu.Editor.UI.Left;
 
 internal sealed partial class LeftProjectPanel
 {
+    internal bool IsSimulating => _wb.IsSimulating;
     internal void ShowPrompt(string title, string message, Control? input,
         string confirmLabel, Action commit, Control? anchor = null, double maxWidth = 360, Action<Action>? bindConfirm = null,
         bool dangerous = false)

@@ -6,7 +6,7 @@ using Avalonia.VisualTree;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed class EditorFormulaEditorWindow
+internal sealed partial class EditorFormulaEditorWindow
 {
     private Window? _window;
 
