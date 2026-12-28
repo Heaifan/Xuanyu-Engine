@@ -2260,3 +2260,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 根工作区及右侧编辑区增加 ClipToBounds/MinHeight 约束，避免列表期望高度向外撑开并挤压底部预览。
 - 其余分类、搜索、表达式编辑、插入工具、高级模式、数学预览、试算与窗口操作不变。
 - 待本地 GUI 复验：中间滚动条应可滚动全部函数条目，滚动时分类/搜索/右侧编辑/底部预览位置不动。
+## FE-V2-GUI-04｜函数列表滚动条常驻显示（2026-12-28）
+
+- 用户本地已确认 HEAD `2eb63f08e8e7a47735437b1b7518476aff4a350f`，因此此前两轮源码均已同步；本轮不再将问题归因于漏拉取。
+- 复核确认中间函数列表的 ScrollViewer 已设置 `VerticalScrollBarVisibility.Visible`，列表确实可滚动；滚动条视觉上仍不明显的原因是 Avalonia 12.1.6 ScrollViewer 默认 `AllowAutoHide=true`，滚动条会自动隐藏/覆盖内容。
+- 最小修复：仅对公式函数列表 ScrollViewer 增加 `AllowAutoHide=false`，使滚动条稳定显示并为滚动条预留独立布局空间；保持垂直 Visible、水平 Disabled。
+- 不再调整 Grid/窗口/UserControl 结构，不修改窗口尺寸、分类导航、搜索、表达式区、数学预览、Parser、业务协议、资产协议及通用弹窗。
+- 本轮针对上一条 GUI-03 记录补充根因：MinHeight/ClipToBounds 并非滚动条不可见的主要原因；直接原因是 ScrollViewer 自动隐藏策略。
