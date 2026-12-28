@@ -62,7 +62,7 @@ internal sealed partial class EditorFormulaEditorWindow
         _window = dialog;
         dialog.Opened += (_, _) =>
         {
-            if (layout.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } input)
+            if (layout.GetVisualDescendants().OfType<TextBox>().LastOrDefault() is { } input)
             {
                 input.Focus();
                 input.SelectAll();
