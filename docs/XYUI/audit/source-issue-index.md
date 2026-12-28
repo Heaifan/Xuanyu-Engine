@@ -2243,3 +2243,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 最终静态差异复核：从交接 HEAD f0d548c87150080923bdd0d8c6b1d39c86c8b7cc 至 FE-V2 当前提交链，共 17 个快进提交、14 个变更文件；13 个 C# 文件均不超过 100 行。
 - 差异路径未包含 XylParser、XylLexer、XylExpression、XylFormulaCatalog、JSON、资产或协议文件；该结果为源码路径静态审查，不替代本地测试。
 - 当前唯一未闭环阶段为 J：必须同步最新 XYUI 后重新执行 Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收。
+## FE-V2-GUI-02｜移除编辑器整体滚动并约束预览底部布局（2026-12-28）
+
+- 用户第二轮 GUI 截图确认窗口尺寸合适，但编辑器顶部/底部内容需整体滚动才能查看。
+- 根因：专用窗口宿主将整个编辑器内容包在外层 Vertical ScrollViewer 中；同时 EditorFormulaEditor 继承纵向 StackPanel，StackPanel 在纵向测量子控件时可能让根 Grid 按内容期望高度扩张，未能稳定占据窗口剩余空间。
+- 修复：移除窗口级外层 ScrollViewer，改为 12 DIP Padding 的 Border；EditorFormulaEditor 改继承 UserControl，并将 BuildEditorLayout() 设为 Content，使根 Grid 在窗口可用区域内进行约束测量。
+- 保留函数库列表自身 ScrollViewer；保留数学预览内部对超长公式的水平滚动；标题栏与底部操作栏仍固定在窗口结构中。
+- 关闭窗口时释放 body.Child；不改窗口尺寸、Parser、业务协议、资产协议或通用弹窗。
+- 顶部红框白线：截图位置在公式编辑器窗口标题栏上方、属于 Owner 主窗口仍露出的顶部客户区/工具栏背景，不是公式编辑器内部控件或第二条滚动条。此轮先不改窗口定位，避免为遮挡主窗口区域而引入 Owner/模态定位回归；若后续确认视觉上必须覆盖，再单独调整专用窗口定位策略。
+- 待本地 Release、XYT 与 GUI 复验；目标是函数列表独立滚动、数学预览固定在底部、编辑器主体不再整体纵向滚动。

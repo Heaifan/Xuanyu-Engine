@@ -7,7 +7,7 @@ using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
 
-internal sealed partial class EditorFormulaEditor : StackPanel
+internal sealed partial class EditorFormulaEditor : UserControl
 {
     private readonly TextBox _expression = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 56 };
     private readonly ContentControl _preview = new();
@@ -27,9 +27,9 @@ internal sealed partial class EditorFormulaEditor : StackPanel
         _variables = variables; _boolean = boolean; _evaluate = evaluate; _modelNames = modelNames;
         _variableNames = variableNames ?? variables.Keys.ToArray();
         _deferMissingValues = deferMissingValues;
-        Spacing = 8; HorizontalAlignment = HorizontalAlignment.Stretch;
+        HorizontalAlignment = HorizontalAlignment.Stretch;
         _expression.Text = expression; _expression.FontFamily = EditorFontStyles.Ui;
-        Children.Add(BuildEditorLayout());
+        Content = BuildEditorLayout();
         _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); };
         _expression.PropertyChanged += (_, e) => { if (e.Property == TextBox.CaretIndexProperty) RefreshSuggestions(); };
         Preview(); RefreshSuggestions();

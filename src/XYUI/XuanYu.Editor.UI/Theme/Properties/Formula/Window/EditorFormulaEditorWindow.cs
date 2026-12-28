@@ -22,15 +22,9 @@ internal sealed partial class EditorFormulaEditorWindow
         if (TopLevel.GetTopLevel(anchor) is not Window owner)
             throw new InvalidOperationException("找不到公式编辑器所属窗口。");
 
-        var scroll = new ScrollViewer
-        {
-            Content = content,
-            Padding = new Thickness(12),
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-        };
+        var body = new Border { Child = content, Padding = new Thickness(12) };
         var layout = new Grid { RowDefinitions = new("*,Auto") };
-        layout.Children.Add(scroll);
+        layout.Children.Add(body);
 
         Border? footerBorder = null;
         if (footer is not null)
@@ -79,7 +73,7 @@ internal sealed partial class EditorFormulaEditorWindow
         };
         dialog.Closed += (_, _) =>
         {
-            scroll.Content = null;
+            body.Child = null;
             if (footerBorder is not null) footerBorder.Child = null;
             _window = null;
         };
