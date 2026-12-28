@@ -2274,3 +2274,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 仅在公式函数库 ScrollViewer 的局部 Styles 中将垂直 ScrollBar 宽度与最小宽度设为 10 DIP，并在该 ScrollViewer 的局部 Resources 中将滑块颜色映射为 `EditorTheme.TextSub`。不修改全局滚动条样式，其他工作区保持原样。
 - 保留 `VerticalScrollBarVisibility.Visible`、水平 Disabled、`AllowAutoHide=false`；窗口尺寸、函数列表布局、Parser、业务协议及资产协议均不变。
 - 源码静态行数：`EditorFormulaEditor.Library.cs` 不超过 100 行。待本地 Release 与 GUI 复验。
+## FE-V2-GUI-06｜函数库滚动区域独立重做（2026-12-28）
+
+- 用户确认 GUI-05 后仍看不到滚动条；此前 ScrollViewer 内置滚动条路径连续多轮未达到 GUI 预期，停止继续调内置滚动条主题与全局样式。
+- 重新实现函数列表滚动宿主：ScrollViewer 仅负责内容滚动，内置垂直滚动条设为 Hidden（仍保留垂直滚动能力）；在同一 Grid 右侧放置独立 Avalonia ScrollBar，占据固定 12 DIP 列。
+- 独立 ScrollBar 的 Maximum/ViewportSize/Value 由 ScrollViewer 的 ScrollChanged 同步；拖动滑块通过 ValueChanged 更新 ScrollViewer.Offset。滚轮仍由 ScrollViewer 原生处理。
+- 独立滚动条使用 12 DIP 宽度、固定展开、主题文本次级色滑块；无溢出内容时隐藏滑块控件。
+- 仅修改函数列表局部实现并新增 `EditorFormulaEditor.Library.Scroll.cs`；不修改全局滚动条样式、窗口/其他区域、Parser、业务协议、资产协议及通用弹窗。
+- 需本地 Release/GUI 验收确认：滚轮滚动、拖动滑块、分类过滤后最大值与滑块尺寸同步、右侧编辑区及底部预览不随列表滚动。
