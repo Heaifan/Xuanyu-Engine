@@ -2078,3 +2078,51 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 原先“仅公式编辑器专用尺寸策略”的建议现升级为独立可缩放窗口要求。不得扩大或改变其他通用对话框尺寸规则；需检查 Avalonia Window/Owner/模态调用与窗口生命周期，确保三个调用点行为兼容。
 - FE-V2 施工计划更新：FE-V2-A 源码/调用链审计（100%）；FE-V2-B Parser/业务/资产协议边界（100%）；FE-V2-C 窗口外壳、1180×780 DIP 初始尺寸及缩放/最大化/最小尺寸行为（0%）；FE-V2-D 左侧固定分类导航（0%）；FE-V2-E 函数列表、搜索与详情（0%）；FE-V2-F 右侧表达式编辑区（0%）；FE-V2-G 高级源码/诊断模式收纳（0%）；FE-V2-H 底部数学预览、校验及试算（0%）；FE-V2-I 三个调用场景兼容回归（0%）；FE-V2-J Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收（0%）。
 - 当前状态：设计（编辑器内部布局 + 独立窗口尺寸/行为）已冻结；施工尚未开始；未修改生产源码、Parser、业务协议、JSON/资产协议。
+
+
+## FE-V2-HANDOFF｜XYL Formula Editor V2 施工交接（2026-12-28）
+
+### 交接基线
+
+- 仓库：`Heaifan/Xuanyu-Engine`；分支：`XYUI`。
+- 当前确认 HEAD：`1e4eeced29c95231a0fd1cfaabb280f64ceae04b`。
+- 本次交接前已核对该 HEAD 的共享公式编辑器、布局、函数库、建议补全、通用对话框及 XYL/XYR 调用点源码。
+- 本轮没有生产源码修改、没有新代码提交、没有本地 Release/XYT/GUI 验收。此前对话中的“开始推进”仅完成了源码复核与施工拆解，不得记作 C 阶段施工完成。
+
+### 已确认的实现事实与风险
+
+1. `EditorFormulaEditor` 当前继承 `StackPanel`，自身固定 `Width = 720`；当前 `Layout.cs` 是左侧预览/源码/插入区、右侧函数库，与冻结设计方向相反。
+2. 函数库当前在 `EditorFormulaEditor.Library.cs` 内由 ComboBox 分类、搜索框、固定高度 238 DIP 列表组成。冻结设计要求左侧固定分类导航 + 函数列表；函数数据仍来自 `XylFormulaCatalog.Functions`。
+3. 公式编辑器的三个实际入口为：
+   - `Viewport/Integration/Xyl/Math/Interaction/Tools/XylMathPanel.PropertyEditors.cs`：XYL 数学模型公式；
+   - `Viewport/Integration/Xyl/Design/Models/XylPanel.ModelPropertyEditors.cs`：XYL 模型输出公式（需在实施时复核当前调用签名）；
+   - `Viewport/Integration/Xyr/Editing/Expressions/XyrWorkflowPanel.Formula.cs`：XYR 工作流公式。
+4. XYL 两入口经由 `_dialog(title, editor, commit)` / 通用对话框委托；XYR 入口经由 `LeftProjectPanel.ShowPrompt(..., this, 740)`。实施前需继续追踪这两个委托的真实宿主，避免将公式窗口误接为普通提示框。
+5. `CenteredEditorDialog.ShowAt` 当前强制 `CanResize = false`、`SizeToContent.WidthAndHeight`，且按 Owner ClientSize 的 65%/68% 限制窗口尺寸。它服务通用对话框，不能直接全局改为 1180×780 或可缩放；应新增公式编辑器专用窗口宿主/策略，或以最小范围扩展现有宿主并保持其他调用默认行为。
+6. `EditorDialogChrome.Frame` 已支持根据 `Window.CanResize` 选择 BorderOnly 装饰并提供自绘标题栏拖动，因此可复用其窗口外壳，但需实际验证最小尺寸、最大化/还原、屏幕工作区约束、Owner/模态生命周期与内容释放。
+7. 保留 `EditorFormulaEditor.Accept()` 的解析校验与原表达式字符串返回；保留 `XylMathPreview.Parse`、`EditorMathPreview.Build`、函数目录和建议补全；禁止修改 Parser、业务协议、JSON/资产协议。XYR `deferMissingValues` 与运行态变量不虚构值的行为必须保持。
+
+### 下一轮唯一有效施工顺序
+
+- **C1 窗口宿主**：新增/调整公式专用独立窗口，初始 1180×780 DIP、居中、可缩放、最大化/还原、合理 MinWidth/MinHeight；只作用于公式编辑器，不改变通用弹窗默认行为。
+- **C2 三入口接入**：统一 XYL 数学模型、XYL 模型输出、XYR 工作流调用；确认窗口打开/重复激活/关闭/取消/确定的行为，以及确定后仅调用原有 commit/apply 回调。
+- **C3 响应式布局**：函数导航和列表保持可用宽度，缩放空间优先给右侧表达式区；底部预览/试算区可读，不溢出、不重叠。
+- **D 函数导航**：左侧固定分类；分类来自 Catalog 的实际类别，不杜撰分类。
+- **E 函数列表**：搜索、签名、说明、插入行为；避免函数项内容被压缩或裁切。
+- **F 表达式编辑**：右侧单一编辑源，保留建议补全、变量插入、原有光标/选择语义。
+- **G 高级模式**：源码/诊断默认收起，展开后仍与同一表达式源同步，不形成第二份状态。
+- **H 数学预览与试算**：底部布局，区分语法检查、静态试算、等待 XYR 运行态值；保留现有错误定位与类型约束。
+- **I/J 回归验收**：三入口功能回归；Release、5+100、SRP、XYT CPU、Native Parser、run、GUI。Parser 只做回归验证，不改实现。
+
+### 进度口径（交接时）
+
+- 设计冻结：100%。
+- 源码审计/调用链识别：已完成既定范围；实施时仍需补全宿主委托追踪。
+- FE-V2-C1/C2/C3：0%（未施工）。
+- FE-V2-D/E/F/G/H/I/J：0%（未施工）。
+- 当前阶段为“设计冻结与审计交接”，不是“窗口施工完成”。
+- 上级 SPACING-D：索引记载 XYL 159/159 文件审计及首轮迁移已完成；验收证据以索引中 XYT-FINAL-01 的 HEAD `b75dfe51c45b0b7aada286f1b9f167f3175c9786` 为准。不得把后续 FE-V2 未施工误算为 SPACING-D 新增进度。
+
+### 新对话启动指令
+
+从本交接记录和本索引的 FE-V2 设计冻结章节继续。先核对 XYUI 当前 HEAD 与相关源码/委托调用，再按 C1→C2→C3 顺序施工；不得重复设计听证，不得先改 Parser 或业务协议。每次拆分任务均在进度汇报完整列出所有子任务及状态；索引同步记录实际源码入口、变更文件、提交 SHA 和验收证据。生产源码施工完成后再集中同步本地验收，不要求用户在中途反复拉取；若需要本地审计证据，提供可直接执行的命令。禁止 Codex，遵守 5+100、SRP 和既有 Release/XYT/run 门禁。
