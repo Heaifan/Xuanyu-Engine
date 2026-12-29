@@ -2487,3 +2487,22 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 不改变资源树结构、搜索过滤、项目范围筛选、文件选择、场景实体树及双库布局。
 - 源码施工提交：`ade8bdd28ae18df9b6ea242f3ea84f49a11b3c00`。
 - 状态：源码施工完成，等待 Release 与 GUI 验收；性能影响需在真实项目目录规模下观察。
+
+### XYUI 资源浏览器｜跨子系统默认展开策略统一（2026-12-29）
+
+- 用户反馈通用项目资源树默认展开修改未覆盖 XYL，要求所有子系统资源目录首次进入时默认全部展开。
+- 架构核查确认资源浏览器不是单一树控件：
+  - 通用项目资源树由 `LeftProjectPanel` / `RenderSnapshot()` 构建，覆盖多数工作区范围。
+  - XYL 工作区使用 `XylResourceBrowser`，其项目页由共享 `ResourceBrowserTree.ProjectNode()` 生成；原实现仅显式展开根节点，子目录默认折叠。
+  - XYL 与 XYS 专用资源树共用 `ResourceBrowserTree`。
+  - XYV 资产管理器另有 `XyaPanel` 目录树，首次加载原先只展开 Elements / Composites 根目录。
+- 已统一首次展开策略：
+  - `LeftProjectPanel.Scope.cs` 移除「全部资源」范围下强制只展开根目录的分支。
+  - `XysProjectAssetTree.cs` 中 `ProjectNode()` 构建的每个目录节点默认 Expanded=true，覆盖 XYL 与 XYS 共用资源树。
+  - `XyaPanel.Tree.cs` 首次构建时将所有现存目录加入展开集合，覆盖 XYV 资产管理器目录树。
+- 保留各树已有的折叠状态记忆机制；后续刷新不强制重新展开用户主动折叠的目录。搜索、过滤、选择和目录结构不变。
+- 提交：
+  - 通用项目资源树：`ade8bdd28ae18df9b6ea242f3ea84f49a11b3c00`
+  - XYL/XYS 共用资源树：`fb118757f9c00133f370c8c34db85b6313159b43`
+  - XYV 资产管理器：`e4b6202e47c5625e0a93453d058b90fc78cfa003`
+- 当前状态：源码施工完成，等待 Release 与各子系统 GUI 验收；尚未宣称跨子系统 GUI 全部通过。
