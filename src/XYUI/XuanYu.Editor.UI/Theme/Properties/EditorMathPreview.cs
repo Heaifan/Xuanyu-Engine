@@ -7,9 +7,9 @@ namespace XuanYu.Editor.UI;
 
 internal static class EditorMathPreview
 {
-    public static Control Build(XylMathPreview node, double size = 18) => node.Kind switch
+    public static Control Build(XylMathPreview node, double size = 16) => node.Kind switch
     {
-        XylMathKind.Text => new TextBlock { Text = node.Text, FontSize = size, VerticalAlignment = VerticalAlignment.Center },
+        XylMathKind.Text => new TextBlock { Text = node.Text, FontFamily = EditorFontStyles.Math, FontSize = size, VerticalAlignment = VerticalAlignment.Center },
         XylMathKind.Sequence => Sequence(node, size),
         XylMathKind.Fraction => Fraction(node, size),
         XylMathKind.Power => Power(node, size),
@@ -43,7 +43,7 @@ internal static class EditorMathPreview
     private static Control Radical(XylMathPreview node, double size)
     {
         var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        row.Children.Add(new TextBlock { Text = "√", FontSize = size * 1.3, VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = "√", FontFamily = EditorFontStyles.Math, FontSize = size * 1.3, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(new Border { BorderBrush = EditorTheme.TextMain, BorderThickness = new Thickness(0, 1, 0, 0),
             Padding = new Thickness(2, 0), Child = Build(node.Children[0], size) }); return row;
     }
