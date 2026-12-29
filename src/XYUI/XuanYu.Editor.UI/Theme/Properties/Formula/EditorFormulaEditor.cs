@@ -34,6 +34,31 @@ internal sealed partial class EditorFormulaEditor : UserControl
         HorizontalAlignment = HorizontalContentAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
         _expression.Text = expression;
+        _expression.TextArea.TextEntering += (_, e) =>
+        {
+            if (e.Text?.Length != 1) return;
+            char op = e.Text[0];
+            if (op is not ('+' or '-' or '*' or '/' or '^' or '%')) return;
+
+            int start = _expression.SelectionLength > 0 ? _expression.SelectionStart : _expression.CaretOffset;
+            if (op is '+' or '-')
+            {
+                int previous = start - 1;
+                string source = _expression.Text ?? "";
+                while (previous >= 0 && char.IsWhiteSpace(source[previous])) previous--;
+                if (previous < 0 || source[previous] is '(' or ',' or '+' or '-' or '*' or '/' or '^' or '%')
+                    return;
+            }
+
+            int end = start + _expression.SelectionLength;
+            string current = _expression.Text ?? "";
+            int left = start;
+            int right = end;
+            while (left > 0 && char.IsWhiteSpace(current[left - 1])) left--;
+            while (right < current.Length && char.IsWhiteSpace(current[right])) right++;
+            _expression.Select(left, right - left);
+            e.Text = $" {op} ";
+        };
         AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
             if (e.Source is TextBox ||
