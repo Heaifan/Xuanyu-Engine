@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using XuanYu.Core.Xyl;
@@ -32,6 +34,21 @@ internal sealed partial class EditorFormulaEditor : UserControl
         HorizontalAlignment = HorizontalContentAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
         _expression.Text = expression;
+        _expression.AddHandler(InputElement.KeyDownEvent, (_, e) =>
+        {
+            if (!e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return;
+            if (e.Key == Key.Z)
+            {
+                if (e.KeyModifiers.HasFlag(KeyModifiers.Shift)) _expression.Redo();
+                else _expression.Undo();
+                e.Handled = true;
+            }
+            else if (e.Key == Key.Y)
+            {
+                _expression.Redo();
+                e.Handled = true;
+            }
+        }, RoutingStrategies.Tunnel);
         Content = BuildEditorLayout();
         _expression.TextChanged += (_, _) => { Preview(); RefreshSuggestions(); UpdateEditorPosition(); ExpressionChanged?.Invoke(); };
         _expression.TextArea.Caret.PositionChanged += (_, _) => { RefreshSuggestions(); UpdateEditorPosition(); };
