@@ -39,7 +39,12 @@ internal sealed partial class EditorFormulaEditor : UserControl
             if (e.Source is TextBox ||
                 !e.KeyModifiers.HasFlag(KeyModifiers.Control) ||
                 e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return;
-            if (e.Key == Key.Z)
+            if (e.Key == Key.A && _expression.IsKeyboardFocusWithin)
+            {
+                _expression.SelectAll();
+                e.Handled = true;
+            }
+            else if (e.Key == Key.Z)
             {
                 if (e.KeyModifiers.HasFlag(KeyModifiers.Shift)) _expression.Redo();
                 else _expression.Undo();
