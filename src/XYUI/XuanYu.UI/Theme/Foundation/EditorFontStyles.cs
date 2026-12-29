@@ -6,7 +6,7 @@ public static class EditorFontStyles
 {
     public static readonly FontFamily Ui = new("Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC");
     public static readonly FontFamily Code = new("Cascadia Mono, Consolas, DejaVu Sans Mono, Microsoft YaHei");
-    public static readonly FontFamily Math = new("KaiTi, Kaiti SC, Noto Serif CJK SC, DejaVu Serif");
+    public static readonly FontFamily Math = new("Cambria Math, STIX Two Math, DejaVu Serif");
 
     public const double Hero = 19;
     public const double Title = 14;
