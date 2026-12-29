@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Media;
 using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
@@ -9,13 +10,25 @@ internal static class EditorMathPreview
 {
     public static Control Build(XylMathPreview node, double size = 16) => node.Kind switch
     {
-        XylMathKind.Text => new TextBlock { Text = node.Text, FontFamily = EditorFontStyles.Math, FontSize = size, VerticalAlignment = VerticalAlignment.Center },
+        XylMathKind.Text => new TextBlock
+        {
+            Text = node.Text,
+            FontFamily = EditorFontStyles.Math,
+            FontSize = size,
+            FontStyle = IsVariableToken(node.Text) ? FontStyle.Italic : FontStyle.Normal,
+            VerticalAlignment = VerticalAlignment.Center
+        },
         XylMathKind.Sequence => Sequence(node, size),
         XylMathKind.Fraction => Fraction(node, size),
         XylMathKind.Power => Power(node, size),
         XylMathKind.Radical => Radical(node, size),
         _ => throw new InvalidOperationException("未知公式布局。")
     };
+    private static bool IsVariableToken(string text) =>
+        text.Length > 0 &&
+        (char.IsLetter(text[0]) || text[0] == '_') &&
+        text.All(character => char.IsLetterOrDigit(character) || character == '_') &&
+        text is not "true" and not "false";
     private static Control Sequence(XylMathPreview node, double size)
     {
         var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
