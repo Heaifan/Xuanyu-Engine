@@ -34,31 +34,7 @@ internal sealed partial class EditorFormulaEditor : UserControl
         HorizontalAlignment = HorizontalContentAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
         _expression.Text = expression;
-        _expression.TextArea.TextEntering += (_, e) =>
-        {
-            if (e.Text?.Length != 1) return;
-            char op = e.Text[0];
-            if (op is not ('+' or '-' or '*' or '/' or '^' or '%')) return;
-
-            int start = _expression.SelectionLength > 0 ? _expression.SelectionStart : _expression.CaretOffset;
-            if (op is '+' or '-')
-            {
-                int previous = start - 1;
-                string source = _expression.Text ?? "";
-                while (previous >= 0 && char.IsWhiteSpace(source[previous])) previous--;
-                if (previous < 0 || source[previous] is '(' or ',' or '+' or '-' or '*' or '/' or '^' or '%')
-                    return;
-            }
-
-            int end = start + _expression.SelectionLength;
-            string current = _expression.Text ?? "";
-            int left = start;
-            int right = end;
-            while (left > 0 && char.IsWhiteSpace(current[left - 1])) left--;
-            while (right < current.Length && char.IsWhiteSpace(current[right])) right++;
-            _expression.Select(left, right - left);
-            e.Text = $" {op} ";
-        };
+        _expression.TextArea.TextEntering += (_, e) => FormatOperatorInput(e);
         AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
             if (e.Source is TextBox ||
@@ -87,6 +63,53 @@ internal sealed partial class EditorFormulaEditor : UserControl
         UpdateEditorPosition();
         Preview(); RefreshSuggestions();
     }
+    private void FormatOperatorInput(TextInputEventArgs e)
+    {
+        if (e.Text?.Length != 1) return;
+
+        char input = e.Text[0];
+        int start = _expression.SelectionLength > 0 ? _expression.SelectionStart : _expression.CaretOffset;
+        int end = start + _expression.SelectionLength;
+        string source = _expression.Text ?? "";
+        int previous = start - 1;
+        while (previous >= 0 && char.IsWhiteSpace(source[previous])) previous--;
+
+        if (previous >= 0 && IsOperatorPair(source[previous], input))
+        {
+            int left = previous;
+            int right = end;
+            while (left > 0 && char.IsWhiteSpace(source[left - 1])) left--;
+            while (right < source.Length && char.IsWhiteSpace(source[right])) right++;
+            _expression.Select(left, right - left);
+            e.Text = $" {source[previous]}{input} ";
+            return;
+        }
+
+        if (input is '&' or '|' or '=') return;
+        if (input is not ('+' or '-' or '*' or '/' or '%' or '^' or '>' or '<')) return;
+
+        if (input is '+' or '-')
+        {
+            if (previous < 0 || IsPrefixOperator(source[previous])) return;
+        }
+
+        int operatorLeft = start;
+        int operatorRight = end;
+        while (operatorLeft > 0 && char.IsWhiteSpace(source[operatorLeft - 1])) operatorLeft--;
+        while (operatorRight < source.Length && char.IsWhiteSpace(source[operatorRight])) operatorRight++;
+        _expression.Select(operatorLeft, operatorRight - operatorLeft);
+        e.Text = $" {input} ";
+    }
+
+    private static bool IsOperatorPair(char first, char second) =>
+        second == '=' && first is '>' or '<' or '=' or '!' ||
+        second == '&' && first == '&' ||
+        second == '|' && first == '|';
+
+    private static bool IsPrefixOperator(char value) =>
+        value is '(' or ',' or '+' or '-' or '*' or '/' or '%' or '^' or
+            '>' or '<' or '=' or '!' or '&' or '|';
+
     internal event Action? ExpressionChanged;
     private void UpdateEditorPosition() => _editorPosition.Text = _expression.PositionLabel("表达式");
     public string Accept()
