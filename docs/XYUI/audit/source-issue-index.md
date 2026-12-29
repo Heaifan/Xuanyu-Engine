@@ -2478,3 +2478,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 快捷键仍直接调用原生 `_expression.Undo()` / `Redo()`；不创建第二套历史，不改公共编辑器、Parser、业务协议或资产协议。
 - 源码施工提交：`5a61dcbe2fa4110be28a96a03cc244cc6f1d931b`。
 - 状态：源码施工完成，需本地验证变量卡片焦点、表达式焦点及搜索框焦点三种情况；GUI 尚未通过。
+
+### XYUI 资源浏览器｜项目目录默认全部展开（2026-12-29）
+
+- 用户提出项目资源浏览器目录默认全部展开，原因是原默认折叠导致频繁手动展开、操作繁琐。
+- 审计确认 `LeftProjectPanel.Scope.cs` 的 `RenderSnapshot()` 曾在「全部」范围且无搜索词时清空已保存展开集合，并将 `expandAll` 设为 false，只保留根目录展开。
+- 已移除这段强制折叠分支。首次载入或切换资源范围时，沿用现有 `expandAll` 路径展开可见目录层级；后续普通刷新仍按现有 `SavedExpansion` 机制保留用户手动展开/折叠状态。
+- 不改变资源树结构、搜索过滤、项目范围筛选、文件选择、场景实体树及双库布局。
+- 源码施工提交：`ade8bdd28ae18df9b6ea242f3ea84f49a11b3c00`。
+- 状态：源码施工完成，等待 Release 与 GUI 验收；性能影响需在真实项目目录规模下观察。
