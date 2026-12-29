@@ -2459,3 +2459,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 未修改 Parser、XylExpression、变量来源、业务协议、资产协议、公共源码编辑器及全局主题资源。
 - GitHub 源码施工提交：`7fcd76416a4881461f10c6898919539765062a84`、`5e5267845d27168f967b4d77eb3d11ea15f0d5d4`。
 - 当前状态仅为源码施工完成；Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收均未据此宣称通过。
+
+### FE-V2 G07-R04-B｜表达式撤销/重做快捷键路由修复（2026-12-29）
+
+- GUI 定位证据：变量拖拽插入后，工具栏撤销按钮能够恢复表达式，但 Ctrl+Z 无效；确认原生文档撤销历史存在，故问题限定为键盘快捷键路由。
+- 在 `EditorFormulaEditor.cs` 的表达式编辑器实例上增加隧道路由处理，仅当表达式编辑器接收键盘事件时接管 Ctrl+Z、Ctrl+Y、Ctrl+Shift+Z，并调用原生 `Undo()` / `Redo()`。
+- 通过标记事件已处理，避免 AvaloniaEdit 原生快捷键重复执行；不建立第二套撤销历史。
+- 未修改 Parser、业务协议、资产协议、公共 EditorSourceCore 或变量插入逻辑。
+- 源码施工提交：`55b70f4801f3f1868f999df4d0ddb422d0396a9e`。
+- 当前状态：源码施工完成，等待本地 Release 与 GUI 回归；不代表 Ctrl+Z/重做验收已经通过。
