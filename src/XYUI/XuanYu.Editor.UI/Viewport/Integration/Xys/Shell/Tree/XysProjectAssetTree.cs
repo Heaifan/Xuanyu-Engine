@@ -49,7 +49,7 @@ internal sealed partial class ResourceBrowserTree : StackPanel
         var children = node.Children.OrderBy(order).Select(child => ProjectNode(child, visible, system, query, order, binding))
             .Where(child => child is not null).Cast<Node>().ToList();
         if (children.Count == 0 && (binding != system || !node.Name.Contains(query, StringComparison.OrdinalIgnoreCase))) return null;
-        var folder = new Node(node.Path, node.Name, null, null, node.Path, []) { Target = node, Binding = binding };
+        var folder = new Node(node.Path, node.Name, null, null, node.Path, []) { Target = node, Binding = binding, Expanded = true };
         folder.Children.AddRange(children);
         return folder;
     }
