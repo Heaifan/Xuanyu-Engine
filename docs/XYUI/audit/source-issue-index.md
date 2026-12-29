@@ -2534,3 +2534,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 不改双击/Enter 插入、Parser、业务协议、资产协议、撤销历史机制或公共编辑器内核。
 - 源码提交：`a2352a8c1b399f3fd2e68e2b4a035e4aacb2373a`。
 - 状态：源码施工完成；需 GUI 验证原生光标是否在拖拽时可见、连续移动跟随、离开区域隐藏/不插入、释放位置与实际插入位置一致，以及撤销重做回归。
+
+### FE-V2 G07-R04-B03｜原生拖拽插入光标可见性修正（2026-12-29）
+
+- 用户 GUI 验收指出拖拽过程中看不到插入光标；上一版仅更新 CaretOffset，没有显式保持 AvaloniaEdit 原生 Caret 可见。
+- 修正：拖拽命中有效文本位置时更新 CaretOffset 后调用 `TextArea.Caret.Show()`；指针离开有效文本视图时调用 `Caret.Hide()`；PointerCaptureLost 时清理拖拽光标显示；最终 InsertAt 后再次 Show。
+- 使用 AvaloniaEdit 原生 Caret.Adorner，不引入自绘假光标或新 UI 依赖。
+- 源码提交：`554cebcdc3ba22704280c8daa5bfe8c0c441ed4b`。
+- 状态：源码施工完成，需 GUI 确认拖拽过程中的光标确实可见并实时移动；Release 与其他回归待执行。
