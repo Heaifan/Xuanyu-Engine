@@ -11,6 +11,7 @@ public static class EditorTheme
     public static readonly IBrush Border = Make("#C9D0DA");
     public static readonly IBrush Accent = Make("#176BC4");
     public static readonly IBrush AccentSoft = Make("#E5F0FD");
+    public static readonly IBrush Selection = Make("#B7D7FF");
     public static readonly IBrush TabIdle = Make("#F6F7F9");
     public static readonly IBrush TextMain = Make("#202832");
     public static readonly IBrush TextSub = Make("#657180");
@@ -30,6 +31,7 @@ public static class EditorTheme
         Set(Border, dark ? "#49525F" : "#C9D0DA");
         Set(Accent, dark ? "#79B9FF" : "#176BC4");
         Set(AccentSoft, dark ? "#253E59" : "#E5F0FD");
+        Set(Selection, dark ? "#345D86" : "#B7D7FF");
         Set(TabIdle, dark ? "#30363F" : "#F6F7F9");
         Set(TextMain, dark ? "#E5EAF0" : "#202832");
         Set(TextSub, dark ? "#A6B0BD" : "#657180");
