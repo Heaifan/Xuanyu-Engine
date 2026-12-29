@@ -2577,3 +2577,5 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - Boolean 试算提示：用户测试在数值输出的 `area` 公式中输入 `width > height`，当前类型校验按设计拒绝 bool 结果；需要在 `IsBoolean=true` 的布尔输出公式中验收，不绕过输出类型约束。
 - 源码提交序列：`6b86003b704bf3cc36d2b2bb4fcf12f4a93f0e56`、`97c04310e57921921fc2da3c6bedac2bbac2c42c`、`86dc914b41bfaac22b095f8a86493669d1bb39e9`、`f45998eeac44d7a9528b3e031b6b65c2248a4b3a`、`9bc7ff5644d9f61bf22f2ba6ffd9badefefb2d1b`。
 - 状态：源码施工完成，Release、Parser、XYT CPU、GUI 均待本地回归；尤其需验证 Ctrl+A、鼠标拖选可见性、KaiTi 字体实际回退和数学预览垂直空间。
+
+- 选区可见性补充：公共 EditorSourceCore 的选择边框从 null 改为主题 Accent，避免选区背景与当前行高亮背景过于接近，便于鼠标拖选时辨认范围。提交：`2a02f66b50696651ab31b0da19e32d4eff9e8656`。
