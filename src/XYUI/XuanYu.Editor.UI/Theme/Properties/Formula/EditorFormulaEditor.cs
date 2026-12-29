@@ -34,9 +34,11 @@ internal sealed partial class EditorFormulaEditor : UserControl
         HorizontalAlignment = HorizontalContentAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
         _expression.Text = expression;
-        _expression.AddHandler(InputElement.KeyDownEvent, (_, e) =>
+        AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
-            if (!e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return;
+            if (e.Source is TextBox ||
+                !e.KeyModifiers.HasFlag(KeyModifiers.Control) ||
+                e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return;
             if (e.Key == Key.Z)
             {
                 if (e.KeyModifiers.HasFlag(KeyModifiers.Shift)) _expression.Redo();
