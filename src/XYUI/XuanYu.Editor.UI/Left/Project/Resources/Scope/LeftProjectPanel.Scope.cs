@@ -66,10 +66,6 @@ internal sealed partial class LeftProjectPanel
         IncludeWorldSearch();
         ApplyGraphicsFilter();
         expandAll |= _resourceSearch.Trim().Length > 0;
-        if (_scope == ProjectResourceScope.All && expandAll && _resourceSearch.Trim().Length == 0)
-        {
-            expanded.Clear(); expanded.Add(snapshot.Path); expandAll = false;
-        }
         if (_scope == ProjectResourceScope.Workflow && _resourceSearch.Trim().Length == 0)
         {
             if (expandAll)
