@@ -2579,3 +2579,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 状态：源码施工完成，Release、Parser、XYT CPU、GUI 均待本地回归；尤其需验证 Ctrl+A、鼠标拖选可见性、KaiTi 字体实际回退和数学预览垂直空间。
 
 - 选区可见性补充：公共 EditorSourceCore 的选择边框从 null 改为主题 Accent，避免选区背景与当前行高亮背景过于接近，便于鼠标拖选时辨认范围。提交：`2a02f66b50696651ab31b0da19e32d4eff9e8656`。
+
+### FE-V2 G09｜选区高对比、算术运算符自动空格与数学字体修正（2026-12-30）
+
+- GUI 反馈：表达式选区与当前行高亮颜色接近，肉眼难以辨认；调整数学预览字体后仍像旧字体；用户提供目标参考图，要求经典衬线数学排版，变量字母斜体。
+- 选区：新增主题令牌 `EditorTheme.Selection`，浅色 `#B7D7FF`、深色 `#345D86`；公共 `EditorSourceCore` 选区改用该令牌，边框继续使用 Accent Pen。
+- 自动空格：在公式编辑器 AvaloniaEdit `TextEntering` 阶段处理单字符算术运算符 `+ - * / ^ %`。二元运算符输入时自动规范成两侧各一个空格；一元正负号（表达式开头、括号/逗号/运算符之后）保持紧贴操作数。会合并替换选区附近已有空白，避免重复空格；由原生 TextInput 执行插入，避免事后全量改写文档。
+- 数学字体：撤销不匹配的 KaiTi 方案，改用 `Cambria Math, STIX Two Math, DejaVu Serif` 回退链；变量标识符使用 Italic，数字、运算符和布尔字面量保持正体，接近用户参考图的经典数学排版。
+- 本轮提交：`016ee8a7d1d7307535bdfd9aa9a9160e9604a639`、`ee359ec39150ef1e4253b2346d13884570975e1c`、`48c1ef7de6ef99ead42bab37a7f316c04aa979ea`、`d6709ff11b3bf8c9d2b558292b2f02213ddfa06f`、`d43d4d7975b0b87c0a3f2ae26347ae353e2acdd6`。
+- 状态：源码施工完成；Release、Parser、XYT CPU 与 GUI 均待本地验收。重点验证选区颜色、算术自动空格、一元负号、撤销重做、字体实际回退。
