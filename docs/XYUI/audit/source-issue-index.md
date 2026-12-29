@@ -2588,3 +2588,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 数学字体：撤销不匹配的 KaiTi 方案，改用 `Cambria Math, STIX Two Math, DejaVu Serif` 回退链；变量标识符使用 Italic，数字、运算符和布尔字面量保持正体，接近用户参考图的经典数学排版。
 - 本轮提交：`016ee8a7d1d7307535bdfd9aa9a9160e9604a639`、`ee359ec39150ef1e4253b2346d13884570975e1c`、`48c1ef7de6ef99ead42bab37a7f316c04aa979ea`、`d6709ff11b3bf8c9d2b558292b2f02213ddfa06f`、`d43d4d7975b0b87c0a3f2ae26347ae353e2acdd6`。
 - 状态：源码施工完成；Release、Parser、XYT CPU 与 GUI 均待本地验收。重点验证选区颜色、算术自动空格、一元负号、撤销重做、字体实际回退。
+
+#### G09 GUI 验收结论与后续范围补充（2026-12-30）
+
+- 用户已确认通过：文本选区颜色可辨识；输入 `width+3` 后自动整理为 `width + 3`；数学预览字体呈现目标衬线/变量斜体效果。
+- 当前实现范围仍为算术运算符 `+ - * / ^ %`，不得将本次验收解释为全部运算符已覆盖。
+- 后续格式化能力扩展要求：覆盖 Parser 支持的全部运算符，包括比较与逻辑运算符；按语法上下文区分一元/二元形式，保留括号、函数参数分隔符及表达式语义。此项列为后续工作，不在本次 G09 验收范围内。
+- G09 本轮 GUI 项目验收：选区视觉、算术运算符自动空格、数学预览字体 PASS。完整 G09 其他测试项及 Release/Parser/XYT CPU 仍按各自证据独立记录。
