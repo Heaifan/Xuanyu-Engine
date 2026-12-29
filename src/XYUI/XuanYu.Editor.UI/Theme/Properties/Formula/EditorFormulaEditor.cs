@@ -102,9 +102,9 @@ internal sealed partial class EditorFormulaEditor : UserControl
     }
 
     private static bool IsOperatorPair(char first, char second) =>
-        second == '=' && first is '>' or '<' or '=' or '!' ||
-        second == '&' && first == '&' ||
-        second == '|' && first == '|';
+        (second == '=' && first is ('>' or '<' or '=' or '!')) ||
+        (second == '&' && first == '&') ||
+        (second == '|' && first == '|');
 
     private static bool IsPrefixOperator(char value) =>
         value is '(' or ',' or '+' or '-' or '*' or '/' or '%' or '^' or
