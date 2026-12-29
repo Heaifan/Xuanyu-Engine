@@ -26,7 +26,7 @@ internal sealed partial class EditorSourceCore : TextEditor
         LineNumbersMargin = new Thickness(4, 0, 4, 0);
         TextArea.SelectionBrush = EditorTheme.AccentSoft;
         TextArea.SelectionForeground = EditorTheme.TextMain;
-        TextArea.SelectionBorder = null;
+        TextArea.SelectionBorder = EditorTheme.Accent;
         TextArea.SelectionCornerRadius = 2;
         SearchResultsBrush = EditorTheme.Pressed;
         WordWrap = true;
