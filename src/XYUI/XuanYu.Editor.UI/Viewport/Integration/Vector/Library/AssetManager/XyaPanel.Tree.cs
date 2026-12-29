@@ -20,7 +20,7 @@ internal sealed partial class XyaPanel
         if(!folders.Contains(_folder) && !(_builtins is not null && _folder==BuiltinFolder))
             _folder=VectorAssetLibrary.Elements;
         var expanded=_nodes.Where(p=>p.Value.IsExpanded).Select(p=>p.Key).ToHashSet();
-        if(_nodes.Count==0) { expanded.Add(VectorAssetLibrary.Elements); expanded.Add(VectorAssetLibrary.Composites); }
+        if(_nodes.Count==0) expanded.UnionWith(folders);
         _buildingTree=true;
         try
         {
