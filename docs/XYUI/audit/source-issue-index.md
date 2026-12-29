@@ -2551,3 +2551,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 不改变补全候选计算、变量插入、Parser、拖拽定位算法或撤销历史。
 - 源码提交：`0b7bfc15256cce8600cfaa07ab41219274efe9ea`。
 - 状态：源码施工完成；需 GUI 验证候选出现/消失时编辑器高度恒定，并回归实时光标跟随。
+
+### FE-V2 G07-R04-B03｜拖拽实时光标与布局稳定性 GUI 验收（2026-12-29）
+
+- 用户确认本轮 GUI 验收通过。
+- 验收结论：拖拽插入光标可见性恢复；自动补全候选出现/消失不再改变表达式编辑器高度；布局稳定性修复 PASS。
+- 对应源码提交：`a2352a8c1b399f3fd2e68e2b4a035e4aacb2373a`、`554cebcdc3ba22704280c8daa5bfe8c0c441ed4b`、`0b7bfc15256cce8600cfaa07ab41219274efe9ea`。
+- GUI 验收日期：2026-12-29，用户确认 PASS。
+- G07-R04-B03 关闭；后续继续 B04-B08 撤销重做、双击/选区替换及联动回归，不启动 G08。
