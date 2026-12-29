@@ -18,6 +18,7 @@ internal sealed partial class EditorFormulaEditor
         _expression.Document.Replace(offset, 0, value);
         _expression.Focus();
         _expression.CaretOffset = offset + value.Length;
+        _expression.TextArea.Caret.Show();
     }
 
     private void WireVariableCard(Button button, Border frame, string name, VariableSelection selection)
@@ -71,8 +72,18 @@ internal sealed partial class EditorFormulaEditor
                 _expression.Focus();
             }
 
-            if (dragged && GetExpressionOffset(e) is int offset)
-                _expression.CaretOffset = offset;
+            if (dragged)
+            {
+                if (GetExpressionOffset(e) is int offset)
+                {
+                    _expression.CaretOffset = offset;
+                    _expression.TextArea.Caret.Show();
+                }
+                else
+                {
+                    _expression.TextArea.Caret.Hide();
+                }
+            }
 
             e.Handled = true;
         }, RoutingStrategies.Tunnel);
@@ -108,6 +119,7 @@ internal sealed partial class EditorFormulaEditor
         {
             pointer = null;
             dragged = false;
+            _expression.TextArea.Caret.Hide();
             Paint();
         };
         button.PointerEntered += (_, _) => Paint();
