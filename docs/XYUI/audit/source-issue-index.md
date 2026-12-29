@@ -2468,3 +2468,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 未修改 Parser、业务协议、资产协议、公共 EditorSourceCore 或变量插入逻辑。
 - 源码施工提交：`55b70f4801f3f1868f999df4d0ddb422d0396a9e`。
 - 当前状态：源码施工完成，等待本地 Release 与 GUI 回归；不代表 Ctrl+Z/重做验收已经通过。
+
+### FE-V2 G07-R04-B｜撤销快捷键焦点范围修正（2026-12-29）
+
+- 用户 GUI 回归确认：上一版 Ctrl+Z 仅在表达式编辑器获得焦点后生效；变量卡片获得焦点时不生效。
+- 根因：快捷键隧道路由处理器挂载在 `_expression` 子控件上，变量卡片的 KeyDown 路由不经过该子控件。
+- 将处理器提升至 `EditorFormulaEditor` UserControl 根容器，使表达式编辑器、变量卡片及公式工作区其他非文本输入区域共享表达式文档的 Undo/Redo 历史。
+- 对普通 `TextBox` 输入源（如变量搜索框）跳过接管，保留其自身文本编辑撤销行为。
+- 快捷键仍直接调用原生 `_expression.Undo()` / `Redo()`；不创建第二套历史，不改公共编辑器、Parser、业务协议或资产协议。
+- 源码施工提交：`5a61dcbe2fa4110be28a96a03cc244cc6f1d931b`。
+- 状态：源码施工完成，需本地验证变量卡片焦点、表达式焦点及搜索框焦点三种情况；GUI 尚未通过。
