@@ -2567,3 +2567,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - GUI 验收：PASS（用户确认）。
 - G08 阶段关闭，进入 G09 数学预览与实时试算深化。
 - 本次验收没有新增 Parser、Release 或 XYT CPU 通过声明。
+
+### FE-V2 G09｜表达式选择与数学预览可读性整改（2026-12-29）
+
+- 用户 GUI 验收发现表达式编辑器 Ctrl+A 全选与鼠标拖动选区体验异常；源码审计确认公式编辑器仅显式路由 Ctrl+Z/Ctrl+Y，没有显式处理 Ctrl+A。新增在表达式编辑器拥有键盘焦点时执行 `SelectAll()`，搜索等 TextBox 焦点不受影响。
+- 公共 EditorSourceCore 的选择前景原先为 null，可能导致浅色选择背景与当前行底色难以区分；改为明确使用主题正文前景色，保留原生 AvaloniaEdit 鼠标选区行为。
+- 数学预览底部 Grid 原固定 80 DIP，增加至 104 DIP；数学预览默认字号由 18 降至 16。
+- 新增跨平台字体回退：KaiTi、Kaiti SC、Noto Serif CJK SC、DejaVu Serif；数学预览文字与根号采用该字体族。目标为古典楷体/衬线风格，具体平台实际命中字体需 GUI 验收。
+- Boolean 试算提示：用户测试在数值输出的 `area` 公式中输入 `width > height`，当前类型校验按设计拒绝 bool 结果；需要在 `IsBoolean=true` 的布尔输出公式中验收，不绕过输出类型约束。
+- 源码提交序列：`6b86003b704bf3cc36d2b2bb4fcf12f4a93f0e56`、`97c04310e57921921fc2da3c6bedac2bbac2c42c`、`86dc914b41bfaac22b095f8a86493669d1bb39e9`、`f45998eeac44d7a9528b3e031b6b65c2248a4b3a`、`9bc7ff5644d9f61bf22f2ba6ffd9badefefb2d1b`。
+- 状态：源码施工完成，Release、Parser、XYT CPU、GUI 均待本地回归；尤其需验证 Ctrl+A、鼠标拖选可见性、KaiTi 字体实际回退和数学预览垂直空间。
