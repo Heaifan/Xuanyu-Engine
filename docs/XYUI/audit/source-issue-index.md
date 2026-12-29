@@ -2524,3 +2524,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 双击、Enter、普通 Insert、Parser、业务协议、资产协议及公共编辑器内核均未修改。
 - 源码提交：`eb672a3ad78e1598d795511c8d6908efc44741a1`。
 - 状态：源码施工完成；Release、Parser、XYT CPU 与 GUI B02 回归待用户本地验证，不提前标记 PASS。
+
+### FE-V2 G07-R04-B03｜变量拖拽实时插入光标（2026-12-29）
+
+- 用户批准采用原生编辑器光标实时跟随鼠标的交互方案。
+- 在变量卡片拖拽超过既有 5 DIP 阈值后，将表达式编辑器聚焦；拖动过程中持续将 TextView 局部坐标转换为文档 offset，并更新 `_expression.CaretOffset`，使原生插入光标跟随鼠标移动。
+- 松开时重新按最终释放坐标计算 offset，并沿用既有 `InsertAt(name, offset)` 写入，确保预览光标位置与实际插入位置一致。
+- 鼠标离开 TextView 有效区域时不更新预览位置；松开在无效区域不插入。
+- 不改双击/Enter 插入、Parser、业务协议、资产协议、撤销历史机制或公共编辑器内核。
+- 源码提交：`a2352a8c1b399f3fd2e68e2b4a035e4aacb2373a`。
+- 状态：源码施工完成；需 GUI 验证原生光标是否在拖拽时可见、连续移动跟随、离开区域隐藏/不插入、释放位置与实际插入位置一致，以及撤销重做回归。
