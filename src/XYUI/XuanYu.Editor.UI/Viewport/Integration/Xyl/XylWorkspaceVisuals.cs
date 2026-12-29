@@ -30,8 +30,9 @@ internal static partial class XylWorkspaceVisuals
     {
         var grid = new Grid { ColumnDefinitions = new("18,*,Auto"), ColumnSpacing = EditorSpacing.Md, Margin = new Thickness(EditorSpacing.Md, EditorSpacing.Xs) };
         Put(grid, LeftSvgIcon.Create(icon, 16), 0);
-        Put(grid, new TextBlock { Text = title, Foreground = EditorTheme.TextMain, FontSize = 13,
-            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center }, 1);
+        var caption = new TextBlock { Text = title, Foreground = EditorTheme.TextMain, FontSize = EditorFontStyles.Body,
+            FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        ToolTip.SetTip(caption, title); Put(grid, caption, 1);
         if (action is not null) Put(grid, action, 2);
         return new Border { Background = EditorTheme.PanelHeaderBg, Child = grid, BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(0, 0, 0, 1) };
@@ -76,6 +77,19 @@ internal static partial class XylWorkspaceVisuals
     internal static TextBlock TableCaption(string text) => new() { Text = text,
         Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs), Foreground = EditorTheme.TextMain,
         VerticalAlignment = VerticalAlignment.Center };
+
+    // Static semantic palettes reuse these mutable brushes across live theme changes.
+    internal static IBrush ThemeBrush(string light, string dark)
+    {
+        var background = (SolidColorBrush)EditorTheme.PanelBg;
+        var lightColor = Color.Parse(light); var darkColor = Color.Parse(dark);
+        var brush = new SolidColorBrush(background.Color.R < 128 ? darkColor : lightColor);
+        background.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == SolidColorBrush.ColorProperty) brush.Color = background.Color.R < 128 ? darkColor : lightColor;
+        };
+        return brush;
+    }
 
     private static void Put(Grid grid, Control child, int column)
     { Grid.SetColumn(child, column); grid.Children.Add(child); }

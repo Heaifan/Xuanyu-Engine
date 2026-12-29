@@ -32,7 +32,6 @@ internal sealed partial class XylMathPanel
         _mathViewMode = mode;
         XylWorkspaceVisuals.ApplyEditorLayout(this, mode, !_mathInspectorCollapsed, _mathRightWidth);
         for (int i = 0; i < _mathViewButtons.Length; i++) TopToolRow.Paint(_mathViewButtons[i], i == mode);
-        UpdateMathInspector();
     }
     private void ToggleMathInspector()
     {

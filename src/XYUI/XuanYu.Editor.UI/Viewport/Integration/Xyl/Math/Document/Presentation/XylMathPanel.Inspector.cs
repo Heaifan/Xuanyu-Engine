@@ -28,13 +28,15 @@ internal sealed partial class XylMathPanel
             (input ? "输入参数" : "自由公式 / 模型调用") + " · " + (row.IsBoolean ? "boolean" : "float64"),
             nameColor: XylExperimentPalette.Model.Accent));
         var value = new TextBox { Text = row.Expression, AcceptsReturn = !input, TextWrapping = TextWrapping.Wrap };
+        var boolean = new CheckBox { IsChecked = bool.TryParse(row.Expression, out bool selected) && selected };
+        string ReadValue() => input && row.IsBoolean ? (boolean.IsChecked == true ? "true" : "false") : value.Text ?? "";
         var unit = new TextBox { Text = row.Unit };
         var description = new TextBox { Text = row.Description, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
         void Commit()
         {
             if ((_source.Text ?? "") != _snapshot || _invalid || _formDraft)
                 throw new InvalidOperationException("请先确认模型草稿。");
-            row.EditInspector(value.Text ?? "", unit.Text ?? "", description.Text ?? "");
+            row.EditInspector(ReadValue(), unit.Text ?? "", description.Text ?? "");
         }
         foreach (var field in new[] { value, unit, description })
             field.KeyDown += (_, e) =>
@@ -43,13 +45,19 @@ internal sealed partial class XylMathPanel
                 Run(Commit); e.Handled = true;
             };
         _commitInspector = Commit;
-        _inspectorPending = () => value.Text != row.Expression || unit.Text != row.Unit || description.Text != row.Description;
+        _inspectorPending = () => ReadValue() != row.Expression || unit.Text != row.Unit || description.Text != row.Description;
+        Control valueField = input
+            ? row.IsBoolean ? boolean : EditorNumericSteps.Typed(value, "Float64", row.Unit, null)
+            : value;
+        var valueRow = EditorInspectorRows.Create(input ? "默认值" : "表达式", labelWidth: 48);
+        EditorPropertyChoices.Place(valueRow, valueField, 1);
+        var unitRow = EditorInspectorRows.Create("单位", labelWidth: 48);
+        EditorPropertyChoices.Place(unitRow, unit, 1);
+        var descriptionRow = EditorInspectorRows.Create("说明", labelWidth: 48);
+        EditorPropertyChoices.Place(descriptionRow, description, 1);
         var fields = new StackPanel { Spacing = EditorSpacing.InspectorRowGap, Children =
         {
-            new TextBlock { Text = input ? "默认值" : "表达式" },
-            input && !row.IsBoolean ? EditorNumericSteps.Typed(value, "Float64", row.Unit, null) : value,
-            new TextBlock { Text = "单位" }, unit, new TextBlock { Text = "说明" }, description,
-            GraphButton("确认修改", Commit)
+            valueRow, unitRow, descriptionRow, GraphButton("确认修改", Commit)
         }};
         if (!input) fields.Children.Add(GraphButton("公式编辑器", () => EditFormula(row)));
         fields.Children.Add(GraphButton("单位选择", () => EditUnit(row)));

@@ -18,42 +18,39 @@ internal sealed partial class XysPanel
         var main = Section("结构 / 数据编辑", center);
         var inspector = Section("属性检查器", EditorInspectorStyles.Scroll(_inspector));
         var inspectorSplit = Split(GridResizeDirection.Columns);
-        var editing = new Grid { ColumnDefinitions = new("*,6,240") };
-        editing.ColumnDefinitions[2].MinWidth = 220;
-        Place(editing, main, 0); Place(editing, inspectorSplit, 0, 1); Place(editing, inspector, 0, 2);
-        Place(columns, editing, 0, 2);
+        Place(columns, main, 0, 2);
+        Place(columns, inspectorSplit, 0, 5); Place(columns, inspector, 0, 6);
         var sourceSplit = Split(GridResizeDirection.Columns);
         var source = Section("JSON 源码 · 当前文档", BuildSource());
         Place(columns, sourceSplit, 0, 3); Place(columns, source, 0, 4);
         var left = columns.Children.OfType<Control>().Single(c => Grid.GetColumn(c) == 0);
         var leftSplit = columns.Children.OfType<Control>().Single(c => Grid.GetColumn(c) == 1);
-        Control[] panels = [left, leftSplit, editing, sourceSplit, source];
+        Control[] panels = [left, leftSplit, main, sourceSplit, source];
         var widths = columns.ColumnDefinitions.Select(c => c.Width).ToArray();
         var minimums = columns.ColumnDefinitions.Select(c => c.MinWidth).ToArray();
         var buttons = new Button[3]; int mode = 1;
         bool inspectorVisible = true;
-        GridLength inspectorWidth = editing.ColumnDefinitions[2].Width;
-        GridLength mainWidth = editing.ColumnDefinitions[0].Width;
+        GridLength inspectorWidth = columns.ColumnDefinitions[6].Width;
         void UpdateInspector()
         {
             bool selected = _resource.Length > 0;
-            if (selected != inspectorVisible)
+            bool visible = selected && mode != 2;
+            if (visible != inspectorVisible)
             {
-                var c = editing.ColumnDefinitions;
-                if (!selected) { inspectorWidth = c[2].Width; mainWidth = c[0].Width; }
-                c[0].Width = selected ? mainWidth : new GridLength(1, GridUnitType.Star);
-                c[1].Width = new GridLength(selected ? 6 : 0);
-                c[2].MinWidth = selected ? 220 : 0;
-                c[2].Width = selected ? inspectorWidth : new GridLength(0);
-                inspectorVisible = selected;
+                var c = columns.ColumnDefinitions;
+                if (!visible) inspectorWidth = c[6].Width;
+                c[5].Width = new GridLength(visible ? 6 : 0);
+                c[6].MinWidth = visible ? 220 : 0;
+                c[6].Width = visible ? inspectorWidth : new GridLength(0);
+                inspectorVisible = visible;
             }
-            inspector.IsVisible = inspectorSplit.IsVisible = selected;
+            inspector.IsVisible = inspectorSplit.IsVisible = visible;
             rows.IsVisible = selected; _emptyWorkspace.IsVisible = !selected;
         }
         void SetMode(int value)
         {
             if (value == mode) return;
-            if (mode == 1) for (int i = 0; i < widths.Length; i++) widths[i] = columns.ColumnDefinitions[i].Width;
+            if (mode == 1) for (int i = 0; i < panels.Length; i++) widths[i] = columns.ColumnDefinitions[i].Width;
             mode = value;
             for (int i = 0; i < panels.Length; i++)
             {

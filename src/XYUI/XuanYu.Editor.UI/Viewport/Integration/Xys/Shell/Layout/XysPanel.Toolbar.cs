@@ -53,18 +53,18 @@ internal sealed partial class XysPanel
     private Control BuildFileCommands()
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
-        void Add(string tip, string geometry, Action action)
+        void Add(string tip, string label, string geometry, Action action)
         {
             var button = Command("", action, tip);
-            EditorToolStyles.Configure(button, tip, geometry, toolbar: true);
+            EditorToolStyles.Configure(button, tip, geometry, label, toolbar: true);
             bar.Children.Add(button);
         }
-        Add("打开 JSON", EditorIconPaths.Open, () => _ = OpenAsync());
-        Add("保存 Ctrl+S", EditorIconPaths.Save, () => _ = SaveAsync(false));
-        Add("另存为", EditorIconPaths.SaveAs, () => _ = SaveAsync(true));
-        Add("批量导入", EditorIconPaths.Import, ShowImport);
-        Add("撤销 Ctrl+Z", EditorIconPaths.Undo, () => History(false));
-        Add("重做 Ctrl+Y", EditorIconPaths.Redo, () => History(true));
+        Add("打开 JSON", "打开", EditorIconPaths.Open, () => _ = OpenAsync());
+        Add("保存 Ctrl+S", "保存", EditorIconPaths.Save, () => _ = SaveAsync(false));
+        Add("另存为", "另存为", EditorIconPaths.SaveAs, () => _ = SaveAsync(true));
+        Add("批量导入", "导入", EditorIconPaths.Import, ShowImport);
+        Add("撤销 Ctrl+Z", "撤销", EditorIconPaths.Undo, () => History(false));
+        Add("重做 Ctrl+Y", "重做", EditorIconPaths.Redo, () => History(true));
         return bar;
     }
     private Control BuildSource() => _source.BuildView(_sourceFeedback, _sourcePosition, () => Run(() => { if (FlushSource()) SyncSource(); }),

@@ -35,7 +35,7 @@ internal sealed partial class XylEditRow
         try
         {
             _value.Text = value; _unit.Text = unit; _description.Text = description;
-            if (!_output && IsBoolean) _booleanValue.SelectedIndex = bool.Parse(value) ? 1 : 0;
+            if (!_output && IsBoolean) _booleanValue.IsChecked = bool.Parse(value);
         }
         finally { _changingType = false; }
         _changed();
