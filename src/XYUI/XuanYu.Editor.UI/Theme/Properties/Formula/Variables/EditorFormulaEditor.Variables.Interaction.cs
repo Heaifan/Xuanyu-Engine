@@ -26,6 +26,18 @@ internal sealed partial class EditorFormulaEditor
         IPointer? pointer = null;
         Point start = default;
         bool dragged = false;
+        var textView = _expression.TextArea.TextView;
+
+        int? GetExpressionOffset(PointerEventArgs e)
+        {
+            Point point = e.GetPosition(textView);
+            if (!new Rect(textView.Bounds.Size).Contains(point) ||
+                textView.GetPosition(point) is not { } position)
+                return null;
+
+            var line = _expression.Document.GetLineByNumber(position.Line);
+            return Math.Clamp(line.Offset + position.Column - 1, line.Offset, line.EndOffset);
+        }
 
         void Paint()
         {
@@ -53,7 +65,15 @@ internal sealed partial class EditorFormulaEditor
         {
             if (pointer != e.Pointer) return;
             var delta = e.GetPosition(button) - start;
-            if (!dragged && delta.X * delta.X + delta.Y * delta.Y >= 25) dragged = true;
+            if (!dragged && delta.X * delta.X + delta.Y * delta.Y >= 25)
+            {
+                dragged = true;
+                _expression.Focus();
+            }
+
+            if (dragged && GetExpressionOffset(e) is int offset)
+                _expression.CaretOffset = offset;
+
             e.Handled = true;
         }, RoutingStrategies.Tunnel);
         button.AddHandler(InputElement.PointerReleasedEvent, (_, e) =>
@@ -61,21 +81,13 @@ internal sealed partial class EditorFormulaEditor
             if (pointer != e.Pointer) return;
             bool wasDragged = dragged;
             bool doubleClick = clickCount >= 2;
-            Point expressionPoint = e.GetPosition(_expression);
+            int? dropOffset = wasDragged ? GetExpressionOffset(e) : null;
             pointer.Capture(null);
             pointer = null;
             dragged = false;
-            if (wasDragged)
+            if (dropOffset is int offset)
             {
-                var textView = _expression.TextArea.TextView;
-                Point dropPoint = e.GetPosition(textView);
-                if (new Rect(textView.Bounds.Size).Contains(dropPoint) &&
-                    textView.GetPosition(dropPoint) is { } textPosition)
-                {
-                    var line = _expression.Document.GetLineByNumber(textPosition.Line);
-                    int offset = Math.Clamp(line.Offset + textPosition.Column - 1, line.Offset, line.EndOffset);
-                    InsertAt(name, offset);
-                }
+                InsertAt(name, offset);
             }
             else if (doubleClick)
             {
