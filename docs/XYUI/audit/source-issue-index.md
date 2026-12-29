@@ -2542,3 +2542,12 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 使用 AvaloniaEdit 原生 Caret.Adorner，不引入自绘假光标或新 UI 依赖。
 - 源码提交：`554cebcdc3ba22704280c8daa5bfe8c0c441ed4b`。
 - 状态：源码施工完成，需 GUI 确认拖拽过程中的光标确实可见并实时移动；Release 与其他回归待执行。
+
+### FE-V2 G07-R04-B03｜自动补全行高度稳定性修复（2026-12-29）
+
+- 用户 GUI 对比两张截图发现：自动补全候选（如 `height`）出现时，表达式编辑器可用高度发生变化；候选消失时高度恢复，造成布局跳变，并影响拖拽光标定位稳定性。
+- 根因：`EditorFormulaEditor.Layout.cs` 中建议区位于 Grid 的 Auto 行，ScrollViewer 仅设置 MaxHeight=34；候选为空时内容期望高度收缩，候选出现时该行扩张，从而挤压表达式编辑器的星号行高度。
+- 修复：将建议区 ScrollViewer 高度固定为 34 DIP（Height/MinHeight/MaxHeight），禁用垂直滚动条。候选为空时保留空白槽位，候选出现时只在固定槽位内显示，不再改变表达式编辑器行高。
+- 不改变补全候选计算、变量插入、Parser、拖拽定位算法或撤销历史。
+- 源码提交：`0b7bfc15256cce8600cfaa07ab41219274efe9ea`。
+- 状态：源码施工完成；需 GUI 验证候选出现/消失时编辑器高度恒定，并回归实时光标跟随。
