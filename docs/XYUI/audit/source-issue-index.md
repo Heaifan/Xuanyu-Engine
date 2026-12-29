@@ -2506,3 +2506,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
   - XYL/XYS 共用资源树：`fb118757f9c00133f370c8c34db85b6313159b43`
   - XYV 资产管理器：`e4b6202e47c5625e0a93453d058b90fc78cfa003`
 - 当前状态：源码施工完成，等待 Release 与各子系统 GUI 验收；尚未宣称跨子系统 GUI 全部通过。
+
+### XYUI 资源浏览器｜跨子系统默认展开 GUI 验收（2026-12-29）
+
+- 用户已确认跨子系统资源浏览器默认全部展开整改 GUI 验收通过。
+- 验收覆盖通用资源浏览器与 XYL/XYS 共用树、XYV 资产管理器；用户确认当前行为符合要求。
+- 本阶段资源浏览器默认展开整改关闭；不再扩大本项范围。
+- 源码提交：`ade8bdd28ae18df9b6ea242f3ea84f49a11b3c00`、`fb118757f9c00133f370c8c34db85b6313159b43`、`e4b6202e47c5625e0a93453d058b90fc78cfa003`。
+- GUI 验收结论：PASS（用户确认，2026-12-29）。
