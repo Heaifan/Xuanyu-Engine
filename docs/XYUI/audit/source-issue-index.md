@@ -2559,3 +2559,11 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 对应源码提交：`a2352a8c1b399f3fd2e68e2b4a035e4aacb2373a`、`554cebcdc3ba22704280c8daa5bfe8c0c441ed4b`、`0b7bfc15256cce8600cfaa07ab41219274efe9ea`。
 - GUI 验收日期：2026-12-29，用户确认 PASS。
 - G07-R04-B03 关闭；后续继续 B04-B08 撤销重做、双击/选区替换及联动回归，不启动 G08。
+
+### FE-V2 G08｜高级源码与诊断模式 GUI 验收（2026-12-29）
+
+- 用户正式确认 G08 GUI 验收通过。
+- 截图证据覆盖：错误表达式 `width * height*@` 的源码同步、错误位置与非法字符诊断、数学预览错误态；修正为 `width * height*2` 后源码、诊断、数学预览及实时试算同步恢复。
+- GUI 验收：PASS（用户确认）。
+- G08 阶段关闭，进入 G09 数学预览与实时试算深化。
+- 本次验收没有新增 Parser、Release 或 XYT CPU 通过声明。
