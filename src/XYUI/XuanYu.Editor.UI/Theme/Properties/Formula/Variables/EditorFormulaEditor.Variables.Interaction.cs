@@ -13,6 +13,13 @@ internal sealed partial class EditorFormulaEditor
         public List<Action> Painters { get; } = new();
     }
 
+    private void InsertAt(string value, int offset)
+    {
+        _expression.Document.Replace(offset, 0, value);
+        _expression.Focus();
+        _expression.CaretOffset = offset + value.Length;
+    }
+
     private void WireVariableCard(Button button, Border frame, string name, VariableSelection selection)
     {
         int clickCount = 0;
@@ -60,10 +67,14 @@ internal sealed partial class EditorFormulaEditor
             dragged = false;
             if (wasDragged)
             {
-                if (new Rect(_expression.Bounds.Size).Contains(expressionPoint))
+                var textView = _expression.TextArea.TextView;
+                Point dropPoint = e.GetPosition(textView);
+                if (new Rect(textView.Bounds.Size).Contains(dropPoint) &&
+                    textView.GetPosition(dropPoint) is { } textPosition)
                 {
-                    _expression.Focus();
-                    Insert(name);
+                    var line = _expression.Document.GetLineByNumber(textPosition.Line);
+                    int offset = Math.Clamp(line.Offset + textPosition.Column - 1, line.Offset, line.EndOffset);
+                    InsertAt(name, offset);
                 }
             }
             else if (doubleClick)
