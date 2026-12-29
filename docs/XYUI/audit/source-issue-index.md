@@ -2514,3 +2514,13 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 本阶段资源浏览器默认展开整改关闭；不再扩大本项范围。
 - 源码提交：`ade8bdd28ae18df9b6ea242f3ea84f49a11b3c00`、`fb118757f9c00133f370c8c34db85b6313159b43`、`e4b6202e47c5625e0a93453d058b90fc78cfa003`。
 - GUI 验收结论：PASS（用户确认，2026-12-29）。
+
+### FE-V2 G07-R04-B02｜变量拖拽插入位置修复（2026-12-29）
+
+- 用户 GUI 回归发现变量卡片拖入表达式只能落在首尾，无法按鼠标释放位置插入。
+- 根因：原 PointerReleased 仅判断释放点是否落在整个 `_expression` 控件范围内，随后调用 `Insert(name)`；该方法使用编辑器原有 CaretOffset，而不是拖拽释放点，因此不会命中表达式内部目标位置。
+- 修复：将释放点转换为 `TextArea.TextView` 局部坐标，通过 AvaloniaEdit `TextView.GetPosition()` 命中文本位置，再映射为当前文档行的 offset；新增 `InsertAt(name, offset)` 通过原生 Document.Replace 写入，并恢复编辑器焦点与光标位置。
+- 拖拽目标范围收窄为实际文本视图，不再把工具栏、状态栏等外围区域误判为可插入区域。
+- 双击、Enter、普通 Insert、Parser、业务协议、资产协议及公共编辑器内核均未修改。
+- 源码提交：`eb672a3ad78e1598d795511c8d6908efc44741a1`。
+- 状态：源码施工完成；Release、Parser、XYT CPU 与 GUI B02 回归待用户本地验证，不提前标记 PASS。
