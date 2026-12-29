@@ -12,6 +12,8 @@ internal sealed partial class EditorFormulaEditor
 {
     private Button BuildVariableCard(string name, VariableSelection selection)
     {
+        string type = TypeOf(name);
+        bool available = type is "数值" or "布尔";
         var frame = new Border
         {
             Background = EditorTheme.PanelBg,
@@ -20,26 +22,43 @@ internal sealed partial class EditorFormulaEditor
             CornerRadius = EditorControlStyles.RadiusCompact,
             Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Xs)
         };
-        var columns = new Grid { ColumnDefinitions = new("*,64,64"), ColumnSpacing = EditorSpacing.Sm };
+        var columns = new Grid { ColumnDefinitions = new("*,56,72"), ColumnSpacing = EditorSpacing.Sm };
         EditorPropertyChoices.Place(columns, new TextBlock
         {
             Text = name,
             Foreground = EditorTheme.TextMain,
+            FontWeight = FontWeight.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis
         }, 0);
-        EditorPropertyChoices.Place(columns, new TextBlock
+
+        var typeBadge = new Border
         {
-            Text = TypeOf(name),
-            Foreground = EditorTheme.TextSub,
-            VerticalAlignment = VerticalAlignment.Center
-        }, 1);
+            Background = available ? EditorTheme.AccentSoft : EditorTheme.PanelHeaderBg,
+            CornerRadius = EditorControlStyles.RadiusCompact,
+            Padding = new Thickness(EditorSpacing.Xs, EditorSpacing.Micro),
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock
+            {
+                Text = type,
+                Foreground = available ? EditorButtonPalette.SelectedForeground : EditorTheme.TextSub,
+                FontSize = EditorFontStyles.Caption,
+                FontWeight = FontWeight.SemiBold,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            }
+        };
+        EditorPropertyChoices.Place(columns, typeBadge, 1);
         EditorPropertyChoices.Place(columns, new TextBlock
         {
             Text = ValueOf(name),
-            Foreground = EditorTheme.TextSub,
+            Foreground = available ? EditorTheme.TextMain : EditorTheme.TextSub,
+            FontFamily = EditorFontStyles.Code,
+            FontSize = EditorFontStyles.Caption,
             VerticalAlignment = VerticalAlignment.Center,
-            TextAlignment = TextAlignment.Right
+            TextAlignment = TextAlignment.Right,
+            TextTrimming = TextTrimming.CharacterEllipsis
         }, 2);
 
         frame.Child = columns;
@@ -47,8 +66,8 @@ internal sealed partial class EditorFormulaEditor
         {
             Content = frame,
             Padding = new Thickness(0),
-            Height = 34,
-            MinHeight = 34,
+            Height = 44,
+            MinHeight = 44,
             VerticalContentAlignment = VerticalAlignment.Stretch,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
