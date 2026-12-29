@@ -164,8 +164,35 @@ internal sealed partial class EditorFormulaEditor : UserControl
         string source = _expression.Text ?? "";
         int start = _expression.SelectionLength > 0 ? _expression.SelectionStart : _expression.CaretOffset;
         int length = _expression.SelectionLength;
-        _expression.Document.Replace(start, length, value);
-        int next = start + (caret ?? value.Length); _expression.Focus();
+        string inserted = value;
+        int nextOffset = caret ?? value.Length;
+
+        if (IsFormulaOperator(value))
+        {
+            int previous = start - 1;
+            while (previous >= 0 && char.IsWhiteSpace(source[previous])) previous--;
+            bool unary = value is "!" or "+" or "-" &&
+                (previous < 0 || IsPrefixOperator(source[previous]));
+
+            if (!unary)
+            {
+                int left = start;
+                int right = start + length;
+                while (left > 0 && char.IsWhiteSpace(source[left - 1])) left--;
+                while (right < source.Length && char.IsWhiteSpace(source[right])) right++;
+                start = left;
+                length = right - left;
+                inserted = $" {value} ";
+                nextOffset = inserted.Length;
+            }
+        }
+
+        _expression.Document.Replace(start, length, inserted);
+        int next = start + nextOffset; _expression.Focus();
         _expression.CaretOffset = next;
     }
+
+    private static bool IsFormulaOperator(string value) =>
+        value is "+" or "-" or "*" or "/" or "%" or "^" or
+            ">" or ">=" or "<" or "<=" or "==" or "!=" or "&&" or "||" or "!";
 }
