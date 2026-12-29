@@ -2444,3 +2444,18 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
   - `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Sections/EditorFormulaEditor.Variables.cs`
 - 本轮未修改 Parser、XylExpression、XylFormulaCatalog、业务协议、资产协议或公共源码编辑器内核。
 - GitHub 直接施工已提交；Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收仍待本地执行，不以源码提交提前标记 PASS。
+
+
+### FE-V2 G07-R04-A｜变量卡片视觉实现（2026-12-29）
+
+- 用户批准 R04-A V1 变量卡片视觉提案后，完成最小范围源码实现。
+- 变量卡片由原 34 DIP 调整为 44 DIP，名称提升为半粗体主信息；类型改为主题令牌驱动的轻量标签；当前值使用代码字体、右对齐并支持截断。
+- 数值/布尔变量使用 AccentSoft 与 SelectedForeground 表达已知类型；待运行变量使用 PanelHeaderBg 与 TextSub，仍保留“待运行/待计算”真实状态，不伪造类型或数值。
+- 卡片列宽统一为名称自适应、类型 56 DIP、当前值 72 DIP；表头同步列宽；卡片纵向间距调整为公共 Sm 间距。
+- 选中/悬停交互继续复用既有 WireVariableCard，不改变 PointerCapture、双击、拖拽、键盘插入和 Insert(name) 行为。
+- 修改文件：
+  - `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Variables/EditorFormulaEditor.Variables.Card.cs`
+  - `src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/Variables/EditorFormulaEditor.Variables.Layout.cs`
+- 未修改 Parser、XylExpression、变量来源、业务协议、资产协议、公共源码编辑器及全局主题资源。
+- GitHub 源码施工提交：`7fcd76416a4881461f10c6898919539765062a84`、`5e5267845d27168f967b4d77eb3d11ea15f0d5d4`。
+- 当前状态仅为源码施工完成；Release、5+100、SRP、XYT CPU、Native Parser、run 与 GUI 验收均未据此宣称通过。
