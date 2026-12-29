@@ -56,7 +56,14 @@ internal sealed partial class EditorFormulaEditor
         sourceView.HorizontalAlignment = HorizontalAlignment.Stretch;
         sourceView.VerticalAlignment = VerticalAlignment.Stretch;
         EditorPropertyChoices.Place(editor, sourceView, 0, 1);
-        EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions, MaxHeight = 34 }, 0, 2);
+        EditorPropertyChoices.Place(editor, new ScrollViewer
+        {
+            Content = _suggestions,
+            Height = 34,
+            MinHeight = 34,
+            MaxHeight = 34,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
+        }, 0, 2);
         var tools = BuildTools();
         EditorPropertyChoices.Place(editor, tools, 0, 3);
         return editor;
