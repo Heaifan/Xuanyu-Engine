@@ -24,7 +24,7 @@ internal sealed partial class EditorSourceCore : TextEditor
         ShowLineNumbers = showLineNumbers;
         LineNumbersForeground = EditorTheme.TextMuted;
         LineNumbersMargin = new Thickness(4, 0, 4, 0);
-        TextArea.SelectionBrush = EditorTheme.AccentSoft;
+        TextArea.SelectionBrush = EditorTheme.Selection;
         TextArea.SelectionForeground = EditorTheme.TextMain;
         TextArea.SelectionBorder = new Avalonia.Media.Pen(EditorTheme.Accent);
         TextArea.SelectionCornerRadius = 2;
