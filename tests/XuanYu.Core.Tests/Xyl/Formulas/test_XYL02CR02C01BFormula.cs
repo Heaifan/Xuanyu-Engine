@@ -35,7 +35,15 @@ public sealed class test_XYL02CR02C01BFormula
     {
         foreach (var function in XylFormulaCatalog.Functions)
         {
-            string args = function.Name == "if" ? "true, 1, 0" : string.Join(",", Enumerable.Repeat("1", function.Arity));
+            string args = function.Name switch
+            {
+                "if" => "true, 1, 0",
+                "log" => "2, 2",
+                "inverseLerp" => "0, 2, 1",
+                "wrap" or "uniformPdf" or "uniformCdf" => "2, 0, 4",
+                "normalQuantile" => "0.5, 0, 1",
+                _ => string.Join(",", Enumerable.Repeat("1", function.Arity))
+            };
             string source = $"{function.Name}({args})";
             Assert.False(XylExpression.Parse(source).Evaluate().IsBoolean);
             Assert.NotNull(XylMathPreview.Parse(source));
