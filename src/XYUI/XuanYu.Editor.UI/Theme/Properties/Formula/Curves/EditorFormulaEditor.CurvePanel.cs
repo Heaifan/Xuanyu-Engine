@@ -14,6 +14,7 @@ internal sealed partial class EditorFormulaEditor
     private readonly ContentControl _curveView = new();
     private readonly TextBlock _curveStatus = new() { Foreground = EditorTheme.TextSub, FontSize = EditorFontStyles.Caption };
     private bool _updatingCurveSelection;
+    private bool _curvePreviewEnabled;
     private string? _curveSelectedName;
 
     private Control BuildCurvePanel()
@@ -39,6 +40,7 @@ internal sealed partial class EditorFormulaEditor
 
     private void RefreshCurve()
     {
+        if (!_curvePreviewEnabled) return;
         string source = _expression.Text ?? "";
         try
         {
