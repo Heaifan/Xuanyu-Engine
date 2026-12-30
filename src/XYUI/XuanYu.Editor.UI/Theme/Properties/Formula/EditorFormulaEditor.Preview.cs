@@ -29,6 +29,7 @@ internal sealed partial class EditorFormulaEditor
         {
             curvePanel.IsVisible = !curvePanel.IsVisible;
             _curvePreviewEnabled = curvePanel.IsVisible;
+            if (_curvePreviewEnabled) RefreshCurve();
             bottom.ColumnDefinitions[2].Width = curvePanel.IsVisible
                 ? new GridLength(1.4, GridUnitType.Star) : new GridLength(0);
             curveToggle.Content = curvePanel.IsVisible ? "隐藏曲线" : "显示曲线";
