@@ -46,6 +46,10 @@ public static class XylFormulaCatalog
         new("wrap", "周期函数", "wrap(x, min, max)", "区间循环", 3),
         new("sigmoid", "连续模型", "sigmoid(x)", "逻辑 S 曲线", 1),
         new("step", "连续模型", "step(edge, x)", "阶跃函数", 2),
+        new("exponentialPdf", "概率与组合", "exponentialPdf(x, lambda)", "指数概率密度", 2),
+        new("exponentialCdf", "概率与组合", "exponentialCdf(x, lambda)", "指数累积分布", 2),
+        new("uniformPdf", "概率与组合", "uniformPdf(x, a, b)", "均匀概率密度", 3),
+        new("uniformCdf", "概率与组合", "uniformCdf(x, a, b)", "均匀累积分布", 3),
         new("if", "逻辑", "if(condition, a, b)", "仅计算被选中的分支", 3)
     ]);
     private static readonly Dictionary<string, XylFormulaFunction> ByName = Functions.ToDictionary(f => f.Name, StringComparer.Ordinal);

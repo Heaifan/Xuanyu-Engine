@@ -1,6 +1,6 @@
 namespace XuanYu.Core.Xyl;
 
-internal static class XylFunctions
+internal static partial class XylFunctions
 {
     public static XylValue Evaluate(XylCall call, XylEvaluator evaluator)
     {
@@ -63,6 +63,10 @@ internal static class XylFunctions
         "wrap" => b < c ? b + Mod(a - b, c - b, call.Position) : throw new XylException("wrap 的上限必须大于下限。", call.Position),
         "sigmoid" => 1 / (1 + Math.Exp(-a)),
         "step" => b < a ? 0 : 1,
+        "exponentialPdf" => Exponential(a, b, false, call.Position),
+        "exponentialCdf" => Exponential(a, b, true, call.Position),
+        "uniformPdf" => Uniform(a, b, c, false, call.Position),
+        "uniformCdf" => Uniform(a, b, c, true, call.Position),
         _ => throw new InvalidOperationException("未知 XYL 数学函数。")
     };
 
