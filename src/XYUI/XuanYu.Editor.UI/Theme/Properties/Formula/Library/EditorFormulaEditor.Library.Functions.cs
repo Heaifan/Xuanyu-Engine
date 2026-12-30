@@ -12,6 +12,7 @@ internal sealed partial class EditorFormulaEditor
     private readonly StackPanel _libraryRows = new();
     private readonly TextBox _librarySearch = new() { PlaceholderText = "搜索函数名称或说明" };
     private readonly TextBlock _libraryCount = new() { Foreground = EditorTheme.TextSub };
+    private bool _showFunctionCurves;
     private string _selectedCategory = "全部";
 
     private Grid BuildFunctionLibrary()
@@ -38,9 +39,19 @@ internal sealed partial class EditorFormulaEditor
             Padding = new Thickness(EditorSpacing.Sm),
             Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数分类"), _categoryButtons } }
         };
+        var curveToggle = EditorPropertyChoices.Button("曲线预览", "按需显示函数卡片曲线", () =>
+        {
+            _showFunctionCurves = !_showFunctionCurves;
+            RefreshLibrary();
+        });
+        curveToggle.Padding = new Thickness(6, 2);
+        curveToggle.Height = 24;
+        var countHeader = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs };
+        EditorPropertyChoices.Place(countHeader, _libraryCount, 0);
+        EditorPropertyChoices.Place(countHeader, curveToggle, 1);
         var list = new Grid { RowDefinitions = new("Auto,Auto,*,Auto"), RowSpacing = EditorSpacing.Sm, MinHeight = 0, ClipToBounds = true };
         EditorPropertyChoices.Place(list, _librarySearch, 0);
-        EditorPropertyChoices.Place(list, _libraryCount, 0, 1);
+        EditorPropertyChoices.Place(list, countHeader, 0, 1);
         EditorPropertyChoices.Place(list, BuildLibraryScrollHost(), 0, 2);
         EditorPropertyChoices.Place(list, new TextBlock
         {
