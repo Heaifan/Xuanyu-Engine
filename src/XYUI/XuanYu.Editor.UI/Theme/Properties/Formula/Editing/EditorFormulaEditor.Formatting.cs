@@ -52,9 +52,8 @@ internal sealed partial class EditorFormulaEditor
         {
             int exponent = i + 1;
             if (exponent < source.Length && source[exponent] is '+' or '-') exponent++;
-            int digits = exponent;
             while (exponent < source.Length && char.IsAsciiDigit(source[exponent])) exponent++;
-            if (exponent > digits) i = exponent;
+            i = exponent;
         }
         return i;
     }
