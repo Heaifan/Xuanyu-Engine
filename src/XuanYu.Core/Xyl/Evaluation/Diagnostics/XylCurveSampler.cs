@@ -11,7 +11,7 @@ public static class XylCurveSampler
         ArgumentNullException.ThrowIfNull(expression);
         ArgumentNullException.ThrowIfNull(variables);
         ArgumentException.ThrowIfNullOrWhiteSpace(variableName);
-        if (!double.IsFinite(minimum) || !double.IsFinite(maximum) || minimum >= maximum)
+        if (!double.IsFinite(minimum) || !double.IsFinite(maximum) || minimum >= maximum || !double.IsFinite(maximum - minimum))
             throw new ArgumentOutOfRangeException(nameof(minimum), "曲线扫描范围必须是有限且递增的区间。");
         if (sampleCount is < 2 or > 4096)
             throw new ArgumentOutOfRangeException(nameof(sampleCount), "曲线采样数量必须位于 2 到 4096 之间。");
