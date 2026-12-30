@@ -11,6 +11,7 @@ internal static partial class XylFunctions
     }
     private static double NormalCdf(double z)
     {
+        if (z == 0) return 0.5;
         double t=1/(1+.2316419*Math.Abs(z)),d=.3989422804014327*Math.Exp(-z*z/2);
         double tail=d*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
         return z>=0?1-tail:tail;
