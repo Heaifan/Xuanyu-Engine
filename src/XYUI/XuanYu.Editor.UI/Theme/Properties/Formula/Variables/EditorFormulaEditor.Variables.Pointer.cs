@@ -7,8 +7,9 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor
 {
-    private void WireVariableCardPointer(Button button, string name, Action paint)
+    private void WireVariableCardPointer(Button button, string name, Action paint, Action onDoubleClick)
     {
+        int clickCount = 0;
         IPointer? pointer = null;
         Point start = default;
         bool dragged = false;
@@ -30,6 +31,7 @@ internal sealed partial class EditorFormulaEditor
             if (!e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) return;
             button.Focus();
             pointer = e.Pointer;
+            clickCount = e.ClickCount;
             start = e.GetPosition(button);
             dragged = false;
             pointer.Capture(button);
@@ -65,10 +67,12 @@ internal sealed partial class EditorFormulaEditor
         {
             if (pointer != e.Pointer) return;
             int? dropOffset = dragged ? GetExpressionOffset(e) : null;
+            bool doubleClick = clickCount >= 2;
             pointer.Capture(null);
             pointer = null;
             dragged = false;
             if (dropOffset is int offset) InsertAt(name, offset);
+            else if (doubleClick) onDoubleClick();
             paint();
             e.Handled = true;
         }, RoutingStrategies.Tunnel);
