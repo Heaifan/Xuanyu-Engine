@@ -20,7 +20,7 @@ internal sealed partial class EditorFormulaEditor
             Content = _preview, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         }, 0, 1);
-        var trial = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Sm, MinHeight = 0 };
+        var trial = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         var header = new Grid { ColumnDefinitions = new("*,Auto") };
         EditorPropertyChoices.Place(header, SectionLabel("实时试算"), 0);
         EditorPropertyChoices.Place(header, EditorPropertyChoices.Button("检查 / 试算",
