@@ -67,6 +67,9 @@ internal static partial class XylFunctions
         "exponentialCdf" => Exponential(a, b, true, call.Position),
         "uniformPdf" => Uniform(a, b, c, false, call.Position),
         "uniformCdf" => Uniform(a, b, c, true, call.Position),
+        "factorial" => Factorial(a, call.Position),
+        "permutation" => Combinatorial(a, b, false, call.Position),
+        "combination" => Combinatorial(a, b, true, call.Position),
         _ => throw new InvalidOperationException("未知 XYL 数学函数。")
     };
 

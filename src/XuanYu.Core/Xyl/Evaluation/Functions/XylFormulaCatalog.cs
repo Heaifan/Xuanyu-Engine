@@ -50,6 +50,9 @@ public static class XylFormulaCatalog
         new("exponentialCdf", "概率与组合", "exponentialCdf(x, lambda)", "指数累积分布", 2),
         new("uniformPdf", "概率与组合", "uniformPdf(x, a, b)", "均匀概率密度", 3),
         new("uniformCdf", "概率与组合", "uniformCdf(x, a, b)", "均匀累积分布", 3),
+        new("factorial", "概率与组合", "factorial(n)", "阶乘", 1),
+        new("permutation", "概率与组合", "permutation(n, k)", "排列数", 2),
+        new("combination", "概率与组合", "combination(n, k)", "组合数", 2),
         new("if", "逻辑", "if(condition, a, b)", "仅计算被选中的分支", 3)
     ]);
     private static readonly Dictionary<string, XylFormulaFunction> ByName = Functions.ToDictionary(f => f.Name, StringComparer.Ordinal);
