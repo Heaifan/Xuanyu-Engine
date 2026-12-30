@@ -27,8 +27,8 @@ internal sealed partial class EditorFormulaEditor
             if (value == ')') { result.Append(value); i++; unaryPosition = false; continue; }
             int operatorStart = i;
             string op = ReadOperator(source, ref i);
-            if (op.Length == 0) { result.Append(value); i = operatorStart + 1; unaryPosition = false; continue; }
-            if (op == "!" || (op is "+" or "-" && unaryPosition))
+            if (op.Length == 0) { result.Append(value); i = operatorStart + 1; unaryPosition = value == '!' ; continue; }
+            if (op == "!" || ((op == "+" || op == "-") && unaryPosition))
             {
                 result.Append(op); unaryPosition = true; continue;
             }
