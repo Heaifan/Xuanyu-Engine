@@ -42,6 +42,7 @@ internal sealed partial class EditorFormulaEditor
         var curveToggle = EditorPropertyChoices.Button("曲线预览", "按需显示函数卡片曲线", () =>
         {
             _showFunctionCurves = !_showFunctionCurves;
+            curveToggle.Content = _showFunctionCurves ? "曲线预览（开）" : "曲线预览";
             RefreshLibrary();
         });
         curveToggle.Padding = new Thickness(6, 2);
