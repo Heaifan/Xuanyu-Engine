@@ -10,7 +10,7 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildPreviewPanel()
     {
-        var bottom = new Grid { ColumnDefinitions = new("1*,1*,1.4*"),
+        var bottom = new Grid { ColumnDefinitions = new("1*,1*,0"),
             ColumnSpacing = EditorSpacing.Sm, MinWidth = 0 };
         _preview.HorizontalContentAlignment = HorizontalAlignment.Center;
         _preview.VerticalContentAlignment = VerticalAlignment.Center;
@@ -20,10 +20,21 @@ internal sealed partial class EditorFormulaEditor
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, 0, 1);
         var trial = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
-        var header = new Grid { ColumnDefinitions = new("*,Auto") };
+        var header = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Xs };
         EditorPropertyChoices.Place(header, SectionLabel("实时试算"), 0);
+        var curvePanel = BuildCurvePanel();
+        curvePanel.IsVisible = false;
+        var curveToggle = EditorPropertyChoices.Button("显示曲线", "按需显示变量曲线预览", () => { });
+        curveToggle.Click += (_, _) =>
+        {
+            curvePanel.IsVisible = !curvePanel.IsVisible;
+            bottom.ColumnDefinitions[2].Width = curvePanel.IsVisible
+                ? new GridLength(1.4, GridUnitType.Star) : new GridLength(0);
+            curveToggle.Content = curvePanel.IsVisible ? "隐藏曲线" : "显示曲线";
+        };
+        EditorPropertyChoices.Place(header, curveToggle, 1);
         EditorPropertyChoices.Place(header, EditorPropertyChoices.Button("检查 / 试算",
-            _deferMissingValues ? "检查变量引用，已有值时试算" : "使用当前模型试算", Preview), 1);
+            _deferMissingValues ? "检查变量引用，已有值时试算" : "使用当前模型试算", Preview), 2);
         var result = new Border { Background = EditorTheme.PanelHeaderBg,
             CornerRadius = EditorControlStyles.RadiusCompact, Padding = new Thickness(EditorSpacing.Sm), Child = _feedback };
         _feedback.FontSize = EditorFontStyles.Body;
@@ -32,7 +43,7 @@ internal sealed partial class EditorFormulaEditor
         EditorPropertyChoices.Place(trial, new ScrollViewer { Content = result }, 0, 1);
         EditorPropertyChoices.Place(bottom, PanelFrame(math), 0);
         EditorPropertyChoices.Place(bottom, PanelFrame(trial), 1);
-        EditorPropertyChoices.Place(bottom, BuildCurvePanel(), 2);
+        EditorPropertyChoices.Place(bottom, curvePanel, 2);
         return bottom;
     }
 
