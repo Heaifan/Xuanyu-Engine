@@ -28,21 +28,15 @@ internal sealed partial class EditorFormulaEditor
         var editor = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         var header = new Grid { ColumnDefinitions = new("*,Auto,Auto"), ColumnSpacing = EditorSpacing.Md };
         EditorPropertyChoices.Place(header, SectionLabel("表达式编辑"), 0);
-        var output = new Border
-        {
-            Background = EditorTheme.AccentSoft,
-            VerticalAlignment = VerticalAlignment.Center,
-            CornerRadius = EditorControlStyles.RadiusCompact,
+        var output = new Border { Background = EditorTheme.AccentSoft,
+            VerticalAlignment = VerticalAlignment.Center, CornerRadius = EditorControlStyles.RadiusCompact,
             Padding = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro),
             Child = new TextBlock
             {
                 Text = _boolean switch { true => "布尔输出", false => "数值输出", _ => "自动判断" },
-                Foreground = EditorButtonPalette.SelectedForeground,
-                FontFamily = EditorFontStyles.Ui,
-                FontSize = EditorFontStyles.Caption,
-                FontWeight = FontWeight.SemiBold
-            }
-        };
+                Foreground = EditorButtonPalette.SelectedForeground, FontFamily = EditorFontStyles.Ui,
+                FontSize = EditorFontStyles.Caption, FontWeight = FontWeight.SemiBold
+            } };
         EditorPropertyChoices.Place(header, output, 1);
         _windowActions.VerticalAlignment = VerticalAlignment.Center;
         EditorPropertyChoices.Place(header, _windowActions, 2);
@@ -58,18 +52,12 @@ internal sealed partial class EditorFormulaEditor
         sourceView.HorizontalAlignment = HorizontalAlignment.Stretch;
         sourceView.VerticalAlignment = VerticalAlignment.Stretch;
         EditorPropertyChoices.Place(editor, sourceView, 0, 1);
-        EditorPropertyChoices.Place(editor, new ScrollViewer
-        {
-            Content = _suggestions,
-            Height = 34,
-            MinHeight = 34,
-            MaxHeight = 34,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
-        }, 0, 2);
+        EditorPropertyChoices.Place(editor, new ScrollViewer { Content = _suggestions,
+            Height = 34, MinHeight = 34, MaxHeight = 34,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }, 0, 2);
         var tools = BuildTools();
         editor.SizeChanged += (_, _) => tools.MaxHeight = Math.Max(48, editor.Bounds.Height * 0.42);
         EditorPropertyChoices.Place(editor, tools, 0, 3);
         return editor;
     }
-
 }

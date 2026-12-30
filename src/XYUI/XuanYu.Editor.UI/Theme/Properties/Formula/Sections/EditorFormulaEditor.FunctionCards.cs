@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
+using XuanYu.Core.Xyl;
 
 namespace XuanYu.Editor.UI;
 
@@ -14,47 +15,28 @@ internal sealed partial class EditorFormulaEditor
 
     private Button BuildFunctionCard(string name, string signature, string description, string category)
     {
-        var title = new TextBlock
-        {
-            Text = signature, FontWeight = Avalonia.Media.FontWeight.SemiBold,
-            FontSize = 14, TextWrapping = TextWrapping.Wrap
-        };
+        var title = new TextBlock { Text = signature, FontWeight = FontWeight.SemiBold,
+            FontSize = 14, TextWrapping = TextWrapping.Wrap };
         var details = new StackPanel { Spacing = 2 };
         details.Children.Add(title);
-        details.Children.Add(new TextBlock
-        {
-            Text = description, FontSize = EditorFontStyles.Caption,
-            Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap
-        });
-        var tag = new TextBlock
-        {
-            Text = category, FontSize = EditorFontStyles.Caption,
-            Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center
-        };
-        var insert = new Border
-        {
-            Background = EditorTheme.AccentSoft, CornerRadius = new CornerRadius(4),
-            Padding = new Thickness(5, 4),
-            Child = new TextBlock { Text = "插入", Foreground = EditorButtonPalette.SelectedForeground,
-                FontSize = EditorFontStyles.Caption }
-        };
-        var action = new Grid { VerticalAlignment = VerticalAlignment.Center, Children = { tag, insert } };
+        details.Children.Add(new TextBlock { Text = description, FontSize = EditorFontStyles.Caption,
+            Foreground = EditorTheme.TextSub, TextWrapping = TextWrapping.Wrap });
+        var tag = new TextBlock { Text = category, FontSize = EditorFontStyles.Caption,
+            Foreground = EditorTheme.TextSub, VerticalAlignment = VerticalAlignment.Center };
+        var insert = new Border { Background = EditorTheme.AccentSoft, CornerRadius = new CornerRadius(4),
+            Padding = new Thickness(5, 4), Child = new TextBlock { Text = "插入",
+                Foreground = EditorButtonPalette.SelectedForeground, FontSize = EditorFontStyles.Caption } };
+        var actions = new StackPanel { Spacing = 2, Width = 88, HorizontalAlignment = HorizontalAlignment.Center,
+            Children = { XylFormulaCurveView.ForFunction(XylFormulaCatalog.Functions.First(f => f.Name == name)), tag, insert } };
         var body = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         EditorPropertyChoices.Place(body, details, 0);
-        EditorPropertyChoices.Place(body, action, 1);
-        var frame = new Border
-        {
-            Child = body, CornerRadius = new CornerRadius(6),
-            BorderThickness = new Thickness(1), Padding = new Thickness(8, 6)
-        };
-        var button = new Button
-        {
-            Padding = new Thickness(0), MinHeight = 52,
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+        EditorPropertyChoices.Place(body, actions, 1);
+        var frame = new Border { Child = body, CornerRadius = new CornerRadius(6),
+            BorderThickness = new Thickness(1), Padding = new Thickness(8, 6) };
+        var button = new Button { Padding = new Thickness(0), MinHeight = 52,
+            HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Margin = new Thickness(0, 0, 0, EditorSpacing.Xs),
-            Template = new FuncControlTemplate<Button>((_, _) => frame)
-        };
+            Template = new FuncControlTemplate<Button>((_, _) => frame) };
         void Refresh()
         {
             bool active = button.IsPointerOver || button.IsFocused || _selectedFunction == name;

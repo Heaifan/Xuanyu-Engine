@@ -15,19 +15,23 @@ internal sealed partial class EditorFormulaEditor
             Error(error, source);
             _advancedSource.Text = source;
             _advancedDiagnostics.Text = _feedback.Text;
+            RefreshCurve();
             return;
         }
         try
         {
             if (_deferMissingValues && AwaitRuntimeValues(source)) return;
             var result = _evaluate is null ? XylExpression.Parse(source).Evaluate(_variables) : _evaluate(source);
-            if (_boolean is bool expected && result.IsBoolean != expected) throw new XylException("计算结果与输出类型不匹配。", -1);
-            _feedback.Text = "试算结果：" + (result.IsBoolean ? (result.AsBoolean() ? "true" : "false") : result.AsNumber().ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+            if (_boolean is bool expected && result.IsBoolean != expected)
+                throw new XylException("计算结果与输出类型不匹配。", -1);
+            _feedback.Text = "试算结果：" + (result.IsBoolean ? (result.AsBoolean() ? "true" : "false")
+                : result.AsNumber().ToString("R", System.Globalization.CultureInfo.InvariantCulture));
             _feedback.Foreground = EditorTheme.TextMain;
         }
         catch (XylException error) { Error(error, source); }
         catch (XylModelException error) { _feedback.Text = error.Message; _feedback.Foreground = EditorTheme.Error; }
         finally { _advancedSource.Text = source; _advancedDiagnostics.Text = _feedback.Text; }
+        RefreshCurve();
     }
     private bool AwaitRuntimeValues(string source)
     {
