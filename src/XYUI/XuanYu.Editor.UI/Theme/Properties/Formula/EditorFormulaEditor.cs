@@ -35,6 +35,7 @@ internal sealed partial class EditorFormulaEditor : UserControl
         VerticalAlignment = VerticalContentAlignment = VerticalAlignment.Stretch;
         _expression.Text = expression;
         _expression.TextArea.TextEntering += (_, e) => FormatOperatorInput(e);
+        _expression.TextArea.TextPasted += (_, _) => FormatPastedExpression();
         AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
             if (TryDeleteOperator(e)) return;
