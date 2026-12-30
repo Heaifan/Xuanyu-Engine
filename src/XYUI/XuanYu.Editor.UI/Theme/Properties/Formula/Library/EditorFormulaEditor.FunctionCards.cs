@@ -26,18 +26,8 @@ internal sealed partial class EditorFormulaEditor
         var insert = new Border { Background = EditorTheme.AccentSoft, CornerRadius = new CornerRadius(4),
             Padding = new Thickness(5, 4), Child = new TextBlock { Text = "插入",
                 Foreground = EditorButtonPalette.SelectedForeground, FontSize = EditorFontStyles.Caption } };
-        var actions = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
-        if (_showFunctionCurves)
-        {
-            var curve = XylFormulaCurveView.ForFunction(XylFormulaCatalog.Functions.First(f => f.Name == name));
-            curve.Width = 48;
-            curve.Height = 20;
-            curve.MinWidth = 0;
-            curve.MinHeight = 0;
-            actions.Children.Add(curve);
-        }
-        actions.Children.Add(tag);
-        actions.Children.Add(insert);
+        var actions = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center,
+            Children = { tag, insert } };
         var body = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         EditorPropertyChoices.Place(body, details, 0);
         EditorPropertyChoices.Place(body, actions, 1);
@@ -56,7 +46,27 @@ internal sealed partial class EditorFormulaEditor
             insert.IsVisible = active;
             tag.IsVisible = !active;
         }
-        button.PointerEntered += (_, _) => Refresh();
+        ToolTip.SetPlacement(button, PlacementMode.Right);
+        ToolTip.SetShowDelay(button, 350);
+        button.PointerEntered += (_, _) =>
+        {
+            var curve = XylFormulaCurveView.ForFunction(XylFormulaCatalog.Functions.First(f => f.Name == name));
+            curve.Width = 184;
+            curve.Height = 64;
+            curve.MinWidth = 0;
+            curve.MinHeight = 0;
+            var preview = new StackPanel { Spacing = EditorSpacing.Xs, Width = 196 };
+            preview.Children.Add(new TextBlock { Text = signature, FontWeight = FontWeight.SemiBold,
+                Foreground = EditorTheme.TextMain, TextWrapping = TextWrapping.Wrap });
+            preview.Children.Add(curve);
+            preview.Children.Add(new TextBlock { Text = description, Foreground = EditorTheme.TextSub,
+                FontSize = EditorFontStyles.Caption, TextWrapping = TextWrapping.Wrap });
+            ToolTip.SetTip(button, new Border { Background = EditorTheme.PanelBg,
+                BorderBrush = EditorTheme.Border, BorderThickness = new Thickness(1),
+                CornerRadius = EditorControlStyles.Radius, Padding = new Thickness(EditorSpacing.Sm),
+                Child = preview });
+            Refresh();
+        };
         button.PointerExited += (_, _) => Refresh();
         button.GotFocus += (_, _) => Refresh();
         button.LostFocus += (_, _) => Refresh();
