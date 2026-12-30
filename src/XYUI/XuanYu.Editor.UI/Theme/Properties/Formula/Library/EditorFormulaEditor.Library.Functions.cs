@@ -39,12 +39,13 @@ internal sealed partial class EditorFormulaEditor
             Padding = new Thickness(EditorSpacing.Sm),
             Child = new StackPanel { Spacing = EditorSpacing.Sm, Children = { SectionLabel("函数分类"), _categoryButtons } }
         };
-        var curveToggle = EditorPropertyChoices.Button("曲线预览", "按需显示函数卡片曲线", () =>
+        var curveToggle = EditorPropertyChoices.Button("曲线预览", "按需显示函数卡片曲线", () => { });
+        curveToggle.Click += (_, _) =>
         {
             _showFunctionCurves = !_showFunctionCurves;
             curveToggle.Content = _showFunctionCurves ? "曲线预览（开）" : "曲线预览";
             RefreshLibrary();
-        });
+        };
         curveToggle.Padding = new Thickness(6, 2);
         curveToggle.Height = 24;
         var countHeader = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = EditorSpacing.Xs };
