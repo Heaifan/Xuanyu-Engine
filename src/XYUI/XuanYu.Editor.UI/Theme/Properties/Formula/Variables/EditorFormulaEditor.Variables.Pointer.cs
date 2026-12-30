@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class EditorFormulaEditor
 {
-    private void WireVariableCardPointer(Button button, string name, Action paint, Action onDoubleClick)
+    private void WireVariableCardPointer(Button button, string name, Action paint, Action onDoubleClick, Action onSelect)
     {
         int clickCount = 0;
         IPointer? pointer = null;
@@ -30,6 +30,7 @@ internal sealed partial class EditorFormulaEditor
         {
             if (!e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) return;
             button.Focus();
+            onSelect();
             pointer = e.Pointer;
             clickCount = e.ClickCount;
             start = e.GetPosition(button);
