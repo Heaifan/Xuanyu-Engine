@@ -26,8 +26,18 @@ internal sealed partial class EditorFormulaEditor
         var insert = new Border { Background = EditorTheme.AccentSoft, CornerRadius = new CornerRadius(4),
             Padding = new Thickness(5, 4), Child = new TextBlock { Text = "插入",
                 Foreground = EditorButtonPalette.SelectedForeground, FontSize = EditorFontStyles.Caption } };
-        var actions = new StackPanel { Spacing = 2, Width = 88, HorizontalAlignment = HorizontalAlignment.Center,
-            Children = { XylFormulaCurveView.ForFunction(XylFormulaCatalog.Functions.First(f => f.Name == name)), tag, insert } };
+        var actions = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
+        if (_showFunctionCurves)
+        {
+            var curve = XylFormulaCurveView.ForFunction(XylFormulaCatalog.Functions.First(f => f.Name == name));
+            curve.Width = 48;
+            curve.Height = 20;
+            curve.MinWidth = 0;
+            curve.MinHeight = 0;
+            actions.Children.Add(curve);
+        }
+        actions.Children.Add(tag);
+        actions.Children.Add(insert);
         var body = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         EditorPropertyChoices.Place(body, details, 0);
         EditorPropertyChoices.Place(body, actions, 1);
