@@ -16,7 +16,7 @@ public static class XylCurveSampler
         if (sampleCount is < 2 or > 4096)
             throw new ArgumentOutOfRangeException(nameof(sampleCount), "曲线采样数量必须位于 2 到 4096 之间。");
 
-        var values = new Dictionary<string, XylValue>(variables, StringComparer.Ordinal);
+        var values = variables.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         var samples = new XylCurveSample[sampleCount];
         double step = (maximum - minimum) / (sampleCount - 1);
         for (int i = 0; i < sampleCount; i++)

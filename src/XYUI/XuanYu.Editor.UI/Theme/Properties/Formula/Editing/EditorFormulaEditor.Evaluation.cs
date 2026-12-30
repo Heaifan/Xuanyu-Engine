@@ -20,7 +20,7 @@ internal sealed partial class EditorFormulaEditor
         }
         try
         {
-            if (_deferMissingValues && AwaitRuntimeValues(source)) return;
+            if (_deferMissingValues && AwaitRuntimeValues(source)) { RefreshCurve(); return; }
             var result = _evaluate is null ? XylExpression.Parse(source).Evaluate(_variables) : _evaluate(source);
             if (_boolean is bool expected && result.IsBoolean != expected)
                 throw new XylException("计算结果与输出类型不匹配。", -1);
