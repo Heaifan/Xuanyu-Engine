@@ -2631,3 +2631,8 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - InsertBar：内容驱动行高，折叠时隐藏外框；Preview：标题行间距统一 Xs。
 - 源码提交 15430f61e969117376b036a19459a9b43bd063ab、60c41af3933e2cb9b746300b03c61ee166afb715、d5421196a0af531d05a82bb81a831a590d244b64。文件75/59/53行。
 - Release、治理、Parser、XYT CPU、GUI 待验收；尤其检查最小窗口工具区滚动、初始预览高度、最大化及还原。未修改 Parser 或协议。
+
+#### G10 GUI 验收（2026-12-30）
+- 用户确认通过，截图支持默认窗口、最大化、运算符及高级模式布局。
+- 验收源码基线 ad957e1705a7f521c3197f4c3aff6151bc514033；独立自动化门禁日志仍待补齐。
+- 下一阶段拟开展公式函数库扩充设计，尚未授权 Parser 修改。
