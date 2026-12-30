@@ -27,6 +27,16 @@ public static class XylFormulaCatalog
         new("atan2", "三角", "atan2(y, x)", "两参数反正切", 2),
         new("degrees", "三角", "degrees(x)", "弧度转角度", 1),
         new("radians", "三角", "radians(x)", "角度转弧度", 1),
+        new("sign", "数值", "sign(x)", "符号", 1),
+        new("trunc", "数值", "trunc(x)", "向零取整", 1),
+        new("frac", "数值", "frac(x)", "非负小数部分", 1),
+        new("mod", "数值", "mod(x, m)", "非负数学模", 2),
+        new("log2", "指数对数", "log2(x)", "二进制对数", 1),
+        new("log", "指数对数", "log(x, b)", "指定底数对数", 2),
+        new("cbrt", "指数对数", "cbrt(x)", "立方根", 1),
+        new("sinh", "三角", "sinh(x)", "双曲正弦", 1),
+        new("cosh", "三角", "cosh(x)", "双曲余弦", 1),
+        new("tanh", "三角", "tanh(x)", "双曲正切", 1),
         new("if", "逻辑", "if(condition, a, b)", "仅计算被选中的分支", 3)
     ]);
     private static readonly Dictionary<string, XylFormulaFunction> ByName = Functions.ToDictionary(f => f.Name, StringComparer.Ordinal);

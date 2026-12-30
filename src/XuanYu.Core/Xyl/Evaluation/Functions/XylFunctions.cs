@@ -44,6 +44,23 @@ internal static class XylFunctions
         "degrees" => a * (180d / Math.PI),
         "radians" => a * (Math.PI / 180d),
         "lerp" => a * (1d - c) + b * c,
+        "sign" => Math.Sign(a),
+        "trunc" => Math.Truncate(a),
+        "frac" => a - Math.Floor(a),
+        "mod" => Mod(a, b, call.Position),
+        "log2" => Math.Log2(a),
+        "log" => a > 0 && b > 0 && b != 1 ? Math.Log(a, b) : throw new XylException("log 的真数和底数必须为正，且底数不能为 1。", call.Position),
+        "cbrt" => Math.Cbrt(a),
+        "sinh" => Math.Sinh(a),
+        "cosh" => Math.Cosh(a),
+        "tanh" => Math.Tanh(a),
         _ => throw new InvalidOperationException("未知 XYL 数学函数。")
     };
+
+    private static double Mod(double x, double m, int position)
+    {
+        if (m <= 0) throw new XylException("mod 的模数必须大于零。", position);
+        double remainder = x % m;
+        return remainder < 0 ? remainder + m : remainder;
+    }
 }

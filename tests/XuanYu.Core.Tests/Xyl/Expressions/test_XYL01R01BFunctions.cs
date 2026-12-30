@@ -38,6 +38,16 @@ public sealed class test_XYL01R01BFunctions
     [InlineData("lerp(10, 20, 1.5)", 25)]
     [InlineData("max(abs(-3), sqrt(16)) + 2^3", 12)]
     [InlineData("sin(radians(30))", 0.5)]
+    [InlineData("sign(-5)", -1)]
+    [InlineData("trunc(-2.8)", -2)]
+    [InlineData("frac(-2.75)", 0.25)]
+    [InlineData("mod(-7, 3)", 2)]
+    [InlineData("log2(8)", 3)]
+    [InlineData("log(81, 3)", 4)]
+    [InlineData("cbrt(-27)", -3)]
+    [InlineData("sinh(0)", 0)]
+    [InlineData("cosh(0)", 1)]
+    [InlineData("tanh(0)", 0)]
     public void NumericFunction(string source, double expected)
     {
         Assert.Equal(expected, XylExpression.Parse(source).Evaluate().AsNumber(), 12);
