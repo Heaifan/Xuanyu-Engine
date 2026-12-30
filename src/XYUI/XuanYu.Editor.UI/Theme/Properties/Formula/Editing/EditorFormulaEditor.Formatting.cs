@@ -72,7 +72,7 @@ internal sealed partial class EditorFormulaEditor
             index = second + 1;
             return string.Concat(first, source[second]);
         }
-        return "";
+        return first is '>' or '<' ? first.ToString() : "";
     }
 
     private static void AppendBinary(StringBuilder result, string op)
