@@ -2618,3 +2618,9 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 用户批准 A01–A03：Backspace/Delete 删除完整运算符及相邻空格，保留操作数分隔；选区及普通字符使用原生删除。
 - Formula/Editing 新增 Operators、Delete、Evaluation 三个 partial 文件；主文件接入无修饰键的删除事件，仅在表达式焦点内生效。Document.Replace 单次修改，待验证撤销及预览联动。
 - 源码提交 `df5b9e457c2aaa3857793cb5867a1186c452b880`；四个文件分别 76/90/47/48 行。Parser、协议未修改。Release、治理、XYT CPU、GUI 待验收。
+
+#### G09-R05 GUI 验收收官（2026-12-30）
+- 用户明确确认智能删除 GUI 验收通过，A01–A03 关闭。
+- 验收基线远端 HEAD：`79e8898d898bff2a66f98d62f3c1c3d1fc5c0ef4`。
+- Release、Parser、XYT CPU、全局治理未收到独立日志，不以 GUI 确认替代自动化门禁证据。
+- 下一阶段 G10 响应式布局与整体视觉回归，尚未启动。
