@@ -2624,3 +2624,10 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 验收基线远端 HEAD：`79e8898d898bff2a66f98d62f3c1c3d1fc5c0ef4`。
 - Release、Parser、XYT CPU、全局治理未收到独立日志，不以 GUI 确认替代自动化门禁证据。
 - 下一阶段 G10 响应式布局与整体视觉回归，尚未启动。
+
+### FE-V2 G10｜响应式布局（2026-12-30）
+- 用户批准 A01=A、A02=B、A03=B、A04=B、A05=A。
+- Layout：库宽 230–340 DIP；预览高度 clamp(104+(root height-550)*0.18,104,180)；表达式星号行、工具 Auto 行，工具高度上限为编辑区高度 42%（最低48 DIP）；建议词固定34 DIP。
+- InsertBar：内容驱动行高，折叠时隐藏外框；Preview：标题行间距统一 Xs。
+- 源码提交 15430f61e969117376b036a19459a9b43bd063ab、60c41af3933e2cb9b746300b03c61ee166afb715、d5421196a0af531d05a82bb81a831a590d244b64。文件75/59/53行。
+- Release、治理、Parser、XYT CPU、GUI 待验收；尤其检查最小窗口工具区滚动、初始预览高度、最大化及还原。未修改 Parser 或协议。
