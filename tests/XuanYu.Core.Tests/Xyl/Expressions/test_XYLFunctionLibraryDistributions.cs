@@ -6,6 +6,14 @@ namespace XuanYu.Core.Tests;
 
 public sealed class test_XYLFunctionLibraryDistributions
 {
+    [InlineData("normalPdf(0, 0, 1)", 0.3989422804014327)]
+    [InlineData("normalCdf(0, 0, 1)", 0.5)]
+    [InlineData("normalSf(0, 0, 1)", 0.5)]
+    [InlineData("normalQuantile(0.5, 0, 1)", 0)]
+    [InlineData("binomialPmf(2, 4, 0.5)", 0.375)]
+    [InlineData("binomialCdf(2, 4, 0.5)", 0.6875)]
+    [InlineData("poissonPmf(0, 2)", 0.1353352832366127)]
+    [InlineData("poissonCdf(1, 2)", 0.4060058497098381)]
     [Theory]
     [InlineData("exponentialPdf(0, 2)", 2)]
     [InlineData("exponentialPdf(-1, 2)", 0)]
@@ -30,6 +38,10 @@ public sealed class test_XYLFunctionLibraryDistributions
     }
 
     [Theory]
+    [InlineData("normalPdf(0, 0, 0)")]
+    [InlineData("normalQuantile(0, 0, 1)")]
+    [InlineData("binomialPmf(1, 4, 1.5)")]
+    [InlineData("poissonPmf(1.5, 2)")]
     [InlineData("exponentialPdf(1, 0)")]
     [InlineData("exponentialCdf(1, -1)")]
     [InlineData("uniformPdf(1, 2, 2)")]

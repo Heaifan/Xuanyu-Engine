@@ -53,6 +53,14 @@ public static class XylFormulaCatalog
         new("factorial", "概率与组合", "factorial(n)", "阶乘", 1),
         new("permutation", "概率与组合", "permutation(n, k)", "排列数", 2),
         new("combination", "概率与组合", "combination(n, k)", "组合数", 2),
+        new("normalPdf", "概率与组合", "normalPdf(x, mean, sigma)", "正态概率密度", 3),
+        new("normalCdf", "概率与组合", "normalCdf(x, mean, sigma)", "正态累积分布", 3),
+        new("normalSf", "概率与组合", "normalSf(x, mean, sigma)", "正态生存函数", 3),
+        new("normalQuantile", "概率与组合", "normalQuantile(p, mean, sigma)", "正态分位数", 3),
+        new("binomialPmf", "概率与组合", "binomialPmf(k, n, p)", "二项概率质量", 3),
+        new("binomialCdf", "概率与组合", "binomialCdf(k, n, p)", "二项累积分布", 3),
+        new("poissonPmf", "概率与组合", "poissonPmf(k, lambda)", "泊松概率质量", 2),
+        new("poissonCdf", "概率与组合", "poissonCdf(k, lambda)", "泊松累积分布", 2),
         new("if", "逻辑", "if(condition, a, b)", "仅计算被选中的分支", 3)
     ]);
     private static readonly Dictionary<string, XylFormulaFunction> ByName = Functions.ToDictionary(f => f.Name, StringComparer.Ordinal);

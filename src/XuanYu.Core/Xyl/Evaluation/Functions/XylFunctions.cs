@@ -1,5 +1,4 @@
 namespace XuanYu.Core.Xyl;
-
 internal static partial class XylFunctions
 {
     public static XylValue Evaluate(XylCall call, XylEvaluator evaluator)
@@ -12,13 +11,11 @@ internal static partial class XylFunctions
         double result = Calculate(call, a, b, c);
         return XylValue.NumberAt(result, call.Position);
     }
-
     internal static void RequireArity(XylCall call, int count)
     {
         if (call.Arguments.Count != count)
             throw new XylException($"函数 {call.Name} 需要 {count} 个参数。", call.Position);
     }
-
     internal static double Calculate(XylCall call, double a, double b, double c) => call.Name switch
     {
         "abs" => Math.Abs(a),
@@ -70,22 +67,27 @@ internal static partial class XylFunctions
         "factorial" => Factorial(a, call.Position),
         "permutation" => Combinatorial(a, b, false, call.Position),
         "combination" => Combinatorial(a, b, true, call.Position),
+        "normalPdf" => Normal(a, b, c, 0, call.Position),
+        "normalCdf" => Normal(a, b, c, 1, call.Position),
+        "normalSf" => Normal(a, b, c, 2, call.Position),
+        "normalQuantile" => Normal(a, b, c, 3, call.Position),
+        "binomialPmf" => Binomial(a, b, c, false, call.Position),
+        "binomialCdf" => Binomial(a, b, c, true, call.Position),
+        "poissonPmf" => Poisson(a, b, false, call.Position),
+        "poissonCdf" => Poisson(a, b, true, call.Position),
         _ => throw new InvalidOperationException("未知 XYL 数学函数。")
     };
-
     private static double Mod(double x, double m, int position)
     {
         if (m <= 0) throw new XylException("mod 的模数必须大于零。", position);
         double remainder = x % m;
         return remainder < 0 ? remainder + m : remainder;
     }
-
     private static double Smooth(double x, bool quintic)
     {
         x = Math.Clamp(x, 0, 1);
         return quintic ? x * x * x * (x * (6 * x - 15) + 10) : x * x * (3 - 2 * x);
     }
-
     private static double PingPong(double x, double length, int position)
     {
         if (length <= 0) throw new XylException("周期长度必须大于零。", position);
