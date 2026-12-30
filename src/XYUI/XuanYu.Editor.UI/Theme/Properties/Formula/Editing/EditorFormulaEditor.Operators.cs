@@ -51,7 +51,7 @@ internal sealed partial class EditorFormulaEditor
         value is '+' or '-' or '*' or '/' or '%' or '^' or '>' or '<' or '=' or '!' or '&' or '|';
 
     private static bool IsOperatorPair(char first, char second) =>
-        (second == '=' && first is '>' or '<' or '=' or '!') ||
+        (second == '=' && first is ('>' or '<' or '=' or '!')) ||
         (second == '&' && first == '&') ||
         (second == '|' && first == '|');
 
