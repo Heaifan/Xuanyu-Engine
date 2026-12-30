@@ -48,6 +48,15 @@ public sealed class test_XYL01R01BFunctions
     [InlineData("sinh(0)", 0)]
     [InlineData("cosh(0)", 1)]
     [InlineData("tanh(0)", 0)]
+    [InlineData("inverseLerp(10, 20, 25)", 1.5)]
+    [InlineData("saturate(2)", 1)]
+    [InlineData("smoothstep(0.25)", 0.15625)]
+    [InlineData("smootherstep(0.25)", 0.103515625)]
+    [InlineData("repeat(-1, 4)", 3)]
+    [InlineData("pingpong(5, 3)", 1)]
+    [InlineData("wrap(-1, 0, 4)", 3)]
+    [InlineData("sigmoid(0)", 0.5)]
+    [InlineData("step(2, 2)", 1)]
     public void NumericFunction(string source, double expected)
     {
         Assert.Equal(expected, XylExpression.Parse(source).Evaluate().AsNumber(), 12);

@@ -54,6 +54,15 @@ internal static class XylFunctions
         "sinh" => Math.Sinh(a),
         "cosh" => Math.Cosh(a),
         "tanh" => Math.Tanh(a),
+        "inverseLerp" => a != b ? (c - a) / (b - a) : throw new XylException("插值区间不能为零。", call.Position),
+        "saturate" => Math.Clamp(a, 0, 1),
+        "smoothstep" => Smooth(a, false),
+        "smootherstep" => Smooth(a, true),
+        "repeat" => Mod(a, b, call.Position),
+        "pingpong" => PingPong(a, b, call.Position),
+        "wrap" => b < c ? b + Mod(a - b, c - b, call.Position) : throw new XylException("wrap 的上限必须大于下限。", call.Position),
+        "sigmoid" => 1 / (1 + Math.Exp(-a)),
+        "step" => b < a ? 0 : 1,
         _ => throw new InvalidOperationException("未知 XYL 数学函数。")
     };
 
@@ -62,5 +71,18 @@ internal static class XylFunctions
         if (m <= 0) throw new XylException("mod 的模数必须大于零。", position);
         double remainder = x % m;
         return remainder < 0 ? remainder + m : remainder;
+    }
+
+    private static double Smooth(double x, bool quintic)
+    {
+        x = Math.Clamp(x, 0, 1);
+        return quintic ? x * x * x * (x * (6 * x - 15) + 10) : x * x * (3 - 2 * x);
+    }
+
+    private static double PingPong(double x, double length, int position)
+    {
+        if (length <= 0) throw new XylException("周期长度必须大于零。", position);
+        double t = Mod(x, 2 * length, position);
+        return t <= length ? t : 2 * length - t;
     }
 }

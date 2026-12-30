@@ -37,6 +37,15 @@ public static class XylFormulaCatalog
         new("sinh", "三角", "sinh(x)", "双曲正弦", 1),
         new("cosh", "三角", "cosh(x)", "双曲余弦", 1),
         new("tanh", "三角", "tanh(x)", "双曲正切", 1),
+        new("inverseLerp", "插值映射", "inverseLerp(a, b, x)", "逆线性插值", 3),
+        new("saturate", "插值映射", "saturate(x)", "限制到零至一", 1),
+        new("smoothstep", "插值映射", "smoothstep(x)", "三次平滑插值", 1),
+        new("smootherstep", "插值映射", "smootherstep(x)", "五次平滑插值", 1),
+        new("repeat", "周期函数", "repeat(x, length)", "周期重复", 2),
+        new("pingpong", "周期函数", "pingpong(x, length)", "往返周期", 2),
+        new("wrap", "周期函数", "wrap(x, min, max)", "区间循环", 3),
+        new("sigmoid", "连续模型", "sigmoid(x)", "逻辑 S 曲线", 1),
+        new("step", "连续模型", "step(edge, x)", "阶跃函数", 2),
         new("if", "逻辑", "if(condition, a, b)", "仅计算被选中的分支", 3)
     ]);
     private static readonly Dictionary<string, XylFormulaFunction> ByName = Functions.ToDictionary(f => f.Name, StringComparer.Ordinal);

@@ -48,6 +48,17 @@ public sealed class test_XYL01R01BErrors
     [InlineData("exp(1000)", 0)]
     [InlineData("pow(-2, 0.5)", 0)]
     [InlineData("clamp(2, 3, 1)", 0)]
+    [InlineData("mod(1, 0)", 0)]
+    [InlineData("mod(1, -2)", 0)]
+    [InlineData("log(2, 1)", 0)]
+    [InlineData("log(-1, 2)", 0)]
+    [InlineData("log2(0)", 0)]
+    [InlineData("sinh(1000)", 0)]
+    [InlineData("sign(true)", 0)]
+    [InlineData("inverseLerp(2, 2, 1)", 0)]
+    [InlineData("repeat(1, 0)", 0)]
+    [InlineData("pingpong(1, -1)", 0)]
+    [InlineData("wrap(1, 2, 2)", 0)]
     public void EvaluationError(string source, int position)
     {
         XylExpression expression = XylExpression.Parse(source);
