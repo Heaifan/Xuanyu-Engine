@@ -9,7 +9,7 @@ internal sealed partial class EditorFormulaEditor
 {
     private Control BuildTools()
     {
-        var tools = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
+        var tools = new Grid { RowDefinitions = new("Auto,Auto"), RowSpacing = EditorSpacing.Xs, MinHeight = 0 };
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Sm };
         var symbols = BuildOperatorGroups();
         var viewport = new ScrollViewer { Content = symbols, IsVisible = true, MinHeight = 0,
@@ -33,6 +33,7 @@ internal sealed partial class EditorFormulaEditor
                 viewport.Content = pane;
                 viewport.Offset = default;
                 viewport.IsVisible = open;
+                viewportFrame.IsVisible = open;
                 foreach (var item in row.Children.OfType<Button>())
                 {
                     bool active = open && Equals(item.Content, label);
