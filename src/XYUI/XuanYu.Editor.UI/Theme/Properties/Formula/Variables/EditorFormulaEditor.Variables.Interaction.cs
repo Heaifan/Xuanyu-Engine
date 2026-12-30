@@ -31,7 +31,11 @@ internal sealed partial class EditorFormulaEditor
             frame.BorderThickness = new Thickness(active ? 1.5 : 1);
         }
 
-        WireVariableCardPointer(button, name, Paint, () => Insert(name));
+        WireVariableCardPointer(button, name, Paint, () => Insert(name), () =>
+        {
+            selection.Name = name;
+            foreach (var painter in selection.Painters) painter();
+        });
         button.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
             if (e.Key != Key.Enter) return;
