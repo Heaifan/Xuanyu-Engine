@@ -2613,3 +2613,8 @@ User approved MathModel C and V3 toolbar: 36 DIP height, square icon-only comman
 - 修改文件：`src/XYUI/XuanYu.Editor.UI/Theme/Properties/Formula/EditorFormulaEditor.cs`。
 - 新提交：`c14676670acc67a4437fea09802371fd9939035b`。
 - 状态：源码修复已提交，Release 与 GUI 待验收。重点测试运算符面板按钮插入与键盘输入一致、选区替换、光标位置、撤销重做。
+
+### FE-V2 G09-R05｜智能删除（2026-12-30）
+- 用户批准 A01–A03：Backspace/Delete 删除完整运算符及相邻空格，保留操作数分隔；选区及普通字符使用原生删除。
+- Formula/Editing 新增 Operators、Delete、Evaluation 三个 partial 文件；主文件接入无修饰键的删除事件，仅在表达式焦点内生效。Document.Replace 单次修改，待验证撤销及预览联动。
+- 源码提交 `df5b9e457c2aaa3857793cb5867a1186c452b880`；四个文件分别 76/90/47/48 行。Parser、协议未修改。Release、治理、XYT CPU、GUI 待验收。
