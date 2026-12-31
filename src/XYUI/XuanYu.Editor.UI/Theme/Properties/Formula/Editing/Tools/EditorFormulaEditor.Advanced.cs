@@ -27,7 +27,13 @@ internal sealed partial class EditorFormulaEditor
             BorderThickness = new Thickness(1),
             CornerRadius = EditorControlStyles.RadiusCompact,
             Padding = new Thickness(EditorSpacing.Sm),
-            Child = _advancedDiagnostics
+            Child = new ScrollViewer
+            {
+                Content = _advancedDiagnostics,
+                Height = 28,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
+            }
         });
         return content;
     }
