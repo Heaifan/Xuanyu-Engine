@@ -13,11 +13,11 @@ internal sealed partial class EditorFormulaEditor : UserControl
 {
     private readonly EditorSourceCore _expression = new(plain: true) { MinHeight = 56 };
     private readonly ContentControl _preview = new();
-    private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _feedback = new() { TextWrapping = TextWrapping.NoWrap };
     private readonly TextBlock _editorStatus = new() { Text = "公式编辑器已就绪" };
     private readonly TextBlock _editorPosition = new();
     private readonly TextBlock _advancedSource = new() { TextWrapping = TextWrapping.Wrap, FontFamily = EditorFontStyles.Code };
-    private readonly TextBlock _advancedDiagnostics = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _advancedDiagnostics = new() { TextWrapping = TextWrapping.NoWrap };
     private readonly IReadOnlyDictionary<string, XylValue> _variables;
     private readonly bool? _boolean;
     private readonly bool _deferMissingValues;
