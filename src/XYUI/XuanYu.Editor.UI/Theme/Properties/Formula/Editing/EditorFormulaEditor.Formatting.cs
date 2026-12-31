@@ -12,7 +12,7 @@ internal sealed partial class EditorFormulaEditor
         {
             char value = source[i];
             if (char.IsWhiteSpace(value)) { result.Append(value); i++; continue; }
-            if (char.IsDigit(value) || value == '.')
+            if (char.IsAsciiDigit(value) || value == '.')
             {
                 int end = NumberEnd(source, i);
                 result.Append(source, i, end - i); i = end; unaryPosition = false; continue;
