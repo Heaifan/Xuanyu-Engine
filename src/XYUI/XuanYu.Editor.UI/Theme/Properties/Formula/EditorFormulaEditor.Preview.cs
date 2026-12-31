@@ -42,7 +42,9 @@ internal sealed partial class EditorFormulaEditor
         _feedback.FontSize = EditorFontStyles.Body;
         _feedback.FontWeight = FontWeight.SemiBold;
         EditorPropertyChoices.Place(trial, header, 0);
-        EditorPropertyChoices.Place(trial, new ScrollViewer { Content = result }, 0, 1);
+        EditorPropertyChoices.Place(trial, new ScrollViewer { Content = result,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }, 0, 1);
         EditorPropertyChoices.Place(bottom, PanelFrame(math), 0);
         EditorPropertyChoices.Place(bottom, PanelFrame(trial), 1);
         EditorPropertyChoices.Place(bottom, curvePanel, 2);
