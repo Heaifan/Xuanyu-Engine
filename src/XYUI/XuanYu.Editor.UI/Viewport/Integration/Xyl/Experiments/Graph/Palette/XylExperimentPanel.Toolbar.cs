@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Layout;
 
 namespace XuanYu.Editor.UI;
 
@@ -10,7 +11,7 @@ internal sealed partial class XylExperimentPanel
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
         bar.Children.Add(MenuTool("实验文件", EditorIconPaths.NewFile,
             ("新建实验", () => NewExperiment()),
-            ("保存", () => SaveExperiment()),
+            ("保存 Ctrl+S", () => SaveExperiment()),
             ("另存为", () => SaveExperiment(true)),
             ("导入", () => ImportExperimentProject()),
             ("导出", () => ExportExperimentProject())));
