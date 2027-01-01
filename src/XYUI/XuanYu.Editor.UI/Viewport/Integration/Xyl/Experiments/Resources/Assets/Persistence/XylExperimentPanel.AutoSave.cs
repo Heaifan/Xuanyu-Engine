@@ -4,7 +4,7 @@ internal sealed partial class XylExperimentPanel
 {
     private void AutoSaveExperiment()
     {
-        if (_resources is null || _running is not null || _localModelEditor is not null || _localObjectEditor is not null) return;
+        if (_resources is null || _running is not null || _localModelEditor is not null || _localObjectEditor is not null || _sourceInvalid || _sourceTimer.IsEnabled) return;
         if (_experimentAssetId is not Guid id)
         { SetOperationNotice("配置已更新 · 尚未关联实验资产，请保存"); return; }
         if (!HasPendingEdits) return;
