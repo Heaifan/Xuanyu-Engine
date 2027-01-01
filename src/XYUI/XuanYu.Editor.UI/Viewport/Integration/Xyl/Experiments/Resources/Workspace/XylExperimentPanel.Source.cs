@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
+using System.Text.Json;
 using XuanYu.Editor.Source;
 using XuanYu.Editor.Xyl;
 
@@ -33,7 +34,7 @@ internal sealed partial class XylExperimentPanel
             _sourceFeedback.Text = "JSON 草稿 · 正在校验…";
             return true;
         }, ApplySourceDraft, UpdateSourcePosition);
-        var view = _sourceEditor.BuildView(_sourceFeedback, _sourcePosition, _status);
+        var view = _sourceEditor.BuildView(_sourceFeedback, _sourcePosition, FormatSourceDraft, DiscardSourceDraft, _status);
         view.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
             if (e.Key != Key.S || (e.KeyModifiers & KeyModifiers.Control) == 0) return;
@@ -57,6 +58,24 @@ internal sealed partial class XylExperimentPanel
         }
         finally { _sourceSyncing = false; }
         UpdateSourcePosition();
+    }
+
+    private void FormatSourceDraft()
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(_sourceEditor.Text ?? "");
+            _sourceEditor.Text = JsonSerializer.Serialize(document.RootElement, new JsonSerializerOptions { WriteIndented = true });
+            _sourceFeedback.Text = "JSON 格式已整理 · 正在校验";
+            _sourceFeedback.Foreground = EditorTheme.TextSub;
+        }
+        catch (Exception error) { _status("JSON 格式化失败：" + error.Message); }
+    }
+
+    private void DiscardSourceDraft()
+    {
+        SyncSourceFromSession();
+        _status("已放弃源码草稿");
     }
 
     private void ApplySourceDraft()
