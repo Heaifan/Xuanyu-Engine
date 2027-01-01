@@ -20,8 +20,6 @@ internal sealed partial class XylExperimentPanel
             field.KeyDown += (_, e) => { if (e.Key == Key.Enter) Run(ApplySettings); };
         }
         bar.Children.Add(ExperimentTool("应用设置", EditorIconPaths.CheckMark, () => Run(ApplySettings)));
-        _summary.FontWeight = FontWeight.SemiBold; _summary.Foreground = EditorTheme.TextMain;
-        _summary.VerticalAlignment = VerticalAlignment.Center; _summary.TextTrimming = TextTrimming.CharacterEllipsis;
         var toggle = ButtonFor("高级设置", () => bar.IsVisible = !bar.IsVisible);
         var progress = new Grid { ColumnDefinitions = new("*,Auto,72,Auto"), ColumnSpacing = EditorSpacing.Sm,
             Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro) };
