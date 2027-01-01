@@ -8,6 +8,19 @@ namespace XuanYu.Editor.UI;
 public static class EditorMenuStyles
 {
     public const double RowHeight = 28;
+
+    public static ContextMenu Create(IEnumerable<(string Header, Action Action)> commands)
+    {
+        var menu = new ContextMenu();
+        foreach (var command in commands)
+        {
+            var item = new MenuItem { Header = command.Header };
+            item.Click += (_, _) => command.Action();
+            menu.Items.Add(item);
+        }
+        return menu;
+    }
+
     public static void Install(Application app)
     {
         var r = app.Resources;
