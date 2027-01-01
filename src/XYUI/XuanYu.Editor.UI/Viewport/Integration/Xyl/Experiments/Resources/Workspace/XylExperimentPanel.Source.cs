@@ -2,7 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
-using System.Text.Json;
 using XuanYu.Editor.Source;
 using XuanYu.Editor.Xyl;
 
