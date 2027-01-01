@@ -9,6 +9,13 @@ public sealed partial class XylExperimentSession
         RestoreConfiguration(XylExperimentConfigurationJson.Deserialize(source));
     }
 
+    public void ApplySource(string source)
+    {
+        var state = XylExperimentConfigurationJson.Deserialize(source);
+        if (XylExperimentConfigurationJson.Serialize(state) == XylExperimentConfigurationJson.Serialize(State)) return;
+        Commit(state);
+    }
+
     public void RestoreConfiguration(XylExperimentSessionState state)
     {
         Reset();
