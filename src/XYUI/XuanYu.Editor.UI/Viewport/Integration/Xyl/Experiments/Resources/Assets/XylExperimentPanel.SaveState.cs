@@ -14,7 +14,8 @@ internal sealed partial class XylExperimentPanel
     private long _savedHistoryRevision;
 
     internal bool HasPendingEdits => _running is not null || _localModelEditor is not null ||
-        _localObjectEditor is not null || !ReferenceEquals(_savedExperimentState, _session.State) ||
+        _localObjectEditor is not null || _sourceInvalid || _sourceTimer.IsEnabled ||
+        (_sourceEditor.Text ?? "") != _sourceSnapshot || !ReferenceEquals(_savedExperimentState, _session.State) ||
         !ReferenceEquals(_savedExperimentResult, _session.Result) || _savedHistoryRevision != _history.Revision || SettingsChanged() ||
         (_experimentAssetId.HasValue && !SameLayout(_savedExperimentLayout, CaptureExperimentLayout()));
 
