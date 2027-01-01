@@ -8,6 +8,12 @@ internal sealed partial class XylExperimentPanel
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+        bar.Children.Add(XylWorkspaceVisuals.Command("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), true, "新建"));
+        bar.Children.Add(XylWorkspaceVisuals.Command("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), true, "保存"));
+        bar.Children.Add(XylWorkspaceVisuals.Command("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), true));
+        bar.Children.Add(XylWorkspaceVisuals.Command("导入实验工程 JSON / ZIP", EditorIconPaths.Import, ImportExperimentProject, true, "导入"));
+        bar.Children.Add(XylWorkspaceVisuals.Command("导出实验工程 JSON / ZIP", EditorIconPaths.Export, ExportExperimentProject, true, "导出"));
+        bar.Children.Add(EditorContainerLayout.ToolbarDivider());
         Button addResource = ExperimentTool("添加资源", EditorIconPaths.Add, () =>
         {
             var menu = new ContextMenu();
