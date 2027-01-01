@@ -9,29 +9,6 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylExperimentPanel
 {
-    private Control BuildTools()
-    {
-        var bar = Line(); bar.Spacing = EditorSpacing.Xs;
-        bar.Children.Add(XylWorkspaceVisuals.Command("新建实验", EditorIconPaths.NewFile, () => Run(NewExperiment), true, "新建"));
-        bar.Children.Add(XylWorkspaceVisuals.Command("保存实验 Ctrl+S", EditorIconPaths.Save, () => SaveExperiment(), true, "保存"));
-        bar.Children.Add(XylWorkspaceVisuals.Command("另存为", EditorIconPaths.SaveAs, () => SaveExperiment(true), true));
-        bar.Children.Add(XylWorkspaceVisuals.Command("导入实验工程 JSON / ZIP", EditorIconPaths.Import, ImportExperimentProject, true, "导入"));
-        bar.Children.Add(XylWorkspaceVisuals.Command("导出实验工程 JSON / ZIP", EditorIconPaths.Export, ExportExperimentProject, true, "导出"));
-        bar.Children.Add(EditorContainerLayout.Divider());
-        bar.Children.Add(ExperimentTool("对象", EditorIconPaths.Add, () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent));
-        bar.Children.Add(ExperimentTool("模型", EditorIconPaths.Add, () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent));
-        bar.Children.Add(ExperimentTool("添加选中项", "M2 3 H7 L9 5 H14 V13 H2 Z M8 6 V12 M5 9 H11", () => Run(AddSelected)));
-        bar.Children.Add(EditorContainerLayout.Divider());
-        bar.Children.Add(XylWorkspaceVisuals.Command("撤销", EditorIconPaths.Undo, () => Run(() => Edit(() => _session.History(false)))));
-        bar.Children.Add(XylWorkspaceVisuals.Command("重做", EditorIconPaths.Redo, () => Run(() => Edit(() => _session.History(true)))));
-        bar.Children.Add(EditorContainerLayout.Divider());
-        bar.Children.Add(ExperimentTool("运行", EditorIconPaths.Play, Start, accent: XylExperimentPalette.Experiment.Accent));
-        bar.Children.Add(ExperimentTool("取消", EditorIconPaths.Stop, () => _running?.Cancel()));
-        bar.Children.Add(EditorContainerLayout.Divider());
-        _tableMode = XylWorkspaceVisuals.ModeButton("表格", () => SwitchNodes(false)); _nodeMode = XylWorkspaceVisuals.ModeButton("网格", () => SwitchNodes(true));
-        bar.Children.Add(_tableMode); bar.Children.Add(_nodeMode); TopToolRow.Paint(_tableMode, true);
-        return bar;
-    }
     private readonly StackPanel _advancedSettings = Line();
     private Control BuildSettings()
     {
