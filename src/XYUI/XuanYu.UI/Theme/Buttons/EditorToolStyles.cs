@@ -7,7 +7,7 @@ namespace XuanYu.Editor.UI;
 
 public static partial class EditorToolStyles
 {
-    public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false, bool iconOnly = false)
+    public static void Configure(Button button, string label, string path, string? shortLabel = null, bool toolbar = false, bool iconOnly = false, Control? trailingContent = null)
     {
         ApplyButton(button);
         bool square = toolbar && (iconOnly || path == EditorIconPaths.Close || path == EditorIconPaths.Undo || path == EditorIconPaths.Redo || path == EditorIconPaths.Check);
@@ -38,11 +38,23 @@ public static partial class EditorToolStyles
         if (toolbar) { text.Height = 14; text.LineHeight = 14; }
         if (toolbar && !iconOnly)
         {
-            var content = new Grid { RowDefinitions = new("20,14"), HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center };
+            var content = new Grid
+            {
+                ColumnDefinitions = trailingContent is null ? new("20") : new("20,Auto"),
+                RowDefinitions = new("20,14"),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
             glyph.HorizontalAlignment = HorizontalAlignment.Center;
             Grid.SetRow(text, 1);
+            Grid.SetColumnSpan(text, trailingContent is null ? 1 : 2);
             content.Children.Add(glyph); content.Children.Add(text);
+            if (trailingContent is not null)
+            {
+                trailingContent.VerticalAlignment = VerticalAlignment.Center;
+                Grid.SetColumn(trailingContent, 1);
+                content.Children.Add(trailingContent);
+            }
             button.Content = content;
         }
         else
