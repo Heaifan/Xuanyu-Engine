@@ -26,7 +26,7 @@ internal sealed partial class XylExperimentPanel
             ExperimentTool("添加模型", EditorIconPaths.Add, () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent)), 0, 2);
         Place(materials, new GridSplitter { ResizeDirection = GridResizeDirection.Columns, ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border, HorizontalAlignment = HorizontalAlignment.Stretch }, 0, 1);
         _tableMaterials = materials; _nodeView = BuildNodes(); _materialView.Content = materials;
-        _settingsPane = new StackPanel { Children = { BuildEditorModes(), BuildSettings() } };
+        _settingsPane = new StackPanel { Children = { BuildSettings() } };
         SetColumnSpan(_settingsPane, 3);
         Place(this, _settingsPane, 0, 0); Place(this, _materialView, 1, 0);
         _materialSplitter = new GridSplitter { ResizeDirection = GridResizeDirection.Rows,
