@@ -59,6 +59,7 @@ internal sealed partial class XylExperimentPanel
             _session.ApplySource(_sourceEditor.Text ?? "");
             SyncSourceFromSession();
             Refresh();
+            AutoSaveExperiment();
         }
         catch (Exception error)
         {
