@@ -36,9 +36,22 @@ internal sealed partial class XylExperimentPanel
         var view = _sourceEditor.BuildView(_sourceFeedback, _sourcePosition, FormatSourceDraft, DiscardSourceDraft, _status);
         view.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
-            if (e.Key != Key.S || (e.KeyModifiers & KeyModifiers.Control) == 0) return;
-            e.Handled = true;
-            Run(() => SaveExperiment((e.KeyModifiers & KeyModifiers.Shift) != 0));
+            if ((e.KeyModifiers & KeyModifiers.Control) == 0) return;
+            if (e.Key == Key.S)
+            {
+                e.Handled = true;
+                Run(() => SaveExperiment((e.KeyModifiers & KeyModifiers.Shift) != 0));
+            }
+            else if (e.Key == Key.Z && !_sourceEditor.CanUndo)
+            {
+                e.Handled = true;
+                Run(() => Edit(() => _session.History(false)));
+            }
+            else if (e.Key == Key.Y && !_sourceEditor.CanRedo)
+            {
+                e.Handled = true;
+                Run(() => Edit(() => _session.History(true)));
+            }
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         return view;
     }
