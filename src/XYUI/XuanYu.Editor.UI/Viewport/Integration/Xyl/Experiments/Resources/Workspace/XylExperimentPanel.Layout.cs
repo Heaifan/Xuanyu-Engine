@@ -43,7 +43,7 @@ internal sealed partial class XylExperimentPanel
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
         SetRowSpan(_sourceSplitter, 3); Place(this, _sourceSplitter, 1, 1);
         SetRowSpan(_sourceHost, 3); Place(this, _sourceHost, 1, 2);
-        _sourceHost.Content = Label("源码编辑器 · 待接入");
+        _sourceHost.Content = BuildSourceEditor();
         InitializeWorkspaceLayout(); SetEditorMode(0);
     }
 
