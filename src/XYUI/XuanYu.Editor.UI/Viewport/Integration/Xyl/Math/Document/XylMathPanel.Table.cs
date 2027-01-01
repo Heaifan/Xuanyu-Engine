@@ -27,7 +27,14 @@ internal sealed partial class XylMathPanel
         _mathName.BorderBrush = _mathDescription.BorderBrush = EditorTheme.Border;
         WireModelCommit(_mathName); WireModelCommit(_mathDescription);
         BindRoot(_mathName, "name"); BindRoot(_mathDescription, "description");
-        _table.Children.Add(XylWorkspaceVisuals.Pane("模型信息", "Types/code", info, XylExperimentPalette.Model));
+        info.IsVisible = false;
+        Button infoToggle = null!;
+        infoToggle = GraphButton("展开", () =>
+        {
+            info.IsVisible = !info.IsVisible;
+            infoToggle.Content = info.IsVisible ? "收起" : "展开";
+        });
+        _table.Children.Add(XylWorkspaceVisuals.Pane("模型信息", "Types/code", info, XylExperimentPalette.Model, infoToggle));
         _table.Children.Add(BuildTableSections());
         return new ScrollViewer { Content = _table, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalContentAlignment = HorizontalAlignment.Stretch };

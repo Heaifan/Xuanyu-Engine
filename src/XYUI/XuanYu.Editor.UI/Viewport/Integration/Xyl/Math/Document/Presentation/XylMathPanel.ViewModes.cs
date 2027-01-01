@@ -12,7 +12,7 @@ internal sealed partial class XylMathPanel
     private readonly Button[] _mathViewButtons = new Button[3];
     private bool _previewCollapsed, _mathInspectorCollapsed;
     private int _mathViewMode;
-    private const double PreviewMinHeight = 144, PreviewDefaultHeight = 200;
+    private const double PreviewMinHeight = 144, PreviewDefaultHeight = 160;
     private double _mathRightWidth = 240, _previewHeight = PreviewDefaultHeight;
     private Control BuildMathViewModes()
     {
