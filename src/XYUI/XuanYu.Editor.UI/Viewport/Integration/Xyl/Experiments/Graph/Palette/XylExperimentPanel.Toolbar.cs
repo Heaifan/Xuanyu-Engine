@@ -9,6 +9,8 @@ internal sealed partial class XylExperimentPanel
     {
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+        bar.Children.Add(BuildWorkspaceModes());
+        bar.Children.Add(EditorContainerLayout.ToolbarDivider());
         bar.Children.Add(MenuTool("实验文件", EditorIconPaths.NewFile,
             ("新建实验", () => NewExperiment()),
             ("保存 Ctrl+S", () => SaveExperiment()),
@@ -32,8 +34,6 @@ internal sealed partial class XylExperimentPanel
         bar.Children.Add(_nodeMode);
         bar.Children.Add(EditorContainerLayout.ToolbarDivider());
         bar.Children.Add(BuildEditorModes());
-        bar.Children.Add(EditorContainerLayout.ToolbarDivider());
-        bar.Children.Add(BuildWorkspaceModes());
         TopToolRow.Paint(_tableMode, true);
         return bar;
     }
