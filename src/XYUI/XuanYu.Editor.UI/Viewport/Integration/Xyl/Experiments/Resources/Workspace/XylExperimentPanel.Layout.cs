@@ -12,6 +12,7 @@ internal sealed partial class XylExperimentPanel
     private GridSplitter _materialSplitter = null!, _sourceSplitter = null!;
     private readonly ContentControl _sourceHost = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
     private Button _editorModeButton = null!;
+    private int _editorMode;
     private double _tableRatio = .4, _graphRatio = .7;
 
     private void BuildFixedLayout()
@@ -53,15 +54,16 @@ internal sealed partial class XylExperimentPanel
         ConfigureEditorModeButton(0);
         _editorModeButton.Click += (_, _) => EditorCommandMenu.Show(_editorModeButton,
         [
-            new("GUI", EditorIconPaths.GuiView, () => SetEditorMode(0), true),
-            new("双栏", EditorIconPaths.SplitView, () => SetEditorMode(1)),
-            new("源码", EditorIconPaths.SourceView, () => SetEditorMode(2))
+            new("GUI", EditorIconPaths.GuiView, () => SetEditorMode(0), _editorMode == 0),
+            new("双栏", EditorIconPaths.SplitView, () => SetEditorMode(1), _editorMode == 1),
+            new("源码", EditorIconPaths.SourceView, () => SetEditorMode(2), _editorMode == 2)
         ]);
         return _editorModeButton;
     }
 
     private void ConfigureEditorModeButton(int mode)
     {
+        _editorMode = mode;
         string[] names = ["GUI", "双栏", "源码"];
         string[] icons = [EditorIconPaths.GuiView, EditorIconPaths.SplitView, EditorIconPaths.SourceView];
         EditorToolStyles.Configure(_editorModeButton, "编辑模式", icons[mode], names[mode],
