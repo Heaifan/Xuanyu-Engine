@@ -43,13 +43,8 @@ internal sealed partial class XylExperimentPanel
         Button button = null!;
         button = ExperimentTool(label, icon, () =>
         {
-            var menu = new ContextMenu();
-            foreach (var command in commands)
-            {
-                var item = new MenuItem { Header = command.Name };
-                item.Click += (_, _) => command.Action();
-                menu.Items.Add(item);
-            }
+            var menu = EditorMenuStyles.Create(commands.Select(command =>
+                (Header: command.Name, Action: command.Action)));
             menu.Open(button);
         }, toolbar: true);
         return button;
