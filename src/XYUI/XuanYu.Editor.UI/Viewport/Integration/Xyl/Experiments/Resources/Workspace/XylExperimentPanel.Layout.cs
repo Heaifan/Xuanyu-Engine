@@ -9,13 +9,16 @@ namespace XuanYu.Editor.UI;
 internal sealed partial class XylExperimentPanel
 {
     private Control _settingsPane = null!, _resultPane = null!;
-    private GridSplitter _materialSplitter = null!;
+    private GridSplitter _materialSplitter = null!, _sourceSplitter = null!;
+    private readonly ContentControl _sourceHost = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+    private readonly Button[] _editorModeButtons = new Button[3];
     private double _tableRatio = .4, _graphRatio = .7;
 
     private void BuildFixedLayout()
     {
         Margin = new Thickness(EditorSpacing.Sm); ClipToBounds = true;
         RowDefinitions = new("Auto,2*,6,3*");
+        ColumnDefinitions = new("*,0,0");
         var materials = new Grid { ColumnDefinitions = new("2*,6,3*"), ColumnSpacing = 0, ClipToBounds = true };
         Place(materials, Pane("对象材料 · 实验副本", "Types/xyl-object", ScrollBody(_objects, true), XylExperimentPalette.Object,
             ExperimentTool("添加对象", EditorIconPaths.Add, () => Run(() => Pick(false)), accent: XylExperimentPalette.Object.Accent)), 0, 0);
@@ -23,7 +26,8 @@ internal sealed partial class XylExperimentPanel
             ExperimentTool("添加模型", EditorIconPaths.Add, () => Run(() => Pick(true)), accent: XylExperimentPalette.Model.Accent)), 0, 2);
         Place(materials, new GridSplitter { ResizeDirection = GridResizeDirection.Columns, ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border, HorizontalAlignment = HorizontalAlignment.Stretch }, 0, 1);
         _tableMaterials = materials; _nodeView = BuildNodes(); _materialView.Content = materials;
-        _settingsPane = BuildSettings();
+        _settingsPane = new StackPanel { Children = { BuildEditorModes(), BuildSettings() } };
+        SetColumnSpan(_settingsPane, 3);
         Place(this, _settingsPane, 0, 0); Place(this, _materialView, 1, 0);
         _materialSplitter = new GridSplitter { ResizeDirection = GridResizeDirection.Rows,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, ShowsPreview = true,
@@ -34,7 +38,35 @@ internal sealed partial class XylExperimentPanel
         Place(results, _resultTools, 0, 0); Place(results, BuildAnalysisBody(), 1, 0);
         _resultPane = Pane("实验结果与分析", "Types/data", results, XylExperimentPalette.Experiment);
         Place(this, _resultPane, 3, 0);
-        InitializeWorkspaceLayout();
+        _sourceSplitter = new GridSplitter { ResizeDirection = GridResizeDirection.Columns,
+            ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = EditorTheme.Border,
+            HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
+        SetRowSpan(_sourceSplitter, 3); Place(this, _sourceSplitter, 1, 1);
+        SetRowSpan(_sourceHost, 3); Place(this, _sourceHost, 1, 2);
+        _sourceHost.Content = Label("源码编辑器 · 待接入");
+        InitializeWorkspaceLayout(); SetEditorMode(0);
+    }
+
+    private Control BuildEditorModes()
+    {
+        var modes = Line(); modes.Spacing = EditorSpacing.Xs;
+        string[] names = ["GUI", "双栏", "源码"];
+        for (int i = 0; i < names.Length; i++)
+        {
+            int mode = i;
+            var button = XylWorkspaceVisuals.ModeButton(names[i], () => SetEditorMode(mode));
+            _editorModeButtons[i] = button; modes.Children.Add(button);
+        }
+        return modes;
+    }
+
+    private void SetEditorMode(int mode)
+    {
+        ColumnDefinitions[0].Width = mode == 2 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        ColumnDefinitions[1].Width = new GridLength(mode == 1 ? 6 : 0);
+        ColumnDefinitions[2].Width = mode == 0 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        _sourceHost.IsVisible = mode != 0; _sourceSplitter.IsVisible = mode == 1;
+        for (int i = 0; i < _editorModeButtons.Length; i++) TopToolRow.Paint(_editorModeButtons[i], i == mode);
     }
 
     private static ScrollViewer ScrollBody(Control body, bool horizontal = false) => new()
