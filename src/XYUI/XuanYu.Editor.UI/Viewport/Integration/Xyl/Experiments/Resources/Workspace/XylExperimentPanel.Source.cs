@@ -1,6 +1,8 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
+using XuanYu.Editor.Source;
 using XuanYu.Editor.Xyl;
 
 namespace XuanYu.Editor.UI;
@@ -31,7 +33,14 @@ internal sealed partial class XylExperimentPanel
             _sourceFeedback.Text = "JSON 草稿 · 正在校验…";
             return true;
         }, ApplySourceDraft, UpdateSourcePosition);
-        return _sourceEditor.BuildView(_sourceFeedback, _sourcePosition, _status);
+        var view = _sourceEditor.BuildView(_sourceFeedback, _sourcePosition, _status);
+        view.AddHandler(InputElement.KeyDownEvent, (_, e) =>
+        {
+            if (e.Key != Key.S || (e.KeyModifiers & KeyModifiers.Control) == 0) return;
+            e.Handled = true;
+            Run(() => SaveExperiment((e.KeyModifiers & KeyModifiers.Shift) != 0));
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        return view;
     }
 
     private void SyncSourceFromSession()
