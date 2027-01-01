@@ -43,6 +43,8 @@ internal sealed partial class XylExperimentPanel
         _nodeMode = XylWorkspaceVisuals.ModeButton("网格", () => SwitchNodes(true));
         bar.Children.Add(_tableMode);
         bar.Children.Add(_nodeMode);
+        bar.Children.Add(EditorContainerLayout.ToolbarDivider());
+        bar.Children.Add(BuildEditorModes());
         TopToolRow.Paint(_tableMode, true);
         return bar;
     }
