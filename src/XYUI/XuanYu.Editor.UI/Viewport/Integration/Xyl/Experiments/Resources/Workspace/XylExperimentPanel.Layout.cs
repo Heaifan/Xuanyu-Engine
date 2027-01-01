@@ -11,7 +11,7 @@ internal sealed partial class XylExperimentPanel
     private Control _settingsPane = null!, _resultPane = null!;
     private GridSplitter _materialSplitter = null!, _sourceSplitter = null!;
     private readonly ContentControl _sourceHost = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
-    private readonly Button[] _editorModeButtons = new Button[3];
+    private Button _editorModeButton = null!;
     private double _tableRatio = .4, _graphRatio = .7;
 
     private void BuildFixedLayout()
@@ -49,15 +49,20 @@ internal sealed partial class XylExperimentPanel
 
     private Control BuildEditorModes()
     {
-        var modes = Line(); modes.Spacing = EditorSpacing.Xs;
         string[] names = ["GUI", "双栏", "源码"];
+        string[] icons = [EditorIconPaths.GuiView, EditorIconPaths.SplitView, EditorIconPaths.SourceView];
+        _editorModeButton = new Button();
+        EditorToolStyles.Configure(_editorModeButton, "编辑模式", icons[0], "GUI ▾", toolbar: true);
+        var menu = new ContextMenu();
         for (int i = 0; i < names.Length; i++)
         {
             int mode = i;
-            var button = XylWorkspaceVisuals.ModeButton(names[i], () => SetEditorMode(mode));
-            _editorModeButtons[i] = button; modes.Children.Add(button);
+            var item = new MenuItem { Header = names[i] };
+            item.Click += (_, _) => SetEditorMode(mode);
+            menu.Items.Add(item);
         }
-        return modes;
+        _editorModeButton.Click += (_, _) => menu.Open(_editorModeButton);
+        return _editorModeButton;
     }
 
     private void SetEditorMode(int mode)
@@ -71,7 +76,10 @@ internal sealed partial class XylExperimentPanel
         ColumnDefinitions[1].Width = new GridLength(mode == 1 ? 6 : 0);
         ColumnDefinitions[2].Width = mode == 0 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
         _sourceHost.IsVisible = mode != 0; _sourceSplitter.IsVisible = mode == 1;
-        for (int i = 0; i < _editorModeButtons.Length; i++) TopToolRow.Paint(_editorModeButtons[i], i == mode);
+        string[] names = ["GUI", "双栏", "源码"];
+        string[] icons = [EditorIconPaths.GuiView, EditorIconPaths.SplitView, EditorIconPaths.SourceView];
+        EditorToolStyles.Configure(_editorModeButton, "编辑模式", icons[mode], names[mode] + " ▾", toolbar: true);
+        TopToolRow.Paint(_editorModeButton, true);
     }
 
     private static ScrollViewer ScrollBody(Control body, bool horizontal = false) => new()
