@@ -49,12 +49,14 @@ internal sealed partial class XylExperimentPanel
 
     private Control BuildEditorModes()
     {
-        string[] names = ["GUI", "双栏", "源码"];
         _editorModeButton = new Button();
         ConfigureEditorModeButton(0);
-        var menu = EditorMenuStyles.Create(Enumerable.Range(0, names.Length)
-            .Select(mode => (Header: names[mode], Action: (Action)(() => SetEditorMode(mode)))));
-        _editorModeButton.Click += (_, _) => menu.Open(_editorModeButton);
+        _editorModeButton.Click += (_, _) => EditorCommandMenu.Show(_editorModeButton,
+        [
+            new("GUI", EditorIconPaths.GuiView, () => SetEditorMode(0), true),
+            new("双栏", EditorIconPaths.SplitView, () => SetEditorMode(1)),
+            new("源码", EditorIconPaths.SourceView, () => SetEditorMode(2))
+        ]);
         return _editorModeButton;
     }
 
