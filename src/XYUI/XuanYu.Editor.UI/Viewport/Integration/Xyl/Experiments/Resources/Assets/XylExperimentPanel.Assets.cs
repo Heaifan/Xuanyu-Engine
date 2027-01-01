@@ -11,6 +11,8 @@ internal sealed partial class XylExperimentPanel
     {
         if (_running is not null || _localModelEditor is not null || _localObjectEditor is not null)
             throw new InvalidOperationException("请先结束实验运行或应用/放弃副本编辑。");
+        if ((_sourceEditor.Text ?? "") != _sourceSnapshot) ApplySourceDraft();
+        if (_sourceInvalid) throw new InvalidOperationException("源码 JSON 无效，请修复后再保存或切换实验。");
     }
 
     private void ConfirmExperimentSwitch(Action action)
