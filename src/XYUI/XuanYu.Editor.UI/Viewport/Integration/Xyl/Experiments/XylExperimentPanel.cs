@@ -47,9 +47,15 @@ internal sealed partial class XylExperimentPanel : Grid
     { if (_running is not null) throw new InvalidOperationException("请先结束或取消实验。");
         if (_localModelEditor is not null || _localObjectEditor is not null)
             throw new InvalidOperationException("请先应用或放弃实验副本。");
+        if (_sourceInvalid) throw new InvalidOperationException("请先修复源码 JSON 草稿。");
         var before = _session.State;
         action(); Refresh();
-        if (!ReferenceEquals(before, _session.State)) AutoSaveExperiment(); }
+        if (!ReferenceEquals(before, _session.State))
+        {
+            SyncSourceFromSession();
+            AutoSaveExperiment();
+        }
+    }
     private static void Place(Grid grid, Control child, int row, int column)
     { SetRow(child, row); SetColumn(child, column); grid.Children.Add(child); }
     private static Button ButtonFor(string text, Action action)
