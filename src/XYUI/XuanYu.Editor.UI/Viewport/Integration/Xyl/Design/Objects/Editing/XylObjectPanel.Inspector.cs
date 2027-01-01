@@ -36,7 +36,7 @@ internal sealed partial class XylObjectPanel
             var asset = _context!.Resources!.ResolveAsset(source);
             var locate = new Button { Content = "定位 XYS 来源", IsEnabled = asset is not null };
             TopToolRow.StyleButton(locate);
-            locate.Click += (_, _) => Run(() => _assetCommands?.LocateToolResource(asset!.SourcePath));
+            locate.Click += (_, _) => Run(() => _assetCommands?.LocateInManager(asset!.SourcePath));
             _inspector.Children.Add(Group("XYS 来源", DetailText(source.ToString("D")),
                 DetailText(asset?.SourcePath ?? "来源资产缺失"), DetailText(text), locate));
             _inspector.Children.Add(Group("资源身份", _itemId)); UpdateDetails(); return;
