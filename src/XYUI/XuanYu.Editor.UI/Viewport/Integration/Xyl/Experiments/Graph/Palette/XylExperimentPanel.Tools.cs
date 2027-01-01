@@ -23,13 +23,15 @@ internal sealed partial class XylExperimentPanel
         _summary.FontWeight = FontWeight.SemiBold; _summary.Foreground = EditorTheme.TextMain;
         _summary.VerticalAlignment = VerticalAlignment.Center; _summary.TextTrimming = TextTrimming.CharacterEllipsis;
         var toggle = ButtonFor("高级设置", () => bar.IsVisible = !bar.IsVisible);
-        var progress = new Grid { ColumnDefinitions = new("*,Auto,72,Auto"), RowDefinitions = new("Auto,Auto"), ColumnSpacing = EditorSpacing.Sm, Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro) };
+        var progress = new Grid { ColumnDefinitions = new("*,Auto,72,Auto"), ColumnSpacing = EditorSpacing.Sm,
+            Margin = new Thickness(EditorSpacing.Sm, EditorSpacing.Micro) };
+        _summary.FontWeight = FontWeight.SemiBold; _summary.Foreground = EditorTheme.TextMain;
+        _summary.VerticalAlignment = VerticalAlignment.Center; _summary.TextTrimming = TextTrimming.CharacterEllipsis;
         _progressText.VerticalAlignment = VerticalAlignment.Center; _progressText.Foreground = EditorTheme.TextSub;
         _progress.VerticalAlignment = VerticalAlignment.Center; _progress.Foreground = XylExperimentPalette.Experiment.Accent;
         _progress.Height = 6;
         Place(progress, _summary, 0, 0); Place(progress, _progressText, 0, 1);
-        Place(progress, _progress, 0, 2); Place(progress, toggle, 0, 3); var modes = BuildWorkspaceModes(); Grid.SetColumnSpan(modes, 4); Place(progress, modes, 0, 0);
-        Grid.SetRow(_summary, 1); Grid.SetRow(_progressText, 1); Grid.SetRow(_progress, 1); Grid.SetRow(toggle, 1);
+        Place(progress, _progress, 0, 2); Place(progress, toggle, 0, 3);
         return new Border { Margin = new Thickness(0, 0, 0, EditorSpacing.Sm), BorderBrush = EditorTheme.Border,
             BorderThickness = new Thickness(1), CornerRadius = EditorControlStyles.Radius, Background = XylExperimentPalette.Zebra,
             Child = new StackPanel { Children = { progress, bar } } };
