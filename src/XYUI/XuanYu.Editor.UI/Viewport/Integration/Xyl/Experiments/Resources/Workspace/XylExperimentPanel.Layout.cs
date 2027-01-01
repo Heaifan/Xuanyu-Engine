@@ -62,6 +62,11 @@ internal sealed partial class XylExperimentPanel
 
     private void SetEditorMode(int mode)
     {
+        if (_sourceInvalid && mode != 2)
+        {
+            _status("请先修复源码 JSON 草稿，再切换编辑模式。");
+            return;
+        }
         ColumnDefinitions[0].Width = mode == 2 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
         ColumnDefinitions[1].Width = new GridLength(mode == 1 ? 6 : 0);
         ColumnDefinitions[2].Width = mode == 0 ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
