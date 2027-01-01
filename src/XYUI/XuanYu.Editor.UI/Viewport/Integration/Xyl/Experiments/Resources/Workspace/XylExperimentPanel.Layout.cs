@@ -62,15 +62,8 @@ internal sealed partial class XylExperimentPanel
     {
         string[] names = ["GUI", "双栏", "源码"];
         string[] icons = [EditorIconPaths.GuiView, EditorIconPaths.SplitView, EditorIconPaths.SourceView];
-        EditorToolStyles.Configure(_editorModeButton, "编辑模式", icons[mode], names[mode], toolbar: true);
-        var command = (Control)_editorModeButton.Content!;
-        _editorModeButton.Content = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = EditorSpacing.Xs,
-            VerticalAlignment = VerticalAlignment.Center,
-            Children = { command, EditorSelectionGlyphs.CreateDropDownIcon() }
-        };
+        EditorToolStyles.Configure(_editorModeButton, "编辑模式", icons[mode], names[mode],
+            toolbar: true, trailingContent: EditorSelectionGlyphs.CreateDropDownIcon());
     }
 
     private void SetEditorMode(int mode)
