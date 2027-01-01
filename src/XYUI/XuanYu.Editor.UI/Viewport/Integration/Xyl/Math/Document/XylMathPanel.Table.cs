@@ -55,7 +55,7 @@ internal sealed partial class XylMathPanel
             foreach (var (alias, id) in model.References)
                 _referenceRows.Children.Add(ReferenceRow(alias, id));
             if (model.References.Count == 0) _referenceRows.Children.Add(new TextBlock { Text = "暂无引用", Margin = new Thickness(EditorSpacing.Md), Foreground = EditorTheme.TextSub });
-            RefreshOutputs(); SetTableReadOnly(false);
+            RefreshReferenceHeading(); RefreshOutputs(); SetTableReadOnly(false);
         }
         finally { _syncing = false; }
         ClearResults();

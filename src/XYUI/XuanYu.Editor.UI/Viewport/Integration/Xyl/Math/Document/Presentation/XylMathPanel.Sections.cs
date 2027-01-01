@@ -8,14 +8,33 @@ namespace XuanYu.Editor.UI;
 
 internal sealed partial class XylMathPanel
 {
+    private Button _referenceToggle = null!;
+    private Control BuildReferenceSection()
+    {
+        _referenceRows.IsVisible = false;
+        _referenceToggle = GraphButton("展开 (0)", () =>
+        {
+            _referenceRows.IsVisible = !_referenceRows.IsVisible;
+            RefreshReferenceHeading();
+        });
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs,
+            Children = { _referenceToggle, GraphButton("添加引用", EditorIconPaths.Reference, () =>
+            {
+                _referenceRows.IsVisible = true; RefreshReferenceHeading(); PickMathReference();
+            }) } };
+        return XylWorkspaceVisuals.Pane("模型引用", "Types/code", _referenceRows,
+            XylWorkspaceVisuals.Math(XylMathNodeKind.Reference), actions);
+    }
+    private void RefreshReferenceHeading() =>
+        _referenceToggle.Content = (_referenceRows.IsVisible ? "收起" : "展开") + $" ({_session.Definition.References.Count})";
+
     private Control BuildTableSections()
     {
         return new StackPanel { Spacing = EditorSpacing.Xs, Children =
         {
             RowSection("输入参数", _inputRows, false, () => AddRow(false)),
             RowSection("自由公式", _formulaRows, true, () => AddRow(true)),
-            XylWorkspaceVisuals.Pane("模型引用", "Types/code", _referenceRows,
-                XylWorkspaceVisuals.Math(XylMathNodeKind.Reference), GraphButton("添加引用", EditorIconPaths.Reference, PickMathReference)),
+            BuildReferenceSection(),
             XylWorkspaceVisuals.Pane("公开输出", "Types/data", _outputRows, XylWorkspaceVisuals.Math(XylMathNodeKind.Output))
         }};
     }

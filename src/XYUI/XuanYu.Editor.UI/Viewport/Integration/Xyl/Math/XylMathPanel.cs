@@ -30,9 +30,9 @@ internal sealed partial class XylMathPanel : Grid
         _status = status; _dialog = dialog; _experimentCopy = experimentCopy; Toolbar = BuildTools(newModel);
         ColumnDefinitions = new("*,6,*,6,240");
         ColumnDefinitions[4].MinWidth = 220;
-        var center = new Grid { RowDefinitions = new("*,6,160") };
+        var center = new Grid { RowDefinitions = new($"*,6,{PreviewDefaultHeight}") };
         _mathCenter = center;
-        center.RowDefinitions[0].MinHeight = 120; center.RowDefinitions[2].MinHeight = 84;
+        center.RowDefinitions[0].MinHeight = 120; center.RowDefinitions[2].MinHeight = PreviewMinHeight;
         _tableView = BuildTable(); _graphView = BuildGraph();
         _centerView.Content = _tableView; center.Children.Add(_centerView);
         Place(center, new GridSplitter { ResizeDirection = GridResizeDirection.Rows,

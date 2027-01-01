@@ -12,7 +12,8 @@ internal sealed partial class XylMathPanel
     private readonly Button[] _mathViewButtons = new Button[3];
     private bool _previewCollapsed, _mathInspectorCollapsed;
     private int _mathViewMode;
-    private double _mathRightWidth = 240, _previewHeight = 160;
+    private const double PreviewMinHeight = 144, PreviewDefaultHeight = 200;
+    private double _mathRightWidth = 240, _previewHeight = PreviewDefaultHeight;
     private Control BuildMathViewModes()
     {
         var modes = new StackPanel { Orientation = Orientation.Horizontal, Spacing = EditorSpacing.Xs };
@@ -42,10 +43,10 @@ internal sealed partial class XylMathPanel
     }
     private void TogglePreview()
     {
-        if (!_previewCollapsed && _mathCenter.RowDefinitions[2].ActualHeight >= 84)
+        if (!_previewCollapsed && _mathCenter.RowDefinitions[2].ActualHeight >= PreviewMinHeight)
             _previewHeight = _mathCenter.RowDefinitions[2].ActualHeight;
         _previewCollapsed = !_previewCollapsed;
-        _mathCenter.RowDefinitions[2].MinHeight = _previewCollapsed ? 0 : 84;
+        _mathCenter.RowDefinitions[2].MinHeight = _previewCollapsed ? 0 : PreviewMinHeight;
         _mathCenter.RowDefinitions[2].Height = new GridLength(_previewCollapsed ? 0 : _previewHeight);
         _mathCenter.RowDefinitions[1].Height = new GridLength(_previewCollapsed ? 0 : 6);
         _mathCenter.Children[1].IsVisible = _mathCenter.Children[2].IsVisible = !_previewCollapsed;

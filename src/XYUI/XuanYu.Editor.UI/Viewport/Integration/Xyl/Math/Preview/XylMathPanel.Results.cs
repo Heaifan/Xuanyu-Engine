@@ -43,11 +43,12 @@ internal sealed partial class XylMathPanel
         _result.Foreground = XylExperimentPalette.Experiment.Accent;
         _result.Text = $"计算通过  ·  输入 {model.Inputs.Count}  ·  公式 {model.Formulas.Count}  ·  输出 {trace.Values.Count}";
         AddResultRow("变量", "数值", "单位", "类别", null);
+        var rows = new List<(string Name, string Value, string Unit, string Type, XylMathNodeKind Kind)>();
         foreach (var input in model.Inputs)
         {
             string value = XylEditRow.FormatValue(input.DefaultValue); _graphValues[input.Name] = value;
-            AddResultRow(input.Name, value, input.Unit, model.Outputs.Contains(input.Name) ? "输入 / 输出" : "输入",
-                model.Outputs.Contains(input.Name) ? XylMathNodeKind.Output : XylMathNodeKind.Input);
+            rows.Add((input.Name, value, input.Unit, model.Outputs.Contains(input.Name) ? "输入 / 输出" : "输入",
+                model.Outputs.Contains(input.Name) ? XylMathNodeKind.Output : XylMathNodeKind.Input));
         }
         var kinds = _graph.Nodes.Where(n => n.Kind != XylMathNodeKind.Output).ToDictionary(n => n.Name, n => n.Kind, StringComparer.Ordinal);
         foreach (var item in trace.Outputs)
@@ -56,9 +57,11 @@ internal sealed partial class XylMathPanel
             var formula = model.Formulas.Single(f => f.Name == item.OutputName);
             bool output = model.Outputs.Contains(formula.Name);
             var kind = kinds[formula.Name];
-            AddResultRow(formula.Name, value, formula.Unit, output ? "输出" : kind == XylMathNodeKind.Reference ? "引用" : "中间",
-                output ? XylMathNodeKind.Output : kind);
+            rows.Add((formula.Name, value, formula.Unit, output ? "输出" : kind == XylMathNodeKind.Reference ? "引用" : "中间",
+                output ? XylMathNodeKind.Output : kind));
         }
+        foreach (var row in rows.OrderByDescending(r => r.Kind == XylMathNodeKind.Output))
+            AddResultRow(row.Name, row.Value, row.Unit, row.Type, row.Kind);
     }
     private void AddResultRow(string name, string value, string unit, string type, XylMathNodeKind? kind)
     {
